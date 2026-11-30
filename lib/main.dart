@@ -8,6 +8,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
+import 'package:learning_pwa/services/companion/share_target_stub.dart'
+    if (dart.library.js_interop) 'package:learning_pwa/services/companion/share_target_web.dart';
 import 'package:learning_pwa/services/hive_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:learning_pwa/config/supabase_config.dart';
@@ -142,6 +144,9 @@ Future<void> main() async {
 /// Initialize browser notifications after the first frame. Audio and voice
 /// services are initialized by their feature providers only when first needed.
 Future<void> _initializeOptionalServices() async {
+  // Lets a link shared to the installed app open "Add from a link" without
+  // the link reaching a server. It registers a worker and does nothing else.
+  unawaited(registerShareTarget());
   try {
     await PushNotificationService().init();
   } catch (error, stackTrace) {
