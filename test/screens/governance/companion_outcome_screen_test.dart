@@ -5,7 +5,7 @@ import 'package:learning_pwa/screens/governance/companion_outcome_screen.dart';
 void main() {
   final calls = <String, Map<String, dynamic>>{};
 
-  Map<String, dynamic> report({bool small = false}) => {
+  Map<String, dynamic> report({bool small = false, bool gapChecks = true}) => {
     'target_version_id': 'v1',
     'goal_learners': small ? null : 40,
     'goal_learners_status': small ? 'small_cohort_suppressed' : 'ok',
@@ -30,11 +30,30 @@ void main() {
             'checked_share': 0.6,
             'mean_check_score': 0.725,
           },
+    'gap_offers_opened': small
+        ? {'status': 'small_cohort_suppressed', 'check_status': 'small_cohort_suppressed'}
+        : {
+            'status': 'ok',
+            'learners_who_opened': 9,
+            'objectives_opened': 21,
+            'check_status': gapChecks ? 'ok' : 'small_cohort_suppressed',
+            'checkable_objectives_opened': gapChecks ? 10 : null,
+            'checked_within_7_days': gapChecks ? 6 : null,
+            'checked_share': gapChecks ? 0.6 : null,
+          },
+    'return_after_break': small
+        ? {'status': 'small_cohort_suppressed'}
+        : {
+            'status': 'ok',
+            'learners_with_break': 12,
+            'returned': 7,
+            'still_away': 5,
+            'returned_share': 0.583,
+          },
     'not_measured': [
       {
-        'measure': 'return after a break',
-        'reason':
-            'needs a session definition and events that are not collected',
+        'measure': 'readiness with and without outside resources',
+        'reason': 'not defined yet',
       },
     ],
   };
@@ -43,8 +62,14 @@ void main() {
     WidgetTester tester, {
     bool small = false,
     bool fails = false,
+    bool gapChecks = true,
+    bool olderServer = false,
   }) async {
     calls.clear();
+    // Tall enough for every section: the list builds only what is on screen.
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
         home: CompanionOutcomeScreen(
@@ -54,7 +79,12 @@ void main() {
           rpc: (fn, params) async {
             calls[fn] = params;
             if (fails) throw StateError('forbidden');
-            return report(small: small);
+            final r = report(small: small, gapChecks: gapChecks);
+            if (olderServer) {
+              r.remove('gap_offers_opened');
+              r.remove('return_after_break');
+            }
+            return r;
           },
         ),
       ),
@@ -75,8 +105,43 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Mean check score: 73%'), findsOneWidget);
-    expect(find.textContaining('return after a break'), findsOneWidget);
+    expect(find.textContaining('readiness with and without'), findsOneWidget);
     expect(find.textContaining('It proves no effect'), findsOneWidget);
+  });
+
+  testWidgets('shows gaps opened and who came back after a break', (tester) async {
+    await pump(tester);
+    expect(find.text('Learners who opened a LearningApp lesson from a gap: 9'), findsOneWidget);
+    expect(find.text('Objectives opened that way: 21'), findsOneWidget);
+    expect(
+      find.text('Of 10 with checks available, followed by a LearningApp check within 7 days: 6 (60%)'),
+      findsOneWidget,
+    );
+    expect(find.text('Learners with such a break: 12'), findsOneWidget);
+    expect(find.text('Came back: 7 (58%)'), findsOneWidget);
+    expect(find.text('Still away: 5'), findsOneWidget);
+  });
+
+  testWidgets('a withheld follow-up is said to be withheld, not shown as nothing', (tester) async {
+    await pump(tester, gapChecks: false);
+    expect(find.text('Objectives opened that way: 21'), findsOneWidget);
+    expect(find.textContaining('Followed by a check: fewer than 5'), findsOneWidget);
+    expect(find.textContaining('with checks available, followed'), findsNothing);
+  });
+
+  testWidgets('withheld new groups show no number', (tester) async {
+    await pump(tester, small: true);
+    expect(find.byKey(const Key('outcome-gaps')), findsOneWidget);
+    expect(find.byKey(const Key('outcome-breaks')), findsOneWidget);
+    expect(find.textContaining('Came back'), findsNothing);
+    expect(find.textContaining('who opened'), findsNothing);
+  });
+
+  testWidgets('a server without the new groups shows neither of them', (tester) async {
+    await pump(tester, olderServer: true);
+    expect(find.text('Learners on this goal: 40'), findsOneWidget);
+    expect(find.byKey(const Key('outcome-gaps')), findsNothing);
+    expect(find.byKey(const Key('outcome-breaks')), findsNothing);
   });
 
   testWidgets('says plainly when a group is too small to show', (tester) async {
@@ -86,7 +151,8 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('Breakdown fewer than 5'), findsOneWidget);
-    expect(find.textContaining('Counts fewer than 5'), findsOneWidget);
+    // Studied-then-checked, gaps opened and back after a break.
+    expect(find.textContaining('Counts fewer than 5'), findsNWidgets(3));
     expect(find.textContaining('40'), findsNothing);
   });
 

@@ -1,10 +1,11 @@
--- pgTAP: companion outcome report (migration 20261126010000, companion plan
+-- pgTAP: companion outcome report (migrations 20261126010000 and
+-- 20261130010000, companion plan
 -- v1.0 EX-10). Opted-in learners only, small groups withheld (including by
 -- subtraction), no names or links, and no way to read it as a learner.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(18);
+select plan(25);
 
 -- Fictional fixtures, rolled back. Consent needs an eligible, non-guest
 -- account and an approved analytics release policy (ANA-103).
@@ -180,8 +181,80 @@ select ok(
   current_setting('test.oc_b') !~* 'secret' and current_setting('test.oc_b') !~* 'Unit 1'
   and current_setting('test.oc_b') !~ '5e200000-0000-4000-8000-0000000000(0[1-9]|1[0-9])',
   'the report holds no resource name, link, outline title or learner id');
-select is(jsonb_array_length(current_setting('test.oc_b')::jsonb -> 'not_measured'), 4,
+select is(jsonb_array_length(current_setting('test.oc_b')::jsonb -> 'not_measured'), 3,
   'what cannot be measured yet is listed with its reason');
+
+-- Gap offers opened and return after a break (migration 20261130010000).
+-- Fixtures: product events for opted-in learners. A helper keeps them short.
+create function pg_temp.event(p_learner int, p_name text, p_props jsonb, p_at timestamptz)
+returns void language sql as $$
+  insert into analytics.product_events
+    (user_id, event_id, session_id, event_name, occurred_at_client, received_at, properties, payload_sha256)
+  values (('5e200000-0000-4000-8000-' || lpad(p_learner::text, 12, '0'))::uuid, gen_random_uuid(), gen_random_uuid(),
+          p_name, p_at, p_at, p_props, 'pgtap');
+$$;
+create function pg_temp.gap(p_learner int, p_node text, p_at timestamptz default '2026-11-20 08:00+00')
+returns void language sql as $$
+  select pg_temp.event(p_learner, 'resource_opened',
+    jsonb_build_object('resource_id', p_node, 'resource_type', 'objective', 'source_tier', 'companion_gap'), p_at);
+$$;
+
+-- Third state: 4 learners open the lesson for CO2 from a gap; 10 have a break.
+select pg_temp.gap(g, '5e200000-0000-4000-8000-000000000a22') from generate_series(1, 4) g;
+-- Sessions: 1-5 came back yesterday after 19 days away; 6-10 were last seen
+-- 10 days ago; 11, 12 and 15 have used the app on both of the last two days.
+select pg_temp.event(g, 'app_session_started', '{"surface":"learn"}', now() - interval '20 days') from generate_series(1, 5) g;
+select pg_temp.event(g, 'app_session_started', '{"surface":"learn"}', now() - interval '1 day') from generate_series(1, 5) g;
+select pg_temp.event(g, 'app_session_started', '{"surface":"learn"}', now() - interval '10 days') from generate_series(6, 10) g;
+select pg_temp.event(g, 'app_session_started', '{"surface":"learn"}', now() - d)
+from (values (11), (12), (15)) u(g) cross join (values (interval '2 days'), (interval '1 day')) t(d);
+
+select set_config('test.oc_c', pg_temp.report_as('authenticated', '5e200000-0000-4000-8000-000000000020')::text, true);
+select ok(
+  current_setting('test.oc_c')::jsonb #>> '{gap_offers_opened,status}' = 'small_cohort_suppressed'
+  and current_setting('test.oc_c')::jsonb #> '{gap_offers_opened,learners_who_opened}' = 'null'::jsonb
+  and current_setting('test.oc_c')::jsonb #> '{gap_offers_opened,objectives_opened}' = 'null'::jsonb,
+  'gap offers opened is withheld while only 4 learners opened one');
+select ok(
+  current_setting('test.oc_c')::jsonb #>> '{return_after_break,status}' = 'small_cohort_suppressed'
+  and current_setting('test.oc_c')::jsonb #> '{return_after_break,returned}' = 'null'::jsonb,
+  'return after a break is withheld while the 3 learners without a break could be worked out by subtraction');
+
+-- Fourth state: more learners open gaps, and the three without a break
+-- turn out to have come back from one.
+select pg_temp.gap(g, '5e200000-0000-4000-8000-000000000a22') from generate_series(5, 7) g;
+select pg_temp.gap(g, '5E200000-0000-4000-8000-000000000A21') from generate_series(1, 5) g;  -- upper case id
+select pg_temp.gap(1, '5e200000-0000-4000-8000-000000000a21', '2026-11-25 08:00+00');        -- a second tap
+-- Not counted: no outside resource on this goal (16), another source (2),
+-- an id that is not an objective of this goal (3).
+select pg_temp.gap(16, '5e200000-0000-4000-8000-000000000a21');
+select pg_temp.event(2, 'resource_opened',
+  '{"resource_id":"5e200000-0000-4000-8000-000000000a21","resource_type":"objective","source_tier":"library"}',
+  '2026-11-20 08:00+00');
+select pg_temp.gap(3, '5e200000-0000-4000-8000-00000000beef');
+select pg_temp.event(g, 'app_session_started', '{"surface":"learn"}', now() - interval '30 days')
+from (values (11), (12), (15)) u(g);
+
+select set_config('test.oc_d', pg_temp.report_as('authenticated', '5e200000-0000-4000-8000-000000000020')::text, true);
+select is(
+  current_setting('test.oc_d')::jsonb -> 'gap_offers_opened',
+  '{"status": "ok", "learners_who_opened": 7, "objectives_opened": 12, "check_status": "ok",
+    "checkable_objectives_opened": 5, "checked_within_7_days": 5, "checked_share": 1.000}'::jsonb,
+  'gap opens are counted once per learner and objective, for learners with an outside resource on this goal only');
+select is(
+  current_setting('test.oc_d')::jsonb -> 'return_after_break',
+  '{"status": "ok", "learners_with_break": 13, "returned": 8, "still_away": 5, "returned_share": 0.615}'::jsonb,
+  'a learner last seen 7 or more days ago is still away; one active now who came back from such a silence returned');
+select ok(
+  not (current_setting('test.oc_d')::jsonb -> 'gap_offers_opened' ? 'opened_share')
+  and current_setting('test.oc_d') !~ '5e200000-0000-4000-8000-000000000a2[12]',
+  'the gap group gives no share of learners and no objective id');
+select is((current_setting('test.oc_d')::jsonb #>> '{thresholds,break_days}')::int, 7, 'the break length is stated');
+-- Everything the report returned before is unchanged by the new groups.
+select is(
+  current_setting('test.oc_d')::jsonb - 'gap_offers_opened' - 'return_after_break' - 'not_measured' - 'thresholds',
+  current_setting('test.oc_b')::jsonb - 'gap_offers_opened' - 'return_after_break' - 'not_measured' - 'thresholds',
+  'the earlier figures are the same as before the events were added');
 
 -- It only reads, it is not a readiness or coverage function, and it is the
 -- only function besides the companion writers that mentions these tables.
@@ -193,7 +266,7 @@ select is_empty(
         and (p.prosrc ilike '%learner_resource_objectives%' or p.prosrc ilike '%learner_resource_sections%'
              or p.prosrc ilike '%learner_external_resources%')
         and p.proname not in ('save_learner_external_resource', 'set_learner_resource_objectives',
-                              'set_learner_resource_objective_studied', 'delete_learner_external_resource',
+                              'set_learner_resource_objective_studied', 'delete_learner_external_resource', 'nominate_learner_resource',
                               'set_learner_resource_sections', 'set_learner_resource_section_studied',
                               'get_companion_outcome_report') $$,
   'only the companion writers and this report mention the outside-resource tables');

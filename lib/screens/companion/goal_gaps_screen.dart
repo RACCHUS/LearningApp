@@ -5,6 +5,8 @@ import 'package:learning_pwa/models/companion/goal_coverage.dart';
 import 'package:learning_pwa/models/content_generation/coverage_matrix.dart';
 import 'package:learning_pwa/providers/learner_resource_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
+import 'package:learning_pwa/services/analytics/product_event.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/targets/target_coverage_card.dart';
 
@@ -144,12 +146,21 @@ class _GapTile extends ConsumerWidget {
               if (action == _GapAction.openLesson && row != null)
                 TextButton.icon(
                   key: Key('gap_open_$key'),
-                  onPressed: () => openObjectiveInLearningApp(
-                    context,
-                    ref,
-                    targetId: goal.targetId,
-                    objectiveId: row.objectiveId,
-                  ),
+                  onPressed: () {
+                    // Optional product analytics (records only with consent):
+                    // the objective's public id, never what the learner studies outside.
+                    ref.read(productTelemetryProvider).track(ProductEventKind.resourceOpened, {
+                      'resource_id': row.objectiveId,
+                      'resource_type': 'objective',
+                      'source_tier': 'companion_gap',
+                    });
+                    openObjectiveInLearningApp(
+                      context,
+                      ref,
+                      targetId: goal.targetId,
+                      objectiveId: row.objectiveId,
+                    );
+                  },
                   icon: const Icon(Icons.menu_book_outlined, size: 18),
                   label: const Text('Open the LearningApp lesson'),
                 ),

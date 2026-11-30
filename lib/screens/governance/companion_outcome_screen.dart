@@ -97,6 +97,12 @@ class _CompanionOutcomeScreenState extends State<CompanionOutcomeScreen> {
     final checked = Map<String, dynamic>.from(
       (r?['studied_then_checked'] as Map?) ?? const {},
     );
+    final gaps = Map<String, dynamic>.from(
+      (r?['gap_offers_opened'] as Map?) ?? const {},
+    );
+    final breaks = Map<String, dynamic>.from(
+      (r?['return_after_break'] as Map?) ?? const {},
+    );
     final notMeasured = [
       for (final m in (r?['not_measured'] as List? ?? const []))
         if (m is Map) Map<String, dynamic>.from(m),
@@ -176,6 +182,37 @@ class _CompanionOutcomeScreenState extends State<CompanionOutcomeScreen> {
                         : ['Counts $withheld'],
                     keyName: 'outcome-checked',
                   ),
+                  // Absent from a server older than migration 20261130010000.
+                  if (gaps.isNotEmpty)
+                    _Section(
+                      title: 'Gaps opened in LearningApp',
+                      lines: [
+                        if (_ok(gaps['status'])) ...[
+                          'Learners who opened a LearningApp lesson from a gap: ${gaps['learners_who_opened']}',
+                          'Objectives opened that way: ${gaps['objectives_opened']}',
+                        ] else
+                          'Counts $withheld',
+                        if (_ok(gaps['check_status']))
+                          'Of ${gaps['checkable_objectives_opened']} with checks available, followed by a '
+                              'LearningApp check within 7 days: ${gaps['checked_within_7_days']} '
+                              '(${_pct(gaps['checked_share'])})'
+                        else if (_ok(gaps['status']))
+                          'Followed by a check: $withheld',
+                      ],
+                      keyName: 'outcome-gaps',
+                    ),
+                  if (breaks.isNotEmpty)
+                    _Section(
+                      title: 'Back after a break of 7 days or more',
+                      lines: _ok(breaks['status'])
+                          ? [
+                              'Learners with such a break: ${breaks['learners_with_break']}',
+                              'Came back: ${breaks['returned']} (${_pct(breaks['returned_share'])})',
+                              'Still away: ${breaks['still_away']}',
+                            ]
+                          : ['Counts $withheld'],
+                      keyName: 'outcome-breaks',
+                    ),
                   if (notMeasured.isNotEmpty)
                     _Section(
                       title: 'Not measured',

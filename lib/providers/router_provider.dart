@@ -56,6 +56,7 @@ import 'package:learning_pwa/screens/settings/study_reminders_screen.dart';
 import 'package:learning_pwa/screens/lessons/manual_generation_v2_screen.dart';
 import 'package:learning_pwa/screens/governance/contribution_review_screen.dart';
 import 'package:learning_pwa/screens/governance/check_dispute_review_screen.dart';
+import 'package:learning_pwa/screens/governance/resource_nominations_screen.dart';
 import 'package:learning_pwa/screens/community/community_lessons_screen.dart';
 import 'package:learning_pwa/screens/community/wanted_board_screen.dart';
 import 'package:learning_pwa/screens/lessons/guided_generation_screen.dart'
@@ -591,6 +592,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/moderation/check-disputes',
         name: 'check-dispute-review',
         builder: (context, state) => const CheckDisputeReviewScreen(),
+      ),
+      GoRoute(
+        path: '/moderation/resource-suggestions',
+        name: 'resource-suggestion-review',
+        builder: (context, state) => const ResourceNominationsScreen(),
       ),
       GoRoute(
         path: '/moderation',
