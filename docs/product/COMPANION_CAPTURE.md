@@ -23,7 +23,7 @@ Route: `/#/add-resource?url=<encoded link>&title=<encoded name>`. Both parameter
 | Bookmarklet (computer browsers) | Built | The form shows it under "Send a page here with one tap", with a Copy button. The learner makes a bookmark and pastes it as the address |
 | Paste | Built | Open the form and paste a link, or add from a goal as before |
 | Apple Shortcut (iPhone, iPad) | Steps below, not tested on a device | A published, shareable Shortcut needs an Apple device and account, so it is the owner's to publish |
-| Android share sheet | Not built | See below |
+| Share sheet (Android, Windows, ChromeOS; installed app) | Built 2026-11-30, not tested on a device | See below |
 | Browser extension | EX-9 | |
 
 ### Apple Shortcut (not tested on a device)
@@ -36,9 +36,9 @@ In the Shortcuts app, make a new Shortcut:
 
 Sharing a page to this Shortcut opens LearningApp's form with the link filled in. The name is left for the learner to type.
 
-### Why the Android share sheet is not built yet
+### The share sheet
 
-A web app joins the Android share sheet through `share_target` in `web/manifest.json`. With the simple GET form, the browser puts the shared link in the query string of the request, which the hosting server receives and may log. That breaks the rule above. Keeping the link off the server needs a POST share that the service worker intercepts and turns into the fragment route, and that has to be tested on an Android device with the app installed. It is left as its own change.
+A web app joins the Android share sheet through `share_target` in `web/manifest.json`. With the simple GET form, the browser puts the shared link in the query string of the request, which the hosting server receives and may log. That breaks the rule above. So the manifest declares a POST share to `/share/`, and `web/share_sw.js`, a worker registered for that path only, answers it on the device with a redirect to the fragment route. It controls no page, caches nothing and passes on only an https link (which the form cleans again). The worker has its own tests (`test/web/share_sw_test.js`, in CI) and was checked on a preview channel under the production headers by posting a form to `/share/`: it landed on the form with the name and cleaned link, and no request for `/share/` left the browser. It has not been tested from a real share sheet on an Android device. The worker is registered on the app's first load; a share that arrives before that goes to the hosting server as a POST, which ignores the body.
 
 ## Switched off
 
