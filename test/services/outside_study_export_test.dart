@@ -99,6 +99,8 @@ void main() {
             targetCurriculumNodesProvider.overrideWith((ref, id) async => const <CurriculumNode>[]),
             objectiveReadinessProvider.overrideWith((ref, id) async => null),
             targetCoverageProvider.overrideWith((ref, slug) async => CoverageSummary([])),
+            // The copy looks up each goal's name; a goal it can't read is left as its id.
+            targetDetailProvider.overrideWith((ref, id) async => null),
             outsideStudyDownloaderProvider.overrideWithValue(({required filename, required json}) {
               if (!supported) return false;
               saved.add((filename: filename, json: json));
