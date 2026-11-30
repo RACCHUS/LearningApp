@@ -57,6 +57,8 @@ abstract final class SiteFeatureKeys {
       'content.companion_extension';
   static const String contentResourceRecommendations =
       'content.resource_recommendations';
+  static const String contentResourceNominations =
+      'content.resource_nominations';
 
   static const Set<String> all = {
     telFast,
@@ -104,5 +106,6 @@ abstract final class SiteFeatureKeys {
     contentCompanionEmbeds,
     contentCompanionExtension,
     contentResourceRecommendations,
+    contentResourceNominations,
   };
 }

@@ -14,6 +14,7 @@ import 'package:learning_pwa/screens/companion/companion_screen.dart';
 import 'package:learning_pwa/screens/companion/goal_gaps_screen.dart';
 import 'package:learning_pwa/screens/companion/resource_outline_screen.dart';
 import 'package:learning_pwa/widgets/companion/learner_resources_card.dart';
+import 'package:learning_pwa/widgets/companion/suggest_for_catalog.dart';
 
 /// One outside resource beside its goal (companion plan v1.0, EX-1): the
 /// learner ticks which objectives it covers and marks parts studied. A
@@ -277,6 +278,7 @@ class LearnerResourceScreen extends ConsumerWidget {
               ),
             ),
           ],
+          SuggestForCatalog(resource: resource),
         ],
       ),
     );

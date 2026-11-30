@@ -39,12 +39,25 @@ Guests are never counted: their outside resources stay on the device.
 - Any count resting on fewer than 5 accounts is withheld (`small_cohort_suppressed`), with every rate built on it.
 - A figure is also withheld when showing it would let a withheld one be worked out by subtraction. A share is shown only when the group left over is empty or at least 5. The mapping breakdown is shown only when every rung is empty or holds at least 5 learners. The same rule applies to checked against not checked.
 
+## Gap offers opened and return after a break (added 2026-11-30)
+
+Migration `20261130010000` adds two groups. Both cover opted-in learners with an outside resource on the goal, and both use product events the ingestion already accepted, so no event type was added.
+
+| Group | What it counts | From |
+|---|---|---|
+| `gap_offers_opened` | Learners who tapped "Open the LearningApp lesson" for an objective nothing of theirs covers; the (learner, objective) pairs; and, of the pairs LearningApp can check, how many were followed by one of its own checks within 7 days | `resource_opened` with `source_tier` `companion_gap`, `resource_type` `objective` and the objective's public id. Sent by `lib/screens/companion/goal_gaps_screen.dart` |
+| `return_after_break` | Learners whose last session is 7 or more days ago (still away), and learners who are active now and came back from such a silence | `app_session_started`, which the app records once per run |
+
+- The event carries the objective's public id and nothing about what the learner studies outside.
+- The gap group gives counts but no share of learners: with a share, the number of learners with a resource could be worked out even where the report withholds it.
+- Return after a break is shown only if the learners with no break, who can be worked out by subtraction, number none or at least 5.
+- Only sessions inside the product-event retention period can be seen, so a break longer than that period looks like a first visit.
+
 ## Not measured
 
 | Measure in the plan | Why not |
 |---|---|
-| Gap offers opened, and whether the objective later reaches "strong" | Needs a product event that is not collected |
-| Return after a break | Needs a session definition and events that are not collected |
+| Whether an objective opened from a gap later reaches "strong" | Readiness is not recomputed per learner in this report. It counts a LearningApp check within 7 days instead (see below) |
 | Readiness with and without outside resources | Not defined yet; if added it stays descriptive, side by side, with no causal claim |
 | Dead links | LearningApp never fetches a learner's link, so there is nothing to count. Catalog links have their own weekly check |
 

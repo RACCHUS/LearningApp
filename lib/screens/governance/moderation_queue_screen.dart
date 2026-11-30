@@ -633,6 +633,12 @@ class _ModerationQueueScreenState extends State<ModerationQueueScreen> {
               onPressed: () => context.push('/moderation/check-disputes'),
             ),
             IconButton(
+              key: const Key('open_resource_suggestion_review'),
+              icon: const Icon(Icons.outbox_outlined),
+              tooltip: 'Suggested outside resources',
+              onPressed: () => context.push('/moderation/resource-suggestions'),
+            ),
+            IconButton(
               icon: const Icon(Icons.analytics_outlined),
               tooltip: 'Evaluate Item Analytics',
               onPressed: _runItemAnalytics,

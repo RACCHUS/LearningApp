@@ -12,6 +12,7 @@ import 'package:learning_pwa/services/companion/floating_companion.dart';
 import 'package:learning_pwa/screens/companion/resource_outline_screen.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/models/companion/video_embed.dart';
+import 'package:learning_pwa/widgets/companion/companion_part_reminder.dart';
 import 'package:learning_pwa/widgets/companion/companion_player.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 
@@ -392,6 +393,11 @@ class CompanionScreen extends ConsumerWidget {
                               'Play this part here, from ${VideoEmbed.clock(s.startSeconds!)} (loads YouTube)',
                             ),
                           ),
+                        // For the part the learner is on, when they gave it
+                        // a length: a reminder that still arrives after
+                        // LearningApp is closed.
+                        if (i == next && s.minutes != null)
+                          CompanionPartReminder(minutes: s.minutes!),
                         const SizedBox(height: DesignTokens.space2),
                         if (s.studied)
                           TextButton(
