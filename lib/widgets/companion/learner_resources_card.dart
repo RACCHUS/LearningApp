@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/companion/learner_resource.dart';
 import 'package:learning_pwa/models/learning_support/external_companion.dart';
 import 'package:learning_pwa/providers/learner_resource_provider.dart';
+import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/screens/companion/add_resource_screen.dart';
 import 'package:learning_pwa/screens/companion/companion_screen.dart';
 import 'package:learning_pwa/screens/companion/goal_gaps_screen.dart';
 import 'package:learning_pwa/screens/companion/learner_resource_screen.dart';
 import 'package:learning_pwa/services/companion/learner_resource_store.dart';
+import 'package:learning_pwa/services/companion/outside_study_export.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 
 /// "Studying somewhere else?" on a goal (companion plan v1.0, EX-1): the
@@ -161,10 +163,59 @@ class LearnerResourcesCard extends ConsumerWidget {
                   icon: const Icon(Icons.bookmark_add_outlined, size: 18),
                   label: const Text('Add from another page with one tap'),
                 ),
+              if ((resources.valueOrNull ?? const []).isNotEmpty)
+                TextButton.icon(
+                  key: const Key('learner_resources_export'),
+                  onPressed: () => downloadOutsideStudyCopy(context, ref),
+                  icon: const Icon(Icons.download_outlined, size: 18),
+                  label: const Text('Download a copy of what you added'),
+                ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Saves the learner's own copy of every outside resource they have, in
+/// every goal, as a JSON file. Signed in, that is the account's rows plus
+/// anything still waiting on this device; as a guest, the device's.
+Future<void> downloadOutsideStudyCopy(BuildContext context, WidgetRef ref) async {
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    final store = ref.read(learnerResourceStoreProvider);
+    final local = ref.read(localLearnerResourceStoreProvider);
+    final resources = [
+      ...await store.listAll(),
+      if (!identical(store, local) && ref.read(learnerResourcesUseAccountProvider)) ...await local.listAll(),
+    ];
+    // Goal names make the file readable on its own; a goal that can't be
+    // read is left as its id.
+    final goalTitles = <String, String>{};
+    for (final id in {for (final r in resources) r.targetId}) {
+      try {
+        final goal = await ref.read(targetDetailProvider(id).future);
+        if (goal != null) goalTitles[id] = goal.title;
+      } catch (_) {}
+    }
+    final now = DateTime.now();
+    final saved = ref.read(outsideStudyDownloaderProvider)(
+      filename: OutsideStudyExport.filenameAt(now),
+      json: OutsideStudyExport.json(resources, at: now, goalTitles: goalTitles),
+    );
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          saved
+              ? 'Your browser is saving a copy (${resources.length} in all your goals).'
+              : 'Downloading a file only works in a web browser.',
+        ),
+      ),
+    );
+  } catch (_) {
+    messenger.showSnackBar(
+      const SnackBar(content: Text("Couldn't make the copy. Check your connection and try again.")),
     );
   }
 }
