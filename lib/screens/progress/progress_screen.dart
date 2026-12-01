@@ -354,7 +354,8 @@ class _CurrentContextSection extends ConsumerWidget {
           ],
         ),
         content: Text(
-          'This will reset your progress in "${activeContext.label}" back to the beginning.\n\nA safety snapshot will be created so you can revert this reset within 30 days.',
+          'This clears lesson completion and study time for "${activeContext.label}" and starts it again from the beginning.\n\n'
+          'Your graded answers, review schedule and readiness are kept. You can revert this reset in Reset Center for 30 days.',
         ),
         actions: [
           TextButton(
@@ -370,17 +371,15 @@ class _CurrentContextSection extends ConsumerWidget {
       ),
     ).then((confirmed) async {
       if (confirmed == true) {
-        await ref
+        final id = await ref
             .read(resetProvider.notifier)
             .resetLearningTarget(activeContext.rootId);
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'Goal reset! You can revert anytime within 30 days in Reset Center.',
-              ),
-            ),
-          );
+          final message = id != null
+              ? 'Goal reset! You can revert within 30 days in Reset Center.'
+              : 'Reset failed: ${ref.read(resetProvider).error ?? 'unknown error'}';
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(message)));
         }
       }
     });

@@ -43,7 +43,9 @@ class ResetCenterScreen extends ConsumerWidget {
                           ),
                         ),
                         Text(
-                          'Resets mark your progress as unverified. You have 30 days to revert a reset.',
+                          'A reset clears lesson completion, study time and course progress for what you choose. '
+                          'Your graded answers, review schedule and readiness are kept. '
+                          'You can revert a reset for 30 days, newest first.',
                           style: TextStyle(
                             fontSize: 13,
                             color: colorScheme.onSurfaceVariant,
@@ -69,7 +71,7 @@ class ResetCenterScreen extends ConsumerWidget {
             icon: Icons.psychology,
             title: 'Reset a Skill',
             description:
-                'Reset all assessment scores for a specific skill back to level 1.',
+                'Set aside your attempts for one skill so its level starts again.',
             onTap: () => _showResetSkillDialog(context, ref),
           ),
           const SizedBox(height: 8),
@@ -78,7 +80,7 @@ class ResetCenterScreen extends ConsumerWidget {
             icon: Icons.school,
             title: 'Reset a Course',
             description:
-                'Reset all progress for a specific course, including lessons and assessments.',
+                'Clear lesson completion and study time for one course.',
             onTap: () => _showResetCourseDialog(context, ref),
           ),
           const SizedBox(height: 8),
@@ -87,7 +89,7 @@ class ResetCenterScreen extends ConsumerWidget {
             icon: Icons.work,
             title: 'Reset a Career Path',
             description:
-                'Reset all progress for an entire career path, including all courses within it.',
+                'Clear lesson progress for every course in a career path.',
             onTap: () => _showResetCareerPathDialog(context, ref),
           ),
           const SizedBox(height: 8),
@@ -96,7 +98,7 @@ class ResetCenterScreen extends ConsumerWidget {
             icon: Icons.track_changes,
             title: 'Reset a Learning Goal',
             description:
-                'Reset all progress for a specific learning goal, career, or certification.',
+                'Clear lesson progress for one goal and start it from the beginning.',
             onTap: () => _showResetTargetDialog(context, ref),
           ),
           const SizedBox(height: 8),
@@ -105,7 +107,7 @@ class ResetCenterScreen extends ConsumerWidget {
             icon: Icons.restart_alt,
             title: 'Reset All Progress',
             description:
-                'Start fresh! Reset all your skills, courses, and career paths.',
+                'Start fresh: every lesson, course, skill and career path.',
             color: semantic.danger,
             onTap: () => _showResetAllDialog(context, ref),
           ),
@@ -185,16 +187,13 @@ class ResetCenterScreen extends ConsumerWidget {
     final confirmed = await _showResetConfirmation(
       context,
       title: 'Reset Skill',
-      message: 'All assessment attempts for this skill will be marked as unverified and your level will be reset to 0.',
+      message: 'Your attempts for this skill are set aside and your level goes back to the start. Revert brings them back.',
     );
 
     if (confirmed == true) {
-      await ref.read(resetProvider.notifier).resetSkill(skillId);
+      final id = await ref.read(resetProvider.notifier).resetSkill(skillId);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Skill reset! You can revert within 30 days.')),
-        );
-        ref.invalidate(availableRevertsProvider);
+        _reportReset(context, ref, id, 'Skill reset! You can revert within 30 days.');
       }
     }
   }
@@ -206,16 +205,13 @@ class ResetCenterScreen extends ConsumerWidget {
     final confirmed = await _showResetConfirmation(
       context,
       title: 'Reset Course',
-      message: 'All progress for this course will be reset, including lessons and study time.',
+      message: "Lesson completion and study time for this course's lessons will be cleared.",
     );
 
     if (confirmed == true) {
-      await ref.read(resetProvider.notifier).resetCourse(courseId);
+      final id = await ref.read(resetProvider.notifier).resetCourse(courseId);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Course reset! You can revert within 30 days.')),
-        );
-        ref.invalidate(availableRevertsProvider);
+        _reportReset(context, ref, id, 'Course reset! You can revert within 30 days.');
       }
     }
   }
@@ -227,16 +223,13 @@ class ResetCenterScreen extends ConsumerWidget {
     final confirmed = await _showResetConfirmation(
       context,
       title: 'Reset Career Path',
-      message: 'All progress for this career path and its courses will be reset.',
+      message: 'Lesson completion and study time for every course in this path will be cleared.',
     );
 
     if (confirmed == true) {
-      await ref.read(resetProvider.notifier).resetCareerPath(pathId);
+      final id = await ref.read(resetProvider.notifier).resetCareerPath(pathId);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Career path reset! You can revert within 30 days.')),
-        );
-        ref.invalidate(availableRevertsProvider);
+        _reportReset(context, ref, id, 'Career path reset! You can revert within 30 days.');
       }
     }
   }
@@ -250,21 +243,35 @@ class ResetCenterScreen extends ConsumerWidget {
       context,
       title: 'Reset Learning Goal',
       message:
-          'All progress for this learning goal and its mapped lessons will be reset back to the beginning.',
+          "Lesson completion and study time for this goal's lessons will be cleared, and the goal starts again from the beginning.",
     );
 
     if (confirmed == true) {
-      await ref.read(resetProvider.notifier).resetLearningTarget(targetId);
+      final id =
+          await ref.read(resetProvider.notifier).resetLearningTarget(targetId);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content:
-                Text('Learning goal reset! You can revert within 30 days.'),
-          ),
+        _reportReset(
+          context,
+          ref,
+          id,
+          'Learning goal reset! You can revert within 30 days.',
         );
-        ref.invalidate(availableRevertsProvider);
       }
     }
+  }
+
+  void _reportReset(
+    BuildContext context,
+    WidgetRef ref,
+    String? resetId,
+    String success,
+  ) {
+    final message = resetId != null
+        ? success
+        : 'Reset failed: ${ref.read(resetProvider).error ?? 'unknown error'}';
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+    ref.invalidate(availableRevertsProvider);
   }
 
   Future<bool?> _showResetConfirmation(
@@ -349,9 +356,10 @@ class ResetCenterScreen extends ConsumerWidget {
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            const Text('• All skill levels and assessment scores'),
-            const Text('• All course progress'),
-            const Text('• All career path progress'),
+            const Text('• Lesson completion and study time'),
+            const Text('• Course and career path progress'),
+            const Text('• Skill levels (your attempts are set aside)'),
+            const Text('Graded answers, review schedule and readiness are kept.'),
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(12),
@@ -392,12 +400,9 @@ class ResetCenterScreen extends ConsumerWidget {
     );
 
     if (confirmed == true) {
-      await ref.read(resetProvider.notifier).resetAll();
+      final id = await ref.read(resetProvider.notifier).resetAll();
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('All progress reset! You can revert within 30 days.')),
-        );
-        ref.invalidate(availableRevertsProvider);
+        _reportReset(context, ref, id, 'All progress reset! You can revert within 30 days.');
       }
     }
   }
@@ -596,83 +601,37 @@ class _RevertCard extends ConsumerWidget {
   }
 
   Future<void> _showRevertOptions(BuildContext context, WidgetRef ref) async {
-    final scope = await showDialog<RevertScope>(
+    // One revert restores everything the reset changed (ANA-011).
+    final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Choose Revert Scope'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.undo),
-              title: const Text('Revert Single Attempt'),
-              subtitle: const Text('Only revert the last assessment attempt'),
-              onTap: () => Navigator.of(context).pop(RevertScope.singleAttempt),
-            ),
-            ListTile(
-              leading: const Icon(Icons.replay),
-              title: const Text('Revert All Attempts'),
-              subtitle: const Text('Revert all attempts since the reset'),
-              onTap: () => Navigator.of(context).pop(RevertScope.allAttempts),
-            ),
-            ListTile(
-              leading: const Icon(Icons.restore),
-              title: const Text('Full Revert'),
-              subtitle: const Text('Restore everything to before the reset'),
-              onTap: () => Navigator.of(context).pop(RevertScope.full),
-            ),
-          ],
+        title: const Text('Revert this reset?'),
+        content: const Text(
+          'This restores what the reset cleared. Anything you studied since '
+          'the reset is kept. Newer resets must be reverted first.',
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => Navigator.of(context).pop(false),
             child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Revert'),
           ),
         ],
       ),
     );
+    if (confirmed != true || !context.mounted) return;
 
-    if (scope != null && context.mounted) {
-      final confirmed = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Confirm Revert'),
-          content: Text(
-            'Are you sure you want to revert? This will restore your previous ${_getScopeDescription(scope)}.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Revert'),
-            ),
-          ],
-        ),
-      );
-
-      if (confirmed == true) {
-        await ref.read(revertProvider.notifier).revertFromSnapshot(snapshot.id, scope: scope);
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Successfully reverted!')),
-          );
-          ref.invalidate(availableRevertsProvider);
-        }
-      }
-    }
-  }
-
-  String _getScopeDescription(RevertScope scope) {
-    switch (scope) {
-      case RevertScope.singleAttempt:
-        return 'attempt';
-      case RevertScope.allAttempts:
-        return 'attempts';
-      case RevertScope.full:
-        return 'progress';
-    }
+    final ok =
+        await ref.read(revertProvider.notifier).revertFromSnapshot(snapshot.id);
+    if (!context.mounted) return;
+    final message = ok
+        ? 'Reverted.'
+        : 'Revert failed: ${ref.read(revertProvider).error ?? 'unknown error'}';
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+    ref.invalidate(availableRevertsProvider);
   }
 }
