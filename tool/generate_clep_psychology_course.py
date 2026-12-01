@@ -108,7 +108,7 @@ def build_manifest() -> dict:
                 "retrieved_at": "2026-11-20T00:00:00Z",
                 "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
                 "license_name": "CC BY 4.0",
-                "rights_note": "Senior Contributing Authors: Rose M. Spielman (Content Lead), Kathryn Dumper, William Jenkins, Arlene Lacombe, Marilyn Lovett, Marion Perlmutter (OpenStax, Rice University; from the 1st-edition preface). Instructional reference for concepts and section alignment. Re-pointed from Psychology 2e (CC BY-NC-SA 4.0) to the 1st edition by owner decision D-5 on 2026-11-24. Section citations keep their numbers; each cited 1e section was checked against its lesson topic. The lessons are written independently, not adapted from either edition (verbatim-overlap audit 2026-11-25 against 1e and 2e: 0.06% of 8-word shingles, standard terms only; nothing taken from 2e).",
+                "rights_note": "Senior Contributing Authors: Rose M. Spielman (Content Lead), Kathryn Dumper, William Jenkins, Arlene Lacombe, Marilyn Lovett, Marion Perlmutter (OpenStax, Rice University; from the 1st-edition preface). Instructional reference for concepts and section alignment. Re-pointed from Psychology 2e (CC BY-NC-SA 4.0) to the 1st edition by owner decision D-5 on 2026-11-24. Section citations were re-checked against the 1e table of contents and section text on 2026-12-01 (62 corrections; data/source_tocs/openstax-psychology-1e.json, tool/tests/test_clep_psychology_citations.py). The lessons are written independently, not adapted from either edition (verbatim-overlap audit 2026-11-25 against 1e and 2e: 0.06% of 8-word shingles, standard terms only; nothing taken from 2e).",
                 "metadata": {
                     "use": "reference",
                     "use_evidence": "data/rights_audits/2026-11-25_clep_openstax.json",
@@ -125,7 +125,9 @@ def build_manifest() -> dict:
             # 2026-R2 (2026-12-01): adds 150 AI-reviewed held-out checks
             # (content/held_out/clep_introductory_psychology.yaml). Held-out
             # checks attach per version, so publish them together.
-            "version_code": "2026-R2",
+            # 2026-R3 (2026-12-01): 62 OpenStax 1e section citations corrected;
+            # lesson text and items unchanged.
+            "version_code": "2026-R3",
             "version_title": "CLEP Introductory Psychology (2026 Official Blueprint Edition)",
             "version_description": "Authoritative, psychometrically grounded curriculum covering all 13 official College Board domains for the CLEP Introductory Psychology examination. Grounded in College Board blueprints and OpenStax Psychology 1e open educational resources.",
         },

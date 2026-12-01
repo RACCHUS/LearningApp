@@ -30,7 +30,7 @@ DOMAIN_09 = {
                     "name": "Humanistic Self-Concept and Unconditional Regard",
                     "short_definition": "Person-centered perspective emphasizing free will, actual vs. ideal self-concept congruence, and unconditional positive regard.",
                     "description": "Carl Rogers established that therapeutic growth requires genuineness, empathy, and unconditional positive regard to resolve self-concept incongruence.",
-                    "citation": "OpenStax Psychology 1e, Section 11.4",
+                    "citation": "OpenStax Psychology 1e, Section 11.5",
                     "prerequisites": ["psyc-freudian-psychodynamics"],
                 },
             ],
@@ -44,7 +44,7 @@ DOMAIN_09 = {
                         "psyc-freudian-psychodynamics",
                         "psyc-humanistic-personality",
                     ],
-                    "citation": "OpenStax Psychology 1e, Section 11.2 & 11.4",
+                    "citation": "OpenStax Psychology 1e, Section 11.2, 11.3, & 11.5",
                     "blocks": [
                         {
                             "sort_order": 1,
@@ -184,7 +184,7 @@ DOMAIN_09 = {
                             "explanation": "Carl Rogers maintained that people flourish when provided with unconditional positive regard—an attitude of total acceptance and valuing of a person regardless of their specific failures or flaws.",
                             "difficulty": "beginner",
                             "cognitive_level": "recall",
-                            "citation": "OpenStax Psychology 1e, Section 11.4",
+                            "citation": "OpenStax Psychology 1e, Section 11.5",
                             "concept_slugs": ["psyc-humanistic-personality"],
                         },
                         {
@@ -202,7 +202,7 @@ DOMAIN_09 = {
                             "explanation": "Carl Jung proposed the collective unconscious, which he described as an inherited layer of the unconscious mind containing archetypes (universal images such as the shadow, the hero, and the persona) shared across human cultures. It is an influential idea but difficult to test and has little empirical support.",
                             "difficulty": "intermediate",
                             "cognitive_level": "recall",
-                            "citation": "OpenStax Psychology 1e, Section 11.2",
+                            "citation": "OpenStax Psychology 1e, Section 11.3",
                             "concept_slugs": ["psyc-freudian-psychodynamics"],
                         },
                     ],
@@ -241,7 +241,7 @@ DOMAIN_09 = {
                     "name": "Reciprocal Determinism, Locus of Control, and Personality Testing",
                     "short_definition": "Interaction of cognition, environment, and behavior (Bandura, Rotter) alongside projective tests (Rorschach, TAT) and objective inventories (MMPI-2).",
                     "description": "Reciprocal determinism and locus of control evaluate behavioral agency; personality measurement contrasts subjective projective tests with empirical inventories.",
-                    "citation": "OpenStax Psychology 1e, Section 11.8 & 11.9",
+                    "citation": "OpenStax Psychology 1e, Section 11.4 & 11.9",
                     "prerequisites": ["psyc-big-five-traits"],
                 },
             ],
@@ -255,7 +255,7 @@ DOMAIN_09 = {
                         "psyc-big-five-traits",
                         "psyc-social-cognitive-assessment",
                     ],
-                    "citation": "OpenStax Psychology 1e, Section 11.7, 11.8, & 11.9",
+                    "citation": "OpenStax Psychology 1e, Section 11.4, 11.7, & 11.9",
                     "blocks": [
                         {
                             "sort_order": 1,
@@ -372,7 +372,7 @@ DOMAIN_09 = {
                             "explanation": "Reciprocal determinism describes the bidirectional, interacting influences between personal cognitive factors (beliefs, expectations), behavior, and environmental influences, each constantly shaping the other two.",
                             "difficulty": "intermediate",
                             "cognitive_level": "comprehension",
-                            "citation": "OpenStax Psychology 1e, Section 11.8",
+                            "citation": "OpenStax Psychology 1e, Section 11.4",
                             "concept_slugs": ["psyc-social-cognitive-assessment"],
                         },
                         {
@@ -390,7 +390,7 @@ DOMAIN_09 = {
                             "explanation": "An internal locus of control is the perception that one controls their own fate and that life outcomes are determined by personal effort, decisions, and capabilities rather than chance or powerful external forces.",
                             "difficulty": "beginner",
                             "cognitive_level": "application",
-                            "citation": "OpenStax Psychology 1e, Section 11.8",
+                            "citation": "OpenStax Psychology 1e, Section 11.4",
                             "concept_slugs": ["psyc-social-cognitive-assessment"],
                         },
                         {

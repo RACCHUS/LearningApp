@@ -338,6 +338,10 @@ jobs:
           "$CI_TEST_PYTHON" tool/verify_held_out_items.py
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_verify_held_out_items.py' -v
 
+      - name: CLEP Psychology cites real OpenStax 1e sections
+        run: |
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_clep_psychology_citations.py' -v
+
       - name: Validate demand research and source discovery files (plan v1.2 §4-§5)
         run: |
           "$CI_TEST_PYTHON" tool/verify_research.py

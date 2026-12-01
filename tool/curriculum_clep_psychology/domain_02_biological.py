@@ -241,7 +241,7 @@ DOMAIN_02 = {
                     "name": "Hemispheric Lateralization and Autonomic Nervous System",
                     "short_definition": "Division of labor between cerebral hemispheres connected by the corpus callosum, alongside sympathetic/parasympathetic autonomic control.",
                     "description": "Split-brain experiments reveal left-hemisphere specialization for verbal speech and right-hemisphere specialization for visuospatial processing.",
-                    "citation": "OpenStax Psychology 1e, Section 3.4",
+                    "citation": "OpenStax Psychology 1e, Section 3.3 & 3.4",
                     "prerequisites": ["psyc-brain-structures"],
                 },
             ],
@@ -255,7 +255,7 @@ DOMAIN_02 = {
                         "psyc-brain-structures",
                         "psyc-hemispheric-specialization",
                     ],
-                    "citation": "OpenStax Psychology 1e, Section 3.4: The Brain and Spinal Cord",
+                    "citation": "OpenStax Psychology 1e, Section 3.3 & 3.4",
                     "blocks": [
                         {
                             "sort_order": 1,
@@ -429,7 +429,7 @@ DOMAIN_02 = {
                             "explanation": "The sympathetic division of the autonomic nervous system mobilizes physiological resources during emergency or stress situations (the 'fight-or-flight' response), elevating heart rate, dilating bronchioles, dilating pupils, and inhibiting gastrointestinal motility.",
                             "difficulty": "beginner",
                             "cognitive_level": "comprehension",
-                            "citation": "OpenStax Psychology 1e, Section 3.4",
+                            "citation": "OpenStax Psychology 1e, Section 3.3",
                             "concept_slugs": ["psyc-hemispheric-specialization"],
                         },
                     ],

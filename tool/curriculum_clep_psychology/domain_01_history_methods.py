@@ -38,7 +38,7 @@ DOMAIN_01 = {
                     "name": "Contemporary Psychological Perspectives",
                     "short_definition": "Modern frameworks including biological, cognitive, behavioral, psychodynamic, humanistic, social-cultural, and evolutionary approaches to understanding behavior.",
                     "description": "Contemporary psychology utilizes multiple complementary levels of analysis (the biopsychosocial model) rather than a single unifying school of thought.",
-                    "citation": "OpenStax Psychology 1e, Section 1.2",
+                    "citation": "OpenStax Psychology 1e, Section 1.3",
                     "prerequisites": ["psyc-functionalism"],
                 },
             ],
@@ -53,7 +53,7 @@ DOMAIN_01 = {
                         "psyc-functionalism",
                         "psyc-contemporary-perspectives",
                     ],
-                    "citation": "OpenStax Psychology 1e, Section 1.2: History of Psychology",
+                    "citation": "OpenStax Psychology 1e, Section 1.2 & 1.3",
                     "blocks": [
                         {
                             "sort_order": 1,
@@ -229,7 +229,7 @@ DOMAIN_01 = {
                             "explanation": "Evolutionary psychology applies Darwinian principles of natural selection, asserting that behavioral patterns such as aggression or mate preferences evolved because they conferred survival and reproductive advantages in ancestral environments.",
                             "difficulty": "intermediate",
                             "cognitive_level": "comprehension",
-                            "citation": "OpenStax Psychology 1e, Section 1.2",
+                            "citation": "OpenStax Psychology 1e, Section 1.3",
                             "concept_slugs": ["psyc-contemporary-perspectives"],
                         },
                     ],

@@ -23,14 +23,14 @@ DOMAIN_04 = {
                     "name": "Circadian Rhythms and Sleep Architecture",
                     "short_definition": "Endogenous 24-hour biological cycles governed by the suprachiasmatic nucleus regulating sleep-wake cycles and melatonin secretion.",
                     "description": "The suprachiasmatic nucleus (SCN) in the hypothalamus directs the pineal gland to release melatonin during darkness and suppress it in light.",
-                    "citation": "OpenStax Psychology 1e, Section 4.2",
+                    "citation": "OpenStax Psychology 1e, Section 4.1 & 4.2",
                 },
                 {
                     "slug": "psyc-sleep-stages",
                     "name": "NREM and REM Sleep Cycles",
                     "short_definition": "Sequential 90-minute sleep cycles alternating between non-REM stages (characterized by sleep spindles and delta waves) and REM paradoxical sleep.",
                     "description": "Sleep transitions through NREM-1 (theta), NREM-2 (spindles/K-complexes), NREM-3 (slow-wave delta), and REM (rapid eye movement, motor atonia, dreaming).",
-                    "citation": "OpenStax Psychology 1e, Section 4.2",
+                    "citation": "OpenStax Psychology 1e, Section 4.3",
                     "prerequisites": ["psyc-circadian-rhythms"],
                 },
             ],
@@ -44,7 +44,7 @@ DOMAIN_04 = {
                         "psyc-circadian-rhythms",
                         "psyc-sleep-stages",
                     ],
-                    "citation": "OpenStax Psychology 1e, Section 4.2: Sleep and Why We Sleep",
+                    "citation": "OpenStax Psychology 1e, Section 4.1, 4.2, & 4.3",
                     "blocks": [
                         {
                             "sort_order": 1,
@@ -133,7 +133,7 @@ DOMAIN_04 = {
                             "explanation": "The suprachiasmatic nucleus (SCN) in the hypothalamus serves as the primary master circadian clock. In response to retinal light input, the SCN directs the pineal gland to suppress melatonin production in the morning and stimulate melatonin synthesis at night.",
                             "difficulty": "beginner",
                             "cognitive_level": "recall",
-                            "citation": "OpenStax Psychology 1e, Section 4.2",
+                            "citation": "OpenStax Psychology 1e, Section 4.1",
                             "concept_slugs": ["psyc-circadian-rhythms"],
                         },
                         {
@@ -151,7 +151,7 @@ DOMAIN_04 = {
                             "explanation": "REM sleep is called paradoxical because the central nervous system is highly aroused with waking-like beta/theta brainwave activity and rapid eye movements, yet the brainstem actively blocks somatic motor commands, leaving the sleeper in a state of postural muscle paralysis (atonia).",
                             "difficulty": "intermediate",
                             "cognitive_level": "comprehension",
-                            "citation": "OpenStax Psychology 1e, Section 4.2",
+                            "citation": "OpenStax Psychology 1e, Section 4.3",
                             "concept_slugs": ["psyc-sleep-stages"],
                         },
                     ],
@@ -190,7 +190,7 @@ DOMAIN_04 = {
                     "name": "Psychoactive Drugs and Altered Consciousness",
                     "short_definition": "Pharmacological classes of consciousness-altering substances (depressants, stimulants, hallucinogens, opioids) and dependence mechanisms.",
                     "description": "Depressants enhance GABA inhibition; stimulants elevate monoamines; tolerance and withdrawal characterize physical dependence alongside psychological craving.",
-                    "citation": "OpenStax Psychology 1e, Section 4.5",
+                    "citation": "OpenStax Psychology 1e, Section 4.5 & 4.6",
                     "prerequisites": ["psyc-sleep-disorders-dreams"],
                 },
             ],
@@ -204,7 +204,7 @@ DOMAIN_04 = {
                         "psyc-sleep-disorders-dreams",
                         "psyc-psychoactive-drugs",
                     ],
-                    "citation": "OpenStax Psychology 1e, Section 4.3, 4.4, & 4.5",
+                    "citation": "OpenStax Psychology 1e, Section 4.3, 4.4, 4.5, & 4.6",
                     "blocks": [
                         {
                             "sort_order": 1,
