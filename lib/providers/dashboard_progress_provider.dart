@@ -2,24 +2,24 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../models/course_models.dart';
 import '../models/lesson_progress.dart' show isLegacyProgressLessonId;
 import '../services/progress/learner_activity_summary.dart';
 import 'available_lessons_provider.dart';
 import 'lessons_provider.dart';
-import 'next_action_provider.dart' show courseServiceProvider;
 import 'study_set_provider.dart';
 
 /// Aggregated progress for the Progress tab (ANA-002). Every figure comes from
-/// a real source: the canonical `learner_activity_progress` projection,
-/// `course_progress`, and the learner's study sets. Nothing is sampled or
+/// a real source: the canonical `learner_activity_progress` projection, the
+/// course's lessons (`course_lessons`), and the learner's study sets. See
+/// docs/analytics/ANA_004_PROGRESS_SOURCE_INVENTORY.md for the KPI sources. Nothing is sampled or
 /// randomized.
 class DashboardProgress {
   /// Lessons with any recorded activity (the denominator for completion).
   final int totalLessons;
   final int completedLessons;
 
-  /// Courses the learner has started (status in progress or completed).
+  /// Courses with activity in at least one of their lessons; a course is
+  /// complete when every one of its lessons is complete (ANA-004).
   final int totalCourses;
   final int completedCourses;
   final int totalStudySets;
@@ -144,6 +144,77 @@ Future<Map<String, String>> _lessonTitles(Ref ref, List<String> ids) async {
 }
 
 const _recentLimit = 10;
+const _inFilterChunk = 100;
+
+/// Lesson ids of every course that contains a lesson the learner has
+/// activity for: course id -> all of that course's lesson ids.
+///
+/// `course_progress.status` is not used: no client path ever moves it past
+/// `not_started` (ANA-004 finding).
+Future<Map<String, Set<String>>> fetchCourseLessonsFor(
+  SupabaseClient client,
+  LearnerActivitySummary summary,
+) async {
+  final studied = summary.lessons
+      .map((l) => l.contentId)
+      .where(isLegacyProgressLessonId)
+      .toSet()
+      .toList();
+  if (studied.isEmpty) return const {};
+  final courseIds = <String>{};
+  for (var i = 0; i < studied.length; i += _inFilterChunk) {
+    final chunk = studied.sublist(
+      i,
+      (i + _inFilterChunk).clamp(0, studied.length),
+    );
+    final rows = await client
+        .from('course_lessons')
+        .select('course_id')
+        .inFilter('lesson_id', chunk);
+    for (final row in (rows as List).cast<Map<String, dynamic>>()) {
+      courseIds.add(row['course_id'] as String);
+    }
+  }
+  final result = <String, Set<String>>{};
+  final ids = courseIds.toList();
+  for (var i = 0; i < ids.length; i += _inFilterChunk) {
+    final chunk = ids.sublist(i, (i + _inFilterChunk).clamp(0, ids.length));
+    final rows = await client
+        .from('course_lessons')
+        .select('course_id,lesson_id')
+        .inFilter('course_id', chunk);
+    for (final row in (rows as List).cast<Map<String, dynamic>>()) {
+      result
+          .putIfAbsent(row['course_id'] as String, () => <String>{})
+          .add(row['lesson_id'] as String);
+    }
+  }
+  return result;
+}
+
+/// Started = any lesson of the course has activity. Completed = every lesson
+/// of the course is complete (by its latest canonical row, any content kind).
+({int started, int completed}) summarizeCourseCompletion({
+  required Map<String, Set<String>> courseLessons,
+  required List<LessonActivityState> lessons,
+}) {
+  final active = <String>{};
+  final done = <String>{};
+  for (final lesson in lessons) {
+    active.add(lesson.contentId);
+    if (lesson.completed) done.add(lesson.contentId);
+  }
+  var started = 0;
+  var completed = 0;
+  for (final courseLessonIds in courseLessons.values) {
+    if (courseLessonIds.isEmpty || !courseLessonIds.any(active.contains)) {
+      continue;
+    }
+    started++;
+    if (courseLessonIds.every(done.contains)) completed++;
+  }
+  return (started: started, completed: completed);
+}
 
 /// Provider for dashboard progress data
 final dashboardProgressProvider = FutureProvider<DashboardProgress>((
@@ -157,8 +228,8 @@ final dashboardProgressProvider = FutureProvider<DashboardProgress>((
   // Fetched here (not via cached providers) so invalidating this provider
   // after a lesson completes or on Refresh always re-reads the server.
   final rows = await fetchLearnerActivityRows(client, userId);
-  final courses = await ref.read(courseServiceProvider).getAllCourseProgress();
   final summary = summarizeLearnerActivity(rows, nowUtc: DateTime.now());
+  final courseLessons = await fetchCourseLessonsFor(client, summary);
 
   final recentLessons = summary.lessons.take(_recentLimit).toList();
   final titles = recentLessons.isEmpty
@@ -170,7 +241,7 @@ final dashboardProgressProvider = FutureProvider<DashboardProgress>((
 
   return buildDashboardProgress(
     summary: summary,
-    courses: courses,
+    courseLessons: courseLessons,
     studySets: [
       for (final set in studySetState.studySets)
         (id: set.id, title: set.title, updatedAt: set.updatedAt),
@@ -186,18 +257,15 @@ final dashboardProgressProvider = FutureProvider<DashboardProgress>((
 /// Pure assembly of [DashboardProgress] from real sources (unit-tested).
 DashboardProgress buildDashboardProgress({
   required LearnerActivitySummary summary,
-  required List<CourseProgress> courses,
+  required Map<String, Set<String>> courseLessons,
   required List<({String id, String title, DateTime updatedAt})> studySets,
   required int studySetSessions,
   required Map<String, String> lessonTitles,
 }) {
-  final startedCourses = courses
-      .where(
-        (c) =>
-            c.status == CourseProgressStatus.inProgress ||
-            c.status == CourseProgressStatus.completed,
-      )
-      .toList();
+  final courses = summarizeCourseCompletion(
+    courseLessons: courseLessons,
+    lessons: summary.lessons,
+  );
 
   final activities = <RecentActivity>[
     for (final lesson in summary.lessons.take(_recentLimit))
@@ -221,10 +289,8 @@ DashboardProgress buildDashboardProgress({
   return DashboardProgress(
     totalLessons: summary.startedLessons,
     completedLessons: summary.completedLessons,
-    totalCourses: startedCourses.length,
-    completedCourses: startedCourses
-        .where((c) => c.status == CourseProgressStatus.completed)
-        .length,
+    totalCourses: courses.started,
+    completedCourses: courses.completed,
     totalStudySets: studySets.length,
     studySetSessionsCompleted: studySetSessions,
     totalStudySeconds: summary.measuredSeconds,

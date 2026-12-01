@@ -1,28 +1,19 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:learning_pwa/models/course_models.dart';
 import 'package:learning_pwa/providers/dashboard_progress_provider.dart';
 import 'package:learning_pwa/services/progress/learner_activity_summary.dart';
 
-CourseProgress course(String id, CourseProgressStatus status) => CourseProgress(
-  id: 'cp-$id',
-  userId: 'u',
-  courseId: id,
-  lessonProgress: const {},
-  overallProgress: 0,
-  startedAt: DateTime.utc(2026, 11, 1),
-  lastAccessedAt: DateTime.utc(2026, 11, 1),
-  totalTimeSpentMinutes: 0,
-  status: status,
-);
+const legacyA = '11111111-1111-4111-8111-111111111111';
+const legacyB = '22222222-2222-4222-8222-222222222222';
+const legacyC = '33333333-3333-4333-8333-333333333333';
 
 void main() {
   group('ANA-002 dashboard progress from real sources', () {
     test('empty sources show zero counts and unmeasured time', () {
       final p = buildDashboardProgress(
         summary: const LearnerActivitySummary(),
-        courses: const [],
+        courseLessons: const {},
         studySets: const [],
         studySetSessions: 0,
         lessonTitles: const {},
@@ -48,7 +39,7 @@ void main() {
           ),
           LessonActivityState(
             contentKind: 'legacy_lesson',
-            contentId: '11111111-1111-4111-8111-111111111111',
+            contentId: legacyB,
             completed: false,
             lastActivityAt: DateTime.utc(2026, 11, 30, 10),
           ),
@@ -59,12 +50,14 @@ void main() {
       );
       final p = buildDashboardProgress(
         summary: summary,
-        courses: [
-          course('a', CourseProgressStatus.completed),
-          course('b', CourseProgressStatus.inProgress),
-          // Viewing a course lazily creates a not-started row; not "started".
-          course('c', CourseProgressStatus.notStarted),
-        ],
+        courseLessons: {
+          // Every lesson complete -> completed course.
+          'course-done': {'prog_01_variables'},
+          // One studied lesson, one not -> started, not complete.
+          'course-open': {'prog_01_variables', legacyA},
+          // No lesson studied -> not started.
+          'course-untouched': {legacyC},
+        },
         studySets: [
           (
             id: 's1',
@@ -123,13 +116,46 @@ void main() {
       );
       final p = buildDashboardProgress(
         summary: summary,
-        courses: const [],
+        courseLessons: const {},
         studySets: const [],
         studySetSessions: 0,
         lessonTitles: const {},
       );
       expect(p.recentActivities, hasLength(10));
       expect(p.recentActivities.first.id, 'l11');
+    });
+  });
+
+  group('ANA-004 course completion from course lessons', () {
+    test('no course lessons means no started courses', () {
+      final r = summarizeCourseCompletion(
+        courseLessons: const {},
+        lessons: [lesson(legacyA, completed: true)],
+      );
+      expect(r, (started: 0, completed: 0));
+    });
+
+    test('a course is complete only when all its lessons are', () {
+      final r = summarizeCourseCompletion(
+        courseLessons: {
+          'c1': {legacyA, legacyB},
+          'c2': {legacyA},
+          'c3': {legacyC},
+          'empty': <String>{},
+        },
+        lessons: [lesson(legacyA, completed: true), lesson(legacyB)],
+      );
+      expect(r, (started: 2, completed: 1));
+    });
+
+    test('un-completing a lesson re-opens its course', () {
+      final r = summarizeCourseCompletion(
+        courseLessons: {
+          'c1': {legacyA},
+        },
+        lessons: [lesson(legacyA)],
+      );
+      expect(r, (started: 1, completed: 0));
     });
   });
 
@@ -155,3 +181,11 @@ void main() {
     },
   );
 }
+
+LessonActivityState lesson(String id, {bool completed = false}) =>
+    LessonActivityState(
+      contentKind: 'legacy_lesson',
+      contentId: id,
+      completed: completed,
+      lastActivityAt: DateTime.utc(2026, 12, 1),
+    );
