@@ -30,6 +30,7 @@ Each Bridge lists `applies_to_tags`. "Learning help" appears on a lesson only wh
   - Checks must use numbers that do not appear in any worked example.
 - `evidence.human_reviewed` stays `false` until a named person has actually reviewed the Bridge. A passing CI check proves the arithmetic is reproducible. It does not prove the teaching is good.
 - `builds_on` must name Bridges that exist, with no cycles.
+- A wrong option's `misconception_id` must be the value the named mistake produces from the check's inputs. `test/models/bridge_misconception_labels_test.dart` holds one rule per label, so a new label needs a rule there.
 
 ## Companion plans (level 4)
 
