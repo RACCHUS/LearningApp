@@ -60,10 +60,15 @@ select ok(
                  and column_name in ('objective_keys', 'studied_at', 'sections', 'resource_id')),
   'a suggestion has no column for ticks, outline or studied marks, and no link back to the learner''s row');
 
+-- The switch was seeded OFF and later activated (20261130040000), so the
+-- test turns it off itself to prove the refusal.
+update private.site_feature_controls set enabled = false
+ where feature_key = 'content.resource_nominations';
+
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '5e400000-0000-4000-8000-000000000001', true);
 
--- Gate OFF (the seeded default).
+-- Gate OFF.
 select throws_ok(
   $$ select public.nominate_learner_resource('5e400000-0000-4000-8000-0000000c0001') $$,
   '42501', 'feature_disabled', 'suggesting is refused while the switch is off');
