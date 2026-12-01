@@ -50,6 +50,10 @@ The walk-through found seven defects in the signed-in learning loop. All are fix
 
 Also fixed: goals never synced to the server (`scope_mode` written as `coreAndPrerequisites`, the database accepts `core_and_prerequisites`; production had 0 synced contexts), and "Close" on the lesson-complete dialog left a blank page.
 
+## 3a. Production release check (2026-12-01)
+
+After #460 merged: migration `20261130050000` deployed through the guarded path (192/192), CLEP Psychology 2026 (run 46581270086), CLEP College Algebra 2026-R2 with 120 checks (run 46581456439) and Excel PILOT-5 (run 46581684842) published, and the web build of `main` `4bd78ed` promoted to live. As a guest on the live site: CLEP Algebra shows 2026-R2 with its readiness card (checks reviewed by AI), and a lesson opens from "Start" ("Lesson 1 of 20", checked on the preview channel against production data). CLEP Psychology shows "Not enough checks yet" with its 13 weighted domains. Guest coverage from the database: CLEP Algebra `full` (20/20), Excel `full`, Psychology `hidden`. The signed-in loop was not exercised on production, because that would need a real account. It is covered by the local walk-through above.
+
 ## 4. Limitations
 
 - One AI tester on a local stack is a feasibility check, not a learner. It does not measure clarity, motivation or accessibility for real people.
