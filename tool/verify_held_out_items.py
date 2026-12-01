@@ -16,6 +16,11 @@ Checks every file in content/held_out/:
     that manifest;
   * answer-position spread: no single option position keys more than half
     of the single-choice items;
+  * conceptual items (``verify: {conceptual: true, key_rationale: ...}``),
+    for subjects with no oracle such as psychology: single choice, at least
+    three distinct options, no "all/none of the above" options, a written
+    reason the key is the single best answer, no 8-word run of the prompt
+    taken from the lessons, and the key is not usually the longest option;
   * mathematics, with sympy (numbers, logarithms, complex numbers, real
     solution sets and intervals, inverses, even/odd): the keyed numeric
     value or option is right and
@@ -353,12 +358,75 @@ def keyed_value(item: dict) -> sp.Expr | None:
     return None
 
 
+SHINGLE_WORDS = 8  # an 8-word run shared with a lesson is copying, not chance
+MIN_KEY_RATIONALE = 20
+MAX_LONGEST_KEY_SHARE = 0.4
+_COMBINED_OPTION = re.compile(r"^(all|none|both|neither) of (the )?(above|these|them)\b|^(both|neither) [a-d] and [a-d]\b")
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def shingles(text: str, n: int = SHINGLE_WORDS) -> set[tuple[str, ...]]:
+    w = _words(text)
+    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def _all_strings(node) -> list[str]:
+    """Every string inside a lesson (title, blocks, items, options...)."""
+    if isinstance(node, str):
+        return [node]
+    if isinstance(node, dict):
+        return [s for v in node.values() for s in _all_strings(v)]
+    if isinstance(node, list):
+        return [s for v in node for s in _all_strings(v)]
+    return []
+
+
+def check_conceptual(item: dict) -> list[str]:
+    """A single-choice item with no oracle: the structure must allow one best
+    answer, and the author must say why the key is that answer. The
+    independent reviewer judges the content (checklist v1)."""
+    iid = item.get("id", "?")
+    v = item.get("verify") or {}
+    if item.get("interaction_type") != "single_choice":
+        return [f"{iid}: conceptual items must be single_choice"]
+    options = [str(o).strip() for o in (item.get("response_spec") or {}).get("options") or []]
+    idx = (item.get("scoring_spec") or {}).get("correct_index")
+    problems = []
+    if len(options) < 3:
+        problems.append(f"{iid}: a conceptual item needs at least 3 options")
+    if not isinstance(idx, int) or not 0 <= idx < len(options):
+        problems.append(f"{iid}: correct_index out of range")
+    if any(not o for o in options):
+        problems.append(f"{iid}: an option is empty")
+    if len({_norm(o) for o in options}) != len(options):
+        problems.append(f"{iid}: two options are the same")
+    for o in options:
+        if _COMBINED_OPTION.search(o.lower()):
+            problems.append(f"{iid}: option {o!r} combines other options, so there is no single best answer")
+    if len(str(v.get("key_rationale") or "").strip()) < MIN_KEY_RATIONALE:
+        problems.append(f"{iid}: a conceptual item needs a key_rationale (why the key is the single best answer)")
+    return problems
+
+
+def key_is_longest(item: dict) -> bool:
+    options = [str(o) for o in (item.get("response_spec") or {}).get("options") or []]
+    idx = (item.get("scoring_spec") or {}).get("correct_index")
+    if not isinstance(idx, int) or not 0 <= idx < len(options):
+        return False
+    return all(len(options[idx]) > len(o) for i, o in enumerate(options) if i != idx)
+
+
 def check_item(item: dict) -> list[str]:
     iid = item.get("id", "?")
     problems: list[str] = []
     v = item.get("verify")
     if not v:
         return [f"{iid}: missing verify block"]
+    if v.get("conceptual"):
+        return check_conceptual(item)
     kind = item.get("interaction_type")
     if kind == "numeric_entry":
         target = keyed_value(item)
@@ -546,6 +614,11 @@ def check_file(path: Path) -> list[str]:
     objectives = {o["code"]: o for d in manifest["domains"] for o in d["objectives"]}
     seen_prompts = set()
     lesson_math = "\n".join(_lesson_text(lesson) for o in objectives.values() for lesson in o["lessons"])
+    lesson_shingles: set[tuple[str, ...]] = set()
+    for o in objectives.values():
+        for lesson in o["lessons"]:
+            for text in _all_strings(lesson):
+                lesson_shingles |= shingles(text)
     for o in objectives.values():
         for lesson in o["lessons"]:
             for q in lesson.get("assessment_items") or []:
@@ -573,6 +646,7 @@ def check_file(path: Path) -> list[str]:
             problems.append(f"{name}: duplicate id {iid}")
     per_objective = Counter()
     keyed_positions = Counter()
+    conceptual = longest_keys = 0
     for item in items:
         iid = item.get("id", "?")
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(iid)):
@@ -591,6 +665,13 @@ def check_file(path: Path) -> list[str]:
         for seg in math_segments(item.get("prompt", "")):
             if seg in lesson_math:
                 problems.append(f"{name}: {iid} reuses ${seg}$ from the lessons, so it isn't held out")
+        if (item.get("verify") or {}).get("conceptual"):
+            conceptual += 1
+            longest_keys += key_is_longest(item)
+            shared = shingles(item.get("prompt", "")) & lesson_shingles
+            if shared:
+                run = " ".join(sorted(shared)[0])
+                problems.append(f"{name}: {iid} shares the words '{run}' with the lessons, so it isn't held out")
         per_objective[item.get("objective")] += 1
         if item.get("interaction_type") == "single_choice":
             keyed_positions[(item.get("scoring_spec") or {}).get("correct_index")] += 1
@@ -599,6 +680,10 @@ def check_file(path: Path) -> list[str]:
     for code in objectives:
         if per_objective[code] < need:
             problems.append(f"{name}: objective {code} has {per_objective[code]} items, needs {need}")
+    # Test-wise learners pick the longest option; it must not give the key away.
+    if conceptual >= 10 and longest_keys / conceptual > MAX_LONGEST_KEY_SHARE:
+        problems.append(f"{name}: the key is the longest option in {longest_keys} of {conceptual} conceptual items "
+                        f"(at most {MAX_LONGEST_KEY_SHARE:.0%})")
     total_choice = sum(keyed_positions.values())
     if total_choice >= 6:
         pos, count = keyed_positions.most_common(1)[0]

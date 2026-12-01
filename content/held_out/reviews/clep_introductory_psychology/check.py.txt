@@ -1,0 +1,4 @@
+from sympy import Rational, N
+z = Rational(130-100, 15)
+print("z =", z)
+print("distractors: raw diff", 130-100, "| 15/30 =", Rational(15,30), "| 130/15 =", N(Rational(130,15),3))

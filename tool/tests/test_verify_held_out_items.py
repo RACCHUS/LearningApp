@@ -272,3 +272,62 @@ class FileTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+PSY = yaml.safe_load((v.DRAFTS / "clep_introductory_psychology.yaml").read_text(encoding="utf-8"))
+
+
+def psy(iid):
+    return copy.deepcopy(next(i for i in PSY["items"] if i["id"] == iid))
+
+
+class ConceptualModeTests(unittest.TestCase):
+    """Psychology items have no oracle: the verifier checks their structure,
+    their independence from the lessons and that the key isn't given away."""
+
+    check = FileTests.check
+
+    def test_a_conceptual_item_passes(self):
+        self.assertEqual(v.check_item(psy("cleppsy-ho-5-2-a")), [])
+
+    def test_it_needs_a_key_rationale(self):
+        it = psy("cleppsy-ho-5-2-a")
+        it["verify"]["key_rationale"] = "because"
+        self.assertTrue(any("key_rationale" in p for p in v.check_item(it)))
+
+    def test_combined_and_duplicate_options_fail(self):
+        it = psy("cleppsy-ho-5-2-a")
+        it["response_spec"]["options"][(it["scoring_spec"]["correct_index"] + 1) % 4] = "All of the above"
+        self.assertTrue(any("combines other options" in p for p in v.check_item(it)))
+        it = psy("cleppsy-ho-5-2-a")
+        opts = it["response_spec"]["options"]
+        opts[(it["scoring_spec"]["correct_index"] + 1) % 4] = opts[it["scoring_spec"]["correct_index"]].upper()
+        self.assertTrue(any("two options are the same" in p for p in v.check_item(it)))
+
+    def test_it_must_be_single_choice_with_three_options(self):
+        it = psy("cleppsy-ho-5-2-a")
+        it["interaction_type"] = "numeric_entry"
+        self.assertTrue(any("must be single_choice" in p for p in v.check_item(it)))
+        it = psy("cleppsy-ho-5-2-a")
+        k = it["scoring_spec"]["correct_index"]
+        it["response_spec"]["options"] = [it["response_spec"]["options"][k], "Shaping"]
+        it["scoring_spec"]["correct_index"] = 0
+        self.assertTrue(any("at least 3 options" in p for p in v.check_item(it)))
+
+    def test_an_eight_word_run_from_a_lesson_fails(self):
+        manifest = v.published_manifest("", PSY["manifest"])
+        lesson = manifest["domains"][0]["objectives"][0]["lessons"][0]
+        sentence = next(s for s in v._all_strings(lesson) if len(v._words(s)) >= 12)
+        data = copy.deepcopy(PSY)
+        data["items"][0]["prompt"] = "In a new study, " + " ".join(v._words(sentence)[:10]) + "?"
+        self.assertTrue(any("shares the words" in p for p in self.check(data)))
+
+    def test_a_key_that_is_usually_longest_fails(self):
+        data = copy.deepcopy(PSY)
+        for it in data["items"]:
+            k = it["scoring_spec"]["correct_index"]
+            it["response_spec"]["options"][k] += " (this is clearly the most complete answer here)"
+        self.assertTrue(any("longest option" in p for p in self.check(data)))
+
+    def test_the_psychology_file_passes(self):
+        self.assertEqual(self.check(copy.deepcopy(PSY)), [])

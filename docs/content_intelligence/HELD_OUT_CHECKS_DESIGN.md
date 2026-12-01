@@ -59,6 +59,8 @@ For each item, the reviewer works without the author's notes and records pass or
 6. **Held out:** not a copy or near-copy of the lesson's practice or the book's exercises.
 7. **Explanation:** the explanation is correct and would help a learner who chose a wrong option.
 
+For **conceptual items** with no oracle (psychology, 2026-12-01), point 1 means answering each item blind, from a copy with no keys or explanations, saving those answers, and only then checking the key against mainstream sources. The verifier's conceptual mode (`verify: {conceptual: true, key_rationale: ...}`) checks structure, the author's written key rationale, combined options ("all of the above"), 8-word runs copied from the lessons, key-position spread and how often the key is the longest option; the reviewer judges the content.
+
 Approve only when all seven pass. Otherwise mark it `rejected` with the reason, or fix the item, in which case its fingerprint changes and it is reviewed again.
 
 ## What the 60% threshold means for College Algebra

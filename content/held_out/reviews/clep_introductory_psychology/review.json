@@ -1,0 +1,2402 @@
+[
+ {
+  "id": "cleppsy-ho-1-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Structuralism"
+ },
+ {
+  "id": "cleppsy-ho-1-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Functionalism"
+ },
+ {
+  "id": "cleppsy-ho-1-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Perception is organized into wholes that differ from the sum of the sensations"
+ },
+ {
+  "id": "cleppsy-ho-1-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Cognitive"
+ },
+ {
+  "id": "cleppsy-ho-1-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Sociocultural"
+ },
+ {
+  "id": "cleppsy-ho-1-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Private reports of experience could not be checked by other observers"
+ },
+ {
+  "id": "cleppsy-ho-1-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. Non-blocking: strictly the count is the measurement that operationalizes aggression (a dependent-variable measure); \"operational definition\" is the best available option.",
+  "suggested_fix": null,
+  "your_answer": "An operational definition of aggression"
+ },
+ {
+  "id": "cleppsy-ho-1-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Without random assignment, the groups may differ in other ways"
+ },
+ {
+  "id": "cleppsy-ho-1-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The two are related, but another factor may explain both"
+ },
+ {
+  "id": "cleppsy-ho-1-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The institution's review board (IRB)"
+ },
+ {
+  "id": "cleppsy-ho-1-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Random sampling, which supports generalizing to the population"
+ },
+ {
+  "id": "cleppsy-ho-1-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Longitudinal"
+ },
+ {
+  "id": "cleppsy-ho-2-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Dendrites, cell body, axon, terminal buttons"
+ },
+ {
+  "id": "cleppsy-ho-2-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "It fires more often, but each action potential stays the same size"
+ },
+ {
+  "id": "cleppsy-ho-2-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Reuptake"
+ },
+ {
+  "id": "cleppsy-ho-2-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "An acetylcholine antagonist"
+ },
+ {
+  "id": "cleppsy-ho-2-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Endorphins"
+ },
+ {
+  "id": "cleppsy-ho-2-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The impulse jumps between the gaps in the myelin sheath"
+ },
+ {
+  "id": "cleppsy-ho-2-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The cerebellum"
+ },
+ {
+  "id": "cleppsy-ho-2-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Wernicke's area in the left temporal lobe"
+ },
+ {
+  "id": "cleppsy-ho-2-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The parasympathetic division"
+ },
+ {
+  "id": "cleppsy-ho-2-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Say aloud that he is holding a comb"
+ },
+ {
+  "id": "cleppsy-ho-2-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Reduced touch sensation on the opposite side of the body"
+ },
+ {
+  "id": "cleppsy-ho-2-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The amygdala"
+ },
+ {
+  "id": "cleppsy-ho-3-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Transduction"
+ },
+ {
+  "id": "cleppsy-ho-3-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The just noticeable difference is a constant proportion of the starting intensity"
+ },
+ {
+  "id": "cleppsy-ho-3-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Absolute threshold for that tone"
+ },
+ {
+  "id": "cleppsy-ho-3-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "A miss"
+ },
+ {
+  "id": "cleppsy-ho-3-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "More hits and more false alarms"
+ },
+ {
+  "id": "cleppsy-ho-3-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Top-down processing"
+ },
+ {
+  "id": "cleppsy-ho-3-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Where the optic nerve leaves the retina, there are no rods or cones"
+ },
+ {
+  "id": "cleppsy-ho-3-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. Non-blocking: red-green color confusion is also touched by opponent processing, but textbooks credit it to trichromatic/dichromacy; item stays defensible.",
+  "suggested_fix": null,
+  "your_answer": "People do not report seeing a color that is both reddish and greenish"
+ },
+ {
+  "id": "cleppsy-ho-3-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Place theory"
+ },
+ {
+  "id": "cleppsy-ho-3-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Sensorineural hearing loss"
+ },
+ {
+  "id": "cleppsy-ho-3-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Proximity"
+ },
+ {
+  "id": "cleppsy-ho-3-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Retinal disparity"
+ },
+ {
+  "id": "cleppsy-ho-4-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Her internal clock is still set to her home time zone"
+ },
+ {
+  "id": "cleppsy-ho-4-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Bright light, especially blue light, suppresses melatonin release"
+ },
+ {
+  "id": "cleppsy-ho-4-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Stage N3"
+ },
+ {
+  "id": "cleppsy-ho-4-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. Reviewer blind pick was a slip (picked the reversed pattern); on review the key matches standard textbooks.",
+  "suggested_fix": null,
+  "your_answer": "REM periods grow shorter and deep slow-wave sleep becomes longer"
+ },
+ {
+  "id": "cleppsy-ho-4-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Fast, low-amplitude brain waves with near paralysis of major muscles"
+ },
+ {
+  "id": "cleppsy-ho-4-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Less deep slow-wave sleep and more awakenings during the night"
+ },
+ {
+  "id": "cleppsy-ho-4-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Deep slow-wave sleep (stage N3)"
+ },
+ {
+  "id": "cleppsy-ho-4-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Missing the train is the manifest content; the fear is the latent content"
+ },
+ {
+  "id": "cleppsy-ho-4-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The social-cognitive (role) theory of hypnosis"
+ },
+ {
+  "id": "cleppsy-ho-4-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Tolerance"
+ },
+ {
+  "id": "cleppsy-ho-4-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. Non-blocking: recall-level difficulty, easy for an intermediate item.",
+  "suggested_fix": null,
+  "your_answer": "Cocaine"
+ },
+ {
+  "id": "cleppsy-ho-4-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Both depress the central nervous system, so together they can stop breathing"
+ },
+ {
+  "id": "cleppsy-ho-5-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Conditioned response"
+ },
+ {
+  "id": "cleppsy-ho-5-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The neutral stimulus starts about half a second before the unconditioned stimulus"
+ },
+ {
+  "id": "cleppsy-ho-5-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Extinction"
+ },
+ {
+  "id": "cleppsy-ho-5-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Stimulus discrimination"
+ },
+ {
+  "id": "cleppsy-ho-5-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Higher-order conditioning"
+ },
+ {
+  "id": "cleppsy-ho-5-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Evolution has prepared us to learn fears of ancestral dangers easily"
+ },
+ {
+  "id": "cleppsy-ho-5-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Negative punishment"
+ },
+ {
+  "id": "cleppsy-ho-5-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Variable interval"
+ },
+ {
+  "id": "cleppsy-ho-5-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Vicarious reinforcement"
+ },
+ {
+  "id": "cleppsy-ho-5-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Shaping"
+ },
+ {
+  "id": "cleppsy-ho-5-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Learning can occur without reward and appear once there is a reason to use it"
+ },
+ {
+  "id": "cleppsy-ho-5-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "It gains its value from being linked with other reinforcers"
+ },
+ {
+  "id": "cleppsy-ho-6-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Iconic memory briefly holds much more visual information than people can report"
+ },
+ {
+  "id": "cleppsy-ho-6-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Chunking"
+ },
+ {
+  "id": "cleppsy-ho-6-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Deeper, meaning-based processing produces more lasting memories"
+ },
+ {
+  "id": "cleppsy-ho-6-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Retrograde amnesia"
+ },
+ {
+  "id": "cleppsy-ho-6-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Procedural memory"
+ },
+ {
+  "id": "cleppsy-ho-6-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Forgetting is rapid at first and then levels off"
+ },
+ {
+  "id": "cleppsy-ho-6-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "An algorithm"
+ },
+ {
+  "id": "cleppsy-ho-6-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The representativeness heuristic"
+ },
+ {
+  "id": "cleppsy-ho-6-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Confirmation bias"
+ },
+ {
+  "id": "cleppsy-ho-6-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The framing effect"
+ },
+ {
+  "id": "cleppsy-ho-6-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "The child is applying grammar rules too broadly"
+ },
+ {
+  "id": "cleppsy-ho-6-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches mainstream introductory psychology; one defensible best answer, plausible distractors, no close copy of the course's lesson items. ",
+  "suggested_fix": null,
+  "your_answer": "Telegraphic speech"
+ },
+ {
+  "id": "cleppsy-ho-7-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Thirst creates an unpleasant drive that drinking reduces, restoring balance"
+ },
+ {
+  "id": "cleppsy-ho-7-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "The overjustification effect"
+ },
+ {
+  "id": "cleppsy-ho-7-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Ghrelin"
+ },
+ {
+  "id": "cleppsy-ho-7-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Start eating"
+ },
+ {
+  "id": "cleppsy-ho-7-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Set-point theory"
+ },
+ {
+  "id": "cleppsy-ho-7-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Ordering dessert after a full meal because it looks delicious"
+ },
+ {
+  "id": "cleppsy-ho-7-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "The Schachter-Singer two-factor theory"
+ },
+ {
+  "id": "cleppsy-ho-7-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Their different appraisals of what the grade means"
+ },
+ {
+  "id": "cleppsy-ho-7-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Alarm reaction"
+ },
+ {
+  "id": "cleppsy-ho-7-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Long-term stress responses wear down the body's resources, including immunity"
+ },
+ {
+  "id": "cleppsy-ho-7-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Quite different emotions come with very similar bodily arousal"
+ },
+ {
+  "id": "cleppsy-ho-7-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Some basic emotional expressions are universal"
+ },
+ {
+  "id": "cleppsy-ho-8-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Germinal, embryonic, fetal"
+ },
+ {
+  "id": "cleppsy-ho-8-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "The Moro reflex"
+ },
+ {
+  "id": "cleppsy-ho-8-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Egocentrism"
+ },
+ {
+  "id": "cleppsy-ho-8-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Formal operational"
+ },
+ {
+  "id": "cleppsy-ho-8-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Zone of proximal development"
+ },
+ {
+  "id": "cleppsy-ho-8-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Accommodation"
+ },
+ {
+  "id": "cleppsy-ho-8-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Insecure-avoidant"
+ },
+ {
+  "id": "cleppsy-ho-8-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Authoritative"
+ },
+ {
+  "id": "cleppsy-ho-8-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Trust versus mistrust"
+ },
+ {
+  "id": "cleppsy-ho-8-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Generativity versus stagnation"
+ },
+ {
+  "id": "cleppsy-ho-8-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Preconventional"
+ },
+ {
+  "id": "cleppsy-ho-8-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "It was built mainly on boys and undervalued moral reasoning based on care"
+ },
+ {
+  "id": "cleppsy-ho-9-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Projection"
+ },
+ {
+  "id": "cleppsy-ho-9-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Sublimation"
+ },
+ {
+  "id": "cleppsy-ho-9-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Anal"
+ },
+ {
+  "id": "cleppsy-ho-9-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "The superego"
+ },
+ {
+  "id": "cleppsy-ho-9-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Conditions of worth"
+ },
+ {
+  "id": "cleppsy-ho-9-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Studying people he judged to be exceptionally healthy and fulfilled"
+ },
+ {
+  "id": "cleppsy-ho-9-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Neuroticism"
+ },
+ {
+  "id": "cleppsy-ho-9-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Openness to experience"
+ },
+ {
+  "id": "cleppsy-ho-9-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Self-efficacy"
+ },
+ {
+  "id": "cleppsy-ho-9-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "A projective test like the Thematic Apperception Test"
+ },
+ {
+  "id": "cleppsy-ho-9-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Behavior changes a lot across situations, so traits weakly predict single acts"
+ },
+ {
+  "id": "cleppsy-ho-9-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Non-blocking: correct option is the longest and hedged; mild cue.",
+  "suggested_fix": null,
+  "your_answer": "Genes account for a substantial share, roughly half, of trait differences"
+ },
+ {
+  "id": "cleppsy-ho-10-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Non-blocking: \"purely\" wording in distractors is a mild cue.",
+  "suggested_fix": null,
+  "your_answer": "The diathesis-stress model"
+ },
+ {
+  "id": "cleppsy-ho-10-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Clinically significant distress or impairment in functioning"
+ },
+ {
+  "id": "cleppsy-ho-10-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Generalized anxiety disorder"
+ },
+ {
+  "id": "cleppsy-ho-10-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Social anxiety disorder"
+ },
+ {
+  "id": "cleppsy-ho-10-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "The biopsychosocial model"
+ },
+ {
+  "id": "cleppsy-ho-10-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "It classifies disorders mainly by observable symptoms, not presumed causes"
+ },
+ {
+  "id": "cleppsy-ho-10-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Two weeks"
+ },
+ {
+  "id": "cleppsy-ho-10-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Depression"
+ },
+ {
+  "id": "cleppsy-ho-10-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Disorganized speech"
+ },
+ {
+  "id": "cleppsy-ho-10-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Drugs that block dopamine receptors reduce hallucinations and delusions"
+ },
+ {
+  "id": "cleppsy-ho-10-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Borderline personality disorder"
+ },
+ {
+  "id": "cleppsy-ho-10-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Schizophrenia involves psychosis; DID involves separate identity states"
+ },
+ {
+  "id": "cleppsy-ho-11-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Free association"
+ },
+ {
+  "id": "cleppsy-ho-11-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Person-centered therapy"
+ },
+ {
+  "id": "cleppsy-ho-11-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Aversive conditioning"
+ },
+ {
+  "id": "cleppsy-ho-11-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "A token economy"
+ },
+ {
+  "id": "cleppsy-ho-11-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Rational emotive behavior therapy"
+ },
+ {
+  "id": "cleppsy-ho-11-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Flooding"
+ },
+ {
+  "id": "cleppsy-ho-11-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Lithium"
+ },
+ {
+  "id": "cleppsy-ho-11-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Severe depression that has not responded to other treatments"
+ },
+ {
+  "id": "cleppsy-ho-11-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Transcranial magnetic stimulation"
+ },
+ {
+  "id": "cleppsy-ho-11-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Expecting to get better can by itself reduce symptoms"
+ },
+ {
+  "id": "cleppsy-ho-11-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Shared factors, such as the therapeutic alliance, drive much of the benefit"
+ },
+ {
+  "id": "cleppsy-ho-11-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Exposure and response prevention"
+ },
+ {
+  "id": "cleppsy-ho-12-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Scenario (lateness) resembles the course FAE item, but it tests actor-observer (self vs other), a different concept; approved. Non-blocking: FAE is not an option, so keep it that way.",
+  "suggested_fix": null,
+  "your_answer": "The actor-observer bias"
+ },
+ {
+  "id": "cleppsy-ho-12-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "The self-serving bias"
+ },
+ {
+  "id": "cleppsy-ho-12-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Cognitive dissonance theory"
+ },
+ {
+  "id": "cleppsy-ho-12-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Foot-in-the-door"
+ },
+ {
+  "id": "cleppsy-ho-12-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "One other group member gave the correct answer"
+ },
+ {
+  "id": "cleppsy-ho-12-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Informational social influence"
+ },
+ {
+  "id": "cleppsy-ho-12-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Social facilitation of well-learned responses"
+ },
+ {
+  "id": "cleppsy-ho-12-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Deindividuation"
+ },
+ {
+  "id": "cleppsy-ho-12-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "The groups had to cooperate on goals that neither could reach alone"
+ },
+ {
+  "id": "cleppsy-ho-12-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Discrimination"
+ },
+ {
+  "id": "cleppsy-ho-12-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Singling out one person is the standard evidence-based remedy for diffusion of responsibility; the other options are clearly worse.",
+  "suggested_fix": null,
+  "your_answer": "Pointing to one person and asking that person to call for help"
+ },
+ {
+  "id": "cleppsy-ho-12-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Minimal-group paradigm (Tajfel; random assignment variants) supports the key; explanation fine.",
+  "suggested_fix": null,
+  "your_answer": "In-group favoritism can arise even from trivial group membership"
+ },
+ {
+  "id": "cleppsy-ho-13-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "The median"
+ },
+ {
+  "id": "cleppsy-ho-13-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "z=(130-100)/15=2 verified with SymPy. Uses the same 100/15 distribution as a course item but asks a different calculation; non-blocking.",
+  "suggested_fix": null,
+  "your_answer": "2"
+ },
+ {
+  "id": "cleppsy-ho-13-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Predictive validity"
+ },
+ {
+  "id": "cleppsy-ho-13-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Howard Gardner's multiple intelligences"
+ },
+ {
+  "id": "cleppsy-ho-13-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "Crystallized intelligence, such as vocabulary and general knowledge"
+ },
+ {
+  "id": "cleppsy-ho-13-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Key matches standard intro-psychology texts; distractors are related concepts; distinct from the course items; explanation accurate.",
+  "suggested_fix": null,
+  "your_answer": "The Flynn effect"
+ }
+]
