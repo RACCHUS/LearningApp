@@ -700,13 +700,13 @@ class _CompletionSection extends StatelessWidget {
       subtitle: 'How far through the material you have gone',
       children: [
         _MetricRow(
-          label: 'Lessons',
-          value: '${progress.completedLessons}/${progress.totalLessons}',
+          label: 'Lessons completed',
+          value: '${progress.completedLessons} of ${progress.totalLessons} started',
           fraction: progress.lessonProgress,
         ),
         _MetricRow(
-          label: 'Courses',
-          value: '${progress.completedCourses}/${progress.totalCourses}',
+          label: 'Courses completed',
+          value: '${progress.completedCourses} of ${progress.totalCourses} started',
           fraction: progress.courseProgress,
         ),
       ],

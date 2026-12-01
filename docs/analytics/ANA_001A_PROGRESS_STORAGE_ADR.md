@@ -1,6 +1,6 @@
 # ANA-001A — Canonical learner progress storage contract
 
-**Status:** Proposed architecture decision; RED contract test pending ANA-001B implementation  
+**Status:** Accepted; implemented by ANA-001B ([#203](https://github.com/RACCHUS/LearningApp/pull/203)), migration `20261110190000`. The RED test became the green `supabase/tests/ana_001a_*` suites.  
 **Owner issue:** [#202](https://github.com/RACCHUS/LearningApp/issues/202)  
 **Plan:** [LearningApp Analytics Implementation Plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md)  
 **Evidence snapshot:** `main` at `54c861640d90366b51e0f691c4a1958d177081e8`, read-only hosted schema inspection on 2026-11-09
