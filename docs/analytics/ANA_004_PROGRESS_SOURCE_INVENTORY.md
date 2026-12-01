@@ -13,20 +13,20 @@ Kinds: **progress** = what the learner did (presentation); **evidence** = graded
 |---|---|---|---|---|
 | `private.learner_progress_events` → `public.learner_activity_progress` | progress | `ProgressSyncService` → `record_learner_progress` (definer RPC; browser has SELECT only on the projection). Fed by `StudyNotifier`, `toggleLessonCompletion`, the lesson active-time tracker, offline queue | `dashboardProgressProvider`, `lessonProgressProvider`, `lessonLastStudiedProvider`, `next_action_provider`, `target_readiness_provider`, `ProgressSyncService` (remote projection) | **Canonical.** Owner-only RLS read verified |
 | Hive progress box | local | Same writers, before sync | `continueLearningSuggestionProvider` (resume position), `dailyGoalProgressProvider` (this-device time today) | Local cache; never merged into remote totals |
-| `public.user_progress` (legacy) | progress | **None** except `ResetService` | **None** | Obsolete. See F1 |
+| `public.user_progress` (legacy) | progress | **None** | **None** | Obsolete. See F4 |
 | `public.course_progress` | progress | `CourseService.getCourseProgress` (creates `not_started` row on view); `updateCourseProgress` has **no callers** | `CourseService`, `career_path_service`, `home_courses_list` | Status never advances. See F2 |
 | `public.course_lessons` | content | Course owners | `dashboardProgressProvider` (course completion), `CourseService` | Course KPI source from ANA-004 |
 | `public.learning_events` | evidence | `record_events` (definer; direct INSERT revoked by ANA-008) via `learning_event_outbox`, `spaced_repetition_service`, `concept_evidence_service` | Server RPCs (readiness, FSRS) | Authoritative evidence stream |
 | `public.review_items` | evidence (schedule) | Insert/delete by `spaced_repetition_service`, `word_list_service`, `word_learning_transfer` (`ignoreDuplicates` upserts; no UPDATE grant); scheduling updates via `record_events`; `reset_review_item_progress` | `spaced_repetition_service`, `lessonMasteryProvider` | OK |
 | `public.user_concept_state` | evidence | Server only (`record_events`, band derivation) | `concept_evidence_service` (Progress retention summary), readiness | OK |
 | Assessment grading (`grade_and_record_assessment_items`, EXM `exam_reference_*`/`exm03_*`, `submit_and_grade_assessment`) | evidence | Server-graded RPCs only | Their own progress/export RPCs | Protected; not changed |
-| `public.user_skill_stats`, `assessment_attempts` | evidence | `submit_and_grade_assessment` / `update_skill_stats_after_assessment` (server); browser has SELECT only on `user_skill_stats` | `skill_assessment_service` | OK, but see F1 (reset writes it directly) |
+| `public.user_skill_stats`, `assessment_attempts` | evidence | `submit_and_grade_assessment` / `update_skill_stats_after_assessment` (server); browser has SELECT only on `user_skill_stats` | `skill_assessment_service` | OK; reset goes through `reset_my_progress` (ANA-011) |
 | `public.item_analytics` | evidence (item psychometrics) | `compute_item_analytics` | `get_item_analytics`, moderation/readiness | Not a learner KPI |
 | Readiness (`get_target_readiness_v2`, `_coverage`, `_objective_readiness`, `_study_estimates`) | evidence | Derived server-side | `target_readiness_*` | Authoritative for readiness |
 | `public.user_xp`, `xp_events`, `user_achievements` | progress (motivation) | `claim_activity_xp` (server; browser SELECT only) | `xp_service` | Gated by `learning.xp_achievements` |
 | `public.study_set_progress` | progress | `saved_study_set_service` (direct insert/update; granted) | `studySetProvider` | OK |
 | `analytics.product_events` | product | `record_product_events` (consent, eligibility, release latch) | Admin overview RPC | No eligible accounts, so 0 rows |
-| `public.user_data_snapshots` | reset safety | `ResetService._createSnapshot` | Reset Center | See F1 |
+| `private.progress_resets` (+ marks, projection backup, items) | reset safety | `reset_my_progress` (definer) | `list_my_progress_resets`, `revert_my_reset` | ANA-011; `user_data_snapshots` is no longer written |
 
 ## 2. One authoritative source per KPI
 
@@ -47,13 +47,13 @@ Completion is **not** learning evidence. Readiness and mastery never read comple
 
 ## 3. Findings
 
-**F1 — Reset does not reset what learners see, and "Reset all" always fails.** `ResetService` (Reset Center, and Progress → Current Context → Reset Goal) clears the legacy `user_progress` table, which nothing reads. It does not touch `learner_activity_progress`, `review_items` or `user_concept_state`, and the browser cannot write the projection. `resetAllProgress` updates `user_skill_stats` first. `authenticated` has SELECT only on that table, so the update is refused (`42501`, reproduced locally), the snapshot auto-reverts, and the reset errors every time. **Fix:** a server reset RPC over the canonical sources with a snapshot/revert story. The event ledger is append-only, so this needs a reset marker that readers honour, not deletion. Tracked as **ANA-011**.
+**F1 — Reset did not reset what learners see, and "Reset all" always failed. Fixed by ANA-011.** The old `ResetService` cleared only the legacy `user_progress` table. "Reset all" was refused on `user_skill_stats` (`42501`) and auto-reverted. Reset Goal's `target_reset` snapshot broke the `user_data_snapshots` CHECK, and revert restored from client-writable JSON. Now `reset_my_progress` / `revert_my_reset` (migration `20261201010000`) do it all in one server transaction with server-held undo records. Reset marks make the projection ignore pre-reset events, so the ledger stays append-only. Reset keeps graded evidence, the review schedule, concept state and readiness.
 
 **F2 — `course_progress.status` never advances.** Nothing calls `CourseService.updateCourseProgress`, and therefore nothing calls `increment_course_time`. Rows exist only as `not_started`. **Fixed here:** the Progress tab derives course completion from `course_lessons` and canonical lesson completion. `course_progress` stays as a "course opened" marker; its status and time columns are not a KPI source.
 
 **F3 — Deleting an account leaves its profile data.** `public.users` has no foreign key to `auth.users`, and no trigger deletes it. Deleting an auth user (verified locally) leaves `public.users` and everything cascading from it: courses, study sets, `course_progress`, `user_skill_stats`, snapshots and more. The app has no self-service account deletion today. Belongs to **ANA-007** (erasure paths).
 
-**F4 — `user_progress` is obsolete.** It has no readers, its only writer is F1's reset, and it has 0 rows. After ANA-011 it can be retired with owner-approved obsolescence (AGENTS.md: legacy parity).
+**F4 — `user_progress` is obsolete.** Since ANA-011 it has no readers or writers, and it has 0 rows. It can be retired with owner-approved obsolescence (AGENTS.md: legacy parity).
 
 **F5 — Two study-time figures, by design.** The goal ring is this device's local day; the Progress tab is the server's cross-device total. They can differ and are labelled that way. Do not reconcile them by summing.
 

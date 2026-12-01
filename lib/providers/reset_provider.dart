@@ -6,6 +6,17 @@ import '../services/reset_service.dart';
 import 'skill_stats_provider.dart';
 import 'career_path_provider.dart';
 import 'learning_context_provider.dart';
+import 'dashboard_progress_provider.dart';
+import 'lesson_progress_provider.dart';
+import 'next_action_provider.dart';
+
+/// After a reset or revert, re-read every view of lesson progress.
+void _refreshProgressViews(Ref ref) {
+  ref.invalidate(dashboardProgressProvider);
+  ref.invalidate(lessonProgressProvider);
+  ref.invalidate(lessonLastStudiedProvider);
+  ref.invalidate(nextActionProvider);
+}
 
 /// Service provider
 final resetServiceProvider = Provider<ResetService>((ref) {
@@ -117,6 +128,7 @@ class ResetNotifier extends StateNotifier<ResetState> {
       // Refresh related providers
       _ref.read(userSkillStatsProvider.notifier).refresh();
       _ref.read(availableRevertsProvider.notifier).refresh();
+      _refreshProgressViews(_ref);
 
       return snapshotId;
     } catch (e) {
@@ -144,6 +156,7 @@ class ResetNotifier extends StateNotifier<ResetState> {
       // Refresh related providers
       _ref.read(userCareerPathsProvider.notifier).refresh();
       _ref.read(availableRevertsProvider.notifier).refresh();
+      _refreshProgressViews(_ref);
 
       return snapshotId;
     } catch (e) {
@@ -170,6 +183,7 @@ class ResetNotifier extends StateNotifier<ResetState> {
 
       // Refresh related providers
       _ref.read(availableRevertsProvider.notifier).refresh();
+      _refreshProgressViews(_ref);
 
       return snapshotId;
     } catch (e) {
@@ -199,6 +213,7 @@ class ResetNotifier extends StateNotifier<ResetState> {
       // Refresh related providers
       _ref.read(learningContextsProvider.notifier).load();
       _ref.read(availableRevertsProvider.notifier).refresh();
+      _refreshProgressViews(_ref);
 
       return snapshotId;
     } catch (e) {
@@ -227,6 +242,7 @@ class ResetNotifier extends StateNotifier<ResetState> {
       _ref.read(userSkillStatsProvider.notifier).refresh();
       _ref.read(userCareerPathsProvider.notifier).refresh();
       _ref.read(availableRevertsProvider.notifier).refresh();
+      _refreshProgressViews(_ref);
 
       return snapshotId;
     } catch (e) {
@@ -310,6 +326,7 @@ class RevertNotifier extends StateNotifier<RevertState> {
       _ref.read(userSkillStatsProvider.notifier).refresh();
       _ref.read(userCareerPathsProvider.notifier).refresh();
       _ref.read(availableRevertsProvider.notifier).refresh();
+      _refreshProgressViews(_ref);
 
       return true;
     } catch (e) {
@@ -317,18 +334,6 @@ class RevertNotifier extends StateNotifier<RevertState> {
         isReverting: false,
         error: e.toString(),
       );
-      return false;
-    }
-  }
-
-  /// Delete a snapshot (permanently remove revert option)
-  Future<bool> deleteSnapshot(String snapshotId) async {
-    try {
-      await _service.deleteSnapshot(snapshotId);
-      _ref.read(availableRevertsProvider.notifier).refresh();
-      return true;
-    } catch (e) {
-      state = state.copyWith(error: e.toString());
       return false;
     }
   }
