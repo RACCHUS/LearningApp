@@ -142,5 +142,51 @@ void main() {
         ..sort((a, b) => order[a]!.compareTo(order[b]!));
       expect(ids, ['orphan', 'd1', 'o1-1', 'o1-2', 'd3', 'o3-1']);
     });
+
+    test(
+      'a guest who cannot read personal lessons still gets the official ones',
+      () async {
+        final client = _GuestClient()
+          ..setTableData('curriculum_nodes', [
+            {
+              'id': 'node-a',
+              'target_version_id': testContext.targetVersionId,
+              'title': 'Domain A',
+              'sort_order': 1,
+            },
+          ])
+          ..setTableData('curriculum_node_concepts', [])
+          ..setTableData('curriculum_node_lessons', [
+            {
+              'curriculum_node_id': 'node-a',
+              'lesson_id': 'lesson-a',
+              'sort_order': 0,
+              'lessons': {'id': 'lesson-a', 'title': 'Lesson A'},
+            },
+          ])
+          ..setTableData('curriculum_node_modules', [])
+          ..setTableData('curriculum_node_courses', []);
+
+        final scope = await ScopeResolver(
+          supabase: client,
+        ).resolveScope(testContext);
+
+        expect(scope.orderedActivities.map((a) => a.activityId), ['lesson-a']);
+      },
+    );
   });
+}
+
+/// Signed-out guests are refused user_curriculum_resources (42501).
+class _GuestClient extends FakeSupabaseClient {
+  @override
+  SupabaseQueryBuilder from(String table) {
+    if (table == 'user_curriculum_resources') {
+      throw const PostgrestException(
+        message: 'permission denied',
+        code: '42501',
+      );
+    }
+    return super.from(table);
+  }
 }

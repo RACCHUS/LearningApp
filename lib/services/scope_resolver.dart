@@ -962,14 +962,21 @@ class ScopeResolver {
       }
     }
 
-    // 4. Personal Lesson Overlays
-    final personalOverlaysRes = await client
-        .from('user_curriculum_resources')
-        .select('curriculum_node_id, sort_order, lessons(id, title)')
-        .inFilter('curriculum_node_id', activeNodeIds.toList())
-        .order('sort_order');
+    // 4. Personal Lesson Overlays. Signed-out guests may not read
+    // user_curriculum_resources (and have none); a refused read must not
+    // empty the whole scope, so the official lessons still show.
+    List<dynamic> personalOverlaysRes = const [];
+    try {
+      personalOverlaysRes = await client
+          .from('user_curriculum_resources')
+          .select('curriculum_node_id, sort_order, lessons(id, title)')
+          .inFilter('curriculum_node_id', activeNodeIds.toList())
+          .order('sort_order');
+    } on PostgrestException catch (e) {
+      debugPrint('Personal lessons unavailable for this scope: ${e.message}');
+    }
 
-    for (final po in (personalOverlaysRes as List)) {
+    for (final po in personalOverlaysRes) {
       final lesson = po['lessons'] as Map<String, dynamic>?;
       if (lesson != null) {
         final nId = po['curriculum_node_id'] as String;
