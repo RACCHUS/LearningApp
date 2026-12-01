@@ -56,10 +56,14 @@ class ProductAnalyticsOverview {
       externalClicks: count('external_clicks'),
     );
     if (status != 'measured' &&
-        (data.activeUsers != null || data.eventCount != null ||
-            data.sessionStarts != null || data.resourceOpens != null ||
+        (data.activeUsers != null ||
+            data.eventCount != null ||
+            data.sessionStarts != null ||
+            data.resourceOpens != null ||
             data.externalClicks != null)) {
-      throw FormatException('Suppressed or missing data must not include counts');
+      throw FormatException(
+        'Suppressed or missing data must not include counts',
+      );
     }
     if (status == 'measured' &&
         (data.activeUsers == null || data.eventCount == null)) {
@@ -69,11 +73,130 @@ class ProductAnalyticsOverview {
   }
 }
 
+/// One UTC day of the ANA-107 rollup. Counts are null when the server
+/// withheld them (fewer than five users) or nothing was measured.
+class ProductAnalyticsDay {
+  final DateTime day;
+  final String status;
+  final bool isFinal;
+  final int? activeUsers;
+  final int? sessions;
+  final int? events;
+  final int? lateEvents;
+  final int? clockAheadEvents;
+  final int? learnersStudying;
+  final int? lessonDaysCompleted;
+  final int? activeStudyMinutes;
+
+  const ProductAnalyticsDay({
+    required this.day,
+    required this.status,
+    required this.isFinal,
+    this.activeUsers,
+    this.sessions,
+    this.events,
+    this.lateEvents,
+    this.clockAheadEvents,
+    this.learnersStudying,
+    this.lessonDaysCompleted,
+    this.activeStudyMinutes,
+  });
+
+  static const _statuses = {
+    'not_measured',
+    'small_cohort_suppressed',
+    'measured',
+  };
+
+  factory ProductAnalyticsDay.fromJson(Map<String, dynamic> json) {
+    final status = json['status'];
+    final day = DateTime.tryParse('${json['day']}T00:00:00Z');
+    final isFinal = json['final'];
+    if (!_statuses.contains(status) || day == null || isFinal is! bool) {
+      throw const FormatException('Invalid daily analytics row');
+    }
+    int? count(String key) {
+      final value = json[key];
+      if (value == null) return null;
+      if (value is num && value >= 0 && value == value.roundToDouble()) {
+        return value.toInt();
+      }
+      throw const FormatException('Invalid aggregate count');
+    }
+
+    final row = ProductAnalyticsDay(
+      day: day,
+      status: status as String,
+      isFinal: isFinal,
+      activeUsers: count('active_users'),
+      sessions: count('sessions'),
+      events: count('events'),
+      lateEvents: count('late_events'),
+      clockAheadEvents: count('clock_ahead_events'),
+      learnersStudying: count('learners_studying'),
+      lessonDaysCompleted: count('lesson_days_completed'),
+      activeStudyMinutes: count('active_study_minutes'),
+    );
+    final anyCount = [
+      row.activeUsers,
+      row.sessions,
+      row.events,
+      row.lateEvents,
+      row.clockAheadEvents,
+      row.learnersStudying,
+      row.lessonDaysCompleted,
+      row.activeStudyMinutes,
+    ].any((c) => c != null);
+    if (status != 'measured' && anyCount) {
+      throw const FormatException('Withheld days must not include counts');
+    }
+    if (status == 'measured' && !anyCount) {
+      throw const FormatException('Measured day without totals');
+    }
+    return row;
+  }
+}
+
+/// ANA-107 daily series with its freshness labels.
+class ProductAnalyticsDaily {
+  final DateTime asOf;
+  final DateTime finalThrough;
+  final List<ProductAnalyticsDay> days;
+
+  const ProductAnalyticsDaily({
+    required this.asOf,
+    required this.finalThrough,
+    required this.days,
+  });
+
+  factory ProductAnalyticsDaily.fromJson(Map<String, dynamic> json) {
+    final asOf = DateTime.tryParse(json['as_of']?.toString() ?? '');
+    final finalThrough = DateTime.tryParse(
+      '${json['final_through']}T00:00:00Z',
+    );
+    final days = json['days'];
+    if (asOf == null || finalThrough == null || days is! List) {
+      throw const FormatException('Missing daily analytics freshness');
+    }
+    return ProductAnalyticsDaily(
+      asOf: asOf.toUtc(),
+      finalThrough: finalThrough,
+      days: days
+          .map(
+            (d) => ProductAnalyticsDay.fromJson(
+              Map<String, dynamic>.from(d as Map),
+            ),
+          )
+          .toList(),
+    );
+  }
+}
+
 class ProductAnalyticsOverviewService {
   final SupabaseClient? _injectedClient;
 
   ProductAnalyticsOverviewService({SupabaseClient? supabase})
-      : _injectedClient = supabase;
+    : _injectedClient = supabase;
 
   SupabaseClient get _client => _injectedClient ?? Supabase.instance.client;
 
@@ -98,8 +221,22 @@ class ProductAnalyticsOverviewService {
     if (result is! Map) {
       throw StateError('Admin analytics response is unavailable');
     }
-    return ProductAnalyticsOverview.fromJson(
-      Map<String, dynamic>.from(result),
+    return ProductAnalyticsOverview.fromJson(Map<String, dynamic>.from(result));
+  }
+
+  /// ANA-107 daily series (UTC days). The server refreshes the late-arrival
+  /// window on every call and withholds days with fewer than five users.
+  Future<ProductAnalyticsDaily> fetchDaily({int days = 30}) async {
+    if (days != 7 && days != 30 && days != 90) {
+      throw ArgumentError.value(days, 'days', 'Only 7, 30 or 90 day windows');
+    }
+    final result = await _client.rpc(
+      'get_product_analytics_daily',
+      params: {'p_days': days},
     );
+    if (result is! Map) {
+      throw StateError('Daily analytics response is unavailable');
+    }
+    return ProductAnalyticsDaily.fromJson(Map<String, dynamic>.from(result));
   }
 }

@@ -30,11 +30,55 @@ class _OverviewStub extends ProductAnalyticsOverviewService {
   }
 }
 
+class _DailyStub extends _OverviewStub {
+  final bool fail;
+  _DailyStub({this.fail = false}) : super(allowed: true, status: 'measured');
+
+  @override
+  Future<ProductAnalyticsDaily> fetchDaily({int days = 30}) async {
+    if (fail) throw StateError('offline');
+    return ProductAnalyticsDaily.fromJson({
+      'as_of': '2026-12-01T12:00:00Z',
+      'final_through': '2026-11-22',
+      'days': [
+        {
+          'day': '2026-11-21',
+          'status': 'measured',
+          'final': true,
+          'active_users': 7,
+          'sessions': 9,
+          'events': 30,
+          'late_events': 0,
+          'clock_ahead_events': 0,
+          'learners_studying': 5,
+          'lesson_days_completed': 4,
+          'active_study_minutes': 55,
+        },
+        {
+          'day': '2026-11-29',
+          'status': 'small_cohort_suppressed',
+          'final': false,
+        },
+        {
+          'day': '2026-11-30',
+          'status': 'measured',
+          'final': false,
+          'active_users': 6,
+          'sessions': 6,
+          'events': 12,
+          'late_events': 1,
+          'clock_ahead_events': 0,
+        },
+      ],
+    });
+  }
+}
+
 void main() {
   Future<void> render(WidgetTester tester, _OverviewStub service) async {
-    await tester.pumpWidget(MaterialApp(
-      home: ProductAnalyticsOverviewScreen(service: service),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(home: ProductAnalyticsOverviewScreen(service: service)),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -54,8 +98,10 @@ void main() {
   });
 
   testWidgets('small cohort is suppressed even for admin', (tester) async {
-    final service =
-        _OverviewStub(allowed: true, status: 'small_cohort_suppressed');
+    final service = _OverviewStub(
+      allowed: true,
+      status: 'small_cohort_suppressed',
+    );
     await render(tester, service);
     expect(find.textContaining('Small cohort suppressed'), findsOneWidget);
     expect(find.text('20'), findsNothing);
@@ -68,5 +114,40 @@ void main() {
     expect(find.text('Events'), findsOneWidget);
     expect(find.text('20'), findsOneWidget);
     expect(find.text('5'), findsOneWidget);
+  });
+
+  testWidgets('daily series shows provisional, withheld and final days', (
+    tester,
+  ) async {
+    await render(tester, _DailyStub());
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('analytics-day-2026-11-21')),
+      200,
+    );
+    expect(find.text('Daily (UTC)'), findsOneWidget);
+    expect(find.textContaining('Final through 2026-11-22'), findsOneWidget);
+    expect(find.text('2026-11-30  (provisional)'), findsOneWidget);
+    expect(
+      find.textContaining('6 active · 6 sessions · 12 events · 1 late'),
+      findsOneWidget,
+    );
+    expect(find.text('Fewer than 5 users; withheld'), findsOneWidget);
+    expect(find.text('2026-11-21'), findsOneWidget);
+    expect(
+      find.textContaining('5 studying · 4 lesson-days done · 55 min'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a failed daily series never hides or fakes the totals', (
+    tester,
+  ) async {
+    await render(tester, _DailyStub(fail: true));
+    expect(find.text('20'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('Daily series unavailable'),
+      200,
+    );
+    expect(find.textContaining('Daily series unavailable'), findsOneWidget);
   });
 }
