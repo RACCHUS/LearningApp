@@ -1,0 +1,7 @@
+PASS clepalg-ho-1-3-e my correct option(s)=[2] key=2
+PASS clepalg-ho-1-4-e my correct option(s)=[0] key=0
+PASS clepalg-ho-2-5-c my correct option(s)=[1] key=1
+PASS clepalg-ho-3-3-f my correct option(s)=[1] key=1
+PASS clepalg-ho-4-3-a my value=-33 key=-33 terminating=True
+PASS clepalg-ho-4-3-d my value=27 key=27 terminating=True
+failures: 0

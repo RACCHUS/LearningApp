@@ -208,7 +208,9 @@ void main() {
     });
   });
 
-  test('assessment-item evidence resolves assessment_item_concepts', () async {
+  test('assessment-item evidence goes to the server as concept events', () async {
+    // user_concept_state is written by the server only (client writes are
+    // revoked); evidence is sent through record_events (found 2026-11-30).
     final fake = FakeSupabaseClient();
     fake.setTableData('assessment_item_concepts', [
       {
@@ -217,7 +219,18 @@ void main() {
         'weight': 0.75,
       },
     ]);
-    fake.setTableData('user_concept_state', []);
+    final sent = <Map<String, dynamic>>[];
+    fake.rpcHandler = (fn, {params}) {
+      expect(fn, 'record_events');
+      final events = (params!['p_events'] as List).cast<Map<String, dynamic>>();
+      sent.addAll(events);
+      return {
+        'results': [
+          for (final e in events)
+            {'idempotency_key': e['idempotency_key'], 'status': 'accepted'},
+        ],
+      };
+    };
 
     final recorded = await ConceptEvidenceService(supabase: fake)
         .recordAssessmentItemEvidence(
@@ -227,16 +240,34 @@ void main() {
     );
 
     expect(recorded, isTrue);
+    expect(sent, hasLength(1));
+    expect(sent.single['event_type'], 'concept_evidence');
+    expect(sent.single['item_type'], 'assessment_item');
+    expect(sent.single['item_id'], 'item-1');
+    expect(sent.single['score'], 1.0);
+    expect(sent.single['metadata'], containsPair('concept_id', 'concept-1'));
+    expect(sent.single['client_seq'], 1);
+    expect(sent.single['session_id'], isNotEmpty);
+    expect(fake.insertedRecords, isEmpty);
+  });
+
+  test('a refused event means the evidence was not saved', () async {
+    final fake = FakeSupabaseClient()
+      ..setTableData('assessment_item_concepts', [
+        {'assessment_item_id': 'item-1', 'concept_id': 'concept-1', 'weight': 1.0},
+      ])
+      ..rpcHandler = (fn, {params}) => {
+            'results': [
+              {'status': 'rejected_missing_idempotency_key'},
+            ],
+          };
     expect(
-      fake.insertedRecords,
-      contains(
-        allOf(
-          containsPair('user_id', 'user-1'),
-          containsPair('concept_id', 'concept-1'),
-          containsPair('weighted_total', 0.75),
-          containsPair('weighted_correct', 0.75),
-        ),
+      await ConceptEvidenceService(supabase: fake).recordAssessmentItemEvidence(
+        userId: 'user-1',
+        assessmentItemId: 'item-1',
+        evidenceValue: 0.0,
       ),
+      isFalse,
     );
   });
 }

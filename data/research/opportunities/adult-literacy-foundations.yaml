@@ -1,0 +1,56 @@
+# Opportunity brief (ingestion plan v1.2 §4.2). Aggregate public data only.
+# Unknown is null, not zero. Validate: python tool/verify_research.py
+# Added in the IN-9 portfolio review (2026-11-30): the plan asks every portfolio
+# review to include an underserved opportunity (§10), even when it is deferred.
+id: adult-literacy-foundations
+title: Adult literacy foundations (decoding and everyday reading)
+target_slug: program-adult-literacy-foundations
+lane: underserved
+intended_learner: Adults (16 and over) building foundational reading skills, at their own pace
+locale: en-US
+outcome: Untimed decoding and everyday-text reading, measured by accessible self-paced checks
+demand_status: unmeasured
+observations: []
+factors:
+  demand:
+    score: null
+    evidence: []
+    rated_by: null
+  underserved_need:
+    score: null
+    evidence: []
+    rated_by: null
+  outcome_value:
+    score: null
+    evidence: []
+    rated_by: null
+  cross_goal_reuse:
+    score: null
+    evidence: []
+    rated_by: null
+  source_feasibility:
+    score: 1
+    evidence:
+    - The only source in content/adult_literacy_foundations.yaml (ky-reading-research) has no license statement and
+      is link and reference only; no adult-education source with verified rights is registered
+    rated_by: 'ai-drafted-by-claude (method: registry status and allowed uses)'
+  improvement_potential:
+    score: null
+    evidence: []
+    rated_by: null
+gates:
+  permitted_operation: false
+  source_trust: null
+  outcome_defined: true
+  safety_ok: null
+  capacity_ok: null
+  validation_feasible: null
+effort:
+  size: L
+  reason: Needs original, accessible lessons and audio-first practice, a reviewed evidence base for adult reading
+    instruction, and a safety review of its environmental-sign vocabulary before anything is published
+  operator_minutes: null
+recommendation: defer
+defer_reason: no_reliable_source
+revisit_trigger: An adult-education source with verified rights is registered in data/content_sources.json, or
+  measured demand for adult literacy appears in a portfolio review

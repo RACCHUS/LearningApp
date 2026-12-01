@@ -732,7 +732,14 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           ElevatedButton(
             onPressed: () {
               Navigator.pop(context); // Close dialog
-              Navigator.pop(context); // Go back to home page
+              // Leave the lesson only if it is still the current page. When
+              // the reader has already closed it, a second pop removed the
+              // Learn page itself and left a blank screen (found 2026-11-30).
+              if (!mounted) return;
+              final lessonRoute = ModalRoute.of(this.context);
+              if (lessonRoute != null && lessonRoute.isCurrent) {
+                Navigator.of(this.context).pop();
+              }
             },
             child: const Text('Close'),
           ),

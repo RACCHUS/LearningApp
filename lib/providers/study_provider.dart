@@ -238,12 +238,13 @@ class StudyNotifier extends StateNotifier<StudyState> {
 
       // Add missed items to spaced repetition review queue
       try {
+        // The completed lesson, not state.currentLessonId: the lesson reader
+        // completes lessons without a study session, so that was null and
+        // nothing reached the review queue (found 2026-11-30).
         final spacedRep = SpacedRepetitionService();
-        if (state.currentLessonId != null) {
-          final added = await spacedRep.addLessonToReviewQueue(state.currentLessonId!);
-          if (added > 0) {
-            _logger.info('Added $added items to spaced repetition queue');
-          }
+        final added = await spacedRep.addLessonToReviewQueue(lessonId);
+        if (added > 0) {
+          _logger.info('Added $added items to spaced repetition queue');
         }
       } catch (spacedRepError) {
         // Spaced rep failure shouldn't block completion

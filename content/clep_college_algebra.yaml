@@ -61,7 +61,7 @@ source_releases:
 target:
   slug: clep-college-algebra
   title: CLEP College Algebra
-  version_code: '2026'
+  version_code: 2026-R2
   version_title: CLEP College Algebra (2026 Official Blueprint Edition)
   version_description: Authoritative, psychometrically grounded curriculum covering
     all 4 official College Board domains for the CLEP College Algebra examination.
@@ -151,6 +151,7 @@ domains:
       - exponents
       - radicals
       - algebraic-operations
+      - ai-generated
       concept_slugs:
       - alg-exponent-rules
       - alg-rational-exponents
@@ -404,6 +405,7 @@ domains:
       - polynomials
       - factoring
       - special-products
+      - ai-generated
       concept_slugs:
       - alg-polynomial-arithmetic
       - alg-special-products
@@ -648,6 +650,7 @@ domains:
       - rational-expressions
       - domain
       - fractions
+      - ai-generated
       concept_slugs:
       - alg-domain-restrictions
       - alg-rational-operations
@@ -897,6 +900,7 @@ domains:
       - absolute-value
       - real-line
       - distance
+      - ai-generated
       concept_slugs:
       - alg-absolute-value-definition
       - alg-distance-real-line
@@ -1137,6 +1141,7 @@ domains:
       - logarithms
       - properties
       - change-of-base
+      - ai-generated
       concept_slugs:
       - alg-log-definition
       - alg-log-properties
@@ -1397,6 +1402,7 @@ domains:
       - linear-equations
       - inequalities
       - applications
+      - ai-generated
       concept_slugs:
       - alg-linear-equations
       - alg-linear-models
@@ -1657,6 +1663,7 @@ domains:
       - quadratics
       - quadratic-formula
       - discriminant
+      - ai-generated
       concept_slugs:
       - alg-quadratic-methods
       - alg-discriminant-nature
@@ -1911,6 +1918,7 @@ domains:
       - radical-equations
       - rational-equations
       - extraneous-solutions
+      - ai-generated
       concept_slugs:
       - alg-radical-equations
       - alg-rational-equations
@@ -2167,6 +2175,7 @@ domains:
       - systems-of-equations
       - elimination
       - substitution
+      - ai-generated
       concept_slugs:
       - alg-linear-systems
       - alg-system-classification
@@ -2422,6 +2431,7 @@ domains:
       - exponential-equations
       - log-equations
       - growth-decay
+      - ai-generated
       concept_slugs:
       - alg-exponential-equations
       - alg-logarithmic-equations
@@ -2688,6 +2698,7 @@ domains:
       - functions
       - domain
       - range
+      - ai-generated
       concept_slugs:
       - alg-function-definition
       - alg-domain-algebraic
@@ -2935,6 +2946,7 @@ domains:
       - composition
       - composite-functions
       - operations
+      - ai-generated
       concept_slugs:
       - alg-function-arithmetic
       - alg-function-composition
@@ -3181,6 +3193,7 @@ domains:
       - intercepts
       - even-odd
       - extrema
+      - ai-generated
       concept_slugs:
       - alg-function-intercepts
       - alg-function-symmetry
@@ -3429,6 +3442,7 @@ domains:
       - shifts
       - reflections
       - stretches
+      - ai-generated
       concept_slugs:
       - alg-shifts
       - alg-reflections
@@ -3678,6 +3692,7 @@ domains:
       - inverse-functions
       - one-to-one
       - horizontal-line-test
+      - ai-generated
       concept_slugs:
       - alg-one-to-one-functions
       - alg-inverse-algebraic
@@ -3927,6 +3942,7 @@ domains:
       - rational-functions
       - asymptotes
       - end-behavior
+      - ai-generated
       concept_slugs:
       - alg-vertical-asymptotes
       - alg-horizontal-asymptotes
@@ -4192,6 +4208,7 @@ domains:
       - real-numbers
       - properties
       - primes
+      - ai-generated
       concept_slugs:
       - alg-real-number-subsets
       - alg-field-properties
@@ -4441,6 +4458,7 @@ domains:
       - complex-numbers
       - imaginary-unit
       - conjugates
+      - ai-generated
       concept_slugs:
       - alg-imaginary-unit
       - alg-complex-arithmetic
@@ -4686,6 +4704,7 @@ domains:
       - series
       - geometric-series
       - convergence
+      - ai-generated
       concept_slugs:
       - alg-arithmetic-sequences
       - alg-geometric-sequences
@@ -4936,6 +4955,7 @@ domains:
       - permutations
       - combinations
       - binomial-theorem
+      - ai-generated
       concept_slugs:
       - alg-factorials-permutations
       - alg-combinations

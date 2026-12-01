@@ -57,6 +57,24 @@ void main() {
     ]);
   });
 
+  test('AI-written lessons are labelled AI-written, never reviewed', () {
+    for (final unreviewed in [true, false]) {
+      final r = CoverageRow.fromServer(
+        row('3.1', ['ai-generated', 'functions'], unreviewed: unreviewed),
+        bridges,
+      );
+      expect(r.cells[CoverageRole.teach], CoverageState.aiWritten);
+      expect(r.cells[CoverageRole.example], CoverageState.aiWritten);
+      expect(r.cells[CoverageRole.teach]!.label, 'AI-written');
+    }
+    // Independent checks keep their own state.
+    final checks = CoverageRow.fromServer({
+      ...row('3.1', ['ai-generated'], unreviewed: false),
+      'held_out_items': 6,
+    }, bridges);
+    expect(checks.cells[CoverageRole.check], CoverageState.verified);
+  });
+
   test('Check counts independent checks once the server reports them', () {
     Map<String, dynamic> v2(int heldOut, {int practice = 0, int graded = 0}) =>
         {

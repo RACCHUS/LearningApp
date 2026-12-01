@@ -181,6 +181,13 @@ void main() {
         expect(reconstructed.step, equals(reviewed.step));
         expect(reconstructed.retrievability, equals(reviewed.retrievability));
       });
+
+      test('a new item sends empty metadata, never null (column is NOT NULL)', () {
+        // An explicit null was rejected by review_items (23502), so no review
+        // item was ever saved; found 2026-11-30.
+        expect(brandNewItem.metadata, isNull);
+        expect(brandNewItem.toJson()['metadata'], <String, dynamic>{});
+      });
     });
   });
 }

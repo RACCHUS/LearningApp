@@ -1,24 +1,12 @@
-import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/services/scope_resolver.dart';
-import 'package:mockito/mockito.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../mocks/supabase_mocks.mocks.dart';
+
 import '../test_helpers/fake_supabase_client.dart';
 
-class FakeRpcFilterBuilder<T> extends Fake implements PostgrestFilterBuilder<T> {
-  final T _value;
-  FakeRpcFilterBuilder(this._value);
-
-  @override
-  Future<R> then<R>(FutureOr<R> Function(T value) onValue, {Function? onError}) {
-    return Future.value(_value).then(onValue, onError: onError);
-  }
-}
-
 void main() {
-  group('ScopeResolver RPC Resolution (ARCH-2, PERF-8)', () {
+  group('ScopeResolver and the resolve_scope RPC', () {
     final testContext = LearningContext(
       id: 'ctx-fast-01',
       userId: 'user-fast-01',
@@ -30,75 +18,129 @@ void main() {
       lastActiveAt: DateTime.now(),
     );
 
-    test('parses fast server-side resolve_scope RPC result correctly', () async {
-      final mockResult = {
-        'context_id': 'ctx-fast-01',
-        'core_concept_ids': ['concept-crypto-aes', 'concept-crypto-rsa'],
-        'supporting_concept_ids': ['concept-hash-sha256'],
-        'related_concept_ids': <String>[],
-        'curriculum_node_ids': ['node-sec-01', 'node-sec-02'],
-        'ordered_activities': [
-          {
-            'activity_id': 'node-sec-01',
-            'kind': 'lesson',
-            'source': 'official',
-            'is_required': true,
-            'curriculum_node_id': 'node-sec-01',
-            'curriculum_order': 1,
-            'activity_order': 1,
-            'role': 'core',
-            'title': 'Cryptography Foundations',
-            'estimated_minutes': 15,
+    test(
+      'never uses resolve_scope: Start must open lessons, not curriculum nodes',
+      () async {
+        // The server RPC listed curriculum NODES as lesson activities, so the
+        // Learn card's Start opened a node id as a lesson and failed (found in
+        // the ingestion plan IN-8 walk-through, 2026-11-30). The resolver now
+        // always uses the specified cascade, which reads the lesson bindings.
+        var rpcCalls = 0;
+        final client = FakeSupabaseClient()
+          ..rpcHandler = (fn, {params}) {
+            if (fn == 'resolve_scope') rpcCalls++;
+            return {
+              'context_id': 'ctx-fast-01',
+              'curriculum_node_ids': ['node-a'],
+              'ordered_activities': [
+                {
+                  'activity_id': 'node-a',
+                  'kind': 'lesson',
+                  'source': 'official',
+                  'is_required': true,
+                  'title': 'Domain A',
+                },
+              ],
+            };
           }
-        ],
-        'question_ids': ['q-01', 'q-02'],
-        'term_ids': <String>[],
-        'flashcard_ids': <String>[],
-        'resolved_at': DateTime.now().toIso8601String(),
-        'config_hash': 'v2:test-hash',
-      };
+          ..setTableData('curriculum_nodes', [
+            {
+              'id': 'node-a',
+              'target_version_id': testContext.targetVersionId,
+              'title': 'Domain A',
+              'sort_order': 1,
+            },
+          ])
+          ..setTableData('curriculum_node_concepts', [])
+          ..setTableData('curriculum_node_lessons', [
+            {
+              'curriculum_node_id': 'node-a',
+              'lesson_id': 'lesson-a',
+              'sort_order': 0,
+              'lessons': {'id': 'lesson-a', 'title': 'Lesson A'},
+            },
+          ])
+          ..setTableData('curriculum_node_modules', [])
+          ..setTableData('curriculum_node_courses', [])
+          ..setTableData('user_curriculum_resources', []);
 
-      final client = MockSupabaseClient();
-      when(client.rpc('resolve_scope', params: anyNamed('params')))
-          .thenAnswer((_) => FakeRpcFilterBuilder(mockResult));
+        final scope = await ScopeResolver(
+          supabase: client,
+        ).resolveScope(testContext);
 
-      final resolver = ScopeResolver(supabase: client);
-      final scope = await resolver.resolveScope(testContext);
+        expect(rpcCalls, 0);
+        expect(scope.orderedActivities.map((a) => a.activityId), ['lesson-a']);
+        expect(scope.orderedActivities.single.curriculumNodeId, 'node-a');
+      },
+    );
 
-      expect(scope.contextId, 'ctx-fast-01');
-      expect(scope.coreConceptIds, containsAll(['concept-crypto-aes', 'concept-crypto-rsa']));
-      expect(scope.supportingConceptIds, contains('concept-hash-sha256'));
-      expect(scope.curriculumNodeIds, containsAll(['node-sec-01', 'node-sec-02']));
-      expect(scope.orderedActivities.length, 1);
-      expect(scope.orderedActivities.first.title, 'Cryptography Foundations');
-      expect(scope.questionIds, containsAll(['q-01', 'q-02']));
-    });
+    test(
+      'falls back to the client cascade when resolve_scope RPC throws',
+      () async {
+        // Previously the cascade hit an unstubbed mock and crashed, and the
+        // final safety net returned an empty scope, so this test could not tell
+        // a working fallback from a broken one. Now the cascade has data and the
+        // test asserts its result.
+        final client = FakeSupabaseClient()
+          ..rpcHandler = (fn, {params}) {
+            throw const PostgrestException(message: 'Simulated RPC failure');
+          }
+          ..setTableData('curriculum_nodes', [
+            {
+              'id': 'node-a',
+              'target_version_id': testContext.targetVersionId,
+              'title': 'Domain A',
+              'sort_order': 1,
+            },
+            {
+              'id': 'node-other',
+              'target_version_id': 'another-version',
+              'title': 'Elsewhere',
+              'sort_order': 1,
+            },
+          ])
+          ..setTableData('curriculum_node_concepts', [
+            {
+              'curriculum_node_id': 'node-a',
+              'concept_id': 'concept-core',
+              'relevance': 'core',
+            },
+            {
+              'curriculum_node_id': 'node-a',
+              'concept_id': 'concept-related',
+              'relevance': 'related',
+            },
+            {
+              'curriculum_node_id': 'node-other',
+              'concept_id': 'concept-elsewhere',
+              'relevance': 'core',
+            },
+          ]);
 
-    test('falls back to the client cascade when resolve_scope RPC throws', () async {
-      // Previously the cascade hit an unstubbed mock and crashed, and the
-      // final safety net returned an empty scope, so this test could not tell
-      // a working fallback from a broken one. Now the cascade has data and the
-      // test asserts its result.
-      final client = FakeSupabaseClient()
-        ..rpcHandler = (fn, {params}) {
-          throw const PostgrestException(message: 'Simulated RPC failure');
-        }
-        ..setTableData('curriculum_nodes', [
-          {'id': 'node-a', 'target_version_id': testContext.targetVersionId, 'title': 'Domain A', 'sort_order': 1},
-          {'id': 'node-other', 'target_version_id': 'another-version', 'title': 'Elsewhere', 'sort_order': 1},
-        ])
-        ..setTableData('curriculum_node_concepts', [
-          {'curriculum_node_id': 'node-a', 'concept_id': 'concept-core', 'relevance': 'core'},
-          {'curriculum_node_id': 'node-a', 'concept_id': 'concept-related', 'relevance': 'related'},
-          {'curriculum_node_id': 'node-other', 'concept_id': 'concept-elsewhere', 'relevance': 'core'},
-        ]);
+        final scope = await ScopeResolver(
+          supabase: client,
+        ).resolveScope(testContext);
 
-      final scope = await ScopeResolver(supabase: client).resolveScope(testContext);
+        expect(scope.contextId, 'ctx-fast-01');
+        expect(scope.curriculumNodeIds, ['node-a']);
+        expect(scope.coreConceptIds, ['concept-core']);
+        expect(scope.relatedConceptIds, ['concept-related']);
+      },
+    );
 
-      expect(scope.contextId, 'ctx-fast-01');
-      expect(scope.curriculumNodeIds, ['node-a']);
-      expect(scope.coreConceptIds, ['concept-core']);
-      expect(scope.relatedConceptIds, ['concept-related']);
+    test('lessons follow the outline: domain order, then objective order', () {
+      // sort_order restarts under each domain, so 1.1 and 3.1 share 1.
+      final order = ScopeResolver.outlineOrder([
+        {'id': 'd3', 'parent_id': null, 'sort_order': 3},
+        {'id': 'd1', 'parent_id': null, 'sort_order': 1},
+        {'id': 'o3-1', 'parent_id': 'd3', 'sort_order': 1},
+        {'id': 'o1-2', 'parent_id': 'd1', 'sort_order': 2},
+        {'id': 'o1-1', 'parent_id': 'd1', 'sort_order': 1},
+        {'id': 'orphan', 'parent_id': 'missing', 'sort_order': 0},
+      ]);
+      final ids = order.keys.toList()
+        ..sort((a, b) => order[a]!.compareTo(order[b]!));
+      expect(ids, ['orphan', 'd1', 'o1-1', 'o1-2', 'd3', 'o3-1']);
     });
   });
 }
