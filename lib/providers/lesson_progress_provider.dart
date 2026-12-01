@@ -5,7 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:learning_pwa/services/progress_sync_service.dart';
 import 'package:uuid/uuid.dart';
 import '../models/lesson_progress.dart' as progress_model;
-import '../screens/progress/progress_dashboard_screen.dart';
+import 'dashboard_progress_provider.dart';
 import '../services/hive_service.dart';
 import 'next_action_provider.dart';
 import 'available_lessons_provider.dart';
