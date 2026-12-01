@@ -256,7 +256,7 @@ Add a **short, portable retrieval rule** to `AGENTS.md`: begin with the map and 
 - Do not preload the ~405 KB root content-intelligence master plan (`LEARNINGAPP_CONTENT_INTELLIGENCE_AND_GAP_RESCUE_MASTER_PLAN_V2_6_2026-11-11.md`) during unrelated coding tasks. Apply the same default exclusion principle to large marketing/architecture plans, archival docs, historical SQL migrations, generated mocks, and curriculum data.
 - **Preserve and link** these resources; do not delete them, hide them from explicit retrieval, or duplicate their authoritative requirements in a new summary.
 - Put the compact map at `docs/engineering/CODEBASE_MAP.md`, with only a small pointer and retrieval rules in `AGENTS.md`.
-- Coordinate with `LearningApp_CI_Test_Quality_Optimization_Plan.md`. In Phase 0–2, run heavy clone/complexity reports **locally or as non-blocking artifacts**, never in required hot-path PR checks. The proposed path/reference validator may later join the fast static stage after testing runtime and false-positive behavior; **sub-second execution is a goal to measure**, not a guarantee.
+- Coordinate with `docs/history/LearningApp_CI_Test_Quality_Optimization_Plan.md`. In Phase 0–2, run heavy clone/complexity reports **locally or as non-blocking artifacts**, never in required hot-path PR checks. The proposed path/reference validator may later join the fast static stage after testing runtime and false-positive behavior; **sub-second execution is a goal to measure**, not a guarantee.
 
 ---
 
@@ -365,7 +365,7 @@ Proceed only after Phase 2 evidence and separate owner approval. Candidate domai
 
 1. Keep heavy clone and complexity scans local or advisory/non-blocking until stable and cheap.
 2. Add PR checklist items for duplication, dependency hops, deterministic MVCS, unit-test migration and map updates.
-3. Ratchet thresholds only after observing false-positive rates and coordinating with `LearningApp_CI_Test_Quality_Optimization_Plan.md`; do not duplicate test matrices.
+3. Ratchet thresholds only after observing false-positive rates and coordinating with `docs/history/LearningApp_CI_Test_Quality_Optimization_Plan.md`; do not duplicate test matrices.
 4. Periodically review empty/orphan files and architecture-map **semantic** accuracy, not only file existence.
 5. Maintain optional AI retrieval-ignore profiles across tools, anchored by portable `AGENTS.md` instructions.
 
@@ -665,7 +665,7 @@ Unchanged: Phase 2 remains unauthorized; no live traces.
 - [Agent/developer rules](https://github.com/RACCHUS/LearningApp/blob/main/AGENTS.md)
 - [Current Flutter analysis options](https://github.com/RACCHUS/LearningApp/blob/main/analysis_options.yaml)
 - [Current Flutter CI](https://github.com/RACCHUS/LearningApp/blob/main/.github/workflows/flutter-ci.yml)
-- [Existing CI efficiency plan v4](https://github.com/RACCHUS/LearningApp/blob/main/LearningApp_CI_Test_Quality_Optimization_Plan.md)
+- [Existing CI efficiency plan v4](https://github.com/RACCHUS/LearningApp/blob/main/docs/history/LearningApp_CI_Test_Quality_Optimization_Plan.md)
 - [Global Copilot instructions with line-count triggers](https://github.com/RACCHUS/LearningApp/blob/main/.github/instructions/Main.instructions.md)
 - [Restricted preview Excel reader](https://github.com/RACCHUS/LearningApp/blob/main/lib/services/software_learning/demo_workbook_reader.dart)
 - [PR template: feature-preservation controls](https://github.com/RACCHUS/LearningApp/blob/main/.github/pull_request_template.md)

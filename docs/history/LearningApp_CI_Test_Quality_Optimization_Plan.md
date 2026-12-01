@@ -1,5 +1,7 @@
 # LearningApp — CI Efficiency and Test-Quality Improvement Plan (v4.1, Argon + Grok + Qwen + local re-verification)
 
+> **Archived 2026-11-30.** Every planned PR (PR-1 to PR-9, #241-#261) is merged. Current test policy lives in `docs/testing/TEST_QUALITY_POLICY.md`. The open follow-ups listed in §0C.3 were not done by this plan and are not tracked here any more.
+
 **Document status:** Reviewed implementation plan; **PR-1 to PR-9 implemented** (see §0C.3 status tracker; open follow-ups listed there). Current policy lives in `docs/testing/TEST_QUALITY_POLICY.md`. No production systems are touched by any phase.  
 **Reviews incorporated:** Gemini Argon, Grok, and Qwen technical reviews; relevant findings checked against `main` on 2026-11-12; decisions in §0, §0A and §0B; **local checkout re-verification and implementation decisions in §0C**.  
 **Baseline date:** 2026-11-12  

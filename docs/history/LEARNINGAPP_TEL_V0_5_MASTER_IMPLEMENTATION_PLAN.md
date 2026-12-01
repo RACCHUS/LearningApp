@@ -1,4 +1,6 @@
 # LearningApp — Time-Efficient Learning
+
+> **Archived 2026-11-30.** Overview and Fast shipped in #215 and #216 (TEL-00 to TEL-04A). TEL-05, link-out resources, was taken over by the external-resource companion plan. TEL-06, measuring outcomes, is not built and waits on learner data. The rule that TEL Fast stays labelled Experimental lives in `AGENTS.md`.
 ## TEL v0.5 Master Implementation Specification: Overview + Fast
 
 | Field | Value |

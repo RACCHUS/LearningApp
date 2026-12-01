@@ -5,7 +5,7 @@
 | **Document ID** | `TEL-00` |
 | **Status** | Accepted & Implemented |
 | **Baseline Commit** | `3b6f4cc` (`origin/main` following ANA-008, ANA-001B, ANA-003, ANA-101/102, and TEL v0.5 master plan) |
-| **Normative Spec** | [`LEARNINGAPP_TEL_V0_5_MASTER_IMPLEMENTATION_PLAN.md`](../../LEARNINGAPP_TEL_V0_5_MASTER_IMPLEMENTATION_PLAN.md) |
+| **Normative Spec** | [`docs/history/LEARNINGAPP_TEL_V0_5_MASTER_IMPLEMENTATION_PLAN.md`](../history/LEARNINGAPP_TEL_V0_5_MASTER_IMPLEMENTATION_PLAN.md) |
 | **Planner Policy Version** | `fast_v1_1` |
 
 ---

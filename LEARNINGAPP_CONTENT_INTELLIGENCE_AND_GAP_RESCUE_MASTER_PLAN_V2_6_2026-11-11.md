@@ -9,7 +9,7 @@
 | Intended destination | Versioned repository path `docs/content_intelligence/MASTER_IMPLEMENTATION_PLAN_V2_6.md`; link from repository root after owner review |
 | Repository baseline | **read-only reverified for this v2.6 revision:** GitHub `main` head `96c90f2c723d4bd3428a22d5d44673f5c1c6b57a` (PR #224 merge). Inspected session serialization/assembly, both lesson-creation tabs, the Quick Generate prompt and JSON validator, personal lesson importer, shared Question model, three hydration routes, lesson editor, session results, true/false renderer, short-answer fallback, curriculum export, UI/router/feature flags, BYOK latch, CI workflow definitions and the historical migration ledger. The November 10 guarded read-only preflight is historical evidence, **not a live production query for this document**. **No new local CI run, hosted DB access, production deployment or feature activation performed.** P0 must recheck HEAD, current hosted state and actual branch-protection requirements. |
 | Owners | Product owner approves production activation, spending and publication rules. Engineering implements under PR / CI / release protections. |
-| Related docs | `LEARNING_ARCHITECTURE_V2.md`, `CANONICAL_TAXONOMY_ARCHITECTURE.md`, `LEARNINGAPP_TEL_V0_5_MASTER_IMPLEMENTATION_PLAN.md`, `LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md`, `docs/learning_science/08_CONTENT_AND_IMPORT_ALIGNMENT.md`, `UI_ARCHITECTURE_LOCKED.md`, `docs/lesson_generation_prompt.md`, `docs/implementation/MKT_002B_MCP_CAPABILITY_AUDIT.md` |
+| Related docs | `LEARNING_ARCHITECTURE_V2.md`, `CANONICAL_TAXONOMY_ARCHITECTURE.md`, `docs/history/LEARNINGAPP_TEL_V0_5_MASTER_IMPLEMENTATION_PLAN.md`, `LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md`, `docs/learning_science/08_CONTENT_AND_IMPORT_ALIGNMENT.md`, `UI_ARCHITECTURE_LOCKED.md`, `docs/lesson_generation_prompt.md`, `docs/implementation/MKT_002B_MCP_CAPABILITY_AUDIT.md` |
 
 **Owner constraints (binding):** **No paid human-review budget or mandatory paid-review capacity is introduced. No planned LearningApp feature is eliminated, permanently deferred, or disabled merely to reduce the roadmap.** Independent release/security gates remain necessary. Phases establish safe dependencies, not feature limits.
 
@@ -2440,7 +2440,7 @@ Independent review artifact: *LearningApp Plan v2.5 — Independent Repository R
 
 - https://github.com/RACCHUS/LearningApp/blob/main/LEARNING_ARCHITECTURE_V2.md
 - https://github.com/RACCHUS/LearningApp/blob/main/CANONICAL_TAXONOMY_ARCHITECTURE.md
-- https://github.com/RACCHUS/LearningApp/blob/main/LEARNINGAPP_TEL_V0_5_MASTER_IMPLEMENTATION_PLAN.md
+- https://github.com/RACCHUS/LearningApp/blob/main/docs/history/LEARNINGAPP_TEL_V0_5_MASTER_IMPLEMENTATION_PLAN.md
 - https://github.com/RACCHUS/LearningApp/blob/main/LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md
 - https://github.com/RACCHUS/LearningApp/blob/main/UI_ARCHITECTURE_LOCKED.md
 - https://github.com/RACCHUS/LearningApp/blob/main/docs/lesson_generation_prompt.md
