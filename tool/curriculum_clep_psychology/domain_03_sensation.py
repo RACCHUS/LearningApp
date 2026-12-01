@@ -213,14 +213,14 @@ DOMAIN_03 = {
                     "name": "Visual and Auditory Sensory Anatomy",
                     "short_definition": "Anatomical pathways of vision (retina, rods/cones, optic nerve) and audition (eardrum, ossicles, cochlear basilar membrane).",
                     "description": "Photoreception occurs in retinal rods (dim light) and cones (color/acuity in fovea); auditory transduction occurs in the cochlea via basilar membrane hair cell deflection.",
-                    "citation": "OpenStax Psychology 1e, Section 5.2",
+                    "citation": "OpenStax Psychology 1e, Section 5.3 & 5.4",
                 },
                 {
                     "slug": "psyc-perceptual-organization",
                     "name": "Perceptual Organization and Depth Cues",
                     "short_definition": "Gestalt principles of grouping (proximity, similarity, continuity, closure) and depth perception via monocular and binocular cues.",
                     "description": "Perception synthesizes bottom-up sensory data with top-down expectations through figure-ground segregation and retinal disparity.",
-                    "citation": "OpenStax Psychology 1e, Section 5.3",
+                    "citation": "OpenStax Psychology 1e, Section 5.3 & 5.6",
                     "prerequisites": ["psyc-visual-auditory-systems"],
                 },
             ],
@@ -234,7 +234,7 @@ DOMAIN_03 = {
                         "psyc-visual-auditory-systems",
                         "psyc-perceptual-organization",
                     ],
-                    "citation": "OpenStax Psychology 1e, Section 5.2 & 5.3",
+                    "citation": "OpenStax Psychology 1e, Section 5.3, 5.4, & 5.6",
                     "blocks": [
                         {
                             "sort_order": 1,
@@ -349,7 +349,7 @@ DOMAIN_03 = {
                             "explanation": "According to Hering's opponent-process theory, color vision is governed by opposing neural channels (red-green, blue-yellow, black-white). Staring at green fatigues the green side of the red-green channel, so when neutral white light arrives the opposing red side dominates and a red afterimage appears.",
                             "difficulty": "intermediate",
                             "cognitive_level": "comprehension",
-                            "citation": "OpenStax Psychology 1e, Section 5.2",
+                            "citation": "OpenStax Psychology 1e, Section 5.3",
                             "concept_slugs": ["psyc-visual-auditory-systems"],
                         },
                         {
@@ -367,7 +367,7 @@ DOMAIN_03 = {
                             "explanation": "Cones are specialized photoreceptors densely clustered in the central fovea that function best in bright illumination, providing fine spatial detail and trichromatic color vision. Rods dominate the periphery and govern dim light vision.",
                             "difficulty": "beginner",
                             "cognitive_level": "recall",
-                            "citation": "OpenStax Psychology 1e, Section 5.2",
+                            "citation": "OpenStax Psychology 1e, Section 5.3",
                             "concept_slugs": ["psyc-visual-auditory-systems"],
                         },
                         {
@@ -403,7 +403,7 @@ DOMAIN_03 = {
                             "explanation": "The Gestalt law of continuity states that observers tend to see elements as following the smoothest continuing path, so each line is seen as carrying straight on through the crossing point. There are no gaps to fill (closure), no separate clusters (proximity), and the question is not about separating a figure from its background.",
                             "difficulty": "intermediate",
                             "cognitive_level": "comprehension",
-                            "citation": "OpenStax Psychology 1e, Section 5.3",
+                            "citation": "OpenStax Psychology 1e, Section 5.6",
                             "concept_slugs": ["psyc-perceptual-organization"],
                         },
                     ],

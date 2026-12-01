@@ -206,14 +206,14 @@ DOMAIN_11 = {
                     "name": "Psychopharmacology and Biomedical Therapies",
                     "short_definition": "Pharmacological mechanisms of antipsychotics, SSRI antidepressants, mood-stabilizing lithium, and ECT brain stimulation.",
                     "description": "Antipsychotics block dopamine receptors; SSRIs block serotonin reuptake; lithium stabilizes bipolar cycling; ECT delivers controlled seizures for severe depression.",
-                    "citation": "OpenStax Psychology 1e, Section 16.3",
+                    "citation": "OpenStax Psychology 1e, Section 16.2",
                 },
                 {
                     "slug": "psyc-treatment-efficacy-meta-analysis",
                     "name": "Evaluating Treatment Outcomes and Therapeutic Alliance",
                     "short_definition": "Empirical evaluation of psychotherapy efficacy through meta-analysis and the foundational role of the therapeutic alliance.",
                     "description": "Meta-analyses demonstrate that psychotherapy is substantially more effective than no treatment; common factors such as empathy, hope, and the therapeutic alliance are among the best-supported predictors of outcome.",
-                    "citation": "OpenStax Psychology 1e, Section 16.4",
+                    "citation": "OpenStax Psychology 1e, Section 16.2",
                     "prerequisites": ["psyc-biomedical-pharmacology"],
                 },
             ],
@@ -227,7 +227,7 @@ DOMAIN_11 = {
                         "psyc-biomedical-pharmacology",
                         "psyc-treatment-efficacy-meta-analysis",
                     ],
-                    "citation": "OpenStax Psychology 1e, Section 16.3 & 16.4",
+                    "citation": "OpenStax Psychology 1e, Section 16.2",
                     "blocks": [
                         {
                             "sort_order": 1,
@@ -325,7 +325,7 @@ DOMAIN_11 = {
                             "explanation": "SSRIs function by inhibiting the presynaptic reuptake transporter proteins for serotonin, thereby preventing serotonin from being cleared from the synaptic cleft and increasing its availability to bind to postsynaptic receptors.",
                             "difficulty": "intermediate",
                             "cognitive_level": "comprehension",
-                            "citation": "OpenStax Psychology 1e, Section 16.3",
+                            "citation": "OpenStax Psychology 1e, Section 16.2",
                             "concept_slugs": ["psyc-biomedical-pharmacology"],
                         },
                         {
@@ -343,7 +343,7 @@ DOMAIN_11 = {
                             "explanation": "Tardive dyskinesia is a serious, often permanent movement disorder caused by long-term blockade of dopamine receptors by first-generation typical antipsychotics (e.g., haloperidol), manifesting as involuntary twitches of the tongue, jaw, and facial muscles.",
                             "difficulty": "intermediate",
                             "cognitive_level": "recall",
-                            "citation": "OpenStax Psychology 1e, Section 16.3",
+                            "citation": "OpenStax Psychology 1e, Section 16.2",
                             "concept_slugs": ["psyc-biomedical-pharmacology"],
                         },
                         {
@@ -361,7 +361,7 @@ DOMAIN_11 = {
                             "explanation": "Meta-analytic reviews synthesizing hundreds of controlled outcome studies demonstrate that psychotherapy is effective: the average treated client is better off than approximately 80% of untreated individuals on waitlists, contradicting Eysenck's claim that therapy adds little beyond spontaneous remission.",
                             "difficulty": "intermediate",
                             "cognitive_level": "comprehension",
-                            "citation": "OpenStax Psychology 1e, Section 16.4",
+                            "citation": "OpenStax Psychology 1e, Section 16.2",
                             "concept_slugs": ["psyc-treatment-efficacy-meta-analysis"],
                         },
                     ],

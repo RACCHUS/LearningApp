@@ -251,14 +251,14 @@ DOMAIN_06 = {
                     "name": "Heuristics, Algorithms, and Cognitive Biases",
                     "short_definition": "Decision-making rules-of-thumb (heuristics) vs. step-by-step procedures (algorithms) and systematic cognitive biases.",
                     "description": "Heuristics trade speed for accuracy; obstacles include functional fixedness, mental set, confirmation bias, and the availability/representativeness heuristics.",
-                    "citation": "OpenStax Psychology 1e, Section 7.2 & 7.3",
+                    "citation": "OpenStax Psychology 1e, Section 7.3",
                 },
                 {
                     "slug": "psyc-language-development",
                     "name": "Language Acquisition and Psycholinguistics",
                     "short_definition": "Structure of language (phonemes, morphemes, syntax) and developmental theories (Chomsky's universal grammar vs. Skinner's reinforcement).",
                     "description": "Language acquisition unfolds through babbling, one-word, and telegraphic speech stages, supported by innate neural language acquisition mechanisms.",
-                    "citation": "OpenStax Psychology 1e, Section 7.4",
+                    "citation": "OpenStax Psychology 1e, Section 7.2",
                     "prerequisites": ["psyc-problem-solving-biases"],
                 },
             ],
@@ -272,7 +272,7 @@ DOMAIN_06 = {
                         "psyc-problem-solving-biases",
                         "psyc-language-development",
                     ],
-                    "citation": "OpenStax Psychology 1e, Section 7.2, 7.3, & 7.4",
+                    "citation": "OpenStax Psychology 1e, Section 7.2 & 7.3",
                     "blocks": [
                         {
                             "sort_order": 1,
@@ -375,7 +375,7 @@ DOMAIN_06 = {
                             "explanation": "The availability heuristic operates when individuals evaluate the probability of events based on how readily vivid examples come to mind. Sensationalized media coverage makes plane crashes easily retrievable in memory, causing people to overestimate their frequency relative to automobile accidents.",
                             "difficulty": "intermediate",
                             "cognitive_level": "application",
-                            "citation": "OpenStax Psychology 1e, Section 7.2",
+                            "citation": "OpenStax Psychology 1e, Section 7.3",
                             "concept_slugs": ["psyc-problem-solving-biases"],
                         },
                         {
@@ -393,7 +393,7 @@ DOMAIN_06 = {
                             "explanation": "Functional fixedness is the cognitive inability to view familiar tools or objects as having utility beyond their traditional designed purpose (in this case, failing to recognize that a heavy steel wrench can pound a nail just like a hammer).",
                             "difficulty": "beginner",
                             "cognitive_level": "application",
-                            "citation": "OpenStax Psychology 1e, Section 7.2",
+                            "citation": "OpenStax Psychology 1e, Section 7.3",
                             "concept_slugs": ["psyc-problem-solving-biases"],
                         },
                         {
@@ -411,7 +411,7 @@ DOMAIN_06 = {
                             "explanation": "A morpheme is the smallest unit of language carrying meaning. The word 'unbreakable' consists of three distinct morphemes: the prefix 'un-' (meaning not), the root word 'break', and the suffix '-able' (meaning capable of).",
                             "difficulty": "intermediate",
                             "cognitive_level": "analysis",
-                            "citation": "OpenStax Psychology 1e, Section 7.4",
+                            "citation": "OpenStax Psychology 1e, Section 7.2",
                             "concept_slugs": ["psyc-language-development"],
                         },
                         {
@@ -429,7 +429,7 @@ DOMAIN_06 = {
                             "explanation": "Noam Chomsky championed the nativist theory of language acquisition, asserting that humans possess an innate biological predisposition—termed the Language Acquisition Device (LAD) and Universal Grammar—that enables children to deduce grammatical rules spontaneously from exposure to speech.",
                             "difficulty": "beginner",
                             "cognitive_level": "recall",
-                            "citation": "OpenStax Psychology 1e, Section 7.4",
+                            "citation": "OpenStax Psychology 1e, Section 7.2",
                             "concept_slugs": ["psyc-language-development"],
                         },
                     ],
