@@ -14,13 +14,17 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 class FakeParametric extends ParametricPracticeService {
   int served = 0;
+  int listed = 0;
   final submitted = <String>[];
 
   @override
-  Future<List<ParametricFamily>> familiesFor(String conceptId) async => [
-    if (conceptId == 'spreadsheet-percent-format')
-      const ParametricFamily('pc-whole-percent', 'Percent change practice'),
-  ];
+  Future<List<ParametricFamily>> familiesFor(String conceptId) async {
+    listed++;
+    return [
+      if (conceptId == 'spreadsheet-percent-format')
+        const ParametricFamily('pc-whole-percent', 'Percent change practice'),
+    ];
+  }
 
   @override
   Future<ParametricItem> nextItem(String familyId) async {
@@ -112,7 +116,12 @@ void main() {
     late BridgeLibrary library;
     setUpAll(() async => library = await BridgeLibrary.load(rootBundle));
 
-    Future<void> openBridge(WidgetTester tester, {required bool on}) async {
+    Future<FakeParametric> openBridge(
+      WidgetTester tester, {
+      required bool on,
+      bool account = true,
+    }) async {
+      final service = FakeParametric();
       tester.view.physicalSize = const Size(900, 1600);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -121,9 +130,8 @@ void main() {
           overrides: [
             quickRescueEnabledProvider.overrideWithValue(true),
             parametricPracticeEnabledProvider.overrideWithValue(on),
-            parametricPracticeServiceProvider.overrideWithValue(
-              FakeParametric(),
-            ),
+            parametricPracticeHasAccountProvider.overrideWithValue(account),
+            parametricPracticeServiceProvider.overrideWithValue(service),
             bridgeLibraryProvider.overrideWith((ref) async => library),
             supportSessionStoreProvider.overrideWithValue(
               SupportSessionStore(),
@@ -159,6 +167,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      return service;
     }
 
     testWidgets('switch ON: the family card appears', (tester) async {
@@ -171,8 +180,10 @@ void main() {
       expect(find.text('Percent change practice'), findsOneWidget);
     });
 
-    testWidgets('switch OFF: no extra practice', (tester) async {
-      await openBridge(tester, on: false);
+    testWidgets('a guest sees no extra practice and the server is not asked', (
+      tester,
+    ) async {
+      final service = await openBridge(tester, on: true, account: false);
       await tester.scrollUntilVisible(
         find.byKey(const Key('bridge-not-reviewed')),
         200,
@@ -182,6 +193,21 @@ void main() {
         find.byKey(const Key('parametric-pc-whole-percent')),
         findsNothing,
       );
+      expect(service.listed, 0);
+    });
+
+    testWidgets('switch OFF: no extra practice', (tester) async {
+      final service = await openBridge(tester, on: false);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('bridge-not-reviewed')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(
+        find.byKey(const Key('parametric-pc-whole-percent')),
+        findsNothing,
+      );
+      expect(service.listed, 0);
     });
   });
 }
