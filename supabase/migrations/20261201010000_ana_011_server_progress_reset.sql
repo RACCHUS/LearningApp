@@ -395,7 +395,7 @@ DECLARE
   v_reset uuid;
   v_now timestamptz := pg_catalog.clock_timestamp();
   v_name text;
-  v_lessons text[] := '{}';
+  v_lessons text[] := '{}'::text[];
   v_rows integer := 0;
   v_courses integer := 0;
   v_attempts integer := 0;
