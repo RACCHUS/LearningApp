@@ -22,8 +22,11 @@ class ScopeResolver {
 
   static const Duration defaultCacheTtl = Duration(hours: 4);
 
+  /// `v3` (2026-11-30): scopes cached by the retired `resolve_scope` fast
+  /// path listed curriculum nodes as lessons; the new prefix makes every
+  /// device resolve its scope again once.
   static String computeConfigHash(LearningContext context) {
-    return 'v2:${context.userId}:${context.targetVersionId ?? ''}:${context.scopeMode.name}:${context.activeFocusId ?? ''}:${context.scopeConfig.toString()}';
+    return 'v3:${context.userId}:${context.targetVersionId ?? ''}:${context.scopeMode.name}:${context.activeFocusId ?? ''}:${context.scopeConfig.toString()}';
   }
 
   /// Resolves the complete scope for the given context.
@@ -207,29 +210,13 @@ class ScopeResolver {
       );
     }
 
-    // 1. Try server-side consolidated RPC first (ARCH-2, PERF-8)
-    try {
-      final rpcRes = await client.rpc('resolve_scope', params: {
-        'p_context': {
-          'id': context.id,
-          'context_id': context.id,
-          'root_type': context.rootType.name,
-          'root_id': context.rootId,
-          'target_version_id': context.targetVersionId,
-          'scope_mode': context.scopeMode.name,
-          'active_focus_id': context.activeFocusId,
-          'config_hash': configHash ?? computeConfigHash(context),
-        },
-      });
-      if (rpcRes is Map) {
-        return ResolvedScope.fromJson(rpcRes.cast<String, dynamic>());
-      }
-    } catch (e) {
-      debugPrint(
-        '⚠️ Fast resolve_scope RPC unavailable or failed ($e), falling back to client cascade',
-      );
-    }
-
+    // The server's `resolve_scope` RPC (ARCH-2) is deliberately not used: for
+    // a target it lists curriculum NODES as lesson activities (so "Start"
+    // opened a node id as a lesson and failed), returns no activities for
+    // course, module or concept roots, and ignores the focus, prerequisites,
+    // personal lessons and the offline outline cache. The cascade below is
+    // the specified resolution (§7.2/§7.3); found in the ingestion plan IN-8
+    // walk-through, 2026-11-30.
     final ResolvedScope raw;
     switch (context.rootType) {
       case ContextRootType.target:
@@ -865,10 +852,7 @@ class ScopeResolver {
     Set<String> activeNodeIds,
     List<Map<String, dynamic>> nodesList,
   ) async {
-    final nodeOrderMap = {
-      for (final n in nodesList)
-        n['id'] as String: (n['sort_order'] as num?)?.toInt() ?? 0,
-    };
+    final nodeOrderMap = outlineOrder(nodesList);
 
     final rawCandidates = <_ActivityCandidate>[];
 
@@ -978,14 +962,21 @@ class ScopeResolver {
       }
     }
 
-    // 4. Personal Lesson Overlays
-    final personalOverlaysRes = await client
-        .from('user_curriculum_resources')
-        .select('curriculum_node_id, sort_order, lessons(id, title)')
-        .inFilter('curriculum_node_id', activeNodeIds.toList())
-        .order('sort_order');
+    // 4. Personal Lesson Overlays. Signed-out guests may not read
+    // user_curriculum_resources (and have none); a refused read must not
+    // empty the whole scope, so the official lessons still show.
+    List<dynamic> personalOverlaysRes = const [];
+    try {
+      personalOverlaysRes = await client
+          .from('user_curriculum_resources')
+          .select('curriculum_node_id, sort_order, lessons(id, title)')
+          .inFilter('curriculum_node_id', activeNodeIds.toList())
+          .order('sort_order');
+    } on PostgrestException catch (e) {
+      debugPrint('Personal lessons unavailable for this scope: ${e.message}');
+    }
 
-    for (final po in (personalOverlaysRes as List)) {
+    for (final po in personalOverlaysRes) {
       final lesson = po['lessons'] as Map<String, dynamic>?;
       if (lesson != null) {
         final nId = po['curriculum_node_id'] as String;
@@ -1103,6 +1094,46 @@ class ScopeResolver {
       termIds: termIds,
       resolvedAt: DateTime.now(),
     );
+  }
+
+  /// Each node's position in the outline: parents before children, siblings
+  /// by `sort_order`. A node's own `sort_order` restarts under each parent
+  /// (objective 1.1 and 3.1 both have 1), so sorting lessons by it alone
+  /// interleaved domains and started CLEP College Algebra at 3.1.
+  @visibleForTesting
+  static Map<String, int> outlineOrder(List<Map<String, dynamic>> nodesList) {
+    int sortOf(Map<String, dynamic> n) =>
+        (n['sort_order'] as num?)?.toInt() ?? 0;
+    final ids = {for (final n in nodesList) n['id'] as String};
+    final children = <String?, List<Map<String, dynamic>>>{};
+    for (final n in nodesList) {
+      final parent = n['parent_id'] as String?;
+      children
+          .putIfAbsent(ids.contains(parent) ? parent : null, () => [])
+          .add(n);
+    }
+    for (final list in children.values) {
+      list.sort((a, b) {
+        final c = sortOf(a).compareTo(sortOf(b));
+        return c != 0 ? c : (a['id'] as String).compareTo(b['id'] as String);
+      });
+    }
+    final order = <String, int>{};
+    void visit(String? parent) {
+      for (final n in children[parent] ?? const <Map<String, dynamic>>[]) {
+        final id = n['id'] as String;
+        if (order.containsKey(id)) continue;
+        order[id] = order.length;
+        visit(id);
+      }
+    }
+
+    visit(null);
+    // Nodes in a cycle (never reached from a root) keep a stable place last.
+    for (final n in nodesList) {
+      order.putIfAbsent(n['id'] as String, () => order.length);
+    }
+    return order;
   }
 
   void _collectDescendantNodeIds(

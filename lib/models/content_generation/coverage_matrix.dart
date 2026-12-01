@@ -21,6 +21,7 @@ enum CoverageState {
   verified('★', 'Independently checked'),
   partial('◔', 'Some checks'),
   imported('◐', 'Imported'),
+  aiWritten('◐', 'AI-written'),
   external('⇢', 'Outside resource'),
   draft('✎', 'Your draft'),
   gap('○', 'Not available yet'),
@@ -83,8 +84,11 @@ class CoverageRow {
 
   /// Builds a row from `get_coverage_matrix` data and the bundled Bridges.
   ///
-  /// Content cells are "Imported" while any lesson is tagged `unreviewed`,
-  /// "Reviewed" otherwise, and a gap when nothing is there. Practice counts
+  /// Content cells are "AI-written" while any lesson is tagged
+  /// `ai-generated` (its prose was written by AI; any AI review of it is
+  /// recorded with the content, not claimed here), "Imported" while any is
+  /// tagged `unreviewed`, "Reviewed" otherwise, and a gap when nothing is
+  /// there. Practice counts
   /// reveal-the-answer prompts and graded lesson questions. Check counts
   /// independent (held-out) checks only: "Independently checked" at
   /// [independentChecksNeeded] or more, "Some checks" below that, a gap at
@@ -101,15 +105,17 @@ class CoverageRow {
     BridgeLibrary bridges,
   ) {
     final unreviewed = row['unreviewed'] == true;
-    int count(String key) => (row[key] as num?)?.toInt() ?? 0;
-    CoverageState content(int n) {
-      if (n == 0) return CoverageState.gap;
-      return unreviewed ? CoverageState.imported : CoverageState.reviewed;
-    }
-
     final tags = [
       for (final t in (row['tags'] as List? ?? const [])) t.toString(),
     ];
+    final aiWritten = tags.contains('ai-generated');
+    int count(String key) => (row[key] as num?)?.toInt() ?? 0;
+    CoverageState content(int n) {
+      if (n == 0) return CoverageState.gap;
+      if (aiWritten) return CoverageState.aiWritten;
+      return unreviewed ? CoverageState.imported : CoverageState.reviewed;
+    }
+
     final helps = bridges.forLesson(tags).bridges;
     return CoverageRow(
       objectiveId: row['objective_id'].toString(),

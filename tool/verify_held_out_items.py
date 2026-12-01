@@ -16,7 +16,9 @@ Checks every file in content/held_out/:
     that manifest;
   * answer-position spread: no single option position keys more than half
     of the single-choice items;
-  * mathematics, with sympy: the keyed numeric value or option is right and
+  * mathematics, with sympy (numbers, logarithms, complex numbers, real
+    solution sets and intervals, inverses, even/odd): the keyed numeric
+    value or option is right and
     every other option is wrong, except options listed in
     ``same_value_distractors`` (deliberate "right value, wrong form"
     distractors in simplest-form questions).
@@ -42,17 +44,92 @@ from sympy.parsing.sympy_parser import parse_expr, standard_transformations
 REPO = Path(__file__).resolve().parents[1]
 DRAFTS = REPO / "content" / "held_out"
 TYPES = {"numeric_entry", "single_choice"}
-SYMBOLS = {name: sp.Symbol(name) for name in ("x", "y", "a", "b", "n", "P", "r", "t")}
+SYMBOLS = {name: sp.Symbol(name) for name in ("x", "y", "a", "b", "n", "P", "r", "t", "k")}
 NAMES = {**SYMBOLS, "sqrt": sp.sqrt, "Rational": sp.Rational, "Abs": sp.Abs,
-         "real_root": sp.real_root}
+         "real_root": sp.real_root,
+         # CLEP College Algebra topics: logarithms, complex numbers, counting,
+         # limits for asymptotes, and real solution sets / intervals.
+         "log": sp.log, "ln": sp.log, "exp": sp.exp, "E": sp.E, "I": sp.I, "pi": sp.pi,
+         "oo": sp.oo, "factorial": sp.factorial, "binomial": sp.binomial,
+         "limit": sp.limit, "Interval": sp.Interval, "FiniteSet": sp.FiniteSet,
+         "Union": sp.Union, "EmptySet": sp.S.EmptySet, "Reals": sp.S.Reals,
+         "gcd": sp.gcd, "lcm": sp.lcm, "Mod": sp.Mod, "Sum": sp.Sum}
+XR = sp.Symbol("x", real=True)
 
 
 def expr(text: str) -> sp.Expr:
     return parse_expr(str(text), local_dict=dict(NAMES), transformations=standard_transformations)
 
 
+def as_value(e):
+    """Tuples become sympy Tuples; an inequality in x becomes its real solution set."""
+    if isinstance(e, tuple):
+        return sp.Tuple(*e)
+    if isinstance(e, sp.core.relational.Relational):
+        return sp.solveset(e, SYMBOLS["x"], domain=sp.S.Reals)
+    return e
+
+
 def same(a: sp.Expr, b: sp.Expr) -> bool:
-    return sp.simplify(a - b) == 0
+    a, b = as_value(a), as_value(b)
+    if isinstance(a, sp.Tuple) or isinstance(b, sp.Tuple):
+        return (isinstance(a, sp.Tuple) and isinstance(b, sp.Tuple) and len(a) == len(b)
+                and all(same(p, q) for p, q in zip(a, b)))
+    if isinstance(a, sp.Set) or isinstance(b, sp.Set):
+        if not (isinstance(a, sp.Set) and isinstance(b, sp.Set)):
+            return False
+        return sp.Complement(a, b) == sp.S.EmptySet and sp.Complement(b, a) == sp.S.EmptySet
+    if a == b:
+        return True
+    diff = sp.simplify(a - b)
+    if diff == 0:
+        return True
+    return sp.simplify(sp.expand_complex(sp.expand_log(diff, force=True))) == 0
+
+
+def real_solutions(equation: str) -> sp.Set:
+    """The real solutions of `<expression> = 0`."""
+    return sp.solveset(expr(equation), SYMBOLS["x"], domain=sp.S.Reals)
+
+
+def _real(text: str) -> sp.Expr:
+    """An expression in x with x taken as real (so log(exp(x)) is x)."""
+    return expr(text).subs(SYMBOLS["x"], XR)
+
+
+def system_solutions(equations: list[str]) -> sp.Set | None:
+    """Real (x, y) solutions of a system of `<expression> = 0` equations, as a
+    set of tuples; None when there are infinitely many."""
+    x, y = SYMBOLS["x"], SYMBOLS["y"]
+    sols = sp.solve([expr(e) for e in equations], [x, y], dict=True)
+    points = []
+    for sol in sols:
+        if x not in sol or y not in sol or any(v.free_symbols for v in sol.values()):
+            return None
+        if sol[x].is_real and sol[y].is_real:
+            points.append(sp.Tuple(sol[x], sol[y]))
+    return sp.FiniteSet(*points)
+
+
+def strictly_monotonic(text: str) -> bool:
+    """Never decreasing (or never increasing) with a derivative that is zero
+    only at isolated points, so the function is one-to-one on the reals."""
+    d = sp.diff(_real(text), XR)
+    zeros = sp.solveset(sp.Eq(d, 0), XR, sp.S.Reals)
+    if not isinstance(zeros, sp.FiniteSet):
+        return False
+    return any(sp.solveset(rel, XR, sp.S.Reals) == sp.S.EmptySet for rel in (d < 0, d > 0))
+
+
+def parity(text: str) -> str:
+    """even, odd or neither, for a function of x."""
+    x = SYMBOLS["x"]
+    f = expr(text)
+    if sp.simplify(f.subs(x, -x) - f) == 0:
+        return "even"
+    if sp.simplify(f.subs(x, -x) + f) == 0:
+        return "odd"
+    return "neither"
 
 
 def _norm(text: str) -> str:
@@ -225,6 +302,51 @@ def keyed_value(item: dict) -> sp.Expr | None:
         return sp.LC(sp.Poly(sp.expand(expr(v["leading_coefficient_of"])), x))
     if "largest_root_of" in v:
         return max(sp.solve(expr(v["largest_root_of"]), x))
+    if "solution_set_of" in v:
+        # `within` lists the conditions the original equation needs (for
+        # example log arguments > 0) when it is solved in a rewritten form.
+        conditions = [sp.solveset(expr(r), x, domain=sp.S.Reals) for r in v.get("within") or []]
+        return sp.Intersection(real_solutions(v["solution_set_of"]), *conditions)
+    if "complex_solution_set_of" in v:
+        return sp.solveset(expr(v["complex_solution_set_of"]), x, domain=sp.S.Complexes)
+    if "real_root_of" in v:
+        roots = real_solutions(v["real_root_of"])
+        return next(iter(roots)) if isinstance(roots, sp.FiniteSet) and len(roots) == 1 else None
+    if "count_real_solutions_of" in v:
+        roots = real_solutions(v["count_real_solutions_of"])
+        return sp.Integer(len(roots)) if isinstance(roots, sp.FiniteSet) else None
+    if "coefficient_of" in v:
+        return sp.Poly(sp.expand(expr(v["coefficient_of"])), x).coeff_monomial(x ** int(v["power"]))
+    if "domain_of" in v:
+        return sp.calculus.util.continuous_domain(_real(v["domain_of"]), XR, sp.S.Reals)
+    if "range_of" in v:
+        return sp.calculus.util.function_range(_real(v["range_of"]), XR, sp.S.Reals)
+    if "maximum_of" in v:
+        return sp.maximum(_real(v["maximum_of"]), XR, sp.S.Reals)
+    if "minimum_of" in v:
+        return sp.minimum(_real(v["minimum_of"]), XR, sp.S.Reals)
+    if "decreasing_where" in v:
+        return sp.solveset(sp.diff(_real(v["decreasing_where"]), XR) < 0, XR, sp.S.Reals)
+    if "vertical_asymptotes_of" in v:
+        f = sp.cancel(sp.together(expr(v["vertical_asymptotes_of"])))
+        return sp.solveset(sp.denom(f), x, domain=sp.S.Reals)
+    if "oblique_asymptote_of" in v:
+        f = sp.cancel(sp.together(expr(v["oblique_asymptote_of"])))
+        return sp.div(sp.numer(f), sp.denom(f), x)[0]
+    if "inequality_of" in v:
+        rels = v["inequality_of"] if isinstance(v["inequality_of"], list) else [v["inequality_of"]]
+        return sp.Intersection(*[sp.solveset(expr(r), x, domain=sp.S.Reals) for r in rels])
+    if "system" in v:
+        return system_solutions(v["system"])
+    if "system_count" in v:
+        sols = system_solutions(v["system_count"])
+        return sp.oo if sols is None else sp.Integer(len(sols))
+    if "system_solve_for" in v:
+        sols = system_solutions(v["system_solve_for"])
+        if sols is None or len(sols) != 1:
+            return None
+        point = next(iter(sols))
+        return point[0] if v.get("variable", "x") == "x" else point[1]
     if "denominator_zero_of" in v:
         roots = sp.solve(sp.denom(sp.together(expr(v["denominator_zero_of"]))), x)
         return roots[0] if len(roots) == 1 else None
@@ -272,6 +394,68 @@ def check_item(item: dict) -> list[str]:
         zeros = [i for i, t in enumerate(v["zero_options"]) if t is not None and same(expr(t), 0)]
         if zeros != [idx]:
             problems.append(f"{iid}: true options are {zeros}, keyed {idx}")
+        return problems
+    def one_key(label: str, hits: list[int]) -> list[str]:
+        return [] if hits == [idx] else [f"{iid}: {label} options are {hits}, keyed {idx}"]
+
+    for list_kind in ("functions", "relations", "primes", "rational_sets", "sequences"):
+        if list_kind in v and len(v[list_kind]) != len(options):
+            return [f"{iid}: verify {list_kind} must match the options"]
+    if "functions" in v and "want" in v:
+        want = v["want"]
+        if want in ("even", "odd"):
+            return one_key(want, [i for i, f in enumerate(v["functions"]) if parity(f) == want])
+        if want == "one_to_one":
+            return one_key("one-to-one", [i for i, f in enumerate(v["functions"]) if strictly_monotonic(f)])
+        return [f"{iid}: unknown want {want!r}"]
+    if "relations" in v:
+        def not_function(pairs):
+            return any(p[0] == q[0] and p[1] != q[1] for p in pairs for q in pairs)
+        return one_key("non-function", [i for i, r in enumerate(v["relations"]) if not_function(r)])
+    if "primes" in v:
+        return one_key("prime", [i for i, n in enumerate(v["primes"]) if sp.isprime(int(n))])
+    if "rational_sets" in v:
+        return one_key("all-rational", [i for i, vals in enumerate(v["rational_sets"])
+                                        if all(expr(t).is_rational for t in vals)])
+    if "sequences" in v:
+        def geometric(terms):
+            t = [expr(str(z)) for z in terms]
+            return all(z != 0 for z in t) and len({sp.nsimplify(t[i + 1] / t[i]) for i in range(len(t) - 1)}) == 1
+        return one_key("geometric", [i for i, seq in enumerate(v["sequences"]) if geometric(seq)])
+    if "passes_through" in v:
+        x = SYMBOLS["x"]
+        lines = v.get("options") or []
+        if len(lines) != len(options):
+            return [f"{iid}: verify options must match the options"]
+        return one_key("line", [i for i, f in enumerate(lines)
+                                if all(same(expr(f).subs(x, px), py) for px, py in v["passes_through"])])
+    if "composes_to" in v:
+        x = SYMBOLS["x"]
+        target = expr(v["composes_to"])
+        pairs = v.get("options") or []
+        if len(pairs) != len(options):
+            return [f"{iid}: verify options must match the options"]
+        return one_key("composition", [i for i, (f, g) in enumerate(pairs)
+                                       if same(expr(f).subs(x, expr(g)), target)])
+    if "parity_of" in v:
+        labels = [str(t).strip().lower() for t in v.get("parity_options") or []]
+        if len(labels) != len(options):
+            return [f"{iid}: parity_options must match the options"]
+        right = parity(v["parity_of"])
+        keyed = [i for i, t in enumerate(labels) if t == right]
+        if keyed != [idx]:
+            problems.append(f"{iid}: the function is {right}; keyed option {idx}")
+        return problems
+    if "inverse_of" in v:
+        f = _real(v["inverse_of"])
+        opts = v.get("options") or []
+        if len(opts) != len(options):
+            return [f"{iid}: verify options must match the options"]
+        inverses = [i for i, g in enumerate(opts)
+                    if sp.simplify(f.subs(XR, _real(g)) - XR) == 0
+                    and sp.simplify(_real(g).subs(XR, f) - XR) == 0]
+        if inverses != [idx]:
+            problems.append(f"{iid}: inverse options are {inverses}, keyed {idx}")
         return problems
     if "valid_cell_refs" in v:
         valid = [i for i, t in enumerate(v["valid_cell_refs"]) if _CELL.match(str(t))]

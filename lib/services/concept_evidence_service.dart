@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:uuid/uuid.dart';
+import '../models/learning_event.dart';
 import '../models/spaced_repetition.dart';
 import '../models/user_concept_state.dart';
 
@@ -10,8 +12,12 @@ import '../models/user_concept_state.dart';
 /// - SM-2 Recall Grade: grade >= 3 => 1.0, else 0.0
 /// - Rubric / Partial credit: fractional value (0.0 ... 1.0)
 ///
-/// Propagates evidence to all concepts mapped to the content item and updates
-/// the user's analytical projection in `user_concept_state`.
+/// Propagates evidence to all concepts mapped to the content item. The
+/// projection in `user_concept_state` is written by the server only
+/// (20261107050000 revoked client writes): each mapped concept is sent as a
+/// `concept_evidence` learning event through `record_events`, which updates
+/// the projection. The direct client upsert this replaced was refused (42501),
+/// so no evidence reached a learner's concept model (found 2026-11-30).
 class ConceptEvidenceService {
   final SupabaseClient? _supabaseClient;
 
@@ -50,6 +56,9 @@ class ConceptEvidenceService {
         userId: userId,
         evidenceValue: normalizedEvidence,
         mappedConcepts: mappedConcepts,
+        itemType: contentType.dbValue,
+        itemId: contentId,
+        contextId: lessonId,
       );
     } catch (e) {
       debugPrint('⚠️ Error propagating concept evidence for content $contentId: $e');
@@ -85,12 +94,13 @@ class ConceptEvidenceService {
 
       if (mappedConcepts.isEmpty) return false;
 
-      await _applyMappedEvidence(
+      return await _applyMappedEvidence(
         userId: userId,
         evidenceValue: evidenceValue.clamp(0.0, 1.0),
         mappedConcepts: mappedConcepts,
+        itemType: 'assessment_item',
+        itemId: assessmentItemId,
       );
-      return true;
     } catch (e) {
       debugPrint(
         '⚠️ Error propagating assessment-item evidence for '
@@ -100,53 +110,46 @@ class ConceptEvidenceService {
     }
   }
 
-  Future<void> _applyMappedEvidence({
+  /// Sends one `concept_evidence` event per mapped concept to the server,
+  /// which updates `user_concept_state`. Returns true when every event was
+  /// accepted (or was already recorded).
+  Future<bool> _applyMappedEvidence({
     required String userId,
     required double evidenceValue,
     required List<({String conceptId, double weight})> mappedConcepts,
+    required String itemType,
+    required String itemId,
+    String? contextId,
   }) async {
-    final now = DateTime.now();
-
-    for (final mapping in mappedConcepts) {
-      final conceptId = mapping.conceptId;
-      final weight = mapping.weight.clamp(0.0, 1.0);
-
-      final existingRes = await _supabase
-          .from('user_concept_state')
-          .select()
-          .eq('user_id', userId)
-          .eq('concept_id', conceptId)
-          .maybeSingle();
-
-      final existing =
-          existingRes != null ? UserConceptState.fromJson(existingRes) : null;
-      final newWeightedTotal = (existing?.weightedTotal ?? 0.0) + weight;
-      final newWeightedCorrect =
-          (existing?.weightedCorrect ?? 0.0) + (evidenceValue * weight);
-      final newEvidenceCount = (existing?.evidenceCount ?? 0) + 1;
-      final accuracy = newWeightedTotal > 0
-          ? (newWeightedCorrect / newWeightedTotal).clamp(0.0, 1.0)
-          : 0.0;
-
-      final computed = UserConceptState.computeBandAndConfidence(
-        accuracy: accuracy,
-        evidenceCount: newEvidenceCount,
-      );
-
-      final updatedState = UserConceptState(
-        userId: userId,
-        conceptId: conceptId,
-        retrievalBand: computed.band,
-        confidence: computed.confidence,
-        evidenceCount: newEvidenceCount,
-        weightedCorrect: newWeightedCorrect,
-        weightedTotal: newWeightedTotal,
-        lastEvidenceAt: now,
-        updatedAt: now,
-      );
-
-      await _supabase.from('user_concept_state').upsert(updatedState.toJson());
-    }
+    if (mappedConcepts.isEmpty) return false;
+    // One session per call with explicit sequence numbers: without them the
+    // server gives every event of the call the same number and keeps only
+    // one ("sequence_conflict").
+    final sessionId = const Uuid().v4();
+    final events = [
+      for (final (i, mapping) in mappedConcepts.indexed)
+        LearningEvent(
+          userId: userId,
+          sessionId: sessionId,
+          clientSeq: i + 1,
+          eventType: 'concept_evidence',
+          itemType: itemType,
+          itemId: itemId,
+          contextId: contextId,
+          score: evidenceValue,
+          metadata: {
+            'concept_id': mapping.conceptId,
+            'weight': mapping.weight.clamp(0.0, 1.0),
+          },
+        ).toJson(),
+    ];
+    final res = await _supabase.rpc('record_events', params: {'p_events': events});
+    final results = (res is Map ? res['results'] : null) as List?;
+    if (results == null) return false;
+    return results.every((r) {
+      final status = (r as Map?)?['status'];
+      return status == 'accepted' || status == 'duplicate_noop';
+    });
   }
 
   /// Resolves mapped concepts and their weights for an item.

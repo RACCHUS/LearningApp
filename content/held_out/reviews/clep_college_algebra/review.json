@@ -1,0 +1,1922 @@
+[
+ {
+  "id": "clepalg-ho-1-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "4"
+ },
+ {
+  "id": "clepalg-ho-1-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x$"
+ },
+ {
+  "id": "clepalg-ho-1-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$11\\sqrt{2}$"
+ },
+ {
+  "id": "clepalg-ho-1-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "24000"
+ },
+ {
+  "id": "clepalg-ho-1-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x^{2/3}$"
+ },
+ {
+  "id": "clepalg-ho-1-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$4.07 \\times 10^{-4}$"
+ },
+ {
+  "id": "clepalg-ho-1-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$9x^2 - 12x + 4$"
+ },
+ {
+  "id": "clepalg-ho-1-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$2x(x - 3)(x + 3)$"
+ },
+ {
+  "id": "clepalg-ho-1-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "2"
+ },
+ {
+  "id": "clepalg-ho-1-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x^3 + 125$"
+ },
+ {
+  "id": "clepalg-ho-1-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$(3x - 4)(2x + 3)$"
+ },
+ {
+  "id": "clepalg-ho-1-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "-9"
+ },
+ {
+  "id": "clepalg-ho-1-3-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$\\frac{x - 3}{x - 2}$"
+ },
+ {
+  "id": "clepalg-ho-1-3-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "5"
+ },
+ {
+  "id": "clepalg-ho-1-3-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$\\frac{x + 3}{x(x + 1)}$"
+ },
+ {
+  "id": "clepalg-ho-1-3-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$\\frac{x}{x - 2}$"
+ },
+ {
+  "id": "clepalg-ho-1-3-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Approved, non-blocking: close in shape to the course item 'excluded values of (x - 4)/(x^2 - 9)' (same numerator, same question); it tests a different trap (cancellable factor), so kept, but consider a different numerator.",
+  "suggested_fix": null,
+  "your_answer": "$x = 4$ and $x = -4$"
+ },
+ {
+  "id": "clepalg-ho-1-3-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "2"
+ },
+ {
+  "id": "clepalg-ho-1-4-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "-7"
+ },
+ {
+  "id": "clepalg-ho-1-4-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "10"
+ },
+ {
+  "id": "clepalg-ho-1-4-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$3 - x$"
+ },
+ {
+  "id": "clepalg-ho-1-4-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$|ab| = |a|\\,|b|$"
+ },
+ {
+  "id": "clepalg-ho-1-4-e",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "fail"
+  },
+  "reasons": "Explanation contains literal backslash-quote characters (\\\"at most 3\\\") because the YAML scalar is unquoted, so the learner would see stray backslashes.",
+  "suggested_fix": "Replace \\\"at most 3\\\" with plain quotes or no quotes: 'and \"at most 3\" means $\\le 3$' (use a YAML quoting style that does not leave backslashes).",
+  "your_answer": "$|x - 4| \\le 3$"
+ },
+ {
+  "id": "clepalg-ho-1-4-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "6"
+ },
+ {
+  "id": "clepalg-ho-1-5-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "7"
+ },
+ {
+  "id": "clepalg-ho-1-5-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$3\\log_b x - \\log_b y$"
+ },
+ {
+  "id": "clepalg-ho-1-5-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "1.5"
+ },
+ {
+  "id": "clepalg-ho-1-5-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$125$"
+ },
+ {
+  "id": "clepalg-ho-1-5-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "1.486"
+ },
+ {
+  "id": "clepalg-ho-1-5-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$y = e^{2x}$"
+ },
+ {
+  "id": "clepalg-ho-2-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "9"
+ },
+ {
+  "id": "clepalg-ho-2-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "4.5"
+ },
+ {
+  "id": "clepalg-ho-2-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x < -3$"
+ },
+ {
+  "id": "clepalg-ho-2-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$y = -2x + 3$"
+ },
+ {
+  "id": "clepalg-ho-2-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$-2 \\le x < 3$"
+ },
+ {
+  "id": "clepalg-ho-2-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "150"
+ },
+ {
+  "id": "clepalg-ho-2-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x = 7$ or $x = -1$"
+ },
+ {
+  "id": "clepalg-ho-2-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "-44"
+ },
+ {
+  "id": "clepalg-ho-2-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Approved, non-blocking: 'Infinitely many' is a weak distractor.",
+  "suggested_fix": null,
+  "your_answer": "Exactly one"
+ },
+ {
+  "id": "clepalg-ho-2-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "5"
+ },
+ {
+  "id": "clepalg-ho-2-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "-18"
+ },
+ {
+  "id": "clepalg-ho-2-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$\\frac{-3 \\pm \\sqrt{41}}{4}$"
+ },
+ {
+  "id": "clepalg-ho-2-3-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x = 2$ only"
+ },
+ {
+  "id": "clepalg-ho-2-3-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "7"
+ },
+ {
+  "id": "clepalg-ho-2-3-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x = 3$ or $x = -\\frac{13}{3}$"
+ },
+ {
+  "id": "clepalg-ho-2-3-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "No solution"
+ },
+ {
+  "id": "clepalg-ho-2-3-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "13"
+ },
+ {
+  "id": "clepalg-ho-2-3-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x = 2$ only"
+ },
+ {
+  "id": "clepalg-ho-2-4-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$(3, 2)$"
+ },
+ {
+  "id": "clepalg-ho-2-4-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "11"
+ },
+ {
+  "id": "clepalg-ho-2-4-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "Infinitely many"
+ },
+ {
+  "id": "clepalg-ho-2-4-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$(3, 6)$ and $(-1, -2)$"
+ },
+ {
+  "id": "clepalg-ho-2-4-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "-1"
+ },
+ {
+  "id": "clepalg-ho-2-4-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "inconsistent (no solution)"
+ },
+ {
+  "id": "clepalg-ho-2-5-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "3"
+ },
+ {
+  "id": "clepalg-ho-2-5-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "29"
+ },
+ {
+  "id": "clepalg-ho-2-5-c",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "fail",
+   "explanation": "pass"
+  },
+  "reasons": "Near-copy of the course item 'Solve log_2(x) + log_2(x - 3) = 2': same two arguments x and x - 3, same product-rule-then-quadratic path; only the base and right-hand side changed.",
+  "suggested_fix": "Change the expression, e.g. 'Solve log x + log(x + 9) = 1' (x^2 + 9x - 10 = 0, x = 1 or -10; -10 rejected, so x = 1), with the same options pattern re-keyed.",
+  "your_answer": "$x = 5$ only"
+ },
+ {
+  "id": "clepalg-ho-2-5-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "32000"
+ },
+ {
+  "id": "clepalg-ho-2-5-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "24"
+ },
+ {
+  "id": "clepalg-ho-2-5-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x = \\frac{\\ln 7}{2}$"
+ },
+ {
+  "id": "clepalg-ho-3-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "18"
+ },
+ {
+  "id": "clepalg-ho-3-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x \\le 3$"
+ },
+ {
+  "id": "clepalg-ho-3-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$y \\ge 4$"
+ },
+ {
+  "id": "clepalg-ho-3-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$\\{(2, 1), (2, 5), (3, 6)\\}$"
+ },
+ {
+  "id": "clepalg-ho-3-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x > -5$"
+ },
+ {
+  "id": "clepalg-ho-3-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Approved, non-blocking: solving f(x) = 2 is closer to objective 3.2/2.3 than to 'evaluate functions and domain/range'; still acceptable for 3.1.",
+  "suggested_fix": null,
+  "your_answer": "7"
+ },
+ {
+  "id": "clepalg-ho-3-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "17"
+ },
+ {
+  "id": "clepalg-ho-3-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$4x^2 + 20x + 24$"
+ },
+ {
+  "id": "clepalg-ho-3-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "3"
+ },
+ {
+  "id": "clepalg-ho-3-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x \\ge 4$"
+ },
+ {
+  "id": "clepalg-ho-3-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "10"
+ },
+ {
+  "id": "clepalg-ho-3-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$f(x) = \\sqrt{x}$, $g(x) = x^2 + 1$"
+ },
+ {
+  "id": "clepalg-ho-3-3-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "-7"
+ },
+ {
+  "id": "clepalg-ho-3-3-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "Odd"
+ },
+ {
+  "id": "clepalg-ho-3-3-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$f(x) = x^4 - 3x^2 + 1$"
+ },
+ {
+  "id": "clepalg-ho-3-3-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x = -3$, $0$ and $3$"
+ },
+ {
+  "id": "clepalg-ho-3-3-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "13"
+ },
+ {
+  "id": "clepalg-ho-3-3-f",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_best": "fail",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "'On which interval is f increasing?' has more than one true option: f is also increasing on (-1, inf) and (2, inf), which are sub-intervals of (-2, inf). The question does not say 'largest'/'all'.",
+  "suggested_fix": "Ask 'On which interval is f(x) = (x + 2)^2 - 1 decreasing?' with options (-inf, -2), (-2, inf), (-inf, -1), (-1, inf): only (-inf, -2) is decreasing. Or keep 'increasing' and say 'the largest interval on which f is increasing' and replace the sub-interval distractors with (-inf, -1) and (-inf, 2).",
+  "your_answer": "Own answer: f is increasing on (-2, inf) but ALSO on (-1, inf) and (2, inf); key option is the maximal interval"
+ },
+ {
+  "id": "clepalg-ho-3-4-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$y = \\sqrt{x + 3} - 2$"
+ },
+ {
+  "id": "clepalg-ho-3-4-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "shifted right 1, stretched vertically by a factor of 3 and reflected across the $x$-axis"
+ },
+ {
+  "id": "clepalg-ho-3-4-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Approved, non-blocking: same template as the course item 'point (3, 8) on y = f(x) -> y = 2f(x - 1) + 3' (also coefficient 2); numbers, point and the question asked differ.",
+  "suggested_fix": null,
+  "your_answer": "13"
+ },
+ {
+  "id": "clepalg-ho-3-4-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Approved, non-blocking: distractor |-x-4| is odd, but the item is fair.",
+  "suggested_fix": null,
+  "your_answer": "$y = |x| + 4$"
+ },
+ {
+  "id": "clepalg-ho-3-4-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$y = g(2x)$"
+ },
+ {
+  "id": "clepalg-ho-3-4-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "-8"
+ },
+ {
+  "id": "clepalg-ho-3-5-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$\\frac{4x + 2}{3 - x}$"
+ },
+ {
+  "id": "clepalg-ho-3-5-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "3"
+ },
+ {
+  "id": "clepalg-ho-3-5-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$f(x) = x^3 + 2$"
+ },
+ {
+  "id": "clepalg-ho-3-5-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$(-5, 2)$"
+ },
+ {
+  "id": "clepalg-ho-3-5-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "9"
+ },
+ {
+  "id": "clepalg-ho-3-5-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$\\ln(x - 2)$"
+ },
+ {
+  "id": "clepalg-ho-3-6-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Approved, non-blocking: leading coefficient 6 over 3 is similar to the course item (6x^2 - 5x + 1)/(2x^2 + 7); different expression and answer.",
+  "suggested_fix": null,
+  "your_answer": "2"
+ },
+ {
+  "id": "clepalg-ho-3-6-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x = 3$ and $x = -2$"
+ },
+ {
+  "id": "clepalg-ho-3-6-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "4"
+ },
+ {
+  "id": "clepalg-ho-3-6-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$y = x + 2$"
+ },
+ {
+  "id": "clepalg-ho-3-6-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "4"
+ },
+ {
+  "id": "clepalg-ho-3-6-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$\\frac{5x + 2}{x^2 - 9}$"
+ },
+ {
+  "id": "clepalg-ho-4-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "Associative property of addition"
+ },
+ {
+  "id": "clepalg-ho-4-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "12"
+ },
+ {
+  "id": "clepalg-ho-4-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$97$"
+ },
+ {
+  "id": "clepalg-ho-4-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$\\{-4,\\ \\frac{2}{3},\\ 0.\\overline{6}\\}$"
+ },
+ {
+  "id": "clepalg-ho-4-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "90"
+ },
+ {
+  "id": "clepalg-ho-4-1-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Approved, non-blocking: remainder of 2^10 mod 7 is modular arithmetic, a stretch for 'divisibility' but within 4.1.",
+  "suggested_fix": null,
+  "your_answer": "2"
+ },
+ {
+  "id": "clepalg-ho-4-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$14 + 5i$"
+ },
+ {
+  "id": "clepalg-ho-4-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$-i$"
+ },
+ {
+  "id": "clepalg-ho-4-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$2 + i$"
+ },
+ {
+  "id": "clepalg-ho-4-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "25"
+ },
+ {
+  "id": "clepalg-ho-4-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$x = -2 \\pm 3i$"
+ },
+ {
+  "id": "clepalg-ho-4-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "10"
+ },
+ {
+  "id": "clepalg-ho-4-3-a",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "fail",
+   "explanation": "pass"
+  },
+  "reasons": "Near-copy of the course assessment item 'Find the 20th term of an arithmetic sequence with a_1 = 7 and common difference d = 4': same a_1, same n, same wording; only d changed (and the answer).",
+  "suggested_fix": "Change the sequence entirely, e.g. 'a_1 = 15, d = -2; find a_25' (answer -33).",
+  "your_answer": "-50"
+ },
+ {
+  "id": "clepalg-ho-4-3-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "1600"
+ },
+ {
+  "id": "clepalg-ho-4-3-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$-486$"
+ },
+ {
+  "id": "clepalg-ho-4-3-d",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "fail",
+   "explanation": "pass"
+  },
+  "reasons": "Identical series to the course assessment item (12 + 4 + 4/3 + 4/9 + ...), same question, same answer 18.",
+  "suggested_fix": "Use a different series, e.g. '18 + 6 + 2 + ...' (r = 1/3, sum 27) or '20 - 10 + 5 - ...' (r = -1/2, sum 40/3 is NOT a terminating decimal, so avoid); '18 + 6 + 2 + ...' with answer 27 is a safe choice.",
+  "your_answer": "18"
+ },
+ {
+  "id": "clepalg-ho-4-3-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$5, 10, 20, 40, \\ldots$"
+ },
+ {
+  "id": "clepalg-ho-4-3-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "35"
+ },
+ {
+  "id": "clepalg-ho-4-4-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "504"
+ },
+ {
+  "id": "clepalg-ho-4-4-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "120"
+ },
+ {
+  "id": "clepalg-ho-4-4-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$\\binom{8}{2}$"
+ },
+ {
+  "id": "clepalg-ho-4-4-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "40"
+ },
+ {
+  "id": "clepalg-ho-4-4-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "$30$"
+ },
+ {
+  "id": "clepalg-ho-4-4-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "All checks pass; SymPy confirms the key and exactly one correct option.",
+  "suggested_fix": null,
+  "your_answer": "5040"
+ }
+]

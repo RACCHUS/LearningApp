@@ -368,7 +368,7 @@ void main() {
         expect(baseContext.scopeConfig.containsKey('fast_preference'), isFalse);
         expect(
           ScopeResolver.computeConfigHash(baseContext),
-          equals('v2:user-cross-device::coreAndPrerequisites::{}'),
+          equals('v3:user-cross-device::coreAndPrerequisites::{}'),
         );
       },
     );

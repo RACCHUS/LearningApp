@@ -173,6 +173,11 @@ def build_manifest() -> dict:
     for d in manifest["domains"]:
         for o in d.get("objectives", []):
             for l in o.get("lessons", []):
+                # Provenance (plan v1.2 D-16 labels): the lesson prose is AI-written.
+                # The coverage view shows "AI-written", never "Reviewed", and the
+                # existing "Rate this lesson" chips apply to it.
+                if "ai-generated" not in l.setdefault("tags", []):
+                    l["tags"].append("ai-generated")
                 # Attach 2 formative check-for-understanding questions per lesson
                 title = l.get("title", "")
                 l["questions"] = FORMATIVE_QUESTIONS_BY_LESSON.get(title, [])

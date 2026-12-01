@@ -130,6 +130,7 @@ domains:
       - history
       - perspectives
       - foundations
+      - ai-generated
       concept_slugs:
       - psyc-structuralism
       - psyc-functionalism
@@ -351,6 +352,7 @@ domains:
       - experiment
       - ethics
       - variables
+      - ai-generated
       concept_slugs:
       - psyc-experimental-methodology
       - psyc-correlational-research
@@ -609,6 +611,7 @@ domains:
       - neuron
       - action-potential
       - neurotransmitters
+      - ai-generated
       concept_slugs:
       - psyc-neuron-structure
       - psyc-neurotransmitters
@@ -821,6 +824,7 @@ domains:
       - split-brain
       - autonomic
       - limbic
+      - ai-generated
       concept_slugs:
       - psyc-brain-structures
       - psyc-hemispheric-specialization
@@ -1058,6 +1062,7 @@ domains:
       - thresholds
       - transduction
       - webers-law
+      - ai-generated
       concept_slugs:
       - psyc-sensory-thresholds
       - psyc-signal-detection
@@ -1248,6 +1253,7 @@ domains:
       - gestalt
       - color-theory
       - depth
+      - ai-generated
       concept_slugs:
       - psyc-visual-auditory-systems
       - psyc-perceptual-organization
@@ -1482,6 +1488,7 @@ domains:
       - rem
       - delta
       - brainwaves
+      - ai-generated
       concept_slugs:
       - psyc-circadian-rhythms
       - psyc-sleep-stages
@@ -1623,6 +1630,7 @@ domains:
       - apnea
       - activation-synthesis
       - drugs
+      - ai-generated
       concept_slugs:
       - psyc-sleep-disorders-dreams
       - psyc-psychoactive-drugs
@@ -1816,6 +1824,7 @@ domains:
       - conditioning
       - watson
       - extinction
+      - ai-generated
       concept_slugs:
       - psyc-classical-conditioning
       - psyc-biological-constraints
@@ -2019,6 +2028,7 @@ domains:
       - reinforcement
       - schedules
       - bandura
+      - ai-generated
       concept_slugs:
       - psyc-operant-conditioning
       - psyc-observational-learning
@@ -2233,6 +2243,7 @@ domains:
       - interference
       - amnesia
       - ebbinghaus
+      - ai-generated
       concept_slugs:
       - psyc-memory-models
       - psyc-memory-systems-forgetting
@@ -2457,6 +2468,7 @@ domains:
       - chomsky
       - language
       - problem-solving
+      - ai-generated
       concept_slugs:
       - psyc-problem-solving-biases
       - psyc-language-development
@@ -2680,6 +2692,7 @@ domains:
       - yerkes-dodson
       - hypothalamus
       - maslow
+      - ai-generated
       concept_slugs:
       - psyc-motivation-theories
       - psyc-hunger-physiology
@@ -2839,6 +2852,7 @@ domains:
       - schachter-singer
       - stress
       - selye
+      - ai-generated
       concept_slugs:
       - psyc-emotion-theories
       - psyc-stress-gas
@@ -3027,6 +3041,7 @@ domains:
       - vygotsky
       - conservation
       - teratogens
+      - ai-generated
       concept_slugs:
       - psyc-prenatal-infant-development
       - psyc-cognitive-development-stages
@@ -3215,6 +3230,7 @@ domains:
       - erikson
       - kohlberg
       - parenting
+      - ai-generated
       concept_slugs:
       - psyc-attachment-parenting
       - psyc-psychosocial-moral-development
@@ -3415,6 +3431,7 @@ domains:
       - defense-mechanisms
       - humanism
       - rogers
+      - ai-generated
       concept_slugs:
       - psyc-freudian-psychodynamics
       - psyc-humanistic-personality
@@ -3607,6 +3624,7 @@ domains:
       - bandura
       - mmpi
       - rorschach
+      - ai-generated
       concept_slugs:
       - psyc-big-five-traits
       - psyc-social-cognitive-assessment
@@ -3830,6 +3848,7 @@ domains:
       - ocd
       - ptsd
       - rosenhan
+      - ai-generated
       concept_slugs:
       - psyc-disorder-classification
       - psyc-anxiety-ocd-ptsd
@@ -4035,6 +4054,7 @@ domains:
       - schizophrenia
       - dopamine
       - personality-disorders
+      - ai-generated
       concept_slugs:
       - psyc-mood-bipolar-disorders
       - psyc-schizophrenia-personality
@@ -4242,6 +4262,7 @@ domains:
       - desensitization
       - beck
       - rogers
+      - ai-generated
       concept_slugs:
       - psyc-psychotherapy-modalities
       - psyc-cognitive-behavioral-therapy
@@ -4422,6 +4443,7 @@ domains:
       - lithium
       - ect
       - meta-analysis
+      - ai-generated
       concept_slugs:
       - psyc-biomedical-pharmacology
       - psyc-treatment-efficacy-meta-analysis
@@ -4598,6 +4620,7 @@ domains:
       - conformity
       - milgram
       - asch
+      - ai-generated
       concept_slugs:
       - psyc-attribution-dissonance
       - psyc-conformity-obedience
@@ -4829,6 +4852,7 @@ domains:
       - polarization
       - bystander
       - altruism
+      - ai-generated
       concept_slugs:
       - psyc-group-dynamics
       - psyc-prejudice-altruism
@@ -5047,6 +5071,7 @@ domains:
       - validity
       - intelligence
       - psychometrics
+      - ai-generated
       concept_slugs:
       - psyc-descriptive-inferential-statistics
       - psyc-psychometric-reliability-validity

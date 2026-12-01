@@ -109,7 +109,10 @@ def build_manifest() -> dict:
         "target": {
             "slug": "clep-college-algebra",
             "title": "CLEP College Algebra",
-            "version_code": "2026",
+            # 2026-R2 (2026-11-30): adds 120 AI-reviewed held-out checks
+            # (content/held_out/clep_college_algebra.yaml) and the ai-generated
+            # tag. Held-out checks attach per version, so publish them together.
+            "version_code": "2026-R2",
             "version_title": "CLEP College Algebra (2026 Official Blueprint Edition)",
             "version_description": "Authoritative, psychometrically grounded curriculum covering all 4 official College Board domains for the CLEP College Algebra examination. Grounded in College Board blueprints and OpenStax College Algebra 1e open educational resources.",
         },
@@ -149,6 +152,11 @@ def build_manifest() -> dict:
     for d in manifest["domains"]:
         for o in d.get("objectives", []):
             for l in o.get("lessons", []):
+                # Provenance (plan v1.2 D-16 labels): the lesson prose is AI-written.
+                # The coverage view shows "AI-written", never "Reviewed", and the
+                # existing "Rate this lesson" chips apply to it.
+                if "ai-generated" not in l.setdefault("tags", []):
+                    l["tags"].append("ai-generated")
                 # Attach 2 formative check-for-understanding questions per lesson
                 title = l.get("title", "")
                 l["questions"] = FORMATIVE_QUESTIONS_BY_LESSON.get(title, [])

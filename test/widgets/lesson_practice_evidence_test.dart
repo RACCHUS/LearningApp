@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/learning_strategy.dart';
 import 'package:learning_pwa/models/lesson_block.dart';
@@ -74,6 +75,45 @@ void main() {
     testWidgets('a right or wrong pick is reported once', (tester) async {
       expect(await run(tester, block(), pick: 'Paris', reveals: 3), [true]);
       expect(await run(tester, block(), pick: 'Rome'), [false]);
+    });
+
+    testWidgets('math options render as math and can still be picked', (
+      tester,
+    ) async {
+      final b = LessonBlock(
+        id: 'synth-q-2',
+        lessonId: 'l1',
+        sortOrder: 0,
+        blockType: LessonBlockType.practicePrompt,
+        content: {
+          'prompt': r'Radical form of $x^{2/5}$?',
+          'options': [r'$\sqrt{x^5}$', r'$\sqrt[5]{x^2}$', '5x^2'],
+          'answer': r'$\sqrt[5]{x^2}$',
+        },
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      );
+      final reports = <bool>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: PracticePromptBlockWidget(
+                block: b,
+                onFirstChecked: reports.add,
+              ),
+            ),
+          ),
+        ),
+      );
+      // Raw LaTeX is not shown as text; the two math options are rendered.
+      expect(find.text(r'$\sqrt{x^5}$'), findsNothing);
+      expect(find.byType(Math), findsNWidgets(3)); // prompt + 2 options
+      await tester.tap(find.byType(Math).at(2));
+      await tester.pump();
+      await tester.tap(find.byType(ElevatedButton));
+      await tester.pump();
+      expect(reports, [true]);
     });
 
     testWidgets('no pick, or an answer that matches no option: nothing', (

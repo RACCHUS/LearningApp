@@ -183,6 +183,33 @@ void main() {
       expect(fromJson.scopeMode, ScopeMode.custom);
       expect(fromJson.scopeConfig['excludeGenEd'], isTrue);
     });
+
+    test('scope_mode is stored in the database form and read in both forms', () {
+      // learning_contexts.scope_mode only accepts snake_case; the Dart name
+      // failed every sync (23514). Older cached contexts used the Dart name.
+      for (final (mode, wire) in [
+        (ScopeMode.coreOnly, 'core_only'),
+        (ScopeMode.coreAndPrerequisites, 'core_and_prerequisites'),
+        (ScopeMode.custom, 'custom'),
+      ]) {
+        final ctx = LearningContext(
+          id: 'ctx-$wire',
+          userId: 'u1',
+          label: 'Goal',
+          rootType: ContextRootType.target,
+          rootId: 'target-1',
+          lastActiveAt: DateTime(2026, 11, 30),
+          scopeMode: mode,
+        );
+        final json = ctx.toJson();
+        expect(json['scope_mode'], wire);
+        expect(LearningContext.fromJson(json).scopeMode, mode);
+        expect(
+          LearningContext.fromJson({...json, 'scope_mode': mode.name}).scopeMode,
+          mode,
+        );
+      }
+    });
   });
 
   group('ReviewableItem standalone flashcard compatibility', () {

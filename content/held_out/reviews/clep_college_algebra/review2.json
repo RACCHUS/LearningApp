@@ -1,0 +1,98 @@
+[
+ {
+  "id": "clepalg-ho-1-3-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "New numerator x+5 and denominator x^2-25 differ from the course item; same skill, no copied expression. Correct and single best.",
+  "suggested_fix": null,
+  "your_answer": "$x = 5$ and $x = -5$"
+ },
+ {
+  "id": "clepalg-ho-1-4-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Stray backslashes removed; explanation now renders cleanly. Item unchanged and correct.",
+  "suggested_fix": null,
+  "your_answer": "$|x - 4| \\le 3$"
+ },
+ {
+  "id": "clepalg-ho-2-5-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Now log x + log(x+9) = 1: x=1 valid, x=-10 extraneous. No longer resembles the course x, x-3 item.",
+  "suggested_fix": null,
+  "your_answer": "$x = 1$ only"
+ },
+ {
+  "id": "clepalg-ho-3-3-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Now asks where f is decreasing: only (-inf,-2) qualifies; (-1,inf), (-2,inf), (-inf,-1) are each not decreasing. Single best restored; distractors reflect real errors (reversed direction, using y-coordinate).",
+  "suggested_fix": null,
+  "your_answer": "$(-\\infty, -2)$"
+ },
+ {
+  "id": "clepalg-ho-4-3-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "a_1=15, d=-2, a_25=-33; no longer matches the course a_1=7, a_20 item.",
+  "suggested_fix": null,
+  "your_answer": "-33"
+ },
+ {
+  "id": "clepalg-ho-4-3-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "18+6+2+... sum 27 (terminating); different series from the course item.",
+  "suggested_fix": null,
+  "your_answer": "27"
+ }
+]

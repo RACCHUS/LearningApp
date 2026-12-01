@@ -508,8 +508,8 @@ void main() {
       final hashA = ScopeResolver.computeConfigHash(ctxUserA);
       final hashB = ScopeResolver.computeConfigHash(ctxUserB);
 
-      expect(hashA, startsWith('v2:user-A:'));
-      expect(hashB, startsWith('v2:user-B:'));
+      expect(hashA, startsWith('v3:user-A:'));
+      expect(hashB, startsWith('v3:user-B:'));
       expect(hashA, isNot(equals(hashB)));
     });
   });

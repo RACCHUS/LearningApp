@@ -94,6 +94,77 @@ class SpreadsheetAndOtherModesTests(unittest.TestCase):
         self.assertEqual(v.check_item(it), [])
 
 
+CLEP = yaml.safe_load((v.DRAFTS / "clep_college_algebra.yaml").read_text(encoding="utf-8"))
+
+
+def clep(iid):
+    return copy.deepcopy(next(i for i in CLEP["items"] if i["id"] == iid))
+
+
+class ClepModesTests(unittest.TestCase):
+    """The CLEP College Algebra check kinds catch a moved or changed key."""
+
+    def assert_caught(self, iid):
+        it = clep(iid)
+        self.assertEqual(v.check_item(it), [], iid)
+        if it["interaction_type"] == "numeric_entry":
+            it["scoring_spec"]["correct_value"] += 1
+        else:
+            it["scoring_spec"]["correct_index"] = (it["scoring_spec"]["correct_index"] + 1) % 4
+        self.assertTrue(v.check_item(it), iid)
+
+    def test_every_new_kind_catches_a_wrong_key(self):
+        for iid in (
+            "clepalg-ho-1-3-e",  # solution_set_of
+            "clepalg-ho-1-4-e",  # inequality_of with inequality options
+            "clepalg-ho-1-5-b",  # logarithms with substitution
+            "clepalg-ho-2-1-d",  # passes_through
+            "clepalg-ho-2-1-e",  # compound inequality, interval options
+            "clepalg-ho-2-2-c",  # count_real_solutions_of
+            "clepalg-ho-2-3-a",  # extraneous root removed
+            "clepalg-ho-2-4-a",  # system
+            "clepalg-ho-2-4-b",  # system_solve_for
+            "clepalg-ho-2-4-c",  # system_count (infinitely many)
+            "clepalg-ho-2-5-c",  # solution_set_of within a domain
+            "clepalg-ho-3-1-b",  # domain_of
+            "clepalg-ho-3-1-c",  # range_of
+            "clepalg-ho-3-1-d",  # relations
+            "clepalg-ho-3-2-f",  # composes_to
+            "clepalg-ho-3-3-b",  # parity_of
+            "clepalg-ho-3-3-c",  # functions want even
+            "clepalg-ho-3-3-e",  # maximum_of
+            "clepalg-ho-3-3-f",  # decreasing_where
+            "clepalg-ho-3-5-a",  # inverse_of
+            "clepalg-ho-3-5-c",  # functions want one_to_one
+            "clepalg-ho-3-5-d",  # tuple options
+            "clepalg-ho-3-6-b",  # vertical_asymptotes_of
+            "clepalg-ho-3-6-d",  # oblique_asymptote_of
+            "clepalg-ho-4-1-c",  # primes
+            "clepalg-ho-4-1-d",  # rational_sets
+            "clepalg-ho-4-2-e",  # complex_solution_set_of
+            "clepalg-ho-4-3-e",  # sequences
+            "clepalg-ho-4-4-d",  # coefficient_of
+        ):
+            self.assert_caught(iid)
+
+    def test_sets_and_tuples_compare_by_value(self):
+        self.assertTrue(v.same(v.expr("FiniteSet(1, 2)"), v.expr("FiniteSet(2, 1)")))
+        self.assertFalse(v.same(v.expr("FiniteSet(1, 2)"), v.expr("FiniteSet(1)")))
+        self.assertTrue(v.same(v.expr("x <= 3"), v.expr("Interval(-oo, 3)")))
+        self.assertTrue(v.same(v.expr("(1, 2)"), v.expr("(1, 2)")))
+        self.assertFalse(v.same(v.expr("(1, 2)"), v.expr("(2, 1)")))
+        self.assertFalse(v.same(v.expr("FiniteSet(1)"), v.expr("1")))
+        self.assertTrue(v.same(v.expr("oo"), v.expr("oo")))
+
+    def test_monotonic_and_parity_helpers(self):
+        self.assertTrue(v.strictly_monotonic("x**3 + 2"))
+        self.assertFalse(v.strictly_monotonic("x**2 + 1"))
+        self.assertFalse(v.strictly_monotonic("x**4 - x"))
+        self.assertEqual(v.parity("x**3 - 4*x"), "odd")
+        self.assertEqual(v.parity("x**4 - 3*x**2 + 1"), "even")
+        self.assertEqual(v.parity("x**2 + x"), "neither")
+
+
 class ReviewTests(unittest.TestCase):
     def approved(self, **changes):
         review = {"reviewer_ref": "reviewer-001", "reviewer_qualification": "Certified math teacher",

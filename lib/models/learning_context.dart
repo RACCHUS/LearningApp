@@ -133,7 +133,7 @@ class LearningContext {
         if (targetVersionId != null) 'target_version_id': targetVersionId,
         if (activeFocusType != null) 'active_focus_type': activeFocusType,
         if (activeFocusId != null) 'active_focus_id': activeFocusId,
-        'scope_mode': scopeMode.name,
+        'scope_mode': scopeModeWireName(scopeMode),
         'scope_config': scopeConfig,
       };
 
@@ -172,9 +172,22 @@ class LearningContext {
     );
   }
 
+  /// The stored form of [mode]: the `learning_contexts.scope_mode` check
+  /// only accepts `core_only`, `core_and_prerequisites` and `custom`.
+  /// Writing the Dart name (`coreAndPrerequisites`) made every context sync
+  /// fail with 23514, so no context ever reached the server (found
+  /// 2026-11-30).
+  static String scopeModeWireName(ScopeMode mode) => switch (mode) {
+        ScopeMode.coreOnly => 'core_only',
+        ScopeMode.coreAndPrerequisites => 'core_and_prerequisites',
+        ScopeMode.custom => 'custom',
+      };
+
+  /// Reads the stored form and, for contexts cached before the fix, the
+  /// Dart name.
   static ScopeMode _scopeModeFromName(String? name) {
     return ScopeMode.values.firstWhere(
-      (m) => m.name == name,
+      (m) => m.name == name || scopeModeWireName(m) == name,
       orElse: () => ScopeMode.coreAndPrerequisites,
     );
   }

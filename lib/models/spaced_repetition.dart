@@ -415,7 +415,9 @@ class ReviewableItem {
       'last_reviewed_at': lastReviewedAt?.toUtc().toIso8601String(),
       'total_reviews': totalReviews,
       'correct_reviews': correctReviews,
-      'metadata': metadata,
+      // review_items.metadata is NOT NULL DEFAULT '{}': an explicit null was
+      // rejected (23502), so no review item was ever saved (found 2026-11-30).
+      'metadata': metadata ?? const <String, dynamic>{},
       'stability': stability,
       'difficulty': difficulty,
       'fsrs_state': fsrsState,

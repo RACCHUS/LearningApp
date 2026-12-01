@@ -218,9 +218,11 @@ class _PracticePromptBlockWidgetState extends State<PracticePromptBlockWidget> {
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(
-                                  child: Text(
+                                  // Options can be math ($\sqrt{x^5}$); render
+                                  // them as the prompt is rendered.
+                                  child: mathAwareText(
                                     optionText,
-                                    style: GoogleFonts.inter(
+                                    GoogleFonts.inter(
                                       fontSize: 14 * widget.fontSizeFactor,
                                       color: isDark
                                           ? Colors.grey[200]

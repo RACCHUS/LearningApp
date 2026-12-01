@@ -22,7 +22,8 @@ source_release:
 target:
   slug: "software-excel-fundamentals"
   title: "Microsoft Excel Fundamentals"
-  version_code: "EXCEL-PILOT-4"
+  # EXCEL-PILOT-5 (2026-11-30): lesson tagged ai-generated (its prose is AI-written; D-16 labels).
+  version_code: "EXCEL-PILOT-5"
   version_title: "Spreadsheet Basics and Budget Totals"
   version_description: "Guided practice in the real Microsoft Excel application: one lesson on cell references and summing a range. Not a software replica or a professional credential."
   # Plan v2.6 §7.1: software documentation changes, so review every 9 months (V2).
@@ -86,7 +87,7 @@ domains:
           - title: "Budget Totals in Excel"
             description: "Use the real Excel application to organize eight sample transactions and calculate their total."
             emoji: "📊"
-            tags: ["spreadsheet", "excel", "guided-practice", "budget", "software-learning"]
+            tags: ["spreadsheet", "excel", "guided-practice", "budget", "software-learning", "ai-generated"]
             source_release_id: "microsoft-excel-support-2026-11"
             citation: "Microsoft Support — Basic tasks in Excel; SUM function"
             concept_slugs:
