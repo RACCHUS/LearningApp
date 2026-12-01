@@ -58,8 +58,10 @@ python tool/web_release_postprocess.py
 It removes the 20 KaTeX font families from `build/web/assets/FontManifest.json`;
 `lib/widgets/math/katex_fonts.dart` loads them right after the first frame
 instead (about 300 KB less before first paint). Skipping it is safe, but the
-release is slower to first paint on slow connections. The theme fonts (Inter,
-Poppins) are bundled under `assets/fonts/` and no longer come from Google.
+release is slower to first paint on slow connections. All `google_fonts` families
+(Inter, Poppins, Outfit, JetBrains Mono, Roboto Mono) are bundled under
+`assets/fonts/` and runtime fetching is off, so the app never requests fonts
+from Google; `test/theme/bundled_fonts_test.dart` guards this.
 
 A local `python -m http.server` test does not send the CSP header. Check a
 build on a preview channel first, which serves the real headers:

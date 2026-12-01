@@ -69,7 +69,7 @@ Three cold-cache runs per profile, plus warm-cache runs on desktop. Each run loa
 **Still open:**
 1. **`main.dart.js` (1.7 MB) and `canvaskit.wasm` (1.5 MB)** account for about 16 of the 22 s on slow mobile. More deferred imports would shrink the first; the second is the renderer.
 2. **Noto Color Emoji (about 560 KB)** still loads when Library shows catalog emoji.
-3. **The lesson reader** still fetches Outfit and a mono face from Google (about 106 KB); self-host them the same way.
+3. ~~The lesson reader still fetches Outfit and a mono face from Google.~~ **Done:** every `google_fonts` family the app uses (Inter, Poppins, Outfit, JetBrains Mono, Roboto Mono; 15 files, 451 KB Brotli) is now bundled, and runtime fetching is off. `test/theme/bundled_fonts_test.dart` fails if a screen asks for a variant that isn't bundled.
 4. **Repeat visits** drop to 2.2 MB thanks to the browser cache. A service-worker precache would make them mostly offline.
 
 ## 2. Database

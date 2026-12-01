@@ -270,11 +270,15 @@ class AppTheme {
 
   /// Starts loading the theme's Inter (400/500/600) and Poppins (400/600).
   ///
-  /// The files are bundled under `assets/fonts/` (Latin + Greek subsets, OFL),
+  /// The files are bundled under `assets/fonts/` (Latin + Greek subsets),
   /// so `google_fonts` loads them from the app's own origin instead of
   /// fonts.gstatic.com. Never throws and never waits more than 3 s: a slow or
   /// failed load only means the first frame uses the fallback font.
   static Future<void> preloadFonts() async {
+    // Every family/weight the app requests is bundled under assets/fonts
+    // (guarded by test/theme/bundled_fonts_test.dart), so the app never
+    // contacts Google's font servers.
+    GoogleFonts.config.allowRuntimeFetching = false;
     if (!useWebFonts) return;
     LicenseRegistry.addLicense(_bundledFontLicenses);
     try {
@@ -294,6 +298,9 @@ class AppTheme {
     for (final (family, path) in const [
       ('Inter', 'assets/fonts/inter/OFL.txt'),
       ('Poppins', 'assets/fonts/poppins/OFL.txt'),
+      ('Outfit', 'assets/fonts/outfit/OFL.txt'),
+      ('JetBrains Mono', 'assets/fonts/jetbrains_mono/OFL.txt'),
+      ('Roboto Mono', 'assets/fonts/roboto_mono/LICENSE.txt'),
     ]) {
       yield LicenseEntryWithLineBreaks(
         ['$family font'],
