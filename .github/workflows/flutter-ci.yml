@@ -109,6 +109,9 @@ jobs:
           deno test supabase/functions/managed-ai-generate/gemini_test.ts
           deno check supabase/functions/managed-ai-generate/index.ts
 
+      - name: Test web release post-processing (math fonts after first frame)
+        run: python3 -m unittest discover -s tool/tests -p 'test_web_release_postprocess.py' -v
+
       - name: Validate zero-cost public SEO preview and editorial gates
         run: |
           python3 -m unittest discover -s tool/tests -p 'test_public_site_build.py' -v

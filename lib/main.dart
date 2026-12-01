@@ -23,9 +23,13 @@ import 'package:learning_pwa/core/logging/error_reporting_service.dart';
 import 'package:learning_pwa/l10n/app_localizations.dart';
 import 'package:learning_pwa/widgets/simulation/simulation_route_title.dart';
 import 'package:learning_pwa/widgets/literacy/global_narration_controls.dart';
+import 'package:learning_pwa/widgets/math/katex_fonts.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Self-hosted Inter/Poppins load in parallel with the setup below and are
+  // ready for the first frame (no Google Fonts request, no fallback flash).
+  final fontsReady = AppTheme.preloadFonts();
 
   // FIX-6: Ensure screen readers and assistive technologies receive semantics immediately on Web
   if (kIsWeb) {
@@ -88,6 +92,7 @@ Future<void> main() async {
     );
     print('✅ Supabase initialized successfully');
 
+    await fontsReady;
     print('🚀 Launching app...');
     runApp(
       const ProviderScope(
@@ -99,6 +104,8 @@ Future<void> main() async {
     // shell and core learning routes are available before these services start.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_initializeOptionalServices());
+      // Math fonts are not needed for the first frame (see KatexFonts).
+      unawaited(KatexFonts.ensureLoaded());
     });
   } catch (e, stackTrace) {
     if (kDebugMode) {

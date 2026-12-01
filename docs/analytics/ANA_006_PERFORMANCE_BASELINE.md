@@ -40,10 +40,37 @@ Three cold-cache runs per profile, plus warm-cache runs on desktop. Each run loa
   - Headless Chrome shows the "You are offline" banner, because `connectivity_plus` sees no network information there. The visible browser does not.
   - Interaction timings from a hidden browser pane (1.6 s per click) were discarded, because background pages throttle painting.
 
-**Opportunities, in order of payoff (not done here):**
-1. **Fallback fonts (about 1.6 MB).** The first Learn screen uses emoji (🔤 👆 🖼️ 👂 🔊), so Flutter fetches Noto Color Emoji and symbol fonts on first load. Either replace those glyphs with Material icons on the first screen, or bundle a small subset font.
-2. **`main.dart.js` (1.7 MB).** More deferred imports for screens not on the first route would shrink it.
-3. **Repeat visits** already drop to 2.2 MB thanks to the browser cache. A service-worker precache would make repeat loads mostly offline.
+**Where the 1.6 MB of fonts came from (found 2026-12-01):**
+- 590 KB was the theme's own Inter and Poppins, fetched by `google_fonts` from Google in full.
+- 440 KB was Noto Sans Symbols 2 plus a Noto Color Emoji chunk, pulled in by the emoji on the first Learn card.
+- 68 KB was Noto Sans Symbols for the → arrow, which Roboto lacks.
+- About 300 KB of KaTeX math fonts sat on the critical path before first paint.
+
+### First-load trim (2026-12-01)
+
+**Changes:**
+- **Inter (400/500/600) and Poppins (400/600) are self-hosted.** They're subset to Latin, Latin-1, Latin Extended-A, Greek, punctuation, arrows and math: 164 KB Brotli in total, licensed OFL (`assets/fonts/*/OFL.txt`, also shown on the Licenses page). They're preloaded before the first frame, so there's no fallback flash.
+- **The first-screen emoji are now Material icons.**
+- **KaTeX loads after the first frame.** `tool/web_release_postprocess.py` removes it from the manifest, and `KatexFonts` loads it afterwards.
+
+**Measured, live versus trimmed preview, same CDN, Brotli warm:**
+
+| | Before (live) | After | Change |
+|---|---|---|---|
+| Cold load, bytes | 4,875 KB, 46 requests | 3,957 KB, 44 requests | −918 KB (−19 %) |
+| Requests to Google on the Learn screen | 10 font files | 0 | −10 |
+| Mobile first paint | 23.1 – 23.4 s | 22.0 – 22.5 s | about −1 s |
+| Mobile blocking time after first paint | 2.1 – 2.2 s | 1.0 – 1.1 s | about −50 % |
+| Desktop first paint | 1.6 – 1.9 s | 1.4 – 1.7 s | — |
+| Desktop blocking time after first paint | 48 – 73 ms | 4 – 30 ms | — |
+
+**Math check:** on a deep-linked algebra lesson, KaTeX starts loading 0.1 to 0.2 s after first paint and the formulas render in KaTeX (verified on the preview).
+
+**Still open:**
+1. **`main.dart.js` (1.7 MB) and `canvaskit.wasm` (1.5 MB)** account for about 16 of the 22 s on slow mobile. More deferred imports would shrink the first; the second is the renderer.
+2. **Noto Color Emoji (about 560 KB)** still loads when Library shows catalog emoji.
+3. **The lesson reader** still fetches Outfit and a mono face from Google (about 106 KB); self-host them the same way.
+4. **Repeat visits** drop to 2.2 MB thanks to the browser cache. A service-worker precache would make them mostly offline.
 
 ## 2. Database
 

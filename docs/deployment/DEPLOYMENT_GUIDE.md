@@ -49,6 +49,18 @@ All three are required:
 - `WEB_PUSH_VAPID_PUBLIC_KEY` is the study-reminders public key
   (`docs/deployment/STUDY_REMINDERS_WEB_PUSH.md`). Public; never the private key.
 
+Then, before deploying, take the math fonts off the first-paint path:
+
+```bash
+python tool/web_release_postprocess.py
+```
+
+It removes the 20 KaTeX font families from `build/web/assets/FontManifest.json`;
+`lib/widgets/math/katex_fonts.dart` loads them right after the first frame
+instead (about 300 KB less before first paint). Skipping it is safe, but the
+release is slower to first paint on slow connections. The theme fonts (Inter,
+Poppins) are bundled under `assets/fonts/` and no longer come from Google.
+
 A local `python -m http.server` test does not send the CSP header. Check a
 build on a preview channel first, which serves the real headers:
 

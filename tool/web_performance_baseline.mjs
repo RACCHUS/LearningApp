@@ -131,13 +131,19 @@ async function measure(run, cold) {
   const { cdp, id } = await newPage();
   let wire = 0, requests = 0, supaWire = 0, supaReq = 0;
   const sizes = [];
+  const starts = new Map();
+  const timeline = [];
   const urls = new Map();
   cdp.on((m) => {
-    if (m.method === 'Network.requestWillBeSent') urls.set(m.params.requestId, m.params.request.url);
+    if (m.method === 'Network.requestWillBeSent') {
+      urls.set(m.params.requestId, m.params.request.url);
+      starts.set(m.params.requestId, m.params.timestamp);
+    }
     if (m.method === 'Network.loadingFinished') {
       requests++;
       wire += m.params.encodedDataLength;
       sizes.push([urls.get(m.params.requestId) || '?', m.params.encodedDataLength]);
+      timeline.push([urls.get(m.params.requestId) || '?', starts.get(m.params.requestId), m.params.timestamp, m.params.encodedDataLength]);
       if ((urls.get(m.params.requestId) || '').includes('supabase.co')) {
         supaReq++;
         supaWire += m.params.encodedDataLength;
@@ -162,6 +168,9 @@ async function measure(run, cold) {
   }
   await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: OBSERVERS });
   const t0 = Date.now();
+  const nav = await cdp.send('Runtime.evaluate', { expression: 'performance.timeOrigin', returnByValue: true }).catch(() => null);
+  let navMono = null;
+  cdp.on((m) => { if (m.method === 'Network.requestWillBeSent' && navMono === null && m.params.type === 'Document') navMono = m.params.timestamp; });
   await cdp.send('Page.navigate', { url: URL_ });
 
   // Ready = first contentful paint plus 3 s with no new long task (cap 60 s).
@@ -208,11 +217,14 @@ async function measure(run, cold) {
     fcp_ms: r(fcp), lcp_ms: r(load.lcp), cls: Number(load.cls.toFixed(4)),
     tbt_after_fcp_ms: r(tbt), long_tasks: load.long.length, longest_task_ms: r(Math.max(0, ...load.long.map(([, d]) => d))),
     load_requests: loadReq, load_wire_kb: r(loadWire / 1024),
-    largest_kb: sizes.sort((a, b) => b[1] - a[1]).slice(0, 8)
-      .map(([u, b]) => `${u.split('?')[0].split('/').slice(-2).join('/')} ${r(b / 1024)}`),
+    largest_kb: sizes.sort((a, b) => b[1] - a[1]).slice(0, args['full-urls'] ? 40 : 8)
+      .map(([u, b]) => `${args['full-urls'] ? u.split('?')[0] : u.split('?')[0].split('/').slice(-2).join('/')} ${r(b / 1024)}`),
     supabase_requests: supaReq, supabase_wire_kb: r(supaWire / 1024),
     heap_after_load_mb: r(heapLoad / 1048576), heap_after_clicks_mb: r(heapEnd / 1048576),
     clicks: clicked, interaction_ms: perInteraction.map(r),
+    ...(args.timeline ? { timeline: timeline.filter(([, s]) => s != null)
+      .map(([u, s0, s1, b]) => ({ url: u.split('?')[0].replace(/^https:\/\/[^/]+/, ''), start_ms: r((s0 - navMono) * 1000), end_ms: r((s1 - navMono) * 1000), kb: r(b / 1024) }))
+      .sort((a, b) => a.start_ms - b.start_ms) } : {}),
     interaction_worst_ms: r(perInteraction[perInteraction.length - 1]),
   };
 }

@@ -57,7 +57,14 @@ class PreReaderEntryBanner extends ConsumerWidget {
                   color: colors.primary,
                   borderRadius: BorderRadius.circular(18),
                 ),
-                child: const Text('🔤', style: TextStyle(fontSize: 45)),
+                // Material icons, not emoji: emoji make Flutter web download
+                // ~430 KB of Noto fallback fonts on the very first screen.
+                child: Icon(
+                  Icons.abc_rounded,
+                  size: 60,
+                  color: colors.onPrimary,
+                  semanticLabel: 'A B C',
+                ),
               ),
               const SizedBox(width: DesignTokens.space3),
               Expanded(
@@ -74,8 +81,7 @@ class PreReaderEntryBanner extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      '👂 Listen  •  👆 Tap  •  🖼️ Pictures',
+                    _PictureCues(
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                         color: colors.onSurface,
@@ -99,9 +105,18 @@ class PreReaderEntryBanner extends ConsumerWidget {
           FilledButton.icon(
             key: const Key('pre-reader-open-button'),
             onPressed: openTrack,
-            icon: const Text('🔤 👆', style: TextStyle(fontSize: 26)),
+            icon: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.abc_rounded, size: 30),
+                SizedBox(width: 2),
+                Icon(Icons.touch_app_rounded, size: 26),
+              ],
+            ),
             label: Text(
-              profile.enabled ? 'Continue with Pictures' : 'Start with Pictures',
+              profile.enabled
+                  ? 'Continue with Pictures'
+                  : 'Start with Pictures',
             ),
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(64),
@@ -114,12 +129,13 @@ class PreReaderEntryBanner extends ConsumerWidget {
           const SizedBox(height: DesignTokens.space2),
           OutlinedButton.icon(
             key: const Key('pre-reader-listen-button'),
-            onPressed: () =>
-                ref.read(preReaderProvider.notifier).speak(
+            onPressed: () => ref
+                .read(preReaderProvider.notifier)
+                .speak(
                   profile.enabled ? continueInstructions : entryInstructions,
                 ),
             icon: const Icon(Icons.volume_up_rounded, size: 34),
-            label: const Text('🔊  HEAR HOW TO START'),
+            label: const Text('HEAR HOW TO START'),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size.fromHeight(60),
               foregroundColor: colors.onSurface,
@@ -133,6 +149,39 @@ class PreReaderEntryBanner extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// "Listen • Tap • Pictures" with an icon before each word.
+class _PictureCues extends StatelessWidget {
+  final TextStyle? style;
+
+  const _PictureCues({this.style});
+
+  @override
+  Widget build(BuildContext context) {
+    final size = (style?.fontSize ?? 14) + 4;
+    final color = style?.color;
+    Widget cue(IconData icon, String word) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: size, color: color),
+        const SizedBox(width: 4),
+        Text(word, style: style),
+      ],
+    );
+    return Wrap(
+      spacing: 10,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        cue(Icons.hearing_rounded, 'Listen'),
+        Text('•', style: style),
+        cue(Icons.touch_app_rounded, 'Tap'),
+        Text('•', style: style),
+        cue(Icons.image_outlined, 'Pictures'),
+      ],
     );
   }
 }
