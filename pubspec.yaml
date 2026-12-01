@@ -99,10 +99,13 @@ flutter:
     - content/companion_plans/openstax_college_algebra_ch1.plan.json
     - content/companion_plans/openstax_python_basics.plan.json
     - .env
-    # Self-hosted theme fonts (OFL, subset). google_fonts uses these instead
-    # of downloading Inter/Poppins from fonts.gstatic.com at runtime.
+    # Self-hosted fonts (OFL / Apache-2.0, subset). google_fonts uses these and
+    # never downloads from fonts.gstatic.com (runtime fetching is off).
     - assets/fonts/inter/
     - assets/fonts/poppins/
+    - assets/fonts/outfit/
+    - assets/fonts/jetbrains_mono/
+    - assets/fonts/roboto_mono/
     
   # To add assets from your dependencies, use the following syntax:
   #   - package:package_name/
