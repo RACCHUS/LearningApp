@@ -6,6 +6,7 @@ import 'package:learning_pwa/models/learning_support/return_anchor.dart';
 import 'package:learning_pwa/models/learning_support/return_anchor_stack.dart';
 import 'package:learning_pwa/models/learning_support/support_identifiers.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
+import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/services/governance/site_feature_service.dart';
 import 'package:learning_pwa/services/learning_support/bridge_library.dart';
@@ -119,10 +120,22 @@ final parametricPracticeServiceProvider = Provider<ParametricPracticeService>(
   (ref) => ParametricPracticeService(),
 );
 
+/// Whether the learner has an account. Extra practice is generated and
+/// scored on the server for an account only, so a guest has none to list.
+final parametricPracticeHasAccountProvider = Provider<bool>((ref) {
+  try {
+    return ref.watch(learnerIdProvider) != 'local-user';
+  } catch (_) {
+    return false;
+  }
+});
+
 /// Reviewed families for a concept; empty when switched off or signed out.
+/// A guest is never sent to the server, which would only answer 401.
 final parametricFamiliesProvider = FutureProvider.autoDispose
     .family<List<ParametricFamily>, String>((ref, conceptId) async {
       if (!ref.watch(parametricPracticeEnabledProvider)) return const [];
+      if (!ref.watch(parametricPracticeHasAccountProvider)) return const [];
       return ref
           .watch(parametricPracticeServiceProvider)
           .familiesFor(conceptId);
