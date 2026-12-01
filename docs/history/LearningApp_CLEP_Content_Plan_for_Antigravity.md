@@ -1,4 +1,6 @@
 # LearningApp CLEP Content Program
+
+> **Archived 2026-11-30.** Never adopted as written. CLEP content is now governed by the demand-driven ingestion plan (`LEARNINGAPP_DEMAND_DRIVEN_CONTENT_INGESTION_PLAN_V1_2_2026-11-23.md` in the repository root).
 ## Implementation Plan and Work Brief for Antigravity
 
 **Status:** Proposed implementation plan  

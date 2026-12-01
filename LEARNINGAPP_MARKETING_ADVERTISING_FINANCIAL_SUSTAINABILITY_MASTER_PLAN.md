@@ -622,7 +622,7 @@ Before any campaign: legal ad policies, appropriate claims, mobile performance, 
 | Area | Existing relevant files / integration points | Expected work |
 |---|---|---|
 | BYOK | `lib/services/ai/byok_provider.dart`, `lib/services/ai/llm_client.dart`, `lib/widgets/ai/byok_settings_dialog.dart`; `firebase.json` | Security architecture + tests, provider allowlist/compatibility, hardened errors and persistence, config UX |
-| MCP interoperability | `tool/mcp_server/README.md`, `bin/learningapp_mcp.dart`, `src/mcp_tools.dart`, `src/learning_data_source.dart`, `ARCHITECTURE_REVIEW.md` | Privileged-key removal from distribution, auth/RLS design, confidential-bank guard, no synthetic readiness, bounded outputs, modern spec compatibility and hosted read-only pilot |
+| MCP interoperability | `tool/mcp_server/README.md`, `bin/learningapp_mcp.dart`, `src/mcp_tools.dart`, `src/learning_data_source.dart`, `docs/history/ARCHITECTURE_REVIEW.md` | Privileged-key removal from distribution, auth/RLS design, confidential-bank guard, no synthetic readiness, bounded outputs, modern spec compatibility and hosted read-only pilot |
 | SEO | `web/index.html`, `web/robots.txt`, `web/sitemap.xml`, `firebase.json`, `lib/services/community/seo_metadata_service.dart` | Separate public render/export, metadata lint, canonical sitemap, hosting route handling |
 | Content | `data/seed_faqs`, `docs/product/COMMUNITY_EDUCATOR_KNOWLEDGE_ROADMAP.md`, catalog source/provenance pipeline | Publish-reviewed content snapshots only, content freshness tracking |
 | Product analytics | `lib/services/analytics/product_analytics_service.dart`, `docs/analytics/ANA_102_PRIVATE_EVENT_PIPELINE.md`, PR #212 | Gated compliant activation, acquisition and meaningful action event extension |
@@ -1063,7 +1063,7 @@ This is complete **only when** a privileged owner can, from `/admin/features`, d
 - https://github.com/RACCHUS/LearningApp/blob/main/tool/mcp_server/bin/learningapp_mcp.dart
 - https://github.com/RACCHUS/LearningApp/blob/main/tool/mcp_server/src/mcp_tools.dart
 - https://github.com/RACCHUS/LearningApp/blob/main/tool/mcp_server/src/learning_data_source.dart
-- https://github.com/RACCHUS/LearningApp/blob/main/ARCHITECTURE_REVIEW.md
+- https://github.com/RACCHUS/LearningApp/blob/main/docs/history/ARCHITECTURE_REVIEW.md
 - https://github.com/RACCHUS/LearningApp/blob/main/lib/widgets/ai/byok_settings_dialog.dart
 - https://github.com/RACCHUS/LearningApp/blob/main/lib/services/community/seo_metadata_service.dart
 - https://github.com/RACCHUS/LearningApp/blob/main/web/sitemap.xml
