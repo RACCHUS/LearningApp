@@ -122,7 +122,10 @@ def build_manifest() -> dict:
         "target": {
             "slug": "clep-introductory-psychology",
             "title": "CLEP Introductory Psychology",
-            "version_code": "2026",
+            # 2026-R2 (2026-12-01): adds 150 AI-reviewed held-out checks
+            # (content/held_out/clep_introductory_psychology.yaml). Held-out
+            # checks attach per version, so publish them together.
+            "version_code": "2026-R2",
             "version_title": "CLEP Introductory Psychology (2026 Official Blueprint Edition)",
             "version_description": "Authoritative, psychometrically grounded curriculum covering all 13 official College Board domains for the CLEP Introductory Psychology examination. Grounded in College Board blueprints and OpenStax Psychology 1e open educational resources.",
         },

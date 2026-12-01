@@ -1,0 +1,66 @@
+[
+ {
+  "id": "cleppsy-ho-1-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Measuring aggression as a count of pushes and hits is the textbook case of an operational definition; the revised prompt asks 'what has the researcher created' and no other option (IV, confound, hypothesis) fits. Not in the course's 1.2 lesson as a scenario.",
+  "suggested_fix": null,
+  "your_answer": "An operational definition of aggression"
+ },
+ {
+  "id": "cleppsy-ho-9-2-f",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Heritability of Big Five traits is about 40-50 percent, so 'roughly half' is correct; the other options are now all numeric/absolute claims with similar phrasing ('about 90', 'under 5'), so the key is not singled out by hedging. Twin/adoption findings are not in the course lesson.",
+  "suggested_fix": null,
+  "your_answer": "Genes account for roughly half of the differences in traits"
+ },
+ {
+  "id": "cleppsy-ho-10-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Family history (diathesis) plus job loss and divorce (stress) is the diathesis-stress model; the distractors are now plain model names with no cue word, and the scenario differs from the course's anxiety and Rosenhan items.",
+  "suggested_fix": null,
+  "your_answer": "The diathesis-stress model"
+ },
+ {
+  "id": "cleppsy-ho-12-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_best": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "held_out": "pass",
+   "explanation": "pass"
+  },
+  "reasons": "Explaining one's own lapse by situation and another's by disposition is the actor-observer bias; distractors are plausible social-psych terms. The workplace deadline scenario is clearly distinct from the course's late-classmate and stranger-tripping fundamental-attribution items.",
+  "suggested_fix": null,
+  "your_answer": "The actor-observer bias"
+ }
+]
