@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart'
+    show LicenseEntry, LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/theme/contrast.dart';
@@ -264,6 +267,40 @@ class AppTheme {
   /// cannot be fetched in tests, and font family does not change contrast.
   @visibleForTesting
   static bool useWebFonts = true;
+
+  /// Starts loading the theme's Inter (400/500/600) and Poppins (400/600).
+  ///
+  /// The files are bundled under `assets/fonts/` (Latin + Greek subsets, OFL),
+  /// so `google_fonts` loads them from the app's own origin instead of
+  /// fonts.gstatic.com. Never throws and never waits more than 3 s: a slow or
+  /// failed load only means the first frame uses the fallback font.
+  static Future<void> preloadFonts() async {
+    if (!useWebFonts) return;
+    LicenseRegistry.addLicense(_bundledFontLicenses);
+    try {
+      GoogleFonts.inter();
+      GoogleFonts.inter(fontWeight: FontWeight.w500);
+      GoogleFonts.inter(fontWeight: FontWeight.w600);
+      GoogleFonts.poppins();
+      GoogleFonts.poppins(fontWeight: FontWeight.w600);
+      await GoogleFonts.pendingFonts()
+          .timeout(const Duration(seconds: 3), onTimeout: () => const []);
+    } catch (error) {
+      debugPrint('Theme fonts not preloaded: $error');
+    }
+  }
+
+  static Stream<LicenseEntry> _bundledFontLicenses() async* {
+    for (final (family, path) in const [
+      ('Inter', 'assets/fonts/inter/OFL.txt'),
+      ('Poppins', 'assets/fonts/poppins/OFL.txt'),
+    ]) {
+      yield LicenseEntryWithLineBreaks(
+        ['$family font'],
+        await rootBundle.loadString(path),
+      );
+    }
+  }
 
   /// Build a refined text theme with better hierarchy
   static TextTheme _buildTextTheme(TextTheme base) {
