@@ -19,7 +19,7 @@ Checked against `main` and the production migration ledger (read-only) on 2026-1
 |---|---|---|
 | ANA-001A | Done | ADR `docs/analytics/ANA_001A_PROGRESS_STORAGE_ADR.md`; repro tests `supabase/tests/ana_001a_*` (#203) |
 | ANA-001B | Done | Canonical progress RPC + projection `20261110190000` (#203); version carry `20261121000000` |
-| ANA-002 | Done | Mock `ProgressService` removed; Progress tab reads `learner_activity_progress` and `course_progress` (PR `feat/ana-002-real-progress-dashboard`) |
+| ANA-002 | Done | Mock `ProgressService` removed; Progress tab reads `learner_activity_progress` and `course_progress` ([#464](https://github.com/RACCHUS/LearningApp/pull/464)). Known limits: lessons carried to a new version can count once per version id; streaks use UTC days, not the learner's local day |
 | ANA-003 | Done | Unknown-vs-zero study time (#205); foreground active intervals (#207) |
 | ANA-004 | Open | Source inventory not yet written |
 | ANA-005 | Done | Migration-chain pgTAP suites in CI (`ana_001a_*`, `ana_001b_*`); no-random/mock guard in `test/providers/dashboard_progress_provider_test.dart` |
