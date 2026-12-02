@@ -415,17 +415,32 @@ class PublicSiteTests(unittest.TestCase):
         main_nav = home[home.index('<nav aria-label="Main navigation">'):home.index("</nav>")]
         self.assertNotIn("for-educators", main_nav)
 
-    def test_outreach_and_policy_pages_ship_as_unapproved_drafts(self):
-        for slug in ("for-educators", "press", "paid-placement-policy"):
+    def test_outreach_and_policy_pages_are_published_with_the_owners_dated_approval(self):
+        # The owner approved these three as written on 2026-12-02. They stay
+        # out of the main navigation and are reached from the footer.
+        slugs = ("for-educators", "press", "paid-placement-policy")
+        for slug in slugs:
             shipped = self.page(self.shipped, slug)
             with self.subTest(slug=slug):
-                self.assertEqual(shipped["status"], "draft")
-                self.assertIs(shipped["review"]["owner_approved"], False)
-                self.assertNotIn("owner_approved_at", shipped["review"])
+                self.assertEqual(shipped["status"], "published")
+                self.assertIs(shipped["review"]["owner_approved"], True)
+                self.assertEqual(shipped["review"]["owner_approved_at"], "2026-12-02")
         out = self.root / "shipped"
         site.build(site.MANIFEST, out, ORIGIN, APP)
-        for slug in ("for-educators", "press", "paid-placement-policy"):
-            self.assertFalse((out / slug).exists())
+        home = (out / "index.html").read_text(encoding="utf-8")
+        main_nav = home[home.index('<nav aria-label="Main navigation">'):home.index("</nav>")]
+        for slug in slugs:
+            self.assertTrue((out / slug / "index.html").is_file())
+            self.assertIn(f'href="/{slug}/"', home)
+            self.assertNotIn(slug, main_nav)
+        # The policy page says there is no paid content today; that must stay
+        # true of the build it ships in.
+        policy = (out / "paid-placement-policy" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("has no sponsors, paid links or advertising today", policy)
+        for page in out.rglob("*.html"):
+            text = page.read_text(encoding="utf-8")
+            self.assertNotIn("Sponsored by", text)
+            self.assertNotIn(">Advertisement<", text)
 
 
 if __name__ == "__main__":

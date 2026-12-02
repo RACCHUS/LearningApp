@@ -194,9 +194,11 @@ Things to know before enabling any of them:
 
 ## Outreach
 
-Draft pages for educators and for press, a draft policy page for sponsors and
-ads, and message templates: see `docs/marketing/OUTREACH_TOOLKIT.md`. The
-drafts need the owner's approval like any other page.
+Pages for educators and for press, a policy page for sponsors and ads, and
+message templates: see `docs/marketing/OUTREACH_TOOLKIT.md`. The three pages
+have been live since 2026-12-02, approved by the owner that day, and are linked
+from the footer of every page. A change to their text needs the owner's
+approval again, like any other page.
 
 ## What this does not do
 
