@@ -346,3 +346,10 @@ s3_secret_key = "env(S3_SECRET_KEY)"
 # platform JWT check is off: this project's publishable keys are not JWTs.
 [functions.send-study-reminders]
 verify_jwt = false
+
+# mcp-public is the public read-only MCP pilot (MKT-105). AI hosts cannot
+# attach a Supabase key, so the platform JWT check is off. The function
+# refuses every request while the `mcp.remote` switch is OFF, and the database
+# front door (public.mcp_public_call) checks the switch again.
+[functions.mcp-public]
+verify_jwt = false
