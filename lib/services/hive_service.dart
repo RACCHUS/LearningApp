@@ -16,6 +16,7 @@ import 'package:learning_pwa/models/local_lesson.dart';
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/models/scope.dart';
 import 'package:learning_pwa/core/hive_type_ids.dart';
+import 'package:learning_pwa/utils/account_owner.dart';
 
 // Register Hive adapters for all models
 void registerHiveAdapters() {
@@ -406,6 +407,33 @@ class HiveService {
     ]);
   }
   
+  /// Removes what a deleted account leaves on this device. Cached content is
+  /// dropped whoever it came from; work stored under another account's ID
+  /// stays.
+  Future<void> clearAccountData(String userId) async {
+    _ensureInitialized();
+    bool keep(String owner) => isAnotherAccount(owner, userId);
+    final keptContexts = {
+      for (final c in _learningContextBox.values)
+        if (keep(c.userId)) c.id,
+    };
+    Future<void> prune<T>(Box<T> box, bool Function(T value) keepValue) async {
+      for (final entry in box.toMap().entries) {
+        if (!keepValue(entry.value)) await box.delete(entry.key);
+      }
+    }
+
+    await _lessonBox.clear();
+    await _conceptBox.clear();
+    await _mcqBox.clear();
+    await prune(_localLessonBox, (l) => keep(l.userId));
+    await prune(_progressBoxInstance, (p) => keep(p.userId));
+    await prune(_learningContextBox, (c) => keep(c.userId));
+    await prune(_resumePointerBox, (p) => keptContexts.contains(p.contextId));
+    await prune(_resolvedScopeBox, (s) => keptContexts.contains(s.contextId));
+    await prune(_contextSnapshotBox, (s) => keptContexts.contains(s.contextId));
+  }
+
   Future<void> clearProgress() {
     _ensureInitialized();
     return _progressBoxInstance.clear();
