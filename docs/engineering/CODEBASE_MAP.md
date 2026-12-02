@@ -118,7 +118,7 @@ Two Budget rubrics that differ **on purpose**: do not make them identical. Neith
 - Keys: `lib/models/governance/site_feature_keys.dart`; client check `isSiteFeatureEnabled` in `lib/providers/site_feature_provider.dart`.
 - **Server gate is SQL**: each gated RPC calls `if not private.site_feature_enabled('<key>')`. Grep `site_feature_enabled('<key>')` in `supabase/migrations/` for a feature's enforcement points. Helper: `20261110220000_marketing_feature_control_foundation.sql`. `lib/services/governance/site_feature_service.dart` only fetches snapshots.
 <!-- map-ref path="supabase/functions/mcp-public/protocol.ts" role="owner" -->
-- Public MCP (`mcp.remote`, OFF): only way in is `mcp_public_call` (migration `20261203010000`); output allowlist `tools.ts`; pgTAP `catalog_public_mcp_pilot_test.sql`; `docs/implementation/MKT_105_PUBLIC_MCP_PILOT.md`.
+- MCP (OFF): public `mcp_public_call` (`20261203010000`, `mcp-public/`, `MKT_105_*.md`); signed-in `mcp_personal_call` (`20261203050000`, `mcp-personal/`, `MKT_205_*.md`); pgTAP `*mcp*pilot_test.sql`
 - Off: support `docs/implementation/MKT_103_VOLUNTARY_SUPPORT.md`; ad spend `MKT_302_PAID_ACQUISITION.md`. Emergency OFF, drill: `docs/deployment/FEATURE_SWITCH_RUNBOOK.md`.
 <!-- map-ref path="tool/tests/test_verify_feature_registry.py" role="test" -->
 - Tests: `tool/tests/test_verify_feature_registry.py` (`python3 tool/verify_feature_registry.py`); the per-feature refused-while-OFF pgTAP is in `supabase/tests/<feature>_test.sql` (e.g. `content_refresh_proposals_test.sql`).
