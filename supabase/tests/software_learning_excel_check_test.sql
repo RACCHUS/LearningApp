@@ -82,9 +82,13 @@ SELECT has_function('public', 'sl_excel_check_finish',
 SELECT has_trigger('public', 'learning_events', 'trg_guard_verified_learning_events',
   'The ledger has the verified-evidence guard');
 
-SELECT is((SELECT enabled::text || '/' || release_ready::text FROM private.site_feature_controls
+-- The switch is activated by a later migration, so start from OFF here rather
+-- than assuming the seeded state.
+UPDATE private.site_feature_controls SET enabled = false, release_ready = false
+ WHERE feature_key = 'learning.excel_workbook_check';
+SELECT is((SELECT maturity FROM private.site_feature_controls
             WHERE feature_key = 'learning.excel_workbook_check'),
-  'false/false', 'The gate ships off and not release-ready');
+  'experimental', 'The feature is still labelled experimental');
 
 SELECT ok(NOT has_function_privilege('anon', 'public.sl_issue_excel_budget_attempt()', 'EXECUTE')
       AND NOT has_function_privilege('anon', 'public.sl_current_excel_budget_attempt()', 'EXECUTE')
