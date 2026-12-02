@@ -22,6 +22,7 @@ Contributing unlocks nothing. The entry's text says it is a voluntary contributi
 | Request handling | `supabase/functions/support-webhook/handler.ts`, `index.ts` |
 | Settings entry | `lib/widgets/support/support_link_tile.dart`, `lib/providers/support_provider.dart` |
 | Admin screen | `lib/screens/governance/support_summary_screen.dart` (`/admin/support`) |
+| Cost entry on the admin screen | `supabase/migrations/20261203060000_mkt_204_operating_cost_entry.sql`, `lib/widgets/support/operating_costs_card.dart` |
 
 ## The switch
 
@@ -68,14 +69,17 @@ A repeated event is recorded once (Stripe's event id is unique in the ledger). T
 - Who paid. There is no way to thank, list or contact a contributor from LearningApp.
 - Sponsor or paid-link income (nothing is connected).
 
-Recorded costs come from `private.operating_cost_entries`, which the owner fills by hand in the SQL editor or through a reviewed migration:
+## Recorded costs
 
-```sql
-insert into private.operating_cost_entries (cost_month, category, amount_minor, currency, note)
-values ('2026-12-01', 'domain', 1200, 'usd', 'yearly domain renewal');
-```
+An admin types costs in on the same screen, `/admin/support`, under **Recorded costs**: the month, a category, the amount, the currency and an optional note. The summary then shows each month's support less its recorded costs.
 
-The table is empty. The app has no screen for adding a cost.
+- **Nothing checks a figure against a bank statement or an invoice.** The screen says so. The figures are what an admin typed.
+- An entry is never edited. A mistaken one is removed with a reason of at least 8 characters: the totals stop counting it, and the entry and the reason are kept in `private.operating_cost_removed`. Then the right figure is added as a new entry.
+- The server refuses anyone who is not an admin, a month after next month or before 2024, an unknown category, an amount of 0, and an amount above 1,000,000.00 (a guard against a slipped decimal point).
+- No person is stored with an entry or a removal.
+- Cost entry does not depend on the `support.donations` switch. It is admin-only bookkeeping: no learner sees it and it calls no outside service.
+
+Files: `supabase/migrations/20261203060000_mkt_204_operating_cost_entry.sql`, `lib/widgets/support/operating_costs_card.dart`. The table is empty.
 
 ## Limits to know
 
@@ -98,12 +102,14 @@ The table is empty. The app has no screen for adding a cost.
 | Nothing personal kept or logged; ignored event types; no database call before the signature holds or without a secret | same |
 | Settings entry absent while OFF, no server request while OFF, only Stripe addresses accepted | `test/widgets/support/support_link_tile_test.dart` |
 | Admin screen figures, currencies apart, the fees caveat | `test/screens/governance/support_summary_screen_test.dart` |
+| Only admins record, list and remove costs; bad input refused; a removed entry leaves the totals and stays in the record | `supabase/tests/operating_cost_entry_test.sql` |
+| The cost form sends cents, catches a bad month, currency or amount before any request, and shows a server refusal | `test/widgets/support/operating_costs_card_test.dart` |
 
 All run in CI.
 
 **Walked end to end on 2026-12-02** on a throwaway copy of the local database: the function's own code, a real REST layer and the real database functions, with requests signed by a made-up secret. Switched off, a signed payment got 503 and no row was written. Switched on in the copy: a payment was recorded, the same event again was not recorded twice, a wrong secret got 400, refunds of 200 and then a running total of 500 were stored as 200 and 300, an ignored event type was acknowledged without a row, a guest received the payment page address, and a guest calling the record function directly was refused.
 
-**Not tested:** a real Stripe event, a function deployed on Supabase, and the entry inside the full Settings screen in a browser.
+**Not tested:** a real Stripe event, a function deployed on Supabase, the entry inside the full Settings screen in a browser, and the cost form in a browser against a real database (its server functions and its screen were tested separately).
 
 ## Going live (owner decisions; not part of this change)
 

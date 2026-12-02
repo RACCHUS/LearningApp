@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../widgets/support/minor_amount.dart';
+import '../../widgets/support/operating_costs_card.dart';
+
+export '../../widgets/support/minor_amount.dart' show formatMinorAmount;
+
 /// Owner view of voluntary support and recorded costs (marketing plan
 /// MKT-103 and MKT-204; `admin_support_summary`). Admins only: the server
 /// refuses everyone else. It shows what the payment provider's signed events
-/// recorded, by month and currency. Processor fees are not in those events,
-/// so no figure here is what reached the bank.
+/// recorded, by month and currency, and the costs an admin typed in.
+/// Processor fees are not in those events, so no figure here is what reached
+/// the bank.
 class SupportSummaryScreen extends StatefulWidget {
-  const SupportSummaryScreen({super.key, this.rpc});
+  const SupportSummaryScreen({super.key, this.rpc, this.now});
 
   /// Test seam; defaults to Supabase.
-  final Future<dynamic> Function(String fn)? rpc;
+  final SupportRpc? rpc;
+
+  /// Test seam for the month the cost form starts on.
+  final DateTime Function()? now;
 
   @override
   State<SupportSummaryScreen> createState() => _SupportSummaryScreenState();
@@ -26,15 +35,22 @@ class _SupportSummaryScreenState extends State<SupportSummaryScreen> {
     _load();
   }
 
-  Future<void> _load() async {
-    setState(() {
-      _summary = null;
-      _error = null;
-    });
+  Future<dynamic> _rpc(String fn, [Map<String, dynamic>? params]) =>
+      widget.rpc != null
+      ? widget.rpc!(fn, params)
+      : Supabase.instance.client.rpc(fn, params: params);
+
+  /// [keepShowing] reloads the totals behind what is on screen, so the cost
+  /// list is not torn down while an admin is working in it.
+  Future<void> _load({bool keepShowing = false}) async {
+    if (!keepShowing) {
+      setState(() {
+        _summary = null;
+        _error = null;
+      });
+    }
     try {
-      final answer = widget.rpc != null
-          ? await widget.rpc!('admin_support_summary')
-          : await Supabase.instance.client.rpc('admin_support_summary');
+      final answer = await _rpc('admin_support_summary');
       if (mounted) {
         setState(() => _summary = Map<String, dynamic>.from(answer as Map));
       }
@@ -145,6 +161,11 @@ class _SupportSummaryScreenState extends State<SupportSummaryScreen> {
                     title: 'Months',
                     lines: ['Nothing has been recorded.'],
                   ),
+                OperatingCostsCard(
+                  rpc: _rpc,
+                  now: widget.now,
+                  onChanged: () => _load(keepShowing: true),
+                ),
                 _Section(
                   keyName: 'support-recurring',
                   title: 'Recurring support',
@@ -168,23 +189,6 @@ class _SupportSummaryScreenState extends State<SupportSummaryScreen> {
             ),
     );
   }
-}
-
-/// Currencies whose smallest unit is the whole unit.
-const _zeroDecimalCurrencies = {
-  'bif', 'clp', 'djf', 'gnf', 'jpy', 'kmf', 'krw', 'mga', 'pyg', 'rwf',
-  'ugx', 'vnd', 'vuv', 'xaf', 'xof', 'xpf', //
-};
-
-/// 2800, usd -> "USD 28.00"; 500, jpy -> "JPY 500".
-String formatMinorAmount(int minor, String currency) {
-  final code = currency.toUpperCase();
-  if (_zeroDecimalCurrencies.contains(currency.toLowerCase())) {
-    return '$code $minor';
-  }
-  final sign = minor < 0 ? '-' : '';
-  final abs = minor.abs();
-  return '$code $sign${abs ~/ 100}.${(abs % 100).toString().padLeft(2, '0')}';
 }
 
 class _MonthRow {

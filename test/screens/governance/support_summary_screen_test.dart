@@ -52,15 +52,18 @@ void main() {
   }) async {
     final calls = <String>[];
     // Tall enough for every section: the list builds only what is on screen.
-    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.physicalSize = const Size(900, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
         home: SupportSummaryScreen(
-          rpc: (fn) async {
+          rpc: (fn, [params]) async {
             calls.add(fn);
             if (fails) throw StateError('forbidden');
+            if (fn == 'admin_list_operating_costs') {
+              return {'entries': <dynamic>[], 'total': 0, 'removed': 0};
+            }
             return summary(empty: empty, on: on);
           },
         ),
@@ -74,7 +77,7 @@ void main() {
     tester,
   ) async {
     final calls = await pump(tester);
-    expect(calls, ['admin_support_summary']);
+    expect(calls, ['admin_support_summary', 'admin_list_operating_costs']);
     expect(find.text('2026-11 · USD'), findsOneWidget);
     expect(find.text('Payments: 2, USD 35.00'), findsOneWidget);
     expect(find.text('Refunded: USD 7.00'), findsOneWidget);
@@ -143,6 +146,28 @@ void main() {
     expect(find.text('Nothing has been recorded.'), findsOneWidget);
     expect(find.textContaining('Test-mode events'), findsNothing);
   });
+
+  testWidgets(
+    'recording a cost reloads the totals without blanking the screen',
+    (tester) async {
+      final calls = await pump(tester);
+      await tester.tap(find.byKey(const Key('support-add-cost')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('cost-amount')), '12');
+      await tester.tap(find.byKey(const Key('cost-save')));
+      // One frame after the save: the totals are reloading behind the page.
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      await tester.pumpAndSettle();
+      expect(calls.sublist(2), [
+        'admin_record_operating_cost',
+        'admin_list_operating_costs',
+        'admin_support_summary',
+      ]);
+      expect(find.text('2026-11 · USD'), findsOneWidget);
+    },
+  );
 
   testWidgets('a refusal from the server says who may read it', (tester) async {
     await pump(tester, fails: true);
