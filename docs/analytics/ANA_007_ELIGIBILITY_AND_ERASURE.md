@@ -1,6 +1,6 @@
 # ANA-007 — Who analytics may include, and what deleting an account erases
 
-**Status:** Operating policy for LearningApp, written 2026-12-02 by the AI that builds the app, under the owner's standing delegation. It is not legal advice and has had no legal review. The [privacy policy](../legal/PRIVACY_POLICY.md) is still a draft. Migration: `20261202040000`. Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-007.
+**Status:** Operating policy for LearningApp, written 2026-12-02 by the AI that builds the app, under the owner's standing delegation. It is not legal advice and has had no legal review. The [privacy policy](../legal/PRIVACY_POLICY.md) is still a draft. Migrations: `20261202040000` (erasure), `20261202050000` (self-service). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-007.
 
 ## Who optional analytics may include
 
@@ -87,13 +87,41 @@ Before this migration, three things were wrong:
 
 ### Not covered by the database deletion
 
-- **Supabase's Auth log** (`auth.audit_log_entries`) keeps sign-in records with the email address, and adds one for the deletion itself. Supabase writes it and it has no expiry here.
 - **Backups** taken before the deletion still contain the account.
-- **The person's own device** keeps its local copy until the site's data is cleared there.
+- **Other devices** the person used keep their local copy until the site's data is cleared there.
+- **Supabase's platform logs** (API and database requests) can contain the account ID. Supabase expires them.
+- **Supabase's Auth log** (`auth.audit_log_entries`) keeps sign-in records with the email address and has no expiry here. A deletion from Settings removes them. After a deletion in the dashboard the operator removes them (step 4 below), because that deletion is itself logged.
 
-### How to delete an account
+### Deleting your own account (Settings)
 
-There is no self-service button yet. When someone asks:
+**State: built, switched off.** The server function `delete_my_account` (migration `20261202050000`) and the Settings screen are behind `account.self_service_deletion`, default OFF. While it is off the server refuses and Settings shows nothing. Turning it on needs a reviewed activation migration, deployed through the guarded path.
+
+How it works:
+
+1. Settings shows **Delete my account** to anyone with an account, guests included. The screen names the account and lists what is deleted, what is kept and what happens on the device.
+2. The person types `DELETE`. The server checks the same word.
+3. The server deletes the caller's own `auth.users` row. It takes no user ID, so there is no way to name another account. Everything above follows in the same transaction.
+4. The app signs out, ends this browser's reminder subscription, and clears what it saved on the device.
+
+Rules the server enforces, each with its own error:
+
+| Rule | Why |
+|---|---|
+| A registered account signed in during the last 15 minutes, **in the session that is asking** | Someone who finds an unlocked browser cannot end the account. A recent sign-in on another device does not count |
+| A guest needs only a live session | A guest cannot sign in again, so a time limit would make deletion impossible |
+| Not with a token issued to a connected app (OAuth client) | An app that acts for the person should not be able to end their account |
+| No files in the `learningapp-excel-private` bucket | Deleting the rows would orphan the file. The person is told to ask the operator, who follows the steps below |
+
+Decisions:
+
+- **The Auth log is erased too.** The function removes the person's rows from `auth.audit_log_entries`, `auth.flow_state` (sign-in attempts, which can hold provider tokens) and `auth.refresh_tokens`. None of them has a foreign key to the account. Keeping an email address in a log with no expiry would make "deleted" untrue. The cost is that nothing in the database shows later that the account existed.
+- **No record of the deletion is written**, so the operator does not learn who left. That shapes the backup rules below.
+- **On the device, everything goes unless it is listed as kept.** Kept: how the app looks and sounds, and data stored under a different account's ID. Work done while signed out is removed as well, because it cannot be told apart from the person's own. The list is in `lib/services/account/local_account_data.dart`.
+- If no answer arrives, the app says that it does not know. Trying again is safe: an account that is already gone counts as deleted.
+
+### Deleting an account for someone (operator)
+
+Use this while the switch is off, for an account with Excel files, or when someone cannot sign in:
 
 1. Confirm that the request comes from the account's own email address.
 2. If the person used the Excel practice feature, delete their files in the `learningapp-excel-private` storage bucket first. The database refuses the deletion until they are gone, so that no file is orphaned.
@@ -101,14 +129,15 @@ There is no self-service button yet. When someone asks:
 4. Remove the person from the Auth log, in the SQL editor, with their user ID:
 
    ```sql
-   delete from auth.audit_log_entries
-    where payload ->> 'actor_id' = '<user id>'
-       or payload -> 'traits' ->> 'user_id' = '<user id>';
+   select private.purge_account_auth_traces('<user id>');
    ```
 
-5. Delete database dumps that contain the account within 30 days. If one has to be restored before then, repeat the deletion.
-
 If the deletion fails, nothing was removed. The error names the table that refused it.
+
+### Backups
+
+- Keep no database dump longer than 30 days. People can delete their accounts without the operator knowing, so a dump cannot be cleaned on request.
+- Restoring a dump brings deleted accounts back. Before replacing a database that can still be read, save its list of `auth.users` IDs. After the restore, delete every account that is in the dump but not in that list.
 
 ## Profiles for registered accounts
 
@@ -125,3 +154,7 @@ The review found two registered accounts without a `public.users` row. Both stil
 - a new column names a person without a foreign key.
 
 The deletion was also run through the local Auth admin API, the same path the dashboard uses, for a registered account and a guest.
+
+Self-service deletion has its own tests: `supabase/tests/ana_007_self_service_deletion_test.sql` (signed out, guest, registered, old sign-in, someone else's session, connected app, stored files, switched off), `test/services/account_deletion_service_test.dart` and `test/screens/settings/delete_account_screen_test.dart`. On 2026-12-02 it was also walked in a browser against the local stack, as a guest and as a registered account. Afterwards a search of every table in the app, `auth` and `storage` schemas found no row with the account's ID, nor with the email address of the registered account, and another account was unchanged.
+
+A new key in the device's storage is removed by default. If it is stored per account, add its prefix to `LocalAccountData.accountKeyPrefixes`, or deleting one account also removes it for other accounts on that device. The screen's two lists (`deletedWithAccount`, `keptWithoutAccount`) repeat the tables above; change them together.
