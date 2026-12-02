@@ -60,7 +60,7 @@ Our core privacy principles:
 - **Recommended resources**: the list of other ways to study a goal is built into the app, so viewing it sends nothing. Links to providers are not paid placements, and we are not affiliated with them.
 
 ### 2.6 Practice Workbooks You Upload
-> Written by the AI building the app under the owner's delegation of privacy wording (2026-11-26), and accepted by the owner with the activation of the feature. Like the rest of this policy it still awaits qualified legal review before public launch.
+> Written by the AI building the app under the owner's delegation of privacy wording (2026-11-26), and accepted by the owner with the activation of the feature on 2026-12-02. Like the rest of this policy it still awaits qualified legal review before public launch.
 
 - **Excel workbook check**: in the Excel lesson, a signed-in learner may upload the practice workbook to have its total formula checked. The file is sent to LearningApp, checked, and discarded; it is not stored, and it is not sent to an AI service. We keep the result, a short hint code and a fingerprint of the file (SHA-256), never the file's name or its cells. A correct or not-yet result is saved to your skill record with your other learning history. An unfinished attempt is removed when you start over, or by routine cleanup from a day after it expires; everything is removed when you delete your account. Upload only the practice workbook, with nothing personal in it.
 

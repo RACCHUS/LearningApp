@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 210 immutable migrations
--- Generated: 2026-12-02T22:35:56.162197Z
+-- Generated: 2026-12-02T22:52:21.035745Z
 -- ====================================================================
 
 BEGIN;
@@ -60130,10 +60130,11 @@ INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261
 -- --------------------------------------------------------------------
 -- [210/210] Migration: 20261204020000_activate_excel_workbook_check.sql
 -- --------------------------------------------------------------------
--- Activation of learning.excel_workbook_check: a signed-in learner may upload
--- the Budget practice workbook and have its total formula checked
--- (20261204010000). Merged only on the owner's explicit yes; the pull request
--- records it.
+-- Activation (2026-12-02, owner: "Yes, switch on") of
+-- learning.excel_workbook_check: a signed-in learner may upload the Budget
+-- practice workbook and have its total formula checked (20261204010000, #491).
+-- The owner was told before approving that the workbook is read inside the
+-- Edge Function rather than in a separate isolated worker.
 --
 -- What the check does, what it keeps and its known limits are unchanged and
 -- are described in docs/product/EXCEL_WORKBOOK_CHECK.md. In particular the
@@ -60165,7 +60166,7 @@ INSERT INTO private.site_feature_change_audit
    next_maturity, previous_revision, new_revision, reason)
 SELECT b.feature_key, NULL, b.enabled, true, b.maturity, b.maturity,
        b.revision, b.revision + 1,
-       'Owner-approved activation after local verification as guest and registered account; stays labelled Experimental (migration 20261204020000)'
+       'Owner-approved activation 2026-12-02 after local verification as guest and registered account; stays labelled Experimental (migration 20261204020000)'
 FROM before b
 JOIN changed USING (feature_key);
 
