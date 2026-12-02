@@ -44,7 +44,7 @@ refuses to produce a public site at all. A published page must also have:
 
 - a review date, at least one source, and `reviewer_kind` (`ai` or `human`).
   The page then says who checked it, for example "Checked against the sources
-  below by an AI assistant on 2 December 2026." An AI check is never shown as
+  above by an AI assistant on 2 December 2026." An AI check is never shown as
   a person's.
 - a title of at most 70 characters and a description of 50 to 160, both
   different from every other published page;

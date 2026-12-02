@@ -199,9 +199,11 @@ def review_note(page: dict) -> str:
     review = page["review"]
     checked = date.fromisoformat(review["reviewed_at"])
     when = f"{checked.day} {checked.strftime('%B %Y')}"
-    who = ("Checked against the sources below by an AI assistant"
-           if review["reviewer_kind"] == "ai" else "Checked against the sources below by a person")
-    return f"{who} on {when}. Approved for publication by the site owner."
+    # Only pages with public source links show a source list to point at.
+    linked = any(str(source_url(src)).startswith("https://") for src in review["sources"])
+    what = "Checked against the sources above" if linked else "Checked"
+    who = "an AI assistant" if review["reviewer_kind"] == "ai" else "a person"
+    return f"{what} by {who} on {when}. Approved for publication by the site owner."
 
 
 def path_for(slug: str) -> str:

@@ -1,10 +1,9 @@
 # Public site: switch off, roll back, restore
 
-**Status:** written for the hosting chosen on 2026-12-02 (Firebase Hosting site
-`learningapp-guides` in project `learningapp-2ed8a`). The site has not been
-released yet, so these steps have **not been rehearsed on the live site**.
-Rehearse step 1 and its undo on the first release day, before submitting the
-sitemap, and record the result at the bottom of this file.
+**Status:** the site went live on 2026-12-02 (Firebase Hosting site
+`learningapp-guides` in project `learningapp-2ed8a`). Step 1 and its undo were
+rehearsed on the live site that day; see the record at the bottom. Steps 2 to
+4 have **not** been rehearsed.
 
 None of these steps touches the app, its database or learner data.
 
@@ -69,4 +68,5 @@ Write down who did it, when, why, and what the checker or `curl` returned.
 
 | Date | Step | Result |
 |---|---|---|
-| (none yet) | | |
+| 2026-12-02 07:45 UTC | 1. Switch off (`hosting:disable`), run by Claude on first release day | Homepage and a roadmap returned 404 within seconds; the app stayed at 200 |
+| 2026-12-02 07:45 UTC | Undo: deploy again | Site back in about 15 seconds; `verify_public_site.py` passed every check |
