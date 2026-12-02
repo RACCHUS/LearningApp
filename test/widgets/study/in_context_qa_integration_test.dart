@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/concept_content.dart';
 import 'package:learning_pwa/models/lesson.dart';
+import 'package:learning_pwa/providers/available_lessons_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/lesson_provider.dart';
 import 'package:learning_pwa/screens/study/concept_screen.dart';
@@ -62,6 +63,42 @@ void main() {
 
       expect(find.byType(InContextQaSheet), findsOneWidget);
       expect(find.text('Phonics Blending Intro'), findsWidgets);
+    });
+
+    testWidgets('a bundled lesson has no Q&A action: the server cannot store its questions', (tester) async {
+      final bundled = FullLesson(
+        lesson: Lesson(
+          id: 'prog_06_recursion',
+          title: 'Recursion',
+          tags: const [],
+          createdAt: DateTime.now(),
+          updatedAt: DateTime.now(),
+          userId: bundledLessonOwner,
+          terms: const [],
+          questions: const [],
+          concepts: const [],
+        ),
+        lessonContent: const [],
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            learnerIdProvider.overrideWith((ref) => 'user-1'),
+            lessonProvider('prog_06_recursion').overrideWith((ref) => bundled),
+            canSpeakProvider.overrideWithValue(false),
+            readAloudOffProvider.overrideWithValue(false),
+            canListenProvider.overrideWithValue(false),
+          ],
+          child: const MaterialApp(
+            home: LessonScreen(lessonId: 'prog_06_recursion'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Recursion'), findsOneWidget);
+      expect(find.byKey(const Key('lesson_in_context_qa_action')), findsNothing);
     });
 
     testWidgets('ConceptScreen exposes forum action and launches in-context Q&A sheet', (tester) async {
