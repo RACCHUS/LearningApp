@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:learning_pwa/models/lesson_block.dart';
 import 'package:learning_pwa/widgets/lesson/blocks/markdown_math.dart';
 import 'package:learning_pwa/models/simulation_activity.dart';
+import 'package:learning_pwa/providers/excel_workbook_check_provider.dart';
+import 'package:learning_pwa/widgets/software_learning/excel_workbook_check_card.dart';
 import 'package:learning_pwa/widgets/software_learning/excel_upload_card.dart';
 
 class PracticePromptBlockWidget extends StatefulWidget {
@@ -358,14 +361,29 @@ class _PracticePromptBlockWidgetState extends State<PracticePromptBlockWidget> {
                 ],
               ),
             ),
-            if (isExcelPractice && isSimulationPreviewAllowed(requested: true))
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                child: ExcelUploadCard(
-                  exerciseId:
-                      widget.block.content['exercise_id'] as String? ??
-                      'excel-budget-total-v1',
-                ),
+            if (isExcelPractice)
+              // The server check of the learner's own workbook when its
+              // switch is on; otherwise the browser-only preview, which
+              // exists in preview builds alone.
+              Consumer(
+                builder: (context, ref, _) {
+                  final Widget card;
+                  if (ref.watch(excelWorkbookCheckEnabledProvider)) {
+                    card = const ExcelWorkbookCheckCard();
+                  } else if (isSimulationPreviewAllowed(requested: true)) {
+                    card = ExcelUploadCard(
+                      exerciseId:
+                          widget.block.content['exercise_id'] as String? ??
+                          'excel-budget-total-v1',
+                    );
+                  } else {
+                    return const SizedBox.shrink();
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    child: card,
+                  );
+                },
               ),
           ],
         ),

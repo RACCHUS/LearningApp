@@ -32,6 +32,7 @@ Work down this list and stop at the first step that works.
    | Free AI (`ai.managed`) | Delete or restrict the Gemini key in Google AI Studio |
    | Study reminders (`learning.study_reminders`) | Pause the scheduler job that calls `send-study-reminders` |
    | Public MCP (`mcp.remote`), support webhook (`support.donations`) | Delete the deployed Edge Function in the Supabase dashboard |
+   | Excel workbook check (`learning.excel_workbook_check`) | It refuses on its own when it cannot reach the database. To be certain, delete the Edge Function `excel-workbook-check` in the Supabase dashboard |
    | Public guides site | `firebase hosting:disable --site learningapp-guides -f` (see `public_site/EMERGENCY_ROLLBACK_RUNBOOK.md`) |
    | The whole app | Roll back or disable Firebase Hosting for the app |
 

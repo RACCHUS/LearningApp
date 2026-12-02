@@ -2,6 +2,8 @@
 
 **Status: prototype. Not a production service, upload endpoint, or trusted-assessment path.**
 
+**2026-12-02:** learners' workbooks are not checked by this worker. The released design checks them in memory in the Edge Function `excel-workbook-check`; see [docs/product/EXCEL_WORKBOOK_CHECK.md](../../docs/product/EXCEL_WORKBOOK_CHECK.md). This container stays as a dormant prototype.
+
 This worker reads the raw bytes of **one** .xlsx document on standard input, extracts a strictly bounded `Budget` worksheet snapshot, and returns one JSON object on standard output. It does **not** access Supabase, execute formulas/macros, calculate skill proficiency, store files, or transfer workbook data to AI.
 
 ## Local image build

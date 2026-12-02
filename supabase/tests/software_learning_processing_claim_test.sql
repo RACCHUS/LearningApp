@@ -5,6 +5,12 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path=public,extensions;
 SELECT no_plan();
 
+-- The issuer is gated since 20261204010000 (learning.excel_workbook_check,
+-- off by default). This file covers what happens behind the gate; the gate
+-- itself is covered by software_learning_excel_check_test.sql.
+UPDATE private.site_feature_controls SET enabled = true, release_ready = true
+ WHERE feature_key = 'learning.excel_workbook_check';
+
 SELECT has_column('public','software_learning_attempts','processing_lease_id',
   'Attempt has an opaque processing lease');
 SELECT has_column('public','software_learning_attempts','artifact_sha256',
@@ -54,6 +60,10 @@ CREATE TEMP TABLE sl_second_attempt AS
 -- private service-only claim function and not via these temporary tables.
 GRANT SELECT ON sl_processing_attempt, sl_second_attempt TO service_role;
 RESET ROLE;
+-- The stored-file path this file covers was built for checker 1; attempts are
+-- issued for checker 2 (the in-memory check) since 20261204010000.
+UPDATE public.software_learning_attempts SET checker_version=1
+ WHERE id IN ((SELECT id FROM sl_processing_attempt),(SELECT id FROM sl_second_attempt));
 UPDATE public.software_learning_attempts SET upload_enabled=true,
  upload_sha256=repeat('a',64), upload_object_version='v1', upload_committed_at=now()
  WHERE id=(SELECT id FROM sl_processing_attempt);

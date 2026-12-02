@@ -2,6 +2,31 @@
 
 **Status: DRAFT FOR PRIVACY/PRODUCT/OWNER REVIEW. NOT APPROVED, NOT PUBLISHED, AND NOT AN ACTIVE FEATURE.**
 
+> **2026-12-02: superseded.** This draft describes a workbook that is stored
+> and later deleted. The feature that was built does not store the workbook,
+> so this text must not be used. The notice learners will see is below, under
+> "Notice for the in-memory check"; the rest of this file is kept as history.
+
+## Notice for the in-memory check (2026-12-02)
+
+Shown on the card before a file can be chosen
+(`lib/widgets/software_learning/excel_workbook_check_card.dart`):
+
+> What happens to your file: it is sent to LearningApp, checked, and
+> discarded. It is not stored. We keep the result, a short hint code and a
+> fingerprint of the file (SHA-256). A correct or not-yet result is saved to
+> your skill record. Upload only this practice workbook, with nothing
+> personal in it.
+
+The upload limit is 1 MB. Nothing is sent to an AI service. Written and
+approved by the AI developer under the owner's delegation of 2026-11-24; no
+human or legal review. Design and data kept:
+[EXCEL_WORKBOOK_CHECK.md](EXCEL_WORKBOOK_CHECK.md). The matching paragraph in
+the public privacy policy is published only when the owner switches the
+feature on.
+
+## Earlier draft (stored-file design, not used)
+
 The text below is a proposed notice for a *future* opt-in Excel workbook
 practice feature. It must not appear in a live learner interface until the
 hosting, retention, erasure and security gates are completed and a responsible
