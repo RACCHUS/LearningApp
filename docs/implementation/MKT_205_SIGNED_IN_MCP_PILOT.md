@@ -163,7 +163,7 @@ On a separate throwaway local stack (its own database, gateway, REST layer, Auth
 - **Realtime.** With a test policy allowing signed-in users, the app session joined a private channel; the client token was refused. Both were refused a database-changes subscription, because nothing is published.
 - **Without the guard.** With the setting removed and the REST layer reloaded, the client token read a table (the gap this closes) and the front door answered `guard_not_active`. Putting the setting back restored the refusal without a restart.
 - **Cost.** About 14 microseconds per ordinary request, measured in the database.
-- **The whole database suite** on that stack: 133 files, 3,065 checks, all passing.
+- **The whole database suite** on that stack: 133 files, 3,066 checks, all passing, in each of the four migration scenarios CI runs (incremental from `main`, hosted-ledger backfill, clean slate, after ingestion).
 
 ### What this does not cover
 
