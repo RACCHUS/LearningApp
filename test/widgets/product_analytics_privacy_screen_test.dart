@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/providers/prompt_quality_provider.dart';
+import 'package:learning_pwa/services/analytics/product_telemetry.dart';
 import 'package:learning_pwa/services/analytics/prompt_quality_reporter.dart';
 import 'package:learning_pwa/screens/settings/product_analytics_privacy_screen.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_privacy_service.dart';
@@ -39,7 +41,23 @@ class _PrivacyStub extends ProductAnalyticsPrivacyService {
   }
 }
 
+class _Telemetry implements ProductTelemetry {
+  int forgotten = 0;
+
+  @override
+  void invalidate() => forgotten++;
+
+  @override
+  void dispose() {}
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
+  late _Telemetry telemetry;
+  setUp(() => telemetry = _Telemetry());
+
   const ineligible = ProductAnalyticsPrivacyStatus(
     eligible: false,consented: false,isAnonymous: true,
     collectionActive: false,policyReady: false);
@@ -56,6 +74,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(ProviderScope(
       overrides: [
+        productTelemetryProvider.overrideWithValue(telemetry),
         promptQualityStatusProvider
             .overrideWith((ref) async => PromptQualityStatus.off),
       ],
@@ -146,6 +165,8 @@ void main() {
     expect(stub.withdrawalCalls, 1);
     expect(find.textContaining('Consent withdrawn'), findsWidgets);
     expect(stub.value.consented, isFalse);
+    // The app must not go on using the answer it cached before.
+    expect(telemetry.forgotten, greaterThan(0));
   });
 
   testWidgets('unavailable backend never becomes guessed opt-out',

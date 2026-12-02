@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_privacy_service.dart';
 import 'package:learning_pwa/services/analytics/product_event_outbox.dart';
 import 'package:learning_pwa/services/analytics/product_event_rpc_sink.dart';
@@ -63,6 +65,22 @@ class _ProductAnalyticsPrivacyScreenState
       _loading = false;
     } else {
       unawaited(_refresh());
+    }
+  }
+
+  /// The app keeps the last privacy answer for a few minutes. Opting in or
+  /// withdrawing must count at once, so drop it.
+  VoidCallback? _forgetChoice;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    try {
+      _forgetChoice = ProviderScope.containerOf(context, listen: false)
+          .read(productTelemetryProvider)
+          .invalidate;
+    } catch (_) {
+      // No ProviderScope (isolated widget tests): nothing is recording.
     }
   }
 
@@ -137,6 +155,7 @@ class _ProductAnalyticsPrivacyScreenState
         );
       }
     } finally {
+      _forgetChoice?.call();
       if (mounted && _sameUser) setState(() => _busy = false);
     }
   }

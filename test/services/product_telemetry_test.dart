@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -108,6 +110,118 @@ void main() {
     t.invalidate();
     await t.track(ProductEventKind.surfaceViewed, {'surface': 'learn'});
     expect(fetches, 2);
+  });
+
+  test('the first events wait for the switches to load', () async {
+    final switches = Completer<bool>();
+    var clock = _now;
+    sink = _Sink();
+    final t = ProductTelemetry(
+      enabled: () => switches.future,
+      currentUserId: () => 'u-1',
+      isGuest: () => false,
+      fetchPrivacy: () async => status(),
+      outbox: (p) => ProductEventOutbox(
+        sender: sink,
+        getPrivacy: p,
+        currentUserId: () => 'u-1',
+        now: () => clock,
+      ),
+      now: () => clock,
+      flushDelay: Duration.zero,
+    );
+    final start = t.sessionStarted('learn');
+    final view = t.track(ProductEventKind.surfaceViewed, {'surface': 'learn'});
+    clock = _now.add(const Duration(seconds: 3));
+    switches.complete(true);
+    await Future.wait([start, view]);
+    await settle();
+    expect(sink.sent.map((e) => e.kind).toSet(),
+        {ProductEventKind.appSessionStarted, ProductEventKind.surfaceViewed});
+    expect(sink.sent.map((e) => e.occurredAt).toSet(), {_now},
+        reason: 'the time it happened, not the time it could be stored');
+  });
+
+  test('a session starts when the person opts in after opening the app',
+      () async {
+    var consented = false;
+    sink = _Sink();
+    final t = ProductTelemetry(
+      enabled: () => true,
+      currentUserId: () => 'u-1',
+      isGuest: () => false,
+      fetchPrivacy: () async => status(consented: consented),
+      outbox: (p) => ProductEventOutbox(
+        sender: sink,
+        getPrivacy: p,
+        currentUserId: () => 'u-1',
+        now: () => _now,
+      ),
+      now: () => _now,
+      flushDelay: Duration.zero,
+    );
+    await t.sessionStarted('learn');
+    consented = true;
+    t.invalidate();
+    await t.sessionStarted('library');
+    await t.sessionStarted('progress');
+    await settle();
+    expect(sink.sent.single.dimensions, {'surface': 'library'});
+  });
+
+  test('nothing done as one account is recorded for the next', () async {
+    final switches = Completer<bool>();
+    var user = 'u-1';
+    sink = _Sink();
+    final t = ProductTelemetry(
+      enabled: () => switches.future,
+      currentUserId: () => user,
+      isGuest: () => false,
+      fetchPrivacy: () async => status(),
+      outbox: (p) => ProductEventOutbox(
+        sender: sink,
+        getPrivacy: p,
+        currentUserId: () => user,
+        now: () => _now,
+      ),
+      now: () => _now,
+      flushDelay: Duration.zero,
+    );
+    final pending = t.track(ProductEventKind.surfaceViewed, {'surface': 'learn'});
+    user = 'u-2';
+    switches.complete(true);
+    await pending;
+    await settle();
+    expect(sink.sent, isEmpty);
+  });
+
+  test('an answer asked for before a withdrawal is not used after it', () async {
+    final first = Completer<ProductAnalyticsPrivacyStatus>();
+    final answers = [first.future, Future.value(status(consented: false))];
+    sink = _Sink();
+    final t = ProductTelemetry(
+      enabled: () => true,
+      currentUserId: () => 'u-1',
+      isGuest: () => false,
+      fetchPrivacy: () => answers.removeAt(0),
+      outbox: (p) => ProductEventOutbox(
+        sender: sink,
+        getPrivacy: p,
+        currentUserId: () => 'u-1',
+        now: () => _now,
+      ),
+      now: () => _now,
+      flushDelay: Duration.zero,
+    );
+    final pending = t.track(ProductEventKind.surfaceViewed, {'surface': 'learn'});
+    await settle();
+    t.invalidate(); // the learner withdrew while the question was on its way
+    first.complete(status());
+    await pending;
+    await t.track(ProductEventKind.surfaceViewed, {'surface': 'library'});
+    await settle();
+    expect(answers, isEmpty);
+    expect(sink.sent, isEmpty);
   });
 
   test(

@@ -39,7 +39,12 @@ final productTelemetryProvider = Provider<ProductTelemetry>((ref) {
   }
 
   final telemetry = ProductTelemetry(
-    enabled: () => ref.read(productAnalyticsEnabledProvider),
+    enabled: () async {
+      if (SiteFeatureRuntime.snapshotEnabled) {
+        await ref.read(siteFeatureSnapshotProvider.future);
+      }
+      return ref.read(productAnalyticsEnabledProvider);
+    },
     currentUserId: () => client()?.auth.currentUser?.id,
     isGuest: () => client()?.auth.currentUser?.isAnonymous != false,
     fetchPrivacy: () =>
