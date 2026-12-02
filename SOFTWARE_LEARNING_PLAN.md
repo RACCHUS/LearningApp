@@ -24,8 +24,8 @@ records source findings, not production verification.
 
 **Update 2026-12-02.** The Excel lessons are published. The upload and
 verified-evidence feature is built as an in-memory check behind
-`learning.excel_workbook_check` and is **switched OFF**; switching it on is the
-owner's decision. The record of the design change (no stored file, and an
+`learning.excel_workbook_check`. It shipped switched OFF and was then switched
+ON with the owner's approval (migration `20261204020000`). The record of the design change (no stored file, and an
 isolation amendment to §8), the approvals closed by the AI developer under the
 owner's delegation, the test evidence per exit criterion and the known limits
 is [docs/product/EXCEL_WORKBOOK_CHECK.md](docs/product/EXCEL_WORKBOOK_CHECK.md).
@@ -34,9 +34,9 @@ each one is answered.
 
 | Phase | Current disposition |
 |---|---|
-| 0: audit and approval | Closed by AI decision under delegation, with one amendment (§8 isolation). Production activation remains the owner's |
-| 1: usable Excel slice | Built and tested end to end on a local stack; ships switched OFF. Real-phone and screen-reader passes not done |
-| 2: trusted evidence | Built and tested: one server-only evidence row per attempt in the existing ledger, forged and replayed evidence refused. Not live until the switch is on |
+| 0: audit and approval | Closed by AI decision under delegation, with one amendment (§8 isolation), which the owner accepted when approving activation |
+| 1: usable Excel slice | Live, labelled Experimental. Real-phone and screen-reader passes not done |
+| 2: trusted evidence | Live: one server-only evidence row per attempt in the existing ledger, forged and replayed evidence refused |
 | 3: course expansion | Deferred until Phase 2 exit; no other software course promised |
 | 4+: integrations | Aspirational and out of scope |
 
