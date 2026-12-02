@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 133 test files, 2950 planned assertions, plus 4 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 134 test files, 2950 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -21,7 +21,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Analytics, privacy & retention | 4 | 79 | 1 | 3 | 27 | 13 | 0 |
 | Learner progress & events | 10 | 254 | 8 | 8 | 87 | 28 | 0 |
 | Assessment, grading & simulation | 21 | 551 | 5 | 13 | 212 | 71 | 5 |
-| Excel / software-learning uploads & storage | 4 | 0 + 4 no_plan | 1 | 4 | 20 | 17 | 2 |
+| Excel / software-learning uploads & storage | 5 | 0 + 5 no_plan | 1 | 4 | 46 | 32 | 3 |
 | Community, educators & moderation | 6 | 299 | 3 | 4 | 100 | 4 | 0 |
 | Content, lessons & import | 15 | 286 | 8 | 9 | 75 | 12 | 2 |
 | Catalog, taxonomy & versioning | 16 | 331 | 6 | 4 | 80 | 52 | 13 |
@@ -90,6 +90,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `simulation_lesson_blocks_test.sql` | Assessment, grading & simulation | 10 | service_role | 0 | 4 | 0 | 0 |
 | `software_learning_attempts_test.sql` | Excel / software-learning uploads & storage | runtime (`no_plan`) | anon, authenticated | 10 | 12 | 8 | 2 |
 | `software_learning_brokered_upload_test.sql` | Excel / software-learning uploads & storage | runtime (`no_plan`) | authenticated, service_role | 2 | 4 | 3 | 0 |
+| `software_learning_excel_check_test.sql` | Excel / software-learning uploads & storage | runtime (`no_plan`) | authenticated, service_role | 1 | 26 | 15 | 1 |
 | `software_learning_processing_claim_test.sql` | Excel / software-learning uploads & storage | runtime (`no_plan`) | authenticated, service_role | 2 | 3 | 4 | 0 |
 | `software_learning_storage_gate_test.sql` | Excel / software-learning uploads & storage | runtime (`no_plan`) | authenticated | 8 | 1 | 2 | 0 |
 | `community_answer_revisions_test.sql` | Community, educators & moderation | 25 | anon, authenticated | 7 | 13 | 0 | 0 |
