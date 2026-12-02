@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/course_models.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/services/course_service.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 
@@ -14,7 +15,9 @@ final userCoursesProvider = FutureProvider<List<Course>>((ref) async {
 /// Provider for searching courses
 final searchCoursesProvider =
     FutureProvider.family<List<Course>, String>((ref, query) async {
-  final courseService = CourseService();
+  final courseService = CourseService(
+    onSearchFailed: ref.watch(featureFailureReporterProvider).libraryReadFailed,
+  );
   return courseService.searchCourses(query: query);
 });
 

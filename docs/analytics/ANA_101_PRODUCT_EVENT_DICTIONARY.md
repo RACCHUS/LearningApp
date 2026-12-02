@@ -1,41 +1,69 @@
-# ANA-101/102 — Product event dictionary and disabled capture contract
+# Product event dictionary (ANA-101, ANA-106)
 
-**Status:** Interface only, no data collection or deployment. The service defaults to disabled and its default sink is a no-op. This file is the authoring contract for Phase 1 of [the analytics plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md).
+**Status:** Live code. Nothing is collected today, because no account has been made eligible ([ANA-007](ANA_007_ELIGIBILITY_AND_ERASURE.md)). This page is the contract for every optional product event in [the analytics plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md).
 
-## Why product events are separate
+## When an event is recorded
 
-- `public.learning_events` records verified learning evidence/FSRS actions and is RPC-only; do **not** contaminate it with clicks or arbitrary user activity.
-- `private.learner_progress_events` and `public.learner_activity_progress` represent learner progress and bounded active-study intervals; they are **not** general product analytics.
-- `public.usage_events` represents API and quota consumption, not distinct active learners.
-- Until the new analytics ingestion is implemented and deployed, dashboards must say **Not measured** for product event KPIs, rather than borrowing counts from the three unrelated sources.
+All of these must hold. The server checks every one except the first again, and refuses otherwise.
 
-## Version-1 event dictionary
+1. The `analytics.product_events` switch is on.
+2. The person is signed in to a permanent account, not a guest.
+3. The account has been marked eligible by a trusted server process.
+4. The person opted in to the notice the server currently approves.
+5. `analytics.product_release_gate` allows collection.
 
-| Event | Allowed categorical dimensions | Notes |
+## The events
+
+Every value comes from the fixed list shown, except the resource ids. The server refuses anything else, so a changed app cannot store typed words.
+
+| Event | Values | When |
 |---|---|---|
-| `app_session_started` | `surface` | Requires session design/idle boundary before emitting |
-| `surface_viewed` | `surface` | Learn, Library, Progress etc.; not raw route query strings |
-| `goal_selected` | `goal_type` | Confirm successful save; do not transmit user-entered goal text |
-| `resource_search_submitted` | `source_type`, `query_category` | NEVER capture raw query or result titles |
-| `resource_opened` | `resource_id`, `resource_type`, `source_tier` | Only catalog IDs, no URLs |
-| `external_resource_clicked` | `resource_id`, `provider_category`, `referral_id` | A click is not evidence of watching/learning |
-| `lesson_engaged` | `resource_id`, `mode` | Explicit interaction; not lesson mount or score |
-| `feature_error_observed` | `error_category`, `feature` | No full stack, input, email, token or raw response |
+| `app_session_started` | `surface`: `learn`, `library`, `progress` | Once per app run |
+| `surface_viewed` | `surface`: `learn`, `library`, `progress` | The main destination changes |
+| `lesson_engaged` | `resource_id`; `mode`: `open` | A lesson opens |
+| `resource_opened` | `resource_id`; `resource_type`: `objective`; `source_tier`: `companion_gap` | A lesson is opened from a gap on a goal |
+| `resource_search_submitted` | `source_type`: `library`, `library_goal`; `result_band`: `none`, `few` (1 to 5), `many` (6 or more) | A Library search has loaded and stayed unchanged for a second. `library_goal` means it was limited to the active goal |
+| `external_resource_clicked` | `resource_id`; `provider_category`: `issuer`, `regulator`, `preparation`, `exam_reference` | An official link from our reviewed catalog opened |
+| `feature_error_observed` | `error_category`: `offline`, `timeout`, `denied`, `not_found`, `server`, `unknown`; `feature`: `library_search`, `library_catalog`, `goal`, `lesson`, `progress` | Something did not load. Once per pair per app run |
 
-The client JSON envelope has `event_id`, `session_id`, `event_name`, `schema_version=1`, `occurred_at_client`, and `properties`. The **server** must attach `user_id` from JWT, receipt time, trust/eligibility and ingestion status. Unknown event names, dimensions or versions must be rejected, not silently accepted. Do not store user metadata that a client can edit as a permission source.
+Details that matter when reading the numbers:
 
-## Privacy + release gates (not yet satisfied)
+- **Searches.** The words are compared in memory and never sent. A search is skipped when any source was still loading or failed, because an incomplete count would read as "found nothing". Searches on other screens are not counted.
+- **Official links.** `resource_id` is `<source_namespace>:<source_key>` in `catalog_verified_destinations`, or the id of the exam reference revision. The server checks that the row exists. Links people add, outside-study resources and videos do not go through `openOfficialLink`, so they are never recorded. A click is not evidence of learning.
+- **Failures.** The category comes from the error's type and status code. Its message is never read.
 
-1. Document and approve minor/school-managed/guest eligibility; anonymous Supabase users are still `authenticated`, so server checks **trusted** `auth.users.is_anonymous` instead of role alone.
-2. Design consent capture and withdrawal, disclosures, export/erasure and retention (proposed raw events 90 days) with user privacy owner.
-3. Add a dedicated **non-exposed** `analytics` schema and validated `public.record_product_events(jsonb[])` RPC with strict table grants, auth/consent/eligibility checks, UTC timestamp bounds, property allowlists, 25-event batch limit, unique ids and retry ACK.
-4. Add client-only **bounded and account-isolated** outbox with retry/TTL (proposed 7-day cap), strict opt-out deletion and no study-performance impact.
-5. Add trusted aggregation and `is_admin()`-gated read RPCs with non-admin and anonymous guest negative pgTAP tests. Four dashboard surfaces only once metrics are truly available.
-6. Instrument high-value routes with minimal capture, preferably at **confirmed actions** rather than every render. Keep the default feature flag **OFF** until the entire server and privacy gate is verified.
-7. Prevent expensive synchronous writes and user-visible error behavior. Never add a vendor SDK or incur spend without the user's approval.
+## Not sent, because the server already knows
 
-## Verification
+| Question | Where the answer is |
+|---|---|
+| Which type of goal was chosen, and when | `public.learning_contexts` (`root_type`, `created_at`) |
+| How long someone studied | `private.learner_progress_events` |
+| Whether a follow-up check was taken | The checks themselves, as [the companion report](COMPANION_OUTCOME_REPORT.md) counts them |
 
-`test/services/product_analytics_service_test.dart` proves disabled-by-default behavior, required three client gates (feature, eligibility, consent), bounded event properties, rejection of raw query/URL dimensions and analytics sink errors not interrupting learning.
+Reports on these must still count opted-in accounts only. `goal_selected` was in the first version of this list and was never sent; the server no longer accepts it.
 
-**Limitations:** Client booleans are not an authorization boundary, and no event storage, real DAU/MAU, payments, or dashboards are created by this PR.
+## The notice
+
+The app shows the notice in the opt-in dialog, on **Settings → Privacy → Product analytics** and, shortened, on the Learn card. Its version is `productAnalyticsNoticeVersion` in `lib/services/analytics/product_analytics_privacy_service.dart`, and the server's is `analytics.product_release_gate.approved_policy_version`. When they differ, the app neither offers the opt-in nor records, and the server refuses to opt anyone in.
+
+To change the notice, get the owner's approval for the words, then in one PR change the text, `docs/legal/PRIVACY_POLICY.md` §2.4, the app's version and the server's version in a new migration. The version change withdraws every earlier opt-in and deletes the events collected under it. Deploy the database and the web app together.
+
+| Version | Change |
+|---|---|
+| `basic-2026-11-26` | Outside-study counts |
+| `basic-2026-12-02` | "We also record whether a search found anything, which official links you open, the type of goal you choose and when something fails. We never record the words you search for." |
+
+## Adding an event or value
+
+1. Ask whether the server already knows it.
+2. Check that the notice covers it.
+3. Add it to `ProductEvent.allowedValues` **and** to `analytics.product_event_value_allowed` in a new migration. `test/services/product_event_contract_test.dart` fails until they match. Deploy the database first: the app keeps an event the server refuses and stops sending until it expires after 7 days.
+
+## Separate streams
+
+- `public.learning_events` is verified learning evidence, and `private.learner_progress_events` and `public.learner_activity_progress` are progress. Product events never mix with them.
+- `public.usage_events` is API and quota use, not people.
+
+## Tests
+
+`test/services/product_event_contract_test.dart`, `library_search_observer_test.dart`, `feature_failures_test.dart`, `product_telemetry_test.dart`, `test/widgets/official_link_test.dart` and `supabase/tests/ana_106_high_value_events_test.sql`.

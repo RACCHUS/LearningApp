@@ -6,7 +6,7 @@
 
 **Status:** Draft / Pending Operational & Legal Verification  
 **Effective Date:** Pending Public Launch  
-**Last Revised:** November 2026 (§2.4 outside-study counts, new §2.5 outside study, browser extension and embedded YouTube player)  
+**Last Revised:** December 2026 (§2.4 searches, official links and failures in optional product analytics)  
 **Application:** LearningApp (`RACCHUS/LearningApp`)  
 
 ---
@@ -41,9 +41,9 @@ Our core privacy principles:
 - **On-device key points (experimental)**: when your browser has a built-in AI model (for example desktop Chrome), you can ask for key points of the section you are reading. The text is processed by your browser on your device; LearningApp sends it nowhere and does not save the result. Only how long it took is kept, on your device.
 
 ### 2.4 Optional Analytics You Choose to Turn On
-> Owner decision 2026-11-23: the wording of this section is accepted for now. Like the rest of this policy it still awaits qualified legal review before public launch.
+> Owner decision 2026-11-23: the wording of this section is accepted for now. The sentences on searches, links, goals and failures were approved on 2026-12-02. Like the rest of this policy it still awaits qualified legal review before public launch.
 
-- **Product analytics (opt-in)**: if you opt in from Settings → Privacy, we record which main screens you open, when the app starts and which lesson you open, linked to your account. Never your answers, anything you type, AI replies or lesson content.
+- **Product analytics (opt-in)**: if you opt in from Settings → Privacy, we record which main screens you open, when the app starts and which lesson you open, linked to your account. We also record whether a search found anything, which official links you open, the type of goal you choose and when something fails. We never record the words you search for. Never your answers, anything you type, AI replies or lesson content.
 - **Prompt-quality sharing (separate opt-in)**: if you also turn this on in the lesson generator, each AI reply you check there shares only which AI you picked, whether the reply passed, error codes and counts. For AI lessons you add to a goal topic, how your later checks on that topic go is also counted, only in groups of five or more people and from progress the app already keeps. Never your prompts, replies or answers. If you opted in before this was included, it is not counted for you unless you opt in again.
 - **Outside-study counts (part of product analytics)**: if you opt in to product analytics, we may also count, in grouped totals of five or more people only, whether learners use the outside-study companion and whether they take a LearningApp check after marking something studied. These counts come from records the app already keeps; we never record the names or links of what you study outside LearningApp.
 - Both are off unless you turn them on, are available only to reviewed adult accounts, are kept for up to 90 days, and can be exported or turned off at any time in Settings → Privacy. Turning either off deletes what it recorded.
