@@ -15,6 +15,7 @@ import 'package:learning_pwa/utils/constants.dart';
 import 'package:learning_pwa/utils/pwa_install_utils.dart';
 import 'package:learning_pwa/providers/scratchpad_provider.dart';
 import 'package:learning_pwa/providers/account_deletion_provider.dart';
+import 'package:learning_pwa/widgets/support/support_link_tile.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 
 const String _dailyGoalKey = 'dailyGoalMinutes';
@@ -504,6 +505,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 onTap: () => context.push('/settings/delete-account'),
               ),
             ],
+
+            // Nothing unless support.donations is on and a payment page is
+            // set (MKT-103).
+            const SupportLinkTile(),
           ],
         ),
       ),
