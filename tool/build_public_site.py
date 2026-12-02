@@ -19,7 +19,20 @@ from xml.sax.saxutils import escape as xml_escape
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "public_site" / "content" / "pages.json"
 CSS = ROOT / "public_site" / "assets" / "site.css"
-VALID_TYPES = {"home", "guide", "about", "standards"}
+VALID_TYPES = {"home", "guide", "roadmap", "about", "standards"}
+REVIEWER_KINDS = {"ai", "human"}
+# Only the app's public, guest-reachable destinations may be deep-linked.
+APP_PATH_PATTERN = re.compile(r"/(?:learn|library)(?:\?[A-Za-z0-9=&%+._~-]+)?")
+SITE_VERIFICATION_PATTERN = re.compile(r"[A-Za-z0-9_-]{20,100}")
+DEFAULT_CTA = {"label": "Go to Learn in LearningApp", "app_path": "/learn"}
+TITLE_MAX = 70
+DESCRIPTION_RANGE = (50, 160)
+# Wording a published page may never carry: promises nobody can keep, and
+# leftovers that say the page is still a draft.
+BANNED_PUBLISHED_PHRASES = (
+    "guaranteed pass", "guarantee you will pass", "100% pass", "tax-deductible",
+    "accredited", "official score", "not yet approved", "editorial draft",
+)
 RESERVED = {"admin", "api", "auth", "login", "settings", "account", "drafts"}
 SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*")
 
@@ -66,6 +79,49 @@ def valid_editorial_source(source: object) -> bool:
     )
 
 
+def source_url(source: object) -> object:
+    """A source is a bare reference, or {"url": ..., "label": ...} for a link."""
+    return source.get("url") if isinstance(source, dict) else source
+
+
+def valid_source_entry(source: object) -> bool:
+    if isinstance(source, dict):
+        label = source.get("label")
+        return (
+            set(source) == {"url", "label"}
+            and isinstance(source["url"], str) and source["url"].startswith("https://")
+            and valid_editorial_source(source["url"])
+            and isinstance(label, str) and bool(label.strip())
+        )
+    return valid_editorial_source(source)
+
+
+def public_text(page: dict) -> str:
+    parts = [page["title"], page["description"], page["heading"], page["summary"]]
+    for section in page["sections"]:
+        parts.append(section["heading"])
+        parts.extend(section.get("paragraphs", []))
+        parts.extend(section.get("items", []))
+    return "\n".join(parts)
+
+
+def lint_published(page: dict) -> None:
+    """Editorial quality gate (MKT-102) for pages that will be indexed."""
+    name = page["slug"] or "home"
+    if len(page["title"]) > TITLE_MAX:
+        raise ValueError(f"Editorial lint: title over {TITLE_MAX} characters on {name}")
+    low, high = DESCRIPTION_RANGE
+    if not low <= len(page["description"]) <= high:
+        raise ValueError(f"Editorial lint: description must be {low}-{high} characters on {name}")
+    lowered = public_text(page).lower()
+    for phrase in BANNED_PUBLISHED_PHRASES:
+        if phrase in lowered:
+            raise ValueError(f"Editorial lint: banned wording '{phrase}' on {name}")
+    if page["type"] == "roadmap" and not any(
+            str(source_url(src)).startswith("https://") for src in page["review"]["sources"]):
+        raise ValueError(f"Editorial lint: roadmap needs a public source link on {name}")
+
+
 def load_manifest(path: Path) -> list[dict]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict) or payload.get("schema_version") != 1:
@@ -88,21 +144,34 @@ def load_manifest(path: Path) -> list[dict]:
         for key in ("title", "description", "heading", "summary"):
             if not isinstance(page.get(key), str) or not page[key].strip():
                 raise ValueError("Missing required public text: " + key)
+        nav_label = page.get("nav_label")
+        if nav_label is not None and (not isinstance(nav_label, str) or not nav_label.strip()):
+            raise ValueError("Missing required public text: nav_label")
         sections = page.get("sections")
         if not isinstance(sections, list) or not sections:
             raise ValueError("Each page needs substantive sections")
         for section in sections:
             if not isinstance(section, dict) or not isinstance(section.get("heading"), str) or not section["heading"].strip():
                 raise ValueError("Section heading required")
-            paragraphs = section.get("paragraphs")
-            if not isinstance(paragraphs, list) or not paragraphs or any(not isinstance(p, str) or not p.strip() for p in paragraphs):
+            paragraphs = section.get("paragraphs", [])
+            items = section.get("items", [])
+            for block in (paragraphs, items):
+                if not isinstance(block, list) or any(not isinstance(p, str) or not p.strip() for p in block):
+                    raise ValueError("Sections require plain text paragraphs")
+            if not paragraphs and not items:
                 raise ValueError("Sections require plain text paragraphs")
+        cta = page.get("cta", DEFAULT_CTA)
+        if (not isinstance(cta, dict) or set(cta) != {"label", "app_path"}
+                or not isinstance(cta["label"], str) or not cta["label"].strip()
+                or not isinstance(cta["app_path"], str)
+                or not APP_PATH_PATTERN.fullmatch(cta["app_path"])):
+            raise ValueError("Invalid app link: only /learn and /library destinations are allowed")
         # Validate draft and published source references before ANY output
         # is written, rather than raising halfway through a static build.
         review_sources = page.get("review", {}).get("sources", [])
         if not isinstance(review_sources, list):
             raise ValueError("Editorial source references must be a list")
-        if any(not valid_editorial_source(src) for src in review_sources):
+        if any(not valid_source_entry(src) for src in review_sources):
             raise ValueError("Unsafe editorial source reference")
         if page["status"] == "published":
             review = page.get("review")
@@ -114,7 +183,25 @@ def load_manifest(path: Path) -> list[dict]:
                 raise ValueError("Published page needs an ISO review date") from None
             if not isinstance(review.get("sources"), list) or not review["sources"]:
                 raise ValueError("Published page must have a review evidence reference")
+            if review.get("reviewer_kind") not in REVIEWER_KINDS:
+                raise ValueError("Published page must say whether an AI or a person checked it")
+            lint_published(page)
+    published = [p for p in pages if p["status"] == "published"]
+    for key in ("title", "description"):
+        values = [p[key] for p in published]
+        if len(values) != len(set(values)):
+            raise ValueError(f"Editorial lint: published pages share the same {key}")
     return pages
+
+
+def review_note(page: dict) -> str:
+    """Say honestly who checked a published page; never present AI as a person."""
+    review = page["review"]
+    checked = date.fromisoformat(review["reviewed_at"])
+    when = f"{checked.day} {checked.strftime('%B %Y')}"
+    who = ("Checked against the sources below by an AI assistant"
+           if review["reviewer_kind"] == "ai" else "Checked against the sources below by a person")
+    return f"{who} on {when}. Approved for publication by the site owner."
 
 
 def path_for(slug: str) -> str:
@@ -130,27 +217,41 @@ def json_ld(value: dict) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
-def render_page(page: dict, pages: list[dict], origin: str, app_origin: str, preview: bool) -> str:
+def render_page(page: dict, pages: list[dict], origin: str, app_origin: str, preview: bool,
+                site_verification: str | None = None) -> str:
     slug = page["slug"]
     url = origin + path_for(slug)
     is_home = slug == ""
     nav = "".join(
-        '<a href="' + text(path_for(p["slug"])) + '">' + text(p["heading"]) + "</a>"
+        '<a href="' + text(path_for(p["slug"])) + '">' + text(p.get("nav_label") or p["heading"]) + "</a>"
         for p in pages if p["slug"] in ("", "how-it-works", "review-standards", "about")
     )
     sections = "".join(
         "<section><h2>" + text(s["heading"]) + "</h2>"
-        + "".join("<p>" + text(p) + "</p>" for p in s["paragraphs"])
+        + "".join("<p>" + text(p) + "</p>" for p in s.get("paragraphs", []))
+        + ("<ul>" + "".join("<li>" + text(i) + "</li>" for i in s["items"]) + "</ul>"
+           if s.get("items") else "")
         + "</section>"
         for s in page["sections"]
     )
+    roadmaps = [p for p in pages if p["type"] == "roadmap"]
+    if is_home and roadmaps:
+        sections += (
+            '<section><h2>Study roadmaps</h2><ul class="resource-links">'
+            + "".join(
+                '<li><a href="' + text(path_for(p["slug"])) + '">' + text(p["heading"])
+                + "</a></li>" for p in roadmaps
+            )
+            + "</ul></section>"
+        )
     # Editorial evidence links are supplied as owner-review source references.
     # Internal repository filenames are audit evidence, not web links.
     external_sources = [
-        source for source in page.get("review", {}).get("sources", [])
-        if isinstance(source, str) and source.startswith("https://")
+        (source_url(source), source["label"] if isinstance(source, dict) else None)
+        for source in page.get("review", {}).get("sources", [])
+        if isinstance(source_url(source), str) and source_url(source).startswith("https://")
     ]
-    for source in external_sources:
+    for source, _label in external_sources:
         parsed = urlsplit(source)
         if (parsed.scheme != "https" or not parsed.hostname or parsed.username
                 or parsed.password or parsed.fragment or parsed.query
@@ -161,12 +262,19 @@ def render_page(page: dict, pages: list[dict], origin: str, app_origin: str, pre
             "<section><h2>Original sources and next steps</h2><ul class=\"resource-links\">"
             + "".join(
                 '<li><a rel="noopener noreferrer" href="' + text(source)
-                + '">' + text(urlsplit(source).hostname or source) + "</a></li>"
-                for source in external_sources
+                + '">' + text(label or urlsplit(source).hostname or source) + "</a></li>"
+                for source, label in external_sources
             )
             + "</ul></section>"
         )
     app_link = app_origin + "/#/learn"
+    cta = page.get("cta", DEFAULT_CTA)
+    cta_link = app_origin + "/#" + cta["app_path"]
+    reviewed = ("" if preview or page["status"] != "published"
+                else '<p class="reviewed">' + text(review_note(page)) + "</p>")
+    verification = (
+        '<meta name="google-site-verification" content="' + text(site_verification) + '">\n'
+        if is_home and site_verification and not preview else "")
     breadcrumbs = [] if is_home else [{
         "@type": "ListItem", "position": 1, "name": "Home", "item": origin + "/"
     }, {
@@ -199,7 +307,7 @@ def render_page(page: dict, pages: list[dict], origin: str, app_origin: str, pre
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="{robots}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>{text(page["title"])}</title>
+{verification}<title>{text(page["title"])}</title>
 <meta name="description" content="{text(page["description"])}">
 <link rel="canonical" href="{text(url)}">
 <meta property="og:type" content="website">
@@ -223,16 +331,21 @@ def render_page(page: dict, pages: list[dict], origin: str, app_origin: str, pre
 <h1>{text(page["heading"])}</h1>
 <p class="lead">{text(page["summary"])}</p>
 {sections}
-<p class="cta"><a href="{text(app_link)}">Go to Learn in LearningApp</a></p>
+{reviewed}
+<p class="cta"><a href="{text(cta_link)}">{text(cta["label"])}</a></p>
 </main>
 <footer><div class="wrap"><p>LearningApp provides learning tools, not official exam or licensing decisions. Verify requirements with the relevant issuer.</p>
+<p>CLEP is a trademark registered by College Board, which is not affiliated with, and does not endorse, LearningApp.</p>
 <p>No advertising or tracking scripts are used on these static pages.</p></div></footer>
 </body>
 </html>
 """
 
 
-def build(manifest: Path, output: Path, origin: str, app_origin: str, preview: bool = False) -> int:
+def build(manifest: Path, output: Path, origin: str, app_origin: str, preview: bool = False,
+          site_verification: str | None = None) -> int:
+    if site_verification is not None and not SITE_VERIFICATION_PATTERN.fullmatch(site_verification):
+        raise ValueError("Invalid search-engine verification token")
     origin = canonical_origin(origin)
     app_origin = canonical_origin(app_origin)
     pages = load_manifest(manifest)
@@ -250,7 +363,9 @@ def build(manifest: Path, output: Path, origin: str, app_origin: str, preview: b
         slug = page["slug"]
         target = output / slug / "index.html" if slug else output / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(render_page(page, selected, origin, app_origin, preview), encoding="utf-8")
+        target.write_text(
+            render_page(page, selected, origin, app_origin, preview, site_verification),
+            encoding="utf-8")
     sitemap_lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -305,8 +420,10 @@ def build_emergency(output: Path, origin: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", required=True, help="Approved HTTPS canonical public-site root")
-    parser.add_argument("--app-origin", default="https://app.learningapp.io",
-                        help="Existing LearningApp host, no path")
+    parser.add_argument("--app-origin", required=True,
+                        help="Host that serves the LearningApp web app, no path")
+    parser.add_argument("--site-verification",
+                        help="Search Console HTML-tag token; added to the published homepage only")
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--preview", action="store_true",
@@ -320,7 +437,8 @@ def main() -> int:
         build_emergency(args.out, args.origin)
         print("Generated a content-free emergency artifact; not deployed.")
         return 0
-    result = build(args.manifest, args.out, args.origin, args.app_origin, args.preview)
+    result = build(args.manifest, args.out, args.origin, args.app_origin, args.preview,
+                   args.site_verification)
     print(f"Generated {result} {'preview' if args.preview else 'published'} pages; no network requests.")
     return 0
 

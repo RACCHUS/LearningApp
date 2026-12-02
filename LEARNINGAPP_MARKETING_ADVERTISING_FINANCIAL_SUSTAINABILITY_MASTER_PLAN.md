@@ -6,6 +6,29 @@
 **Status:** Final reviewed implementation proposal, **not a claim of deployment or passed CI**. Repository `main` HEAD independently rechecked at `8fe54cb01a1f35a9ee6937233674a4f2e5998279` on November 10, 2026; key code paths were read again, but live hosting/database behavior was not tested. **BYOK OFF** is an explicit target implementation state, **not confirmation that live BYOK has already been disabled**. No code, migrations, flags, payments, ad accounts or production settings were changed by this document update.  
 **Primary constraints:** Sustain and grow LearningApp without harming learning, speed, accessibility, privacy, or trust. **Target $0 owner-funded recurring cash expense** with audited quotas and no surprise billing. **Build approved new capabilities dark** and retain independently reversible controls. **Keep TEL Fast available** with an **Experimental** label wherever evidence is incomplete; **disable BYOK for all production users until remediation and verification**; **never remove a still-needed, unreplaced legacy capability**. Do not build the prohibited patterns in §17.
 
+### Implementation status (updated 2026-12-02)
+
+The plan text below is unchanged from v1.6. This table records what has been built since. "Built" means merged and tested; "live" means real users or search engines can reach it. **Building any item costs nothing.** The last column says what switching it on would need from the owner.
+
+| Item | State | Needed from the owner to go live |
+|---|---|---|
+| Phase 0: MKT-001, 002, 002B, 004 foundation | Built and live (#218) | Nothing |
+| MKT-003 hosting decision | **Decided 2026-12-02:** second Firebase Hosting site `learningapp-guides` in the existing project, free `web.app` address, no domain bought (`public_site/README.md`) | Nothing. A bought domain is optional later |
+| FLAG-005 to FLAG-007: `/admin/features`, runtime switches, refused-while-OFF tests | Built and in use | Nothing |
+| FLAG-008 disable and re-enable drill | No drill is recorded | Nothing; can be run and written up |
+| MKT-101 public pages | Builder (#219, #220); six pages written and fact-checked 2026-12-02, hosting settings, served-site checker. **Not live: no page is approved** | Approve the page text. Search Console needs the owner's Google account |
+| MKT-102 editorial pipeline | Built: approval gate, source rules, wording and length lint, "who checked this" label | Nothing |
+| MKT-103 voluntary support | Not started. `support.donations` is OFF | A payment account in the owner's name and a decision on who legally receives the money (§16 items 1 and 6). Card fees come out of each contribution; there is no monthly fee |
+| MKT-104 private conversion model | Not started. Belongs with the analytics plan, which is in progress | Nothing |
+| MKT-105 public read-only MCP | Not started | Nothing (fits the free tier) |
+| MKT-201, 202 sponsor cards, affiliate links | Not started; keys OFF | To build: nothing. To switch on: sponsor and affiliate agreements, disclosure policy |
+| MKT-203 outreach toolkits | Not started | Nothing |
+| MKT-204 business dashboard | Not started | Nothing to build; it only has data once MKT-103 is live |
+| MKT-205 signed-in MCP | Not started; keys OFF | Nothing to build |
+| MKT-301 display ads | Not started; key OFF | To switch on: an ad-network account, consent review, enough traffic |
+| MKT-302 paid acquisition tooling | Not started; key OFF | To switch on: an advertising budget. This is the only item that spends money |
+| MKT-303 managed AI plan | Not started; key OFF | To switch on: an AI budget and pricing decision |
+
 ### v1.6 decisions and final-review change record
 
 This master plan retains the consolidated v1.5 owner decisions: **Fast stays available but unverified behavior is labeled Experimental; BYOK must be turned OFF until repaired and approved; and useful legacy capabilities cannot be deleted without verified replacement or explicit retirement approval.** The v1.6 review further checks the current repository HEAD, clarifies SEO structured data and external ad-spend boundaries, and adds concrete release gates (§22).
