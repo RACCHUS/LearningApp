@@ -1,6 +1,8 @@
 # MKT-302: paid search preparation and the spend ceiling
 
-**Status (2026-12-02):** built and tested. **Switched OFF, not deployed, and never run against an advertising account or a real spend export.** The switch `marketing.paid_acquisition` is OFF and not release-ready. The approved budget is 0 and no campaign is planned. No advertising account exists.
+**Status (2026-12-02):** built and tested. **Switched OFF, and never run against an advertising account or a real spend export.** The switch `marketing.paid_acquisition` is OFF and not release-ready. The approved budget is 0 and no campaign is planned. No advertising account exists.
+
+**In production since 2026-12-02: the spend ceiling only** (migration `20261203040000`, carried by a guarded deploy of everything pending on `main`). Checked that day as a guest, with the public key the web app ships: `paid_acquisition_admit` answered 401 permission denied and the two tables are not reachable through the API (404). Nothing calls the function.
 
 Nothing here can spend money. Nothing here holds advertiser credentials or contacts an advertiser.
 
