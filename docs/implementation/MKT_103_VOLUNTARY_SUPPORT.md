@@ -1,6 +1,8 @@
 # MKT-103 and MKT-204: voluntary support and the support summary
 
-**Status (2026-12-02):** built and tested. **Switched OFF and not deployed.** The switch `support.donations` is OFF and not release-ready, the migration has not been applied to production, the Edge Function has not been deployed, and no payment account exists. **None of it has been run against a real Stripe account.**
+**Status (2026-12-02):** built and tested. **Switched OFF.** The switch `support.donations` is OFF and not release-ready, the Edge Function has not been deployed, no payment page is set, and no payment account exists. **None of it has been run against a real Stripe account.**
+
+**In production since 2026-12-02: the database part only** (migrations `20261203030000` and `20261203060000`, carried by a guarded deploy of everything pending on `main`). Checked that day as a guest, with the public key the web app ships: `get_support_link` answered `{"enabled": false}`; `support_record_event`, `admin_support_summary`, `admin_support_ledger` and the three cost functions answered 401 permission denied; the tables are not reachable through the API (404). Not checked in production: anything signed in as a learner or as an admin.
 
 While the switch is OFF a learner sees nothing new. An admin sees one new icon in the Cost & Observability console, leading to a screen that says support is switched off and nothing is recorded.
 
@@ -115,7 +117,7 @@ All run in CI.
 
 1. Decide who legally receives the money and what the terms and refund policy say (plan §16). Open the Stripe account. This needs the owner's identity and bank details.
 2. In Stripe, create a payment link and a webhook endpoint for `https://<project-ref>.supabase.co/functions/v1/support-webhook` with the six events in the table above.
-3. Apply the migration with the guarded path: `dart run tool/guarded_supabase_deploy.dart`.
+3. The migration is already in production (2026-12-02). Nothing to do for this step.
 4. Set the signing secret and deploy the function:
    ```
    supabase secrets set STRIPE_WEBHOOK_SECRET=whsec_... --project-ref <project-ref>
