@@ -5,6 +5,12 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
 SELECT no_plan();
 
+-- The issuer is gated since 20261204010000 (learning.excel_workbook_check,
+-- off by default). This file covers what happens behind the gate; the gate
+-- itself is covered by software_learning_excel_check_test.sql.
+UPDATE private.site_feature_controls SET enabled = true, release_ready = true
+ WHERE feature_key = 'learning.excel_workbook_check';
+
 SELECT has_column('public','software_learning_attempts','upload_enabled',
   'Upload eligibility is a server-controlled, default-off field');
 SELECT is((SELECT column_default FROM information_schema.columns

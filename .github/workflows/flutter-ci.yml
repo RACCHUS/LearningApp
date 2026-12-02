@@ -133,6 +133,15 @@ jobs:
           deno check supabase/functions/mcp-personal/index.ts
           deno check tool/mcp_personal/local_compat_server.ts
 
+      # Software learning: real Excel workbooks and hostile archives through the
+      # in-memory reader, the reader kept free of capabilities, refusals before
+      # the upload is read, nothing personal in the response or logs.
+      - name: Test the Excel workbook check (no network or secrets)
+        run: |
+          deno test --allow-read supabase/functions/excel-workbook-check/
+          deno check supabase/functions/excel-workbook-check/index.ts
+          python3 -m unittest discover -s tool/tests -p 'test_excel_fixture_privacy.py' -v
+
       - name: Test web release post-processing (math fonts after first frame)
         run: python3 -m unittest discover -s tool/tests -p 'test_web_release_postprocess.py' -v
 

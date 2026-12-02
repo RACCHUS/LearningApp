@@ -5,6 +5,12 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path=public,extensions;
 SELECT no_plan();
 
+-- The issuer is gated since 20261204010000 (learning.excel_workbook_check,
+-- off by default). This file covers what happens behind the gate; the gate
+-- itself is covered by software_learning_excel_check_test.sql.
+UPDATE private.site_feature_controls SET enabled = true, release_ready = true
+ WHERE feature_key = 'learning.excel_workbook_check';
+
 SELECT has_column('public','software_learning_attempts','upload_sha256',
  'Uploaded file has server-held readback digest');
 SELECT has_column('public','software_learning_attempts','upload_object_version',
