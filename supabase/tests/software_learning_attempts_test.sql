@@ -5,6 +5,12 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
 SELECT no_plan();
 
+-- The issuer is gated since 20261204010000 (learning.excel_workbook_check,
+-- off by default). This file covers what happens behind the gate; the gate
+-- itself is covered by software_learning_excel_check_test.sql.
+UPDATE private.site_feature_controls SET enabled = true, release_ready = true
+ WHERE feature_key = 'learning.excel_workbook_check';
+
 SELECT has_table('public','software_learning_attempts',
   'Provisional Excel attempts have owner-visible metadata');
 SELECT has_table('software_learning_private','excel_attempt_inputs',
@@ -79,7 +85,7 @@ CREATE TEMP TABLE sl_issue_a AS SELECT public.sl_issue_excel_budget_attempt() AS
 SELECT is((SELECT response->>'exercise_id' FROM sl_issue_a),
  'excel-budget-total-v1','Only the server-selected Excel pilot exercise is issued');
 SELECT is((SELECT response->>'checker_version' FROM sl_issue_a),
- '1','Checker version is server-controlled and pinned');
+ '2','Checker version is server-controlled and pinned');
 SELECT is((SELECT response->>'status' FROM sl_issue_a),
  'issued','Issuer does not claim graded or verified success');
 SELECT is((SELECT count(*)::integer FROM sl_issue_a, jsonb_object_keys(response->'inputs')),

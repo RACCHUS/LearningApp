@@ -4,6 +4,12 @@ Excel file checking and the current in-memory simulation preview have one
 shape, but neither can assert verified mastery or mutate skill progression.
 This is an adapter contract to reconcile with the existing record_events,
 EXM assessment and user_skill_stats projections BEFORE implementing writes.
+
+The trusted write now exists, in SQL only:
+software_learning_private.record_verified_activity_evidence (migration
+20261204010000) carries the same fields into public.learning_events with
+trust 'server_verified'. This module stays an unverified preview shape and
+must never produce that value. See docs/product/EXCEL_WORKBOOK_CHECK.md.
 """
 from __future__ import annotations
 
