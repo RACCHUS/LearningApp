@@ -72,7 +72,7 @@ All bodies were read in production on 2026-12-02. None writes on behalf of a sig
 
 ### The 149 definer functions signed-in users can call
 
-Guests are signed-in users to the database, so this list is also what a guest can call. All 149 bodies were read on 2026-12-02, along with the private helpers that decide who the caller is and whose rows change. Local and production definitions had the same hash, so reading one was reading the other.
+Guests are signed-in users to the database, so this list is also what a guest can call. The 150th, `delete_my_account` (ANA-007), came later and deletes only the caller's own account. All 149 bodies were read on 2026-12-02, along with the private helpers that decide who the caller is and whose rows change. Local and production definitions had the same hash, so reading one was reading the other.
 
 **Result:** no function lets one person read or change another person's data, and none gives a learner or guest staff powers.
 

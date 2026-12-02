@@ -101,7 +101,7 @@ We **do not sell, rent, or monetize personal information** to third-party data b
 ## 5. Data Retention & Deletion ("Right to be Forgotten" — Target Specifications)
 
 > [!NOTE]
-> The account deletion and export capabilities described below represent target functional requirements currently under active engineering development. Operational self-service workflows will be verified before public availability. As of December 2026 the database erases an account's data when the operator deletes the account; there is no self-service button yet. The exact list of what is deleted and what is kept without the person is in [ANA_007_ELIGIBILITY_AND_ERASURE.md](../analytics/ANA_007_ELIGIBILITY_AND_ERASURE.md).
+> The account deletion and export capabilities described below represent target functional requirements currently under active engineering development. Operational self-service workflows will be verified before public availability. As of December 2026 the database erases an account's data when the operator deletes the account. A self-service **Delete my account** screen in Settings, for registered accounts and guests, is built but switched off, so today a request still goes to the operator. Neither has had legal review. The exact list of what is deleted and what is kept without the person is in [ANA_007_ELIGIBILITY_AND_ERASURE.md](../analytics/ANA_007_ELIGIBILITY_AND_ERASURE.md).
 
 1. **Active Accounts**: We retain study progress, learning targets, and account credentials for as long as your account remains active.
 2. **Account Deletion (Under Development)**:

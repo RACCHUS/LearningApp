@@ -197,6 +197,7 @@ Gate `learning.reinforcement_suggestions` (OFF, read-only): the §5.5 list in Re
 - Owner: `lib/providers/auth_provider.dart` (`AuthNotifier`).
 <!-- map-ref path="test/providers/auth_notifier_test.dart" role="test" -->
 - Tests: `test/providers/auth_notifier_test.dart`, `test/auth_provider_test.dart`. RLS changes need independent review.
+- Delete my account (`account.self_service_deletion`, OFF): `account_deletion_service.dart`, `local_account_data.dart`; RPC in migration `20261203020000`.
 
 ## Product analytics and privacy {#analytics}
 
