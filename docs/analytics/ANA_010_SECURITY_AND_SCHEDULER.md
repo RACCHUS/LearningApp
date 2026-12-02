@@ -1,6 +1,6 @@
 # ANA-010 — Database security and scheduler prerequisites
 
-**Status:** Done in the repository 2026-12-02 (migration `20261202010000`). Two settings remain for the owner in the Supabase dashboard; see [Owner actions](#owner-actions). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-010.
+**Status:** Migration `20261202010000` deployed 2026-12-02. Migration `20261202020000` closes a draft-visibility leak found while re-checking the audit; see [the correction](#correction-draft-visibility-leak). Two settings remain for the owner in the Supabase dashboard; see [Owner actions](#owner-actions). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-010.
 
 The baseline is the Supabase security advisor run against production on 2026-12-02, plus read-only catalogue queries.
 
@@ -12,8 +12,8 @@ The baseline is the Supabase security advisor run against production on 2026-12-
 | Function with mutable `search_path` | 10 | Fixed: pinned | 0 |
 | GraphQL schema visible to `anon` / `authenticated` | 93 / 133 | Fixed: `pg_graphql` dropped (unused) | 0 / 0 |
 | Trigger functions executable by browser roles | 15 | Fixed: EXECUTE revoked | 0 |
-| SECURITY DEFINER callable by `anon` | 30 | 5 were triggers (fixed above); 25 reviewed and intended, see below | 25 |
-| SECURITY DEFINER callable by `authenticated` | 159 | App RPC surface; each checks its caller; covered by the [security matrix](../testing/DATABASE_SECURITY_MATRIX.md) | 152 |
+| SECURITY DEFINER callable by `anon` | 30 | 5 were triggers (fixed above); 3 now run with the caller's rights; 22 reviewed, see below | 22 |
+| SECURITY DEFINER callable by `authenticated` | 159 | 7 triggers and 3 lookups fixed. The rest is the app's RPC surface and was **not audited function by function** here; pgTAP coverage varies ([security matrix](../testing/DATABASE_SECURITY_MATRIX.md)) | 149 |
 | RLS on, no policy (INFO) | 31 | Intended: deny-all tables reached only through definer functions or `service_role` | 31 |
 | Anonymous sign-in policies | 121 | Intended: guests are a product feature. Admin paths need an admin role, which no anonymous account holds; analytics needs an eligible, non-anonymous account | 121 |
 | Postgres `17.4.1.064` has security patches | 1 | Owner action: upgrade plan below | — |
@@ -43,13 +43,31 @@ Trigger functions cannot be called directly. EXECUTE is checked only when a trig
 
 The app never calls `/graphql/v1`, and production `pg_stat_statements` records no GraphQL query. Dropping `pg_graphql` removes the discoverability findings entirely. Row-level security had already kept their data private. Supabase's event trigger installs a placeholder that answers "pg_graphql extension is not enabled". Re-enable with `CREATE EXTENSION pg_graphql` if it is ever needed.
 
-### The 25 definer functions `anon` can still call
+### Correction: draft-visibility leak
 
-These were reviewed one by one in production on 2026-12-02. None writes on behalf of a signed-out caller.
+The first version of this document said all 25 definer functions left open to `anon` had been reviewed one by one and were intended. That was wrong: several had been judged by name. Reading every body on 2026-12-02 found functions that ran with owner rights and skipped the visibility rules. Migration `20261202020000` fixes them.
+
+| Function | What it revealed | Fix |
+|---|---|---|
+| `search_catalog` | Title and description of every target, private drafts included, with no id needed | Runs with the caller's rights |
+| `resolve_scope` | Outline of a private or unreleased version by slug or id; title of a private lesson by id | Runs with the caller's rights |
+| `resolve_canonical_concept` | Inactive concepts by slug or name | Runs with the caller's rights |
+| `get_coverage_matrix` | Objective titles of a private target that has a published version | Checks `private.target_version_content_readable` |
+| `get_target_objective_readiness`, `get_target_readiness_coverage`, `get_target_study_estimates` | The same for a target with `is_public` set but still a draft, and for **any** version to any signed-in user | Same check |
+| `find_rescue_candidates` | Titles of lessons marked public under a private target | Same check, and candidates need a published public target |
+
+**Exposure in production:** one private draft target, created by a user on 2026-10-16. Its title and description could be found through `search_catalog`, and its single outline item through `resolve_scope`. Production had no private lessons and no unpublished versions. The two functions date from `20261106010000`. The app calls neither; whether anyone else called them was not established.
+
+`private.target_version_content_readable(version)` allows published and retired versions of public, non-draft targets. Otherwise it allows the owner, a reviewer of a review-ready version, a learner enrolled in a retired version, an admin and `service_role`.
+
+### The 22 definer functions `anon` can still call
+
+All bodies were read in production on 2026-12-02. None writes on behalf of a signed-out caller.
 
 - **Row-level-security helpers.** Policies on tables `anon` may read call them, so `anon` must keep EXECUTE: `is_lesson_visible`, `is_target_visible`, `is_target_version_visible`, `is_target_reviewer`, `has_historical_target_version_access` (ignores any user id that is not the caller's own), `exm03_has_protected_binding`.
-- **Public catalogue and content reads:** `search_catalog`, `get_site_feature_snapshot` (feature flags before sign-in), `get_coverage_matrix`, `get_cross_target_shared_concepts`, `get_target_crosswalk_occupations`, `get_target_objective_readiness`, `get_target_readiness_coverage`, `get_target_study_estimates`, `list_published_contributions`, `lesson_replacement`, `find_rescue_candidates` (feature-gated; public lessons or the caller's own), `resolve_canonical_concept` and `resolve_taxonomy_lineage` (read-only), `resolve_scope`, `quarantined_check_items` (content ids of upheld disputes, no user data), `get_assessment_questions_for_taking` (no answer keys).
-- **Identity-checked:** `get_learner_summary` raises `42501` without a signed-in caller. `grade_assessment_items` and `grade_and_record_assessment_items` grade from server keys and record only for the caller (grading pgTAP suites).
+- **Visibility-checked content reads:** `get_cross_target_shared_concepts`, `get_target_crosswalk_occupations`, and the five in the table above that keep definer rights.
+- **Public by nature:** `get_site_feature_snapshot` (feature flags before sign-in), `list_published_contributions` (published only, feature-gated), `resolve_taxonomy_lineage` (official classification history), `quarantined_check_items` (content ids of upheld disputes, no user data), `lesson_replacement` (returns only the id of a lesson marked public in a published version), `get_assessment_questions_for_taking` (question text and options of active assessments, not the answer column).
+- **Identity-checked:** `get_learner_summary` raises `42501` without a signed-in caller. `grade_assessment_items` and `grade_and_record_assessment_items` grade visible items from server keys, return the key only after an answer, and record only for a consenting signed-in caller.
 
 ### Admin checks
 
@@ -99,3 +117,5 @@ Dashboard → Authentication → Providers (Sign In) → Email → **Email OTP E
 - triggers and the guest lesson limit still enforced.
 
 Three mutations were each caught: a view set back to definer, a trigger function re-granted, and the educator filter loosened.
+
+`supabase/tests/ana_010_catalog_scope_visibility_test.sql` (36 assertions) calls every function in the correction table as a signed-out visitor, another learner and the owner. It checks that private drafts stay hidden, and that public content, retired public versions and the owner's own drafts still work. Six mutations were caught, including a check that always refuses.

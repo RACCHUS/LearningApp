@@ -10,9 +10,11 @@ insert into auth.users (id, email) values
 on conflict (id) do nothing;
 insert into public.users (id) values ('d3400000-0000-4000-8000-000000000001')
 on conflict (id) do nothing;
-insert into public.learning_targets (id, target_type, title, slug, status, is_public, is_official)
+-- The learner owns the target: coverage of a draft version is refused to others.
+insert into public.learning_targets (id, target_type, title, slug, status, is_public, is_official, created_by)
 values ('d3400000-0000-4000-8000-000000000011', 'standardized_exam',
-  'AI Review Fictional Target', 'ai-review-fixture', 'published', true, false);
+  'AI Review Fictional Target', 'ai-review-fixture', 'published', true, false,
+  'd3400000-0000-4000-8000-000000000001');
 insert into public.target_versions (id, target_id, version_code, status)
 values ('d3400000-0000-4000-8000-000000000012', 'd3400000-0000-4000-8000-000000000011', 'air-v1', 'draft');
 insert into public.curriculum_nodes (id, target_version_id, parent_id, node_type, title, sort_order) values
