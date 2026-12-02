@@ -51,7 +51,7 @@ Completion is **not** learning evidence. Readiness and mastery never read comple
 
 **F2 — `course_progress.status` never advances.** Nothing calls `CourseService.updateCourseProgress`, and therefore nothing calls `increment_course_time`. Rows exist only as `not_started`. **Fixed here:** the Progress tab derives course completion from `course_lessons` and canonical lesson completion. `course_progress` stays as a "course opened" marker; its status and time columns are not a KPI source.
 
-**F3 — Deleting an account leaves its profile data.** `public.users` has no foreign key to `auth.users`, and no trigger deletes it. Deleting an auth user (verified locally) leaves `public.users` and everything cascading from it: courses, study sets, `course_progress`, `user_skill_stats`, snapshots and more. The app has no self-service account deletion today. Belongs to **ANA-007** (erasure paths).
+**F3 — Deleting an account leaves its profile data.** `public.users` has no foreign key to `auth.users`, and no trigger deletes it. Deleting an auth user (verified locally) leaves `public.users` and everything cascading from it: courses, study sets, `course_progress`, `user_skill_stats`, snapshots and more. The app has no self-service account deletion today. Belongs to **ANA-007** (erasure paths). **Fixed by ANA-007** (`20261202040000`): see [ANA_007_ELIGIBILITY_AND_ERASURE.md](ANA_007_ELIGIBILITY_AND_ERASURE.md).
 
 **F4 — `user_progress` is obsolete.** Since ANA-011 it has no readers or writers, and it has 0 rows. It can be retired with owner-approved obsolescence (AGENTS.md: legacy parity).
 

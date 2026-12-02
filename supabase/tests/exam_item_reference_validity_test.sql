@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path=public,extensions;
-select plan(30);
+select plan(33);
 
 select has_table('public','assessment_item_reference_validity',
   'Private answer-location review records exist');
@@ -263,6 +263,25 @@ select throws_ok($q$
      set publication_status='published'
    where id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
 $q$, 'P0001', null, 'Retired answer bindings cannot be resurrected');
+
+-- ANA-007: deleting the author's account clears the author and nothing else.
+alter table public.assessment_items disable trigger trg_guard_exam_item_after_reference_approval;
+insert into auth.users (id, email)
+values ('a0070000-0000-4000-8000-0000000000e1', 'ana007-item-author@example.invalid');
+update public.assessment_items set user_id='a0070000-0000-4000-8000-0000000000e1'
+ where id='99999999-9999-4999-8999-999999999999';
+alter table public.assessment_items enable trigger trg_guard_exam_item_after_reference_approval;
+select throws_ok($q$
+  update public.assessment_items set user_id=null, prompt=prompt || ' edited'
+   where id='99999999-9999-4999-8999-999999999999'
+$q$, 'P0001', null, 'Clearing the author cannot carry a content edit');
+select lives_ok($q$
+  delete from auth.users where id='a0070000-0000-4000-8000-0000000000e1'
+$q$, 'The author of a reviewed reference item can delete their account');
+select is(
+ (select count(*)::integer from public.assessment_items
+   where id='99999999-9999-4999-8999-999999999999' and user_id is null),
+  1,'The reviewed item stays, without its author');
 
 select is(
  (select count(*)::integer from public.exam_reference_items_requiring_review(
