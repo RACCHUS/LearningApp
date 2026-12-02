@@ -21,11 +21,11 @@ The plan text below is unchanged from v1.6. This table records what has been bui
 | MKT-103 voluntary support | Not started. `support.donations` is OFF | A payment account in the owner's name and a decision on who legally receives the money (§16 items 1 and 6). Card fees come out of each contribution; there is no monthly fee |
 | MKT-104 private conversion model | Not started. Belongs with the analytics plan, which is in progress | Nothing |
 | MKT-105 public read-only MCP | **Built 2026-12-02, switched OFF, not deployed.** Three catalog lookups for an outside AI assistant (search, outline, sources), published and source-backed only; refused while `mcp.remote` is OFF; rate limits and a usage meter; Claude Code connects (`docs/implementation/MKT_105_PUBLIC_MCP_PILOT.md`) | To go live: a yes for the guarded database deploy, the function deploy and switching `mcp.remote` on. No money |
-| MKT-201, 202 sponsor cards, affiliate links | Not started; keys OFF | To build: nothing. To switch on: sponsor and affiliate agreements, disclosure policy |
-| MKT-203 outreach toolkits | Not started | Nothing |
+| MKT-201, 202 sponsor cards, affiliate links | **Built 2026-12-02 for the public site, switched OFF, never used in a release** (`tool/public_site_commercial.py`; rules in `public_site/README.md`). Keys OFF. Not built: any placement inside the app (the plan forbids it in Learn, Library and Progress), click counts, payout reconciliation (MKT-204) | To switch on: sponsor and affiliate agreements; approval of each entry; changed page text, because the live pages say there are no ads or paid links |
+| MKT-203 outreach toolkits | **Built 2026-12-02:** message templates and rules (`docs/marketing/OUTREACH_TOOLKIT.md`), print layout, and three draft pages (for educators, press fact sheet, sponsor and ad policy). **The pages are drafts, not live.** No contact address, feedback collection or automation | Approve the three pages. Choose a public contact address for the fact sheet |
 | MKT-204 business dashboard | Not started | Nothing to build; it only has data once MKT-103 is live |
 | MKT-205 signed-in MCP | Not started; keys OFF | Nothing to build |
-| MKT-301 display ads | Not started; key OFF | To switch on: an ad-network account, consent review, enough traffic |
+| MKT-301 display ads | **Built 2026-12-02 for the public site, switched OFF, never run against an ad account** (one labelled slot on named pages). The site's no-script hosting policy blocks the ad loader, and the looser policy ads would need is not written. Key OFF | To switch on: an ad-network account, consent review, enough traffic, a reviewed hosting-policy change, and changed page text |
 | MKT-302 paid acquisition tooling | Not started; key OFF | To switch on: an advertising budget. This is the only item that spends money |
 | MKT-303 managed AI plan | Not started; key OFF | To switch on: an AI budget and pricing decision |
 

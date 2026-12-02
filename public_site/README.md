@@ -141,9 +141,66 @@ python3 -m unittest discover -s tool/tests -p 'test_public_site_build.py' -v
 python3 -m unittest discover -s tool/tests -p 'test_verify_public_site.py' -v
 ~~~
 
+## Sponsor cards, paid links and an ad slot (built, switched off)
+
+Marketing plan MKT-201, MKT-202 and MKT-301. The code is in
+`tool/public_site_commercial.py`; entries go in
+`public_site/content/commercial.json`, which ships empty. **None of this is on
+the live site, and no released build has ever used it.**
+
+A placement appears only when all of these hold:
+
+1. the builder runs with `--enable sponsor_cards`, `--enable affiliate_links`
+   or `--enable display_ads`;
+2. the entry has the owner's dated approval and names the contract, affiliate
+   program or consent review it rests on;
+3. the page is published and has `"commercial_eligible": true` (no page has it
+   today; only home, guide and roadmap pages can);
+4. no published page still says there are no ads, sponsors or paid links. The
+   live pages say exactly that, so their text must change, with the owner's
+   approval, before anything can be enabled.
+
+With no `--enable` flag the output is byte-for-byte the same as without this
+code, even if the manifest is full of approved entries (a test checks this).
+
+| Feature | What a reader sees | Limits the builder enforces |
+|---|---|---|
+| Sponsor card | A box after the page's own content: "Sponsored by NAME", a headline, one sentence, one link | One per page; education categories only; adult audience; start and end dates; banned wording; no query strings; never on the same page as an ad |
+| Paid links | A section headed "Paid links" that begins with the commission disclosure | Separate from the source list; the page must already have a free or official source; link marked `rel="sponsored nofollow"` |
+| Ad slot | One box labelled "Advertisement" | Named pages only; one per page; the footer of every page then says which pages load an ad script |
+
+Things to know before enabling any of them:
+
+- **Each has a switch in the app's feature registry** (`marketing.sponsor_cards`,
+  `marketing.affiliate_links`, `marketing.display_ads`, all OFF). This site
+  cannot read that registry, so turn the key on there first, with a reason, to
+  keep one record of what is enabled. The build flag is what actually controls
+  the pages.
+- **To switch a feature off**, build without its flag and release. That takes
+  minutes, not seconds; for anything urgent use the runbook's switch-off.
+- **A sponsor's end date does not enforce itself.** A static page stays as
+  built. The builder prints the end date; rebuild and release after it.
+- **The ad slot cannot work under the current hosting policy, on purpose.**
+  `firebase.public-site.json` allows no scripts, so the browser would block the
+  ad loader. Google's AdSense guidance supports only a nonce-based policy,
+  which static hosting cannot produce, so enabling ads means loosening the
+  policy for the ad pages. That change is not written and needs its own review.
+  The ad markup follows Google's published sample but **has never been run
+  against a real AdSense account**.
+- `tool/verify_public_site.py` fails on any script. Pass `--allow-ads` only for
+  a release that enabled display ads on purpose.
+- Paid links are not tracked. Payout reconciliation belongs to the business
+  dashboard (MKT-204), which is not built.
+
+## Outreach
+
+Draft pages for educators and for press, a draft policy page for sponsors and
+ads, and message templates: see `docs/marketing/OUTREACH_TOOLKIT.md`. The
+drafts need the owner's approval like any other page.
+
 ## What this does not do
 
-- It takes no payments and shows no ads, sponsors or affiliate links.
+- It takes no payments. The live site shows no ads, sponsors or paid links.
 - The app's Feature Control Center does not control this site. Its off switch
   is at the host; see the runbook.
 - The app's own `web/robots.txt` and `web/sitemap.xml` name only the app's

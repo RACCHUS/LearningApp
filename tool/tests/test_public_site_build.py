@@ -57,7 +57,7 @@ class PublicSiteTests(unittest.TestCase):
 
     def test_preview_is_noindex_and_sitemap_empty(self):
         out = self.root / "preview"
-        self.assertEqual(site.build(self.manifest(self.data), out, ORIGIN, APP, preview=True), 6)
+        self.assertEqual(site.build(self.manifest(self.data), out, ORIGIN, APP, preview=True), len(self.data["pages"]))
         html = (out / "index.html").read_text()
         self.assertIn('content="noindex,nofollow"', html)
         self.assertIn("Draft preview", html)
@@ -219,9 +219,9 @@ class PublicSiteTests(unittest.TestCase):
         # Approval must be the only thing between a draft and publication, so
         # a lint failure surfaces here and not on release day.
         out = self.root / "published"
-        self.assertEqual(site.build(self.manifest(self.publish_all()), out, ORIGIN, APP), 6)
+        self.assertEqual(site.build(self.manifest(self.publish_all()), out, ORIGIN, APP), len(self.data["pages"]))
         sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sitemap.count("<url><loc>"), 6)
+        self.assertEqual(sitemap.count("<url><loc>"), len(self.data["pages"]))
 
     def test_shipped_published_pages_carry_a_dated_owner_approval(self):
         published = [p for p in self.shipped["pages"] if p["status"] == "published"]
@@ -398,6 +398,34 @@ class PublicSiteTests(unittest.TestCase):
         self.assertIn("Sitemap: https://learningapp-2ed8a.web.app/sitemap.xml", robots)
         self.assertEqual(sitemap.count("<loc>"), 1)
         self.assertIn("<loc>https://learningapp-2ed8a.web.app/</loc>", sitemap)
+
+    def test_pages_outside_the_main_navigation_are_linked_from_the_footer_once_published(self):
+        out = self.root / "published"
+        site.build(self.manifest(self.approved()), out, ORIGIN, APP)
+        self.assertNotIn("More pages", (out / "index.html").read_text(encoding="utf-8"))
+        data = self.approved()
+        educators = self.page(data, "for-educators")
+        educators["status"] = "published"
+        educators["review"]["owner_approved"] = True
+        out = self.root / "with-educators"
+        site.build(self.manifest(data), out, ORIGIN, APP)
+        home = (out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<nav aria-label="More pages"><a href="/for-educators/">For educators</a></nav>', home)
+        self.assertNotIn('href="/press/"', home)
+        main_nav = home[home.index('<nav aria-label="Main navigation">'):home.index("</nav>")]
+        self.assertNotIn("for-educators", main_nav)
+
+    def test_outreach_and_policy_pages_ship_as_unapproved_drafts(self):
+        for slug in ("for-educators", "press", "paid-placement-policy"):
+            shipped = self.page(self.shipped, slug)
+            with self.subTest(slug=slug):
+                self.assertEqual(shipped["status"], "draft")
+                self.assertIs(shipped["review"]["owner_approved"], False)
+                self.assertNotIn("owner_approved_at", shipped["review"])
+        out = self.root / "shipped"
+        site.build(site.MANIFEST, out, ORIGIN, APP)
+        for slug in ("for-educators", "press", "paid-placement-policy"):
+            self.assertFalse((out / slug).exists())
 
 
 if __name__ == "__main__":

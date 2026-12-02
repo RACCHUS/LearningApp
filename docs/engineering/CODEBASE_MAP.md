@@ -246,6 +246,7 @@ Gates `content.learner_resources`, `.companion_capture` (`add_resource_screen.da
 - Static HTML built by `tool/build_public_site.py` from `public_site/content/pages.json`, hosted apart from the app (`firebase.public-site.json`). A page publishes only with `owner_approved`. Release and stand-down steps: `public_site/README.md`.
 <!-- map-ref path="tool/tests/test_public_site_build.py" role="test" -->
 - Tests: `tool/tests/test_public_site_build.py`, `tool/tests/test_verify_public_site.py` (`tool/verify_public_site.py` checks a served copy).
+- Sponsor cards, paid links and the ad slot (`tool/public_site_commercial.py`, all off unless `--enable`): `tool/tests/test_public_site_commercial.py`.
 
 ## CI and test policy {#ci}
 

@@ -16,9 +16,14 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.sax.saxutils import escape as xml_escape
 
+import public_site_commercial as commercial
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "public_site" / "content" / "pages.json"
 CSS = ROOT / "public_site" / "assets" / "site.css"
+COMMERCIAL = ROOT / "public_site" / "content" / "commercial.json"
+MAIN_NAV = ("", "how-it-works", "review-standards", "about")
+NO_SCRIPTS_FOOTER ="No advertising or tracking scripts are used on these static pages."
 VALID_TYPES = {"home", "guide", "roadmap", "about", "standards"}
 REVIEWER_KINDS = {"ai", "human"}
 # Only the app's public, guest-reachable destinations may be deep-linked.
@@ -144,6 +149,8 @@ def load_manifest(path: Path) -> list[dict]:
         for key in ("title", "description", "heading", "summary"):
             if not isinstance(page.get(key), str) or not page[key].strip():
                 raise ValueError("Missing required public text: " + key)
+        if not isinstance(page.get("commercial_eligible", False), bool):
+            raise ValueError("commercial_eligible must be true or false")
         nav_label = page.get("nav_label")
         if nav_label is not None and (not isinstance(nav_label, str) or not nav_label.strip()):
             raise ValueError("Missing required public text: nav_label")
@@ -220,14 +227,24 @@ def json_ld(value: dict) -> str:
 
 
 def render_page(page: dict, pages: list[dict], origin: str, app_origin: str, preview: bool,
-                site_verification: str | None = None) -> str:
+                site_verification: str | None = None,
+                placements: commercial.Placements | None = None) -> str:
     slug = page["slug"]
+    # Paid placements go after everything editorial; empty unless enabled.
+    paid = placements.html_for(slug) if placements else ""
+    footer_note = (placements.footer if placements else None) or NO_SCRIPTS_FOOTER
     url = origin + path_for(slug)
     is_home = slug == ""
-    nav = "".join(
-        '<a href="' + text(path_for(p["slug"])) + '">' + text(p.get("nav_label") or p["heading"]) + "</a>"
-        for p in pages if p["slug"] in ("", "how-it-works", "review-standards", "about")
-    )
+    def links(group: list[dict]) -> str:
+        return "".join(
+            '<a href="' + text(path_for(p["slug"])) + '">' + text(p.get("nav_label") or p["heading"]) + "</a>"
+            for p in group)
+
+    nav = links([p for p in pages if p["slug"] in MAIN_NAV])
+    # Pages outside the main navigation and the roadmap list are linked from
+    # the footer, so no published page is an orphan.
+    more = [p for p in pages if p["slug"] not in MAIN_NAV and p["type"] != "roadmap"]
+    more_nav = '<nav aria-label="More pages">' + links(more) + "</nav>\n" if more else ""
     sections = "".join(
         "<section><h2>" + text(s["heading"]) + "</h2>"
         + "".join("<p>" + text(p) + "</p>" for p in s.get("paragraphs", []))
@@ -334,18 +351,20 @@ def render_page(page: dict, pages: list[dict], origin: str, app_origin: str, pre
 <p class="lead">{text(page["summary"])}</p>
 {sections}
 {reviewed}
-<p class="cta"><a href="{text(cta_link)}">{text(cta["label"])}</a></p>
+<p class="cta"><a href="{text(cta_link)}">{text(cta["label"])}</a></p>{paid}
 </main>
-<footer><div class="wrap"><p>LearningApp provides learning tools, not official exam or licensing decisions. Verify requirements with the relevant issuer.</p>
+<footer><div class="wrap">{more_nav}<p>LearningApp provides learning tools, not official exam or licensing decisions. Verify requirements with the relevant issuer.</p>
 <p>CLEP is a trademark registered by College Board, which is not affiliated with, and does not endorse, LearningApp.</p>
-<p>No advertising or tracking scripts are used on these static pages.</p></div></footer>
+<p>{text(footer_note)}</p></div></footer>
 </body>
 </html>
 """
 
 
 def build(manifest: Path, output: Path, origin: str, app_origin: str, preview: bool = False,
-          site_verification: str | None = None) -> int:
+          site_verification: str | None = None, enabled: frozenset[str] = frozenset(),
+          commercial_manifest: Path = COMMERCIAL, today: date | None = None,
+          notes: list[str] | None = None) -> int:
     if site_verification is not None and not SITE_VERIFICATION_PATTERN.fullmatch(site_verification):
         raise ValueError("Invalid search-engine verification token")
     origin = canonical_origin(origin)
@@ -356,17 +375,24 @@ def build(manifest: Path, output: Path, origin: str, app_origin: str, preview: b
         raise ValueError("No owner-approved published homepage; refusing public build")
     if preview and not any(p["slug"] == "" for p in selected):
         raise ValueError("Preview requires a homepage")
+    # Checked before anything is written, like every other manifest rule.
+    placements = commercial.load_placements(
+        commercial_manifest, selected, set(enabled), today or date.today())
+    if notes is not None:
+        notes.extend(placements.notes)
     if output.exists() and any(output.iterdir()):
         raise ValueError("Output directory must be empty (no destructive cleanup)")
     output.mkdir(parents=True, exist_ok=True)
     (output / "assets").mkdir(exist_ok=True)
     (output / "assets" / "site.css").write_text(CSS.read_text(encoding="utf-8"), encoding="utf-8")
+    for name, content in placements.assets.items():
+        (output / "assets" / name).write_text(content, encoding="utf-8")
     for page in selected:
         slug = page["slug"]
         target = output / slug / "index.html" if slug else output / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(
-            render_page(page, selected, origin, app_origin, preview, site_verification),
+            render_page(page, selected, origin, app_origin, preview, site_verification, placements),
             encoding="utf-8")
     sitemap_lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -428,6 +454,13 @@ def main() -> int:
                         help="Search Console HTML-tag token; added to the published homepage only")
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--enable", action="append", default=[], choices=commercial.FEATURES,
+                        help="Turn on one paid-placement feature for this build (repeatable); "
+                             "all are off by default")
+    parser.add_argument("--commercial", type=Path, default=COMMERCIAL,
+                        help="Sponsor, paid-link and ad manifest")
+    parser.add_argument("--today", type=date.fromisoformat,
+                        help="Date used for sponsor start and end dates (default: today)")
     parser.add_argument("--preview", action="store_true",
                         help="Render unapproved drafts with universal noindex and robots disallow")
     parser.add_argument("--emergency-off", action="store_true",
@@ -439,8 +472,14 @@ def main() -> int:
         build_emergency(args.out, args.origin)
         print("Generated a content-free emergency artifact; not deployed.")
         return 0
+    notes: list[str] = []
     result = build(args.manifest, args.out, args.origin, args.app_origin, args.preview,
-                   args.site_verification)
+                   args.site_verification, frozenset(args.enable), args.commercial,
+                   args.today, notes)
+    for note in notes:
+        print("NOTE " + note)
+    if args.enable:
+        print("Paid placements enabled for this build: " + ", ".join(sorted(set(args.enable))))
     print(f"Generated {result} {'preview' if args.preview else 'published'} pages; no network requests.")
     return 0
 
