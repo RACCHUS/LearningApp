@@ -1,6 +1,6 @@
 # MKT-105: public read-only MCP pilot
 
-**Status (2026-12-02):** built and tested. **Switched OFF and not deployed.** The feature switch `mcp.remote` is OFF and not release-ready, the migration has not been applied to production, and the Edge Function has not been deployed. Nothing in the app changes: no Flutter code was added.
+**Status (2026-12-02):** built, tested and **deployed switched OFF**. The migration and the Edge Function are in production, the feature switch `mcp.remote` is OFF and not release-ready, and the deployed endpoint refuses every request (see [Deployed switched OFF](#deployed-switched-off-2026-12-02)). Nothing in the app changes: no Flutter code was added.
 
 MCP (Model Context Protocol) lets an AI assistant a person already uses call tools on another service. This pilot gives such an assistant three read-only lookups into LearningApp's public catalog. LearningApp runs no AI model for it and pays for none.
 
@@ -157,7 +157,8 @@ It does not use sampling, resources, prompts, sessions or server-sent events. `G
 | Claude Code 2.0.65 (Windows) connects | `claude mcp add` then `claude mcp list` against the local stand-in | `✓ Connected`. It sent `initialize`, `notifications/initialized` at 2025-06-18, then a `GET` (405, expected) |
 | Tool list and tool calls on real data | `curl` in both eras against the stand-in, a local REST layer and a copy of the local database with the switch on | Pass, including the 21st call in a minute being refused |
 | A model inside Claude Code calling a tool | Not run | Needs a signed-in session |
-| The deployed function on Supabase | Not run | Nothing is deployed |
+| The deployed function on Supabase, switch OFF | `curl` as a guest, both eras, every tool | Refused: 503 every time (see [Deployed switched OFF](#deployed-switched-off-2026-12-02)) |
+| The deployed function on Supabase, switch ON | Not run | The switch has never been on in production |
 
 Only Claude Code 2.0.65 is claimed. Other hosts may work; none was tested. That version uses the legacy handshake; the 2026-07-28 path is covered by tests only.
 
@@ -184,11 +185,33 @@ The stand-in serves synthetic fixtures by default. Set `MCP_LOCAL_SWITCH=off` to
 
 Both run in CI (`verify-database` runs the pgTAP file; `verify` runs the Deno tests).
 
-## Going live (owner decision, not part of this PR)
+## Deployed switched OFF (2026-12-02)
 
-1. Apply the migration with the guarded path: `dart run tool/guarded_supabase_deploy.dart`.
-2. Deploy the function: `supabase functions deploy mcp-public`.
-3. Check it refuses: a `tools/list` request returns 503.
+The migration reached production through the guarded deploy (202 of 202 applied). The function was deployed with `supabase functions deploy mcp-public` from the code on `main` at `67cbd6bd`, which is unchanged since the pilot merged. It is version 1, with the platform JWT check off as `supabase/config.toml` sets it. No switch was changed.
+
+Checked afterwards as a guest, against `https://<project-ref>.supabase.co/functions/v1/mcp-public`:
+
+| Call | Result |
+|---|---|
+| No key at all: `initialize`, `tools/list`, each of the three tools, and `server/discover` plus a tool call in the 2026-07-28 form | 503 every time, body only `This service is switched off.` |
+| The same tool calls with the project's publishable key | 503, same body |
+| `GET` | 405 |
+| The database front door called directly as a guest, each tool | `{"ok": false, "code": "feature_off"}` |
+| The private read functions and the meter, limit and settings tables through the API | 404: not reachable |
+| Usage meter and rate windows afterwards | 0 rows, 0 calls |
+| The four MCP switches afterwards | all OFF and not release-ready |
+
+No response contained any catalog content. The function's own read of the switch returned 200 in the API log, so it refuses because the switch is OFF, not because its read failed.
+
+Not checked: anything with the switch ON in production; a real AI host against the deployed address.
+
+One thing to re-check before switching on: this project's legacy `anon` key is disabled (a request carrying it gets 401 from the platform), and the function reads `SUPABASE_ANON_KEY`. Its read worked on 2026-12-02. Supabase's documentation now names `SUPABASE_PUBLISHABLE_KEYS` as the variable to read; if the function's read ever starts failing it refuses everything, which is safe but would look like the switch being OFF.
+
+## Going live (owner decision)
+
+1. Done 2026-12-02: the migration was applied with the guarded path (`dart run tool/guarded_supabase_deploy.dart`).
+2. Done 2026-12-02: the function was deployed (`supabase functions deploy mcp-public`).
+3. Done 2026-12-02: it refuses; a `tools/list` request returns 503.
 4. Merge and deploy a reviewed one-line migration that sets `release_ready = true` for `mcp.remote`, and update the first assertion of the pgTAP file, which pins the current OFF state.
 5. Switch `mcp.remote` on in `/admin/features`.
 6. Connect Claude Code as above, call each tool once, and read the meter.
