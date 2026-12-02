@@ -49,7 +49,7 @@ class PublicSiteTests(unittest.TestCase):
 
     def test_preview_is_noindex_and_sitemap_empty(self):
         out = self.root / "preview"
-        self.assertEqual(site.build(self.manifest(self.data), out, ORIGIN, APP, preview=True), 5)
+        self.assertEqual(site.build(self.manifest(self.data), out, ORIGIN, APP, preview=True), 6)
         html = (out / "index.html").read_text()
         self.assertIn('content="noindex,nofollow"', html)
         self.assertIn("Draft preview", html)
@@ -196,6 +196,185 @@ class PublicSiteTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join(timeout=5)
+
+    def publish_all(self):
+        data = copy.deepcopy(self.data)
+        for page in data["pages"]:
+            page["status"] = "published"
+            page["review"]["owner_approved"] = True
+        return data
+
+    def page(self, data, slug):
+        return next(p for p in data["pages"] if p["slug"] == slug)
+
+    def test_every_shipped_page_is_ready_to_publish_once_approved(self):
+        # Approval must be the only thing between a draft and publication, so
+        # a lint failure surfaces here and not on release day.
+        out = self.root / "published"
+        self.assertEqual(site.build(self.manifest(self.publish_all()), out, ORIGIN, APP), 6)
+        sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertEqual(sitemap.count("<url><loc>"), 6)
+        for page in self.data["pages"]:
+            self.assertEqual(page["status"], "draft", "only the owner's approval publishes a page")
+            self.assertIs(page["review"]["owner_approved"], False)
+
+    def test_roadmap_links_into_the_app_library_and_home_lists_roadmaps(self):
+        out = self.root / "published"
+        site.build(self.manifest(self.publish_all()), out, ORIGIN, APP)
+        algebra = (out / "clep-college-algebra-study-roadmap" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<p class="cta"><a href="https://app.example.test/#/library?search=CLEP%20College%20Algebra">'
+                      "Open CLEP College Algebra in LearningApp</a></p>", algebra)
+        self.assertIn("<li>Functions and their properties (30%)</li>", algebra)
+        self.assertIn(">College Board: CLEP College Algebra exam page</a>", algebra)
+        home = (out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<a href="/clep-college-algebra-study-roadmap/">', home)
+        self.assertIn('<a href="/clep-psychology-study-roadmap/">', home)
+        self.assertIn('<p class="cta"><a href="https://app.example.test/#/learn">', home)
+
+    def test_home_does_not_link_to_unpublished_roadmaps(self):
+        out = self.root / "published"
+        site.build(self.manifest(self.approved()), out, ORIGIN, APP)
+        home = (out / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("Study roadmaps", home)
+        self.assertNotIn("clep-college-algebra-study-roadmap", home)
+
+    def test_app_links_are_limited_to_public_destinations(self):
+        for app_path in ("/admin/features", "//evil.test", "/library?x=<script>", "/learn#x",
+                         "https://evil.test/", "/settings", "/library/../admin", ""):
+            data = copy.deepcopy(self.data)
+            data["pages"][0]["cta"] = {"label": "Open", "app_path": app_path}
+            with self.subTest(app_path=app_path), self.assertRaisesRegex(ValueError, "Invalid app link"):
+                site.load_manifest(self.manifest(data))
+        data = copy.deepcopy(self.data)
+        data["pages"][0]["cta"] = {"label": " ", "app_path": "/learn"}
+        with self.assertRaisesRegex(ValueError, "Invalid app link"):
+            site.load_manifest(self.manifest(data))
+
+    def test_published_pages_say_who_checked_them(self):
+        data = self.approved()
+        self.page(data, "how-it-works")["review"]["reviewer_kind"] = "human"
+        out = self.root / "published"
+        site.build(self.manifest(data), out, ORIGIN, APP)
+        home = (out / "index.html").read_text(encoding="utf-8")
+        self.assertIn("by an AI assistant on 10 November 2026. Approved for publication by the site owner.", home)
+        self.assertNotIn("by a person", home)
+        guide = (out / "how-it-works" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("by a person on 10 November 2026.", guide)
+        self.assertNotIn("AI assistant on", guide)
+        for kind in (None, "expert", ""):
+            broken = self.approved()
+            self.page(broken, "")["review"]["reviewer_kind"] = kind
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "AI or a person"):
+                site.load_manifest(self.manifest(broken))
+
+    def test_preview_never_claims_a_review_or_owner_approval(self):
+        out = self.root / "preview"
+        site.build(self.manifest(self.data), out, ORIGIN, APP, preview=True)
+        for path in out.rglob("index.html"):
+            html = path.read_text(encoding="utf-8")
+            self.assertNotIn("Approved for publication", html)
+            self.assertNotIn('class="reviewed"', html)
+
+    def test_editorial_lint_blocks_weak_or_misleading_published_pages(self):
+        cases = [
+            ("title over", lambda p: p.update(title="T" * 71)),
+            ("description must be", lambda p: p.update(description="Too short.")),
+            ("description must be", lambda p: p.update(description="D" * 161)),
+            ("banned wording 'guaranteed pass'",
+             lambda p: p["sections"][0]["paragraphs"].append("A Guaranteed Pass for everyone.")),
+            ("banned wording 'not yet approved'",
+             lambda p: p.update(summary="Independent draft; not yet approved for publication.")),
+            ("banned wording 'accredited'",
+             lambda p: p["sections"][0].update(items=["An accredited course"])),
+        ]
+        for message, mutate in cases:
+            data = self.approved()
+            mutate(self.page(data, "how-it-works"))
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, "Editorial lint: " + message):
+                site.load_manifest(self.manifest(data))
+        # The same wording in a page that stays a draft does not block a build.
+        data = self.approved()
+        self.page(data, "about")["summary"] = "Not yet approved."
+        site.load_manifest(self.manifest(data))
+
+    def test_published_pages_need_distinct_titles_and_roadmaps_need_public_sources(self):
+        data = self.approved()
+        self.page(data, "how-it-works")["title"] = self.page(data, "")["title"]
+        with self.assertRaisesRegex(ValueError, "share the same title"):
+            site.load_manifest(self.manifest(data))
+        data = self.publish_all()
+        self.page(data, "clep-college-algebra-study-roadmap")["review"]["sources"] = ["README.md"]
+        with self.assertRaisesRegex(ValueError, "roadmap needs a public source link"):
+            site.load_manifest(self.manifest(data))
+
+    def test_labelled_sources_are_validated_and_escaped(self):
+        for source in ({"url": "http://example.test/a", "label": "x"},
+                       {"url": "https://example.test/a", "label": " "},
+                       {"url": "https://example.test/a"},
+                       {"url": "README.md", "label": "repo file"},
+                       {"url": "https://example.test/a", "label": "x", "rel": "sponsored"}):
+            data = self.approved()
+            data["pages"][0]["review"]["sources"] = [source]
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, "Unsafe editorial source"):
+                site.load_manifest(self.manifest(data))
+        data = self.approved()
+        data["pages"][0]["review"]["sources"] = [{"url": "https://example.test/a", "label": "<b>Bold</b>"}]
+        out = self.root / "published"
+        site.build(self.manifest(data), out, ORIGIN, APP)
+        home = (out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="https://example.test/a">&lt;b&gt;Bold&lt;/b&gt;</a>', home)
+
+    def test_sections_need_text_and_list_items_are_escaped(self):
+        data = self.approved()
+        data["pages"][0]["sections"][0] = {"heading": "Empty"}
+        with self.assertRaisesRegex(ValueError, "plain text paragraphs"):
+            site.load_manifest(self.manifest(data))
+        data = self.approved()
+        data["pages"][0]["sections"][0] = {"heading": "List", "items": ["<i>one</i>"]}
+        out = self.root / "published"
+        site.build(self.manifest(data), out, ORIGIN, APP)
+        self.assertIn("<ul><li>&lt;i&gt;one&lt;/i&gt;</li></ul>",
+                      (out / "index.html").read_text(encoding="utf-8"))
+
+    def test_search_verification_token_only_on_published_home(self):
+        token = "abcDEF123_-abcDEF123_-xyz"
+        out = self.root / "published"
+        site.build(self.manifest(self.approved()), out, ORIGIN, APP, site_verification=token)
+        tag = '<meta name="google-site-verification" content="' + token + '">'
+        self.assertIn(tag, (out / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("google-site-verification",
+                         (out / "how-it-works" / "index.html").read_text(encoding="utf-8"))
+        preview = self.root / "preview"
+        site.build(self.manifest(self.data), preview, ORIGIN, APP, preview=True, site_verification=token)
+        self.assertNotIn("google-site-verification", (preview / "index.html").read_text(encoding="utf-8"))
+        for bad in ('x"><script>', "short", "a b" * 10):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "verification token"):
+                site.build(self.manifest(self.approved()), self.root / "never", ORIGIN, APP,
+                           site_verification=bad)
+            self.assertFalse((self.root / "never").exists())
+
+    def test_hosting_config_is_a_separate_static_site_without_script_allowance(self):
+        config = json.loads((ROOT / "firebase.public-site.json").read_text(encoding="utf-8"))["hosting"]
+        app_site = json.loads((ROOT / ".firebaserc").read_text(encoding="utf-8"))["projects"]["default"]
+        self.assertNotEqual(config["site"], app_site)
+        self.assertEqual(config["public"], "build/public-site")
+        # A catch-all rewrite would turn every unknown address into a 200.
+        self.assertNotIn("rewrites", config)
+        headers = {h["key"]: h["value"] for h in config["headers"][0]["headers"]}
+        csp = headers["Content-Security-Policy"]
+        self.assertIn("default-src 'none'", csp)
+        self.assertNotIn("script-src", csp)
+        self.assertNotIn("unsafe", csp)
+        self.assertNotIn("http", csp)
+
+    def test_app_crawler_files_name_only_the_live_app_host(self):
+        robots = (ROOT / "web" / "robots.txt").read_text(encoding="utf-8")
+        sitemap = (ROOT / "web" / "sitemap.xml").read_text(encoding="utf-8")
+        for text in (robots, sitemap):
+            self.assertNotIn("learningapp.io", text)
+        self.assertIn("Sitemap: https://learningapp-2ed8a.web.app/sitemap.xml", robots)
+        self.assertEqual(sitemap.count("<loc>"), 1)
+        self.assertIn("<loc>https://learningapp-2ed8a.web.app/</loc>", sitemap)
 
 
 if __name__ == "__main__":

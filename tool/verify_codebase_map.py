@@ -29,8 +29,10 @@ from pathlib import Path, PurePosixPath
 DEFAULT_MAP = "docs/engineering/CODEBASE_MAP.md"
 # Raised from 250 / 20 KiB on 2026-11-25 for the companion section (EX-1): the
 # map was exactly at its cap, so a new feature area could not be listed.
-MAX_LINES = 260
-MAX_BYTES = 21 * 1024
+# Raised again from 260 / 21 KiB on 2026-12-02 for the public-site section
+# (marketing plan MKT-101), for the same reason.
+MAX_LINES = 270
+MAX_BYTES = 22 * 1024
 
 REF = re.compile(
     r'^<!-- map-ref path="([^"]+)" role="(owner|contract|test|policy)"'
