@@ -16,6 +16,7 @@
 // Prompts and replies are never stored or logged.
 import { createClient } from 'jsr:@supabase/supabase-js@2.49.4';
 import { generateWithGemini, MAX_PROMPT_CHARS } from './gemini.ts';
+import { isOutsideClientToken } from './outside_client.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -33,6 +34,9 @@ Deno.serve(async (req) => {
 
   const url = Deno.env.get('SUPABASE_URL')!;
   const authHeader = req.headers.get('Authorization') ?? '';
+  // A token issued to an outside client is confined to the signed-in MCP
+  // tools. Refused before anything is looked up or counted.
+  if (isOutsideClientToken(authHeader)) return reply(403, { code: 'outside_client_not_allowed' });
   const asUser = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
     global: { headers: { Authorization: authHeader } },
     auth: { persistSession: false },
