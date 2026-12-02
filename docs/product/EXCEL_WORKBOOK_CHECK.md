@@ -1,8 +1,8 @@
 # Excel workbook check: design, approvals and release record
 
 **Date:** 2026-12-02
-**Feature key:** `learning.excel_workbook_check` (default OFF, not release-ready)
-**Status:** built and tested. It ships switched OFF. Switching it on is the owner's decision and has not been made.
+**Feature key:** `learning.excel_workbook_check` (seeded OFF; switched ON by migration `20261204020000`)
+**Status:** built and tested, then switched ON with the owner's approval (2026-12-02), including the isolation amendment below. It stays labelled Experimental. Lesson text EXCEL-PILOT-6 and privacy policy §2.6 were published with it.
 **Supersedes for this feature:** the stored-file design in [EXCEL_PILOT_SECURITY_RELEASE_GATES.md](EXCEL_PILOT_SECURITY_RELEASE_GATES.md) and the notice in [EXCEL_PILOT_LEARNER_PRIVACY_NOTICE_DRAFT.md](EXCEL_PILOT_LEARNER_PRIVACY_NOTICE_DRAFT.md).
 
 **Who decided what.** The project has one owner and no human reviewers. The owner delegated plan decisions to the AI developer on 2026-11-24. Every approval below marked **AI decision** was made by Claude under that delegation and has had no human review. Anything marked **owner** is still the owner's.
@@ -58,7 +58,7 @@ This is narrower protection than a container with no network. A bug in the JavaS
 | Nothing "locked" on assumptions | This record states what was tested and what was not |
 
 **Approvals closed by AI decision:** privacy notice text, cost (zero), hosting (existing Edge Functions), skill mapping, retention (nothing stored; attempt rows cleaned 24 hours after expiry).
-**Still the owner's:** switching the feature on in production, and the changed lesson text and privacy-policy paragraph that go with it.
+**Decided by the owner (2026-12-02, "Yes, switch on"):** switching the feature on in production, with the changed lesson text and privacy-policy paragraph. The owner was told of the isolation amendment before answering.
 
 ## Phase 1: usable Excel slice
 

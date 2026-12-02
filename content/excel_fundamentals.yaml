@@ -23,7 +23,10 @@ target:
   slug: "software-excel-fundamentals"
   title: "Microsoft Excel Fundamentals"
   # EXCEL-PILOT-5 (2026-11-30): lesson tagged ai-generated (its prose is AI-written; D-16 labels).
-  version_code: "EXCEL-PILOT-5"
+  # EXCEL-PILOT-6 (2026-12-02): the two notes that said uploads are disabled now
+  # describe the workbook check (docs/product/EXCEL_WORKBOOK_CHECK.md). Their
+  # wording holds whether the switch is on or off.
+  version_code: "EXCEL-PILOT-6"
   version_title: "Spreadsheet Basics and Budget Totals"
   version_description: "Guided practice in the real Microsoft Excel application: one lesson on cell references and summing a range. Not a software replica or a professional credential."
   # Plan v2.6 §7.1: software documentation changes, so review every 9 months (V2).
@@ -121,7 +124,7 @@ domains:
                 content:
                   type: "info"
                   title: "Accessibility and privacy"
-                  body: "Use the text instructions or the app's reading assistance. The practice data is synthetic; do not substitute real business records. Independent workbook uploading and verified grading remain disabled until the safe ingestion worker and evidence gates are implemented."
+                  body: "Use the text instructions or the app's reading assistance. The practice data is synthetic; do not substitute real business records. When \"Have your workbook checked\" appears below, it gives you its own eight amounts to type in place of the sample ones. A workbook you upload there is checked and then discarded; it is not stored."
               - sort_order: 4
                 block_type: "practice_prompt"
                 metadata:
@@ -201,7 +204,7 @@ domains:
                   simulation_id: "excel-budget-total-v1"
                   simulation_version: "1.0.0"
                   title: "Interactive Practice: Budget Workbook"
-                  body: "Use the real Excel application to complete the Budget worksheet total. The optional preview demonstrates sample rubric checks only; learner file uploads and verified skill awards remain disabled."
+                  body: "Use the real Excel application to complete the Budget worksheet total. The optional preview demonstrates sample rubric checks only and saves nothing. To have your own workbook checked and the result saved to your skill record, use \"Have your workbook checked\" earlier in this lesson, when it is offered."
             terms:
               - term: "Workbook"
                 definition: "A file that contains one or more spreadsheet worksheets."
