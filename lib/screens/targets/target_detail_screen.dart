@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:flutter/services.dart';
 import '../../models/learning_context.dart';
 import '../../providers/learning_context_provider.dart';
 import '../../providers/auth_provider.dart';
@@ -11,6 +9,7 @@ import '../../providers/learning_target_provider.dart';
 import '../../providers/verified_destinations_provider.dart';
 import '../../providers/version_governance_provider.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/analytics/official_link.dart';
 import '../../widgets/governance/target_version_migration_dialog.dart';
 import '../../widgets/targets/target_readiness_card.dart';
 import '../../widgets/companion/learner_resources_card.dart';
@@ -480,21 +479,14 @@ class TargetDetailScreen extends ConsumerWidget {
             const SizedBox(height: DesignTokens.space2),
             OutlinedButton.icon(
               key: const Key('goal-view-official-source'),
-              onPressed: () async {
-                try {
-                  final opened = await launchUrl(
-                      issuer.officialUrl, mode: LaunchMode.externalApplication);
-                  if (!opened) throw StateError('Link cannot be opened');
-                } catch (_) {
-                  await Clipboard.setData(
-                      ClipboardData(text: issuer.officialUrl.toString()));
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text(
-                        'Source site could not open; official URL copied')),
-                  );
-                }
-              },
+              onPressed: () => openOfficialLink(
+                context,
+                issuer.officialUrl,
+                kind: OfficialLinkKind.issuer,
+                catalogId: issuer.catalogId,
+                copiedMessage:
+                    'Source site could not open; official URL copied',
+              ),
               icon: const Icon(Icons.open_in_new, size: 18),
               label: const Text('Official issuer or regulator page'),
             ),

@@ -14,9 +14,11 @@ import 'package:learning_pwa/providers/available_lessons_provider.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/providers/scope_resolver_provider.dart';
 import 'package:learning_pwa/screens/community/community_lessons_screen.dart';
 import 'package:learning_pwa/screens/home/home_courses_list.dart';
+import 'package:learning_pwa/services/analytics/library_search_observer.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/account_actions.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -51,6 +53,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       TextEditingController(text: widget.initialQuery ?? '');
   String _query = '';
   Timer? _searchDebounce;
+  late final LibrarySearchObserver _searchObserver;
   String? _selectedCategory;
   bool _isScoped = true;
   CatalogSource _source = CatalogSource.trusted;
@@ -62,6 +65,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   @override
   void initState() {
     super.initState();
+    _searchObserver = LibrarySearchObserver(
+      ref.read(productTelemetryProvider).track,
+    );
     _query = widget.initialQuery ?? '';
     if (widget.initialType == 'standardized_exam' || widget.initialType == 'licensure_exam') {
       _selectedCategory = 'exam';
@@ -85,6 +91,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   @override
   void dispose() {
     _searchDebounce?.cancel();
+    _searchObserver.dispose();
     _search.dispose();
     super.dispose();
   }
@@ -152,16 +159,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         .toList();
 
     // Query courses (when searching)
-    List<Course> courses = const [];
-    if (_query.isNotEmpty) {
-      courses = ref.watch(searchCoursesProvider(_query)).valueOrNull ?? const [];
-    }
+    final coursesAsync =
+        _query.isEmpty ? null : ref.watch(searchCoursesProvider(_query));
+    var courses = coursesAsync?.valueOrNull ?? const [];
 
     // Query concepts (when searching)
-    List<KnowledgeConcept> concepts = const [];
-    if (_query.isNotEmpty) {
-      concepts = ref.watch(searchConceptsProvider(_query)).valueOrNull ?? const [];
-    }
+    final conceptsAsync =
+        _query.isEmpty ? null : ref.watch(searchConceptsProvider(_query));
+    var concepts = conceptsAsync?.valueOrNull ?? const [];
 
     // When a target destination is explicitly selected, hide lessons and courses
     if (_selectedCategory != null && _selectedCategory != 'course') {
@@ -220,6 +225,18 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         lessons.length +
         concepts.length +
         (showWordsResult ? 1 : 0);
+    _searchObserver.update(
+      query: _query,
+      goalOnly: effectiveScoped && activeScope != null,
+      ready: catalogAsync is AsyncData &&
+          catalog?.hasRemoteError == false &&
+          targetsAsync is AsyncData &&
+          coursesAsync is AsyncData &&
+          conceptsAsync is AsyncData &&
+          !(effectiveScoped && activeScopeAsync.isLoading) &&
+          !ref.read(featureFailureReporterProvider).searchFailed(_query),
+      results: totalSearchResults,
+    );
 
     return Scaffold(
       appBar: AppBar(

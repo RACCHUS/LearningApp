@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/lesson_progress.dart' show isLegacyProgressLessonId;
+import '../services/analytics/feature_failures.dart';
 import '../services/progress/learner_activity_summary.dart';
 import 'available_lessons_provider.dart';
 import 'lessons_provider.dart';
+import 'product_telemetry_provider.dart';
 import 'study_set_provider.dart';
 
 /// Aggregated progress for the Progress tab (ANA-002). Every figure comes from
@@ -220,6 +222,16 @@ Future<Map<String, Set<String>>> fetchCourseLessonsFor(
 final dashboardProgressProvider = FutureProvider<DashboardProgress>((
   ref,
 ) async {
+  final failures = ref.read(featureFailureReporterProvider);
+  try {
+    return await _loadDashboardProgress(ref);
+  } catch (e) {
+    failures.report(ObservedFeature.progress, e);
+    rethrow;
+  }
+});
+
+Future<DashboardProgress> _loadDashboardProgress(Ref ref) async {
   final client = Supabase.instance.client;
   final userId = client.auth.currentUser?.id;
   if (userId == null) return const DashboardProgress();
@@ -252,7 +264,7 @@ final dashboardProgressProvider = FutureProvider<DashboardProgress>((
     ),
     lessonTitles: titles,
   );
-});
+}
 
 /// Pure assembly of [DashboardProgress] from real sources (unit-tested).
 DashboardProgress buildDashboardProgress({

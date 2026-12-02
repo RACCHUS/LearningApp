@@ -27,6 +27,7 @@ ProductAnalyticsPrivacyStatus status({
   consented: consented,
   isAnonymous: false,
   policyReady: released,
+  policyVersion: productAnalyticsNoticeVersion,
   collectionActive: released,
   changedAt: _now,
 );

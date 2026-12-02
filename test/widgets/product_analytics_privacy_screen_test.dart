@@ -81,15 +81,22 @@ void main() {
         findsOneWidget);
   });
 
-  testWidgets('the screen and the opt-in dialog both name outside-study counts',
+  testWidgets('the screen and the opt-in dialog both show the whole notice',
       (tester) async {
-    // Version basic-2026-11-26 (migration 20261126050000) was approved with
-    // this sentence; consent must never be asked without it.
+    // The approved version includes both of these; consent must never be asked
+    // without them.
     const ready = ProductAnalyticsPrivacyStatus(
         eligible: true,consented: false,isAnonymous: false,
-        collectionActive: true,policyReady: true);
+        collectionActive: true,policyReady: true,
+        policyVersion: productAnalyticsNoticeVersion);
     await show(tester, _PrivacyStub(ready));
     expect(find.textContaining(outsideStudyCountsNotice), findsOneWidget);
+    expect(find.text(searchesLinksAndFailuresNotice), findsOneWidget);
+    // The owner's approved words, 2026-12-02.
+    expect(searchesLinksAndFailuresNotice,
+        'We also record whether a search found anything, which official links '
+        'you open, the type of goal you choose and when something fails. We '
+        'never record the words you search for.');
     expect(outsideStudyCountsNotice,
         contains('never record the names or links'));
     final optIn = find.widgetWithText(
@@ -102,8 +109,24 @@ void main() {
         find.descendant(of: find.byType(AlertDialog),
             matching: find.textContaining(outsideStudyCountsNotice)),
         findsOneWidget);
+    expect(
+        find.descendant(of: find.byType(AlertDialog),
+            matching: find.textContaining(searchesLinksAndFailuresNotice)),
+        findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('an older notice than the approved one cannot be agreed to',
+      (tester) async {
+    const changed = ProductAnalyticsPrivacyStatus(
+        eligible: true,consented: false,isAnonymous: false,
+        collectionActive: true,policyReady: true,
+        policyVersion: 'a-later-notice');
+    await show(tester, _PrivacyStub(changed));
+    final enable = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Opt in to optional analytics'));
+    expect(enable.onPressed, isNull);
   });
 
   testWidgets('explicit withdrawal erases local queue before server action',

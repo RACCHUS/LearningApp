@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:learning_pwa/models/taxonomy/taxonomy.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../../providers/verified_destinations_provider.dart';
+import '../../widgets/analytics/official_link.dart';
 import '../../widgets/targets/create_target_dialog.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/taxonomy/cip_detail_sheet.dart';
@@ -636,23 +636,13 @@ class _TaxonomyExplorerScreenState
           ],
         ),
         isThreeLine: true,
-        onTap: () async {
-          try {
-            final launched = await launchUrl(destination.officialUrl,
-                mode: LaunchMode.externalApplication);
-            if (!launched) {
-              throw StateError('Cannot open issuer website');
-            }
-          } catch (_) {
-            await Clipboard.setData(
-                ClipboardData(text: destination.officialUrl.toString()));
-            if (!mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                  content: Text('Could not open the issuer site; URL copied instead')),
-            );
-          }
-        },
+        onTap: () => openOfficialLink(
+          context,
+          destination.officialUrl,
+          kind: OfficialLinkKind.issuer,
+          catalogId: destination.catalogId,
+          copiedMessage: 'Could not open the issuer site; URL copied instead',
+        ),
         trailing: IconButton(
           tooltip: 'Copy official issuer link',
           icon: const Icon(Icons.copy_outlined),
@@ -753,20 +743,14 @@ class _TaxonomyExplorerScreenState
                               subtitle: Text(
                                 '${link.publisher} · ${link.resourceTypeLabel}'),
                               trailing: const Icon(Icons.open_in_new),
-                              onTap: () async {
-                                try {
-                                  final opened = await launchUrl(link.resourceUrl,
-                                    mode: LaunchMode.externalApplication);
-                                  if (!opened) throw StateError('Link unavailable');
-                                } catch (_) {
-                                  await Clipboard.setData(ClipboardData(
-                                    text: link.resourceUrl.toString()));
-                                  if (!context.mounted) return;
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(content: Text(
-                                      'Issuer link could not open; URL copied')));
-                                }
-                              },
+                              onTap: () => openOfficialLink(
+                                context,
+                                link.resourceUrl,
+                                kind: OfficialLinkKind.preparation,
+                                catalogId: destination.catalogId,
+                                copiedMessage:
+                                    'Issuer link could not open; URL copied',
+                              ),
                             );
                           },
                         ),
