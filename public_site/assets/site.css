@@ -28,3 +28,9 @@ footer{padding:2rem 0;background:#f1f5f8;color:#345; font-size:.87rem}
 .resource-links{padding-left:1.3rem;max-width:68ch}.resource-links li{padding-block:.25rem;overflow-wrap:anywhere}
 .reviewed{margin-top:2rem;padding:.7rem 1rem;border-left:4px solid #42637d;background:#f1f5f8;font-size:.92rem;max-width:69ch}
 section ul{padding-left:1.3rem;max-width:68ch}
+.paid-label{text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:#42637d;font-size:.78rem;margin:0 0 .4rem}
+.sponsor,.ad-slot{margin-top:2.6rem;padding:1rem;border:1px solid #d9e2e8;border-radius:.55rem;max-width:69ch}
+.sponsor-headline{font-weight:700;margin:.2rem 0}
+.paid-links .paid-label{text-transform:none;letter-spacing:0;font-weight:400;font-size:.92rem}
+.ad-slot ins{display:block;min-height:250px}
+@media print{.site-header nav,.app-link,.cta,.sponsor,.ad-slot,.paid-links,.skip{display:none}main{padding-block:0}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;overflow-wrap:anywhere}}

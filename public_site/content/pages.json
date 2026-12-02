@@ -370,6 +370,170 @@
           }
         ]
       }
+    },
+    {
+      "slug": "for-educators",
+      "nav_label": "For educators",
+      "type": "guide",
+      "status": "draft",
+      "title": "LearningApp for educators, advisors and librarians",
+      "description": "How advisors, adult educators and librarians can use LearningApp's free CLEP study roadmaps: what they cover, what to check and how to share them.",
+      "heading": "For educators, advisors and librarians",
+      "summary": "The study roadmaps are free to read, link to and print. This page explains what they cover and what to check before you recommend one.",
+      "sections": [
+        {
+          "heading": "What a roadmap is",
+          "paragraphs": [
+            "Each roadmap covers one exam. It sets out the format and content outline from the exam provider's own page, suggests how to find gaps, and links to free study material.",
+            "Every fact links to its source, and each page shows the date it was last checked."
+          ]
+        },
+        {
+          "heading": "Before you recommend one",
+          "items": [
+            "Confirm that the learner's college accepts the exam for credit, and at what score.",
+            "Look at the check date on the page. Exam details and prices change.",
+            "The roadmaps are written for adults studying on their own. They are not a classroom curriculum."
+          ]
+        },
+        {
+          "heading": "Sharing and printing",
+          "paragraphs": [
+            "You may link to any page without asking. Reading a page needs no account.",
+            "The pages print cleanly: the navigation is left out and link addresses are printed in full."
+          ]
+        },
+        {
+          "heading": "What LearningApp does not do",
+          "paragraphs": [
+            "It does not register learners for exams, award credit or report results to anyone.",
+            "A readiness estimate in the app is LearningApp's own calculation. It is not a College Board score and cannot promise a result.",
+            "LearningApp is not affiliated with College Board or any other exam provider."
+          ]
+        }
+      ],
+      "review": {
+        "owner_approved": false,
+        "reviewer_kind": "ai",
+        "reviewed_at": "2026-12-02",
+        "sources": [
+          "LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md",
+          "public_site/README.md"
+        ]
+      }
+    },
+    {
+      "slug": "press",
+      "nav_label": "Fact sheet",
+      "type": "about",
+      "status": "draft",
+      "title": "LearningApp fact sheet for press and partners",
+      "description": "Short, accurate facts for anyone writing about LearningApp or linking to it: what it is, what is free, who builds it and what it does not claim.",
+      "heading": "Fact sheet for press and partners",
+      "summary": "Use these facts when you describe LearningApp or link to it.",
+      "sections": [
+        {
+          "heading": "In one sentence",
+          "paragraphs": [
+            "LearningApp is a free web app that takes a learner from a goal, such as passing a CLEP exam, to a study plan, practice and a clear view of what to study next."
+          ]
+        },
+        {
+          "heading": "What is available today",
+          "items": [
+            "Study goals for CLEP College Algebra and CLEP Introductory Psychology, each with lessons, practice and a timed practice exam.",
+            "Public study roadmaps for both exams, with sources and check dates."
+          ]
+        },
+        {
+          "heading": "Who builds it",
+          "paragraphs": [
+            "One independent developer working with AI assistants."
+          ]
+        },
+        {
+          "heading": "Please do not say",
+          "items": [
+            "that LearningApp is affiliated with College Board or any exam provider, or approved by one;",
+            "that it promises a passing score or college credit;",
+            "that its readiness estimate is an exam score."
+          ]
+        },
+        {
+          "heading": "Linking",
+          "paragraphs": [
+            "Link to any page freely. Please link to a page instead of copying its text, so that readers see the current check date."
+          ]
+        }
+      ],
+      "review": {
+        "owner_approved": false,
+        "reviewer_kind": "ai",
+        "reviewed_at": "2026-12-02",
+        "sources": [
+          "LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md",
+          "README.md"
+        ]
+      }
+    },
+    {
+      "slug": "paid-placement-policy",
+      "nav_label": "Sponsor and ad policy",
+      "type": "standards",
+      "status": "draft",
+      "title": "LearningApp policy on sponsors, paid links and advertising",
+      "description": "LearningApp's rules for sponsors, paid links and ads: where they may never appear, how they are labeled, and what money cannot change.",
+      "heading": "Sponsors, paid links and advertising",
+      "summary": "LearningApp has no sponsors, paid links or advertising today. These are the rules that would apply if that changed.",
+      "sections": [
+        {
+          "heading": "Where paid content never appears",
+          "paragraphs": [
+            "Never in the app's Learn, Library or Progress areas, and never in lessons, practice, exams or progress reports."
+          ]
+        },
+        {
+          "heading": "How it would be labeled",
+          "items": [
+            "A sponsor's card says Sponsored and names who paid.",
+            "A link that earns LearningApp a commission sits in its own section headed Paid links, with the commission stated beside it.",
+            "An ad slot says Advertisement."
+          ]
+        },
+        {
+          "heading": "What money cannot change",
+          "paragraphs": [
+            "Payment does not change which sources a roadmap cites, the order they appear in, or any readiness estimate. Free sources and the exam provider's own pages are always shown."
+          ]
+        },
+        {
+          "heading": "Who may sponsor",
+          "paragraphs": [
+            "Only organizations related to education: exam preparation, schools and programs, books, tutoring, study tools, and employers offering real pathways. No lending, no gambling, and no promises of passing or of jobs."
+          ]
+        },
+        {
+          "heading": "Limits",
+          "paragraphs": [
+            "At most one sponsor card or one ad on a page, placed after the page's own content. No pop-ups, no autoplay, and nothing that follows you down the page."
+          ]
+        },
+        {
+          "heading": "Your data",
+          "paragraphs": [
+            "LearningApp does not sell learner data and does not use study results to target advertising."
+          ]
+        }
+      ],
+      "review": {
+        "owner_approved": false,
+        "reviewer_kind": "ai",
+        "reviewed_at": "2026-12-02",
+        "sources": [
+          "LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md",
+          "tool/public_site_commercial.py"
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "sponsor_cards": [],
+  "affiliate_links": [],
+  "display_ads": {
+    "provider": null,
+    "client_id": null,
+    "slot_id": null,
+    "pages": []
+  }
+}

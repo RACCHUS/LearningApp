@@ -27,6 +27,9 @@ from urllib.parse import urlsplit
 TIMEOUT_SECONDS = 20
 USER_AGENT = "LearningApp-public-site-check/1"
 MISSING_PATH = "/this-page-should-not-exist-7f3a9c/"
+# The only scripts an ad page may carry, and only with --allow-ads.
+AD_SCRIPTS = ('src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-',
+              'src="/assets/ad-slot.js"')
 LOOPBACK = {"127.0.0.1", "localhost", "[::1]", "::1"}
 
 
@@ -53,7 +56,8 @@ def meta(html: str, name: str) -> str | None:
     return match.group(1) if match else None
 
 
-def check_page(base: str, loc: str, origin: str, titles: dict[str, str]) -> list[str]:
+def check_page(base: str, loc: str, origin: str, titles: dict[str, str],
+               allow_ads: bool = False) -> list[str]:
     failures: list[str] = []
     path = loc[len(origin):]
     status, html = fetch(base + path)
@@ -75,15 +79,20 @@ def check_page(base: str, loc: str, origin: str, titles: dict[str, str]) -> list
         failures.append(f"{path}: same title as {titles[title.group(1)]}")
     else:
         titles[title.group(1)] = path
-    scripts = re.findall(r"<script\b([^>]*)>", html)
-    if any('type="application/ld+json"' not in attrs for attrs in scripts):
+    scripts = [attrs for attrs in re.findall(r"<script\b([^>]*)>", html)
+               if 'type="application/ld+json"' not in attrs]
+    labelled_ad = 'aria-label="Advertisement"' in html
+    if allow_ads and labelled_ad:
+        scripts = [attrs for attrs in scripts if not any(known in attrs for known in AD_SCRIPTS)]
+    if scripts:
         failures.append(f"{path}: contains executable script")
     if "Draft preview" in html:
         failures.append(f"{path}: draft banner on a published page")
     return failures
 
 
-def verify(base: str, origin: str | None = None, expect: str = "published") -> list[str]:
+def verify(base: str, origin: str | None = None, expect: str = "published",
+           allow_ads: bool = False) -> list[str]:
     base = checked_base(base)
     origin = checked_base(origin) if origin else base
     failures: list[str] = []
@@ -123,7 +132,7 @@ def verify(base: str, origin: str | None = None, expect: str = "published") -> l
         if not loc.startswith(origin + "/"):
             failures.append(f"/sitemap.xml: {loc} is not on {origin}")
             continue
-        failures.extend(check_page(base, loc, origin, titles))
+        failures.extend(check_page(base, loc, origin, titles, allow_ads))
     return failures
 
 
@@ -133,8 +142,11 @@ def main() -> int:
     parser.add_argument("--base", required=True, help="Site root to fetch from")
     parser.add_argument("--origin", help="Canonical site root the pages must name")
     parser.add_argument("--expect", choices=("published", "preview"), default="published")
+    parser.add_argument("--allow-ads", action="store_true",
+                        help="Accept the ad loader on pages that carry a labelled ad slot "
+                             "(only when display ads were enabled on purpose)")
     args = parser.parse_args()
-    failures = verify(args.base, args.origin, args.expect)
+    failures = verify(args.base, args.origin, args.expect, args.allow_ads)
     for failure in failures:
         print("FAIL " + failure)
     if not failures:

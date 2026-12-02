@@ -244,9 +244,9 @@ Gates `content.learner_resources`, `.companion_capture` (`add_resource_screen.da
 ## Public study-roadmap site {#public-site}
 
 <!-- map-ref path="tool/build_public_site.py" role="owner" -->
-- Static HTML built by `tool/build_public_site.py` from `public_site/content/pages.json`, hosted apart from the app (`firebase.public-site.json`). A page publishes only with `owner_approved`. Release and stand-down steps: `public_site/README.md`.
+- `tool/build_public_site.py` builds static HTML from `public_site/content/pages.json`; own host (`firebase.public-site.json`). Pages need `owner_approved`. Steps: `public_site/README.md`.
 <!-- map-ref path="tool/tests/test_public_site_build.py" role="test" -->
-- Tests: `tool/tests/test_public_site_build.py`, `tool/tests/test_verify_public_site.py` (`tool/verify_public_site.py` checks a served copy).
+- Tests: `tool/tests/test_public_site_build.py`, `test_verify_public_site.py` (served copy), `test_public_site_commercial.py` (sponsor, paid-link and ad slots in `tool/public_site_commercial.py`, off unless `--enable`).
 
 ## CI and test policy {#ci}
 
