@@ -334,7 +334,7 @@ return FullLesson(
     final assetLesson = await _assetLessonById(ref, lessonId);
     if (assetLesson != null) {
       log('✅ Loaded bundled asset lesson fallback: $lessonId', name: 'LessonProvider');
-      return _fullLessonFromAsset(assetLesson);
+      return fullLessonFromAsset(assetLesson);
     }
     rethrow;
   }
@@ -352,7 +352,8 @@ Future<Lesson?> _assetLessonById(Ref ref, String lessonId) async {
   return null;
 }
 
-FullLesson _fullLessonFromAsset(Lesson lesson) {
+/// A bundled lesson in the shape the study screens use.
+FullLesson fullLessonFromAsset(Lesson lesson) {
   var order = 0;
   final content = <LessonContent>[
     for (final term in lesson.terms)

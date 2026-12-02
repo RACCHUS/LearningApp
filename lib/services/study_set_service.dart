@@ -1,3 +1,4 @@
+import 'package:learning_pwa/models/lesson.dart';
 import 'package:learning_pwa/models/term.dart';
 import 'package:learning_pwa/models/concept.dart';
 import 'package:learning_pwa/models/question.dart';
@@ -19,10 +20,35 @@ class StudySet {
 }
 
 class StudySetService {
-  final SupabaseService _supabase = SupabaseService();
+  // Lazy: a set made only of bundled lessons needs no server.
+  late final SupabaseService _supabase = SupabaseService();
   final AppLogger _logger = AppLogger('StudySetService');
 
-  Future<StudySet> fetchStudySet(List<String> lessonIds) async {
+  /// Loads the content of [lessonIds]. Ids found in [bundledLessons] are read
+  /// from the app itself: they are not UUIDs, so the server would reject the
+  /// whole request.
+  Future<StudySet> fetchStudySet(
+    List<String> lessonIds, {
+    List<Lesson> bundledLessons = const [],
+  }) async {
+    final bundled =
+        bundledLessons.where((l) => lessonIds.contains(l.id)).toList();
+    if (bundled.isNotEmpty) {
+      final bundledIds = {for (final l in bundled) l.id};
+      final remote = await fetchStudySet(
+        lessonIds.where((id) => !bundledIds.contains(id)).toList(),
+      );
+      return StudySet(
+        lessonIds: lessonIds,
+        terms: [for (final l in bundled) ...l.terms, ...remote.terms],
+        concepts: [for (final l in bundled) ...l.concepts, ...remote.concepts],
+        questions: [
+          for (final l in bundled) ...l.questions,
+          ...remote.questions,
+        ],
+      );
+    }
+
     if (lessonIds.isEmpty) {
       return StudySet(
         lessonIds: const [],

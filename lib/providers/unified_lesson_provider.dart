@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/unified_lesson.dart';
 import 'package:learning_pwa/services/lesson/content_loading_service.dart';
 import 'package:learning_pwa/providers/available_lessons_provider.dart';
+import 'package:learning_pwa/providers/lesson_provider.dart';
 
 final contentLoadingServiceProvider = Provider<ContentLoadingService>((ref) {
   return ContentLoadingService();
@@ -26,6 +27,8 @@ final unifiedLessonProvider =
               name: 'UnifiedLessonProvider');
           final unified = UnifiedLesson(
             lesson: asset,
+            // Without this the reader shows only the lesson description.
+            legacyContent: fullLessonFromAsset(asset).lessonContent,
           );
           return unified;
         }
