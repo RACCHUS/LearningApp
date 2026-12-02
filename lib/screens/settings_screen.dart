@@ -14,6 +14,8 @@ import 'package:learning_pwa/providers/daily_goal_provider.dart';
 import 'package:learning_pwa/utils/constants.dart';
 import 'package:learning_pwa/utils/pwa_install_utils.dart';
 import 'package:learning_pwa/providers/scratchpad_provider.dart';
+import 'package:learning_pwa/providers/account_deletion_provider.dart';
+import 'package:learning_pwa/providers/auth_provider.dart';
 
 const String _dailyGoalKey = 'dailyGoalMinutes';
 
@@ -482,6 +484,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 onChanged: (value) =>
                     ref.read(scratchpadPreferenceProvider.notifier).set(value),
               ),
+
+            // Only someone with an account, guests included
+            // (account.self_service_deletion).
+            if (ref.watch(accountDeletionEnabledProvider) &&
+                ref.watch(authProvider) is AuthSuccess) ...[
+              const Divider(height: 32),
+              ListTile(
+                key: const Key('settings-delete-account'),
+                leading: Icon(
+                  Icons.delete_forever_outlined,
+                  color: Theme.of(context).colorScheme.error,
+                ),
+                title: const Text('Delete my account'),
+                subtitle: const Text(
+                  'See what is deleted and what is kept first',
+                ),
+                trailing: const Icon(Icons.arrow_forward_ios),
+                onTap: () => context.push('/settings/delete-account'),
+              ),
+            ],
           ],
         ),
       ),

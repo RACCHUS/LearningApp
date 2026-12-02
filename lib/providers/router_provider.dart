@@ -49,6 +49,8 @@ import 'package:learning_pwa/screens/assessment/assessment_screen.dart';
 import 'package:learning_pwa/screens/assessment/diagnostic_assessment_screen.dart';
 import 'package:learning_pwa/screens/settings/reset_center_screen.dart'
     deferred as reset_center;
+import 'package:learning_pwa/screens/settings/delete_account_screen.dart'
+    deferred as delete_account;
 import 'package:learning_pwa/screens/settings/product_analytics_privacy_screen.dart'
     deferred as product_analytics_privacy;
 import 'package:learning_pwa/screens/settings/motivation_settings_screen.dart';
@@ -571,6 +573,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           loader: product_analytics_privacy.loadLibrary,
           builder: () =>
               product_analytics_privacy.ProductAnalyticsPrivacyScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/settings/delete-account',
+        name: 'delete-account',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: delete_account.loadLibrary,
+          builder: () => delete_account.DeleteAccountScreen(),
         ),
       ),
       GoRoute(
