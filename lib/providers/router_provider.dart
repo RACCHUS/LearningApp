@@ -20,6 +20,8 @@ import 'package:learning_pwa/screens/governance/learner_signals_screen.dart'
     deferred as learner_signals;
 import 'package:learning_pwa/screens/governance/companion_outcome_screen.dart'
     deferred as companion_outcome;
+import 'package:learning_pwa/screens/governance/support_summary_screen.dart'
+    deferred as support_summary;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -670,6 +672,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => DeferredLoaderWidget(
           loader: companion_outcome.loadLibrary,
           builder: () => companion_outcome.CompanionOutcomeScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/admin/support',
+        name: 'support-summary',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: support_summary.loadLibrary,
+          builder: () => support_summary.SupportSummaryScreen(),
         ),
       ),
       GoRoute(

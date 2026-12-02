@@ -353,3 +353,10 @@ verify_jwt = false
 # front door (public.mcp_public_call) checks the switch again.
 [functions.mcp-public]
 verify_jwt = false
+
+# support-webhook records voluntary-support payments (MKT-103). The payment
+# provider cannot attach a Supabase key, so the platform JWT check is off: the
+# provider signature on the exact request bytes is the authentication. The
+# database refuses to record anything while `support.donations` is OFF.
+[functions.support-webhook]
+verify_jwt = false

@@ -96,6 +96,7 @@ GRANT SELECT ON staff_only TO authenticated;
 --   get_assessment_questions_for_taking  questions without the answer column
 --   get_learner_summary                  wrapper; the api function checks the caller
 --   get_site_feature_snapshot            feature switches, needed before sign-in
+--   get_support_link                     the payment page address, only while support.donations is on
 --   lesson_replacement                   id of a public lesson
 --   list_published_contributions         published only
 --   quarantined_check_items              content ids only
@@ -112,8 +113,8 @@ SELECT is(
         || '|target_version_content_readable\(|\mis_target_visible\(|\mis_target_version_visible\('
         || '|\mis_lesson_visible\(')),
   ARRAY['exm03_has_protected_binding', 'get_assessment_questions_for_taking',
-        'get_learner_summary', 'get_site_feature_snapshot', 'lesson_replacement',
-        'list_published_contributions', 'quarantined_check_items',
+        'get_learner_summary', 'get_site_feature_snapshot', 'get_support_link',
+        'lesson_replacement', 'list_published_contributions', 'quarantined_check_items',
         'record_learner_progress', 'resolve_taxonomy_lineage']::text[],
   'every definer function signed-in users can call looks at the caller, except the reviewed list');
 
