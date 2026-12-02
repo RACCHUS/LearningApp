@@ -109,6 +109,14 @@ jobs:
           deno test supabase/functions/managed-ai-generate/gemini_test.ts
           deno check supabase/functions/managed-ai-generate/index.ts
 
+      # MKT-105: refused while mcp.remote is OFF, MCP 2026-07-28 and legacy
+      # handshake compatibility, field allowlist, size bounds, error redaction.
+      - name: Test the public read-only MCP endpoint (no network or secrets)
+        run: |
+          deno test --allow-read supabase/functions/mcp-public/protocol_test.ts
+          deno check supabase/functions/mcp-public/index.ts
+          deno check tool/mcp_public/local_compat_server.ts
+
       - name: Test web release post-processing (math fonts after first frame)
         run: python3 -m unittest discover -s tool/tests -p 'test_web_release_postprocess.py' -v
 

@@ -20,7 +20,7 @@ The plan text below is unchanged from v1.6. This table records what has been bui
 | MKT-102 editorial pipeline | Built: approval gate, source rules, wording and length lint, "who checked this" label | Nothing |
 | MKT-103 voluntary support | Not started. `support.donations` is OFF | A payment account in the owner's name and a decision on who legally receives the money (§16 items 1 and 6). Card fees come out of each contribution; there is no monthly fee |
 | MKT-104 private conversion model | Not started. Belongs with the analytics plan, which is in progress | Nothing |
-| MKT-105 public read-only MCP | Not started | Nothing (fits the free tier) |
+| MKT-105 public read-only MCP | **Built 2026-12-02, switched OFF, not deployed.** Three catalog lookups for an outside AI assistant (search, outline, sources), published and source-backed only; refused while `mcp.remote` is OFF; rate limits and a usage meter; Claude Code connects (`docs/implementation/MKT_105_PUBLIC_MCP_PILOT.md`) | To go live: a yes for the guarded database deploy, the function deploy and switching `mcp.remote` on. No money |
 | MKT-201, 202 sponsor cards, affiliate links | Not started; keys OFF | To build: nothing. To switch on: sponsor and affiliate agreements, disclosure policy |
 | MKT-203 outreach toolkits | Not started | Nothing |
 | MKT-204 business dashboard | Not started | Nothing to build; it only has data once MKT-103 is live |

@@ -2,6 +2,8 @@
 
 A high-performance, zero-overhead Model Context Protocol (MCP) server written in pure Dart. Exposes LearningApp's curriculum blueprints, evidence engine, FSRS learner models, item analytics, and pedagogical validation gates to any AI assistant (Claude Desktop, Cursor, Antigravity, VS Code, ChatGPT).
 
+> **Developer tool only.** This stdio server runs on a developer's machine and may hold privileged credentials. It is not the public endpoint. The hosted, read-only pilot is a separate Edge Function with three tools and its own gate: see `docs/implementation/MKT_105_PUBLIC_MCP_PILOT.md`.
+
 ---
 
 ## 🚀 Quick Start
