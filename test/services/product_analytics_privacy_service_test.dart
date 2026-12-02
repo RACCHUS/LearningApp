@@ -7,12 +7,14 @@ void main() {
   String user = 'synthetic-user';
   var consent = false;
   var pageCalls = 0;
+  Object? sentVersion;
 
   ProductAnalyticsPrivacyService fake({
     bool eligible = true,
     bool collectionActive = false,
     bool policyReady = false,
     bool guest = false,
+    String? policyVersion = productAnalyticsNoticeVersion,
   }) => ProductAnalyticsPrivacyService(
         currentUserId: () => user,
         rpc: (name,params) async {
@@ -24,11 +26,13 @@ void main() {
               'is_anonymous': guest,
               'collection_active': collectionActive,
               'policy_ready': policyReady,
+              'policy_version': policyVersion,
               'changed_at': null,
             };
           }
           if (name == 'set_product_analytics_consent') {
             consent = params?['p_consent'] == true;
+            sentVersion = params?['p_policy_version'];
             return {'consented': consent};
           }
           if (name == 'export_my_product_events_page') {
@@ -90,7 +94,24 @@ void main() {
     final service = fake(collectionActive:true,policyReady:true);
     expect((await service.chooseConsent(true)).consented, isTrue);
     expect((await service.status()).canCollect, isTrue);
+    expect(sentVersion, productAnalyticsNoticeVersion);
     expect((await service.chooseConsent(false)).consented, isFalse);
+    expect(sentVersion, isNull);
+  });
+
+  test('a notice this build does not show cannot be agreed to or used',
+      () async {
+    for (final version in <String?>[null, 'basic-2026-11-26', 'later']) {
+      consent = true;
+      final service = fake(
+          collectionActive: true, policyReady: true, policyVersion: version);
+      final status = await service.status();
+      expect(status.canOptIn, isFalse, reason: '$version');
+      expect(status.canCollect, isFalse, reason: '$version');
+      await expectLater(service.chooseConsent(true), throwsStateError);
+      // Withdrawing still works.
+      expect((await service.chooseConsent(false)).consented, isFalse);
+    }
   });
 
   test('withdrawal works even before policy approval', () async {

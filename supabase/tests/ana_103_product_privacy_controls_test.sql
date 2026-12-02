@@ -67,7 +67,8 @@ SELECT is(public.get_my_product_analytics_privacy_status()->>'consented','false'
   'Eligibility alone does not imply consent');
 SELECT is(public.get_my_product_analytics_privacy_status()->>'collection_active','true',
   'Synthetic test release is explicitly enabled; production default is off');
-SELECT is((SELECT public.set_product_analytics_consent(true)->>'consented'),
+SELECT is((SELECT public.set_product_analytics_consent(true,
+  'pgtap-ana103-v1')->>'consented'),
   'true','Explicit opt-in persists on the server');
 SELECT is(public.get_my_product_analytics_privacy_status()->>'consented','true',
   'Status reflects server-stored consent');

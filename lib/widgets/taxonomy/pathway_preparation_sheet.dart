@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../models/license_pathway_readiness.dart';
 import '../../providers/pathway_readiness_provider.dart';
 import '../../providers/verified_destinations_provider.dart';
 import '../../theme/design_tokens.dart';
+import '../analytics/official_link.dart';
 import '../targets/create_target_dialog.dart';
 
 /// Modal bottom sheet allowing learners to interactively explore licensing pathways,
@@ -536,20 +535,12 @@ class _PathwayPreparationSheetState
     }
   }
 
-  Future<void> _openUrl(BuildContext context, Uri uri) async {
-    try {
-      if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-        throw StateError('Cannot launch URL');
-      }
-    } catch (_) {
-      await Clipboard.setData(ClipboardData(text: uri.toString()));
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Could not open external browser; link copied to clipboard.'),
-          ),
-        );
-      }
-    }
-  }
+  Future<void> _openUrl(BuildContext context, Uri uri) => openOfficialLink(
+        context,
+        uri,
+        kind: OfficialLinkKind.regulator,
+        catalogId: widget.destination.catalogId,
+        copiedMessage:
+            'Could not open external browser; link copied to clipboard.',
+      );
 }

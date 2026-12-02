@@ -34,10 +34,12 @@ void main() {
 
   final allowed = ProductAnalyticsPrivacyStatus(
     eligible: true, consented: true, isAnonymous: false,
-    policyReady: true, collectionActive: true, changedAt: anchor);
+    policyReady: true, policyVersion: productAnalyticsNoticeVersion,
+    collectionActive: true, changedAt: anchor);
   const blocked = ProductAnalyticsPrivacyStatus(
     eligible: true, consented: false, isAnonymous: false,
-    policyReady: true, collectionActive: true);
+    policyReady: true, policyVersion: productAnalyticsNoticeVersion,
+    collectionActive: true);
 
   late String user;
   late DateTime now;
@@ -120,7 +122,8 @@ void main() {
     // already opted back in. A changed consent timestamp still invalidates it.
     privacy = ProductAnalyticsPrivacyStatus(
       eligible: true, consented: true, isAnonymous: false,
-      policyReady: true, collectionActive: true,
+      policyReady: true, policyVersion: productAnalyticsNoticeVersion,
+    collectionActive: true,
       changedAt: anchor.add(const Duration(seconds: 1)),
     );
     final result = await queue.flush();
@@ -154,7 +157,8 @@ void main() {
       () async {
     privacy = const ProductAnalyticsPrivacyStatus(
       eligible: true, consented: true, isAnonymous: false,
-      policyReady: true, collectionActive: true,
+      policyReady: true, policyVersion: productAnalyticsNoticeVersion,
+    collectionActive: true,
     );
     await expectLater(create().enqueue(event(14)), throwsStateError);
   });

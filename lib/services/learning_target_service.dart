@@ -10,8 +10,19 @@ import '../utils/uuid_validator.dart';
 class LearningTargetService {
   final SupabaseClient? _supabaseClient;
 
-  LearningTargetService({SupabaseClient? supabase})
-      : _supabaseClient = supabase;
+  /// Told when a list or search fails. Those return an empty list, so without
+  /// this a failure looks the same as "nothing found". [search] is the text
+  /// searched for, or null when the list was not filtered.
+  final void Function(Object error, {String? search})? onListFailed;
+
+  /// Told when one goal fails to load, because [getTarget] then returns null.
+  final void Function(Object error)? onTargetFailed;
+
+  LearningTargetService({
+    SupabaseClient? supabase,
+    this.onListFailed,
+    this.onTargetFailed,
+  }) : _supabaseClient = supabase;
 
   SupabaseClient get _supabase => _supabaseClient ?? Supabase.instance.client;
 
@@ -57,6 +68,7 @@ class LearningTargetService {
       return (response as List).map((json) => LearningTarget.fromJson(json)).toList();
     } catch (e) {
       debugPrint('❌ Error fetching learning targets: $e');
+      onListFailed?.call(e, search: search);
       return [];
     }
   }
@@ -138,6 +150,7 @@ class LearningTargetService {
       return null;
     } catch (e) {
       debugPrint('❌ Error fetching learning target $idOrSlug: $e');
+      onTargetFailed?.call(e);
       return null;
     }
   }
@@ -260,6 +273,7 @@ class LearningTargetService {
       return (res as List).map((json) => KnowledgeConcept.fromJson(json)).toList();
     } catch (e) {
       debugPrint('❌ Error searching concepts: $e');
+      onListFailed?.call(e, search: query);
       return [];
     }
   }

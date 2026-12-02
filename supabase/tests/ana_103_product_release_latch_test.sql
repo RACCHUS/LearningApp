@@ -12,8 +12,8 @@ VALUES ('a1032000-0000-4000-8000-000000000001',
 ON CONFLICT(id) DO NOTHING;
 
 SELECT is((SELECT approved_policy_version FROM analytics.product_release_gate
- WHERE id=1),'basic-2026-11-26',
- 'The notice with the outside-study sentence (20261126050000) is the approved version');
+ WHERE id=1),'basic-2026-12-02',
+ 'The notice with searches, links and failures (20261203080000) is the approved version');
 SELECT is((SELECT collection_enabled FROM analytics.product_release_gate
  WHERE id=1),true,
  'Approving the new notice leaves the owner-approved release (20261119040000) on');
@@ -47,7 +47,8 @@ SELECT set_config('request.jwt.claim.sub',
  'a1032000-0000-4000-8000-000000000001',true);
 SELECT is(public.get_my_product_analytics_privacy_status()->>'policy_ready',
  'true','Explicitly approved fixture is reported as policy ready');
-SELECT is((SELECT public.set_product_analytics_consent(true)->>'consented'),
+SELECT is((SELECT public.set_product_analytics_consent(true,
+ 'synthetic-pgtap-v1')->>'consented'),
  'true','An approved policy permits affirmative opt-in');
 SELECT is((SELECT public.record_product_events(ARRAY[
  jsonb_build_object('event_id','a1032000-0000-4000-8000-000000000101',

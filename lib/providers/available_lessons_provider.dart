@@ -10,6 +10,7 @@ import 'package:learning_pwa/models/lesson.dart';
 import 'package:learning_pwa/models/question.dart';
 import 'package:learning_pwa/models/term.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/services/hive_service.dart';
 import 'package:learning_pwa/services/lesson/lesson_catalog_service.dart';
 
@@ -69,6 +70,7 @@ final availableLessonsCatalogProvider =
     remote = await ref.watch(remoteCatalogLessonsProvider.future);
   } catch (e) {
     remoteError = e.toString();
+    ref.read(featureFailureReporterProvider).libraryReadFailed(e);
     debugPrint('⚠️ Remote lesson catalog unavailable: $e');
   }
 

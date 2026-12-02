@@ -30,6 +30,9 @@ class VerifiedDestination {
     required this.verifiedAt,
   });
 
+  /// Stable id of this catalog entry, as the analytics server checks it.
+  String get catalogId => '$sourceNamespace:$sourceKey';
+
   factory VerifiedDestination.fromJson(Map<String, dynamic> value) {
     final uri = Uri.parse(value['official_url'] as String);
     if (uri.scheme != 'https' || !uri.hasAuthority) {

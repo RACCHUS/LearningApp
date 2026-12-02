@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/governance/site_feature_keys.dart';
 import 'package:learning_pwa/providers/site_feature_provider.dart';
+import 'package:learning_pwa/services/analytics/feature_failures.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_privacy_service.dart';
 import 'package:learning_pwa/services/analytics/product_event.dart';
 import 'package:learning_pwa/services/analytics/product_event_outbox.dart';
@@ -38,7 +39,12 @@ final productTelemetryProvider = Provider<ProductTelemetry>((ref) {
   }
 
   final telemetry = ProductTelemetry(
-    enabled: () => ref.read(productAnalyticsEnabledProvider),
+    enabled: () async {
+      if (SiteFeatureRuntime.snapshotEnabled) {
+        await ref.read(siteFeatureSnapshotProvider.future);
+      }
+      return ref.read(productAnalyticsEnabledProvider);
+    },
     currentUserId: () => client()?.auth.currentUser?.id,
     isGuest: () => client()?.auth.currentUser?.isAnonymous != false,
     fetchPrivacy: () =>
@@ -56,6 +62,12 @@ final productTelemetryProvider = Provider<ProductTelemetry>((ref) {
   ref.onDispose(telemetry.dispose);
   return telemetry;
 });
+
+/// Records what failed to load, as a fixed category. See
+/// [FeatureFailureReporter].
+final featureFailureReporterProvider = Provider<FeatureFailureReporter>(
+  (ref) => FeatureFailureReporter(ref.watch(productTelemetryProvider).track),
+);
 
 /// Records `surface_viewed` when the main destination changes, and the app
 /// session start once. Purely observational: renders [child] unchanged, and

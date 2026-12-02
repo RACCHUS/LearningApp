@@ -2,14 +2,28 @@ import 'dart:convert';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Trusted server state, never a browser authorization claim. The current
-/// server intentionally reports collection_active=false pending policy review.
+/// Version of the notice this build shows (the opt-in dialog, the Learn card
+/// and the Product analytics privacy screen). Change it together with that
+/// text and with `analytics.product_release_gate.approved_policy_version`.
+/// When the two differ, the app neither offers the opt-in nor records.
+const String productAnalyticsNoticeVersion = 'basic-2026-12-02';
+
+/// Part of that notice, in the owner's approved words (2026-12-02).
+const String searchesLinksAndFailuresNotice =
+    'We also record whether a search found anything, which official links you '
+    'open, the type of goal you choose and when something fails. We never '
+    'record the words you search for.';
+
+/// Trusted server state, never a browser authorization claim.
 class ProductAnalyticsPrivacyStatus {
   final bool eligible;
   final bool consented;
   final bool isAnonymous;
   final bool collectionActive;
   final bool policyReady;
+
+  /// The notice the server has approved, or null when it names none.
+  final String? policyVersion;
   final DateTime? changedAt;
 
   const ProductAnalyticsPrivacyStatus({
@@ -18,15 +32,18 @@ class ProductAnalyticsPrivacyStatus {
     required this.isAnonymous,
     required this.collectionActive,
     required this.policyReady,
+    this.policyVersion,
     this.changedAt,
   });
 
-  bool get canCollect =>
-      eligible && consented && !isAnonymous && policyReady &&
-      collectionActive;
+  /// True when the notice shown by this build is the approved one.
+  bool get noticeMatches => policyVersion == productAnalyticsNoticeVersion;
+
+  bool get canCollect => canOptIn && consented;
 
   bool get canOptIn =>
-      eligible && !isAnonymous && policyReady && collectionActive;
+      eligible && !isAnonymous && policyReady && collectionActive &&
+      noticeMatches;
 
   factory ProductAnalyticsPrivacyStatus.fromJson(Map<String, dynamic> json) {
     if (json['schema_version'] != 1 ||
@@ -51,6 +68,7 @@ class ProductAnalyticsPrivacyStatus {
       // The server does not yet signal approved disclosures. An absent value
       // is FALSE, never permission to begin telemetry or solicit opt-in.
       policyReady: json['policy_ready'] == true,
+      policyVersion: json['policy_version'] as String?,
       changedAt: parsed?.toUtc(),
     );
   }
@@ -101,8 +119,8 @@ class ProductAnalyticsPrivacyService {
       Map<String, dynamic>.from(result));
   }
 
-  /// Consent is not yet enrollable: policyReady & collectionActive will stay
-  /// false until an independently reviewed activation. Withdrawal stays usable.
+  /// Opting in tells the server which notice was shown; the server refuses any
+  /// but the approved one. Withdrawal needs no version and always works.
   Future<ProductAnalyticsPrivacyStatus> chooseConsent(bool consent) async {
     final user = _requireUser();
     if (consent) {
@@ -113,7 +131,10 @@ class ProductAnalyticsPrivacyService {
     }
     _sameUser(user);
     final raw = await _rpc('set_product_analytics_consent',
-      {'p_consent': consent});
+      {
+        'p_consent': consent,
+        if (consent) 'p_policy_version': productAnalyticsNoticeVersion,
+      });
     _sameUser(user);
     if (raw is! Map || raw['consented'] != consent) {
       throw StateError('Privacy consent choice was not acknowledged.');
