@@ -1,6 +1,6 @@
 # ANA-007 — Who analytics may include, and what deleting an account erases
 
-**Status:** Operating policy for LearningApp, written 2026-12-02 by the AI that builds the app, under the owner's standing delegation. It is not legal advice and has had no legal review. The [privacy policy](../legal/PRIVACY_POLICY.md) is still a draft. Migrations: `20261202040000` (erasure), `20261203020000` (self-service). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-007.
+**Status:** Operating policy for LearningApp, written 2026-12-02 by the AI that builds the app, under the owner's standing delegation. It is not legal advice and has had no legal review. The [privacy policy](../legal/PRIVACY_POLICY.md) is still a draft. Migrations: `20261202040000` (erasure), `20261203020000` (self-service), `20261203045000` (switched on). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-007.
 
 ## Who optional analytics may include
 
@@ -94,7 +94,7 @@ Before this migration, three things were wrong:
 
 ### Deleting your own account (Settings)
 
-**State: built, switched off.** The server function `delete_my_account` (migration `20261203020000`) and the Settings screen are behind `account.self_service_deletion`, default OFF. While it is off the server refuses and Settings shows nothing. Turning it on needs a reviewed activation migration, deployed through the guarded path.
+**State: on**, by owner decision on 2026-12-02 (migration `20261203045000`). The server function `delete_my_account` (migration `20261203020000`) and the Settings screen are behind `account.self_service_deletion`. An administrator can turn it off in `/admin/features`. While it is off the server refuses and Settings shows nothing.
 
 How it works:
 
@@ -121,7 +121,7 @@ Decisions:
 
 ### Deleting an account for someone (operator)
 
-Use this while the switch is off, for an account with Excel files, or when someone cannot sign in:
+Use this for an account with Excel files, when someone cannot sign in, or if the switch is off:
 
 1. Confirm that the request comes from the account's own email address.
 2. If the person used the Excel practice feature, delete their files in the `learningapp-excel-private` storage bucket first. The database refuses the deletion until they are gone, so that no file is orphaned.
