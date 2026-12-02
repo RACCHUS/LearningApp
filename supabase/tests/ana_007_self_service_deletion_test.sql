@@ -73,11 +73,11 @@ SELECT is((SELECT array_agg(pg_get_function_identity_arguments(p.oid)) FROM pg_p
   ARRAY['p_confirmation text'], 'No variant takes a user id');
 SELECT is((SELECT count(*) FROM private.site_feature_change_audit
             WHERE feature_key = 'account.self_service_deletion'
-              AND NOT prior_enabled AND next_enabled AND reason LIKE '%20261203040000%'),
+              AND NOT prior_enabled AND next_enabled AND reason LIKE '%20261203045000%'),
   1::bigint, 'Switching it on left one audit row');
 
 -- Switched off: refuses, whatever is sent ------------------------------------
--- It was seeded off and later activated (20261203040000), so the test turns it
+-- It was seeded off and later activated (20261203045000), so the test turns it
 -- off itself to prove the refusal.
 UPDATE private.site_feature_controls SET enabled = false
  WHERE feature_key = 'account.self_service_deletion';

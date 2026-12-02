@@ -31,6 +31,6 @@ INSERT INTO private.site_feature_change_audit
    next_maturity, previous_revision, new_revision, reason)
 SELECT b.feature_key, NULL, b.enabled, true, b.maturity, b.maturity,
        b.revision, b.revision + 1,
-       'Owner-approved activation 2026-12-02 after local verification as guest and registered account (migration 20261203040000)'
+       'Owner-approved activation 2026-12-02 after local verification as guest and registered account (migration 20261203045000)'
 FROM before b
 JOIN changed USING (feature_key);
