@@ -354,6 +354,13 @@ verify_jwt = false
 [functions.mcp-public]
 verify_jwt = false
 
+# support-webhook records voluntary-support payments (MKT-103). The payment
+# provider cannot attach a Supabase key, so the platform JWT check is off: the
+# provider signature on the exact request bytes is the authentication. The
+# database refuses to record anything while `support.donations` is OFF.
+[functions.support-webhook]
+verify_jwt = false
+
 # mcp-personal is the signed-in read-only MCP pilot (MKT-205). The platform
 # JWT check is off because it would answer 401 without the WWW-Authenticate
 # challenge an AI host needs to start sign-in. The function verifies the

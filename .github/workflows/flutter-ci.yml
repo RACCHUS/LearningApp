@@ -117,6 +117,13 @@ jobs:
           deno check supabase/functions/mcp-public/index.ts
           deno check tool/mcp_public/local_compat_server.ts
 
+      # MKT-103: signature check, replay, ignored event types, nothing
+      # personal kept or logged, refused while support.donations is OFF.
+      - name: Test the voluntary-support webhook (no network or secrets)
+        run: |
+          deno test supabase/functions/support-webhook/webhook_test.ts
+          deno check supabase/functions/support-webhook/index.ts
+
       # MKT-205: 401 before any database call, refused while any of the three
       # switches is OFF, token checks, no argument can name a person, field
       # allowlist, error redaction, both protocol eras.
