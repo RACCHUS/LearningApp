@@ -116,10 +116,10 @@ Two Budget rubrics that differ **on purpose**: do not make them identical. Neith
 - Policy: `AGENTS.md` FLAG-010/016 (BYOK hard-off latch; TEL Fast stays Experimental).
 <!-- map-ref path="lib/models/governance/site_feature_keys.dart" role="owner" -->
 - Keys: `lib/models/governance/site_feature_keys.dart`; client check `isSiteFeatureEnabled` in `lib/providers/site_feature_provider.dart`.
-- **Server gate is SQL**: each gated RPC calls `if not private.site_feature_enabled('<key>')`. Grep `site_feature_enabled('<key>')` in `supabase/migrations/` for a feature's enforcement points (e.g. `20261113020000_content_refresh_proposals.sql` lines 135, 192). The helper itself is defined in `20261110220000_marketing_feature_control_foundation.sql`. `lib/services/governance/site_feature_service.dart` only fetches snapshots.
+- **Server gate is SQL**: each gated RPC calls `if not private.site_feature_enabled('<key>')`. Grep `site_feature_enabled('<key>')` in `supabase/migrations/` for a feature's enforcement points. Helper: `20261110220000_marketing_feature_control_foundation.sql`. `lib/services/governance/site_feature_service.dart` only fetches snapshots.
 <!-- map-ref path="supabase/functions/mcp-public/protocol.ts" role="owner" -->
 - Public MCP (`mcp.remote`, OFF): only way in is `mcp_public_call` (migration `20261203010000`); output allowlist `tools.ts`; pgTAP `catalog_public_mcp_pilot_test.sql`; `docs/implementation/MKT_105_PUBLIC_MCP_PILOT.md`.
-- Voluntary support (`support.donations`, OFF): `docs/implementation/MKT_103_VOLUNTARY_SUPPORT.md`.
+- Off: support `docs/implementation/MKT_103_VOLUNTARY_SUPPORT.md`; ad spend `MKT_302_PAID_ACQUISITION.md`. Emergency OFF, drill: `docs/deployment/FEATURE_SWITCH_RUNBOOK.md`.
 <!-- map-ref path="tool/tests/test_verify_feature_registry.py" role="test" -->
 - Tests: `tool/tests/test_verify_feature_registry.py` (`python3 tool/verify_feature_registry.py`); the per-feature refused-while-OFF pgTAP is in `supabase/tests/<feature>_test.sql` (e.g. `content_refresh_proposals_test.sql`).
 
@@ -247,7 +247,7 @@ Gates `content.learner_resources`, `.companion_capture` (`add_resource_screen.da
 <!-- map-ref path="tool/build_public_site.py" role="owner" -->
 - `tool/build_public_site.py` builds static HTML from `public_site/content/pages.json`; own host (`firebase.public-site.json`). Pages need `owner_approved`. Steps: `public_site/README.md`.
 <!-- map-ref path="tool/tests/test_public_site_build.py" role="test" -->
-- Tests: `tool/tests/test_public_site_build.py`, `test_verify_public_site.py`, `test_public_site_commercial.py` (paid slots, off).
+- Tests: `tool/tests/test_public_site_build.py`, `test_verify_public_site.py`, `test_public_site_commercial.py`, `test_paid_acquisition_plan.py`.
 
 ## CI and test policy {#ci}
 
