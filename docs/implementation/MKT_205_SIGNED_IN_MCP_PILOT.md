@@ -129,7 +129,7 @@ Three things differ from what the specification assumes, all because of how Supa
 
 A token Supabase issues to an outside client is an ordinary signed-in token for that learner, with one extra claim, `client_id`. Supabase has no custom scopes and says scopes do not limit API access. Without a rule, any client a learner approves could call the whole API as that learner: read and write their study data, and call every function a signed-in user can (150 or so; see `docs/analytics/ANA_010_SECURITY_AND_SCHEDULER.md`). "Read-only, three tools" would be true of this endpoint and false of the token.
 
-Migration `20261203070000` adds the rule. It is built and tested, **not deployed**, and changes no switch. A token counts as an outside client's when its `client_id` claim is present and is not null or empty. Every other token (app sessions, guests, the anonymous key, the service key) is untouched.
+Migration `20261203070000` adds the rule. It is built and tested, **not deployed**, and changes no switch. A token counts as an outside client's when its `client_id` claim is present and is not null or empty. Every other token (app sessions, guests, the anonymous key, the service key) is untouched. The rule has no switch of its own: it applies whether the pilot is on or off, so a token is never less confined than the pilot is live.
 
 | Where the token could be used | What refuses it | Tested with |
 |---|---|---|
@@ -305,7 +305,7 @@ It prints a test token for a synthetic learner, valid for that run only, and ser
 | Refused while OFF for every method of both eras; each switch alone keeps it off; zero database calls when OFF | same |
 | The person's token is the only identity sent; no tool has an argument that could name a person; fields outside the allowlist never leave; errors and logs leak nothing; no privileged key | same |
 
-| The guard is installed and every API role can run it; an outside client's token is refused on table reads and writes, other functions, GraphQL and the schema root, and passes only on the front door; app sessions, guests, the anonymous key and the service key pass everywhere; the front door refuses a call the guard did not see; storage and realtime policies refuse the token; nothing is published to realtime without the policy; no switch changed | `supabase/tests/mcp_outside_client_confinement_test.sql` (48 checks) |
+| The guard is installed and every API role can run it; an outside client's token is refused on table reads and writes, other functions, GraphQL and the schema root, and passes only on the front door; app sessions, guests, the anonymous key and the service key pass everywhere; the front door refuses a call the guard did not see; storage and realtime policies refuse the token; nothing is published to realtime without the policy; no switch changed | `supabase/tests/mcp_outside_client_confinement_test.sql` (49 checks) |
 | Free AI generation recognises an outside client's token and no other | `supabase/functions/managed-ai-generate/outside_client_test.ts` (5 tests) |
 
 All run in CI (`verify-database` runs the pgTAP files; `verify` runs the Deno tests).

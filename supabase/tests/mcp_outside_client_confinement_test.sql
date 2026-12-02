@@ -12,7 +12,7 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(48);
+SELECT plan(49);
 
 -- Helpers ---------------------------------------------------------------------
 -- One Data API request: PostgREST switches to the role, sets these settings
@@ -77,6 +77,10 @@ SELECT is((SELECT count(*)::int FROM pg_class c WHERE c.relnamespace = 'api_guar
         + (SELECT count(*)::int FROM pg_proc p WHERE p.pronamespace = 'api_guard'::regnamespace
               AND p.proname NOT IN ('pre_request', 'outside_client_token')), 0,
   'The guard schema holds the two functions and nothing else');
+-- The guard lets one path through. Another function of the same name, in
+-- any schema the API serves, would be reachable by an outside client too.
+SELECT is((SELECT string_agg(p.oid::regprocedure::text, ' ') FROM pg_proc p WHERE p.proname = 'mcp_personal_call'),
+  'mcp_personal_call(text,jsonb)', 'Exactly one function has the front door''s name');
 SELECT is((SELECT string_agg(feature_key || '=' || (enabled OR release_ready), ' ' ORDER BY feature_key)
              FROM private.site_feature_controls
             WHERE feature_key IN ('ai.external_mcp', 'mcp.remote', 'mcp.personal_read')),
