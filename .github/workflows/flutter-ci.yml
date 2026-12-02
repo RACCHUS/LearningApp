@@ -137,6 +137,13 @@ jobs:
           test -f build/public-seo-ci/sitemap.xml
           test -f build/public-seo-ci/how-it-works/index.html
 
+      # MKT-302: the paid-search plan stays empty with a zero budget unless the
+      # owner's dated approval is in the file. Offline; no advertiser contact.
+      - name: Check the paid-search plan (zero budget, paused, keyword-only)
+        run: |
+          python3 -m unittest discover -s tool/tests -p 'test_paid_acquisition_plan.py' -v
+          python3 tool/paid_acquisition_plan.py check
+
       - name: Test guarded database connection routing and redaction
         run: dart tool/tests/guarded_connection_test.dart
 
@@ -822,6 +829,17 @@ jobs:
           set -o pipefail
           supabase test db | tee build/pgtap/post-ingestion.log
           supabase db lint --fail-on warning
+
+      # FLAG-008: the switch-off and switch-on steps in
+      # docs/deployment/FEATURE_SWITCH_RUNBOOK.md, run through the same
+      # functions the panel and the server gates use. One transaction, rolled
+      # back; nothing is left in the database.
+      - name: Run the feature-switch drill (rolled back)
+        run: |
+          set -o pipefail
+          docker exec -i supabase_db_LearningApp psql -U postgres -d postgres -At \
+            < tool/drills/feature_switch_drill.sql | tee build/feature-switch-drill.txt
+          grep -qx 'DRILL PASS: 12 of 12 checks' build/feature-switch-drill.txt
 
       - name: Check every migration scenario ran the identical pgTAP suite
         run: |
