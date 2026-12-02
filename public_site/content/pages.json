@@ -375,7 +375,7 @@
       "slug": "for-educators",
       "nav_label": "For educators",
       "type": "guide",
-      "status": "draft",
+      "status": "published",
       "title": "LearningApp for educators, advisors and librarians",
       "description": "How advisors, adult educators and librarians can use LearningApp's free CLEP study roadmaps: what they cover, what to check and how to share them.",
       "heading": "For educators, advisors and librarians",
@@ -413,7 +413,8 @@
         }
       ],
       "review": {
-        "owner_approved": false,
+        "owner_approved": true,
+        "owner_approved_at": "2026-12-02",
         "reviewer_kind": "ai",
         "reviewed_at": "2026-12-02",
         "sources": [
@@ -426,7 +427,7 @@
       "slug": "press",
       "nav_label": "Fact sheet",
       "type": "about",
-      "status": "draft",
+      "status": "published",
       "title": "LearningApp fact sheet for press and partners",
       "description": "Short, accurate facts for anyone writing about LearningApp or linking to it: what it is, what is free, who builds it and what it does not claim.",
       "heading": "Fact sheet for press and partners",
@@ -467,7 +468,8 @@
         }
       ],
       "review": {
-        "owner_approved": false,
+        "owner_approved": true,
+        "owner_approved_at": "2026-12-02",
         "reviewer_kind": "ai",
         "reviewed_at": "2026-12-02",
         "sources": [
@@ -480,7 +482,7 @@
       "slug": "paid-placement-policy",
       "nav_label": "Sponsor and ad policy",
       "type": "standards",
-      "status": "draft",
+      "status": "published",
       "title": "LearningApp policy on sponsors, paid links and advertising",
       "description": "LearningApp's rules for sponsors, paid links and ads: where they may never appear, how they are labeled, and what money cannot change.",
       "heading": "Sponsors, paid links and advertising",
@@ -526,7 +528,8 @@
         }
       ],
       "review": {
-        "owner_approved": false,
+        "owner_approved": true,
+        "owner_approved_at": "2026-12-02",
         "reviewer_kind": "ai",
         "reviewed_at": "2026-12-02",
         "sources": [
