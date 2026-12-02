@@ -1,6 +1,6 @@
 # ANA-010 — Database security and scheduler prerequisites
 
-**Status:** Migration `20261202010000` deployed 2026-12-02. Migration `20261202020000` closes a draft-visibility leak found while re-checking the audit; see [the correction](#correction-draft-visibility-leak). Two settings remain for the owner in the Supabase dashboard; see [Owner actions](#owner-actions). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-010.
+**Status:** Migration `20261202010000` deployed 2026-12-02. Migration `20261202020000` closes a draft-visibility leak found while re-checking the audit; see [the correction](#correction-draft-visibility-leak). Migration `20261202030000` closes the smaller gaps found by [reading all 149 functions signed-in users can call](#the-149-definer-functions-signed-in-users-can-call). Two settings remain for the owner in the Supabase dashboard; see [Owner actions](#owner-actions). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-010.
 
 The baseline is the Supabase security advisor run against production on 2026-12-02, plus read-only catalogue queries.
 
@@ -13,7 +13,7 @@ The baseline is the Supabase security advisor run against production on 2026-12-
 | GraphQL schema visible to `anon` / `authenticated` | 93 / 133 | Fixed: `pg_graphql` dropped (unused) | 0 / 0 |
 | Trigger functions executable by browser roles | 15 | Fixed: EXECUTE revoked | 0 |
 | SECURITY DEFINER callable by `anon` | 30 | 5 were triggers (fixed above); 3 now run with the caller's rights; 22 reviewed, see below | 22 |
-| SECURITY DEFINER callable by `authenticated` | 159 | 7 triggers and 3 lookups fixed. The rest is the app's RPC surface and was **not audited function by function** here; pgTAP coverage varies ([security matrix](../testing/DATABASE_SECURITY_MATRIX.md)) | 149 |
+| SECURITY DEFINER callable by `authenticated` | 159 | 7 triggers and 3 lookups fixed. The rest is the app's RPC surface: [every body was read](#the-149-definer-functions-signed-in-users-can-call), and 4 were tightened | 149 |
 | RLS on, no policy (INFO) | 31 | Intended: deny-all tables reached only through definer functions or `service_role` | 31 |
 | Anonymous sign-in policies | 121 | Intended: guests are a product feature. Admin paths need an admin role, which no anonymous account holds; analytics needs an eligible, non-anonymous account | 121 |
 | Postgres `17.4.1.064` has security patches | 1 | Owner action: upgrade plan below | — |
@@ -69,6 +69,34 @@ All bodies were read in production on 2026-12-02. None writes on behalf of a sig
 - **Public by nature:** `get_site_feature_snapshot` (feature flags before sign-in), `list_published_contributions` (published only, feature-gated), `resolve_taxonomy_lineage` (official classification history), `quarantined_check_items` (content ids of upheld disputes, no user data), `lesson_replacement` (returns only the id of a lesson marked public in a published version), `get_assessment_questions_for_taking` (question text and options of active assessments, not the answer column).
 - **Identity-checked:** `get_learner_summary` raises `42501` without a signed-in caller. `grade_assessment_items` and `grade_and_record_assessment_items` grade visible items from server keys, return the key only after an answer, and record only for a consenting signed-in caller.
 
+### The 149 definer functions signed-in users can call
+
+Guests are signed-in users to the database, so this list is also what a guest can call. All 149 bodies were read on 2026-12-02, along with the private helpers that decide who the caller is and whose rows change. Local and production definitions had the same hash, so reading one was reading the other.
+
+**Result:** no function lets one person read or change another person's data, and none gives a learner or guest staff powers.
+
+- **22** are also open to `anon` and are covered above.
+- **42** are for staff (admin or moderator). Each refuses a guest and a plain learner with `42501`; the test calls all 42 as both.
+- **85** act for the caller. Most read or write rows keyed to `auth.uid()`. Those that take a user id refuse any other id. Those that change a target version refuse anyone but its owner. The rest read shared content, or write to shared boards, where proposals and reports are rate-limited.
+
+Migration `20261202030000` closes five gaps:
+
+| Where | What was possible | Fix |
+|---|---|---|
+| `get_target_readiness_v2` | With the id of a hidden version, anyone signed in could read how many core concepts it has. It also returned concept names the caller had recorded evidence for | Checks `private.target_version_content_readable`, like the other readiness functions |
+| `reset_my_progress` | With its id, the title of a draft flagged `is_public` | Drafts count only for their owner |
+| `get_exam_reference_drill_practice` | Practice prompts of an exam taken down after its manifest was published | Same rule as the manifest's read policy |
+| `submit_moderation_report` | A report description of any length | At most 1,000 characters (the app's form allows 500) |
+| `check_attempt_client_dml` (trigger on `assessment_attempts`) | Inserting an attempt that starts in the future, so a timed result could still count as verified after the limit | A start later than now becomes now |
+
+**Exposure in production:** on 2026-12-02 production had one hidden version, no drafts flagged public, no drill prompts, no timed assessments, no attempts and no reports. Only the first gap could have shown anything, and it needed that version's id.
+
+Accepted as they are:
+
+- **Guests can vote** on community questions and the wanted board, and can propose or report. Limits are per account, and one person can open several guest accounts. Staff decide what is published; votes change only the counts shown and the order.
+- **`record_events` trusts the learner's own score** and has no batch limit. It writes only the caller's rows, which feed that learner's own estimates and, if they opted in, the item statistics staff review. Held-out checks are graded by the server.
+- **Some functions say whether an id exists** before refusing the caller. Ids are random UUIDs and the answer carries no content.
+
 ### Admin checks
 
 `private.is_admin()` is true only when `moderation_roles` holds `admin` for `auth.uid()`. `public.is_admin()` wraps it. Neither is executable by `anon`. It is used by 27 functions and 12 policies, and none of those functions is callable by `anon`. Only an admin can write `moderation_roles`: the INSERT, UPDATE and DELETE policies all require `private.is_admin()`. Production has one admin and no anonymous account holding any role.
@@ -97,7 +125,7 @@ Production runs `supabase-postgres-17.4.1.064`. The local stack already runs Pos
    - a record of the `cron.job` definition and the current advisor counts.
 2. **Upgrade:** Dashboard → Project Settings → Infrastructure → upgrade. The project is unavailable for a few minutes; the database is small.
 3. **After**, I run:
-   - the guarded deploy dry run (parity 197/197 or later);
+   - the guarded deploy dry run (parity 199/199 or later);
    - the advisor again;
    - a check that `cron.job` is still active and its runs succeed;
    - a web smoke test as a guest and signed in.
@@ -119,3 +147,13 @@ Dashboard → Authentication → Providers (Sign In) → Email → **Email OTP E
 Three mutations were each caught: a view set back to definer, a trigger function re-granted, and the educator filter loosened.
 
 `supabase/tests/ana_010_catalog_scope_visibility_test.sql` (36 assertions) calls every function in the correction table as a signed-out visitor, another learner and the owner. It checks that private drafts stay hidden, and that public content, retired public versions and the owner's own drafts still work. Six mutations were caught, including a check that always refuses.
+
+`supabase/tests/ana_010_signed_in_definer_audit_test.sql` (28 assertions) covers the signed-in audit:
+- a standing guard: any new definer function that signed-in users can call must look at the caller, or be added to a list of nine reviewed exceptions;
+- all 42 staff functions refused for a guest and for a learner;
+- functions that take a user id or a target version refused for anyone else;
+- the gaps above closed, with public content, retired public versions and the owner's own drafts still working.
+
+The drill function is checked in `exam_reference_drill_presentation_delivery_test.sql`. Eight mutations were caught, including a check that always refuses and a new function with no caller check.
+
+The guard only checks that a function mentions the caller, not that the check is right. A new function still needs its own test.

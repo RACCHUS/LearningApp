@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path=public,extensions;
-select plan(21);
+select plan(22);
 
 select has_table('public','exam_reference_drill_presentations',
   'Original approved practice presentations are stored privately');
@@ -211,6 +211,26 @@ select throws_ok($q$
  'b3000000-0000-4000-8000-000000000016',
  'project_management','2027-06-01')
 $q$,'42501',null,'Supabase anonymous auth guests cannot receive private drills');
+
+-- ANA-010: taking the exam down also takes its practice down.
+reset role;
+do $jwt$ begin
+ perform set_config('request.jwt.claim.sub','',true);
+ perform set_config('request.jwt.claims','',true);
+end $jwt$;
+update public.learning_targets set is_public=false
+ where id='b3000000-0000-4000-8000-000000000011';
+set local role authenticated;
+do $jwt$ begin
+ perform set_config('request.jwt.claim.sub',
+ 'b3000000-0000-4000-8000-000000000001',true);
+ perform set_config('request.jwt.claims','{"is_anonymous":false}',true);
+end $jwt$;
+select is(
+ public.get_exam_reference_drill_practice(
+ 'b3000000-0000-4000-8000-000000000016',
+ 'project_management','2027-06-01'), null::jsonb,
+ 'Practice of an exam that is no longer public is not delivered');
 
 reset role;
 select * from finish();

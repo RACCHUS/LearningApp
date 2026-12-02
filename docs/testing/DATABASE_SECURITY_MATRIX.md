@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 124 test files, 2578 planned assertions, plus 4 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 125 test files, 2607 planned assertions, plus 4 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -20,14 +20,14 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 |---|---|---|---|---|---|---|---|
 | Analytics, privacy & retention | 4 | 79 | 1 | 3 | 27 | 13 | 0 |
 | Learner progress & events | 10 | 254 | 8 | 8 | 87 | 28 | 0 |
-| Assessment, grading & simulation | 21 | 547 | 5 | 13 | 211 | 71 | 5 |
+| Assessment, grading & simulation | 21 | 548 | 5 | 13 | 211 | 71 | 5 |
 | Excel / software-learning uploads & storage | 4 | 0 + 4 no_plan | 1 | 4 | 20 | 17 | 2 |
 | Community, educators & moderation | 6 | 299 | 3 | 4 | 100 | 4 | 0 |
 | Content, lessons & import | 15 | 286 | 8 | 9 | 75 | 12 | 2 |
 | Catalog, taxonomy & versioning | 15 | 270 | 5 | 4 | 77 | 41 | 12 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 46 | 781 | 12 | 27 | 243 | 69 | 6 |
+| Other | 47 | 809 | 12 | 28 | 257 | 70 | 6 |
 
 ## Files with no security signal
 
@@ -80,7 +80,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `exam_reference_drill_context_progress_test.sql` | Assessment, grading & simulation | 19 | authenticated | 3 | 5 | 3 | 0 |
 | `exam_reference_drill_events_test.sql` | Assessment, grading & simulation | 29 | authenticated | 4 | 9 | 6 | 1 |
 | `exam_reference_drill_owner_erasure_test.sql` | Assessment, grading & simulation | 32 | authenticated | 3 | 13 | 4 | 0 |
-| `exam_reference_drill_presentation_delivery_test.sql` | Assessment, grading & simulation | 21 | authenticated | 2 | 12 | 3 | 0 |
+| `exam_reference_drill_presentation_delivery_test.sql` | Assessment, grading & simulation | 22 | authenticated | 4 | 12 | 3 | 0 |
 | `exam_reference_drill_private_scoring_test.sql` | Assessment, grading & simulation | 32 | authenticated | 4 | 15 | 6 | 1 |
 | `exam_reference_drill_progress_export_test.sql` | Assessment, grading & simulation | 21 | authenticated | 3 | 7 | 3 | 0 |
 | `exam_reference_drill_verified_large_export_test.sql` | Assessment, grading & simulation | 33 | authenticated | 3 | 13 | 4 | 0 |
@@ -135,6 +135,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `ana_006_rls_initplan_test.sql` | Other | 3 | — | 0 | 0 | 0 | 0 |
 | `ana_010_catalog_scope_visibility_test.sql` | Other | 36 | anon, authenticated | 2 | 1 | 2 | 0 |
 | `ana_010_security_advisor_hardening_test.sql` | Other | 24 | anon, authenticated | 3 | 6 | 4 | 0 |
+| `ana_010_signed_in_definer_audit_test.sql` | Other | 28 | authenticated | 3 | 14 | 1 | 0 |
 | `ana_011_progress_reset_test.sql` | Other | 40 | authenticated | 4 | 12 | 7 | 0 |
 | `ana_107_product_daily_rollup_test.sql` | Other | 24 | authenticated | 4 | 6 | 3 | 0 |
 | `champion_challenger_test.sql` | Other | 18 | authenticated | 4 | 11 | 1 | 0 |
