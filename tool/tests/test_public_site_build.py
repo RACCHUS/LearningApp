@@ -11,6 +11,7 @@ import threading
 import unittest
 import urllib.error
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,7 +27,14 @@ class PublicSiteTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.data = json.loads(site.MANIFEST.read_text(encoding="utf-8"))
+        self.shipped = json.loads(site.MANIFEST.read_text(encoding="utf-8"))
+        # Tests of the approval gate start from the same pages with approval
+        # withdrawn, so they do not depend on what is currently published.
+        self.data = copy.deepcopy(self.shipped)
+        for page in self.data["pages"]:
+            page["status"] = "draft"
+            page["review"]["owner_approved"] = False
+            page["review"].pop("owner_approved_at", None)
 
     def manifest(self, data):
         path = self.root / "pages.json"
@@ -214,9 +222,18 @@ class PublicSiteTests(unittest.TestCase):
         self.assertEqual(site.build(self.manifest(self.publish_all()), out, ORIGIN, APP), 6)
         sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
         self.assertEqual(sitemap.count("<url><loc>"), 6)
-        for page in self.data["pages"]:
-            self.assertEqual(page["status"], "draft", "only the owner's approval publishes a page")
-            self.assertIs(page["review"]["owner_approved"], False)
+
+    def test_shipped_published_pages_carry_a_dated_owner_approval(self):
+        published = [p for p in self.shipped["pages"] if p["status"] == "published"]
+        for page in published:
+            with self.subTest(slug=page["slug"]):
+                self.assertIs(page["review"]["owner_approved"], True)
+                date.fromisoformat(page["review"]["owner_approved_at"])
+        for page in self.shipped["pages"]:
+            if page["status"] != "published":
+                self.assertIs(page["review"]["owner_approved"], False)
+        out = self.root / "shipped"
+        self.assertEqual(site.build(site.MANIFEST, out, ORIGIN, APP), len(published))
 
     def test_roadmap_links_into_the_app_library_and_home_lists_roadmaps(self):
         out = self.root / "published"
@@ -256,7 +273,13 @@ class PublicSiteTests(unittest.TestCase):
         out = self.root / "published"
         site.build(self.manifest(data), out, ORIGIN, APP)
         home = (out / "index.html").read_text(encoding="utf-8")
-        self.assertIn("by an AI assistant on 10 November 2026. Approved for publication by the site owner.", home)
+        self.assertIn(">Checked by an AI assistant on 10 November 2026. Approved for publication by the site owner.<", home)
+        self.assertNotIn("sources above", home)
+        linked = self.publish_all()
+        site.build(self.manifest(linked), self.root / "all", ORIGIN, APP)
+        roadmap = (self.root / "all" / "clep-college-algebra-study-roadmap" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(">Checked against the sources above by an AI assistant on 2 December 2026.", roadmap)
+        self.assertLess(roadmap.index("Original sources and next steps"), roadmap.index('class="reviewed"'))
         self.assertNotIn("by a person", home)
         guide = (out / "how-it-works" / "index.html").read_text(encoding="utf-8")
         self.assertIn("by a person on 10 November 2026.", guide)

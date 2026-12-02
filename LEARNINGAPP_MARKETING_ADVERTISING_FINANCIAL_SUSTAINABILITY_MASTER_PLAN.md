@@ -16,7 +16,7 @@ The plan text below is unchanged from v1.6. This table records what has been bui
 | MKT-003 hosting decision | **Decided 2026-12-02:** second Firebase Hosting site `learningapp-guides` in the existing project, free `web.app` address, no domain bought (`public_site/README.md`) | Nothing. A bought domain is optional later |
 | FLAG-005 to FLAG-007: `/admin/features`, runtime switches, refused-while-OFF tests | Built and in use | Nothing |
 | FLAG-008 disable and re-enable drill | No drill is recorded | Nothing; can be run and written up |
-| MKT-101 public pages | Builder (#219, #220); six pages written and fact-checked 2026-12-02, hosting settings, served-site checker. **Not live: no page is approved** | Approve the page text. Search Console needs the owner's Google account |
+| MKT-101 public pages | **Live since 2026-12-02** at `https://learningapp-guides.web.app`: six pages, approved by the owner that day (#474 and the release PR). Checked with `tool/verify_public_site.py`; switch-off rehearsed. **Not yet submitted to search engines** | Search Console: verify the site and submit the sitemap, which needs the owner's Google account |
 | MKT-102 editorial pipeline | Built: approval gate, source rules, wording and length lint, "who checked this" label | Nothing |
 | MKT-103 voluntary support | Not started. `support.donations` is OFF | A payment account in the owner's name and a decision on who legally receives the money (§16 items 1 and 6). Card fees come out of each contribution; there is no monthly fee |
 | MKT-104 private conversion model | Not started. Belongs with the analytics plan, which is in progress | Nothing |

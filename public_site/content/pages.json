@@ -5,7 +5,7 @@
       "slug": "",
       "nav_label": "Home",
       "type": "home",
-      "status": "draft",
+      "status": "published",
       "title": "LearningApp: free study roadmaps and practice for real goals",
       "description": "Free study tools with no ads: pick a goal such as a CLEP exam, follow a sourced roadmap, practice, and see what to study next.",
       "heading": "Learn with a clear path",
@@ -38,7 +38,8 @@
         }
       ],
       "review": {
-        "owner_approved": false,
+        "owner_approved": true,
+        "owner_approved_at": "2026-12-02",
         "reviewer_kind": "ai",
         "reviewed_at": "2026-12-02",
         "sources": [
@@ -52,7 +53,7 @@
       "slug": "how-it-works",
       "nav_label": "How it works",
       "type": "guide",
-      "status": "draft",
+      "status": "published",
       "title": "How LearningApp works: Learn, Library and Progress",
       "description": "LearningApp has three areas: Learn for your next step, Library to find a goal or material, and Progress to see what you know and what to review.",
       "heading": "How LearningApp works",
@@ -85,7 +86,8 @@
         }
       ],
       "review": {
-        "owner_approved": false,
+        "owner_approved": true,
+        "owner_approved_at": "2026-12-02",
         "reviewer_kind": "ai",
         "reviewed_at": "2026-12-02",
         "sources": [
@@ -98,7 +100,7 @@
       "slug": "review-standards",
       "nav_label": "How we check",
       "type": "standards",
-      "status": "draft",
+      "status": "published",
       "title": "How LearningApp checks its study roadmaps and sources",
       "description": "How LearningApp writes and checks its public study roadmaps: official sources first, dated checks, honest labels and no paid placement.",
       "heading": "How these roadmaps are checked",
@@ -131,7 +133,8 @@
         }
       ],
       "review": {
-        "owner_approved": false,
+        "owner_approved": true,
+        "owner_approved_at": "2026-12-02",
         "reviewer_kind": "ai",
         "reviewed_at": "2026-12-02",
         "sources": [
@@ -144,7 +147,7 @@
       "slug": "about",
       "nav_label": "About",
       "type": "about",
-      "status": "draft",
+      "status": "published",
       "title": "About LearningApp: an independent, free study tool",
       "description": "LearningApp is an independent, free study tool built by one developer working with AI assistants. It is not affiliated with any exam provider.",
       "heading": "About LearningApp",
@@ -176,7 +179,8 @@
         }
       ],
       "review": {
-        "owner_approved": false,
+        "owner_approved": true,
+        "owner_approved_at": "2026-12-02",
         "reviewer_kind": "ai",
         "reviewed_at": "2026-12-02",
         "sources": [
@@ -188,7 +192,7 @@
     {
       "slug": "clep-college-algebra-study-roadmap",
       "type": "roadmap",
-      "status": "draft",
+      "status": "published",
       "title": "CLEP College Algebra: free study roadmap and exam outline",
       "description": "Plan CLEP College Algebra from the official outline: about 60 questions in 90 minutes across four areas, with free study material and practice.",
       "heading": "CLEP College Algebra: a practical study roadmap",
@@ -248,7 +252,8 @@
         }
       ],
       "review": {
-        "owner_approved": false,
+        "owner_approved": true,
+        "owner_approved_at": "2026-12-02",
         "reviewer_kind": "ai",
         "reviewed_at": "2026-12-02",
         "sources": [
@@ -274,7 +279,7 @@
     {
       "slug": "clep-psychology-study-roadmap",
       "type": "roadmap",
-      "status": "draft",
+      "status": "published",
       "title": "CLEP Introductory Psychology: free study roadmap and outline",
       "description": "Plan CLEP Introductory Psychology from the official outline: about 95 questions in 90 minutes across 13 areas, with a free course and practice.",
       "heading": "CLEP Introductory Psychology: a practical study roadmap",
@@ -342,7 +347,8 @@
         }
       ],
       "review": {
-        "owner_approved": false,
+        "owner_approved": true,
+        "owner_approved_at": "2026-12-02",
         "reviewer_kind": "ai",
         "reviewed_at": "2026-12-02",
         "sources": [
