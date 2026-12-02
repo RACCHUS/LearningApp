@@ -9,17 +9,21 @@ posting, and none should be added without the owner's decision.
 | Asset | Where | State |
 |---|---|---|
 | Study roadmaps (CLEP College Algebra, CLEP Introductory Psychology) | https://learningapp-guides.web.app | Live |
-| Page for educators, advisors and librarians | `for-educators` in `public_site/content/pages.json` | Draft; needs the owner's approval |
-| Fact sheet for press and partners | `press` | Draft; needs the owner's approval |
-| Policy on sponsors, paid links and ads | `paid-placement-policy` | Draft; needs the owner's approval |
-| Print layout | `public_site/assets/site.css` (`@media print`) | Built; takes effect at the next site release |
+| Page for educators, advisors and librarians | https://learningapp-guides.web.app/for-educators/ | Live since 2026-12-02; approved by the owner that day |
+| Fact sheet for press and partners | https://learningapp-guides.web.app/press/ | Live since 2026-12-02; approved by the owner that day |
+| Policy on sponsors, paid links and ads | https://learningapp-guides.web.app/paid-placement-policy/ | Live since 2026-12-02; approved by the owner that day |
+| Print layout | `public_site/assets/site.css` (`@media print`) | Live since 2026-12-02. Not checked on paper |
 | Message templates | this file | Ready to use |
+
+The three pages are linked from the footer of every page, not from the main
+navigation. Their text is in `public_site/content/pages.json`; changing it
+needs the owner's approval again.
 
 Not built, and why:
 
 - **A contact address.** A fact sheet normally ends with one. The owner has not
-  chosen a public address, so the page has none. Decide this before publishing
-  the fact sheet.
+  chosen a public address, so the live fact sheet has none. Adding one changes
+  the page's text and needs the owner's approval.
 - **Feedback collection.** It needs somewhere for replies to go (the same
   contact decision).
 - **A share button.** The pages carry no scripts. The browser's own share and
