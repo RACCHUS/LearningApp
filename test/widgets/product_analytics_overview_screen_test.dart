@@ -120,10 +120,6 @@ void main() {
     tester,
   ) async {
     await render(tester, _DailyStub());
-    await tester.scrollUntilVisible(
-      find.byKey(const ValueKey('analytics-day-2026-11-21')),
-      200,
-    );
     expect(find.text('Daily (UTC)'), findsOneWidget);
     expect(find.textContaining('Final through 2026-11-22'), findsOneWidget);
     expect(find.text('2026-11-30  (provisional)'), findsOneWidget);
@@ -144,10 +140,6 @@ void main() {
   ) async {
     await render(tester, _DailyStub(fail: true));
     expect(find.text('20'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.textContaining('Daily series unavailable'),
-      200,
-    );
     expect(find.textContaining('Daily series unavailable'), findsOneWidget);
   });
 }
