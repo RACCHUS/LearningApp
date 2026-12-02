@@ -35,7 +35,7 @@ class AccountDeletionException implements Exception {
 }
 
 /// Deletes the signed-in person's own account (`delete_my_account`, migration
-/// `20261202050000`) and then what this device holds for it. The server
+/// `20261203020000`) and then what this device holds for it. The server
 /// decides everything: which account, whether the feature is on and whether
 /// the sign-in is recent enough.
 class AccountDeletionService {

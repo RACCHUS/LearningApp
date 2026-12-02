@@ -117,6 +117,8 @@ Two Budget rubrics that differ **on purpose**: do not make them identical. Neith
 <!-- map-ref path="lib/models/governance/site_feature_keys.dart" role="owner" -->
 - Keys: `lib/models/governance/site_feature_keys.dart`; client check `isSiteFeatureEnabled` in `lib/providers/site_feature_provider.dart`.
 - **Server gate is SQL**: each gated RPC calls `if not private.site_feature_enabled('<key>')`. Grep `site_feature_enabled('<key>')` in `supabase/migrations/` for a feature's enforcement points (e.g. `20261113020000_content_refresh_proposals.sql` lines 135, 192). The helper itself is defined in `20261110220000_marketing_feature_control_foundation.sql`. `lib/services/governance/site_feature_service.dart` only fetches snapshots.
+<!-- map-ref path="supabase/functions/mcp-public/protocol.ts" role="owner" -->
+- Public MCP (`mcp.remote`, OFF): only way in is `mcp_public_call` (migration `20261203010000`); output allowlist `tools.ts`; pgTAP `catalog_public_mcp_pilot_test.sql`; `docs/implementation/MKT_105_PUBLIC_MCP_PILOT.md`.
 <!-- map-ref path="tool/tests/test_verify_feature_registry.py" role="test" -->
 - Tests: `tool/tests/test_verify_feature_registry.py` (`python3 tool/verify_feature_registry.py`); the per-feature refused-while-OFF pgTAP is in `supabase/tests/<feature>_test.sql` (e.g. `content_refresh_proposals_test.sql`).
 
@@ -195,7 +197,7 @@ Gate `learning.reinforcement_suggestions` (OFF, read-only): the §5.5 list in Re
 - Owner: `lib/providers/auth_provider.dart` (`AuthNotifier`).
 <!-- map-ref path="test/providers/auth_notifier_test.dart" role="test" -->
 - Tests: `test/providers/auth_notifier_test.dart`, `test/auth_provider_test.dart`. RLS changes need independent review.
-- Delete my account (`account.self_service_deletion`, OFF): `account_deletion_service.dart`, `local_account_data.dart`; RPC in migration `20261202050000`.
+- Delete my account (`account.self_service_deletion`, OFF): `account_deletion_service.dart`, `local_account_data.dart`; RPC in migration `20261203020000`.
 
 ## Product analytics and privacy {#analytics}
 

@@ -33,3 +33,7 @@ No production MCP endpoint, credential, payment service or new inference provide
 - Keep all remaining local tools and curriculum capabilities available for internal development. Do not delete them merely because public exposure is blocked.
 
 No MCP command is enabled in production by this branch. `ai.external_mcp`, `mcp.remote`, `mcp.personal_read` and `mcp.write_review` remain default OFF and not release-ready.
+
+## Update 2026-12-02 (MKT-105)
+
+The first step of the planned order is built as a separate hosted endpoint, not by exposing this stdio server: `search_catalog`, `get_target_outline` and a new `get_target_sources`, published and source-backed only. `get_exam_blueprint` and `validate_lesson` are not exposed. `mcp.remote` is still OFF and not release-ready, and nothing is deployed. See `MKT_105_PUBLIC_MCP_PILOT.md`.
