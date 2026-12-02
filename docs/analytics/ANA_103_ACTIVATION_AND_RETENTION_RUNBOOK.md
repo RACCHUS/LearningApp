@@ -16,6 +16,8 @@
 
 ## Owner action 1: approve the privacy and eligibility policy (required)
 
+The operating rules are written down in [ANA_007_ELIGIBILITY_AND_ERASURE.md](ANA_007_ELIGIBILITY_AND_ERASURE.md) (2026-12-02): reviewed, opted-in adults only; no guests, minors or school-managed accounts. They have had no legal review.
+
 A privacy/legal/product owner must approve, in writing, **before any collection**:
 
 1. Exact purposes and allowed event categories; adult and minor/school-managed status rules; whether any jurisdiction-specific notice, institutional authority or guardian consent is required. Do not infer age from arbitrary account fields or user-editable metadata.
