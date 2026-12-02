@@ -71,11 +71,16 @@ SELECT ok(NOT has_function_privilege(r, 'private.purge_account_auth_traces(uuid)
 SELECT is((SELECT array_agg(pg_get_function_identity_arguments(p.oid)) FROM pg_proc p
             WHERE p.proname = 'delete_my_account'),
   ARRAY['p_confirmation text'], 'No variant takes a user id');
-SELECT ok((SELECT NOT enabled AND NOT release_ready FROM private.site_feature_controls
-            WHERE feature_key = 'account.self_service_deletion'),
-  'The feature ships switched off');
+SELECT is((SELECT count(*) FROM private.site_feature_change_audit
+            WHERE feature_key = 'account.self_service_deletion'
+              AND NOT prior_enabled AND next_enabled AND reason LIKE '%20261203040000%'),
+  1::bigint, 'Switching it on left one audit row');
 
 -- Switched off: refuses, whatever is sent ------------------------------------
+-- It was seeded off and later activated (20261203040000), so the test turns it
+-- off itself to prove the refusal.
+UPDATE private.site_feature_controls SET enabled = false
+ WHERE feature_key = 'account.self_service_deletion';
 SET LOCAL ROLE anon;
 SELECT throws_ok($$SELECT public.delete_my_account('DELETE')$$, '42501', NULL,
   'Signed out: refused');
