@@ -1,46 +1,72 @@
-# Public static-site emergency release and rollback plan
+# Public site: switch off, roll back, restore
 
-**Status:** Code-only draft. No chosen or verified production host/domain.
+**Status:** written for the hosting chosen on 2026-12-02 (Firebase Hosting site
+`learningapp-guides` in project `learningapp-2ed8a`). The site has not been
+released yet, so these steps have **not been rehearsed on the live site**.
+Rehearse step 1 and its undo on the first release day, before submitting the
+sitemap, and record the result at the bottom of this file.
 
-## What currently exists
+None of these steps touches the app, its database or learner data.
 
-A zero-cost generator supports:
-- Draft preview (noindex)
-- Owner-reviewed published export (indexable)
-- Emergency stand-down artifact (--emergency-off): no editorial content,
-  noindex, disallow-all robots, empty sitemap, plain 404
-- None of these actions automatically publish, bill, delete data or modify
-  the Flutter PWA or Supabase.
+## 1. Switch the whole site off
 
-## Operator release actions (host adapter to be chosen)
+~~~sh
+firebase hosting:disable --site learningapp-guides --project learningapp-2ed8a
+~~~
 
-Before the FIRST public launch, choose and verify a hosting provider and a
-domain. Implement and rehearse, without touching live learners:
+The site stops serving and visitors get Firebase's "Site Not Found" page with
+HTTP 404. Check:
 
-1. A two-person or separately authenticated owner-approved release step to
-   promote a reviewed immutable build artifact to a pinned target.
-2. Instant platform-side disable or the closest documented provider-supported
-   stop: pause serving the public site, force a maintenance/503 response,
-   or atomically swap to the emergency artifact. No source rebuild required.
-3. Confirm removed content does not remain reachable through old static paths,
-   redirects, edge caches, service workers or alternate hostnames.
-4. Purge affected CDN caches where supported; document TTL and residual
-   propagation limits rather than promising immediate universal removal.
-5. For temporary outage use HTTP 503 + Retry-After where the host supports it;
-   removed permanent paths need real 404/410. A static emergency HTML page
-   by itself cannot enforce those HTTP status codes.
-6. Restore a pinned previously reviewed build; confirm 200 only for published
-   content, 404/410 for unpublished URLs, matching canonical and sitemap URLs.
-7. Record operator, time, reason, released artifact ID, rollback evidence and
-   affected routes. Keep existing Flutter Learn/Library/Progress, TEL Fast,
-   BYOK hard-disable and protected data unchanged.
+~~~sh
+curl -s -o /dev/null -w "%{http_code}\n" https://learningapp-guides.web.app/
+~~~
 
-## Go/no-go
+Pages are sent with `Cache-Control: max-age=300`, so a browser or cache may
+show an old copy for up to five minutes. Search engines keep their own copies
+until they crawl again; a 404 tells them to drop the page.
 
-No real public site publication or DNS/hosting mutation until the host-level
-emergency shutdown is tested and the owner has approved canonical domain,
-editorial content, privacy boundaries and any possible subscription charge.
+To bring the site back, deploy again (README, release steps 3 to 5).
 
-The app's current Feature Control Center does not yet govern the static host.
-Never imply a planned database flag will instantly disable independently
-hosted cached HTML.
+## 2. Roll back to the previous release
+
+Use this when the site should stay up but the latest release is wrong.
+
+1. Open the Firebase console, Hosting, site `learningapp-guides`, release
+   history.
+2. Choose the last good release and select **Rollback**.
+3. Run the checker:
+
+   ~~~sh
+   python3 tool/verify_public_site.py --base https://learningapp-guides.web.app
+   ~~~
+
+## 3. Remove one page
+
+1. In `public_site/content/pages.json`, set the page's `status` to `draft` and
+   `owner_approved` to `false`.
+2. Build and release (README, release steps 3 to 5). The page leaves the
+   sitemap and its address returns 404.
+3. To speed up removal from Google, use the Removals tool in Search Console.
+
+## 4. Stand-down page instead of a 404
+
+If a short notice is better than "Site Not Found":
+
+~~~sh
+python3 tool/build_public_site.py --origin https://learningapp-guides.web.app --out build/public-emergency --emergency-off
+~~~
+
+Deploy `build/public-emergency` by pointing `public` in a copy of
+`firebase.public-site.json` at it. The notice is noindex and is served with
+HTTP 200; static hosting cannot send 503. Prefer step 1 when content must stop
+being served.
+
+## After any of these
+
+Write down who did it, when, why, and what the checker or `curl` returned.
+
+## Rehearsal record
+
+| Date | Step | Result |
+|---|---|---|
+| (none yet) | | |

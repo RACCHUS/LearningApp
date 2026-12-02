@@ -238,6 +238,13 @@ Gates `content.learner_resources`, `.companion_capture` (`add_resource_screen.da
 <!-- map-ref path="test/services/governance/guarded_supabase_deploy_test.dart" role="test" -->
 - Tests: `test/services/governance/guarded_supabase_deploy_test.dart`, `supabase/tests/` (pgTAP, `verify-database` job).
 
+## Public study-roadmap site {#public-site}
+
+<!-- map-ref path="tool/build_public_site.py" role="owner" -->
+- Static HTML built by `tool/build_public_site.py` from `public_site/content/pages.json`, hosted apart from the app (`firebase.public-site.json`). A page publishes only with `owner_approved`. Release and stand-down steps: `public_site/README.md`.
+<!-- map-ref path="tool/tests/test_public_site_build.py" role="test" -->
+- Tests: `tool/tests/test_public_site_build.py`, `tool/tests/test_verify_public_site.py` (`tool/verify_public_site.py` checks a served copy).
+
 ## CI and test policy {#ci}
 
 <!-- map-ref path="docs/testing/TEST_QUALITY_POLICY.md" role="policy" -->

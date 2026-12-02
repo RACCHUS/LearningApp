@@ -1,100 +1,150 @@
-# LearningApp public discovery website — zero-cost foundation
+# LearningApp public study-roadmap site
 
-This is a separate, lightweight static website for publicly reviewed editorial
-content. It does not modify the existing Flutter Learn / Library / Progress
-experience, its routes, or protected learner data.
+A small static website of study roadmaps and pages about LearningApp, written
+so that search engines and people without the app can read them. It is plain
+HTML: no scripts, cookies, trackers or ads. It does not touch the Flutter app,
+its routes or any learner data.
 
-## This milestone
+Marketing plan items MKT-101 (public pages) and MKT-102 (editorial pipeline).
 
-- Pure Python 3 generator without external packages, network requests,
-  database connections, user records, AI calls, trackers or ad scripts.
-- Semantic HTML, responsive CSS, meta descriptions, canonical URLs,
-  OpenGraph/Twitter metadata, WebPage/WebSite/Breadcrumb schema,
-  accessible navigation, an XML sitemap, robots and a 404 page.
-- Strict editorial approval gate. All initial pages are DRAFT. An indexable
-  export is refused until the owner confirms and reviews the homepage.
-- The preview output contains editorial drafts and is universally marked
-  noindex,nofollow with a robots disallow. NEVER deploy preview output.
-- No Google QAPage or FAQPage claims for curated editorial content.
-- No generated FAQ mass export, protected answer banks or private accounts.
+## Where it lives
 
-## Offline local preview
+| What | Where |
+|---|---|
+| Page text and sources | `public_site/content/pages.json` |
+| Styles | `public_site/assets/site.css` |
+| Builder | `tool/build_public_site.py` (Python standard library only) |
+| Checker for a served copy | `tool/verify_public_site.py` |
+| Hosting settings | `firebase.public-site.json` |
+| Tests | `tool/tests/test_public_site_build.py`, `tool/tests/test_verify_public_site.py` |
 
-From the repository root:
+## Hosting decision (MKT-003, decided 2026-12-02)
+
+The site is a **second Firebase Hosting site, `learningapp-guides`, in the
+existing project** (`learningapp-2ed8a`), served at
+`https://learningapp-guides.web.app`. The app stays at
+`https://learningapp-2ed8a.web.app`.
+
+- **Cost: $0.** A second site uses the project's existing free hosting quota.
+  No domain is bought. If a domain is bought later, attach it to this site and
+  rebuild with the new `--origin`; the old address then redirects.
+- **Separate from the app on purpose.** The app's hosting sends every unknown
+  address to the app shell with HTTP 200. A site for search engines needs a real
+  404 for an unknown address, so it cannot share that configuration. Separate
+  sites also deploy, roll back and switch off independently.
+- **No scripts allowed.** The hosting headers send
+  `Content-Security-Policy: default-src 'none'` with only same-site styles and
+  images, so a page could not run a tracker or an ad even by mistake.
+
+## Editorial rules the builder enforces
+
+A page is built for the public only when its `status` is `published` and its
+`review.owner_approved` is `true`. Without an approved homepage the builder
+refuses to produce a public site at all. A published page must also have:
+
+- a review date, at least one source, and `reviewer_kind` (`ai` or `human`).
+  The page then says who checked it, for example "Checked against the sources
+  below by an AI assistant on 2 December 2026." An AI check is never shown as
+  a person's.
+- a title of at most 70 characters and a description of 50 to 160, both
+  different from every other published page;
+- none of the banned wording (promises of passing, "accredited",
+  "tax-deductible", leftover draft notes);
+- for a roadmap, at least one public source link.
+
+Links into the app may only point at Learn or Library. Source links must be
+HTTPS without credentials or query strings. All text is escaped.
+
+Pages make no `QAPage` or `FAQPage` claim, and the builder adds no `lastmod`.
+
+**Only the owner approves a page.** Nobody else sets `owner_approved`. Every
+page in the repository is written to pass the rules above, so approval is the
+only step left (a test checks this).
+
+## Preview on this computer
 
 ~~~sh
 python3 tool/build_public_site.py --preview \
-  --origin https://www.example.test \
-  --app-origin https://app.example.test \
+  --origin https://learningapp-guides.web.app \
+  --app-origin https://learningapp-2ed8a.web.app \
   --out build/public-preview
-python3 -m http.server 8765 --directory build/public-preview
+python3 -m http.server 8765 --bind 127.0.0.1 --directory build/public-preview
 ~~~
 
-Then visit http://localhost:8765/. The example.test domain is an
-illustrative test value, not a claim of domain ownership.
+Open http://127.0.0.1:8765/. A preview shows every draft, marks each page
+noindex and tells crawlers to stay out. Never deploy a preview to the live
+channel.
 
-## Publishing only after owner review
+## Release
 
-1. Verify ownership, DNS and TLS for the chosen public domain. The
-   illustrative www.learningapp.io is NOT assumed to be configured.
-2. Approve exact wording, links, factual sources and compliance information
-   for each editorial page. Change only approved pages to status=published,
-   review.owner_approved=true, add a real review date and source references.
-3. Generate a brand-new production candidate (does not deploy):
+1. **Approve.** For each page the owner approves, set `status` to `published`
+   and `review.owner_approved` to `true` in `pages.json`. Merge that change.
+2. **Create the site (first release only).**
 
-~~~sh
-python3 tool/build_public_site.py \
-  --origin https://YOUR-VERIFIED-PUBLIC-DOMAIN \
-  --app-origin https://app.learningapp.io \
-  --out build/public-site
-~~~
+   ~~~sh
+   firebase hosting:sites:create learningapp-guides --project learningapp-2ed8a
+   ~~~
 
-4. Host build/public-site as a separate static site, not within Flutter's
-   build/web or its catchall Firebase rewrite. Static paths must give real HTTP
-   200 for published pages, 404 for unknown/draft pages, and allow proper
-   canonical/OG previews without JavaScript hydration. Provider selection and
-   free-tier limits require independent review before deployment.
-5. Test the deployed domain's DNS, HTTPS, HTML 200/404, unique title/H1, sitemap,
-   robots, canonicals, social preview, keyboard access, mobile layout, redirects,
-   accessibility and absence of learner/draft data. Submit the sitemap only
-   after successful real-domain validation.
+3. **Build.** The output folder must be empty or absent.
 
-The existing Flutter web/sitemap.xml mentions some paths such as /faqs and
-/catalog which the current router does not expose as corresponding public HTML.
-That separate, already-deployed crawler configuration needs its own cutover
-review. This PR does NOT silently change existing production routes or hosting.
+   ~~~sh
+   python3 tool/build_public_site.py \
+     --origin https://learningapp-guides.web.app \
+     --app-origin https://learningapp-2ed8a.web.app \
+     --out build/public-site
+   ~~~
 
-The builder intentionally omits lastmod unless an authoritative publication
-change log is added, and it does not invent reviews, course accreditation,
-prices, issuer endorsements or exam outcomes.
+   Add `--site-verification TOKEN` to put a Search Console verification tag on
+   the homepage.
+4. **Deploy to a preview channel and check it.**
+
+   ~~~sh
+   firebase hosting:channel:deploy release --config firebase.public-site.json --project learningapp-2ed8a --expires 7d
+   python3 tool/verify_public_site.py --base https://PREVIEW-ADDRESS --origin https://learningapp-guides.web.app
+   ~~~
+
+   The checker confirms that every page in the sitemap returns 200 with the
+   right canonical address, one heading and no script, and that an unknown
+   address returns 404.
+5. **Go live, then check again.**
+
+   ~~~sh
+   firebase deploy --only hosting --config firebase.public-site.json --project learningapp-2ed8a
+   python3 tool/verify_public_site.py --base https://learningapp-guides.web.app
+   ~~~
+
+6. **Search engines.** In Google Search Console, add the site, verify it with
+   the HTML tag method (rebuild with `--site-verification`), and submit
+   `https://learningapp-guides.web.app/sitemap.xml`. This step needs the
+   owner's Google account.
+
+Switching the site off, and rolling back, are in
+`public_site/EMERGENCY_ROLLBACK_RUNBOOK.md`.
+
+## Adding or changing a page
+
+1. Edit `pages.json`. Take every fact from the organization responsible for it
+   and add that page to `review.sources` as `{"url": ..., "label": ...}`.
+2. Check each fact against the live source page and set `review.reviewed_at`
+   to that date. When a page changes after approval, set `owner_approved` back
+   to `false` until the owner has seen the new text.
+3. Run the tests, then release as above.
+
+Publish a page only when it helps someone decide what to do next: an official
+requirement map, a comparison, a cost check. Do not add thin pages to gain
+search traffic.
 
 ## Tests
 
 ~~~sh
 python3 -m unittest discover -s tool/tests -p 'test_public_site_build.py' -v
+python3 -m unittest discover -s tool/tests -p 'test_verify_public_site.py' -v
 ~~~
 
-Tests cover editorial approval, noindex previews, escaping, publication-only
-sitemap, reserved URLs, output safety and local real HTTP 200/404. GitHub CI
-also builds a disposable preview using only Python standard-library tools.
+## What this does not do
 
-## Zero-cost and feature governance
-
-Site generation costs nothing extra. Static hosting can be within a free tier
-but domain renewal and provider quotas can still cost money. No live deployment,
-donation integration, ad account or sitewide feature activation is authorized by
-this commit. A future launch must pass the master plan's release approval gates.
-
-## Existing seed FAQ SEO compatibility correction
-
-The existing Flutter SeoMetadataService previously labeled fixed seed FAQs as QAPage and returned index/follow metadata with unverified app-host /faqs URLs. This milestone changes its structured data to plain WebPage, removes unverified URLs and vote/rich-result claims, and marks those app-host previews noindex until actual crawlable public HTML is released. The legacy Dart method name remains a deprecated compatibility wrapper so existing consumers are not removed.
-
-## Emergency stand-down artifact (not an instant remote switch)
-
-A no-content fallback artifact can be generated with:
-
-~~~sh
-python3 tool/build_public_site.py --origin https://YOUR-VERIFIED-PUBLIC-DOMAIN --out build/public-emergency --emergency-off
-~~~
-
-This generates only a noindex maintenance page, empty sitemap, robots disallow, and a noindex 404. It does NOT deploy anything or force a static provider to return HTTP 503/410, clear caches, or change DNS. The selected hosting provider must support a tested atomic rollback/stand-down and cache purge procedure, with independent owner authorization. Learner app routes and protected data remain unaffected. See the host runbook for launch requirements.
+- It takes no payments and shows no ads, sponsors or affiliate links.
+- The app's Feature Control Center does not control this site. Its off switch
+  is at the host; see the runbook.
+- The app's own `web/robots.txt` and `web/sitemap.xml` name only the app's
+  address. The parked `SeoMetadataService` in the app is unchanged.

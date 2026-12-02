@@ -1,17 +1,9 @@
-# LearningApp Public Discovery & Crawler Boundary (ECO-01, Priority 5)
+# LearningApp web app.
+# The app is one page: its screens live after the "#" in the address, which
+# crawlers never request, so there are no private paths to list here. Sign-in
+# and database rules protect data; this file does not.
+# Public study roadmaps are plain HTML on a separate site (see public_site/).
 User-agent: *
-
-# Allow public catalog and curated reference content
 Allow: /
-Allow: /catalog/
-Allow: /faqs/
-Allow: /sitemap.xml
 
-# Strictly disallow private user drafts, governance queues, and operational dashboards
-Disallow: /#/moderation
-Disallow: /#/observability
-Disallow: /drafts/
-Disallow: /review/
-Disallow: /api/
-
-Sitemap: https://app.learningapp.io/sitemap.xml
+Sitemap: https://learningapp-2ed8a.web.app/sitemap.xml

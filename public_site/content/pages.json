@@ -1,208 +1,368 @@
 {
   "schema_version": 1,
-  "notes": "Editorial content is DRAFT until the owner explicitly approves exact wording, sources and target domain. The public builder refuses to produce an indexable site without an approved published home.",
   "pages": [
     {
       "slug": "",
+      "nav_label": "Home",
       "type": "home",
       "status": "draft",
-      "title": "LearningApp | Learn with a clear path",
-      "description": "Discover LearningApp's goal-oriented learning tools, practical study activities and progress views.",
+      "title": "LearningApp: free study roadmaps and practice for real goals",
+      "description": "Free study tools with no ads: pick a goal such as a CLEP exam, follow a sourced roadmap, practice, and see what to study next.",
       "heading": "Learn with a clear path",
-      "summary": "Find relevant learning material, practice what matters, and use evidence to decide what to study next.",
+      "summary": "Pick a goal, follow a roadmap built from the official outline, practice, and use your results to decide what to study next. Free to use, with no ads.",
       "sections": [
         {
           "heading": "Start with the goal",
           "paragraphs": [
-            "LearningApp organizes learning around goals and accessible material. Explore a target or topic in the app's Library rather than searching through disconnected links."
+            "LearningApp organizes study around a goal, such as passing a CLEP exam, instead of a list of disconnected links. Open the Library, choose a goal and press Start Learning. You do not need an account to begin."
           ]
         },
         {
-          "heading": "Study and check your understanding",
+          "heading": "Study, practice and check",
           "paragraphs": [
-            "The app includes Learn, Library and Progress areas. Availability and verification status vary by capability and target. Features that are still being evaluated should be treated as experimental."
+            "Each goal has lessons, practice questions and a progress view. The CLEP goals also have a timed practice exam and a readiness estimate.",
+            "A readiness estimate in LearningApp is its own calculation. It is not a College Board score and cannot promise a result."
           ]
         },
         {
-          "heading": "Keep the learning experience focused",
+          "heading": "Use good material wherever it is",
           "paragraphs": [
-            "LearningApp's plan separates free study experiences from optional fundraising and commercial content. Public guides are intended to help people choose their next learning step without interrupting study sessions."
+            "The best explanation is sometimes on another site. Each roadmap links to the official exam outline and to free courses and textbooks, and says where its facts came from and when they were checked."
+          ]
+        },
+        {
+          "heading": "Free, with no ads",
+          "paragraphs": [
+            "Lessons, practice, practice exams and progress are free and carry no advertising. These public pages load no tracking or advertising scripts."
           ]
         }
       ],
       "review": {
         "owner_approved": false,
+        "reviewer_kind": "ai",
+        "reviewed_at": "2026-12-02",
         "sources": [
           "README.md",
-          "UI_ARCHITECTURE_LOCKED.md"
-        ],
-        "reviewed_at": null
+          "UI_ARCHITECTURE_LOCKED.md",
+          "content/clep_college_algebra.yaml"
+        ]
       }
     },
     {
       "slug": "how-it-works",
+      "nav_label": "How it works",
       "type": "guide",
       "status": "draft",
-      "title": "How LearningApp works | Learn, Library and Progress",
-      "description": "Understand LearningApp's three main areas and what Fast experimental learning prioritization means.",
+      "title": "How LearningApp works: Learn, Library and Progress",
+      "description": "LearningApp has three areas: Learn for your next step, Library to find a goal or material, and Progress to see what you know and what to review.",
       "heading": "How LearningApp works",
-      "summary": "LearningApp separates discovering content, doing activities and reviewing progress.",
+      "summary": "Three areas do the work: Learn shows your next step, Library is where you find a goal, and Progress shows what you know and what to review.",
       "sections": [
         {
-          "heading": "Library: find a direction",
+          "heading": "Learn",
           "paragraphs": [
-            "Browse goals, courses, subjects and study resources. LearningApp's long-term roadmap includes evaluating external content and suggesting ways to fill learning gaps; not every proposed capability is available today."
+            "Learn opens on your current goal and suggests the next thing to do: a lesson, some practice, or a review of something you got wrong earlier."
           ]
         },
         {
-          "heading": "Learn: choose an approach",
+          "heading": "Library",
           "paragraphs": [
-            "Use the regular learning flow to follow planned activities. For supported exam targets, Fast prioritization is available, but its broader learning-outcome effectiveness is still experimental."
+            "Library is where you search for a goal, such as an exam, or for study material. Choose a goal and press Start Learning to add it to Learn."
           ]
         },
         {
-          "heading": "Progress: inspect what happened",
+          "heading": "Progress",
           "paragraphs": [
-            "Use available progress and review views to check activity history. A practice result is not the same as an official exam score or a guaranteed outcome."
+            "Progress shows what you have covered and how you did on practice, so you can see which topics need more time."
+          ]
+        },
+        {
+          "heading": "Help and Experimental features",
+          "paragraphs": [
+            "The question-mark button at the top right of the app opens searchable Help.",
+            "Some features are marked Experimental. The label means the feature is available but its coverage or benefit has not been fully checked yet."
           ]
         }
       ],
       "review": {
         "owner_approved": false,
+        "reviewer_kind": "ai",
+        "reviewed_at": "2026-12-02",
         "sources": [
           "UI_ARCHITECTURE_LOCKED.md",
-          "docs/history/LEARNINGAPP_TEL_V0_5_MASTER_IMPLEMENTATION_PLAN.md"
-        ],
-        "reviewed_at": null
+          "README.md"
+        ]
       }
     },
     {
       "slug": "review-standards",
+      "nav_label": "How we check",
       "type": "standards",
       "status": "draft",
-      "title": "Learning resource review standards | LearningApp",
-      "description": "Learn how LearningApp intends to evaluate official sources, dated requirements and educational material.",
-      "heading": "How we evaluate learning resources",
-      "summary": "Trustworthy guidance needs attributable sources, explicit uncertainty and clear publication controls.",
+      "title": "How LearningApp checks its study roadmaps and sources",
+      "description": "How LearningApp writes and checks its public study roadmaps: official sources first, dated checks, honest labels and no paid placement.",
+      "heading": "How these roadmaps are checked",
+      "summary": "Every roadmap says where its facts came from, when they were checked and who checked them.",
       "sections": [
         {
-          "heading": "Evidence and provenance",
+          "heading": "Official sources first",
           "paragraphs": [
-            "A source should identify what it establishes, when it was checked and what it does not establish. Official exam, licensing and professional requirements should be checked with the issuing body."
+            "Facts about an exam, such as its length, timing, content outline and credit recommendation, come from the organization that runs the exam. The source pages are linked at the end of each roadmap."
           ]
         },
         {
-          "heading": "Separate verified results from exploration",
+          "heading": "Checked, dated and labeled",
           "paragraphs": [
-            "Experimental activity design and unverified assessment claims must be disclosed. A practice estimate is not a promise of exam success or verified mastery."
+            "Each page gives the date its facts were last checked against the sources and says whether an AI assistant or a person did the check. Pages checked by an AI assistant say so."
           ]
         },
         {
-          "heading": "Respect drafts and protected content",
+          "heading": "No paid placement",
           "paragraphs": [
-            "Unreviewed materials, learner records and protected answer banks are not eligible for the public-site export. Static public content must undergo an explicit editorial approval step before publication."
+            "No course, book or site on these pages paid to be listed, and the links are not affiliate links. If that ever changes for a link, the page will say so next to that link."
+          ]
+        },
+        {
+          "heading": "What these pages do not claim",
+          "paragraphs": [
+            "LearningApp is not affiliated with any exam provider. A roadmap cannot promise a passing score or that a college will award credit.",
+            "Exam requirements, prices and free offers change. Confirm them with the exam provider and with your college before you register."
           ]
         }
       ],
       "review": {
         "owner_approved": false,
+        "reviewer_kind": "ai",
+        "reviewed_at": "2026-12-02",
         "sources": [
           "LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md",
-          "docs/history/ARCHITECTURE_REVIEW.md"
-        ],
-        "reviewed_at": null
+          "public_site/README.md"
+        ]
       }
     },
     {
       "slug": "about",
+      "nav_label": "About",
       "type": "about",
       "status": "draft",
-      "title": "About LearningApp | Independent learning platform",
-      "description": "What LearningApp is working to improve in discovering, practicing and checking learning.",
+      "title": "About LearningApp: an independent, free study tool",
+      "description": "LearningApp is an independent, free study tool built by one developer working with AI assistants. It is not affiliated with any exam provider.",
       "heading": "About LearningApp",
-      "summary": "LearningApp is building a practical layer between learning goals, existing content and evidence of understanding.",
+      "summary": "An independent, free study tool that takes you from a goal to a plan, practice and a clear view of what to study next.",
       "sections": [
         {
-          "heading": "Use what already exists",
+          "heading": "What it is",
           "paragraphs": [
-            "The platform's direction emphasizes discovering useful external learning resources and filling gaps where practice, diagnosis or structure are missing. This describes the roadmap, not a claim that every integration is released."
+            "LearningApp is a web app for studying toward a goal such as a CLEP exam. It combines lessons, practice questions, timed practice exams and a progress view, and links to good free material on other sites."
           ]
         },
         {
-          "heading": "Protect the learner experience",
+          "heading": "Who builds it",
           "paragraphs": [
-            "Core study, assessment and progress flows should not be interrupted by advertising. Voluntary support and partnerships are separate from the quality or ranking of educational resources."
+            "LearningApp is built by one independent developer working with AI assistants. It is not affiliated with College Board or any other exam provider."
           ]
         },
         {
-          "heading": "Independent and evolving",
+          "heading": "Cost and advertising",
           "paragraphs": [
-            "LearningApp is not an exam issuer and does not grant professional licenses or college credit. Features may be marked experimental while their readiness and effectiveness are evaluated."
+            "LearningApp is free to use. It takes no payments and shows no advertising."
+          ]
+        },
+        {
+          "heading": "Privacy on these pages",
+          "paragraphs": [
+            "These public pages are plain HTML. They set no cookies and load no tracking or advertising scripts. The app has its own privacy settings, which you can open from Settings."
           ]
         }
       ],
       "review": {
         "owner_approved": false,
+        "reviewer_kind": "ai",
+        "reviewed_at": "2026-12-02",
         "sources": [
-          "LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md"
-        ],
-        "reviewed_at": null
+          "LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md",
+          "docs/legal/PRIVACY_POLICY.md"
+        ]
       }
     },
     {
-      "slug": "clep-psychology-study-roadmap",
-      "type": "guide",
+      "slug": "clep-college-algebra-study-roadmap",
+      "type": "roadmap",
       "status": "draft",
-      "title": "CLEP Introductory Psychology: free study roadmap and exam checklist | LearningApp",
-      "description": "Plan CLEP Introductory Psychology with the official topic outline, free Modern States preparation and an evidence-based readiness checklist.",
-      "heading": "CLEP Introductory Psychology: a practical study roadmap",
-      "summary": "Use the current exam outline to decide what to study, a free course to fill knowledge gaps, and practice to test understanding. Independent editorial draft; not yet approved for publication.",
+      "title": "CLEP College Algebra: free study roadmap and exam outline",
+      "description": "Plan CLEP College Algebra from the official outline: about 60 questions in 90 minutes across four areas, with free study material and practice.",
+      "heading": "CLEP College Algebra: a practical study roadmap",
+      "summary": "What the exam covers, how to find your gaps, and free material to close them. The facts come from College Board's own pages, linked below.",
+      "cta": {
+        "label": "Open CLEP College Algebra in LearningApp",
+        "app_path": "/library?search=CLEP%20College%20Algebra"
+      },
       "sections": [
         {
           "heading": "1. Confirm that the credit would count",
           "paragraphs": [
-            "According to College Board, CLEP Introductory Psychology tests material typically taught in a one-semester undergraduate course. It has approximately 95 questions in 90 minutes; some are unscored pretest questions.",
-            "The ACE credit recommendation is a score of 50 for three semester hours, but institutions may use different thresholds, accept different exams or award different credit. Ask your college how the credit applies to your actual degree before registering."
+            "According to College Board, the exam covers material usually taught in a one-semester college course in algebra.",
+            "The American Council on Education (ACE) recommends a credit-granting score of 50 for three semester hours, but each college sets its own policy. Ask your college how the credit applies to your degree before you register."
           ]
         },
         {
-          "heading": "2. Cover every area before prioritizing gaps",
+          "heading": "2. Know the format",
           "paragraphs": [
-            "The published College Board blueprint covers 13 areas: history, approaches and methods; biological bases of behavior; sensation and perception; states of consciousness; learning; cognition; motivation and emotion; development across the lifespan; personality; psychological disorders and health; treatment; social psychology; and statistics, tests and measurement.",
-            "Begin with a short no-notes recall check across those areas. Spend more time on concepts you cannot apply, explain or contrast with similar concepts; topic percentages in the blueprint are approximate, not guaranteed question counts."
+            "The exam has approximately 60 questions to be answered in 90 minutes. Some are pretest questions that are not scored.",
+            "An online scientific calculator, the nongraphing TI-30XS MultiView, is built into the exam software. Practice with a scientific calculator, not a graphing one.",
+            "About half of the exam is routine, straightforward problems. The other half is nonroutine problems that ask you to understand and apply concepts."
           ]
         },
         {
-          "heading": "3. Choose a genuinely free starting resource",
+          "heading": "3. Cover all four areas",
+          "items": [
+            "Algebraic operations (25%)",
+            "Equations and inequalities (25%)",
+            "Functions and their properties (30%)",
+            "Number systems and operations (20%)"
+          ],
           "paragraphs": [
-            "Modern States offers a free, self-paced Introductory Psychology course. Its current course listing describes 13 modules, approximately 7 hours 31 minutes of video and additional assigned reading; actual study time varies.",
-            "The College Board study-resources page points to Modern States and other material. Modern States may offer an exam voucher or scholarship after completing its requirements, but eligibility should be checked directly before relying on free exam registration."
+            "These are College Board's approximate percentages, not exact question counts. Functions carry the most weight, so do not leave them until last."
           ]
         },
         {
-          "heading": "4. Check comprehension with original examples",
+          "heading": "4. Find your gaps before you study",
           "paragraphs": [
-            "For a weak topic, explain the concept without notes, create an original example, contrast two related theories and use a scenario to choose the better explanation. Then inspect mistakes instead of repeatedly reviewing what you already know.",
-            "College Board offers exam-specific sample question and study-resource links. A LearningApp activity, estimated readiness score or simulation is not an official CLEP score and cannot guarantee a passing result."
+            "Try a few questions from each area without notes. Spend your time on what you cannot yet do, not on rereading what you already know.",
+            "LearningApp's CLEP College Algebra goal has an optional diagnostic, lessons and practice for each of the four areas, and a timed 60-question practice exam. A readiness estimate in LearningApp is its own calculation. It is not a College Board score and cannot promise a result."
           ]
         },
         {
-          "heading": "5. Repeat a practical decision cycle",
+          "heading": "5. Use free material",
           "paragraphs": [
-            "Confirm credit policy, scan the official topic outline, choose focused resources for weak areas, practice recall and application, and revisit persistent mistakes. Use mixed practice later to check whether you retain concepts across topics.",
-            "Before scheduling, compare the actual exam and testing fees, voucher eligibility, and value of accepted credits against course alternatives. Requirements and provider offerings can change; check official links at registration time."
+            "College Board's study-resources page lists free options, including a Modern States College Algebra course and Khan Academy. College Board notes that none of them were designed specifically for CLEP preparation.",
+            "OpenStax College Algebra is a free textbook. LearningApp's lessons cite its sections so that you can read further.",
+            "Modern States says that completing one of its courses and the practice questions may qualify you for a voucher that covers the exam cost. Check your eligibility with Modern States before you rely on it."
+          ]
+        },
+        {
+          "heading": "6. Check the cost before you book",
+          "paragraphs": [
+            "College Board listed registration for this exam at $97.00 when this page was checked. Prices change, so confirm the amount when you register and compare it with the cost of taking the course at your college."
           ]
         }
       ],
       "review": {
         "owner_approved": false,
+        "reviewer_kind": "ai",
+        "reviewed_at": "2026-12-02",
         "sources": [
-          "https://clep.collegeboard.org/clep-exams/introductory-psychology",
-          "https://clep.collegeboard.org/prepare-for-an-exam/study-resources-by-exam/introductory-psychology",
-          "https://upgrade.modernstates.org/course/introductory-psychology/",
-          "https://helpdesk.modernstates.org/support/solutions/articles/151000233533-can-i-start-earning-college-credit-with-clep-"
-        ],
-        "reviewed_at": null
+          {
+            "url": "https://clep.collegeboard.org/clep-exams/college-algebra",
+            "label": "College Board: CLEP College Algebra exam page"
+          },
+          {
+            "url": "https://clep.collegeboard.org/prepare-for-an-exam/study-resources-by-exam/college-algebra",
+            "label": "College Board: study resources for College Algebra"
+          },
+          {
+            "url": "https://helpdesk.modernstates.org/support/solutions/articles/151000233533-can-i-start-earning-college-credit-with-clep-",
+            "label": "Modern States: earning college credit with CLEP"
+          },
+          {
+            "url": "https://openstax.org/books/college-algebra/pages/preface",
+            "label": "OpenStax: College Algebra (free textbook)"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "clep-psychology-study-roadmap",
+      "type": "roadmap",
+      "status": "draft",
+      "title": "CLEP Introductory Psychology: free study roadmap and outline",
+      "description": "Plan CLEP Introductory Psychology from the official outline: about 95 questions in 90 minutes across 13 areas, with a free course and practice.",
+      "heading": "CLEP Introductory Psychology: a practical study roadmap",
+      "summary": "What the exam covers, how to find your gaps, and a free course to close them. The facts come from College Board's and Modern States' own pages, linked below.",
+      "cta": {
+        "label": "Open CLEP Introductory Psychology in LearningApp",
+        "app_path": "/library?search=CLEP%20Introductory%20Psychology"
+      },
+      "sections": [
+        {
+          "heading": "1. Confirm that the credit would count",
+          "paragraphs": [
+            "According to College Board, the exam covers material usually taught in a one-semester undergraduate introductory course in psychology. It has approximately 95 questions to be answered in 90 minutes. Some are pretest questions that are not scored.",
+            "The American Council on Education (ACE) recommends a credit-granting score of 50 for three semester hours, but each college sets its own policy. Ask your college how the credit applies to your degree before you register."
+          ]
+        },
+        {
+          "heading": "2. Cover every area before you prioritize",
+          "paragraphs": [
+            "College Board's outline has 13 areas. The percentages are approximate, not exact question counts."
+          ],
+          "items": [
+            "History, approaches and methods (11–12%)",
+            "Biological bases of behavior (8–9%)",
+            "Sensation and perception (7–8%)",
+            "States of consciousness (5–6%)",
+            "Learning (8–9%)",
+            "Cognition (8–9%)",
+            "Motivation and emotion (5–6%)",
+            "Developmental psychology across the lifespan (8–9%)",
+            "Personality (7–8%)",
+            "Psychological disorders and health (8–9%)",
+            "Treatment of psychological disorders (6–7%)",
+            "Social psychology (9–10%)",
+            "Statistics, tests and measurement (3–4%)"
+          ]
+        },
+        {
+          "heading": "3. Find your gaps before you study",
+          "paragraphs": [
+            "Start with a short recall check across the areas, without notes. Spend more time on concepts you cannot explain, apply or tell apart from similar ones.",
+            "LearningApp's CLEP Introductory Psychology goal has lessons and practice for the areas and a timed practice exam. A readiness estimate in LearningApp is its own calculation. It is not a College Board score and cannot promise a result."
+          ]
+        },
+        {
+          "heading": "4. Choose a free starting resource",
+          "paragraphs": [
+            "Modern States offers a free, self-paced Introductory Psychology course with no prerequisites. Its course page lists 13 modules, 7 hours 31 minutes of video and 602 pages of reading. Your own study time will vary.",
+            "College Board's study-resources page lists that course and other free material, and notes that none of it was designed specifically for CLEP preparation.",
+            "Modern States says that completing a course and its practice questions may qualify you for a voucher that covers the exam cost. Check your eligibility with Modern States before you rely on it."
+          ]
+        },
+        {
+          "heading": "5. Check understanding with your own examples",
+          "paragraphs": [
+            "For a weak topic, explain the concept without notes, write an example of your own and contrast two related theories. Then study your mistakes instead of reviewing what you already know.",
+            "Later, mix questions from different areas to check that you still remember earlier topics."
+          ]
+        },
+        {
+          "heading": "6. Check the cost before you book",
+          "paragraphs": [
+            "College Board listed registration for this exam at $97.00 when this page was checked. Prices change, so confirm the amount when you register and compare it with the cost of taking the course at your college."
+          ]
+        }
+      ],
+      "review": {
+        "owner_approved": false,
+        "reviewer_kind": "ai",
+        "reviewed_at": "2026-12-02",
+        "sources": [
+          {
+            "url": "https://clep.collegeboard.org/clep-exams/introductory-psychology",
+            "label": "College Board: CLEP Introductory Psychology exam page"
+          },
+          {
+            "url": "https://clep.collegeboard.org/prepare-for-an-exam/study-resources-by-exam/introductory-psychology",
+            "label": "College Board: study resources for Introductory Psychology"
+          },
+          {
+            "url": "https://upgrade.modernstates.org/course/introductory-psychology/",
+            "label": "Modern States: Introductory Psychology course"
+          },
+          {
+            "url": "https://helpdesk.modernstates.org/support/solutions/articles/151000233533-can-i-start-earning-college-credit-with-clep-",
+            "label": "Modern States: earning college credit with CLEP"
+          }
+        ]
       }
     }
   ]

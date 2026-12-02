@@ -26,3 +26,5 @@ footer{padding:2rem 0;background:#f1f5f8;color:#345; font-size:.87rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .resource-links{padding-left:1.3rem;max-width:68ch}.resource-links li{padding-block:.25rem;overflow-wrap:anywhere}
+.reviewed{margin-top:2rem;padding:.7rem 1rem;border-left:4px solid #42637d;background:#f1f5f8;font-size:.92rem;max-width:69ch}
+section ul{padding-left:1.3rem;max-width:68ch}
