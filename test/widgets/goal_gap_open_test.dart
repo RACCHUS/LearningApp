@@ -117,7 +117,13 @@ void main() {
       'resource_type': 'objective',
       'source_tier': 'companion_gap',
     });
-    // Every key is one the event dictionary allows for this event.
-    expect(ProductEvent.allowedKeys[kind]!.containsAll(dimensions.keys), isTrue);
+    // The event dictionary accepts exactly these values.
+    ProductEvent(
+      eventId: objectiveOne,
+      sessionId: objectiveOne,
+      kind: kind,
+      occurredAt: DateTime.utc(2026),
+      dimensions: dimensions,
+    );
   });
 }

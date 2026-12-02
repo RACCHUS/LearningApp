@@ -17,7 +17,7 @@ import 'package:uuid/uuid.dart';
 /// deletes server events (see the privacy screen).
 class ProductTelemetry {
   ProductTelemetry({
-    required bool Function() enabled,
+    required FutureOr<bool> Function() enabled,
     required String? Function() currentUserId,
     required bool Function() isGuest,
     required Future<ProductAnalyticsPrivacyStatus> Function() fetchPrivacy,
@@ -38,7 +38,9 @@ class ProductTelemetry {
     _outbox = outbox(_privacy);
   }
 
-  final bool Function() _enabled;
+  /// Waits for the switches to load: the first events of a run happen before
+  /// they have, and "not loaded yet" is not "off".
+  final FutureOr<bool> Function() _enabled;
   final String? Function() _currentUserId;
   final bool Function() _isGuest;
   final Future<ProductAnalyticsPrivacyStatus> Function() _fetchPrivacy;
@@ -53,6 +55,7 @@ class ProductTelemetry {
   ProductAnalyticsPrivacyStatus? _cached;
   String? _cachedFor;
   DateTime? _cachedAt;
+  int _choices = 0;
   Timer? _flushTimer;
   bool _sessionStarted = false;
 
@@ -64,21 +67,26 @@ class ProductTelemetry {
         _cachedAt != null &&
         _now().difference(_cachedAt!) < _privacyTtl;
     if (fresh) return _cached!;
+    final choices = _choices;
     final status = await _fetchPrivacy();
+    // Asked before the learner changed their choice: do not keep the answer.
+    if (choices != _choices) return _privacy();
     _cached = status;
     _cachedFor = user;
     _cachedAt = _now();
     return status;
   }
 
-  /// Forget the cached status (after the learner changes their choice).
+  /// Forget the cached status. Call it whenever the learner may have changed
+  /// their choice, so the next event asks the server again.
   void invalidate() {
+    _choices++;
     _cached = null;
     _cachedAt = null;
   }
 
   Future<bool> _mayCollect() async {
-    if (!_enabled()) return false;
+    if (!await _enabled()) return false;
     final user = _currentUserId();
     if (user == null || user.isEmpty || _isGuest()) return false;
     try {
@@ -93,28 +101,47 @@ class ProductTelemetry {
     ProductEventKind kind, [
     Map<String, String> dimensions = const {},
   ]) async {
+    await _record(kind, dimensions);
+  }
+
+  /// Whether the event was recorded.
+  Future<bool> _record(
+    ProductEventKind kind,
+    Map<String, String> dimensions,
+  ) async {
+    final occurredAt = _now();
     try {
-      if (!await _mayCollect()) return;
+      final user = _currentUserId();
+      final choices = _choices;
+      if (!await _mayCollect()) return false;
+      // What happened before another account signed in, or before this one
+      // changed its choice, is not theirs to record.
+      if (_currentUserId() != user || _choices != choices) return false;
       await _outbox.enqueue(
         ProductEvent(
           eventId: const Uuid().v4(),
           sessionId: sessionId,
           kind: kind,
-          occurredAt: _now(),
+          occurredAt: occurredAt,
           dimensions: dimensions,
         ),
       );
       _scheduleFlush();
+      return true;
     } catch (_) {
       // Telemetry must never affect learning.
+      return false;
     }
   }
 
-  /// `app_session_started`, once per app run.
+  /// `app_session_started`, once per app run. Someone who signs in or opts in
+  /// after the app opened starts their session at the next call.
   Future<void> sessionStarted(String surface) async {
     if (_sessionStarted) return;
     _sessionStarted = true;
-    await track(ProductEventKind.appSessionStarted, {'surface': surface});
+    _sessionStarted = await _record(ProductEventKind.appSessionStarted, {
+      'surface': surface,
+    });
   }
 
   void _scheduleFlush() {

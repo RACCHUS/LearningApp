@@ -74,7 +74,8 @@ class _AnalyticsOptInCardState extends ConsumerState<AnalyticsOptInCard> {
             const SizedBox(height: 4),
             const Text(
               'If you opt in, we record which main screens you open and '
-              'which lessons you start, linked to your account. We never '
+              'which lessons you start, linked to your account. '
+              '$searchesLinksAndFailuresNotice We also never '
               'record your answers, what you type, AI replies or lesson '
               'content, or the names or links of what you study outside '
               'LearningApp. You can withdraw at any time, which deletes '

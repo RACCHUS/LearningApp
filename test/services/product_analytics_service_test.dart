@@ -43,8 +43,8 @@ void main() {
           eligibleAccount: true, consentGranted: false,
         ),
       ]) {
-        await service.track(ProductEventKind.goalSelected,
-            dimensions: const {'goal_type': 'exam'});
+        await service.track(ProductEventKind.surfaceViewed,
+            dimensions: const {'surface': 'learn'});
       }
       expect(sink.events, isEmpty);
     });
@@ -60,8 +60,8 @@ void main() {
       await service.track(
         ProductEventKind.resourceSearchSubmitted,
         dimensions: const {
-          'source_type': 'external',
-          'query_category': 'exam',
+          'source_type': 'library',
+          'result_band': 'none',
         },
         occurredAt: DateTime.utc(2026, 11, 9, 20),
       );
@@ -70,8 +70,8 @@ void main() {
       expect(data['event_name'], 'resource_search_submitted');
       expect(data['schema_version'], 1);
       expect(data['properties'], {
-        'source_type': 'external',
-        'query_category': 'exam',
+        'source_type': 'library',
+        'result_band': 'none',
       });
       expect(data.containsKey('user_id'), isFalse);
       expect(data.containsKey('query'), isFalse);

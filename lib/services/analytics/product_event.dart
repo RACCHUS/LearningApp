@@ -6,7 +6,6 @@
 enum ProductEventKind {
   appSessionStarted,
   surfaceViewed,
-  goalSelected,
   resourceSearchSubmitted,
   resourceOpened,
   externalResourceClicked,
@@ -18,7 +17,6 @@ extension ProductEventKindWire on ProductEventKind {
   String get wireName => switch (this) {
         ProductEventKind.appSessionStarted => 'app_session_started',
         ProductEventKind.surfaceViewed => 'surface_viewed',
-        ProductEventKind.goalSelected => 'goal_selected',
         ProductEventKind.resourceSearchSubmitted =>
           'resource_search_submitted',
         ProductEventKind.resourceOpened => 'resource_opened',
@@ -32,28 +30,63 @@ extension ProductEventKindWire on ProductEventKind {
 class ProductEvent {
   static const int schemaVersion = 1;
 
-  static const Map<ProductEventKind, Set<String>> allowedKeys = {
-    ProductEventKind.appSessionStarted: {'surface'},
-    ProductEventKind.surfaceViewed: {'surface'},
-    ProductEventKind.goalSelected: {'goal_type'},
+  static const Set<String> _surfaces = {'learn', 'library', 'progress'};
+
+  /// A value that is an id of something in the app, not one of a fixed list.
+  static const Set<String> anyResourceId = {};
+
+  /// Every key an event may carry, and every value that key may take.
+  ///
+  /// The server holds the same list (`analytics.product_event_value_allowed`).
+  /// They must match: an event the server refuses stays queued and blocks the
+  /// ones behind it. `product_event_contract_test.dart` compares the two.
+  static const Map<ProductEventKind, Map<String, Set<String>>> allowedValues = {
+    ProductEventKind.appSessionStarted: {'surface': _surfaces},
+    ProductEventKind.surfaceViewed: {'surface': _surfaces},
     ProductEventKind.resourceSearchSubmitted: {
-      'source_type', 'query_category',
+      'source_type': {'library', 'library_goal'},
+      'result_band': {'none', 'few', 'many'},
     },
     ProductEventKind.resourceOpened: {
-      'resource_id', 'resource_type', 'source_tier',
+      'resource_id': anyResourceId,
+      'resource_type': {'objective'},
+      'source_tier': {'companion_gap'},
     },
     ProductEventKind.externalResourceClicked: {
-      'resource_id', 'provider_category', 'referral_id',
+      'resource_id': anyResourceId,
+      'provider_category': {
+        'issuer', 'regulator', 'preparation', 'exam_reference',
+      },
     },
-    ProductEventKind.lessonEngaged: {'resource_id', 'mode'},
+    ProductEventKind.lessonEngaged: {
+      'resource_id': anyResourceId,
+      'mode': {'open'},
+    },
     ProductEventKind.featureErrorObserved: {
-      'error_category', 'feature',
+      'error_category': {
+        'offline', 'timeout', 'denied', 'not_found', 'server', 'unknown',
+      },
+      'feature': {
+        'library_search', 'library_catalog', 'goal', 'lesson', 'progress',
+      },
     },
   };
 
-  /// Prevent accidental high-cardinality free text even on approved keys.
+  /// Events the server refuses unless every key is present.
+  static const Set<ProductEventKind> completeKinds = {
+    ProductEventKind.resourceSearchSubmitted,
+    ProductEventKind.externalResourceClicked,
+    ProductEventKind.featureErrorObserved,
+  };
+
   /// Resource IDs must be catalog identifiers, not URLs or titles.
   static final RegExp _valuePattern = RegExp(r'^[a-zA-Z0-9_.:-]{1,64}$');
+
+  static bool _allowed(ProductEventKind kind, String key, String value) {
+    final values = allowedValues[kind]![key];
+    if (values == null || !_valuePattern.hasMatch(value)) return false;
+    return values.isEmpty || values.contains(value);
+  }
   static final RegExp _uuidPattern =
       RegExp(r'^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$');
 
@@ -75,9 +108,9 @@ class ProductEvent {
         !_uuidPattern.hasMatch(sessionId)) {
       throw ArgumentError('Event and session identifiers must be UUIDs');
     }
-    if (dimensions.length > 5 ||
-        dimensions.keys.any((k) => !allowedKeys[kind]!.contains(k)) ||
-        dimensions.values.any((v) => !_valuePattern.hasMatch(v))) {
+    if (dimensions.entries.any((e) => !_allowed(kind, e.key, e.value)) ||
+        (completeKinds.contains(kind) &&
+            dimensions.length != allowedValues[kind]!.length)) {
       throw ArgumentError('Unapproved or unbounded product event dimension');
     }
   }

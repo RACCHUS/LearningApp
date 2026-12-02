@@ -2,10 +2,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/curriculum_node.dart';
 import '../models/knowledge_concept.dart';
 import '../models/learning_target.dart';
+import '../services/analytics/feature_failures.dart';
 import '../services/learning_target_service.dart';
+import 'product_telemetry_provider.dart';
 
 final learningTargetServiceProvider =
-    Provider<LearningTargetService>((ref) => LearningTargetService());
+    Provider<LearningTargetService>((ref) {
+  final failures = ref.watch(featureFailureReporterProvider);
+  return LearningTargetService(
+    onListFailed: failures.libraryReadFailed,
+    onTargetFailed: (error) => failures.report(ObservedFeature.goal, error),
+  );
+});
 
 final targetsListProvider = FutureProvider.family<List<LearningTarget>,
     ({TargetType? type, List<TargetType>? types, String? search})>(

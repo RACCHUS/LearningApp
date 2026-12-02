@@ -15,9 +15,13 @@ class CourseService {
   final SupabaseClient _supabase;
   final LessonService _lessonService;
 
+  /// Told when [searchCourses] fails, because it then returns an empty list.
+  final void Function(Object error, {String? search})? onSearchFailed;
+
   CourseService({
     SupabaseClient? supabase,
     LessonService? lessonService,
+    this.onSearchFailed,
   })  : _supabase = supabase ?? Supabase.instance.client,
         _lessonService = lessonService ?? LessonService();
 
@@ -156,6 +160,7 @@ class CourseService {
       return (response as List).map((c) => _courseFromJson(c)).toList();
     } catch (e) {
       debugPrint('❌ Error searching courses: $e');
+      onSearchFailed?.call(e, search: query);
       return [];
     }
   }
