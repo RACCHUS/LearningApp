@@ -353,3 +353,13 @@ verify_jwt = false
 # front door (public.mcp_public_call) checks the switch again.
 [functions.mcp-public]
 verify_jwt = false
+
+# mcp-personal is the signed-in read-only MCP pilot (MKT-205). The platform
+# JWT check is off because it would answer 401 without the WWW-Authenticate
+# challenge an AI host needs to start sign-in. The function verifies the
+# access token itself, against the project's published signing keys, before
+# anything else, and refuses every request while any of `ai.external_mcp`,
+# `mcp.remote` or `mcp.personal_read` is OFF. The database front door
+# (public.mcp_personal_call) checks the switches, session and approval again.
+[functions.mcp-personal]
+verify_jwt = false

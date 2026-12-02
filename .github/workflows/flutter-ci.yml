@@ -117,6 +117,15 @@ jobs:
           deno check supabase/functions/mcp-public/index.ts
           deno check tool/mcp_public/local_compat_server.ts
 
+      # MKT-205: 401 before any database call, refused while any of the three
+      # switches is OFF, token checks, no argument can name a person, field
+      # allowlist, error redaction, both protocol eras.
+      - name: Test the signed-in read-only MCP endpoint (no network or secrets)
+        run: |
+          deno test --allow-read supabase/functions/mcp-personal/protocol_test.ts
+          deno check supabase/functions/mcp-personal/index.ts
+          deno check tool/mcp_personal/local_compat_server.ts
+
       - name: Test web release post-processing (math fonts after first frame)
         run: python3 -m unittest discover -s tool/tests -p 'test_web_release_postprocess.py' -v
 
