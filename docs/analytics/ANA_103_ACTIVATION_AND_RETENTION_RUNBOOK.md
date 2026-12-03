@@ -64,16 +64,27 @@ The production deployment applies **ALL** previously unapplied migrations approv
 
 This owner action can be completed in GitHub's UI after code merge. **The repository contributor has not created the environment, configured credentials, approved the migration set or triggered a live deployment.**
 
-## Owner action 3: enable reviewed retention maintenance
+## Owner action 3: check that the clean-up runs
 
-The repository has a disabled-by-default GitHub workflow **Product analytics retention (owner-gated)**. It invokes *only* the previously deployed `analytics.purge_expired_product_events()` routine and verifies no expired raw records remain.
+There is nothing to set up. Migration `20261209010000` schedules `analytics.run_retention()` in the database with `pg_cron`, every day at 05:20 UTC. No password or GitHub secret is involved.
 
-1. Create the GitHub **Environment `analytics-retention`** and require an environment reviewer.
-2. Add encrypted Environment Secret `ANALYTICS_RETENTION_DATABASE_URL` for the correct Supabase project with a privileged, purpose-limited PostgreSQL login permitted to invoke the retained routine. Use TLS certificate verification (`sslmode=verify-full`), and preferably a service-specific credential. The workflow validates project identity without printing the URL.
-3. After the ANA-102/103 migrations are deployed and reviewed, set GitHub repository **Actions Variable** `ANALYTICS_RETENTION_ENABLED=true`. The workflow stays inactive while the variable is missing/false.
-4. Run the workflow manually once, verify its success and retention audit without inspecting raw event contents. Then confirm its daily 05:20 UTC schedule runs and is monitored. Retention is **not operationally complete** before this step.
+1. Open **Product Analytics → Operations & data quality**.
+2. **Last daily clean-up** must show a time from the last day, and **Events older than 90 days** must say None.
 
-GitHub Actions is already part of the repository; this design avoids a paid analytics vendor or enabling `pg_cron`. This workflow performs routine retention DML, **not schema deployment**.
+If it says "it has stopped running", read the error in the Supabase SQL editor:
+
+```sql
+select d.start_time, d.status, d.return_message
+  from cron.job_run_details d join cron.job j using (jobid)
+ where j.jobname = 'purge-expired-analytics'
+ order by d.start_time desc limit 5;
+```
+
+A self-hosted database schedules it only if `pg_cron` was enabled before the migrations ran. Otherwise enable it and run this once:
+
+```sql
+select cron.schedule('purge-expired-analytics', '20 5 * * *', 'SELECT analytics.run_retention()');
+```
 
 ## Owner action 4: eligibility provisioning and release activation
 
