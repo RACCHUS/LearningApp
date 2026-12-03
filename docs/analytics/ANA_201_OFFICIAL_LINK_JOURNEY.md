@@ -26,7 +26,7 @@ The unit is a **listing**, not an address. A licence with three study links, or 
 | Came back to LearningApp | Started the app again, opened a lesson or answered a question we scored, within 7 days. Looking around in the same app run is not enough | Links opened |
 | Share that came back | Needs 20 people who opened a link | Links opened |
 | Opened a lesson | A lesson opened within 7 days, in the same app run or later. Activity, not evidence | Links opened |
-| Answered a question we scored | An answer in `private.item_response_log` within 7 days. The log keeps only the latest answer to each question, so this can be too low, never too high | Links opened |
+| Answered a question we scored | An answer in `private.item_response_log` within 7 days. The log keeps only the first answer to each question, so this can be too low, never too high | Links opened |
 | Where official links come from | Published listings of each kind today, with the dates of the oldest and newest check. Not about people | — |
 
 The rules are the ones every report follows: five people or zero, parts shown all together or not at all, and no person, session or link named. Until something recorded is seven days old, the seven-day figures read "Not measured yet", not zero.
@@ -34,7 +34,7 @@ The rules are the ones every report follows: five people or zero, parts shown al
 ## What it does not say
 
 - **What happened on the other site.** LearningApp cannot see it. The time between opening a link and coming back is never used as study time.
-- **That a link helped.** People who come back may have done so anyway. Comparing links or sources as better or worse needs the matched checks of ANA-202.
+- **That a link helped.** People who come back may have done so anyway. Comparing links or sources as better or worse would need a planned comparison (ANA-205).
 
 ## The notice
 
