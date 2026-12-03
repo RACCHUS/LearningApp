@@ -1,0 +1,76 @@
+{
+  "reviewer_model": "claude-sonnet-5-5",
+  "tools_used": ["Read", "Write"],
+  "blind_file_written_before_keyed": true,
+  "items": [
+    {
+      "id": "wd-ho-1-1-g",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Option B is the only option that names a heading style, and heading styles are the whole theme of the course, so a learner who skims could pick it by topic alone. Making one wrong option a style-related distractor (for example 'The sentence has been given the Title style') would reduce this.",
+        "It is the converse of flashcard 6 and of wd-ho-1-1-a (missing entry means no style; extra entry means a style). Acceptable as a new case, but note the overlap."
+      ],
+      "fact_confidence": 93
+    },
+    {
+      "id": "wd-ho-1-1-i",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Option C ('most recently moved heading first') is contrived and shares the key's order, so only the reason is wrong. This is fine, but a more natural wrong reason would be better.",
+        "The lesson never says outright that the list follows document order. The learner must infer it from 'lists headings as an outline' and from the exemplar. This is a modest, reasonable inference, not a blocker."
+      ],
+      "fact_confidence": 96
+    },
+    {
+      "id": "xl-ho-1-1-g",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Arithmetic checked: 18+12+20=50, +10=60. Distractors: 40 is the old E5 (no recalculation), 50 is E5's new value (forgot the +10), 68 is 18+50 (adds the new E2 on top of E5). No realistic mistake lands on 60.",
+        "A chain of formulas (E6 depends on E5) is a small step past the lesson, but it follows from 'a formula updates when a cell it refers to changes'."
+      ],
+      "fact_confidence": 99
+    },
+    {
+      "id": "xl-ho-1-1-h",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Arithmetic checked: 6+9+4=19. D5=30 gives 30 (value of D5), 49 (D5 wrongly included) and 38 (19+19). The explanation's account of 38 is correct.",
+        "The 'analysis' label is generous for what is an easy item, and 'intermediate' could be 'beginner'. The key is also the number already shown in the prompt (19), which test-wise learners may pick as the 'no change' option.",
+        "It overlaps in concept with xl-ho-1-1-j (a cell the formula does not reference). The structures differ enough, but consider whether both are needed."
+      ],
+      "fact_confidence": 98
+    },
+    {
+      "id": "xl-ho-1-1-j",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Arithmetic checked: 25+30+40=95. Distractors: 105 is 25+30+50 (treats the typed 40 as F4), 90 is 10+30+50 (only F4 change applied), 80 is the old value. No realistic mistake lands on 95.",
+        "The explanation covers 105 and 80 but not 90. Optionally add that 90 comes from applying only the F4 change.",
+        "A constant typed inside a formula is not shown in the lesson, but the prompt states it explicitly, so the item is fair."
+      ],
+      "fact_confidence": 99
+    },
+    {
+      "id": "xl-ho-1-1-l",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "The four options are all combinations of the two outcomes. This is sound and has no wording giveaway. A learner who sees that the question implies a contrast can narrow it to the two mixed options. This is only a mild cue.",
+        "It tests the same idea as the flashcard 'Why use a formula instead of typing the total?' and the practice question excel-typed-total-goes-stale. The structure (formula cell next to typed cell, both showing the same value) is different, so it is not a near-copy, but it is close to recall. The 'beginner' / 'application' labels are roughly honest, and 'recall' would be equally defensible."
+      ],
+      "fact_confidence": 99
+    }
+  ],
+  "limits": "I judged only from the three files given. I did not open Word or Excel, the real Microsoft Support pages, or any repository, and I did not check the quoted citations. Facts about the Navigation pane (it lists heading-styled paragraphs in document order, and a paragraph with a directly set outline level could in principle also appear, which 'most likely' covers) come from my own knowledge. I did not check for duplicates outside the lesson practice questions, flashcards and held-out prompts in context.json. Whether the learner population finds these items easy or hard is untested."
+}

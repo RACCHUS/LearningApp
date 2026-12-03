@@ -1,0 +1,154 @@
+{
+  "reviewer_model": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+  "tools_used": "No web pages fetched; Microsoft Support pages were NOT checked. Facts rest on my own knowledge of Word and Excel. Arithmetic checked with PowerShell (python.exe on this machine is only a Microsoft Store stub and would not run): E6 = 18+12+20+10 = 60; D7 = 6+9+4 = 19; F7 = 5+10+20+25 = 60.",
+  "blind_file_written_before_keyed": true,
+  "blind_file_note": "My Write call for blind_answers.json and my Read calls for keyed.json and context.json were sent in the same batch, with the Write listed first. All twelve answers were composed from blind.json alone before I saw either file, and the harness ran the calls in order. I cannot prove the file timestamp precedes the reads.",
+  "items": [
+    {
+      "id": "wd-ho-1-1-g",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "The explanation says the list is made from 'lines that have a heading style'. Word's Headings list is really built from paragraphs with an outline level, which covers the built-in heading styles and also custom styles or paragraphs set to an outline level. The prompt says 'most likely reason' so the key is safe, but the explanation overclaims. Suggest 'a heading style (or an outline level)'.",
+        "This is the reverse of flashcard 6, wd-pr-1-1-f and wd-ho-1-1-a: all test 'the list contains only heading-styled lines'. It is a different question, not a copy, but it adds little new evidence."
+      ],
+      "fact_confidence": 85
+    },
+    {
+      "id": "wd-ho-1-1-h",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Mostly tests the heading hierarchy concept (reading indentation as level), as wd-pr-1-1-e does, not navigation. It is acceptable under the objective-level evidence rule.",
+        "'analysis' is a stretch for reading an indented list and counting. 'comprehension' or 'application' fits better.",
+        "The wording does not say Staff and Equipment sit under Costs. This is inferred from the order and indentation. It is unambiguous for the count, and the explanation states it."
+      ],
+      "fact_confidence": 92
+    },
+    {
+      "id": "wd-ho-1-1-i",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Distractors 'Returns only' and 'Warranty only' are silly, because the prompt says both are still Heading 1. They add no discrimination. Better: a distractor where the list keeps the old order until saved, or where Warranty is listed as a sub-item of Returns.",
+        "The lesson shows the list in document order but never says the list follows a move. The learner has to infer this. It is reasonable, and the lesson's own exemplar lists the headings 'in that order'."
+      ],
+      "fact_confidence": 95
+    },
+    {
+      "id": "wd-ho-1-1-j",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Near a restatement of the lesson term definition ('lets you move to any of them') and the performance-task 'jump' criterion. It is a recall item, which is fine at 'beginner'. It is not independent evidence of understanding.",
+        "The key is the longest option and echoes the lesson wording. This is mild, and the distractors are clearly wrong."
+      ],
+      "fact_confidence": 97
+    },
+    {
+      "id": "wd-ho-1-1-k",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Near a restatement of the lesson term definition ('lists a document's headings as an outline'). The distractor 'font size box' is silly. A more plausible one would be Outline view or the Table of Contents gallery, but a second defensible answer must be avoided.",
+        "Word's Outline view and the Pages/Results tabs of the pane are not options, so the key is unique here."
+      ],
+      "fact_confidence": 95
+    },
+    {
+      "id": "wd-ho-1-1-l",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "The lesson never states that the list updates when heading text is edited. A learner has to infer it from 'the list is built from the document'. In practice Word updates the pane as you type, so the key is right, but this fact is not taught. Add one sentence to the lesson or a flashcard saying the list always shows the current headings.",
+        "Distractor 'Costs, until the document is saved and opened again' is a good misconception. 'Both' and 'drops out' are weaker."
+      ],
+      "fact_confidence": 88
+    },
+    {
+      "id": "xl-ho-1-1-g",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "The chain (E5 then E6) goes beyond the lesson, which shows only a single level of recalculation. It follows directly from applying the idea. It is related to xl-ho-1-1-e and xl-pr-1-1-c (change one input, read the total), but the dependency chain makes it a different question."
+      ],
+      "fact_confidence": 99
+    },
+    {
+      "id": "xl-ho-1-1-h",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "The item hinges on the learner noticing that the formula leaves out D5. This is a fair reading skill and all information is in the prompt, but it is trap-like. It is similar in spirit to excel-range-missing-last-row. It is acceptable because the explanation names the lesson idea (a formula changes only when a cell it refers to changes).",
+        "It tests 'what a formula refers to' more than recalculation. That is still inside the concept."
+      ],
+      "fact_confidence": 98
+    },
+    {
+      "id": "xl-ho-1-1-i",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "The explanation covers a formula that refers to cells and a typed number. A formula such as =500 would also not change, and the stem does not rule it out. It does not change the key, because the formula bar would still reveal it.",
+        "Right-alignment is a good distractor, since the lesson mentions numbers sit at the right. Alignment does not distinguish a typed number from a formula result. Bold and 'save and reopen' are weak.",
+        "The lesson's 'formula' check teaches reading the formula bar, so this is taught."
+      ],
+      "fact_confidence": 97
+    },
+    {
+      "id": "xl-ho-1-1-j",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "The lesson does not teach that SUM treats an empty cell as nothing. A learner who knows SUM adds numbers will get it, but it relies on a small piece of outside knowledge. Add a line to the lesson, or accept the risk.",
+        "Closer to range summation than to recalculation. The recalculation step is trivial here and the empty-cell treatment is the real test."
+      ],
+      "fact_confidence": 99
+    },
+    {
+      "id": "xl-ho-1-1-k",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "The idea overlaps excel-formula-vs-typed-total, excel-typed-total-goes-stale and flashcard 4. The =100+250+150 distractor (typed numbers inside a formula) adds a new point. It is good and true: such a formula does not follow the cells. It is not a copy.",
+        "=G2+G3 is wrong on two counts (it leaves out G4, and gives 350 now), so it is cleanly wrong. Fine."
+      ],
+      "fact_confidence": 98
+    },
+    {
+      "id": "xl-ho-1-1-l",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "The three wrong options (retype the formula, save, reopen) are weak and probably get few takers. Discrimination is low. A stronger distractor would be 'only after you press F9'.",
+        "It is close to xl-pr-1-1-c, flashcard 4 and the 'follows-data' check, asking the same thing in different form. It is acceptable at 'beginner', but it adds little independent evidence.",
+        "The stem says 'usual automatic calculation', which covers the manual-mode edge case. Calculation mode is not taught in the lesson. Excel does default to Automatic, though a workbook can be set to Manual."
+      ],
+      "fact_confidence": 93
+    }
+  ],
+  "concepts": {
+    "word_document_heading_navigation": "A real idea, but thinly distinct from document-heading-styles. The lesson teaches it in only three places: the sentence 'Word uses that record to list your headings in the Navigation pane', the Navigation pane term, and the performance-task 'jump' criterion. The lesson text never says the list follows edits or moves. The table-of-contents claim in the description is mentioned once in the lesson and no item tests it. The definition is product-neutral enough ('software can list...'). It is defensible as a concept, not an artificial split. Evidence is mostly about what the pane shows, which overlaps with styles and hierarchy. Prerequisite on styles only is fine.",
+    "excel_spreadsheet_formula_recalculation": "A real and general idea, with a clear contrast (typed number versus formula), and the definition is accurate and not product-specific. In the lesson it appears only in the practice answer and the 'follows-data' and 'formula' criteria. The lesson prose never states it, so it is taught by demonstration. 'A formula stores a calculation, not its answer' is a simplification (Excel also caches the value), which is fine for learners. The split from range summation is a modest one, but defensible. Prerequisite on cell-reference is correct.",
+    "tagging": "Excel: excel-formula-vs-typed-total, excel-typed-total-goes-stale and xl-pr-1-1-c are mainly about recalculation and also carry range-summation. This is acceptable. Flashcard 4 is the only card for the new concept, which is thin compared with other concepts. Word: wd-pr-1-1-e and wd-pr-1-1-j carry navigation. The wd-pr-1-1-j tag rests on the single table-of-contents mention. wd-pr-1-1-f (Title missing from the pane list) is tagged only with styles though it is about the list, so arguably it should carry navigation too.",
+    "word_flashcard_missing_heading": "The back, 'The line has no heading style yet', is too absolute. A name can be missing because the line is Title style, or has Normal style with bold, or sits in a text box or table or header, or the pane is on the Pages or Results tab, or it has no outline level. Suggest 'Most likely it has no heading style yet (check the line's style)'. This is a non-blocking study-card fix. It is consistent with the lesson's practice answer, which says the same."
+  },
+  "limits": [
+    "No Microsoft Support page was fetched, so the Word Navigation pane facts (headings list built from heading styles and outline levels, lower levels indented, document order, selecting jumps, live update on edits) and the Excel facts (default automatic calculation, SUM ignoring empty cells) are from my own knowledge, not checked against a source this session.",
+    "I did not run Word or Excel. I could not confirm the exact timing or the live-update behaviour of the pane in every version (Windows, Mac, web).",
+    "Python was not available, so arithmetic was checked with PowerShell instead of a Python script. The values are simple.",
+    "I judged the independence of each item only against the prompts and options in context.json. I did not see the real learner response data or the actual difficulty."
+  ]
+}

@@ -1,0 +1,8 @@
+{"answers": {
+"wd-ho-1-1-g": {"index": 1, "confidence": 95, "note": "Navigation pane lists only text with heading styles"},
+"wd-ho-1-1-i": {"index": 0, "confidence": 97, "note": "Headings list follows document order"},
+"xl-ho-1-1-g": {"index": 2, "confidence": 99, "note": "18+12+20=50, +10=60"},
+"xl-ho-1-1-h": {"index": 0, "confidence": 97, "note": "Formula omits D5, so stays 19"},
+"xl-ho-1-1-j": {"index": 1, "confidence": 99, "note": "25+30+40 typed=95; F4 not referenced"},
+"xl-ho-1-1-l": {"index": 3, "confidence": 99, "note": "D2 follows B2 (60), E2 typed stays 45"}
+}}
