@@ -1,8 +1,9 @@
 /// The admin analytics reports beside the Overview (ANA-108, ANA-204), read
 /// from the protected RPCs in
 /// `20261205010000_ana_108_admin_analytics_surfaces.sql`,
-/// `20261208010000_ana_204_gap_report.sql` and
-/// `20261210010000_ana_201_official_link_journey.sql`.
+/// `20261208010000_ana_204_gap_report.sql`,
+/// `20261210010000_ana_201_official_link_journey.sql` and
+/// `20261211010000_ana_202_learning_change.sql`.
 ///
 /// Parsing is strict on purpose: a malformed answer must show as unavailable,
 /// never as a zero or a half-filled report.
@@ -285,6 +286,7 @@ class ContentCoverage {
     required this.objectives,
     required this.objectivesWithLesson,
     required this.objectivesWithChecks,
+    required this.objectivesComparable,
     required this.checksPerObjective,
     required this.lessons,
     required this.lessonsWithSource,
@@ -301,6 +303,7 @@ class ContentCoverage {
       objectives: n('objectives'),
       objectivesWithLesson: n('objectives_with_lesson'),
       objectivesWithChecks: n('objectives_with_checks'),
+      objectivesComparable: n('objectives_comparable'),
       checksPerObjective: n('checks_per_objective'),
       lessons: n('lessons'),
       lessonsWithSource: n('lessons_with_source'),
@@ -314,9 +317,135 @@ class ContentCoverage {
   final int objectives;
   final int objectivesWithLesson;
   final int objectivesWithChecks;
+
+  /// Two or more questions alike enough to compare before and after.
+  final int objectivesComparable;
   final int checksPerObjective;
   final int lessons;
   final int lessonsWithSource;
+}
+
+/// Average scores from 0 to 1, and the range the change in them plausibly lies
+/// in.
+typedef ScoreAverages = ({
+  double first,
+  double second,
+  double change,
+  double low,
+  double high,
+});
+
+/// The same people's scores on two sets of different but alike questions, about
+/// one objective each time (ANA-202).
+class ScoreComparison {
+  const ScoreComparison({
+    required this.compared,
+    required this.averages,
+    required this.directions,
+  });
+
+  factory ScoreComparison.fromJson(Object? json) {
+    final map = _map(json, 'comparison');
+    final compared = AnalyticsCount.fromJson(map['compared']);
+    final averages = map['averages'] == null
+        ? null
+        : _averages(_map(map['averages'], 'averages'));
+    if (averages != null && (compared.people ?? 0) < 20) _bad('averages');
+    final directions = map['directions'] == null
+        ? null
+        : _directions(_map(map['directions'], 'directions'));
+    if (directions != null &&
+        directions.higher + directions.same + directions.lower !=
+            compared.people) {
+      _bad('directions');
+    }
+    return ScoreComparison(
+      compared: compared,
+      averages: averages,
+      directions: directions,
+    );
+  }
+
+  static ScoreAverages _averages(Map<String, dynamic> map) {
+    double n(String key, {bool share = false}) {
+      final value = map[key];
+      if (value is! num || (share && (value < 0 || value > 1))) _bad(key);
+      return value.toDouble();
+    }
+
+    final averages = (
+      first: n('first', share: true),
+      second: n('second', share: true),
+      change: n('change'),
+      low: n('low'),
+      high: n('high'),
+    );
+    if (averages.low > averages.change || averages.high < averages.change) {
+      _bad('range');
+    }
+    return averages;
+  }
+
+  static ({int higher, int same, int lower}) _directions(
+    Map<String, dynamic> map,
+  ) {
+    int n(String key) {
+      final people = _int(map[key], key);
+      return people > 0 && people < 5 ? _bad('small group') : people;
+    }
+
+    return (higher: n('higher'), same: n('same'), lower: n('lower'));
+  }
+
+  /// People, and the objectives compared for them.
+  final AnalyticsCount compared;
+
+  /// Null under 20 people.
+  final ScoreAverages? averages;
+
+  /// People who scored higher, the same or lower the second time. Null when one
+  /// of the three rests on one to four people.
+  final ({int higher, int same, int lower})? directions;
+}
+
+/// Do scores go up after finishing an objective's lessons, and stay up? It does
+/// not say that the lessons caused it.
+class LearningChange {
+  const LearningChange({
+    required this.days,
+    required this.firstWeekDays,
+    required this.laterUntilDays,
+    required this.finished,
+    required this.after,
+    required this.later,
+  });
+
+  factory LearningChange.fromJson(Object? json) {
+    final map = _map(json, 'learning_change');
+    return LearningChange(
+      days: _int(map['days'], 'days'),
+      firstWeekDays: _int(map['first_week_days'], 'first_week_days'),
+      laterUntilDays: _int(map['later_until_days'], 'later_until_days'),
+      finished: AnalyticsCount.fromJson(map['finished']),
+      after: ScoreComparison.fromJson(map['after']),
+      later: ScoreComparison.fromJson(map['later']),
+    );
+  }
+
+  /// How far back a person may have finished the lessons. Not the report's
+  /// window.
+  final int days;
+  final int firstWeekDays;
+  final int laterUntilDays;
+
+  /// Objectives whose lessons someone marked complete, comparable or not.
+  final AnalyticsCount finished;
+
+  /// Before finishing the lessons, then in the week after.
+  final ScoreComparison after;
+
+  /// In the week after, then later.
+  final ScoreComparison later;
 }
 
 /// Scored answers, people's own marks and plain activity, kept apart.
@@ -328,6 +457,7 @@ class LearningReport {
     required this.notMeasured,
     this.optedInPeople,
     this.goalsCreated,
+    this.learningChange,
     this.scoredQuestions,
     this.timedExamsFinished,
     this.lessonsMarkedComplete,
@@ -340,7 +470,9 @@ class LearningReport {
     final content = ContentCoverage.fromJson(json['content']);
     final notMeasured = _unmeasured(json['not_measured']);
     if (status != 'measured') {
-      if (json['opted_in_people'] != null || json['scored_questions'] != null) {
+      if (json['opted_in_people'] != null ||
+          json['scored_questions'] != null ||
+          json['learning_change'] != null) {
         _bad('withheld report with figures');
       }
       return LearningReport(
@@ -357,6 +489,7 @@ class LearningReport {
       notMeasured: notMeasured,
       optedInPeople: _int(json['opted_in_people'], 'opted_in_people'),
       goalsCreated: AnalyticsBreakdown.fromJson(json['goals_created']),
+      learningChange: LearningChange.fromJson(json['learning_change']),
       scoredQuestions: AnalyticsCount.fromJson(json['scored_questions']),
       timedExamsFinished: AnalyticsCount.fromJson(json['timed_exams_finished']),
       lessonsMarkedComplete: AnalyticsCount.fromJson(
@@ -372,6 +505,7 @@ class LearningReport {
   final List<UnmeasuredFact> notMeasured;
   final int? optedInPeople;
   final AnalyticsBreakdown? goalsCreated;
+  final LearningChange? learningChange;
   final AnalyticsCount? scoredQuestions;
   final AnalyticsCount? timedExamsFinished;
   final AnalyticsCount? lessonsMarkedComplete;

@@ -10,6 +10,7 @@
    "lessons": 46,
    "lessons_with_source": 46,
    "objectives": 46,
+   "objectives_comparable": 42,
    "objectives_with_checks": 46,
    "objectives_with_lesson": 46
   },
@@ -18,8 +19,12 @@
   "min_people": 5,
   "not_measured": [
    {
-    "measure": "How much people learned",
-    "reason": "It needs matched checks before and after studying, scored the same way. Those are not paired yet."
+    "measure": "Whether LearningApp caused a change",
+    "reason": "People choose what to study and when to take checks. Only a planned comparison could show a cause."
+   },
+   {
+    "measure": "Timed exams before and after",
+    "reason": "Each person can take a goal's timed exam once, so there is no second result to compare."
    },
    {
     "measure": "Verified goal completion",
@@ -45,6 +50,7 @@
    "lessons": 47,
    "lessons_with_source": 46,
    "objectives": 48,
+   "objectives_comparable": 44,
    "objectives_with_checks": 46,
    "objectives_with_lesson": 47
   },
@@ -101,6 +107,43 @@
     "status": "measured"
    }
   },
+  "learning_change": {
+   "after": {
+    "averages": {
+     "change": 0.475,
+     "first": 0.275,
+     "high": 0.889,
+     "low": 0.061,
+     "second": 0.75
+    },
+    "compared": {
+     "count": 21,
+     "people": 20,
+     "status": "measured"
+    },
+    "directions": {
+     "higher": 15,
+     "lower": 5,
+     "same": 0
+    }
+   },
+   "days": 180,
+   "finished": {
+    "status": "withheld"
+   },
+   "first_week_days": 7,
+   "later": {
+    "averages": null,
+    "compared": {
+     "count": 8,
+     "people": 8,
+     "status": "measured"
+    },
+    "directions": null
+   },
+   "later_until_days": 60,
+   "min_people_average": 20
+  },
   "lessons_marked_complete": {
    "count": 5,
    "people": 5,
@@ -109,8 +152,12 @@
   "min_people": 5,
   "not_measured": [
    {
-    "measure": "How much people learned",
-    "reason": "It needs matched checks before and after studying, scored the same way. Those are not paired yet."
+    "measure": "Whether LearningApp caused a change",
+    "reason": "People choose what to study and when to take checks. Only a planned comparison could show a cause."
+   },
+   {
+    "measure": "Timed exams before and after",
+    "reason": "Each person can take a goal's timed exam once, so there is no second result to compare."
    },
    {
     "measure": "Verified goal completion",
@@ -152,6 +199,7 @@
    "lessons": 46,
    "lessons_with_source": 46,
    "objectives": 46,
+   "objectives_comparable": 42,
    "objectives_with_checks": 46,
    "objectives_with_lesson": 46
   },
@@ -160,8 +208,12 @@
   "min_people": 5,
   "not_measured": [
    {
-    "measure": "How much people learned",
-    "reason": "It needs matched checks before and after studying, scored the same way. Those are not paired yet."
+    "measure": "Whether LearningApp caused a change",
+    "reason": "People choose what to study and when to take checks. Only a planned comparison could show a cause."
+   },
+   {
+    "measure": "Timed exams before and after",
+    "reason": "Each person can take a goal's timed exam once, so there is no second result to compare."
    },
    {
     "measure": "Verified goal completion",

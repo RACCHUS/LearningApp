@@ -6,7 +6,7 @@ SET LOCAL search_path = public, extensions;
 SELECT plan(46);
 
 SELECT is((SELECT approved_policy_version FROM analytics.product_release_gate WHERE id = 1),
-  'basic-2026-12-03', 'The approved notice is the one the app shows');
+  'basic-2026-12-04', 'The approved notice is the one the app shows');
 
 INSERT INTO auth.users (id, email, is_anonymous, raw_app_meta_data) VALUES
   ('a1060000-0000-4000-8000-000000000001', 'ana106@example.invalid', false,
@@ -82,15 +82,15 @@ SELECT ok(NOT has_function_privilege('authenticated',
   'The value list is internal');
 SELECT throws_ok($$ SELECT public.set_product_analytics_consent(true) $$, '42501', NULL,
   'An app that names no notice cannot opt anyone in');
-SELECT throws_ok($$ SELECT public.set_product_analytics_consent(true, 'basic-2026-12-02') $$,
+SELECT throws_ok($$ SELECT public.set_product_analytics_consent(true, 'basic-2026-12-03') $$,
   '42501', NULL, 'An app that shows the earlier notice cannot opt anyone in');
 SELECT is((SELECT count(*)::integer FROM analytics.product_consents
             WHERE user_id = 'a1060000-0000-4000-8000-000000000001'), 0,
   'A refused opt-in stores nothing');
-SELECT is(public.set_product_analytics_consent(true, 'basic-2026-12-03') ->> 'consented', 'true',
+SELECT is(public.set_product_analytics_consent(true, 'basic-2026-12-04') ->> 'consented', 'true',
   'The approved notice can be agreed to');
 SELECT is((SELECT policy_version FROM analytics.product_consents
-            WHERE user_id = 'a1060000-0000-4000-8000-000000000001'), 'basic-2026-12-03',
+            WHERE user_id = 'a1060000-0000-4000-8000-000000000001'), 'basic-2026-12-04',
   'The consent records which notice was agreed to');
 
 -- What the app sends is accepted ---------------------------------------------

@@ -182,6 +182,67 @@ void main() {
     expect(find.text('Goals with a curriculum'), findsOneWidget);
   });
 
+  testWidgets('learning shows scores before and after, and what is withheld', (
+    tester,
+  ) async {
+    await open(tester, _Service(), 'Learning & content');
+    final compared = find.text('Could be compared');
+    expect(compared, findsNWidgets(2));
+    expect(valueOf('Finished all lessons'), 'Withheld (fewer than 5 people)');
+    expect(valueOf('Could be compared'), '21 objectives by 20 people');
+    expect(valueOf('Scored higher'), '15 people');
+    expect(valueOf('Scored the same'), '0 people');
+    expect(valueOf('Scored lower'), '5 people');
+    expect(valueOf('Average before finishing'), '28%');
+    expect(valueOf('Average in the 7 days after'), '75%');
+    expect(valueOf('Change'), '+48 points');
+    expect(valueOf('Plausible range'), '+6 to +89 points');
+    expect(find.textContaining('The range includes zero'), findsNothing);
+    // Later: eight people, three of whom did worse.
+    expect(find.text('8 objectives by 8 people'), findsOneWidget);
+    expect(
+      valueOf('Higher, same or lower'),
+      'Not shown: one part rests on fewer than 5 people',
+    );
+    expect(valueOf('Average scores'), 'Needs 20 people');
+    expect(
+      find.textContaining('does not show that the lessons caused'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a change that may be zero says so, and nobody yet is not a zero', (
+    tester,
+  ) async {
+    final json = _answer('learning_full');
+    final change = json['learning_change'] as Map<String, dynamic>;
+    ((change['after'] as Map)['averages'] as Map).addAll({
+      'second': 0.255,
+      'change': -0.02,
+      'low': -0.1,
+      'high': 0.06,
+    });
+    change['later'] = {
+      'compared': {'status': 'measured', 'people': 0, 'count': 0},
+      'averages': null,
+      'directions': {'higher': 0, 'same': 0, 'lower': 0},
+    };
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SingleChildScrollView(
+          child: LearningReportView(LearningReport.fromJson(json)),
+        ),
+      ),
+    );
+    expect(valueOf('Change'), '−2 points');
+    expect(valueOf('Plausible range'), '−10 to +6 points');
+    expect(find.textContaining('The range includes zero'), findsOneWidget);
+    // Nobody could be compared later: no row of zeros.
+    expect(find.text('None'), findsWidgets);
+    expect(find.text('0 people'), findsOneWidget);
+    expect(find.text('Average scores'), findsNothing);
+  });
+
   testWidgets('gaps names goals, missing parts, requests and empty searches', (
     tester,
   ) async {

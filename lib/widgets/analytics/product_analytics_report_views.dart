@@ -369,6 +369,80 @@ Widget _afterLinks(AfterOfficialLinks? later) => AnalyticsSection(
         ],
 );
 
+String _percent(double score) => '${(score * 100).round()}%';
+
+String _points(double change) {
+  final points = (change * 100).round();
+  return '${points > 0 ? '+' : points < 0 ? '−' : ''}${points.abs()}';
+}
+
+/// One comparison: who could be compared, how many went up or down, and the
+/// averages once they say something about a group.
+List<Widget> _comparison(ScoreComparison c, String first, String second) {
+  final nobody = c.compared.isMeasured && c.compared.count == 0;
+  return [
+    AnalyticsFigure(
+      'Could be compared',
+      analyticsCount(c.compared, 'objective', 'objectives'),
+    ),
+    if (c.directions case final d? when !nobody) ...[
+      AnalyticsFigure('Scored higher', '${d.higher} people', indent: true),
+      AnalyticsFigure('Scored the same', '${d.same} people', indent: true),
+      AnalyticsFigure('Scored lower', '${d.lower} people', indent: true),
+    ] else if (c.compared.isMeasured && !nobody)
+      const AnalyticsFigure(
+        'Higher, same or lower',
+        'Not shown: one part rests on fewer than 5 people',
+        indent: true,
+      ),
+    if (c.averages case final a?) ...[
+      AnalyticsFigure(first, _percent(a.first)),
+      AnalyticsFigure(second, _percent(a.second)),
+      AnalyticsFigure('Change', '${_points(a.change)} points'),
+      AnalyticsFigure(
+        'Plausible range',
+        '${_points(a.low)} to ${_points(a.high)} points',
+        indent: true,
+      ),
+      if (a.low <= 0 && a.high >= 0)
+        const Text('The range includes zero, so this may be no change at all.'),
+    ] else if (!nobody)
+      const AnalyticsFigure('Average scores', 'Needs 20 people'),
+  ];
+}
+
+List<Widget> _learningChange(LearningChange c) => [
+  AnalyticsSection(
+    title: 'Scores before and after the lessons',
+    about: 'The same people on the same objective, with different questions of '
+        'the same type and difficulty that are not in the lessons. Only first '
+        'answers count. Objectives finished in the last ${c.days} days, '
+        'whatever period is chosen above. It does not show that the lessons '
+        'caused the change.',
+    children: [
+      AnalyticsFigure(
+        'Finished all lessons',
+        analyticsCount(c.finished, 'objective', 'objectives'),
+      ),
+      ..._comparison(
+        c.after,
+        'Average before finishing',
+        'Average in the ${c.firstWeekDays} days after',
+      ),
+    ],
+  ),
+  AnalyticsSection(
+    title: 'Did it last?',
+    about: 'The same comparison: the first ${c.firstWeekDays} days after '
+        'finishing, then day ${c.firstWeekDays} to ${c.laterUntilDays}.',
+    children: _comparison(
+      c.later,
+      'Average in the first ${c.firstWeekDays} days',
+      'Average later',
+    ),
+  ),
+];
+
 class LearningReportView extends StatelessWidget {
   const LearningReportView(this.report, {super.key});
 
@@ -389,7 +463,7 @@ class LearningReportView extends StatelessWidget {
         _AsOf(
           r.asOf,
           'Figures about people count only those who opted in, and never show '
-          'a score.',
+          'one person\'s score.',
         ),
         if (missing != null)
           missing
@@ -408,6 +482,7 @@ class LearningReportView extends StatelessWidget {
               ),
             ],
           ),
+          ..._learningChange(r.learningChange!),
           AnalyticsSection(
             title: 'Marked by the person',
             about: 'Not evidence: someone said they finished.',
@@ -453,6 +528,10 @@ class LearningReportView extends StatelessWidget {
             AnalyticsFigure(
               'Objectives with ${c.checksPerObjective} or more independent checks',
               '${c.objectivesWithChecks} of ${c.objectives}',
+            ),
+            AnalyticsFigure(
+              'Objectives whose checks can be compared before and after',
+              '${c.objectivesComparable} of ${c.objectives}',
             ),
             AnalyticsFigure(
               'Lessons with a recorded source',

@@ -168,8 +168,8 @@ class _ProductAnalyticsPrivacyScreenState
     if (!mounted || !_sameUser) return;
     setState(() {
       _status = next;
-      _message = 'Consent withdrawn. Server-stored product events were '
-          'erased and $cleared queued item(s) cleared on this device.';
+      _message = 'Consent withdrawn. Server-stored product events and kept '
+          'first answers were erased and $cleared queued item(s) cleared on this device.';
     });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(_message!)),
@@ -186,10 +186,11 @@ class _ProductAnalyticsPrivacyScreenState
         content: const Text(
           'If you opt in, LearningApp records which main screens you open, '
           'when the app starts and which lesson you open, linked to your '
-          'account. It never records your answers, anything you type, AI '
-          'replies, lesson content, search text or payment data. You can '
-          'withdraw at any time, which deletes what was recorded. This is '
-          'separate from saving your learning progress.\n\n'
+          'account. It never records anything you type, AI replies, lesson '
+          'content, search text or payment data. You can withdraw at any '
+          'time, which deletes what was recorded. This is separate from '
+          'saving your learning progress.\n\n'
+          '$firstAnswersNotice\n\n'
           '$searchesLinksAndFailuresNotice\n\n'
           '$outsideStudyCountsNotice',
         ),
@@ -226,7 +227,7 @@ class _ProductAnalyticsPrivacyScreenState
     await Clipboard.setData(ClipboardData(text: json));
     if (!mounted || !_sameUser) return;
     setState(() {
-      _message = 'Your product event export was copied to the clipboard. '
+      _message = 'Your product event and first answer export was copied to the clipboard. '
           'Save it privately, then clear the clipboard on a shared device.';
     });
     ScaffoldMessenger.of(context).showSnackBar(
@@ -280,18 +281,20 @@ class _ProductAnalyticsPrivacyScreenState
                   children: [
                     const Text(
                       'Product analytics is optional and off by default. '
-                      'It is separate from learning progress, scored '
-                      'assessments and study-time records.',
+                      'Your learning progress, scores and study time are '
+                      'saved whether or not you opt in.',
                     ),
                     const SizedBox(height: 12),
                     const Text(
                       'If you opt in, it records which main screens you open '
                       '(Learn, Library, Progress), when the app starts, and '
                       'which lesson you open, linked to your account. It '
-                      'never records your answers, anything you type, AI '
-                      'replies, lesson content, search text or payment '
-                      'information. Withdrawing deletes what was recorded.',
+                      'never records anything you type, AI replies, lesson '
+                      'content, search text or payment information. '
+                      'Withdrawing deletes what was recorded.',
                     ),
+                    const SizedBox(height: 12),
+                    const Text(firstAnswersNotice),
                     const SizedBox(height: 12),
                     const Text(searchesLinksAndFailuresNotice),
                     const SizedBox(height: 12),
@@ -365,10 +368,10 @@ class _ProductAnalyticsPrivacyScreenState
                     ),
                     const SizedBox(height: 12),
                     const Text(
-                      'Server events have a proposed 90-day maximum '
-                      'retention period, pending operational approval. '
-                      'Withdrawal deletes server-stored product events; '
-                      'it does not delete your learning progress. '
+                      'Product events are kept for up to 90 days. First '
+                      'answers are kept until you opt out or delete your '
+                      'account. Withdrawal deletes both; it does not delete '
+                      'your learning progress. '
                       'Exported data may contain personal activity history.',
                     ),
                   ],
