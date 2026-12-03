@@ -105,6 +105,7 @@ jobs:
           deno test supabase/functions/send-study-reminders/dispatch_test.ts
           deno test --allow-read test/web/push_sw_test.js
           deno test --allow-read test/web/share_sw_test.js
+          deno test --allow-read test/web/connect_assistant_test.js
           deno check supabase/functions/send-study-reminders/index.ts
           deno test supabase/functions/managed-ai-generate/gemini_test.ts
           deno test --allow-read supabase/functions/_shared/

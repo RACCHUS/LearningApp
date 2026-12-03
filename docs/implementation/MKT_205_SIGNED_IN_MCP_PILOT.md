@@ -1,8 +1,8 @@
 # MKT-205: signed-in read-only MCP pilot
 
-**Status (2026-12-02):** built and tested as far as it can be without a sign-in server. **Switched OFF and not deployed.** The three switches `ai.external_mcp`, `mcp.remote` and `mcp.personal_read` are OFF and not release-ready. The migration has not been applied to production, the Edge Function has not been deployed, and Supabase's OAuth 2.1 server is disabled in production (checked 2026-12-02: its discovery address answers "OAuth server is disabled"). No Flutter code was added.
+**Status (2026-12-03):** built, **switched OFF, refusing every request.** The three switches `ai.external_mcp`, `mcp.remote` and `mcp.personal_read` are OFF and not release-ready. Both migrations are in production: the front door refuses, and the rule that [confines an outside assistant's token](#confining-an-outside-clients-token) has been active since 2026-12-03. The Edge Function has not been deployed, and Supabase's OAuth 2.1 server is disabled in production (checked 2026-12-02: its discovery address answers "OAuth server is disabled"), so no such token can exist there.
 
-**It cannot go live yet.** Two screens are not built and no AI host has completed sign-in; see [Before going live](#before-going-live). The rule that confines an outside assistant's token to these three tools is built (2026-12-02, also dark and not deployed); see [Confining an outside client's token](#confining-an-outside-clients-token).
+**The two app screens are built (2026-12-03) and off:** [approve and disconnect](#the-app-screens). The whole path was walked with them on a local stack running production's Auth version, with a script as the assistant. No real AI host has signed in yet. What is left is in [Before going live](#before-going-live).
 
 This is the second MCP pilot. The first (`MKT_105_PUBLIC_MCP_PILOT.md`) serves public catalog data to anyone. This one lets a learner connect an outside AI assistant to their own account, so the assistant can answer "what am I studying, how much have I done, what is due?".
 
@@ -40,6 +40,9 @@ The tools the Phase 0 audit called `get_learner_state` and `get_due_items` are r
 | Database client | `supabase/functions/mcp-personal/backend.ts` |
 | Entry point | `supabase/functions/mcp-personal/index.ts` |
 | Local stand-in for host testing | `tool/mcp_personal/local_compat_server.ts` |
+| Page Supabase sends people to; passes the request id on to the app | `web/connect-assistant.html` |
+| Approval screen, list and disconnect screen | `lib/screens/settings/connect_assistant_screen.dart`, `connected_assistants_screen.dart` |
+| Calls to Supabase Auth's consent endpoints; whether the feature is on | `lib/services/account/outside_assistant_service.dart`, `lib/providers/outside_assistant_provider.dart` |
 
 Hosting is a Supabase Edge Function inside the existing project. It reads `SUPABASE_URL` and `SUPABASE_ANON_KEY`, which the platform provides, and optionally `MCP_PERSONAL_PUBLIC_URL` and `MCP_ALLOWED_ORIGINS`. It needs no secret and never reads the privileged key; a test fails if the source mentions it.
 
@@ -125,11 +128,48 @@ Three things differ from what the specification assumes, all because of how Supa
 - **Tokens are not bound to this endpoint.** The specification asks a server to check that a token was issued for it (the `resource` parameter, RFC 8707). Supabase does not document that parameter and issues every token for the audience `authenticated`. This endpoint checks issuer, audience and that the token belongs to an approved OAuth client session, which is the most the token allows. See the first item under [Before going live](#before-going-live).
 - **The function calls the database with the person's own token.** The specification forbids passing a host's token on to a different service. Here the database is the same project that issued the token and is the audience named in it; it is how row ownership is established without a privileged key. Nothing else receives the token.
 
+## The app screens
+
+Off while any of the three switches is off. The app calls Supabase Auth directly (`/oauth/authorizations/{id}`, `…/consent`, `/user/oauth/grants`), because the Flutter library this app uses (`gotrue` 2.13.0) does not have those calls.
+
+**Approval, `/#/connect-assistant`.** Supabase sends the person to the Site URL plus a configured path. The app's routes live after the `#`, so that path must be `/connect-assistant.html`, a small page that moves the request id behind the `#` and drops everything else.
+
+- Reading a request ties it to the account that reads it. So nothing is asked of Auth until the switches are on and a registered person is signed in. Signed out, as a guest, switched off or with a broken link, the screen says so and that nothing was shared.
+- It shows the name the assistant gave itself with the words "LearningApp has not checked who runs it", the place the person goes back to, the account, what it could read and what it could not. The name is stripped of characters that hide or reorder text. No picture is loaded from the assistant.
+- *Do not connect* and *Connect* are the same kind of button, with refusing first.
+- When no answer arrives after a decision, the screen says it does not know and points to the list. It never reports a lost answer as a refusal.
+- Someone approved before goes straight back, as Auth decides.
+- It opens only `https` addresses, `http` on this computer, and app addresses; never `javascript:`, `data:` or a file.
+
+**Connected assistants, `/#/settings/connected-assistants`.** Lists what the person approved, with the date, and disconnects after a question. The Settings entry shows to registered people while the switches are on. The screen itself ignores the switches, so an approval can always be taken back.
+
+**Text for the owner to approve before this goes live.** It is in the two screens as `assistantCanRead`, `assistantCannot` and the sentences around them. The list says the assistant could read the person's email address, and the name and picture from their Google sign-in, because Auth gives an approved client those whatever this endpoint returns.
+
+Two limits:
+
+- A person who was not signed in has to start again from their assistant after signing in. Google sign-in leaves the page and returns to the start of the app, and a request lasts about ten minutes.
+- If the switches are turned off after people have connected assistants, the tools stop, but an approved client can still read the email address from Auth, and the Settings entry is hidden. Turn off the OAuth server in the dashboard as well.
+
+### Walked on 2026-12-03
+
+On a separate throwaway local stack with Auth 2.199.0 (production's version on 2026-12-02), an ES256 signing key like production's, the OAuth server on, all migrations and the three switches on in that database only. The release web build was served with the production security headers. A script played the assistant: it registered itself and used authorization code with PKCE. The stack was deleted afterwards; production was not touched.
+
+| Step | Result |
+|---|---|
+| Signed out, then as a guest | Told to sign in first; no request to Auth |
+| Signed in, *Do not connect* | The assistant got `access_denied`; no approval and no session were created |
+| Signed in, *Connect* | The assistant got a code and exchanged it for a token with `client_id` |
+| The token on the real `mcp-personal` function (run with Deno on this machine) | All three tools answered. This account had no study, so the answers were empty; real rows were checked on 2026-12-02 |
+| The token elsewhere | Reading a table 403. Changing the password, changing the email, adding a second factor and listing approvals: 403, "OAuth client access tokens are not allowed to access this endpoint". Storage lists nothing. Reading `/user` works and shows the email, as the approval screen says |
+| Approved before | Straight back to the assistant |
+| *Disconnect* in the app | The list is empty; the next tool call 401; refreshing the token refused; `/user` refused |
+| Switches off | "Switched off"; no request to Auth; no Settings entry |
+
 ## Confining an outside client's token
 
 A token Supabase issues to an outside client is an ordinary signed-in token for that learner, with one extra claim, `client_id`. Supabase has no custom scopes and says scopes do not limit API access. Without a rule, any client a learner approves could call the whole API as that learner: read and write their study data, and call every function a signed-in user can (150 or so; see `docs/analytics/ANA_010_SECURITY_AND_SCHEDULER.md`). "Read-only, three tools" would be true of this endpoint and false of the token.
 
-Migration `20261209020000` adds the rule. It is built and tested, **not deployed**, and changes no switch. A token counts as an outside client's when its `client_id` claim is present and is not null or empty. Every other token (app sessions, guests, the anonymous key, the service key) is untouched. The rule has no switch of its own: it applies whether the pilot is on or off, so a token is never less confined than the pilot is live.
+Migration `20261209020000` adds the rule. It has been in production since 2026-12-03 and changes no switch. A token counts as an outside client's when its `client_id` claim is present and is not null or empty. Every other token (app sessions, guests, the anonymous key, the service key) is untouched. The rule has no switch of its own: it applies whether the pilot is on or off, so a token is never less confined than the pilot is live.
 
 | Where the token could be used | What refuses it | Tested with |
 |---|---|---|
@@ -169,9 +209,15 @@ On a separate throwaway local stack (its own database, gateway, REST layer, Auth
 
 The migration was written as `20261203070000`. While its pull request waited out a GitHub Actions outage, production moved on to `20261209010000`. The guarded deploy accepts only migrations newer than the live history, so the file, never merged and never applied anywhere, became `20261209020000`. Its SQL is the same except for that number in one comment. The Excel workbook check, which reached `main` in the same period, was given the refusal then.
 
+### In production since 2026-12-03
+
+Applied through the guarded deploy. The same walk as a guest ran before and after with the same results: public reads, guest sign-in, profile, saving, renaming and reading a goal, storage, and deleting the account. The guard runs for guest and signed-in requests, and the storage and realtime policies are there. There were no OAuth clients, approvals or sessions in production.
+
+**On a shared local database:** `pgrst.db_pre_request` is set on the role `authenticator`, which belongs to the whole database server, not to one database. Applying this migration to a copy in the shared local server therefore leaves the setting behind for every other database on it, and that API fails at its next restart because `api_guard` is missing there. Use a separate stack, or afterwards run `ALTER ROLE authenticator RESET pgrst.db_pre_request;` on the shared one.
+
 ### What this does not cover
 
-- **Supabase Auth's own endpoints.** These are not in the database's reach. On Auth 2.184.0 (the local version) the real client token changed the learner's password, enrolled a second factor and signed out every session. A changed password gives an ordinary, unconfined sign-in, so on that version the rule could be walked around. Supabase Auth 2.198.0 (2026-11-13) restricts OAuth client tokens to the OAuth endpoints and reading `/user` (its changelog and source). Production reported 2.199.0 on 2026-12-02. **This was not run against 2.198 or later.** It must be checked with a real token before any learner approves a client, and the OAuth server must not be enabled on an Auth version older than 2.198.0, including a self-hosted one.
+- **Supabase Auth's own endpoints.** These are not in the database's reach. On Auth 2.184.0 (the local version) the real client token changed the learner's password, enrolled a second factor and signed out every session. A changed password gives an ordinary, unconfined sign-in, so on that version the rule could be walked around. Supabase Auth 2.198.0 (2026-11-13) restricts OAuth client tokens to the OAuth endpoints and reading `/user` (its changelog and source). Production reported 2.199.0 on 2026-12-02. **Run against 2.199.0 on 2026-12-03:** a real client token was refused on the password, the email, a second factor and the list of approvals ([the walk](#walked-on-2026-12-03)). The OAuth server must not be enabled on an Auth version older than 2.198.0, including a self-hosted one.
 - **The account's email.** An approved client can read the learner's email address and profile details from Auth (`/user`, `/oauth/userinfo`). That is what approving a client grants, whatever this endpoint returns. The approval screen and the privacy notice must say so.
 - **Realtime public channels.** Any holder of the public key can join and send on a public channel, and so can a client token. The app sends nothing on them. Switching off "Allow public access" in the Realtime settings would close this; it is an owner setting and is not needed today.
 - **Public storage buckets** are readable without any token. There are none.
@@ -192,15 +238,17 @@ The REST layer picks the change up without a restart (run both ways on the throw
 
 In order.
 
-1. **Confine outside clients' tokens. Built 2026-12-02, not deployed.** See [Confining an outside client's token](#confining-an-outside-clients-token). Still to do before the OAuth server is enabled: deploy the migration with the guarded path and redeploy `managed-ai-generate` and `excel-workbook-check`; confirm production still runs Auth 2.198.0 or later; then, with the first real token, check that a table read is refused (403) and that changing the password through Auth is refused.
-2. **The approval screen. Not built.** A page in the app at the configured path where a signed-in learner sees which assistant is asking and what it will be able to read, and can approve or refuse. Wording to keep: what is shared (goal names and study counts), what is not (questions, answers, other people), that it is optional and nothing in the app depends on it, and how to disconnect. Refusing must be as easy as approving. Whether the Flutter Supabase library exposes the three consent calls was not checked. The page text needs the owner's approval.
-3. **A "connected assistants" screen** in Settings to list and revoke approvals (`getUserGrants`, `revokeGrant`). Without it a learner cannot disconnect an assistant themselves.
+1. **Confine outside clients' tokens. In production since 2026-12-03.** Still to do before the OAuth server is enabled: redeploy `managed-ai-generate` and `excel-workbook-check` for their refusals, and confirm production still runs Auth 2.198.0 or later. With the first real token there, repeat the 403 checks from [the walk](#walked-on-2026-12-03).
+2. **The approval screen. Built 2026-12-03, off.** The owner approves its text ([the app screens](#the-app-screens)), and a web release carries it.
+3. **The "Connected assistants" screen. Built 2026-12-03, off.** The same.
 4. **Decide how hosts register.** Supabase offers manual client registration and optional dynamic registration. The 2026-07-28 specification deprecates dynamic registration in favour of client-identifier documents, which Supabase's documentation does not mention. Manual registration means one client per host, created by the owner. Dynamic registration lets any software register itself.
-5. **Owner steps in the Supabase dashboard** (none done; this work must not do them): Authentication → OAuth Server → enable, set the authorization path, choose dynamic registration on or off; check the Site URL; create a client under OAuth Apps if registering by hand.
-6. **Test against a running Auth server**, locally first (`[auth.oauth_server]` in `supabase/config.toml`, not changed here): a host completes sign-in; a token it receives passes the checks above; revoking the approval stops the next call; the session and approval rows look as this code expects.
-7. Apply the migrations with the guarded path, deploy the functions (`supabase functions deploy mcp-personal`, and `managed-ai-generate` and `excel-workbook-check` for their refusals), check `mcp-personal` answers 401 without a token and 503 with one.
+5. **Owner steps in the Supabase dashboard** (none done; this work must not do them): Authentication → OAuth Server → enable, set the authorization path to `/connect-assistant.html`, choose dynamic registration on or off; check that the Site URL is the live app's address (Auth also refuses approvals sent from any other address that is not in the redirect list); create a client under OAuth Apps if registering by hand.
+6. **Test against a running Auth server: done locally on 2026-12-03 with a script as the host.** Still to do: a real AI host signing in.
+7. Deploy the functions (`supabase functions deploy mcp-personal`, and `managed-ai-generate` and `excel-workbook-check` for their refusals), check `mcp-personal` answers 401 without a token and 503 with one.
 8. A reviewed migration setting `release_ready` for the three keys, updating the first assertion of the pgTAP file, which pins the OFF state; then the switches in `/admin/features`.
-9. The privacy notice must say that a learner can connect an outside assistant and what it receives.
+9. The privacy notice must say that a learner can connect an outside assistant and what it receives. Proposed text for the owner, not yet in `docs/legal/PRIVACY_POLICY.md`:
+
+   > **Outside AI assistants you connect**: if you connect an outside AI assistant to your account, it can read the names of your goals with their dates, counts of your study and of the reviews that are due, your email address, and the name and picture from your Google sign-in. It cannot read questions, your answers, notes or cards, or change anything. Nothing is shared unless you connect one. The company that runs the assistant handles what it reads under its own privacy policy. You can disconnect it at any time in Settings; that stops new reading and does not take back what it already has. We keep counts of its requests linked to your account for two days, and totals without you in them.
 
 ## Limits and the meter
 
@@ -283,9 +331,9 @@ The endpoint speaks MCP 2026-07-28 (stateless) and the 2025-03-26, 2025-06-18 an
 | Claude Code 2.0.65 connects with a header token | `claude mcp add --header`, `claude mcp list` against the stand-in | `✓ Connected` |
 | Claude Code 2.0.65 without a token | `claude mcp list` against the stand-in | 401 received; reported as failed to connect; no sign-in attempted by the health check |
 | Tool calls on real rows through a REST layer | The stand-in in database mode, in front of a temporary PostgREST on a copy of the local database with the three switches on in the copy only; tokens signed with a test key, rows written by hand to stand for Supabase's session and approval records | Pass: learners A and B each got only their own goals, summary and due counts from all three tools; an app-session token and a revoked approval got 401 `invalid_token`; an argument naming another person was refused; the 21st call in a minute was refused; the meter held counts only |
-| A host signing in through Supabase's OAuth server | Not run | A script stood in for the host on a throwaway local stack; no AI host has signed in |
-| A token issued by Supabase's OAuth server passing the database checks | A throwaway local stack with Auth 2.184.0 and the OAuth server enabled; switches on in that database only | Pass: the session and approval rows were as the front door expects and all three tools answered. The Edge Function was not in this run: local Auth signs with a shared secret, which the function refuses by design |
-| Revoking in Supabase and seeing the next call refused | The same stack: the learner revoked the grant through Auth | Pass: the next call got `session_ended` |
+| A host signing in through Supabase's OAuth server | A script as the host, with the app's own screens, on Auth 2.199.0 ([the walk](#walked-on-2026-12-03)) | Pass. No real AI host has signed in |
+| A token issued by Supabase's OAuth server passing the database checks | A throwaway local stack with Auth 2.184.0 and the OAuth server enabled; switches on in that database only | Pass: the session and approval rows were as the front door expects and all three tools answered. The Edge Function was not in this run: local Auth signed with a shared secret, which the function refuses by design. With an ES256 key on 2026-12-03 the function accepted the token and all three tools answered |
+| Revoking in Supabase and seeing the next call refused | The same stack: the learner revoked the grant through Auth; again on 2026-12-03 with the app's *Disconnect* | Pass: the next call got `session_ended`, and 401 from the function |
 | The deployed function on Supabase | Not run | Nothing is deployed |
 
 ## Trying it locally
@@ -308,16 +356,18 @@ It prints a test token for a synthetic learner, valid for that run only, and ser
 | 401 before the switches or the database are touched, for a missing token and 22 kinds of bad token | `supabase/functions/mcp-personal/protocol_test.ts` (32 tests) |
 | Refused while OFF for every method of both eras; each switch alone keeps it off; zero database calls when OFF | same |
 | The person's token is the only identity sent; no tool has an argument that could name a person; fields outside the allowlist never leave; errors and logs leak nothing; no privileged key | same |
-
 | The guard is installed and every API role can run it; an outside client's token is refused on table reads and writes, other functions, GraphQL and the schema root, and passes only on the front door; app sessions, guests, the anonymous key and the service key pass everywhere; the front door refuses a call the guard did not see; storage and realtime policies refuse the token; nothing is published to realtime without the policy; no switch changed | `supabase/tests/mcp_outside_client_confinement_test.sql` (49 checks) |
 | An outside client's token is recognised and no other; both functions that use the privileged key make the check | `supabase/functions/_shared/outside_client_test.ts` (6 tests) |
 | The Excel workbook check refuses such a token before asking anyone | `supabase/functions/excel-workbook-check/handler_test.ts` |
+| The app's calls to Auth, its refusals and lost answers; names and addresses made safe | `test/services/outside_assistant_service_test.dart` |
+| The two screens: nothing sent while off, signed out, as a guest or with a bad link; approve, refuse, approved before, disconnect; a small screen with large text; the Settings entry | `test/screens/settings/outside_assistant_screens_test.dart` |
+| The forwarding page passes on the request id and nothing else | `test/web/connect_assistant_test.js` |
 
-All run in CI (`verify-database` runs the pgTAP files; `verify` runs the Deno tests).
+All run in CI (`verify-database` runs the pgTAP files; `verify` runs the Deno and Flutter tests).
 
 ## Known limits
 
-- Supabase's OAuth tokens, sessions and consent rows were checked against a local OAuth server on Auth 2.184.0, not against production's version. If a real token there lacks `session_id` or `client_id`, or a session row lacks its client, every call is refused: it fails closed, and the pilot would not work until the check is corrected.
+- Supabase's OAuth tokens, sessions and consent rows were checked against local OAuth servers on Auth 2.184.0 and 2.199.0, not in production. If a real token there lacks `session_id` or `client_id`, or a session row lacks its client, every call is refused: it fails closed, and the pilot would not work until the check is corrected.
 - The front door is reachable only at `POST /rpc/mcp_personal_call` exactly as the REST layer reports the path. If a hosting change alters that path, the guard refuses the call: the pilot stops, nothing is exposed.
 - One admission at a time: each call briefly locks the settings row. Fine at pilot volume.
 - The summary is for the whole account, not per goal.
