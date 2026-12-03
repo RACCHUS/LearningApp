@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
 
-/// The reports beside the Overview on `/admin/analytics` (ANA-108, ANA-204).
-/// They show what the server answered and nothing else: no figure is added up,
+/// The reports beside the Overview on `/admin/analytics` (ANA-108, ANA-204,
+/// MKT-104). They show what the server answered and nothing else: no figure is added up,
 /// filled in or estimated here.
 
 String analyticsTime(DateTime t) {
@@ -368,6 +368,81 @@ Widget _afterLinks(AfterOfficialLinks? later) => AnalyticsSection(
           ),
         ],
 );
+
+/// Whether people who chose a goal then started on it.
+class FirstStepsReportView extends StatelessWidget {
+  const FirstStepsReportView(this.report, {super.key});
+
+  final FirstStepsReport report;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = report;
+    String day(DateTime t) => analyticsTime(t).substring(0, 10);
+    String people(AnalyticsCount c) => c.isWithheld
+        ? 'Withheld (a group under 5 people)'
+        : c.people == 0
+        ? 'Nobody'
+        : '${c.people} people';
+    final missing = _missing(
+      r.status,
+      'Not measured. Nobody has opted in, so nobody is followed here. This is '
+      'not zero new learners.',
+    );
+    final chosen = r.firstDay == r.lastDay
+        ? 'on ${day(r.firstDay)}'
+        : 'from ${day(r.firstDay)} to ${day(r.lastDay)}';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _AsOf(
+          r.asOf,
+          'Only people who opted in before they chose their first goal are '
+          'counted.',
+        ),
+        if (missing != null)
+          missing
+        else
+          AnalyticsSection(
+            title: 'In the 7 days after choosing a first goal',
+            about: 'First goals chosen $chosen, so everyone has had 7 days. The '
+                'day of choosing is the first.',
+            children: [
+              AnalyticsFigure('Chose a first goal', people(r.choseGoal!)),
+              if (r.steps case final steps?) ...[
+                AnalyticsFigure(
+                  'Studied or answered a question',
+                  people(steps['started']!),
+                ),
+                AnalyticsFigure(
+                  'Studied a lesson (activity)',
+                  people(steps['studied']!),
+                  indent: true,
+                ),
+                AnalyticsFigure(
+                  'Answered a question we scored',
+                  people(steps['answered']!),
+                  indent: true,
+                ),
+                AnalyticsFigure(
+                  'Did so on another day too',
+                  people(steps['another_day']!),
+                ),
+                AnalyticsFigure(
+                  'Share that started',
+                  _shareText(
+                    r.startedShare,
+                    'Needs 20 people and no small group',
+                  ),
+                ),
+              ],
+            ],
+          ),
+        _NotMeasured(r.notMeasured),
+      ],
+    );
+  }
+}
 
 class LearningReportView extends StatelessWidget {
   const LearningReportView(this.report, {super.key});

@@ -3,7 +3,7 @@ import 'package:learning_pwa/services/analytics/product_analytics_overview_servi
 import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
 import 'package:learning_pwa/widgets/analytics/product_analytics_report_views.dart';
 
-/// Product analytics for administrators: five reports over one period. Every
+/// Product analytics for administrators: six reports over one period. Every
 /// number comes from a protected, aggregated server RPC; there is no feed of
 /// what a person did.
 class ProductAnalyticsOverviewScreen extends StatefulWidget {
@@ -61,7 +61,7 @@ class _ProductAnalyticsOverviewScreenState
       );
     }
     return DefaultTabController(
-      length: 5,
+      length: 6,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Product Analytics'),
@@ -77,6 +77,7 @@ class _ProductAnalyticsOverviewScreenState
             tabs: [
               Tab(text: 'Overview'),
               Tab(text: 'Usage & discovery'),
+              Tab(text: 'First steps'),
               Tab(text: 'Learning & content'),
               Tab(text: 'Gaps'),
               Tab(text: 'Operations & data quality'),
@@ -89,6 +90,10 @@ class _ProductAnalyticsOverviewScreenState
             _tab(
               (days) => _service.fetchUsage(days: days),
               UsageReportView.new,
+            ),
+            _tab(
+              (days) => _service.fetchFirstSteps(days: days),
+              FirstStepsReportView.new,
             ),
             _tab(
               (days) => _service.fetchLearning(days: days),

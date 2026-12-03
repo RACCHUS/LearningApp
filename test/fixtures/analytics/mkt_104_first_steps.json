@@ -1,0 +1,192 @@
+{
+  "empty": {
+    "as_of": "2026-12-03T16:42:20.770448+00:00",
+    "status": "not_measured",
+    "coverage": "opted_in_before_choosing_only",
+    "last_day": "2026-11-26",
+    "first_day": "2026-11-20",
+    "min_people": 5,
+    "follow_days": 7,
+    "window_days": 7,
+    "not_measured": [
+      {
+        "reason": "The app does not record which page, search or message brought someone. Search Console counts visits to the guide pages from Google, once the site is verified there.",
+        "measure": "Where people came from"
+      },
+      {
+        "reason": "They are never counted, so this is not a share of all new learners.",
+        "measure": "Guests and people who did not opt in"
+      },
+      {
+        "reason": "Studying or answering soon after choosing a goal is a start, not a result.",
+        "measure": "Whether someone learned"
+      }
+    ],
+    "min_people_for_share": 20
+  },
+  "small": {
+    "as_of": "2026-12-03T16:42:20.770448+00:00",
+    "status": "small_cohort_suppressed",
+    "coverage": "opted_in_before_choosing_only",
+    "last_day": "2026-11-26",
+    "first_day": "2026-11-20",
+    "min_people": 5,
+    "follow_days": 7,
+    "window_days": 7,
+    "not_measured": [
+      {
+        "reason": "The app does not record which page, search or message brought someone. Search Console counts visits to the guide pages from Google, once the site is verified there.",
+        "measure": "Where people came from"
+      },
+      {
+        "reason": "They are never counted, so this is not a share of all new learners.",
+        "measure": "Guests and people who did not opt in"
+      },
+      {
+        "reason": "Studying or answering soon after choosing a goal is a start, not a result.",
+        "measure": "Whether someone learned"
+      }
+    ],
+    "min_people_for_share": 20
+  },
+  "few_chose": {
+    "as_of": "2026-12-03T16:42:20.770448+00:00",
+    "steps": null,
+    "status": "measured",
+    "coverage": "opted_in_before_choosing_only",
+    "last_day": "2026-11-26",
+    "first_day": "2026-11-20",
+    "chose_goal": {
+      "status": "withheld"
+    },
+    "min_people": 5,
+    "follow_days": 7,
+    "window_days": 7,
+    "not_measured": [
+      {
+        "reason": "The app does not record which page, search or message brought someone. Search Console counts visits to the guide pages from Google, once the site is verified there.",
+        "measure": "Where people came from"
+      },
+      {
+        "reason": "They are never counted, so this is not a share of all new learners.",
+        "measure": "Guests and people who did not opt in"
+      },
+      {
+        "reason": "Studying or answering soon after choosing a goal is a start, not a result.",
+        "measure": "Whether someone learned"
+      }
+    ],
+    "started_share": null,
+    "min_people_for_share": 20
+  },
+  "part_withheld": {
+    "as_of": "2026-12-03T16:42:20.770448+00:00",
+    "steps": [
+      {
+        "key": "started",
+        "count": 5,
+        "people": 5,
+        "status": "measured"
+      },
+      {
+        "key": "studied",
+        "count": 5,
+        "people": 5,
+        "status": "measured"
+      },
+      {
+        "key": "answered",
+        "status": "withheld"
+      },
+      {
+        "key": "another_day",
+        "status": "withheld"
+      }
+    ],
+    "status": "measured",
+    "coverage": "opted_in_before_choosing_only",
+    "last_day": "2026-11-26",
+    "first_day": "2026-11-20",
+    "chose_goal": {
+      "count": 12,
+      "people": 12,
+      "status": "measured"
+    },
+    "min_people": 5,
+    "follow_days": 7,
+    "window_days": 7,
+    "not_measured": [
+      {
+        "reason": "The app does not record which page, search or message brought someone. Search Console counts visits to the guide pages from Google, once the site is verified there.",
+        "measure": "Where people came from"
+      },
+      {
+        "reason": "They are never counted, so this is not a share of all new learners.",
+        "measure": "Guests and people who did not opt in"
+      },
+      {
+        "reason": "Studying or answering soon after choosing a goal is a start, not a result.",
+        "measure": "Whether someone learned"
+      }
+    ],
+    "started_share": null,
+    "min_people_for_share": 20
+  },
+  "full": {
+    "as_of": "2026-12-03T16:42:20.770448+00:00",
+    "steps": [
+      {
+        "key": "started",
+        "count": 9,
+        "people": 9,
+        "status": "measured"
+      },
+      {
+        "key": "studied",
+        "count": 9,
+        "people": 9,
+        "status": "measured"
+      },
+      {
+        "key": "answered",
+        "count": 7,
+        "people": 7,
+        "status": "measured"
+      },
+      {
+        "key": "another_day",
+        "count": 9,
+        "people": 9,
+        "status": "measured"
+      }
+    ],
+    "status": "measured",
+    "coverage": "opted_in_before_choosing_only",
+    "last_day": "2026-11-26",
+    "first_day": "2026-11-20",
+    "chose_goal": {
+      "count": 24,
+      "people": 24,
+      "status": "measured"
+    },
+    "min_people": 5,
+    "follow_days": 7,
+    "window_days": 7,
+    "not_measured": [
+      {
+        "reason": "The app does not record which page, search or message brought someone. Search Console counts visits to the guide pages from Google, once the site is verified there.",
+        "measure": "Where people came from"
+      },
+      {
+        "reason": "They are never counted, so this is not a share of all new learners.",
+        "measure": "Guests and people who did not opt in"
+      },
+      {
+        "reason": "Studying or answering soon after choosing a goal is a start, not a result.",
+        "measure": "Whether someone learned"
+      }
+    ],
+    "started_share": 0.375,
+    "min_people_for_share": 20
+  }
+}
