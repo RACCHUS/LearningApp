@@ -1,0 +1,668 @@
+{
+ "learning_empty": {
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "content": {
+   "checks_per_objective": 6,
+   "goals": 20,
+   "goals_review_overdue": 0,
+   "goals_with_curriculum": 3,
+   "goals_with_review_date": 1,
+   "lessons": 46,
+   "lessons_with_source": 46,
+   "objectives": 46,
+   "objectives_with_checks": 46,
+   "objectives_with_lesson": 46
+  },
+  "coverage": "opted_in_accounts_only",
+  "first_day": "2026-11-26",
+  "min_people": 5,
+  "not_measured": [
+   {
+    "measure": "How much people learned",
+    "reason": "It needs matched checks before and after studying, scored the same way. Those are not paired yet."
+   },
+   {
+    "measure": "Verified goal completion",
+    "reason": "No outside result, such as a passed exam, is recorded."
+   },
+   {
+    "measure": "Readiness across people",
+    "reason": "Readiness is worked out for one person at a time and is not added up."
+   }
+  ],
+  "status": "not_measured",
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ },
+ "learning_full": {
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "content": {
+   "checks_per_objective": 6,
+   "goals": 22,
+   "goals_review_overdue": 1,
+   "goals_with_curriculum": 4,
+   "goals_with_review_date": 2,
+   "lessons": 47,
+   "lessons_with_source": 46,
+   "objectives": 48,
+   "objectives_with_checks": 46,
+   "objectives_with_lesson": 47
+  },
+  "coverage": "opted_in_accounts_only",
+  "first_day": "2026-11-26",
+  "goals_created": {
+   "parts": [
+    {
+     "count": 0,
+     "key": "target",
+     "people": 0,
+     "status": "measured"
+    },
+    {
+     "count": 0,
+     "key": "path",
+     "people": 0,
+     "status": "measured"
+    },
+    {
+     "count": 5,
+     "key": "course",
+     "people": 5,
+     "status": "measured"
+    },
+    {
+     "count": 0,
+     "key": "module",
+     "people": 0,
+     "status": "measured"
+    },
+    {
+     "count": 5,
+     "key": "lesson",
+     "people": 5,
+     "status": "measured"
+    },
+    {
+     "count": 0,
+     "key": "concept",
+     "people": 0,
+     "status": "measured"
+    },
+    {
+     "count": 0,
+     "key": "studySet",
+     "people": 0,
+     "status": "measured"
+    }
+   ],
+   "total": {
+    "count": 10,
+    "people": 10,
+    "status": "measured"
+   }
+  },
+  "lessons_marked_complete": {
+   "count": 5,
+   "people": 5,
+   "status": "measured"
+  },
+  "min_people": 5,
+  "not_measured": [
+   {
+    "measure": "How much people learned",
+    "reason": "It needs matched checks before and after studying, scored the same way. Those are not paired yet."
+   },
+   {
+    "measure": "Verified goal completion",
+    "reason": "No outside result, such as a passed exam, is recorded."
+   },
+   {
+    "measure": "Readiness across people",
+    "reason": "Readiness is worked out for one person at a time and is not added up."
+   }
+  ],
+  "opted_in_people": 30,
+  "scored_questions": {
+   "count": 10,
+   "people": 5,
+   "status": "measured"
+  },
+  "status": "measured",
+  "study_minutes": {
+   "count": 18,
+   "people": 6,
+   "status": "measured"
+  },
+  "timed_exams_finished": {
+   "count": 0,
+   "people": 0,
+   "status": "measured"
+  },
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ },
+ "learning_small": {
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "content": {
+   "checks_per_objective": 6,
+   "goals": 20,
+   "goals_review_overdue": 0,
+   "goals_with_curriculum": 3,
+   "goals_with_review_date": 1,
+   "lessons": 46,
+   "lessons_with_source": 46,
+   "objectives": 46,
+   "objectives_with_checks": 46,
+   "objectives_with_lesson": 46
+  },
+  "coverage": "opted_in_accounts_only",
+  "first_day": "2026-11-26",
+  "min_people": 5,
+  "not_measured": [
+   {
+    "measure": "How much people learned",
+    "reason": "It needs matched checks before and after studying, scored the same way. Those are not paired yet."
+   },
+   {
+    "measure": "Verified goal completion",
+    "reason": "No outside result, such as a passed exam, is recorded."
+   },
+   {
+    "measure": "Readiness across people",
+    "reason": "Readiness is worked out for one person at a time and is not added up."
+   }
+  ],
+  "status": "small_cohort_suppressed",
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ },
+ "operations_empty": {
+  "accounts": {
+   "eligible": 30,
+   "guests": 1,
+   "opted_in": {
+    "count": 0,
+    "people": 0,
+    "status": "measured"
+   },
+   "registered": 33
+  },
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "collection": {
+   "notice_approved": true,
+   "notice_approved_at": "2026-12-02T23:36:48.653482+00:00",
+   "notice_version": "pgtap-ana108-v1",
+   "switch_on": true
+  },
+  "daily_totals": {
+   "days_stored": 7,
+   "last_refreshed_at": "2026-12-01T22:25:58.300829+00:00",
+   "latest_day": "2026-11-30"
+  },
+  "managed_ai": {
+   "daily_limit": 200,
+   "paused_until": null,
+   "requests": 0,
+   "switch_on": false
+  },
+  "not_measured": [
+   {
+    "measure": "Refused and repeated events",
+    "reason": "The server refuses a bad event and ignores a repeat without keeping a record of either."
+   },
+   {
+    "measure": "Events lost on a device",
+    "reason": "A device that never sends them cannot be counted."
+   },
+   {
+    "measure": "Estimated AI and hosting cost",
+    "reason": "Only bills an administrator typed in are kept, under Support and costs."
+   },
+   {
+    "measure": "Speed for real visitors",
+    "reason": "Speed is measured by hand against a baseline, not from visitors."
+   }
+  ],
+  "pipeline": {
+   "status": "not_measured"
+  },
+  "retention": {
+   "last_run_at": null,
+   "keep_days": 90,
+   "overdue": false
+  },
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ },
+ "operations_full": {
+  "accounts": {
+   "eligible": 30,
+   "guests": 1,
+   "opted_in": {
+    "count": 30,
+    "people": 30,
+    "status": "measured"
+   },
+   "registered": 33
+  },
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "collection": {
+   "notice_approved": true,
+   "notice_approved_at": "2026-12-02T23:36:48.653482+00:00",
+   "notice_version": "pgtap-ana108-v1",
+   "switch_on": true
+  },
+  "daily_totals": {
+   "days_stored": 7,
+   "last_refreshed_at": "2026-12-01T22:25:58.300829+00:00",
+   "latest_day": "2026-11-30"
+  },
+  "managed_ai": {
+   "daily_limit": 200,
+   "paused_until": null,
+   "requests": 0,
+   "switch_on": false
+  },
+  "not_measured": [
+   {
+    "measure": "Refused and repeated events",
+    "reason": "The server refuses a bad event and ignores a repeat without keeping a record of either."
+   },
+   {
+    "measure": "Events lost on a device",
+    "reason": "A device that never sends them cannot be counted."
+   },
+   {
+    "measure": "Estimated AI and hosting cost",
+    "reason": "Only bills an administrator typed in are kept, under Support and costs."
+   },
+   {
+    "measure": "Speed for real visitors",
+    "reason": "Speed is measured by hand against a baseline, not from visitors."
+   }
+  ],
+  "pipeline": {
+   "clock_ahead_events": 6,
+   "events_accepted": 62,
+   "failures_by_cause": {
+    "parts": [
+     {
+      "count": 6,
+      "key": "offline",
+      "people": 6,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "timeout",
+      "people": 0,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "denied",
+      "people": 0,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "not_found",
+      "people": 0,
+      "status": "measured"
+     },
+     {
+      "count": 5,
+      "key": "server",
+      "people": 5,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "unknown",
+      "people": 0,
+      "status": "measured"
+     }
+    ],
+    "total": {
+     "count": 11,
+     "people": 6,
+     "status": "measured"
+    }
+   },
+   "failures_by_feature": {
+    "parts": [
+     {
+      "count": 5,
+      "key": "library_search",
+      "people": 5,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "library_catalog",
+      "people": 0,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "goal",
+      "people": 0,
+      "status": "measured"
+     },
+     {
+      "count": 6,
+      "key": "lesson",
+      "people": 6,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "progress",
+      "people": 0,
+      "status": "measured"
+     }
+    ],
+    "total": {
+     "count": 11,
+     "people": 6,
+     "status": "measured"
+    }
+   },
+   "last_received_at": "2026-12-02T22:36:48.653482+00:00",
+   "late_events": 5,
+   "status": "measured"
+  },
+  "retention": {
+   "last_run_at": "2026-12-02T05:20:00.12345+00:00",
+   "keep_days": 90,
+   "overdue": false
+  },
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ },
+ "operations_small": {
+  "accounts": {
+   "eligible": 30,
+   "guests": 1,
+   "opted_in": {
+    "status": "withheld"
+   },
+   "registered": 33
+  },
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "collection": {
+   "notice_approved": true,
+   "notice_approved_at": "2026-12-02T23:36:48.653482+00:00",
+   "notice_version": "pgtap-ana108-v1",
+   "switch_on": true
+  },
+  "daily_totals": {
+   "days_stored": 7,
+   "last_refreshed_at": "2026-12-01T22:25:58.300829+00:00",
+   "latest_day": "2026-11-30"
+  },
+  "managed_ai": {
+   "daily_limit": 200,
+   "paused_until": null,
+   "requests": 0,
+   "switch_on": false
+  },
+  "not_measured": [
+   {
+    "measure": "Refused and repeated events",
+    "reason": "The server refuses a bad event and ignores a repeat without keeping a record of either."
+   },
+   {
+    "measure": "Events lost on a device",
+    "reason": "A device that never sends them cannot be counted."
+   },
+   {
+    "measure": "Estimated AI and hosting cost",
+    "reason": "Only bills an administrator typed in are kept, under Support and costs."
+   },
+   {
+    "measure": "Speed for real visitors",
+    "reason": "Speed is measured by hand against a baseline, not from visitors."
+   }
+  ],
+  "pipeline": {
+   "status": "small_cohort_suppressed"
+  },
+  "retention": {
+   "last_run_at": null,
+   "keep_days": 90,
+   "overdue": false
+  },
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ },
+ "overview_part_withheld": {
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "coverage": "opted_in_eligible_accounts_only",
+  "event_count": 39,
+  "external_clicks": null,
+  "resource_opens": 0,
+  "session_starts": 0,
+  "status": "measured",
+  "unique_active_users": 7,
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ },
+ "usage_empty": {
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "coverage": "opted_in_eligible_accounts_only",
+  "min_people": 5,
+  "min_people_for_share": 20,
+  "not_measured": [
+   {
+    "measure": "Activation and retention",
+    "reason": "They need a group of people who opted in when they signed up, followed for at least 30 days. There is none yet."
+   },
+   {
+    "measure": "How often a link shown is opened",
+    "reason": "The app does not record that a link was shown, only that it was opened."
+   },
+   {
+    "measure": "What happens on the other site",
+    "reason": "LearningApp cannot see other sites and does not try to."
+   }
+  ],
+  "status": "not_measured",
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ },
+ "usage_full": {
+  "active_people": 21,
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "coverage": "opted_in_eligible_accounts_only",
+  "destinations": {
+   "parts": [
+    {
+     "count": 7,
+     "key": "learn",
+     "people": 7,
+     "status": "measured"
+    },
+    {
+     "count": 12,
+     "key": "library",
+     "people": 6,
+     "status": "measured"
+    },
+    {
+     "count": 0,
+     "key": "progress",
+     "people": 0,
+     "status": "measured"
+    }
+   ],
+   "total": {
+    "count": 19,
+    "people": 7,
+    "status": "measured"
+   }
+  },
+  "gap_lessons_opened": {
+   "count": 0,
+   "people": 0,
+   "status": "measured"
+  },
+  "lessons_opened": {
+   "count": 5,
+   "people": 5,
+   "status": "measured"
+  },
+  "min_people": 5,
+  "min_people_for_share": 20,
+  "no_result_share": 0.185,
+  "not_measured": [
+   {
+    "measure": "Activation and retention",
+    "reason": "They need a group of people who opted in when they signed up, followed for at least 30 days. There is none yet."
+   },
+   {
+    "measure": "How often a link shown is opened",
+    "reason": "The app does not record that a link was shown, only that it was opened."
+   },
+   {
+    "measure": "What happens on the other site",
+    "reason": "LearningApp cannot see other sites and does not try to."
+   }
+  ],
+  "official_links": {
+   "parts": null,
+   "total": {
+    "status": "withheld"
+   }
+  },
+  "searches": {
+   "parts": [
+    {
+     "count": 5,
+     "key": "none",
+     "people": 5,
+     "status": "measured"
+    },
+    {
+     "count": 5,
+     "key": "few",
+     "people": 5,
+     "status": "measured"
+    },
+    {
+     "count": 17,
+     "key": "many",
+     "people": 16,
+     "status": "measured"
+    }
+   ],
+   "total": {
+    "count": 27,
+    "people": 21,
+    "status": "measured"
+   }
+  },
+  "status": "measured",
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ },
+ "usage_part_withheld": {
+  "active_people": 7,
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "coverage": "opted_in_eligible_accounts_only",
+  "destinations": {
+   "parts": [
+    {
+     "count": 7,
+     "key": "learn",
+     "people": 7,
+     "status": "measured"
+    },
+    {
+     "count": 12,
+     "key": "library",
+     "people": 6,
+     "status": "measured"
+    },
+    {
+     "count": 0,
+     "key": "progress",
+     "people": 0,
+     "status": "measured"
+    }
+   ],
+   "total": {
+    "count": 19,
+    "people": 7,
+    "status": "measured"
+   }
+  },
+  "gap_lessons_opened": {
+   "count": 0,
+   "people": 0,
+   "status": "measured"
+  },
+  "lessons_opened": {
+   "count": 5,
+   "people": 5,
+   "status": "measured"
+  },
+  "min_people": 5,
+  "min_people_for_share": 20,
+  "no_result_share": null,
+  "not_measured": [
+   {
+    "measure": "Activation and retention",
+    "reason": "They need a group of people who opted in when they signed up, followed for at least 30 days. There is none yet."
+   },
+   {
+    "measure": "How often a link shown is opened",
+    "reason": "The app does not record that a link was shown, only that it was opened."
+   },
+   {
+    "measure": "What happens on the other site",
+    "reason": "LearningApp cannot see other sites and does not try to."
+   }
+  ],
+  "official_links": {
+   "parts": null,
+   "total": {
+    "status": "withheld"
+   }
+  },
+  "searches": {
+   "parts": null,
+   "total": {
+    "count": 12,
+    "people": 7,
+    "status": "measured"
+   }
+  },
+  "status": "measured",
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ },
+ "usage_small": {
+  "as_of": "2026-12-02T23:36:48.653482+00:00",
+  "coverage": "opted_in_eligible_accounts_only",
+  "min_people": 5,
+  "min_people_for_share": 20,
+  "not_measured": [
+   {
+    "measure": "Activation and retention",
+    "reason": "They need a group of people who opted in when they signed up, followed for at least 30 days. There is none yet."
+   },
+   {
+    "measure": "How often a link shown is opened",
+    "reason": "The app does not record that a link was shown, only that it was opened."
+   },
+   {
+    "measure": "What happens on the other site",
+    "reason": "LearningApp cannot see other sites and does not try to."
+   }
+  ],
+  "status": "small_cohort_suppressed",
+  "window_days": 7,
+  "window_start": "2026-11-25T23:36:48.653482+00:00"
+ }
+}

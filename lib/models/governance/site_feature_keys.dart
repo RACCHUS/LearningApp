@@ -35,6 +35,8 @@ abstract final class SiteFeatureKeys {
   static const String learningXpAchievements = 'learning.xp_achievements';
   static const String learningAvatarCustomizer = 'learning.avatar_customizer';
   static const String learningStudyReminders = 'learning.study_reminders';
+  static const String learningExcelWorkbookCheck =
+      'learning.excel_workbook_check';
   static const String learningScratchpad = 'learning.scratchpad';
   static const String learningAnswerRevisions = 'learning.answer_revisions';
   static const String learningReinforcementSuggestions =
@@ -92,6 +94,7 @@ abstract final class SiteFeatureKeys {
     learningXpAchievements,
     learningAvatarCustomizer,
     learningStudyReminders,
+    learningExcelWorkbookCheck,
     learningScratchpad,
     learningAnswerRevisions,
     learningReinforcementSuggestions,

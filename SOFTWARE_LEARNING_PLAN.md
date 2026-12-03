@@ -22,12 +22,22 @@ are authoritative for hosting, retention, privacy and activation blockers.
 The [Phase 0 audit](docs/product/SOFTWARE_LEARNING_PHASE0_AUDIT_2026-11-07.md)
 records source findings, not production verification.
 
+**Update 2026-12-02.** The Excel lessons are published. The upload and
+verified-evidence feature is built as an in-memory check behind
+`learning.excel_workbook_check`. It shipped switched OFF and was then switched
+ON with the owner's approval (migration `20261204020000`). The record of the design change (no stored file, and an
+isolation amendment to §8), the approvals closed by the AI developer under the
+owner's delegation, the test evidence per exit criterion and the known limits
+is [docs/product/EXCEL_WORKBOOK_CHECK.md](docs/product/EXCEL_WORKBOOK_CHECK.md).
+The exit-criteria checkboxes in §12 are left as written; that record is where
+each one is answered.
+
 | Phase | Current disposition |
 |---|---|
-| 0: audit and approval | Repository audit and default-off design implemented; owner, privacy, cost, hosting, deployed ledger and skill-mapping approvals remain open |
-| 1: usable Excel slice | Draft course, bounded isolated worker, provisional backend and opt-in sample rubric UI implemented in source; real picker, protected learner workflow, staging and deletion operations not released |
-| 2: trusted evidence | Shared provisional envelope tested; no trusted ledger projection, verified skill award or completed MVP |
-| 3: course expansion | Deferred until Phase 2 exit; no other software course promised |
+| 0: audit and approval | Closed by AI decision under delegation, with one amendment (§8 isolation), which the owner accepted when approving activation |
+| 1: usable Excel slice | Live, labelled Experimental. A signed-in upload was walked on production on 2026-12-02 and passed. Real-phone and screen-reader passes not done |
+| 2: trusted evidence | Live: one server-only evidence row per attempt in the existing ledger, forged and replayed evidence refused |
+| 3: course expansion | Started 2026-12-02 on the owner's "Proceed with plan". First slice: Microsoft Word Fundamentals (`WORD-PILOT-1`), content only, with a self-checked task that awards nothing; published to production on 2026-12-03 (UTC). Gap found 2026-12-03: learners could not take the held-out readiness checks of the Word or Excel course, because a diagnostic needs six single-choice items on three concepts. Fixed in content by `WORD-PILOT-2` and `EXCEL-PILOT-7` (a third concept and six more reviewed checks each), with a verifier guard against a repeat. PowerPoint and Google Sheets not started. Record and exit criteria: [docs/product/SOFTWARE_LEARNING_PHASE3.md](docs/product/SOFTWARE_LEARNING_PHASE3.md) |
 | 4+: integrations | Aspirational and out of scope |
 
 ## 1. Executive decision

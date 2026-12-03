@@ -8,6 +8,8 @@ import 'package:learning_pwa/models/term.dart';
 import 'package:learning_pwa/models/question.dart';
 import 'package:learning_pwa/models/concept.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
+import 'package:learning_pwa/services/analytics/feature_failures.dart';
 import 'package:learning_pwa/services/lesson_service.dart';
 import 'package:learning_pwa/services/lesson/lesson_crud_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -45,6 +47,7 @@ final allLessonsProvider = FutureProvider<List<Lesson>>((ref) async {
 
 final lessonProvider =
     FutureProvider.family<FullLesson, String>((ref, lessonId) async {
+  final failures = ref.read(featureFailureReporterProvider);
   try {
     ref.watch(learnerIdProvider);
     final supabase = Supabase.instance.client;
@@ -73,6 +76,7 @@ final lessonProvider =
       log('✅ Terms query completed. Type: ${termsData.runtimeType}, Data: $termsData', name: 'LessonProvider');
     } catch (e) {
       log('❌ Terms query failed: $e', name: 'LessonProvider');
+      failures.report(ObservedFeature.lesson, e);
       termsData = <dynamic>[];
     }
     
@@ -85,6 +89,7 @@ final lessonProvider =
       log('✅ Questions query completed. Type: ${questionsData.runtimeType}, Data: $questionsData', name: 'LessonProvider');
     } catch (e) {
       log('❌ Questions query failed: $e', name: 'LessonProvider');
+      failures.report(ObservedFeature.lesson, e);
       questionsData = <dynamic>[];
     }
         
@@ -97,6 +102,7 @@ final lessonProvider =
       log('✅ Concepts query completed. Type: ${conceptsData.runtimeType}, Data: $conceptsData', name: 'LessonProvider');
     } catch (e) {
       log('❌ Concepts query failed: $e', name: 'LessonProvider');
+      failures.report(ObservedFeature.lesson, e);
       conceptsData = <dynamic>[];
     }
     
@@ -111,6 +117,7 @@ final lessonProvider =
       log('✅ Texts query completed. Type: ${textsData.runtimeType}, Data: $textsData', name: 'LessonProvider');
     } catch (e) {
       log('❌ Texts query failed: $e', name: 'LessonProvider');
+      failures.report(ObservedFeature.lesson, e);
       textsData = <dynamic>[];
     }
 
@@ -334,8 +341,9 @@ return FullLesson(
     final assetLesson = await _assetLessonById(ref, lessonId);
     if (assetLesson != null) {
       log('✅ Loaded bundled asset lesson fallback: $lessonId', name: 'LessonProvider');
-      return _fullLessonFromAsset(assetLesson);
+      return fullLessonFromAsset(assetLesson);
     }
+    failures.report(ObservedFeature.lesson, e);
     rethrow;
   }
 });
@@ -352,7 +360,8 @@ Future<Lesson?> _assetLessonById(Ref ref, String lessonId) async {
   return null;
 }
 
-FullLesson _fullLessonFromAsset(Lesson lesson) {
+/// A bundled lesson in the shape the study screens use.
+FullLesson fullLessonFromAsset(Lesson lesson) {
   var order = 0;
   final content = <LessonContent>[
     for (final term in lesson.terms)

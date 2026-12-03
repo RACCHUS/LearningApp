@@ -10,6 +10,7 @@ import 'package:learning_pwa/models/lesson.dart';
 import 'package:learning_pwa/models/question.dart';
 import 'package:learning_pwa/models/term.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/services/hive_service.dart';
 import 'package:learning_pwa/services/lesson/lesson_catalog_service.dart';
 
@@ -54,6 +55,11 @@ final offlineCatalogLessonsProvider = FutureProvider<List<BaseLesson>>((ref) asy
 /// Precedence for duplicate IDs is assets < remote < offline. That preserves
 /// the user's local working copy when the same lesson exists in multiple
 /// sources while still making every RLS-readable Supabase lesson discoverable.
+///
+/// Bundled lessons are copies of lessons that also live in the server catalog
+/// under UUIDs, so IDs never match. A bundled copy is therefore listed only
+/// when no remote or saved lesson has its title; otherwise each one would
+/// appear twice.
 final availableLessonsCatalogProvider =
     FutureProvider<AvailableLessonsCatalog>((ref) async {
   final assets = await ref.watch(assetLessonsProvider.future);
@@ -64,6 +70,7 @@ final availableLessonsCatalogProvider =
     remote = await ref.watch(remoteCatalogLessonsProvider.future);
   } catch (e) {
     remoteError = e.toString();
+    ref.read(featureFailureReporterProvider).libraryReadFailed(e);
     debugPrint('⚠️ Remote lesson catalog unavailable: $e');
   }
 
@@ -74,8 +81,15 @@ final availableLessonsCatalogProvider =
     debugPrint('⚠️ Offline lesson catalog unavailable: $e');
   }
 
+  final listedTitles = {
+    for (final lesson in <BaseLesson>[...remote, ...offline])
+      _titleKey(lesson.title),
+  };
+  final unlistedAssets =
+      assets.where((l) => !listedTitles.contains(_titleKey(l.title)));
+
   final byId = <String, BaseLesson>{};
-  for (final lesson in <BaseLesson>[...assets, ...remote, ...offline]) {
+  for (final lesson in <BaseLesson>[...unlistedAssets, ...remote, ...offline]) {
     byId[lesson.id] = lesson;
   }
 
@@ -88,6 +102,8 @@ final availableLessonsCatalogProvider =
   );
 });
 
+String _titleKey(String title) => title.trim().toLowerCase();
+
 /// Backward-compatible list-only view for call sites that do not need source
 /// health. Library uses [availableLessonsCatalogProvider] so it can surface a
 /// remote-source warning without hiding fallback lessons.
@@ -96,11 +112,19 @@ final availableLessonsProvider = FutureProvider<List<BaseLesson>>((ref) async {
   return catalog.lessons;
 });
 
+/// [Lesson.userId] of every bundled lesson. These lessons have no server row.
+const bundledLessonOwner = 'asset-lessons';
+
+/// Lessons shipped inside the app, so they also open without a server.
+///
+/// Paths come from Flutter's [AssetManifest] API. Never read a manifest file by
+/// name: Flutter stopped writing `AssetManifest.json`, and the web host answers
+/// a missing file with `index.html`, which hid every bundled lesson.
 final assetLessonsProvider = FutureProvider<List<Lesson>>((ref) async {
   try {
-    final manifestRaw = await rootBundle.loadString('AssetManifest.json');
-    final manifest = jsonDecode(manifestRaw) as Map<String, dynamic>;
-    final paths = manifest.keys
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final paths = manifest
+        .listAssets()
         .where((key) => key.startsWith('assets/lessons/') && key.endsWith('.json'))
         .toList()
       ..sort();
@@ -129,7 +153,7 @@ Lesson _parseAssetLesson(String path, Map<String, dynamic> json) {
       .replaceAll(RegExp(r'\.json$'), '')
       .replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
   final now = DateTime.utc(2026, 1, 1);
-  const userId = 'asset-lessons';
+  const userId = bundledLessonOwner;
 
   final concepts = (json['concepts'] as List? ?? const [])
       .whereType<Map<String, dynamic>>()

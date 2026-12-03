@@ -1,8 +1,9 @@
 // MKT-205: an access token Supabase Auth issued to an outside OAuth client
 // carries a `client_id` claim. Such a token is confined to the signed-in MCP
 // tools (docs/implementation/MKT_205_SIGNED_IN_MCP_PILOT.md). The database
-// refuses it everywhere else, but this function acts with the privileged key
-// after identifying the caller, so it has to refuse the token itself.
+// refuses it everywhere else, but a function that identifies a learner and then
+// acts with the privileged key is out of the database's reach, so it has to
+// refuse the token itself. outside_client_test.ts fails if one does not.
 //
 // The payload is read without checking the signature. That is enough to
 // refuse: a token altered to drop the claim fails verification afterwards,

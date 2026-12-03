@@ -13,6 +13,16 @@ not deployed or approved. Unchecked operational items remain launch blockers.
 [Phase 0 audit](../../product/SOFTWARE_LEARNING_PHASE0_AUDIT_2026-11-07.md);
 [current release gates](../../product/EXCEL_PILOT_SECURITY_RELEASE_GATES.md).
 
+## 2026-12-02: the learner feature was built a different way
+
+The upload and verified-evidence feature now exists as an in-memory check in
+the Edge Function `excel-workbook-check`, behind `learning.excel_workbook_check`
+(default OFF). It does not use the stored-file worker this checklist describes.
+Design, approvals, test evidence and limits:
+[EXCEL_WORKBOOK_CHECK.md](../../product/EXCEL_WORKBOOK_CHECK.md). The unchecked
+operational items below belong to the stored-file path, which stays dormant;
+they are not blockers for the in-memory check.
+
 ## PR #188 scope reconciliation (2026-11-10)
 
 [PR #188](https://github.com/RACCHUS/LearningApp/pull/188) is a source-only,

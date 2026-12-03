@@ -13,6 +13,7 @@ DRAFT = v.DRAFTS / "open_openstax_college_algebra_1e_ch1.yaml"
 REAL = yaml.safe_load(DRAFT.read_text(encoding="utf-8"))
 PRE = yaml.safe_load((v.DRAFTS / "open_openstax_prealgebra_1e_ch6.yaml").read_text(encoding="utf-8"))
 XL = yaml.safe_load((v.DRAFTS / "excel_fundamentals.yaml").read_text(encoding="utf-8"))
+WORD = yaml.safe_load((v.DRAFTS / "word_fundamentals.yaml").read_text(encoding="utf-8"))
 
 
 def item(iid):
@@ -331,3 +332,36 @@ class ConceptualModeTests(unittest.TestCase):
 
     def test_the_psychology_file_passes(self):
         self.assertEqual(self.check(copy.deepcopy(PSY)), [])
+
+
+class DiagnosticReachTests(unittest.TestCase):
+    """Checks a learner can actually take must reach the app's diagnostic."""
+
+    def test_the_two_numbers_match_the_app(self):
+        dart = (v.REPO / "lib/services/assessment/diagnostic_assessment_service.dart").read_text(encoding="utf-8")
+        self.assertIn(f"minimumItemCount = {v.DIAGNOSTIC_MIN_ITEMS};", dart)
+        self.assertIn(f"minimumConceptCount = {v.DIAGNOSTIC_MIN_CONCEPTS};", dart)
+
+    def test_the_software_courses_reach_the_diagnostic(self):
+        reach = v.diagnostic_reach([copy.deepcopy(XL), copy.deepcopy(WORD)])
+        for slug in ("software-excel-fundamentals", "software-word-fundamentals"):
+            items, concepts = reach[slug]
+            self.assertGreaterEqual(items, v.DIAGNOSTIC_MIN_ITEMS, slug)
+            self.assertGreaterEqual(concepts, v.DIAGNOSTIC_MIN_CONCEPTS, slug)
+
+    def test_typed_number_items_do_not_count(self):
+        # How Excel was first published: six checks, four of them numeric entry.
+        data = copy.deepcopy(XL)
+        for it in data["items"]:
+            it["interaction_type"] = "numeric_entry"
+        problems = v.check_diagnostic_reach([data], known_gaps={})
+        self.assertTrue(any("learners could not take these checks" in p and "has 0 on" in p for p in problems))
+
+    def test_a_listed_gap_is_not_reported_until_it_closes(self):
+        data = copy.deepcopy(XL)
+        for it in data["items"]:
+            it["interaction_type"] = "numeric_entry"
+        slug = data["target_slug"]
+        self.assertEqual(v.check_diagnostic_reach([data], known_gaps={slug: "test"}), [])
+        closed = v.check_diagnostic_reach([copy.deepcopy(XL)], known_gaps={slug: "test"})
+        self.assertTrue(any("remove it from KNOWN_DIAGNOSTIC_GAPS" in p for p in closed))

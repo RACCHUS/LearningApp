@@ -255,7 +255,7 @@ UPDATE private.site_feature_controls SET enabled = true, release_ready = true
 -- minute. The per-minute limit is tested on its own in section 8.
 UPDATE private.mcp_personal_settings SET per_user_minute_limit = 600;
 -- From here every call stands for a request that passed the request guard
--- (20261203070000), which sets this marker before the front door runs.
+-- (20261209020000), which sets this marker before the front door runs.
 -- mcp_outside_client_confinement_test.sql proves the refusal without it.
 SELECT set_config('api_guard.front_door', 'mcp_personal_call', true);
 

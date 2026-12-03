@@ -107,7 +107,7 @@ jobs:
           deno test --allow-read test/web/share_sw_test.js
           deno check supabase/functions/send-study-reminders/index.ts
           deno test supabase/functions/managed-ai-generate/gemini_test.ts
-          deno test supabase/functions/managed-ai-generate/outside_client_test.ts
+          deno test --allow-read supabase/functions/_shared/
           deno check supabase/functions/managed-ai-generate/index.ts
 
       # MKT-105: refused while mcp.remote is OFF, MCP 2026-07-28 and legacy
@@ -133,6 +133,15 @@ jobs:
           deno test --allow-read supabase/functions/mcp-personal/protocol_test.ts
           deno check supabase/functions/mcp-personal/index.ts
           deno check tool/mcp_personal/local_compat_server.ts
+
+      # Software learning: real Excel workbooks and hostile archives through the
+      # in-memory reader, the reader kept free of capabilities, refusals before
+      # the upload is read, nothing personal in the response or logs.
+      - name: Test the Excel workbook check (no network or secrets)
+        run: |
+          deno test --allow-read supabase/functions/excel-workbook-check/
+          deno check supabase/functions/excel-workbook-check/index.ts
+          python3 -m unittest discover -s tool/tests -p 'test_excel_fixture_privacy.py' -v
 
       - name: Test web release post-processing (math fonts after first frame)
         run: python3 -m unittest discover -s tool/tests -p 'test_web_release_postprocess.py' -v

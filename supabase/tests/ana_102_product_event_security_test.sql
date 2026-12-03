@@ -69,7 +69,8 @@ SELECT set_config('request.jwt.claim.sub',
   'a1020000-0000-4000-8000-000000000002',true);
 SELECT throws_ok($$ SELECT public.record_product_events(ARRAY['{}'::jsonb]) $$,
   '42501',NULL,'No events allowed before opt in');
-SELECT is((SELECT public.set_product_analytics_consent(true)->>'consented'),
+SELECT is((SELECT public.set_product_analytics_consent(true,
+  'pgtap-ana102-v1')->>'consented'),
   'true','Reviewed eligible account can consent');
 SELECT is((SELECT public.record_product_events(ARRAY[
   jsonb_build_object('event_id','a1020000-0000-4000-8000-000000000101',

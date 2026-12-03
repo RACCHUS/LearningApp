@@ -2,22 +2,25 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_privacy_service.dart';
 import 'package:learning_pwa/services/analytics/product_event_outbox.dart';
 import 'package:learning_pwa/services/analytics/product_event_rpc_sink.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:learning_pwa/widgets/analytics/prompt_quality_privacy_section.dart';
 
-/// Part of the notice approved as policy version `basic-2026-11-26`
-/// (migration 20261126050000). Changing it means approving a new version.
+/// Part of the notice approved as [productAnalyticsNoticeVersion]. Changing it
+/// means approving a new version.
 const outsideStudyCountsNotice =
     'If you opt in, we may also count, in groups of five or more people '
     'only, whether learners use the outside-study companion and whether they '
     'take a LearningApp check after marking something studied. We never '
     'record the names or links of what you study outside LearningApp.';
 
-/// Optional telemetry controls. No event emitter is mounted here. Client
-/// collection remains off until trusted server policy and release gates pass.
+/// The optional analytics notice and controls. Nothing is recorded until the
+/// server says this account is eligible, opted in and released, and that the
+/// notice shown here is the approved one.
 class ProductAnalyticsPrivacyScreen extends StatefulWidget {
   final ProductAnalyticsPrivacyService? service;
   final Future<int> Function()? clearLocalEvents;
@@ -62,6 +65,22 @@ class _ProductAnalyticsPrivacyScreenState
       _loading = false;
     } else {
       unawaited(_refresh());
+    }
+  }
+
+  /// The app keeps the last privacy answer for a few minutes. Opting in or
+  /// withdrawing must count at once, so drop it.
+  VoidCallback? _forgetChoice;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    try {
+      _forgetChoice = ProviderScope.containerOf(context, listen: false)
+          .read(productTelemetryProvider)
+          .invalidate;
+    } catch (_) {
+      // No ProviderScope (isolated widget tests): nothing is recording.
     }
   }
 
@@ -136,6 +155,7 @@ class _ProductAnalyticsPrivacyScreenState
         );
       }
     } finally {
+      _forgetChoice?.call();
       if (mounted && _sameUser) setState(() => _busy = false);
     }
   }
@@ -170,6 +190,7 @@ class _ProductAnalyticsPrivacyScreenState
           'replies, lesson content, search text or payment data. You can '
           'withdraw at any time, which deletes what was recorded. This is '
           'separate from saving your learning progress.\n\n'
+          '$searchesLinksAndFailuresNotice\n\n'
           '$outsideStudyCountsNotice',
         ),
         actions: [
@@ -271,6 +292,8 @@ class _ProductAnalyticsPrivacyScreenState
                       'replies, lesson content, search text or payment '
                       'information. Withdrawing deletes what was recorded.',
                     ),
+                    const SizedBox(height: 12),
+                    const Text(searchesLinksAndFailuresNotice),
                     const SizedBox(height: 12),
                     const Text(outsideStudyCountsNotice),
                     const SizedBox(height: 12),

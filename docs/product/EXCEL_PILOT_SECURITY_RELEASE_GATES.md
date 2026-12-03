@@ -4,6 +4,13 @@
 **Scope:** Excel-only guided external-app practice, private XLSX submission, deterministic provisional feedback.  
 **References:** [Software Learning Plan](../../SOFTWARE_LEARNING_PLAN.md), [Phase 0 Audit](SOFTWARE_LEARNING_PHASE0_AUDIT_2026-11-07.md), [Simulation Phase 0](../design/SIMULATION_PHASE_0_DESIGN.md), [Measurement and Scheduling](../learning_science/06_MEASUREMENT_AND_SCHEDULING.md).
 
+> **2026-12-02: superseded for the learner feature.** The workbook check that
+> learners will use does not store files. It is described, with its approvals
+> and limits, in [EXCEL_WORKBOOK_CHECK.md](EXCEL_WORKBOOK_CHECK.md). Everything
+> below describes the earlier **stored-file** path, which stays in the
+> repository switched off and undeployed. Its gates remain open and would all
+> apply again if that path were ever revived.
+
 ## Implemented, but disabled
 
 - Private Storage bucket and default-false upload eligibility; 45-minute owner/session-bound synthetic attempts.

@@ -15,19 +15,20 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/lesson_content.dart';
 import 'package:learning_pwa/widgets/audio/audio_preferences_sheet.dart';
+import 'package:learning_pwa/providers/available_lessons_provider.dart';
 import 'package:learning_pwa/providers/lesson_provider.dart';
 
-class StudySetScreen extends StatefulWidget {
+class StudySetScreen extends ConsumerStatefulWidget {
   final List<String> lessonIds;
   final String? studySetId;
 
   const StudySetScreen({super.key, this.lessonIds = const [], this.studySetId});
 
   @override
-  State<StudySetScreen> createState() => _StudySetScreenState();
+  ConsumerState<StudySetScreen> createState() => _StudySetScreenState();
 }
 
-class _StudySetScreenState extends State<StudySetScreen> {
+class _StudySetScreenState extends ConsumerState<StudySetScreen> {
   void _launchStudyMode(BuildContext context, StudySet studySet, String mode) {
     if (mode == 'flashcards') {
       if (studySet.terms.isEmpty) {
@@ -148,7 +149,10 @@ class _StudySetScreenState extends State<StudySetScreen> {
         questions: content.questions,
       );
     }
-    return StudySetService().fetchStudySet(widget.lessonIds);
+    return StudySetService().fetchStudySet(
+      widget.lessonIds,
+      bundledLessons: await ref.read(assetLessonsProvider.future),
+    );
   }
 
   @override

@@ -1,3 +1,4 @@
+import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// The server is the sole source for administrative product-event totals.
@@ -238,5 +239,29 @@ class ProductAnalyticsOverviewService {
       throw StateError('Daily analytics response is unavailable');
     }
     return ProductAnalyticsDaily.fromJson(Map<String, dynamic>.from(result));
+  }
+
+  Future<UsageReport> fetchUsage({int days = 7}) async =>
+      UsageReport.fromJson(await _report('usage', days));
+
+  Future<LearningReport> fetchLearning({int days = 7}) async =>
+      LearningReport.fromJson(await _report('learning', days));
+
+  Future<OperationsReport> fetchOperations({int days = 7}) async =>
+      OperationsReport.fromJson(await _report('operations', days));
+
+  Future<GapReport> fetchGaps({int days = 7}) async =>
+      GapReport.fromJson(await _report('gaps', days));
+
+  /// ANA-108, ANA-204. Each RPC checks for an administrator on the server, every call.
+  Future<Map<String, dynamic>> _report(String name, int days) async {
+    final result = await _client.rpc(
+      'get_product_analytics_$name',
+      params: {'p_days': days},
+    );
+    if (result is! Map) {
+      throw StateError('The analytics report is unavailable');
+    }
+    return Map<String, dynamic>.from(result);
   }
 }

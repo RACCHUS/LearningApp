@@ -61,6 +61,7 @@ source_releases:
 target:
   slug: clep-college-algebra
   title: CLEP College Algebra
+  target_type: standardized_exam
   version_code: 2026-R2
   version_title: CLEP College Algebra (2026 Official Blueprint Edition)
   version_description: Authoritative, psychometrically grounded curriculum covering

@@ -5,7 +5,7 @@
 **Repository:** [RACCHUS/LearningApp](https://github.com/RACCHUS/LearningApp)  
 **Audited default-branch commit:** [`0970a76bd2af09014011e6a8010728acdfedb9c3`](https://github.com/RACCHUS/LearningApp/commit/0970a76bd2af09014011e6a8010728acdfedb9c3) (confirmed as `main` on November 9)  
 **Database:** Connected Supabase project **Learning App**; read-only schema and migration inspection performed November 9, 2026  
-**Status:** **Implementation plan v3 — in progress.** Phase 0 and Phase 1 are mostly shipped; Phase 3 (revenue) and Phase 4 (scale) have not started. See [Implementation status](#implementation-status-2026-12-01).  
+**Status:** **Implementation plan v3 — in progress.** Phase 0 and Phase 1 are done (two owner settings remain in ANA-010); Phase 2 has started; Phase 3 (revenue) and Phase 4 (scale) have not started. See [Implementation status](#implementation-status-2026-12-01).  
 **Evidence basis:** Repository `main` at `0970a76`; connected project read-only count/constraint/policy queries and official documentation checks on November 9, 2026.  
 **Decision stance:** Correctness and privacy first; reuse existing infrastructure; no mandatory paid analytics vendor.
 
@@ -27,17 +27,18 @@ Checked against `main` and the production migration ledger (read-only) on 2026-1
 | ANA-007 | Done | [`docs/analytics/ANA_007_ELIGIBILITY_AND_ERASURE.md`](docs/analytics/ANA_007_ELIGIBILITY_AND_ERASURE.md): who may be included (reviewed, opted-in adults only), retention and erasure paths. Deleting an account now erases the profile and private content (`20261202040000`); before, the profile stayed and private flashcards became public. The two registered accounts without a profile never signed in. Self-service deletion in Settings (`20261203020000`) is behind `account.self_service_deletion`, switched on by `20261203045000` (owner decision, 2026-12-02) |
 | ANA-008 | Done | RPC-only `learning_events` writes `20261110000000` (#201) |
 | ANA-009 | Done | `20261108140000` is in the production ledger; prod matches repo head `20261130050000` |
-| ANA-010 | Done (2 owner settings) | [`docs/analytics/ANA_010_SECURITY_AND_SCHEDULER.md`](docs/analytics/ANA_010_SECURITY_AND_SCHEDULER.md): definer views, mutable `search_path`, trigger grants and unused `pg_graphql` fixed (`20261202010000`); draft-visibility leak in catalogue and scope functions fixed (`20261202020000`); all definer functions open to `anon` (22) and to signed-in users (149) read, five smaller gaps fixed (`20261202030000`); `pg_cron` was already installed for study reminders, and analytics adds no jobs. Owner: Postgres upgrade (maintenance plan in the doc) and Email OTP expiry 3600 s |
+| ANA-010 | Done (2 owner settings) | [`docs/analytics/ANA_010_SECURITY_AND_SCHEDULER.md`](docs/analytics/ANA_010_SECURITY_AND_SCHEDULER.md): definer views, mutable `search_path`, trigger grants and unused `pg_graphql` fixed (`20261202010000`); draft-visibility leak in catalogue and scope functions fixed (`20261202020000`); all definer functions open to `anon` (22) and to signed-in users (149) read, five smaller gaps fixed (`20261202030000`); `pg_cron` was already installed for study reminders; analytics has one job, the 90-day clean-up (`20261209010000`). Owner: Postgres upgrade (maintenance plan in the doc) and Email OTP expiry 3600 s |
 | ANA-011 | Done | Server reset/revert RPCs `20261201010000`: one transaction, server-held undo records, projection ignores pre-reset events; pgTAP `ana_011_progress_reset_test.sql`. Legacy `user_progress` retirement still open |
 | ANA-101 | Done | Event dictionary `docs/analytics/ANA_101_PRODUCT_EVENT_DICTIONARY.md` (#209) |
 | ANA-102 | Done | Typed `ProductAnalyticsService`, allowlist, default off (#209, #212) |
 | ANA-103 | Done | Consent, withdrawal, export, release latch (#214); basic release (#331) |
 | ANA-104 | Done | Durable per-account outbox: 100 events, 7-day TTL, ACK-only delete (#214) |
-| ANA-105 | Done | Private ingestion RPC `20261110200000` (#212), retention job (#214) |
-| ANA-106 | Partial | Three events only: session start, destination viewed, lesson opened (#331) |
+| ANA-105 | Done | Private ingestion RPC `20261110200000` (#212); the 90-day clean-up runs daily in the database (`20261209010000`), replacing the GitHub job (#214) that was never set up |
+| ANA-106 | Done | Session start, destination viewed, lesson opened (#331), objective opened from a gap, and since `20261203080000`: searches (result count band only), official catalog links, and load failures. Goal choice, study time and follow-up checks are read from the records the server already keeps. [Dictionary](docs/analytics/ANA_101_PRODUCT_EVENT_DICTIONARY.md) |
 | ANA-107 | Done | [`docs/analytics/ANA_107_DAILY_ROLLUP.md`](docs/analytics/ANA_107_DAILY_ROLLUP.md): UTC daily rollup (`20261201040000`), 8-day late-arrival recompute, quality counters, consented learning outcomes from the canonical projection; refresh on admin read and before purge (no `pg_cron`) |
-| ANA-108 | Partial | Admin Overview only (#212); three other surfaces open |
-| ANA-201–205 | Open | Companion outcome report (`docs/analytics/COMPANION_OUTCOME_REPORT.md`) covers part of ANA-201's follow-up step |
+| ANA-108 | Done | [`docs/analytics/ANA_108_ADMIN_SURFACES.md`](docs/analytics/ANA_108_ADMIN_SURFACES.md): Overview (#212) plus Usage & discovery, Learning & content, and Operations & data quality (`20261205010000`). Every count rests on five people or is zero; unknown reads "Not measured" with the reason |
+| ANA-201–203, 205 | Open | Companion outcome report (`docs/analytics/COMPANION_OUTCOME_REPORT.md`) covers part of ANA-201's follow-up step |
+| ANA-204 | Done | [`docs/analytics/ANA_204_GAP_REPORT.md`](docs/analytics/ANA_204_GAP_REPORT.md): goals without a curriculum, objectives missing a part, requests, and searches that found nothing, by place (`20261208010000`). No new data and no typed words. The moderators' fill list now uses the coverage matrix's rules |
 | ANA-301–304 | Not started | No payment provider; conditional on monetization |
 | ANA-401–404 | Not started | Volume-triggered |
 
@@ -467,9 +468,9 @@ All items should be independently testable GitHub issues/PRs. **Do not merge ana
 - [x] **ANA-103 [P1/M]** Implement visibility/idle-aware intervals and session IDs; handle multi-tab/device overlap, crash truncation and accessibility modes.
 - [x] **ANA-104 [P1/M]** Implement bounded, account-isolated product outbox with retry/TTL, app-usage priority, kill switch and size caps; no analytics failure can block learning.
 - [x] **ANA-105 [P1/M]** Add **dedicated authenticated product-event RPC** and **unexposed** Postgres schema, unique IDs, ACK counts, version/size/type validation, server-side guest eligibility, and server-enforced active-time caps (**proposed 120 seconds per interval**, no silent clipping), timestamp windows, deduplication and rate limits. Use a least-privileged DEF/INV choice with fixed search path and verified permission tests. Reuse the `record_events` design pattern, not its learning-evidence write path. No direct browser DML on analytics tables; test GraphQL schema discoverability and role grants.
-- [ ] **ANA-106 [P1/M]** Instrument only high-value flows: goal, Learn/Library/Progress view, search, results, internal open, outbound resource click, study engagement, follow-up, sanitized errors.
+- [x] **ANA-106 [P1/M]** Instrument only high-value flows: goal, Learn/Library/Progress view, search, results, internal open, outbound resource click, study engagement, follow-up, sanitized errors.
 - [x] **ANA-107 [P1/M]** Build UTC daily aggregate/read model with late-arrival correction, server-capped/overlap-merged active-time math and data-quality counters. Integrate existing verified learning outcomes without duplicating them. `pg_cron` is available but **not installed**: schedule only after an approved enablement decision, otherwise use a labeled controlled manual refresh.
-- [ ] **ANA-108 [P1/M]** Deliver four minimal admin surfaces (Overview, Usage & Discovery, Learning & Content, Operations & Data Quality). Reuse validated `public.is_admin()` authorization for aggregate RPCs; verify ordinary-user and anonymous-guest denial. First vertical slice may expose a small Overview from verified source tables, but **must say “Not measured”** when eligible events are absent. Add coverage/freshness labels.
+- [x] **ANA-108 [P1/M]** Deliver four minimal admin surfaces (Overview, Usage & Discovery, Learning & Content, Operations & Data Quality). Reuse validated `public.is_admin()` authorization for aggregate RPCs; verify ordinary-user and anonymous-guest denial. First vertical slice may expose a small Overview from verified source tables, but **must say “Not measured”** when eligible events are absent. Add coverage/freshness labels.
 
 **Phase 1 exit:** controlled test cohorts produce correct unique-eligible-user counts and funnel steps; authenticated and anonymous identities never mix; batch replay is idempotent; user-level records erase correctly; analytics outage does not affect study; admin four-surface dashboard agrees with independent SQL fixtures and discloses sample size.
 
@@ -478,7 +479,7 @@ All items should be independently testable GitHub issues/PRs. **Do not merge ana
 - [ ] **ANA-201 [P2/M]** Link source/versioned resource impressions→opens→external referrals→optional in-app follow-up.
 - [ ] **ANA-202 [P2/M]** Add learning-effectiveness metrics from validated comparable pre/post, delayed retention, evidence-tier and rubric matching; explicitly exclude engagement-only proxies.
 - [ ] **ANA-203 [P2/M]** Instrument simulations host lifecycle (T0–T3) using existing trust boundaries; prevent client-supplied grading/mastery changes.
-- [ ] **ANA-204 [P2/S]** Build search-gap and content-gap reports with safe categorical data instead of unnecessary raw text.
+- [x] **ANA-204 [P2/S]** Build search-gap and content-gap reports with safe categorical data instead of unnecessary raw text.
 - [ ] **ANA-205 [P2/M]** Design ethical experiments/content comparisons with assignment, exposure, guardrails, small-sample caution and privacy review.
 
 **Phase 2 exit:** resource attribution claims have labeled evidence levels; no unsupported third-party usage claims; quality comparisons show denominator, provenance and version.

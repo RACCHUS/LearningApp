@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_overview_service.dart';
+import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
+import 'package:learning_pwa/widgets/analytics/product_analytics_report_views.dart';
 
-/// A deliberately narrow administrative first slice, not a general user
-/// activity feed. All numbers come from the protected, aggregated server RPC.
+/// Product analytics for administrators: five reports over one period. Every
+/// number comes from a protected, aggregated server RPC; there is no feed of
+/// what a person did.
 class ProductAnalyticsOverviewScreen extends StatefulWidget {
   final ProductAnalyticsOverviewService? service;
 
@@ -18,12 +21,10 @@ class _ProductAnalyticsOverviewScreenState
   late final ProductAnalyticsOverviewService _service;
   bool _checkingAccess = true;
   bool _isAdmin = false;
-  bool _loading = false;
-  Object? _error;
   int _days = 7;
-  ProductAnalyticsOverview? _snapshot;
-  ProductAnalyticsDaily? _daily;
-  bool _dailyFailed = false;
+
+  /// Counts refreshes, so every report loads again.
+  int _read = 0;
 
   @override
   void initState() {
@@ -33,104 +34,181 @@ class _ProductAnalyticsOverviewScreenState
   }
 
   Future<void> _checkAccess() async {
-    setState(() {
-      _checkingAccess = true;
-      _error = null;
-    });
     final allowed = await _service.isAdmin();
     if (!mounted) return;
     setState(() {
       _checkingAccess = false;
       _isAdmin = allowed;
     });
-    if (allowed) await _load();
   }
 
-  Future<void> _load() async {
-    if (!_isAdmin) return;
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+  @override
+  Widget build(BuildContext context) {
+    if (_checkingAccess || !_isAdmin) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Product Analytics')),
+        body: Center(
+          child: _checkingAccess
+              ? const CircularProgressIndicator()
+              : const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Text(
+                    'Access Denied — administrative permission required.',
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+        ),
+      );
+    }
+    return DefaultTabController(
+      length: 5,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Product Analytics'),
+          actions: [
+            IconButton(
+              tooltip: 'Refresh analytics',
+              onPressed: () => setState(() => _read++),
+              icon: const Icon(Icons.refresh),
+            ),
+          ],
+          bottom: const TabBar(
+            isScrollable: true,
+            tabs: [
+              Tab(text: 'Overview'),
+              Tab(text: 'Usage & discovery'),
+              Tab(text: 'Learning & content'),
+              Tab(text: 'Gaps'),
+              Tab(text: 'Operations & data quality'),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            _tab(_loadOverview, (data) => _OverviewReport(data)),
+            _tab(
+              (days) => _service.fetchUsage(days: days),
+              UsageReportView.new,
+            ),
+            _tab(
+              (days) => _service.fetchLearning(days: days),
+              LearningReportView.new,
+            ),
+            _tab((days) => _service.fetchGaps(days: days), GapReportView.new),
+            _tab(
+              (days) => _service.fetchOperations(days: days),
+              OperationsReportView.new,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _tab<T>(
+    Future<T> Function(int days) load,
+    Widget Function(T report) show,
+  ) => _ReportTab<T>(
+    days: _days,
+    read: _read,
+    onDays: (days) => setState(() => _days = days),
+    load: load,
+    show: show,
+  );
+
+  Future<_OverviewData> _loadOverview(int days) async {
+    final snapshot = await _service.fetch(days: days);
+    ProductAnalyticsDaily? daily;
     try {
-      final snapshot = await _service.fetch(days: _days);
-      ProductAnalyticsDaily? daily;
-      var dailyFailed = false;
-      try {
-        daily = await _service.fetchDaily(days: _days == 30 ? 30 : 7);
-      } catch (_) {
-        dailyFailed = true; // The totals above stay valid.
-      }
-      if (!mounted) return;
-      setState(() {
-        _snapshot = snapshot;
-        _daily = daily;
-        _dailyFailed = dailyFailed;
-        _loading = false;
-      });
-    } catch (error) {
-      if (!mounted) return;
-      setState(() {
-        _error = error;
-        _snapshot = null; // Never show stale totals as current.
-        _loading = false;
-      });
+      daily = await _service.fetchDaily(days: days == 30 ? 30 : 7);
+    } catch (_) {
+      // Shown as unavailable. The totals stay valid.
+    }
+    AnalyticsAccounts? accounts;
+    try {
+      accounts = (await _service.fetchOperations(days: days)).accounts;
+    } catch (_) {
+      // Shown as unavailable. The totals stay valid.
+    }
+    return (snapshot: snapshot, daily: daily, accounts: accounts);
+  }
+}
+
+/// One report: the period, then the figures, a wait or a failure. A report that
+/// failed or is being read again shows no old figures.
+class _ReportTab<T> extends StatefulWidget {
+  const _ReportTab({
+    super.key,
+    required this.days,
+    required this.read,
+    required this.onDays,
+    required this.load,
+    required this.show,
+  });
+
+  final int days;
+  final int read;
+  final ValueChanged<int> onDays;
+  final Future<T> Function(int days) load;
+  final Widget Function(T report) show;
+
+  @override
+  State<_ReportTab<T>> createState() => _ReportTabState<T>();
+}
+
+class _ReportTabState<T> extends State<_ReportTab<T>>
+    with AutomaticKeepAliveClientMixin {
+  late Future<T> _report;
+
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  void initState() {
+    super.initState();
+    _report = widget.load(widget.days);
+  }
+
+  @override
+  void didUpdateWidget(_ReportTab<T> old) {
+    super.didUpdateWidget(old);
+    if (old.days != widget.days || old.read != widget.read) {
+      _report = widget.load(widget.days);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Product Analytics'),
-        actions: [
-          if (_isAdmin)
-            IconButton(
-              tooltip: 'Refresh analytics',
-              onPressed: _loading ? null : _load,
-              icon: const Icon(Icons.refresh),
-            ),
-        ],
-      ),
-      body: _checkingAccess
-          ? const Center(child: CircularProgressIndicator())
-          : !_isAdmin
-          ? const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
-                  'Access Denied — administrative permission required.',
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            )
-          : _loading && _snapshot == null
-          ? const Center(child: CircularProgressIndicator())
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                const Text(
-                  'Only explicitly opted-in, eligible accounts are '
-                  'included. Activity outside that cohort is not '
-                  'measured. No assessment scores or user-level '
-                  'events are included.',
-                ),
-                const SizedBox(height: 12),
-                SegmentedButton<int>(
-                  segments: const [
-                    ButtonSegment(value: 1, label: Text('1 day')),
-                    ButtonSegment(value: 7, label: Text('7 days')),
-                    ButtonSegment(value: 30, label: Text('30 days')),
-                  ],
-                  selected: {_days},
-                  onSelectionChanged: (selection) {
-                    setState(() => _days = selection.first);
-                    _load();
-                  },
-                ),
-                const SizedBox(height: 16),
-                if (_error != null) ...[
+    super.build(context);
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: SegmentedButton<int>(
+            segments: const [
+              ButtonSegment(value: 1, label: Text('1 day')),
+              ButtonSegment(value: 7, label: Text('7 days')),
+              ButtonSegment(value: 30, label: Text('30 days')),
+            ],
+            selected: {widget.days},
+            onSelectionChanged: (selection) => widget.onDays(selection.first),
+          ),
+        ),
+        const SizedBox(height: 16),
+        FutureBuilder<T>(
+          future: _report,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Padding(
+                padding: EdgeInsets.all(32),
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            if (snapshot.hasError) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   const Card(
                     child: Padding(
                       padding: EdgeInsets.all(16),
@@ -142,59 +220,116 @@ class _ProductAnalyticsOverviewScreenState
                     ),
                   ),
                   const SizedBox(height: 12),
-                  FilledButton(onPressed: _load, child: const Text('Retry')),
-                ] else if (_snapshot case final snapshot?) ...[
-                  Text(
-                    'Coverage: explicitly opted-in eligible accounts',
-                    style: theme.textTheme.bodySmall,
+                  FilledButton(
+                    onPressed: () => setState(() {
+                      _report = widget.load(widget.days);
+                    }),
+                    child: const Text('Retry'),
                   ),
-                  Text(
-                    'Server as of: ${snapshot.asOf.toLocal()}',
-                    style: theme.textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 16),
-                  if (snapshot.status == 'not_measured')
-                    const Card(
-                      child: Padding(
-                        padding: EdgeInsets.all(24),
-                        child: Text(
-                          'Not measured — no consented product events '
-                          'are present for this time window. '
-                          'This is not zero platform usage.',
-                        ),
-                      ),
-                    )
-                  else if (snapshot.status == 'small_cohort_suppressed')
-                    const Card(
-                      child: Padding(
-                        padding: EdgeInsets.all(24),
-                        child: Text(
-                          'Small cohort suppressed — fewer than five '
-                          'eligible users. Counts are hidden.',
-                        ),
-                      ),
-                    )
-                  else
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
-                      children: [
-                        _metric('Opt-in active users', snapshot.activeUsers),
-                        _metric('Events', snapshot.eventCount),
-                        _metric('Session starts', snapshot.sessionStarts),
-                        _metric('Resource opens', snapshot.resourceOpens),
-                        _metric('External clicks', snapshot.externalClicks),
-                      ],
-                    ),
-                  const SizedBox(height: 24),
-                  _DailySection(daily: _daily, failed: _dailyFailed),
                 ],
-              ],
-            ),
+              );
+            }
+            return widget.show(snapshot.data as T);
+          },
+        ),
+      ],
     );
   }
+}
 
-  Widget _metric(String label, int? count) {
+typedef _OverviewData = ({
+  ProductAnalyticsOverview snapshot,
+  ProductAnalyticsDaily? daily,
+  AnalyticsAccounts? accounts,
+});
+
+class _OverviewReport extends StatelessWidget {
+  const _OverviewReport(this.data);
+
+  final _OverviewData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final snapshot = data.snapshot;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text(
+          'Only explicitly opted-in, eligible accounts are '
+          'included. Activity outside that cohort is not '
+          'measured. No assessment scores or user-level '
+          'events are included.',
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Read from the server at ${analyticsTime(snapshot.asOf)}.',
+          style: theme.textTheme.bodySmall,
+        ),
+        const SizedBox(height: 16),
+        if (snapshot.status == 'not_measured')
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: Text(
+                'Not measured — no consented product events '
+                'are present for this time window. '
+                'This is not zero platform usage.',
+              ),
+            ),
+          )
+        else if (snapshot.status == 'small_cohort_suppressed')
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(24),
+              child: Text(
+                'Small cohort suppressed — fewer than five '
+                'eligible users. Counts are hidden.',
+              ),
+            ),
+          )
+        else
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              _Metric('Opt-in active users', snapshot.activeUsers),
+              _Metric('Events', snapshot.eventCount),
+              _Metric('Session starts', snapshot.sessionStarts),
+              _Metric('Resource opens', snapshot.resourceOpens),
+              _Metric('External clicks', snapshot.externalClicks),
+            ],
+          ),
+        const SizedBox(height: 16),
+        if (data.accounts case final accounts?)
+          AnalyticsAccountsSection(accounts)
+        else
+          const AnalyticsSection(
+            title: 'Accounts',
+            children: [Text('Unavailable. No counts are being assumed.')],
+          ),
+        const AnalyticsSection(
+          title: 'Payments',
+          children: [Text('Not available. Nothing is sold in the app.')],
+        ),
+        const SizedBox(height: 12),
+        _DailySection(daily: data.daily),
+      ],
+    );
+  }
+}
+
+class _Metric extends StatelessWidget {
+  const _Metric(this.label, this.count);
+
+  final String label;
+
+  /// Null when the server withheld it.
+  final int? count;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
     return SizedBox(
       width: 190,
       child: Card(
@@ -203,12 +338,11 @@ class _ProductAnalyticsOverviewScreenState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: Theme.of(context).textTheme.bodySmall),
+              Text(label, style: text.bodySmall),
               const SizedBox(height: 8),
-              Text(
-                count?.toString() ?? 'Not measured',
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
+              count == null
+                  ? const Text('Withheld (fewer than 5 people)')
+                  : Text('$count', style: text.headlineSmall),
             ],
           ),
         ),
@@ -221,9 +355,8 @@ class _ProductAnalyticsOverviewScreenState
 /// 8-day late-arrival window are provisional and may still change.
 class _DailySection extends StatelessWidget {
   final ProductAnalyticsDaily? daily;
-  final bool failed;
 
-  const _DailySection({required this.daily, required this.failed});
+  const _DailySection({required this.daily});
 
   @override
   Widget build(BuildContext context) {
@@ -234,7 +367,7 @@ class _DailySection extends StatelessWidget {
       children: [
         Text('Daily (UTC)', style: theme.textTheme.titleMedium),
         const SizedBox(height: 4),
-        if (failed || series == null)
+        if (series == null)
           const Text('Daily series unavailable. No counts are being assumed.')
         else ...[
           Text(

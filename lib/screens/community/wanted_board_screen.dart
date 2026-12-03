@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/providers/lesson_contribution_provider.dart';
 import 'package:learning_pwa/services/community/wanted_board_service.dart';
 
@@ -38,6 +39,16 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
+  }
+
+  bool get _signInNeeded {
+    final e = _error;
+    return e is WantedBoardException && e.code == 'authentication_required';
+  }
+
+  Future<void> _logIn() async {
+    await context.push('/login');
+    if (mounted) await _load();
   }
 
   void _say(String text) {
@@ -182,6 +193,10 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Opened by its address, the page is here before the switches are.
+    ref.listen(wantedBoardEnabledProvider, (_, on) {
+      if (on && _needs == null) _load();
+    });
     final enabled = ref.watch(wantedBoardEnabledProvider);
     final isModerator =
         ref.watch(contributionRolesProvider).valueOrNull?.moderator == true;
@@ -215,12 +230,14 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
                 )
               : null,
         ),
-        floatingActionButton: FloatingActionButton.extended(
-          key: const Key('wanted_propose'),
-          onPressed: _busy ? null : _propose,
-          icon: const Icon(Icons.add),
-          label: const Text('Ask for a lesson'),
-        ),
+        floatingActionButton: _signInNeeded
+            ? null
+            : FloatingActionButton.extended(
+                key: const Key('wanted_propose'),
+                onPressed: _busy ? null : _propose,
+                icon: const Icon(Icons.add),
+                label: const Text('Ask for a lesson'),
+              ),
         body: isModerator
             ? TabBarView(
                 children: [board, const _WantedReviewTab(), const _WantedPriorityTab()],
@@ -232,6 +249,28 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
 
   Widget _boardBody(BuildContext context) {
     final theme = Theme.of(context);
+    if (_signInNeeded) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                (_error as WantedBoardException).message,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              FilledButton(
+                key: const Key('wanted_log_in'),
+                onPressed: _logIn,
+                child: const Text('Log in'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     if (_error != null) {
       return Center(
         child: TextButton(

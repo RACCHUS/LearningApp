@@ -232,6 +232,7 @@
     "certification",
     "licensure_exam",
     "standardized_exam",
-    "curriculum_standard"
+    "curriculum_standard",
+    "course"
   ]
 }

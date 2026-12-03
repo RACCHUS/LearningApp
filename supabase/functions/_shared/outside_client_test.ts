@@ -1,6 +1,8 @@
-// MKT-205: free AI generation refuses a token issued to an outside client,
-// and lets every ordinary session through to the usual checks.
-import { assertEquals } from 'jsr:@std/assert@1';
+// deno test --allow-read supabase/functions/_shared/
+// MKT-205: a token issued to an outside client is recognised and every
+// ordinary session is let through to the usual checks; and every function that
+// identifies a learner and then uses the privileged key makes that check.
+import { assert, assertEquals } from 'jsr:@std/assert@1';
 import { isOutsideClientToken } from './outside_client.ts';
 
 function token(payload: unknown): string {
@@ -46,4 +48,24 @@ Deno.test('anything that is not a readable token is left to the sign-in check', 
     `Bearer ${token('text')}`, `Bearer ${token([1])}`, `Bearer ${token(null)}`]) {
     assertEquals(isOutsideClientToken(header), false);
   }
+});
+
+Deno.test('every function that identifies a learner and uses the privileged key refuses outside clients', async () => {
+  const functions = new URL('../', import.meta.url);
+  const privileged: string[] = [];
+  for await (const dir of Deno.readDir(functions)) {
+    if (!dir.isDirectory || dir.name === '_shared') continue;
+    let source = '';
+    for await (const file of Deno.readDir(new URL(`${dir.name}/`, functions))) {
+      if (!file.isFile || !file.name.endsWith('.ts') || file.name.endsWith('_test.ts')) continue;
+      source += await Deno.readTextFile(new URL(`${dir.name}/${file.name}`, functions));
+    }
+    const usesPrivilegedKey = /SUPABASE_(SERVICE_ROLE_KEY|SECRET_KEYS)/.test(source);
+    const identifiesLearner = /\.auth\s*\.getUser\(|\.auth\s*\.getClaims\(|auth\/v1\/user/.test(source);
+    if (!usesPrivilegedKey || !identifiesLearner) continue;
+    privileged.push(dir.name);
+    assert(/if \(isOutsideClientToken\(/.test(source), `${dir.name} must refuse outside clients' tokens`);
+  }
+  // If this list is empty or shorter, the patterns above stopped matching.
+  assertEquals(privileged.sort(), ['excel-workbook-check', 'managed-ai-generate']);
 });

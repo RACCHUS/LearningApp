@@ -377,21 +377,23 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                 lessonId: widget.lessonId,
                 tags: lessonData.lesson.tags,
               ),
-              IconButton(
-                key: const Key('lesson_in_context_qa_action'),
-                icon: const Icon(Icons.forum_outlined),
-                tooltip: 'Lesson Q&A & FAQs',
-                onPressed: () {
-                  showInContextQaSheet(
-                    context,
-                    lessonId: widget.lessonId,
-                    topicTitle: lessonData.lesson.title,
-                    service: ref.read(communityQaServiceProvider),
-                    answerHistoryEnabled: ref.read(answerRevisionsFeatureEnabledProvider),
-                    educatorProfilesEnabled: ref.read(educatorProfilesFeatureEnabledProvider),
-                  );
-                },
-              ),
+              // Questions are stored against a server lesson id.
+              if (lessonData.lesson.userId != bundledLessonOwner)
+                IconButton(
+                  key: const Key('lesson_in_context_qa_action'),
+                  icon: const Icon(Icons.forum_outlined),
+                  tooltip: 'Lesson Q&A & FAQs',
+                  onPressed: () {
+                    showInContextQaSheet(
+                      context,
+                      lessonId: widget.lessonId,
+                      topicTitle: lessonData.lesson.title,
+                      service: ref.read(communityQaServiceProvider),
+                      answerHistoryEnabled: ref.read(answerRevisionsFeatureEnabledProvider),
+                      educatorProfilesEnabled: ref.read(educatorProfilesFeatureEnabledProvider),
+                    );
+                  },
+                ),
               IconButton(
                 icon: const Icon(Icons.swap_horiz),
                 tooltip: 'Change study mode',

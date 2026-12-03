@@ -231,7 +231,8 @@ class DeclaredUseTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         for manifest in ("content/clep_college_algebra.yaml",
                          "content/clep_introductory_psychology.yaml",
-                         "content/excel_fundamentals.yaml"):
+                         "content/excel_fundamentals.yaml",
+                         "content/word_fundamentals.yaml"):
             self.assertEqual(v.publish_check(root, manifest), [], manifest)
 
 

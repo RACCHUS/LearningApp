@@ -44,7 +44,7 @@ Every report on learner behaviour hides a group of fewer than five people, on th
 
 | Data | Kept for | State |
 |---|---|---|
-| Product and prompt-quality events | 90 days, or until consent is withdrawn or the account is deleted | The purge job exists but is off until the owner sets `ANALYTICS_RETENTION_ENABLED`. Turn it on before marking the first account eligible |
+| Product and prompt-quality events | 90 days, or until consent is withdrawn or the account is deleted | Deleted every day at 05:20 UTC by `analytics.run_retention()`, scheduled in the database (migration `20261209010000`). Check "Last daily clean-up" in the Operations report before marking the first account eligible |
 | Daily rollup | No limit. It holds counts per day, no account IDs, and small groups are hidden when read | Counts already computed are not recalculated after a deletion |
 | Unsent events on the device | 7 days, at most 100 | Enforced in the app |
 | Study progress and everything the person makes | As long as the account exists | — |

@@ -188,7 +188,7 @@ BEGIN
     RETURN jsonb_build_object('ok', false, 'code', 'feature_off');
   END IF;
 
-  -- Added in 20261203070000: the request guard must have run for this request.
+  -- Added in 20261209020000: the request guard must have run for this request.
   IF current_setting('api_guard.front_door', true) IS DISTINCT FROM 'mcp_personal_call' THEN
     RETURN jsonb_build_object('ok', false, 'code', 'guard_not_active');
   END IF;

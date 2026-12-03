@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../models/assessment_engine/exam_reference_manifest.dart';
 import '../../models/learning_target.dart';
 import '../../services/assessment/exam_reference_manifest_service.dart';
 import '../../services/assessment/exam_reference_drill_event_service.dart';
+import '../analytics/official_link.dart';
 import 'saved_reference_drill_history_card.dart';
 import 'reference_drill_progress_card.dart';
 import 'reviewed_reference_drill_practice_card.dart';
@@ -204,7 +204,13 @@ class _ExamPreparationOverviewCardState
             onPressed: () {
               final url = Uri.tryParse(revision.officialSourceUrl!);
               if (url != null && url.scheme == 'https' && url.host.isNotEmpty) {
-                launchUrl(url, mode: LaunchMode.externalApplication);
+                openOfficialLink(
+                  context,
+                  url,
+                  kind: OfficialLinkKind.examReference,
+                  catalogId: revision.id,
+                  copiedMessage: 'Source could not open; official URL copied',
+                );
               }
             },
             icon: const Icon(Icons.open_in_new, size: 16),

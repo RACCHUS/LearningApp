@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 133 test files, 2958 planned assertions, plus 4 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 139 test files, 3141 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -21,13 +21,13 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Analytics, privacy & retention | 4 | 79 | 1 | 3 | 27 | 13 | 0 |
 | Learner progress & events | 10 | 254 | 8 | 8 | 87 | 28 | 0 |
 | Assessment, grading & simulation | 21 | 551 | 5 | 13 | 212 | 71 | 5 |
-| Excel / software-learning uploads & storage | 4 | 0 + 4 no_plan | 1 | 4 | 20 | 17 | 2 |
+| Excel / software-learning uploads & storage | 5 | 0 + 5 no_plan | 1 | 4 | 46 | 32 | 3 |
 | Community, educators & moderation | 6 | 299 | 3 | 4 | 100 | 4 | 0 |
 | Content, lessons & import | 15 | 286 | 8 | 9 | 75 | 12 | 2 |
 | Catalog, taxonomy & versioning | 16 | 331 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 54 | 1096 | 17 | 31 | 323 | 85 | 7 |
+| Other | 59 | 1279 | 17 | 34 | 350 | 98 | 7 |
 
 ## Files with no security signal
 
@@ -40,7 +40,6 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 - `companion_extension_activation_test.sql` (Other, 5 assertions)
 - `content_primitives_v2.sql` (Content, lessons & import, 16 assertions)
 - `content_provenance.sql` (Content, lessons & import, 12 assertions)
-- `coverage_matrix_test.sql` (Other, 9 assertions)
 - `device_avatar_customizer_flag_test.sql` (Other, 3 assertions)
 - `educator_profiles_flag_test.sql` (Community, educators & moderation, 2 assertions)
 - `library_search_performance_test.sql` (Content, lessons & import, 3 assertions)
@@ -90,6 +89,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `simulation_lesson_blocks_test.sql` | Assessment, grading & simulation | 10 | service_role | 0 | 4 | 0 | 0 |
 | `software_learning_attempts_test.sql` | Excel / software-learning uploads & storage | runtime (`no_plan`) | anon, authenticated | 10 | 12 | 8 | 2 |
 | `software_learning_brokered_upload_test.sql` | Excel / software-learning uploads & storage | runtime (`no_plan`) | authenticated, service_role | 2 | 4 | 3 | 0 |
+| `software_learning_excel_check_test.sql` | Excel / software-learning uploads & storage | runtime (`no_plan`) | authenticated, service_role | 1 | 26 | 15 | 1 |
 | `software_learning_processing_claim_test.sql` | Excel / software-learning uploads & storage | runtime (`no_plan`) | authenticated, service_role | 2 | 3 | 4 | 0 |
 | `software_learning_storage_gate_test.sql` | Excel / software-learning uploads & storage | runtime (`no_plan`) | authenticated | 8 | 1 | 2 | 0 |
 | `community_answer_revisions_test.sql` | Community, educators & moderation | 25 | anon, authenticated | 7 | 13 | 0 | 0 |
@@ -140,7 +140,11 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `ana_010_security_advisor_hardening_test.sql` | Other | 24 | anon, authenticated | 3 | 6 | 4 | 0 |
 | `ana_010_signed_in_definer_audit_test.sql` | Other | 28 | authenticated | 3 | 14 | 1 | 0 |
 | `ana_011_progress_reset_test.sql` | Other | 40 | authenticated | 4 | 12 | 7 | 0 |
+| `ana_106_high_value_events_test.sql` | Other | 41 | — | 1 | 5 | 3 | 0 |
 | `ana_107_product_daily_rollup_test.sql` | Other | 24 | authenticated | 4 | 6 | 3 | 0 |
+| `ana_108_admin_surfaces_test.sql` | Other | 67 | authenticated | 2 | 5 | 2 | 0 |
+| `ana_204_gap_report_test.sql` | Other | 42 | authenticated | 2 | 6 | 3 | 0 |
+| `analytics_retention_schedule_test.sql` | Other | 13 | authenticated | 2 | 3 | 3 | 0 |
 | `champion_challenger_test.sql` | Other | 18 | authenticated | 4 | 11 | 1 | 0 |
 | `companion_embeds_activation_test.sql` | Other | 6 | — | 0 | 0 | 0 | 0 |
 | `companion_extension_activation_test.sql` | Other | 5 | — | 0 | 0 | 0 | 0 |
@@ -149,9 +153,10 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `concept_state_bands_test.sql` | Other | 9 | authenticated | 1 | 2 | 1 | 0 |
 | `consented_response_feed_test.sql` | Other | 18 | anon, authenticated | 0 | 2 | 2 | 0 |
 | `contribution_duplicate_candidates_test.sql` | Other | 8 | authenticated | 2 | 3 | 0 | 0 |
+| `course_target_type_test.sql` | Other | 16 | service_role | 0 | 6 | 0 | 0 |
 | `coverage_fill_list_test.sql` | Other | 10 | authenticated | 2 | 1 | 0 | 0 |
 | `coverage_independent_checks_test.sql` | Other | 9 | anon | 0 | 0 | 1 | 0 |
-| `coverage_matrix_test.sql` | Other | 9 | — | 0 | 0 | 0 | 0 |
+| `coverage_matrix_test.sql` | Other | 13 | — | 0 | 2 | 2 | 0 |
 | `curriculum_freshness_test.sql` | Other | 14 | authenticated | 1 | 8 | 2 | 0 |
 | `curriculum_lesson_tags_test.sql` | Other | 8 | — | 0 | 5 | 2 | 0 |
 | `device_avatar_customizer_flag_test.sql` | Other | 3 | — | 0 | 0 | 0 | 0 |

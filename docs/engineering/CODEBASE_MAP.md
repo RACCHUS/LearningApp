@@ -79,16 +79,16 @@ Protected: hidden answer keys never reach the client.
 
 ## Excel software learning {#excel}
 
-Two Budget rubrics that differ **on purpose**: do not make them identical. Neither awards skills; both return `unverified_checker_only`. Policy: `docs/product/EXCEL_PILOT_SECURITY_RELEASE_GATES.md` (lines 27-35).
+Learner feature (switch `learning.excel_workbook_check`): a workbook is checked in memory, never stored. Design and limits: `docs/product/EXCEL_WORKBOOK_CHECK.md`. The two older Budget rubrics are dormant, differ **on purpose** and award nothing (`unverified_checker_only`).
 
-<!-- map-ref path="tool/software_learning/excel_budget_total.py" role="owner" -->
-- Upload checker (real uploads): `tool/software_learning/excel_budget_total.py` `check_budget_total`. It ignores cached totals and uses server-issued inputs; spec `data/software_learning/excel_budget_total_v1.json`.
+<!-- map-ref path="supabase/functions/excel-workbook-check/handler.ts" role="owner" -->
+- Check: `supabase/functions/excel-workbook-check/handler.ts`; its reader (`xlsx_reader.ts`, `formula_check.ts`, `assess.ts`) must stay import-free. Attempts, evidence writer and the `learning_events` guard: migration `20261204010000`. Card: `lib/widgets/software_learning/excel_workbook_check_card.dart`.
 <!-- map-ref path="tool/software_learning/pilot_pipeline.py" role="contract" -->
-- Its only caller and trust gate: `tool/software_learning/pilot_pipeline.py` `grade_parsed_snapshot` (requires the `xlsx_worker.py` envelope `parsed_unverified`, `can_award_skill` false).
+- Dormant stored-file checker: `tool/software_learning/excel_budget_total.py`, called only through `pilot_pipeline.py` `grade_parsed_snapshot` (envelope `parsed_unverified`).
 <!-- map-ref path="lib/services/software_learning/software_learning_workbook_evaluator.dart" role="owner" -->
-- Browser preview rubric: `SoftwareLearningWorkbookEvaluator` in `lib/services/software_learning/software_learning_workbook_evaluator.dart`. It checks a cached total against fixed demo inputs, via `demo_workbook_reader.dart`. The UI card's trust guard is `_submitWorkbook` in `lib/widgets/software_learning/excel_upload_card.dart` (145-226).
-<!-- map-ref path="tool/tests/test_software_learning_excel_checker.py" role="test" -->
-- Tests: `tool/tests/test_software_learning_excel_checker.py` (incl. spec parity), `tool/tests/test_excel_pilot_pipeline.py`, `tool/tests/test_xlsx_worker.py`, `test/services/software_learning/demo_workbook_evaluator_test.dart`, `test/widgets/software_learning/excel_upload_card_test.dart` (trust binding).
+- Browser preview rubric: `SoftwareLearningWorkbookEvaluator` (cached total against fixed demo inputs); trust guard `_submitWorkbook` in `lib/widgets/software_learning/excel_upload_card.dart`.
+<!-- map-ref path="supabase/tests/software_learning_excel_check_test.sql" role="test" -->
+- Tests: `supabase/tests/software_learning_excel_check_test.sql`; the function's `*_test.ts` (`deno test --allow-read`); `test/widgets/software_learning/`; `tool/tests/test_software_learning_excel_checker.py`, `tool/tests/test_excel_pilot_pipeline.py`.
 
 ## Community Q&A {#qa}
 
@@ -203,7 +203,7 @@ Gate `learning.reinforcement_suggestions` (OFF, read-only): the §5.5 list in Re
 ## Product analytics and privacy {#analytics}
 
 <!-- map-ref path="lib/services/analytics/product_analytics_privacy_service.dart" role="owner" -->
-- Consent/erasure: `lib/services/analytics/product_analytics_privacy_service.dart`; events `product_analytics_service.dart`, outbox `product_event_outbox.dart`.
+- Consent/erasure: `lib/services/analytics/product_analytics_privacy_service.dart`; events `product_analytics_service.dart`, outbox `product_event_outbox.dart`; admin reports `product_analytics_reports.dart`.
 <!-- map-ref path="test/services/product_analytics_privacy_service_test.dart" role="test" -->
 - Tests: `test/services/product_analytics_privacy_service_test.dart`, `test/widgets/product_analytics_privacy_screen_test.dart`.
 

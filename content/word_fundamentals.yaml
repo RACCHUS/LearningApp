@@ -1,0 +1,375 @@
+# Word pilot curriculum. Software learning plan Phase 3, first slice (2026-12-02):
+# a second software title added with content and research files only, no
+# change to the shared learning engine (docs/product/SOFTWARE_LEARNING_PHASE3.md).
+# Study material with 10 practice questions (all reviewed in
+# content/practice/word_fundamentals.yaml), flashcards and a self-checked
+# hands-on task (performance_task block, ingestion plan §8.8; review in
+# content/reviews/word-team-update-headings-v1/). Its independent held-out
+# checks are in content/held_out/word_fundamentals.yaml (D-14).
+# Nothing is uploaded or machine-checked: the hands-on task is self-checked
+# against a published rubric and awards nothing.
+# No Word application is recreated inside LearningApp.
+source_release:
+  id: "microsoft-word-support-2026-12"
+  publisher: "Microsoft Support"
+  title: "Add a heading in a Word document and Use the Navigation pane in Word"
+  version: "online-reference-2026-12"
+  source_url: "https://support.microsoft.com/en-us/office/add-a-heading-3eb8b917-56dc-4a17-891a-a026b2c790f2"
+  retrieved_at: "2026-12-02T00:00:00Z"
+  license: "Proprietary documentation — reference link only"
+  license_name: "Microsoft Support"
+  rights_note: "Lessons are independently authored; no Microsoft screenshots, trademarks as branding, or manuals are redistributed."
+  metadata:
+    use: "reference"  # declared operation (ingestion plan v1.2 §6; slice 5)
+    checksum_status: "unverified_remote_document"
+    checksum_verification_note: "Online help pages; no archived artifact is pinned (ingestion plan D-6, 2026-11-24)."
+target:
+  slug: "software-word-fundamentals"
+  title: "Microsoft Word Fundamentals"
+  target_type: "course"
+  # WORD-PILOT-2 (2026-12-02): a third concept, document-heading-navigation,
+  # with six more held-out checks. The diagnostic that serves held-out checks
+  # needs three concepts, so PILOT-1's checks could not be taken
+  # (docs/product/SOFTWARE_LEARNING_PHASE3.md). The lesson text is unchanged.
+  version_code: "WORD-PILOT-2"
+  version_title: "Headings and Document Structure"
+  version_description: "Guided practice in the real Microsoft Word application: one lesson on heading styles and document structure. Not a software replica or a professional credential."
+  # Plan v2.6 §7.1: software documentation changes, so review every 9 months (V2).
+  volatility_class: "V2"
+domains:
+  - code: "DOCUMENT-1"
+    title: "Document Structure and Styles"
+    description: "Give a document a heading structure that software and readers can use."
+    weight: 1.0
+    sort_order: 1
+    importance: "core"
+    source_release_id: "microsoft-word-support-2026-12"
+    citation: "Microsoft Support — Add a heading in a Word document; Use the Navigation pane in Word"
+    objectives:
+      - code: "DOCUMENT-1.1"
+        title: "Structure a document with heading styles"
+        description: "Apply built-in heading styles at the right levels and confirm the outline in the Navigation pane."
+        importance: "core"
+        sort_order: 1
+        source_release_id: "microsoft-word-support-2026-12"
+        citation: "Microsoft Support — Add a heading in a Word document; Use the Navigation pane in Word"
+        concepts:
+          - slug: "document-heading-styles"
+            name: "Document Heading Styles"
+            emoji: "🔖"
+            short_definition: "Built-in styles that mark a line of a document as a heading at a set level."
+            description: "A heading style records that a paragraph is a heading, so the software can list it, link to it and announce it. Word processors in general work this way, not only Word."
+            source_release_id: "microsoft-word-support-2026-12"
+            citation: "Microsoft Support — Add a heading in a Word document"
+            prerequisites: []
+          - slug: "document-heading-hierarchy"
+            name: "Document Heading Hierarchy"
+            emoji: "🗂️"
+            short_definition: "The order of heading levels that turns a document into an outline of sections and subsections."
+            description: "Main sections take the first heading level and the parts inside them take the next level down, with no level skipped."
+            source_release_id: "microsoft-word-support-2026-12"
+            citation: "Microsoft Support — Make your Word documents accessible to people with disabilities; Use the Navigation pane in Word"
+            prerequisites: ["document-heading-styles"]
+          - slug: "document-heading-navigation"
+            name: "Document Navigation by Headings"
+            emoji: "🧭"
+            short_definition: "Using a document's headings as a list to see its outline and move straight to a section."
+            description: "Because heading styles record where each section starts, software can list the headings as an outline, jump to any of them and build a table of contents from them."
+            source_release_id: "microsoft-word-support-2026-12"
+            citation: "Microsoft Support — Use the Navigation pane in Word"
+            prerequisites: ["document-heading-styles"]
+        flashcards:
+          - front: "What does applying Heading 1 do that making text big and bold does not?"
+            back: "It records the line as a heading, so Word can list it in the Navigation pane, use it in a table of contents and let a screen reader jump to it."
+            concept_slugs: ["document-heading-styles"]
+            citation: "Microsoft Support — Add a heading in a Word document"
+          - front: "Where do you choose a heading style in Word?"
+            back: "On the Home tab, in the Styles gallery."
+            concept_slugs: ["document-heading-styles"]
+            citation: "Microsoft Support — Add a heading in a Word document"
+          - front: "A main section uses Heading 1. Which style does a subsection inside it use?"
+            back: "Heading 2."
+            concept_slugs: ["document-heading-hierarchy"]
+            citation: "Microsoft Support — Make your Word documents accessible to people with disabilities"
+          - front: "How do you see a document's heading outline in Word for Windows?"
+            back: "On the View tab, tick Navigation Pane, then choose Headings."
+            concept_slugs: ["document-heading-navigation"]
+            citation: "Microsoft Support — Use the Navigation pane in Word"
+          - front: "Why shouldn't headings jump from Heading 1 straight to Heading 3?"
+            back: "A skipped level leaves a gap in the outline, which makes the structure harder to follow, especially with a screen reader."
+            concept_slugs: ["document-heading-hierarchy"]
+            citation: "Microsoft Support — Make your Word documents accessible to people with disabilities"
+          - front: "A section name is missing from the Navigation pane's list of headings. What does that tell you?"
+            back: "Most likely the line has no heading style yet, so Word does not treat it as a heading."
+            concept_slugs: ["document-heading-navigation"]
+            citation: "Microsoft Support — Use the Navigation pane in Word"
+        lessons:
+          - title: "Headings in Word"
+            description: "Use the real Word application to give a one-page team update a heading structure, then check it in the Navigation pane."
+            emoji: "📝"
+            tags: ["document", "word", "guided-practice", "headings", "software-learning", "ai-generated"]
+            source_release_id: "microsoft-word-support-2026-12"
+            citation: "Microsoft Support — Add a heading in a Word document; Use the Navigation pane in Word"
+            concept_slugs:
+              - "document-heading-styles"
+              - "document-heading-hierarchy"
+              - "document-heading-navigation"
+            blocks:
+              - sort_order: 1
+                block_type: "markdown"
+                content:
+                  text: "A heading in Word is more than large bold text. When you apply a built-in heading style such as Heading 1, Word records that the line is a heading and which level it has. Word uses that record to list your headings in the Navigation pane and to build a table of contents, and a screen reader uses it to move from section to section. Text that only looks like a heading, made bold and larger by hand, gives none of this. Follow these instructions while working in the real Microsoft Word application. No simulation or connected account is required."
+              - sort_order: 2
+                block_type: "markdown"
+                content:
+                  text: |
+                    Open a new blank document in Word and type these ten lines, pressing Enter after each one. The text is made up, so don't use real workplace information.
+
+                    | Line to type | Style to apply |
+                    |---|---|
+                    | Team Update: March | Title |
+                    | Summary | Heading 1 |
+                    | The move to the new booking system is finished. | Normal |
+                    | Progress | Heading 1 |
+                    | Training | Heading 2 |
+                    | All six staff completed the two-hour session. | Normal |
+                    | Booking system | Heading 2 |
+                    | Bookings have been taken in the new system since 3 March. | Normal |
+                    | Next steps | Heading 1 |
+                    | Review the first month of bookings in April. | Normal |
+
+                    Every line starts in the Normal style, so only the title and the five headings need changing. To apply a style, click anywhere in the line so that the cursor is in it; the style applies to the whole line. Then, on the **Home** tab, choose the style in the **Styles** gallery. If the style you want isn't showing, use the arrows at the edge of the gallery to see more styles. In Word for Windows, the More arrow at the gallery's corner opens all of it.
+
+                    You can also use the keyboard. In Word for Windows, press Ctrl+Alt+1 for Heading 1, Ctrl+Alt+2 for Heading 2 and Ctrl+Shift+N for Normal. On a Mac, press Command+Option+1, Command+Option+2 and Command+Shift+N. Title has no shortcut of its own: in Word for Windows, press Ctrl+Shift+S to open the Apply Styles pane, type Title and press Enter. On a Mac and in Word for the web, choose Title from the Styles gallery; these instructions give no keyboard-only route for it there. If a shortcut does nothing on your keyboard, use the gallery.
+
+                    To find out which style a line has, put the cursor in it: the Styles gallery outlines that style. In Word for Windows you can also press Ctrl+Shift+S and read the Style Name box. The Navigation pane, which you will use to check your work, shows headings only, so it cannot confirm Title or Normal.
+
+                    Heading 1 marks a main section. Heading 2 marks a part inside the main section above it, so Training and Booking system belong to Progress. Save the document as Team-update.docx. Word for the web saves as you work; to name the document there, select its name at the top of the window.
+              - sort_order: 3
+                block_type: "callout"
+                content:
+                  type: "info"
+                  title: "Accessibility and privacy"
+                  body: "Heading styles are one of the main things that make a document usable with a screen reader: someone using one can move from heading to heading instead of listening to the whole page. Use the text instructions or the app's reading assistance. The practice text is made up; do not substitute real workplace documents. Nothing you write in Word is sent to LearningApp."
+              - sort_order: 4
+                block_type: "practice_prompt"
+                content:
+                  prompt: "Open the real Word application and give the Team Update document its heading structure. How would you check, without reading the whole page, that every section name is a real heading at the right level?"
+                  answer: "Open the Navigation pane. In Word for Windows, go to the View tab, tick Navigation Pane and choose Headings. The list should show Summary, Progress and Next steps, with Training and Booking system indented under Progress. A section name that is missing from the list is not a real heading yet: click in that line and apply Heading 1 or Heading 2 from the Styles gallery. The title is not in the list, because Title is not a heading level."
+              - sort_order: 5
+                block_type: "performance_task"
+                content:
+                  task_id: "word-team-update-headings-v1"
+                  title: "Hands-on task: structure the Team Update document"
+                  verification: "self_check"
+                  brief: "Build the Team Update document from this lesson in the real Word application, save it, and check your own work against the rubric below. The questions in this lesson test what you know; this task lets you practise doing it."
+                  deliverable: "A document saved as **Team-update.docx**: the first line in the **Title** style, the three main sections in **Heading 1**, the two parts of Progress in **Heading 2**, and the four sentences in **Normal**."
+                  criteria:
+                    - id: "lines"
+                      text: "The document has the ten lines from the lesson, in the same order, and nothing else."
+                      how_to_check: "Compare your document with the lesson's table, line by line."
+                    - id: "title-style"
+                      text: "The first line, Team Update: March, uses the Title style."
+                      how_to_check: "Put the cursor in the line and look at the Styles gallery on the Home tab: Title is outlined. If you can't see the gallery or prefer the keyboard, in Word for Windows press Ctrl+Shift+S: the Style Name box in the Apply Styles pane holds the name of the style the cursor is in, here Title."
+                    - id: "main-sections"
+                      text: "Summary, Progress and Next steps use Heading 1."
+                      how_to_check: "Put the cursor in each of the three lines in turn: Heading 1 is outlined in the Styles gallery each time, and the Style Name box (Ctrl+Shift+S) says Heading 1."
+                    - id: "subsections"
+                      text: "Training and Booking system use Heading 2."
+                      how_to_check: "Put the cursor in each of the two lines: Heading 2 is outlined in the Styles gallery, and the Style Name box says Heading 2."
+                    - id: "body-text"
+                      text: "The four sentences use Normal, not a heading style."
+                      how_to_check: "Put the cursor in each sentence: Normal is outlined in the Styles gallery, and the Style Name box says Normal."
+                    - id: "outline"
+                      text: "The Navigation pane lists five headings, with two of them indented under Progress."
+                      how_to_check: "In Word for Windows, go to the View tab, tick Navigation Pane and choose Headings. The list holds Summary, Progress, Training, Booking system and Next steps, in that order, with Training and Booking system indented under Progress. The title and the four sentences are not listed. Word for Mac and Word for the web also have a navigation pane on the View tab, but it can look different there: find its list of headings."
+                    - id: "no-skipped-level"
+                      text: "No heading level is skipped: each Heading 2 sits under a Heading 1."
+                      how_to_check: "In the Navigation pane, the first heading in the list is not indented, and every indented heading has a main heading above it."
+                    - id: "jump"
+                      text: "The headings work for moving around the document."
+                      how_to_check: "Select Next steps in the Navigation pane: the cursor moves to the start of that heading in the document."
+                    - id: "restyle"
+                      text: "Optional, desktop Word only: changing a style changes every heading that uses it."
+                      how_to_check: "Skip this check in Word for the web; the other checks don't depend on it. In desktop Word, on the Home tab, right-click Heading 1 in the Styles gallery and choose Modify. Pick a different font colour and select OK. Summary, Progress and Next steps all change together, and Training and Booking system stay as they were. Keep the new colour or change it back the same way."
+                    - id: "saved"
+                      text: "The document is saved as Team-update.docx and reopens with its headings in place."
+                      how_to_check: "In desktop Word, File > Save As shows the name Team-update and the type Word Document (*.docx). Word for the web saves as you work, so check the name at the top of the window. Then close the document, open it again and look at the Navigation pane once more: the same five headings are listed."
+                  exemplar: |
+                    A finished document has these styles, line by line:
+
+                    | Line | Style |
+                    |---|---|
+                    | Team Update: March | Title |
+                    | Summary | Heading 1 |
+                    | The move to the new booking system is finished. | Normal |
+                    | Progress | Heading 1 |
+                    | Training | Heading 2 |
+                    | All six staff completed the two-hour session. | Normal |
+                    | Booking system | Heading 2 |
+                    | Bookings have been taken in the new system since 3 March. | Normal |
+                    | Next steps | Heading 1 |
+                    | Review the first month of bookings in April. | Normal |
+
+                    Its Navigation pane lists the five headings like this:
+
+                    - Summary
+                    - Progress
+                      - Training
+                      - Booking system
+                    - Next steps
+                  body: |
+                    **Hands-on task: structure the Team Update document.** Build the Team Update document from this lesson in the real Word application and save it as Team-update.docx: the first line in the Title style, Summary, Progress and Next steps in Heading 1, Training and Booking system in Heading 2, and the four sentences in Normal.
+
+                    Check your work:
+
+                    1. The document has the ten lines from the lesson, in the same order, and nothing else.
+                    2. With the cursor in the first line, Title is outlined in the Styles gallery on the Home tab. In Word for Windows you can press Ctrl+Shift+S instead: the Style Name box holds the name of the style the cursor is in.
+                    3. With the cursor in Summary, Progress and Next steps, the style is Heading 1 each time.
+                    4. With the cursor in Training and Booking system, the style is Heading 2.
+                    5. With the cursor in each of the four sentences, the style is Normal.
+                    6. The Navigation pane (in Word for Windows: View tab, tick Navigation Pane, choose Headings) lists Summary, Progress, Training, Booking system and Next steps, with Training and Booking system indented under Progress. The title and the sentences are not listed.
+                    7. The first heading in the pane is not indented, and every indented heading has a main heading above it.
+                    8. Selecting Next steps in the pane moves the cursor to the start of that heading.
+                    9. Optional, desktop Word only: right-clicking Heading 1 in the Styles gallery, choosing Modify and picking a different font colour changes Summary, Progress and Next steps together. Skip this in Word for the web.
+                    10. The file is saved as Team-update.docx, and after closing and reopening it the pane lists the same five headings.
+
+                    Self-checked against a published rubric. It isn't independently verified, so it doesn't count toward readiness or award skills.
+            terms:
+              - term: "Style"
+                definition: "A named set of formatting that you apply to text in one step."
+                example: "Normal is the style of ordinary text in a new Word document."
+              - term: "Heading style"
+                definition: "A built-in style that marks a line as a heading at a set level."
+                example: "Heading 1 marks a main section, and Heading 2 marks a part inside it."
+              - term: "Navigation pane"
+                definition: "A panel in Word that lists a document's headings as an outline and lets you move to any of them."
+                example: "In the Team Update document it lists Summary, Progress and Next steps, with two headings indented under Progress."
+            concepts:
+              - concept_text: "A heading style tells the software that a line is a heading and which level it has. Formatting applied by hand changes only how the line looks."
+                example_text: "After Heading 1 is applied to Summary, Progress and Next steps, the Navigation pane lists all three. Lines that were only made bold are not listed."
+                key_points:
+                  - "Heading styles work in the same way in other word processors."
+                  - "Heading levels form an outline: main sections first, then the parts inside them."
+                  - "The outline helps every reader, and screen reader users rely on it to move around."
+            questions:
+              - id: "wd-pr-1-1-a"
+                question_text: "You make a section name bold and 16 pt by hand instead of applying a heading style. What is the result?"
+                options:
+                  - "Word treats it as a heading, because any large bold line counts as one"
+                  - "It looks like a heading, but Word does not record it as one"
+                  - "Word records it as a heading the next time the document is saved"
+                  - "Word records it as Heading 1 if it is the largest text on the page"
+                correct_answer: 1
+                type: "mcq"
+                explanation: "Bold and size change only how the text looks. Word records a line as a heading when a heading style is applied, so this line is left out of the Navigation pane and of a table of contents."
+                concept_slugs: ["document-heading-styles"]
+                citation: "Microsoft Support - Add a heading in a Word document (reference only; original item)"
+              - id: "wd-pr-1-1-b"
+                question_text: "On which tab of the Word ribbon is the Styles gallery, where you choose Heading 1?"
+                options:
+                  - "Insert"
+                  - "View"
+                  - "Home"
+                  - "References"
+                correct_answer: 2
+                type: "mcq"
+                explanation: "The Styles gallery is on the Home tab. The View tab has the Navigation Pane box, and the References tab has Table of Contents."
+                concept_slugs: ["document-heading-styles"]
+                citation: "Microsoft Support - Add a heading in a Word document (reference only; original item)"
+              - id: "wd-pr-1-1-c"
+                question_text: "A report has three main sections, and one of them contains two subsections. Which styles fit?"
+                options:
+                  - "Heading 1 for the main sections and Heading 2 for the subsections"
+                  - "Heading 2 for the main sections and Heading 1 for the subsections"
+                  - "Heading 1 for every main section and every subsection"
+                  - "Normal for the main sections and Heading 1 for the subsections"
+                correct_answer: 0
+                type: "mcq"
+                explanation: "Main sections take the first level, Heading 1, and the parts inside a section take the next level down, Heading 2. Using Heading 1 for everything would hide which parts belong to which section."
+                concept_slugs: ["document-heading-hierarchy"]
+                citation: "Microsoft Support - Make your Word documents accessible to people with disabilities (reference only; original item)"
+              - id: "wd-pr-1-1-d"
+                question_text: "In Word for Windows, which keyboard shortcut applies the Heading 2 style to the line the cursor is in?"
+                options:
+                  - "Ctrl+2"
+                  - "Ctrl+Shift+N"
+                  - "Ctrl+Alt+1"
+                  - "Ctrl+Alt+2"
+                correct_answer: 3
+                type: "mcq"
+                explanation: "Ctrl+Alt+2 applies Heading 2. Ctrl+Alt+1 applies Heading 1, and Ctrl+Shift+N applies Normal."
+                concept_slugs: ["document-heading-styles"]
+                citation: "Microsoft Support - Keyboard shortcuts in Word (reference only; original item)"
+              - id: "wd-pr-1-1-e"
+                question_text: "In the Navigation pane's list of headings, Training appears indented under Progress. What does the indent show?"
+                options:
+                  - "Training is typed in a smaller font than Progress"
+                  - "Training is a lower heading level, inside the Progress section"
+                  - "Training starts on a later page of the document than Progress"
+                  - "Training has not been given any style yet"
+                correct_answer: 1
+                type: "mcq"
+                explanation: "The pane shows the outline. A heading indented under another is one level lower and belongs to that section: here, a Heading 2 under a Heading 1."
+                concept_slugs: ["document-heading-hierarchy", "document-heading-navigation"]
+                citation: "Microsoft Support - Use the Navigation pane in Word (reference only; original item)"
+              - id: "wd-pr-1-1-f"
+                question_text: "The first line of the Team Update document uses the Title style. Why is it missing from the Navigation pane's list of headings?"
+                options:
+                  - "Title is not a heading level, and the list shows only heading styles"
+                  - "The pane always leaves out the first line of a document, whatever its style"
+                  - "The line is too long to fit in the pane"
+                  - "The pane lists Heading 2 and lower levels only"
+                correct_answer: 0
+                type: "mcq"
+                explanation: "The list shows text that has a heading style. Title is a style for the document's name, not one of the heading levels, so it is not listed."
+                concept_slugs: ["document-heading-styles", "document-heading-navigation"]
+                citation: "Microsoft Support - Use the Navigation pane in Word (reference only; original item)"
+              - id: "wd-pr-1-1-g"
+                question_text: "You modify the Heading 1 style so that it uses a different colour. What happens in the document?"
+                options:
+                  - "Only the heading that the cursor is in changes colour"
+                  - "Every paragraph changes colour, headings and ordinary text alike"
+                  - "Every paragraph that uses Heading 1 changes colour"
+                  - "Only headings typed after the change use the new colour"
+                correct_answer: 2
+                type: "mcq"
+                explanation: "A style is shared by every paragraph that uses it, so changing the style changes all of them at once. Paragraphs in other styles, such as Heading 2 and Normal, stay as they were."
+                concept_slugs: ["document-heading-styles"]
+                citation: "Microsoft Support - Customize or create new styles in Word (reference only; original item)"
+              - id: "wd-pr-1-1-h"
+                question_text: "A document's headings go from Heading 1 straight to Heading 3, and Heading 2 is never used. What is the problem?"
+                options:
+                  - "Heading 3 text is too small to count as a real heading"
+                  - "A level is skipped, which leaves a gap in the outline"
+                  - "The Navigation pane leaves Heading 3 out of its list"
+                  - "Nothing, provided the headings look right on the page"
+                correct_answer: 1
+                type: "mcq"
+                explanation: "Heading levels should go in order: Heading 1, then Heading 2, then Heading 3. A skipped level leaves a gap in the outline that readers, and screen reader users most of all, have to work around. The Navigation pane still lists a Heading 3, and the size of its text does not matter."
+                concept_slugs: ["document-heading-hierarchy"]
+                citation: "Microsoft Support - Make your Word documents accessible to people with disabilities (reference only; original item)"
+              - id: "wd-pr-1-1-i"
+                question_text: "A sentence of ordinary text was given Heading 1 by mistake. In Word for Windows, what turns it back into ordinary text?"
+                options:
+                  - "Choosing a smaller size in the font size box"
+                  - "Switching off bold for the sentence"
+                  - "Applying the Normal style (Ctrl+Shift+N)"
+                  - "Hiding the Navigation pane so the sentence is no longer listed"
+                correct_answer: 2
+                type: "mcq"
+                explanation: "The sentence is a heading because of its style, so the fix is to change the style back to Normal. Changing the size or the bold changes only how it looks: it would still be listed as a heading."
+                concept_slugs: ["document-heading-styles"]
+                citation: "Microsoft Support - Keyboard shortcuts in Word (reference only; original item)"
+              - id: "wd-pr-1-1-j"
+                question_text: "What does Word use to build an automatic table of contents?"
+                options:
+                  - "Every line that is in bold type"
+                  - "The first line of each page"
+                  - "Every line that is larger than ordinary text"
+                  - "Text that has a heading style"
+                correct_answer: 3
+                type: "mcq"
+                explanation: "An automatic table of contents is built from the document's headings, which is one more reason to apply heading styles instead of formatting by hand."
+                concept_slugs: ["document-heading-styles", "document-heading-navigation"]
+                citation: "Microsoft Support - Insert a table of contents (reference only; original item)"

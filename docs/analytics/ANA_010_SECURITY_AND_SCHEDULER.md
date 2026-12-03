@@ -74,7 +74,7 @@ All bodies were read in production on 2026-12-02. None writes on behalf of a sig
 
 Guests are signed-in users to the database, so this list is also what a guest can call. The 150th, `delete_my_account` (ANA-007), came later and deletes only the caller's own account. All 149 bodies were read on 2026-12-02, along with the private helpers that decide who the caller is and whose rows change. Local and production definitions had the same hash, so reading one was reading the other.
 
-**Added after this audit (MKT-205, migration `20261203050000`, not in production yet):** `mcp_personal_call`, the front door of the signed-in read-only MCP pilot. It is granted to `authenticated` only and takes no user argument: it reads `auth.uid()`, refuses every call while any of `ai.external_mcp`, `mcp.remote` or `mcp.personal_read` is OFF, and otherwise requires a session that belongs to an OAuth client the person approved and has not revoked. It returns only that person's own counts and goal names, and writes only its own rate and usage counters (`docs/implementation/MKT_205_SIGNED_IN_MCP_PILOT.md`). A token Supabase's OAuth server issues to an outside client is an ordinary `authenticated` token, so every function in this list would be callable with it. Migration `20261203070000` (not in production yet) closes that: the REST layer's pre-request function `api_guard.pre_request` refuses such a token on every request except a call to `mcp_personal_call`, and restrictive policies refuse it in storage and realtime. That document records what was tested and what still has to be checked before the OAuth server is enabled.
+**Added after this audit (MKT-205, migration `20261203050000`, not in production yet):** `mcp_personal_call`, the front door of the signed-in read-only MCP pilot. It is granted to `authenticated` only and takes no user argument: it reads `auth.uid()`, refuses every call while any of `ai.external_mcp`, `mcp.remote` or `mcp.personal_read` is OFF, and otherwise requires a session that belongs to an OAuth client the person approved and has not revoked. It returns only that person's own counts and goal names, and writes only its own rate and usage counters (`docs/implementation/MKT_205_SIGNED_IN_MCP_PILOT.md`). A token Supabase's OAuth server issues to an outside client is an ordinary `authenticated` token, so every function in this list would be callable with it. Migration `20261209020000` (not in production yet) closes that: the REST layer's pre-request function `api_guard.pre_request` refuses such a token on every request except a call to `mcp_personal_call`, and restrictive policies refuse it in storage and realtime. That document records what was tested and what still has to be checked before the OAuth server is enabled.
 
 **Result:** no function lets one person read or change another person's data, and none gives a learner or guest staff powers.
 
@@ -108,11 +108,12 @@ Accepted as they are:
 
 The plan assumed `pg_cron` was available but not installed. In fact it **is installed** in production (`pg_catalog`, v1.6), and has been since the study-reminder work ([STUDY_REMINDERS_WEB_PUSH.md](../deployment/STUDY_REMINDERS_WEB_PUSH.md)). One job, `send-study-reminders`, runs every 5 minutes: 576 successful runs in the last two days and no failures. Browser roles have no access to the `cron` schema.
 
-**Decision:** analytics adds no cron jobs.
+**Decision (changed 2026-12-03):** analytics has one cron job, the 90-day clean-up.
 
-- The daily rollup refreshes when an admin reads it ([ANA-107](ANA_107_DAILY_ROLLUP.md)).
-- Raw-event retention runs from `.github/workflows/analytics-retention.yml` once the owner activates collection ([ANA-103 runbook](ANA_103_ACTIVATION_AND_RETENTION_RUNBOOK.md)). Its purge rolls each day up before deleting.
-- Nothing is collected today, so a schedule would run empty. If collection is activated, scheduling `analytics.purge_expired_product_events()` daily through `pg_cron` is a reasonable replacement for the workflow. It would need a new migration through the guarded path.
+- `purge-expired-analytics` runs `analytics.run_retention()` every day at 05:20 UTC (migration `20261209010000`). It deletes product and prompt-quality events past 90 days, rolls each day up first, fails if anything is left, and notes when it finished. The Operations report shows that time.
+- It replaces `.github/workflows/analytics-retention.yml`, which never ran. That job needed a database password stored in GitHub, and it asked for a certificate check without supplying the certificate. The database job needs no password, and nothing leaves the database.
+- It was first planned for when collection starts. It runs now, on empty tables, so that it is known to work before anyone can opt in.
+- The daily rollup still refreshes when an admin reads it ([ANA-107](ANA_107_DAILY_ROLLUP.md)).
 
 ## Owner actions
 

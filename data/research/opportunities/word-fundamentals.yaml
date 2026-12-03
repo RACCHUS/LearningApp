@@ -1,0 +1,70 @@
+# Opportunity brief (ingestion plan v1.2 §4.2). Aggregate public data only.
+# Unknown is null, not zero. Validate: python tool/verify_research.py
+id: word-fundamentals
+title: Microsoft Word fundamentals (second software title)
+target_slug: software-word-fundamentals
+lane: strategic
+intended_learner: Adults who write documents at work or for study and format them by hand
+locale: en-US
+outcome: Structuring a document with built-in heading styles in the real Word application, shown by a self-checked
+  hands-on task and held-out checks
+demand_status: measured_limited
+observations:
+- evidence_class: labor
+  metric: US job postings that list Microsoft Word
+  state: observed
+  value: 956468
+  unit: job postings
+  period: 2025-01 to 2025-12
+  geography: United States
+  publisher: O*NET OnLine Hot Technologies (Lightcast job postings data)
+  source_locator: https://www.onetonline.org/search/hot_tech/
+  directness: direct
+  checked_on: '2026-12-02'
+  note: Fifth row of 176 technologies shown, after Microsoft Office software (3,421,542), Microsoft Excel (3,211,598),
+    one other technology and Microsoft PowerPoint (1,618,650), out of 46,885,153 postings.
+  cohort: onet-hot-tech-2025
+factors:
+  demand:
+    score: 4
+    evidence:
+    - Microsoft Word was listed in 956,468 of 46,885,153 US job postings in 2025 (2.0%), the fifth most-listed
+      technology of 176 and about 30% of Excel's count (O*NET OnLine, Lightcast data)
+    rated_by: 'ai-drafted-by-claude (method: plan v1.2 §4.3 anchors from the cited observation; one step below Excel,
+      which was rated 5 from the same cohort)'
+  underserved_need:
+    score: null
+    evidence: []
+    rated_by: null
+  outcome_value:
+    score: null
+    evidence: []
+    rated_by: null
+  cross_goal_reuse:
+    score: null
+    evidence: []
+    rated_by: null
+  source_feasibility:
+    score: 2
+    evidence:
+    - 'data/content_sources.json: microsoft-support is approved for link and reference only; lessons are original'
+    rated_by: 'ai-drafted-by-claude (method: registry status and allowed uses)'
+  improvement_potential:
+    score: null
+    evidence: []
+    rated_by: null
+gates:
+  permitted_operation: true
+  source_trust: true
+  outcome_defined: true
+  safety_ok: true
+  capacity_ok: true
+  validation_feasible: true
+effort:
+  size: S
+  reason: One original lesson, ten practice questions, six held-out checks and a self-checked task; no engine change
+  operator_minutes: null
+recommendation: create
+notes: Software learning plan Phase 3, first slice. Chosen because the plan names Word next, not because its priority
+  score is usable (35% of the weight is known). Validation is a self-checked rubric and held-out checks; no file is
+  uploaded or machine-checked, so the task awards nothing.

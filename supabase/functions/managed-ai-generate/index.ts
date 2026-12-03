@@ -16,7 +16,7 @@
 // Prompts and replies are never stored or logged.
 import { createClient } from 'jsr:@supabase/supabase-js@2.49.4';
 import { generateWithGemini, MAX_PROMPT_CHARS } from './gemini.ts';
-import { isOutsideClientToken } from './outside_client.ts';
+import { isOutsideClientToken } from '../_shared/outside_client.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',

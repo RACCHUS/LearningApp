@@ -32,8 +32,8 @@ The tools the Phase 0 audit called `get_learner_state` and `get_due_items` are r
 | Part | File |
 |---|---|
 | Database gate, identity checks, limits, meter and reads | `supabase/migrations/20261203050000_mkt_205_signed_in_mcp_pilot.sql` |
-| Token confinement: request guard, storage and realtime policies, the front door's guard check | `supabase/migrations/20261203070000_mkt_205_outside_client_confinement.sql` |
-| Refusal of outside clients in free AI generation | `supabase/functions/managed-ai-generate/outside_client.ts` |
+| Token confinement: request guard, storage and realtime policies, the front door's guard check | `supabase/migrations/20261209020000_mkt_205_outside_client_confinement.sql` |
+| Refusal of outside clients in functions that use the privileged key (`managed-ai-generate`, `excel-workbook-check`) | `supabase/functions/_shared/outside_client.ts` |
 | Access-token verification | `supabase/functions/mcp-personal/auth.ts` |
 | Protocol handling, 401 challenge, sign-in document | `supabase/functions/mcp-personal/protocol.ts` |
 | Tool definitions and the output allowlist | `supabase/functions/mcp-personal/tools.ts` |
@@ -129,7 +129,7 @@ Three things differ from what the specification assumes, all because of how Supa
 
 A token Supabase issues to an outside client is an ordinary signed-in token for that learner, with one extra claim, `client_id`. Supabase has no custom scopes and says scopes do not limit API access. Without a rule, any client a learner approves could call the whole API as that learner: read and write their study data, and call every function a signed-in user can (150 or so; see `docs/analytics/ANA_010_SECURITY_AND_SCHEDULER.md`). "Read-only, three tools" would be true of this endpoint and false of the token.
 
-Migration `20261203070000` adds the rule. It is built and tested, **not deployed**, and changes no switch. A token counts as an outside client's when its `client_id` claim is present and is not null or empty. Every other token (app sessions, guests, the anonymous key, the service key) is untouched. The rule has no switch of its own: it applies whether the pilot is on or off, so a token is never less confined than the pilot is live.
+Migration `20261209020000` adds the rule. It is built and tested, **not deployed**, and changes no switch. A token counts as an outside client's when its `client_id` claim is present and is not null or empty. Every other token (app sessions, guests, the anonymous key, the service key) is untouched. The rule has no switch of its own: it applies whether the pilot is on or off, so a token is never less confined than the pilot is live.
 
 | Where the token could be used | What refuses it | Tested with |
 |---|---|---|
@@ -137,7 +137,7 @@ Migration `20261203070000` adds the rule. It is built and tested, **not deployed
 | Storage | Restrictive policy `outside_client_refused` on `storage.objects`, `storage.buckets` and the upload-bookkeeping tables | pgTAP; a real token through the local Storage API |
 | Realtime private channels | The same restrictive policy on `realtime.messages` | pgTAP; a real token through the local Realtime service |
 | Realtime database changes | Nothing is published to realtime (checked locally and in production, 2026-12-02). A test fails if a table is published without the policy | pgTAP |
-| Free AI generation (`managed-ai-generate`), the only function that identifies a learner by token and then acts with the privileged key | The function refuses the token (403 `outside_client_not_allowed`) before looking anything up | Deno tests; the helper on a real token |
+| Free AI generation (`managed-ai-generate`) and the Excel workbook check (`excel-workbook-check`), the two functions that identify a learner by token and then act with the privileged key | Each function refuses the token (403 `outside_client_not_allowed`) before looking anything up | Deno tests; the helper on a real token |
 | Account deletion | `delete_my_account` already refused such tokens; the guard now refuses the request first | pgTAP (ANA-007) |
 
 The front door depends on the guard: `mcp_personal_call` answers `guard_not_active` unless the guard ran for that request. If the setting is ever removed, or an API is configured not to read settings from the database, the pilot stops working instead of running unconfined.
@@ -165,13 +165,17 @@ On a separate throwaway local stack (its own database, gateway, REST layer, Auth
 - **Cost.** About 14 microseconds per ordinary request, measured in the database.
 - **The whole database suite** on that stack: 133 files, 3,066 checks, all passing, in each of the four migration scenarios CI runs (incremental from `main`, hosted-ledger backfill, clean slate, after ingestion).
 
+### Renumbered on 2026-12-03
+
+The migration was written as `20261203070000`. While its pull request waited out a GitHub Actions outage, production moved on to `20261209010000`. The guarded deploy accepts only migrations newer than the live history, so the file, never merged and never applied anywhere, became `20261209020000`. Its SQL is the same except for that number in one comment. The Excel workbook check, which reached `main` in the same period, was given the refusal then.
+
 ### What this does not cover
 
 - **Supabase Auth's own endpoints.** These are not in the database's reach. On Auth 2.184.0 (the local version) the real client token changed the learner's password, enrolled a second factor and signed out every session. A changed password gives an ordinary, unconfined sign-in, so on that version the rule could be walked around. Supabase Auth 2.198.0 (2026-11-13) restricts OAuth client tokens to the OAuth endpoints and reading `/user` (its changelog and source). Production reported 2.199.0 on 2026-12-02. **This was not run against 2.198 or later.** It must be checked with a real token before any learner approves a client, and the OAuth server must not be enabled on an Auth version older than 2.198.0, including a self-hosted one.
 - **The account's email.** An approved client can read the learner's email address and profile details from Auth (`/user`, `/oauth/userinfo`). That is what approving a client grants, whatever this endpoint returns. The approval screen and the privacy notice must say so.
 - **Realtime public channels.** Any holder of the public key can join and send on a public channel, and so can a client token. The app sends nothing on them. Switching off "Allow public access" in the Realtime settings would close this; it is an owner setting and is not needed today.
 - **Public storage buckets** are readable without any token. There are none.
-- **A function added later** that takes a learner's token and then uses the privileged key must refuse outside clients itself, as `managed-ai-generate` now does.
+- **A function added later** that takes a learner's token and then uses the privileged key must refuse outside clients itself with `isOutsideClientToken`. A Deno test finds such functions by their source and fails if one does not; a function that identifies learners in a way the test does not recognise would be missed.
 
 ### If the guard misbehaves
 
@@ -188,13 +192,13 @@ The REST layer picks the change up without a restart (run both ways on the throw
 
 In order.
 
-1. **Confine outside clients' tokens. Built 2026-12-02, not deployed.** See [Confining an outside client's token](#confining-an-outside-clients-token). Still to do before the OAuth server is enabled: deploy the migration with the guarded path and redeploy `managed-ai-generate`; confirm production still runs Auth 2.198.0 or later; then, with the first real token, check that a table read is refused (403) and that changing the password through Auth is refused.
+1. **Confine outside clients' tokens. Built 2026-12-02, not deployed.** See [Confining an outside client's token](#confining-an-outside-clients-token). Still to do before the OAuth server is enabled: deploy the migration with the guarded path and redeploy `managed-ai-generate` and `excel-workbook-check`; confirm production still runs Auth 2.198.0 or later; then, with the first real token, check that a table read is refused (403) and that changing the password through Auth is refused.
 2. **The approval screen. Not built.** A page in the app at the configured path where a signed-in learner sees which assistant is asking and what it will be able to read, and can approve or refuse. Wording to keep: what is shared (goal names and study counts), what is not (questions, answers, other people), that it is optional and nothing in the app depends on it, and how to disconnect. Refusing must be as easy as approving. Whether the Flutter Supabase library exposes the three consent calls was not checked. The page text needs the owner's approval.
 3. **A "connected assistants" screen** in Settings to list and revoke approvals (`getUserGrants`, `revokeGrant`). Without it a learner cannot disconnect an assistant themselves.
 4. **Decide how hosts register.** Supabase offers manual client registration and optional dynamic registration. The 2026-07-28 specification deprecates dynamic registration in favour of client-identifier documents, which Supabase's documentation does not mention. Manual registration means one client per host, created by the owner. Dynamic registration lets any software register itself.
 5. **Owner steps in the Supabase dashboard** (none done; this work must not do them): Authentication → OAuth Server → enable, set the authorization path, choose dynamic registration on or off; check the Site URL; create a client under OAuth Apps if registering by hand.
 6. **Test against a running Auth server**, locally first (`[auth.oauth_server]` in `supabase/config.toml`, not changed here): a host completes sign-in; a token it receives passes the checks above; revoking the approval stops the next call; the session and approval rows look as this code expects.
-7. Apply the migrations with the guarded path, deploy the functions (`supabase functions deploy mcp-personal`, and `managed-ai-generate` for its refusal), check `mcp-personal` answers 401 without a token and 503 with one.
+7. Apply the migrations with the guarded path, deploy the functions (`supabase functions deploy mcp-personal`, and `managed-ai-generate` and `excel-workbook-check` for their refusals), check `mcp-personal` answers 401 without a token and 503 with one.
 8. A reviewed migration setting `release_ready` for the three keys, updating the first assertion of the pgTAP file, which pins the OFF state; then the switches in `/admin/features`.
 9. The privacy notice must say that a learner can connect an outside assistant and what it receives.
 
@@ -306,7 +310,8 @@ It prints a test token for a synthetic learner, valid for that run only, and ser
 | The person's token is the only identity sent; no tool has an argument that could name a person; fields outside the allowlist never leave; errors and logs leak nothing; no privileged key | same |
 
 | The guard is installed and every API role can run it; an outside client's token is refused on table reads and writes, other functions, GraphQL and the schema root, and passes only on the front door; app sessions, guests, the anonymous key and the service key pass everywhere; the front door refuses a call the guard did not see; storage and realtime policies refuse the token; nothing is published to realtime without the policy; no switch changed | `supabase/tests/mcp_outside_client_confinement_test.sql` (49 checks) |
-| Free AI generation recognises an outside client's token and no other | `supabase/functions/managed-ai-generate/outside_client_test.ts` (5 tests) |
+| An outside client's token is recognised and no other; both functions that use the privileged key make the check | `supabase/functions/_shared/outside_client_test.ts` (6 tests) |
+| The Excel workbook check refuses such a token before asking anyone | `supabase/functions/excel-workbook-check/handler_test.ts` |
 
 All run in CI (`verify-database` runs the pgTAP files; `verify` runs the Deno tests).
 

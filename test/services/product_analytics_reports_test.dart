@@ -1,0 +1,174 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
+
+/// Answers captured from the real functions, over the fixtures of
+/// `supabase/tests/ana_108_admin_surfaces_test.sql`.
+Map<String, dynamic> answer(String name) {
+  final all = jsonDecode(
+    File('test/fixtures/analytics/ana_108_reports.json').readAsStringSync(),
+  );
+  return (all as Map)[name] as Map<String, dynamic>;
+}
+
+void main() {
+  group('usage', () {
+    test('full answer', () {
+      final r = UsageReport.fromJson(answer('usage_full'));
+      expect(r.status, 'measured');
+      expect(
+        {for (final p in r.searches!.parts!) p.key: p.count.people},
+        {'none': 5, 'few': 5, 'many': 16},
+      );
+      expect(r.noResultShare, 0.185);
+      expect(r.officialLinks!.total.isWithheld, isTrue);
+      expect(r.gapLessonsOpened!.count, 0);
+      expect(r.notMeasured, hasLength(3));
+    });
+
+    test('a withheld part leaves the total and hides every part', () {
+      final r = UsageReport.fromJson(answer('usage_part_withheld'));
+      expect(r.searches!.total.count, 12);
+      expect(r.searches!.parts, isNull);
+      expect(r.noResultShare, isNull);
+    });
+
+    test('nothing recorded and a small group carry no figures', () {
+      for (final name in ['usage_empty', 'usage_small']) {
+        final r = UsageReport.fromJson(answer(name));
+        expect(r.status, isNot('measured'));
+        expect(r.activePeople, isNull);
+        expect(r.searches, isNull);
+      }
+    });
+
+    test('refuses figures in a withheld report', () {
+      expect(
+        () => UsageReport.fromJson(answer('usage_small')..['active_people'] = 3),
+        throwsFormatException,
+      );
+    });
+
+    test('refuses a missing figure rather than showing zero', () {
+      expect(
+        () => UsageReport.fromJson(answer('usage_full')..remove('lessons_opened')),
+        throwsFormatException,
+      );
+    });
+  });
+
+  group('learning', () {
+    test('full answer keeps evidence, marks and activity apart', () {
+      final r = LearningReport.fromJson(answer('learning_full'));
+      expect(r.scoredQuestions!.count, 10);
+      expect(r.lessonsMarkedComplete!.count, 5);
+      expect(r.studyMinutes!.count, 18);
+      expect(r.timedExamsFinished!.count, 0);
+      expect(r.goalsCreated!.parts, hasLength(7));
+    });
+
+    test('content is there when nobody opted in', () {
+      final r = LearningReport.fromJson(answer('learning_empty'));
+      expect(r.status, 'not_measured');
+      expect(r.scoredQuestions, isNull);
+      expect(r.content.objectives, greaterThan(0));
+    });
+  });
+
+  group('operations', () {
+    test('full answer', () {
+      final r = OperationsReport.fromJson(answer('operations_full'));
+      expect(r.eventsAccepted, 62);
+      expect(r.lateEvents, 5);
+      expect(r.accounts.optedIn.people, 30);
+      expect(r.cleanUpOverdue, isFalse);
+      expect(r.failuresByCause!.total.count, 11);
+      expect(r.lastCleanUpAt, DateTime.utc(2026, 12, 2, 5, 20, 0, 123, 450));
+      expect(r.cleanUpLate, isFalse);
+    });
+
+    test('a clean-up that stopped is late; one that never ran is not', () {
+      final json = answer('operations_full');
+      (json['retention'] as Map)['last_run_at'] = '2026-11-30T05:20:00+00:00';
+      expect(OperationsReport.fromJson(json).cleanUpLate, isTrue);
+      final never = OperationsReport.fromJson(answer('operations_empty'));
+      expect(never.lastCleanUpAt, isNull);
+      expect(never.cleanUpLate, isFalse);
+    });
+
+    test('a small group shows neither counts nor the last event', () {
+      final r = OperationsReport.fromJson(answer('operations_small'));
+      expect(r.eventsAccepted, isNull);
+      expect(r.lastReceivedAt, isNull);
+      expect(r.accounts.optedIn.isWithheld, isTrue);
+      final leaking = answer('operations_small');
+      (leaking['pipeline'] as Map)['events_accepted'] = 2;
+      expect(() => OperationsReport.fromJson(leaking), throwsFormatException);
+    });
+  });
+
+  group('gaps', () {
+    Map<String, dynamic> gaps(String name) =>
+        (jsonDecode(
+                  File(
+                    'test/fixtures/analytics/ana_204_gaps.json',
+                  ).readAsStringSync(),
+                )
+                as Map)[name]
+            as Map<String, dynamic>;
+
+    test('full answer', () {
+      final r = GapReport.fromJson(gaps('full'));
+      expect(r.goals.first, (title: 'ANA-204 nothing', has: 'nothing', people: 7));
+      expect(r.goals.where((g) => g.people != null), hasLength(1));
+      expect(r.missing.keys, ['teach', 'example', 'practice', 'check']);
+      expect((r.openRequests, r.requestsToReview), (2, 1));
+      expect(r.searches!.first.foundNothing.count, 6);
+      expect(r.searches!.first.share, 0.231);
+      expect(r.searches!.last.share, isNull);
+    });
+
+    test('content is there when nobody opted in or searched', () {
+      final r = GapReport.fromJson(gaps('empty'));
+      expect(r.choiceStatus, 'not_measured');
+      expect(r.searchStatus, 'not_measured');
+      expect(r.searches, isNull);
+      expect(r.goals, isNotEmpty);
+    });
+
+    test('refuses a goal chosen by one to four people', () {
+      final json = gaps('full');
+      ((json['goals'] as Map)['without_curriculum'] as List)[1]['people'] = 3;
+      expect(() => GapReport.fromJson(json), throwsFormatException);
+    });
+
+    test('refuses choices or searches in a withheld report', () {
+      final goals = gaps('small');
+      ((goals['goals'] as Map)['without_curriculum'] as List)[0]['people'] = 7;
+      expect(() => GapReport.fromJson(goals), throwsFormatException);
+      final searches = gaps('small');
+      (searches['searches'] as Map)['places'] =
+          (gaps('full')['searches'] as Map)['places'];
+      expect(() => GapReport.fromJson(searches), throwsFormatException);
+    });
+
+    test('refuses a missing figure rather than showing zero', () {
+      final json = gaps('full');
+      ((json['objectives'] as Map)['missing'] as Map).remove('check');
+      expect(() => GapReport.fromJson(json), throwsFormatException);
+    });
+  });
+
+  test('a count resting on one to four people is refused', () {
+    expect(
+      () => AnalyticsCount.fromJson({'status': 'measured', 'people': 3, 'count': 9}),
+      throwsFormatException,
+    );
+    expect(
+      () => AnalyticsCount.fromJson({'status': 'withheld', 'count': 9}),
+      throwsFormatException,
+    );
+  });
+}

@@ -1,4 +1,4 @@
--- MKT-205 go-live item 1: outside-client token confinement (20261203070000).
+-- MKT-205 go-live item 1: outside-client token confinement (20261209020000).
 -- Proves: the request guard is installed and every API role can run it; a
 -- token that names an OAuth client is refused on table reads, table writes,
 -- other functions, the schema root and GraphQL, and passes only on

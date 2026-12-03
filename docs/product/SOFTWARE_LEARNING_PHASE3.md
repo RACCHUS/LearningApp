@@ -1,0 +1,165 @@
+# Software learning plan, Phase 3: record
+
+**Started:** 2026-12-02, after Phase 2 went live ([EXCEL_WORKBOOK_CHECK.md](EXCEL_WORKBOOK_CHECK.md)).
+**Plan:** [SOFTWARE_LEARNING_PLAN.md](../../SOFTWARE_LEARNING_PLAN.md) §12, Phase 3 (controlled course expansion).
+**Status:** first slice (Word) published to production on 2026-12-03 (UTC). A second version of the Word and Excel courses adds a third concept so learners can take the readiness checks. Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
+
+**Who decided what.** The owner said "Proceed with plan" on 2026-12-02. Every choice below was made by the AI developer (Claude) under the owner's delegation of plan decisions (2026-11-24) and has had no human review.
+
+## Slice 1: Microsoft Word Fundamentals (`WORD-PILOT-1`)
+
+### What a learner gets
+
+One lesson, *Headings in Word*, in the target `software-word-fundamentals`:
+
+- instructions for building a ten-line "Team Update" document in the real Word application and giving it a heading structure (Title, Heading 1, Heading 2, Normal);
+- ten practice questions and five flashcards;
+- a self-checked hands-on task with a ten-point rubric, whose main check is the Navigation pane's list of headings;
+- six held-out check questions meant to count toward readiness. In `WORD-PILOT-1` a learner could not take them; `WORD-PILOT-2` adds six more and a third concept so that they can. See "Found while checking signed in" and "The fix" below.
+
+Nothing is uploaded. LearningApp does not see the document.
+
+### Decisions
+
+| Decision | Reason |
+|---|---|
+| Word first | The plan's order is Word, PowerPoint, Google Sheets |
+| One lesson on heading styles | The smallest Word skill that is transferable, checkable by the learner in the application itself, and useful to every later Word topic |
+| No `.docx` checker | A second file parser would run inside the Edge Function that holds the service key, which is already a narrower isolation than the plan asked for. That is not justified for a title with no measured learner demand in the app. The plan allows a transparent rubric with limited trust claims for this case |
+| Self-checked rubric, awarding nothing | The task says so on the page: it does not count toward readiness or award skills. Readiness comes only from the held-out checks |
+| Two new concepts, named without the product | `document-heading-styles` and `document-heading-hierarchy`. A Google Docs lesson would reuse them. Production had no concept about headings, documents or styles before this (checked 2026-12-02) |
+| No feature switch | The slice adds content only: no new server call, write or cost. AGENTS.md asks for a switch for new functionality, not for a new course |
+
+### Validation strategy
+
+- **Facts.** Statements about Word were checked against Microsoft Support pages (reference only; no text copied) and, for style behaviour, in desktop Word 16 for Windows by automation: a style applied with the cursor in a line covers the whole line; Title and Normal carry no heading level; changing the Heading 1 style recolours every Heading 1 and no Heading 2.
+- **Independent AI review (D-16).** A different model (Claude Sonnet 5.5) reviewed the lesson and task, and separately the sixteen questions, answering each question blind before seeing the keys. Evidence: `content/reviews/word-team-update-headings-v1/` and `content/held_out/reviews/word_fundamentals/`.
+- **Mechanical checks.** Manifest linter, dry-run ingestion, held-out and practice verifiers (conceptual mode), source-rights check, research check.
+- **Demand.** `data/research/opportunities/word-fundamentals.yaml`: Microsoft Word was listed in 956,468 of 46,885,153 US job postings in 2025 (O*NET OnLine). Only 35% of the priority weight is known, so the score is not usable for ranking. Word was chosen because the plan names it.
+
+### Not tested
+
+- Word for Mac and Word for the web. Their steps are taken from Microsoft Support or worded cautiously, and the rubric says where a check is for desktop Word only.
+- A real screen reader. The lesson gives keyboard routes and a non-visual way to read a line's style in Word for Windows, but nobody has tried them with assistive technology. On a Mac and in Word for the web the lesson says it has no keyboard-only route for the Title style.
+- The Apply Styles box (Ctrl+Shift+S). Microsoft's shortcut list names the pane; that its Style Name box shows the current style and applies a typed one rests on the reviewers' and the author's knowledge. An attempt to read the pane by automation failed.
+- Any learner. No one has used the lesson yet.
+
+### Published
+
+Merged in RACCHUS/LearningApp#494 and published through the controlled curriculum ingestion workflow from main, with the held-out file. The owner said "Proceed" in chat; the AI developer approved the production gate for both runs under the owner's standing delegation.
+
+| Step | Run | Result |
+|---|---|---|
+| Dry run | 47005551339 | Passed, no writes |
+| Publish | 47005699762 | Passed: draft, held-out checks, review-ready, published |
+
+Checked in production afterwards (read-only queries): target `software-word-fundamentals` is published and public; version `WORD-PILOT-1` is published; one public lesson with five blocks, ten questions and five flashcards; one domain and one objective; both concepts active; six held-out checks, each recorded as approved by an AI reviewer.
+
+Checked on the live site as a guest, in one desktop browser: the course is found by Library search; its page shows the version, readiness as "Not Yet Assessed" and the notice that the checks were written and reviewed by AI; the lesson shows the table, the instructions, the accessibility note, the ten-point rubric with its "isn't independently verified" line, and the questions; one question was answered and showed its explanation. No console errors. Not checked: signed in, a phone, or the held-out check session itself.
+
+### Found while checking: the Library calls the course a "Certification"
+
+The Library and the course page label this course, and Excel Fundamentals, "Certification". Neither is one, and each course's description says so. The cause is older than this slice: a manifest that names no target type is stored as `certification`, and the allowed types (career, academic program, certification, licensure exam, standardized exam, curriculum standard, professional license) have none for a plain course. Ten published targets carry the label. Three are real certifications. The other seven are not: the two software courses, Programming Fundamentals, the two open textbooks, and the two CLEP exams (which are exams, not certifications).
+
+Fixing it needs a new target type in the database and a label for it in the app, so it is engine work and was not done in this content-only slice. It should be fixed before a third software title is added.
+
+**Fix (2026-12-03, migration `20261207010000_course_target_type.sql`):**
+
+- There is now a `course` target type, shown as "Course" with its own icon. The Library's "Courses & Lessons" chip lists course targets.
+- The seven rows were corrected by slug in the migration:
+
+  | Target | Was | Now |
+  |---|---|---|
+  | `software-excel-fundamentals`, `software-word-fundamentals`, `programming-fundamentals` | certification | course |
+  | `open-openstax-college-algebra-1e`, `open-openstax-prealgebra-1e` | certification | course |
+  | `clep-college-algebra`, `clep-introductory-psychology` | certification | standardized_exam |
+
+  The CLEP entries are College Board exams, so they now sit with the other exams and appear under the Library's "Exams" chip. `cert-aws-solutions-architect`, `cert-comptia-a-plus` and `cert-comptia-security-plus` are real certifications and were not changed.
+- A manifest must declare `target.target_type`. The schema, the linter (rule `target-type`) and the ingestion function each refuse a manifest without a known type, and there is no default. A manifest cannot change the type of a target that already exists; that needs a migration.
+- Every manifest under `content/` declares its type. `program-adult-literacy-foundations`, which is not in production, is declared a course.
+
+A new software title therefore declares `target_type: course` in its manifest and needs nothing else for its label.
+
+**Released 2026-12-03 (UTC):**
+
+| Step | Record |
+|---|---|
+| Pull request | #496, merged as `c512529c`; Flutter CI run 47010508386 passed |
+| Web release | Built from the merged tree, preview channel `course-type`, cloned to live; live `main.dart.js` hash `b9af4679` (was `a7b32c11`). Released before the migration, because the old app shows a type it does not know as "Career" |
+| Migration | Guarded deploy from `c512529c`, deployment id `2026-12-03T01:31:13.074020Z`; one migration applied, production 212/212 with exact parity |
+
+Checked afterwards:
+
+- **Production rows:** the only published targets typed `certification` are the three real ones. Five are `course` and the two CLEP entries are `standardized_exam`. The ingestion function in production requires a type and no longer reads `target_kind`.
+- **Live site as a guest, one desktop browser:** searching "Microsoft" lists Word and Excel Fundamentals as "Course · Catalog"; the Word course page badge says "Course"; "Courses & Lessons" lists the five courses; "Certifications" lists only CompTIA Security+, CompTIA A+ and AWS Certified Solutions Architect, each "Certification · Catalog"; "Exams" shows CLEP Introductory Psychology as "Standardized Exam". No console errors.
+- **Signed in:** at release, checked in the database only: read as a signed-in role, the 23 catalog rows carry the same types as for a guest. The Library was opened in a browser with a signed-in account later the same day (see "Checked signed in" below). No phone was used.
+
+Not done: the `mcp-public` Edge Function was not redeployed, so its `category` filter does not yet accept `course` (`mcp.remote` is off; results already report the stored type).
+
+### Checked signed in (2026-12-03)
+
+The owner signed in to the live site in their own Chrome and asked for a test. One desktop browser, one account, no phone.
+
+- **Library:** searching "Fundamentals" lists Programming Fundamentals, Microsoft Word Fundamentals and Microsoft Excel Fundamentals, each as "Course". "Certifications" lists only the three real certifications. "Exams" lists seven entries. "Courses & Lessons" lists the five courses and, under them, the Word and Excel lessons.
+- **Course page:** the badge says "Course"; version `WORD-PILOT-1`; readiness "Not Yet Assessed" with the AI-review notice; the objective shows "Not started".
+- **Lesson:** renders as it does for a guest. One practice question was answered and showed its explanation. The rubric boxes were left unticked. No console errors.
+- **Learning record:** answering that practice question added no row to `public.learning_events`. That table holds one row in total, the Excel workbook-check evidence, so in-lesson practice answers do not appear to be recorded there for any lesson. Not looked into further.
+
+### Found while checking signed in: the readiness checks cannot be taken
+
+The course page offers no way to start the six held-out checks, and opening the diagnostic address directly shows "Diagnostic not available yet".
+
+The cause is a rule in the app, not a fault in the content. A diagnostic is offered only when a published version has at least six check items **and at least three concepts** (`DiagnosticAssessmentService.minimumItemCount` and `minimumConceptCount`). `WORD-PILOT-1` has six items on two concepts. The diagnostic is the only place a learner meets a course's held-out checks.
+
+`EXCEL-PILOT-6` has the same counts (six items, two concepts), so by the same rule its checks cannot be taken either. That was not opened in a browser. It has been true since the Excel course was first published.
+
+What this means today:
+
+- Readiness for Word stays "Not Yet Assessed" whatever a learner does.
+- For Excel, the workbook check still records verified evidence on one of its two concepts. How the course page's readiness figure treats that evidence was not checked.
+- The six approved checks in each course are stored and counted as coverage, but no learner has been able to answer one.
+
+The two honest fixes were to give each software course a third concept with its own reviewed checks (content work), or to change the three-concept rule for small courses (a change to the shared engine, which was set that way so a diagnostic is not offered on thin evidence). The owner chose the first ("Yes, add concepts").
+
+### The fix: a third concept and six more checks in each course
+
+Reading the diagnostic code for the fix showed the rule is stricter than the paragraph above says. The diagnostic serves only **single-choice and multi-select** items; typed-number items are stored but never offered. So a version needs at least six single-choice or multi-select items on at least three core concepts. Word had six such items; Excel had two (its other four are typed numbers).
+
+| Course | New version | Third concept | New checks |
+|---|---|---|---|
+| Word | `WORD-PILOT-2` | `document-heading-navigation`: using the headings as a list to see the outline and move to a section | `wd-ho-1-1-g` to `-l`, six single-choice |
+| Excel | `EXCEL-PILOT-7` | `spreadsheet-formula-recalculation`: a formula's result updates when a cell it refers to changes | `xl-ho-1-1-g` to `-l`, six single-choice |
+
+Each course now has twelve approved held-out checks: Word twelve single-choice, Excel eight single-choice and four typed-number. The lesson text of both courses is unchanged. Both lessons already taught the third idea (the Navigation pane's list of headings; why a formula's total follows the data), so each third concept names something the lesson covers, and the existing flashcards and practice questions about it are now tagged with it. Word also has one new flashcard.
+
+Two limits to know:
+
+- Every check of an objective is linked to all of that objective's concepts. That is how the held-out loader works for every course. A diagnostic result is therefore evidence about the objective as a whole, not about one concept at a time.
+- The Word navigation concept is narrow: its six checks are all about one list.
+
+**Review.** A different model (Claude Sonnet 5.5) reviewed the twelve new checks in three passes, answering blind before seeing the keys each time. The first pass approved all twelve. A second reviewer, given the six items changed after the first pass, required changes to three: two could be guessed from the pattern of the options and one was a near-copy of a practice question. Those three were rewritten, and a third reviewer approved all six. No reviewer read a Microsoft page or ran Word or Excel. Evidence and the notes that were not acted on: `content/held_out/reviews/software_third_concept/`.
+
+**A guard so this is caught before publishing.** `tool/verify_held_out_items.py`, which CI runs, now fails when a target's held-out checks could not be taken: fewer than six single-choice or multi-select items, or fewer than three concepts. The two numbers are copied from `DiagnosticAssessmentService` and a test compares them with the Dart file.
+
+The guard found one more course with the same problem: the open textbook **Prealgebra** (`open-openstax-prealgebra-1e`) has five single-choice items, the rest typed numbers, so its diagnostic is not offered either. It is listed in the verifier as a known gap and is not fixed here. The other three courses with held-out checks pass.
+
+**Published.** Run numbers and the live check are added below when both versions have been published.
+
+Still not tested: a phone, a screen reader, Word for Mac or the web.
+
+## Phase 3 exit criteria
+
+| Criterion | Where it stands |
+|---|---|
+| A new software title can be added through seed, config and content changes with **zero changes to the shared learning engine** | **Shown for a content-only title.** The Word slice touches `content/`, `data/` and `docs/`, plus one line in a test's list of manifests. No file under `lib/`, `supabase/` or the ingestion tools changed. **Not shown for a title with a checked file:** the workbook check is wired to one exercise (the attempt table's `exercise_id` constraint, the function and the lesson card all name `excel-budget-total-v1`), so a second checked exercise needs engine work |
+| No duplicate skill nodes because an equivalent skill appears in another product | **Not yet exercised.** Word's concepts are new and product-neutral. The test is a second product reusing an existing concept, for example a Google Sheets lesson recording evidence on `spreadsheet-range-summation` with a different software context |
+| Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word makes no verified claim. Readiness for both titles is meant to come from held-out checks whose reviews are recorded per item, and a learner could not take those checks until each course had a third concept (see "The fix"). A readiness figure from them is evidence about the course's one objective as a whole, because every check is linked to all of its concepts |
+
+## What comes next
+
+0. ~~Make the readiness checks reachable for Word and Excel.~~ Done by the third-concept change above. Prealgebra has the same gap and belongs to the open-textbook work.
+1. **PowerPoint**, content only, same pattern as Word, with at least three concepts and at least six single-choice checks. The verifier now refuses less.
+2. **Google Sheets**, reusing the two spreadsheet concepts. With the workbook check it needs engine work first: more than one exercise per attempt, the software context taken from the exercise, and fixtures exported by real Google Sheets. Producing those fixtures needs a Google account, which is the owner's to provide.
+3. A `.docx` check for Word only if learners use the Word lesson.
+
+None of these is promised by a date.

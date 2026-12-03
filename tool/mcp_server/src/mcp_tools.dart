@@ -103,7 +103,7 @@ class McpToolsRegistry {
           },
           'category': {
             'type': 'string',
-            'description': 'Filter by category (certification, degree, career_pathway, licensure).',
+            'description': 'Filter by category: the target type (career, academic_program, certification, licensure_exam, standardized_exam, curriculum_standard, professional_license, course).',
           },
           'limit': {
             'type': 'integer',
