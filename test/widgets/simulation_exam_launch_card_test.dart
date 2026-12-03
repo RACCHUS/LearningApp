@@ -25,7 +25,7 @@ void main() {
       id: 'tv-clep-alg-2026',
       targetId: 'target-clep-alg',
       versionCode: '2026',
-      title: 'CLEP College Algebra (2026 Official Blueprint Edition)',
+      title: 'CLEP College Algebra (2026)',
       status: TargetVersionStatus.published,
       metadata: const {
         'role': 'blueprint_authority',

@@ -114,9 +114,11 @@ def build_manifest() -> dict:
             # 2026-R2 (2026-11-30): adds 120 AI-reviewed held-out checks
             # (content/held_out/clep_college_algebra.yaml) and the ai-generated
             # tag. Held-out checks attach per version, so publish them together.
-            "version_code": "2026-R2",
-            "version_title": "CLEP College Algebra (2026 Official Blueprint Edition)",
-            "version_description": "Authoritative, psychometrically grounded curriculum covering all 4 official College Board domains for the CLEP College Algebra examination. Grounded in College Board blueprints and OpenStax College Algebra 1e open educational resources.",
+            # 2026-R3 (2026-12-03): title and description no longer say "Official" or
+            # "psychometrically grounded"; lessons and items unchanged.
+            "version_code": "2026-R3",
+            "version_title": "CLEP College Algebra (2026)",
+            "version_description": "Covers all 4 topic areas of the College Board's CLEP College Algebra exam. Made by LearningApp, with references to OpenStax College Algebra 1e. Not a College Board course.",
         },
         "stimuli": [
             {
