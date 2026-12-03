@@ -1,0 +1,395 @@
+{
+ "reviewer_model": "claude-sonnet-5-5",
+ "tools_used": [
+  "Read",
+  "Write",
+  "Bash"
+ ],
+ "blind_file_written_before_keyed": true,
+ "links": [
+  {
+   "id": "wd-ho-1-1-a",
+   "author": [
+    "document-heading-styles"
+   ],
+   "blind": [
+    "document-heading-styles"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Large bold text is not a heading; apply the style."
+  },
+  {
+   "id": "wd-ho-1-1-b",
+   "author": [
+    "document-heading-hierarchy"
+   ],
+   "blind": [
+    "document-heading-hierarchy"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Subpart takes next level down."
+  },
+  {
+   "id": "wd-ho-1-1-c",
+   "author": [
+    "document-heading-hierarchy"
+   ],
+   "blind": [
+    "document-heading-hierarchy"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "No level skipped."
+  },
+  {
+   "id": "wd-ho-1-1-d",
+   "author": [
+    "document-heading-navigation"
+   ],
+   "blind": [
+    "document-heading-styles"
+   ],
+   "match": false,
+   "verdict": "author_ok",
+   "should_be": null,
+   "reason": "Key is 'jump from one section name to the next', which is navigation. Styles is also defensible because the item contrasts heading style with bold, and the distractor 'hear each section name read out' tests announcing. The missing knowledge that causes a wrong answer is that headings give the structure to move by, so navigation is at least as defensible."
+  },
+  {
+   "id": "wd-ho-1-1-e",
+   "author": [
+    "document-heading-hierarchy"
+   ],
+   "blind": [
+    "document-heading-hierarchy"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Fix a wrong level."
+  },
+  {
+   "id": "wd-ho-1-1-f",
+   "author": [
+    "document-heading-styles"
+   ],
+   "blind": [
+    "document-heading-styles"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Which styles count as headings (Title and Normal do not)."
+  },
+  {
+   "id": "wd-ho-1-1-g",
+   "author": [
+    "document-heading-styles"
+   ],
+   "blind": [
+    "document-heading-styles"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "A heading style makes any line a heading."
+  },
+  {
+   "id": "wd-ho-1-1-h",
+   "author": [
+    "document-heading-hierarchy"
+   ],
+   "blind": [
+    "document-heading-hierarchy"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Reading indentation as levels to count top-level sections."
+  },
+  {
+   "id": "wd-ho-1-1-i",
+   "author": [
+    "document-heading-navigation"
+   ],
+   "blind": [
+    "document-heading-navigation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "List follows document order, not typing order."
+  },
+  {
+   "id": "wd-ho-1-1-j",
+   "author": [
+    "document-heading-navigation"
+   ],
+   "blind": [
+    "document-heading-navigation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Selecting an entry jumps there."
+  },
+  {
+   "id": "wd-ho-1-1-k",
+   "author": [
+    "document-heading-navigation"
+   ],
+   "blind": [
+    "document-heading-navigation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Which tool lists headings as an outline."
+  },
+  {
+   "id": "wd-ho-1-1-l",
+   "author": [
+    "document-heading-navigation"
+   ],
+   "blind": [
+    "document-heading-navigation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Pane list reflects the heading text live; style stays so it remains listed."
+  },
+  {
+   "id": "xl-ho-1-1-a",
+   "author": [
+    "spreadsheet-range-summation"
+   ],
+   "blind": [
+    "spreadsheet-range-summation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Plain SUM of a range."
+  },
+  {
+   "id": "xl-ho-1-1-b",
+   "author": [
+    "spreadsheet-range-summation"
+   ],
+   "blind": [
+    "spreadsheet-range-summation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Choosing range vs separate cells."
+  },
+  {
+   "id": "xl-ho-1-1-c",
+   "author": [
+    "spreadsheet-range-summation"
+   ],
+   "blind": [
+    "spreadsheet-range-summation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Partial range plus single cell."
+  },
+  {
+   "id": "xl-ho-1-1-d",
+   "author": [
+    "spreadsheet-range-summation"
+   ],
+   "blind": [
+    "spreadsheet-cell-reference"
+   ],
+   "match": false,
+   "verdict": "author_ok",
+   "should_be": null,
+   "reason": "Counting cells in A1:B3 tests reading a range expression, which the range concept defines ('identifies contiguous cells'). I chose cell-reference because no summing occurs, but range notation belongs to the range concept. Weak link either way: no summation is involved."
+  },
+  {
+   "id": "xl-ho-1-1-e",
+   "author": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "blind": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "SUM updates after an input change."
+  },
+  {
+   "id": "xl-ho-1-1-f",
+   "author": [
+    "spreadsheet-cell-reference"
+   ],
+   "blind": [
+    "spreadsheet-cell-reference"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Valid address format."
+  },
+  {
+   "id": "xl-ho-1-1-g",
+   "author": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "blind": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Chain recalculation."
+  },
+  {
+   "id": "xl-ho-1-1-h",
+   "author": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "blind": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Changed cell is not in the formula, so result unchanged."
+  },
+  {
+   "id": "xl-ho-1-1-i",
+   "author": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "blind": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Telling formula from typed number."
+  },
+  {
+   "id": "xl-ho-1-1-j",
+   "author": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "blind": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Typed constant inside formula does not change; F4 not referenced."
+  },
+  {
+   "id": "xl-ho-1-1-k",
+   "author": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "blind": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Emphasis on keeping right when amounts change; but needs SUM range knowledge (=G2+G3 incomplete)."
+  },
+  {
+   "id": "xl-ho-1-1-l",
+   "author": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "blind": [
+    "spreadsheet-formula-recalculation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Formula updates, typed number does not."
+  },
+  {
+   "id": "xl-ho-1-1-m",
+   "author": [
+    "spreadsheet-cell-reference"
+   ],
+   "blind": [
+    "spreadsheet-cell-reference"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Locate a cell by column and row."
+  },
+  {
+   "id": "xl-ho-1-1-n",
+   "author": [
+    "spreadsheet-cell-reference"
+   ],
+   "blind": [
+    "spreadsheet-cell-reference"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Relative movement between addresses."
+  },
+  {
+   "id": "xl-ho-1-1-o",
+   "author": [
+    "spreadsheet-range-summation"
+   ],
+   "blind": [
+    "spreadsheet-range-summation"
+   ],
+   "match": true,
+   "verdict": "agree",
+   "should_be": null,
+   "reason": "Two-column range sum."
+  }
+ ],
+ "new_items": [
+  {
+   "id": "xl-ho-1-1-m",
+   "blind_match": true,
+   "verdict": "approved",
+   "problems": [],
+   "suggestions": [
+    "Distractors A3, B3, C2 are realistic (name, price, other row). Key is not pattern-guessable. Not a copy of the C2 address practice question."
+   ],
+   "fact_confidence": 98
+  },
+  {
+   "id": "xl-ho-1-1-n",
+   "blind_match": true,
+   "verdict": "approved",
+   "problems": [],
+   "suggestions": [
+    "D5 down 2 left 1 is C7, correct. Each distractor maps to a real error (B6 swaps moves, E7 wrong horizontal direction, C3 wrong vertical direction). Intermediate is fair for a two-step move; it goes slightly beyond the lesson but follows from column letter plus row number."
+   ],
+   "fact_confidence": 98
+  },
+  {
+   "id": "xl-ho-1-1-o",
+   "blind_match": true,
+   "verdict": "approved",
+   "problems": [],
+   "suggestions": [
+    "Sum is 75, correct; explanation arithmetic checks (34 = B2 + C4 corners, 15 = column B, 60 = column C). Lesson sums only a single column, but practice question on A1:C9 covers 2-D ranges, so fair. Minor: 75 is the largest and equals 15 + 60 (two other options), so a test-wise guess could land on it; not blocking."
+   ],
+   "fact_confidence": 99
+  }
+ ],
+ "limits": "Judged only from the three files. Did not verify Word facts (e.g. that Word's Navigation pane omits a Title-styled line, which wd-ho-1-1-f depends on; I believe it does but did not check). Excel arithmetic done by hand. No access to real Excel or Word. blind_answers.json was written in a separate step before keyed.json and context.json were opened."
+}

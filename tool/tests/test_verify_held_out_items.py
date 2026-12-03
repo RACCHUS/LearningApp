@@ -334,6 +334,60 @@ class ConceptualModeTests(unittest.TestCase):
         self.assertEqual(self.check(copy.deepcopy(PSY)), [])
 
 
+class ItemConceptTests(unittest.TestCase):
+    """Each item names the concepts it tests, so scores per concept differ."""
+
+    SLUG = "software-excel-fundamentals"
+
+    def item(self, **changes):
+        it = copy.deepcopy(XL["items"][0])
+        it.update(changes)
+        return it
+
+    def check(self, it, known=None):
+        return v.check_item_concepts(it, XL["objective_concepts"], self.SLUG, known=known or {})
+
+    def test_every_software_item_names_its_concepts(self):
+        for data in (XL, WORD):
+            for it in data["items"]:
+                self.assertTrue(it.get("concepts"), it["id"])
+
+    def test_an_unnamed_item_is_refused_unless_the_file_is_listed(self):
+        it = self.item()
+        del it["concepts"]
+        self.assertIn("same score", self.check(it)[0])
+        self.assertEqual(self.check(it, known={self.SLUG: "test"}), [])
+
+    def test_a_single_concept_objective_needs_no_names(self):
+        it = self.item()
+        del it["concepts"]
+        self.assertEqual(v.check_item_concepts(it, {it["objective"]: ["only-one"]}, "x", known={}), [])
+
+    def test_bad_lists_are_refused(self):
+        own = XL["items"][0]["concepts"][0]
+        for bad in ([], None, own, [own, own], ["document-heading-styles"]):
+            self.assertTrue(self.check(self.item(concepts=bad), known={self.SLUG: "test"}), bad)
+
+    def test_a_concept_with_one_servable_item_is_reported(self):
+        data = copy.deepcopy(XL)
+        keep = next(i for i in data["items"] if i["concepts"] == ["spreadsheet-cell-reference"])
+        data["items"] = [i for i in data["items"]
+                         if i is keep or i["concepts"] != ["spreadsheet-cell-reference"]]
+        problems = v.check_concept_depth([data], known={})
+        self.assertEqual(len(problems), 1)
+        self.assertIn("spreadsheet-cell-reference has 1 ", problems[0])
+
+    def test_reach_counts_only_concepts_the_items_test(self):
+        data = copy.deepcopy(XL)
+        for it in data["items"]:
+            it["concepts"] = ["spreadsheet-cell-reference"]
+        self.assertEqual(v.diagnostic_reach([data])[self.SLUG][1], 1)
+
+    def test_a_stale_listing_is_reported(self):
+        problems = v.check_concept_depth([copy.deepcopy(XL)], known={self.SLUG: "test"})
+        self.assertTrue(any("remove it from KNOWN_SHARED_CONCEPTS" in p for p in problems))
+
+
 class DiagnosticReachTests(unittest.TestCase):
     """Checks a learner can actually take must reach the app's diagnostic."""
 
