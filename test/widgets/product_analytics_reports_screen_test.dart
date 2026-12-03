@@ -193,10 +193,10 @@ void main() {
     expect(valueOf('Scored higher'), '15 people');
     expect(valueOf('Scored the same'), '0 people');
     expect(valueOf('Scored lower'), '5 people');
-    expect(valueOf('Average before finishing'), '28%');
-    expect(valueOf('Average in the 7 days after'), '75%');
-    expect(valueOf('Change'), '+48 points');
-    expect(valueOf('Plausible range'), '+6 to +89 points');
+    expect(valueOf('Average before finishing'), '27.5%');
+    expect(valueOf('Average in the 7 days after'), '75.0%');
+    expect(valueOf('Change'), '+47.5 points');
+    expect(valueOf('Plausible range'), '+6.1 to +88.9 points');
     expect(find.textContaining('The range includes zero'), findsNothing);
     // Later: eight people, three of whom did worse.
     expect(find.text('8 objectives by 8 people'), findsOneWidget);
@@ -216,7 +216,7 @@ void main() {
   ) async {
     final json = _answer('learning_full');
     final change = json['learning_change'] as Map<String, dynamic>;
-    ((change['after'] as Map)['averages'] as Map).addAll({
+    ((change['after'] as Map)['averages'] as Map<String, dynamic>).addAll(<String, dynamic>{
       'second': 0.255,
       'change': -0.02,
       'low': -0.1,
@@ -234,8 +234,8 @@ void main() {
         ),
       ),
     );
-    expect(valueOf('Change'), '−2 points');
-    expect(valueOf('Plausible range'), '−10 to +6 points');
+    expect(valueOf('Change'), '−2.0 points');
+    expect(valueOf('Plausible range'), '−10.0 to +6.0 points');
     expect(find.textContaining('The range includes zero'), findsOneWidget);
     // Nobody could be compared later: no row of zeros.
     expect(find.text('None'), findsWidgets);

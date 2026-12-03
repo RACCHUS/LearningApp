@@ -369,11 +369,9 @@ Widget _afterLinks(AfterOfficialLinks? later) => AnalyticsSection(
         ],
 );
 
-String _percent(double score) => '${(score * 100).round()}%';
-
 String _points(double change) {
-  final points = (change * 100).round();
-  return '${points > 0 ? '+' : points < 0 ? '−' : ''}${points.abs()}';
+  final sign = change > 0 ? '+' : change < 0 ? '−' : '';
+  return '$sign${(change.abs() * 100).toStringAsFixed(1)}';
 }
 
 /// One comparison: who could be compared, how many went up or down, and the
@@ -396,8 +394,8 @@ List<Widget> _comparison(ScoreComparison c, String first, String second) {
         indent: true,
       ),
     if (c.averages case final a?) ...[
-      AnalyticsFigure(first, _percent(a.first)),
-      AnalyticsFigure(second, _percent(a.second)),
+      AnalyticsFigure(first, _shareText(a.first, '')),
+      AnalyticsFigure(second, _shareText(a.second, '')),
       AnalyticsFigure('Change', '${_points(a.change)} points'),
       AnalyticsFigure(
         'Plausible range',
