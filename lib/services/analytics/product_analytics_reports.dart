@@ -409,6 +409,7 @@ class OperationsReport {
     required this.lastRefreshedAt,
     required this.keepDays,
     required this.cleanUpOverdue,
+    required this.lastCleanUpAt,
     required this.managedAiOn,
     required this.managedAiRequests,
     required this.managedAiDailyLimit,
@@ -453,6 +454,7 @@ class OperationsReport {
       lastRefreshedAt: _timeOrNull(daily['last_refreshed_at'], 'last refresh'),
       keepDays: _int(retention['keep_days'], 'keep_days'),
       cleanUpOverdue: _bool(retention['overdue'], 'overdue'),
+      lastCleanUpAt: _timeOrNull(retention['last_run_at'], 'last clean-up'),
       managedAiOn: _bool(ai['switch_on'], 'managed AI switch'),
       managedAiRequests: _int(ai['requests'], 'managed AI requests'),
       managedAiDailyLimit: limit == null ? null : _int(limit, 'daily limit'),
@@ -478,6 +480,14 @@ class OperationsReport {
   final DateTime? lastRefreshedAt;
   final int keepDays;
   final bool cleanUpOverdue;
+
+  /// The last clean-up that finished, or null when none has.
+  final DateTime? lastCleanUpAt;
+
+  /// It runs every day, so two days without one means it has stopped.
+  bool get cleanUpLate =>
+      lastCleanUpAt != null &&
+      asOf.difference(lastCleanUpAt!) > const Duration(days: 2);
   final bool managedAiOn;
   final int managedAiRequests;
   final int? managedAiDailyLimit;

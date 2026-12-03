@@ -85,6 +85,17 @@ void main() {
       expect(r.accounts.optedIn.people, 30);
       expect(r.cleanUpOverdue, isFalse);
       expect(r.failuresByCause!.total.count, 11);
+      expect(r.lastCleanUpAt, DateTime.utc(2026, 12, 2, 5, 20, 0, 123, 450));
+      expect(r.cleanUpLate, isFalse);
+    });
+
+    test('a clean-up that stopped is late; one that never ran is not', () {
+      final json = answer('operations_full');
+      (json['retention'] as Map)['last_run_at'] = '2026-11-30T05:20:00+00:00';
+      expect(OperationsReport.fromJson(json).cleanUpLate, isTrue);
+      final never = OperationsReport.fromJson(answer('operations_empty'));
+      expect(never.lastCleanUpAt, isNull);
+      expect(never.cleanUpLate, isFalse);
     });
 
     test('a small group shows neither counts nor the last event', () {

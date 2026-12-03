@@ -551,6 +551,15 @@ class OperationsReportView extends StatelessWidget {
               'Events older than ${r.keepDays} days',
               r.cleanUpOverdue ? 'Present: the clean-up is overdue' : 'None',
             ),
+            AnalyticsFigure(
+              'Last daily clean-up',
+              switch (r.lastCleanUpAt) {
+                null => 'Has not run yet',
+                final at when r.cleanUpLate =>
+                  '${analyticsTime(at)}: it has stopped running',
+                final at => analyticsTime(at),
+              },
+            ),
           ],
         ),
         AnalyticsAccountsSection(r.accounts),

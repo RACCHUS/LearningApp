@@ -71,7 +71,8 @@ Our content today. These figures are not about people and do not depend on the p
 | Accounts | Guests, registered, reviewed as eligible, opted in. The last is withheld for 1 to 4 people |
 | More than an hour late, clock ahead | As in [ANA-107](ANA_107_DAILY_ROLLUP.md) |
 | Failures people met | `feature_error_observed` by feature and by cause |
-| Events older than 90 days | Present means the retention clean-up has not run |
+| Events older than 90 days | Product or prompt-quality events. Present means the clean-up has not run |
+| Last daily clean-up | When `analytics.run_retention()` last finished. A failed run is not counted. Two days without one shows as stopped |
 | Managed AI requests | `private.ai_managed_daily`: a server meter with no person in it. Requests, not a cost |
 
 ## Not measured, and why

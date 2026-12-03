@@ -227,6 +227,7 @@
    "status": "not_measured"
   },
   "retention": {
+   "last_run_at": null,
    "keep_days": 90,
    "overdue": false
   },
@@ -372,6 +373,7 @@
    "status": "measured"
   },
   "retention": {
+   "last_run_at": "2026-12-02T05:20:00.12345+00:00",
    "keep_days": 90,
    "overdue": false
   },
@@ -427,6 +429,7 @@
    "status": "small_cohort_suppressed"
   },
   "retention": {
+   "last_run_at": null,
    "keep_days": 90,
    "overdue": false
   },

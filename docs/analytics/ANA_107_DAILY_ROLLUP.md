@@ -23,10 +23,10 @@ Events may arrive up to 7 days late, because the ingest RPC accepts `occurred_at
 
 ## Refresh without a scheduler
 
-`pg_cron` is installed in production for study reminders, but ANA-010 decided analytics adds no cron jobs ([ANA-010](ANA_010_SECURITY_AND_SCHEDULER.md#scheduler-pg_cron)). Instead:
+`pg_cron` is installed in production for study reminders, but the rollup does not use it ([ANA-010](ANA_010_SECURITY_AND_SCHEDULER.md#scheduler-pg_cron)). Instead:
 
 - `public.get_product_analytics_daily(7|30|90)`, which is admin-only and denies anonymous users, refreshes the late-arrival window and any missing day in range before reading.
-- `analytics.purge_expired_product_events()` rolls up the days it is about to delete (from complete raw data) before deleting. Daily history therefore outlives the 90-day raw retention. The purge runs only when the owner enables `.github/workflows/analytics-retention.yml`.
+- `analytics.purge_expired_product_events()` rolls up the days it is about to delete (from complete raw data) before deleting. Daily history therefore outlives the 90-day raw retention. The purge runs every day from the database (`analytics.run_retention()`, migration `20261209010000`).
 - `analytics.refresh_product_daily_rollup(from, to)` is the manual refresh, for `service_role` only.
 
 ## Privacy on read
