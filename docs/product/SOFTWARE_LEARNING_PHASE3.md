@@ -134,7 +134,7 @@ Each course now has twelve approved held-out checks: Word twelve single-choice, 
 
 Two limits to know:
 
-- Every check of an objective is linked to all of that objective's concepts. That is how the held-out loader works for every course. A diagnostic result is therefore evidence about the objective as a whole, not about one concept at a time.
+- In these two versions every check of an objective is linked to all of that objective's concepts, so a diagnostic result is evidence about the objective as a whole, not about one concept at a time. `WORD-PILOT-3` and `EXCEL-PILOT-8` fix this; see "The second fix" below.
 - The Word navigation concept is narrow: its six checks are all about one list.
 
 **Review.** A different model (Claude Sonnet 5.5) reviewed the twelve new checks in three passes, answering blind before seeing the keys each time. The first pass approved all twelve. A second reviewer, given the six items changed after the first pass, required changes to three: two could be guessed from the pattern of the options and one was a near-copy of a practice question. Those three were rewritten, and a third reviewer approved all six. No reviewer read a Microsoft page or ran Word or Excel. Evidence and the notes that were not acted on: `content/held_out/reviews/software_third_concept/`.
@@ -169,11 +169,28 @@ Every held-out check of an objective is linked to all of that objective's concep
 - The label above a question names one concept for the whole session, whatever the question is about. "Which of these is a valid cell reference?" is labelled "Spreadsheet Range Summation".
 - The same would go into a signed-in learner's record: one answer is sent as evidence on all three concepts.
 
-The overall score is right. The breakdown by concept is not meaningful for these two courses. It is probably blurred in the two CLEP courses too: 126 of 180 College Algebra checks and 151 of 245 Psychology checks are linked to two or three concepts. Their results pages were not opened. The two open textbooks have one concept per check and are not affected. The fix is to let each held-out check name the concepts it really tests and to load that instead of the objective's whole list. It touches the held-out loader and verifier and needs a new version of each course. Not done here.
+The overall score is right. The breakdown by concept is not meaningful for these two courses. It is probably blurred in the two CLEP courses too: 126 of 180 College Algebra checks and 151 of 245 Psychology checks are linked to two or three concepts. Their results pages were not opened. The two open textbooks have one concept per check and are not affected. The fix is to let each held-out check name the concepts it really tests and to load that instead of the objective's whole list. It touches the held-out loader and verifier and needs a new version of each course. That is the next section.
 
 A smaller point: a guest sees "concept evidence could not be saved to your learner profile" in red. That is expected, since a guest has no profile, but it reads like a fault.
 
 Still not tested: a phone, a screen reader, Word for Mac or the web.
+
+### The second fix: each check names the concept it tests
+
+The owner said "Yes, fix it" (2026-12-03). New versions: `WORD-PILOT-3` and `EXCEL-PILOT-8`. Lesson text, flashcards and practice questions are unchanged.
+
+- **Content.** Every held-out check in the two courses has a `concepts:` list naming the one concept it tests. Excel had only one servable check on cell references and one on range summation, so three single-choice checks were added (`xl-ho-1-1-m`, `-n`, `-o`).
+
+  | Course | Servable checks per concept |
+  |---|---|
+  | Word (12 checks, all servable) | styles 3, hierarchy 4, navigation 5 |
+  | Excel (15 checks, 11 servable) | cell references 3, range summation 2, recalculation 6 |
+
+- **Loader.** `tool/ingest_curriculum.dart` links a check only to the concepts it names and refuses a name outside its objective. A check that names none is still linked to all of its objective's concepts, so the other courses load as before. No migration and no app change.
+- **Verifier.** `tool/verify_held_out_items.py` fails when a check of an objective with several concepts names none, or when a concept of such a course has fewer than two servable checks. The two CLEP courses are listed as known and are not fixed here.
+- **Review.** A different model (Claude Sonnet 5.5) chose a concept for all 27 checks without seeing the author's links: 25 matched, and it wanted none changed. It approved the three new checks after answering them blind. Evidence: `content/held_out/reviews/software_check_concepts/`.
+
+**A signed-in result is saved (local copy).** Both courses were published with the production ingestion tool into a separate local database, and a throwaway learner took the Excel diagnostic in a browser, answering cell references right, range summation wrong and recalculation two out of three. The results page showed 100% across 3 items, 0% across 2 and 67% across 3, and each question's label matched what it asked. Eight `concept_evidence` rows were stored, one per answer, and the learner's concept records held the same three scores. The course page then showed "3 of 3 core concepts assessed". Word was not taken there. Production has still never stored such a row, because no signed-in learner has finished a diagnostic.
 
 ## Phase 3 exit criteria
 
@@ -181,12 +198,12 @@ Still not tested: a phone, a screen reader, Word for Mac or the web.
 |---|---|
 | A new software title can be added through seed, config and content changes with **zero changes to the shared learning engine** | **Shown for a content-only title.** The Word slice touches `content/`, `data/` and `docs/`, plus one line in a test's list of manifests. No file under `lib/`, `supabase/` or the ingestion tools changed. **Not shown for a title with a checked file:** the workbook check is wired to one exercise (the attempt table's `exercise_id` constraint, the function and the lesson card all name `excel-budget-total-v1`), so a second checked exercise needs engine work |
 | No duplicate skill nodes because an equivalent skill appears in another product | **Not yet exercised.** Word's concepts are new and product-neutral. The test is a second product reusing an existing concept, for example a Google Sheets lesson recording evidence on `spreadsheet-range-summation` with a different software context |
-| Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word makes no verified claim. Readiness for both titles is meant to come from held-out checks whose reviews are recorded per item, and a learner could not take those checks until each course had a third concept (see "The fix"). A readiness figure from them is evidence about the course's one objective as a whole, because every check is linked to all of its concepts |
+| Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word makes no verified claim. Readiness for both titles is meant to come from held-out checks whose reviews are recorded per item, and a learner could not take those checks until each course had a third concept (see "The fix"). From `WORD-PILOT-3` and `EXCEL-PILOT-8` each check is evidence on the one concept it tests |
 
 ## What comes next
 
-0. ~~Make the readiness checks reachable for Word and Excel.~~ Done and live (2026-12-03). Prealgebra has the same gap and belongs to the open-textbook work. **Next: link each held-out check to the concepts it really tests** (see "Found while checking live"), and see a signed-in diagnostic result saved.
-1. **PowerPoint**, content only, same pattern as Word, with at least three concepts and at least six single-choice checks. The verifier now refuses less.
+0. ~~Make the readiness checks reachable for Word and Excel.~~ Done and live (2026-12-03). Prealgebra has the same gap and belongs to the open-textbook work. Each check now names the concept it tests (see "The second fix"). The two CLEP courses still need the same.
+1. **PowerPoint**, content only, same pattern as Word, with at least three concepts, at least six single-choice checks, a named concept on every check and at least two servable checks per concept. The verifier refuses less.
 2. **Google Sheets**, reusing the two spreadsheet concepts. With the workbook check it needs engine work first: more than one exercise per attempt, the software context taken from the exercise, and fixtures exported by real Google Sheets. Producing those fixtures needs a Google account, which is the owner's to provide.
 3. A `.docx` check for Word only if learners use the Word lesson.
 

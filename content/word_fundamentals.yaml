@@ -31,7 +31,10 @@ target:
   # with six more held-out checks. The diagnostic that serves held-out checks
   # needs three concepts, so PILOT-1's checks could not be taken
   # (docs/product/SOFTWARE_LEARNING_PHASE3.md). The lesson text is unchanged.
-  version_code: "WORD-PILOT-2"
+  # WORD-PILOT-3 (2026-12-03): each held-out check is linked only to the concept
+  # it tests, so the diagnostic's score per concept means something. Lesson
+  # text, flashcards and practice questions are unchanged.
+  version_code: "WORD-PILOT-3"
   version_title: "Headings and Document Structure"
   version_description: "Guided practice in the real Microsoft Word application: one lesson on heading styles and document structure. Not a software replica or a professional credential."
   # Plan v2.6 §7.1: software documentation changes, so review every 9 months (V2).
