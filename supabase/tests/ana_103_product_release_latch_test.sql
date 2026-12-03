@@ -12,7 +12,7 @@ VALUES ('a1032000-0000-4000-8000-000000000001',
 ON CONFLICT(id) DO NOTHING;
 
 SELECT is((SELECT approved_policy_version FROM analytics.product_release_gate
- WHERE id=1),'basic-2026-12-02',
+ WHERE id=1),'basic-2026-12-03',
  'The notice with searches, links and failures (20261203080000) is the approved version');
 SELECT is((SELECT collection_enabled FROM analytics.product_release_gate
  WHERE id=1),true,

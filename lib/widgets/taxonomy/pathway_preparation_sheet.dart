@@ -380,11 +380,15 @@ class _PathwayPreparationSheetState
                   const SizedBox(height: DesignTokens.space2),
                 ],
 
-                OutlinedButton.icon(
-                  key: const Key('pathway-open-regulator-source-button'),
-                  onPressed: () => _openUrl(context, reviewed.sourceUrl),
-                  icon: const Icon(Icons.open_in_new),
-                  label: const Text('Current official regulator page'),
+                OfficialLinkShown(
+                  kind: OfficialLinkKind.regulator,
+                  catalogId: widget.destination.catalogId,
+                  child: OutlinedButton.icon(
+                    key: const Key('pathway-open-regulator-source-button'),
+                    onPressed: () => _openUrl(context, reviewed.sourceUrl),
+                    icon: const Icon(Icons.open_in_new),
+                    label: const Text('Current official regulator page'),
+                  ),
                 ),
               ],
             );
@@ -478,21 +482,25 @@ class _PathwayPreparationSheetState
               ),
             ],
             const SizedBox(height: 4),
-            InkWell(
-              onTap: () => _openUrl(context, step.sourceUrl),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'Regulator citation link',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.primary,
-                      decoration: TextDecoration.underline,
+            OfficialLinkShown(
+              kind: OfficialLinkKind.regulator,
+              catalogId: widget.destination.catalogId,
+              child: InkWell(
+                onTap: () => _openUrl(context, step.sourceUrl),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Regulator citation link',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.primary,
+                        decoration: TextDecoration.underline,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 4),
-                  Icon(Icons.open_in_new, size: 12, color: theme.colorScheme.primary),
-                ],
+                    const SizedBox(width: 4),
+                    Icon(Icons.open_in_new, size: 12, color: theme.colorScheme.primary),
+                  ],
+                ),
               ),
             ),
           ],

@@ -617,7 +617,10 @@ class _TaxonomyExplorerScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ListTile(
+          OfficialLinkShown(
+            kind: OfficialLinkKind.issuer,
+            catalogId: destination.catalogId,
+            child: ListTile(
         leading: const Icon(Icons.verified_outlined),
         title: Text(destination.title,
             style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -655,6 +658,7 @@ class _TaxonomyExplorerScreenState
             );
           },
         ),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
@@ -738,18 +742,22 @@ class _TaxonomyExplorerScreenState
                           itemCount: links.length,
                           itemBuilder: (context, index) {
                             final link = links[index];
-                            return ListTile(
-                              title: Text(link.title),
-                              subtitle: Text(
-                                '${link.publisher} · ${link.resourceTypeLabel}'),
-                              trailing: const Icon(Icons.open_in_new),
-                              onTap: () => openOfficialLink(
-                                context,
-                                link.resourceUrl,
-                                kind: OfficialLinkKind.preparation,
-                                catalogId: destination.catalogId,
-                                copiedMessage:
-                                    'Issuer link could not open; URL copied',
+                            return OfficialLinkShown(
+                              kind: OfficialLinkKind.preparation,
+                              catalogId: destination.catalogId,
+                              child: ListTile(
+                                title: Text(link.title),
+                                subtitle: Text(
+                                  '${link.publisher} · ${link.resourceTypeLabel}'),
+                                trailing: const Icon(Icons.open_in_new),
+                                onTap: () => openOfficialLink(
+                                  context,
+                                  link.resourceUrl,
+                                  kind: OfficialLinkKind.preparation,
+                                  catalogId: destination.catalogId,
+                                  copiedMessage:
+                                      'Issuer link could not open; URL copied',
+                                ),
                               ),
                             );
                           },
