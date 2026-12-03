@@ -7,6 +7,7 @@ import '../../models/learning_context.dart';
 import '../../providers/diagnostic_assessment_provider.dart';
 import '../../providers/learning_context_provider.dart';
 import '../../theme/design_tokens.dart';
+import '../../utils/account_owner.dart';
 
 class DiagnosticReportScreen extends ConsumerStatefulWidget {
   final DiagnosticAssessmentReport report;
@@ -45,9 +46,7 @@ class _DiagnosticReportScreenState
 
   @override
   Widget build(BuildContext context) {
-    final learnerId = _report.learnerId == null
-        ? null
-        : ref.watch(learnerIdProvider);
+    final learnerId = ref.watch(learnerIdProvider);
     if (_report.learnerId != null && _report.learnerId != learnerId) {
       // An old report must not be visible to the next signed-in account.
       return const Scaffold(
@@ -58,6 +57,8 @@ class _DiagnosticReportScreenState
       );
     }
     final theme = Theme.of(context);
+    // Without an account nothing is saved, and no study set can be made.
+    final hasAccount = isAccountId(learnerId);
 
     return Scaffold(
       appBar: AppBar(
@@ -81,7 +82,7 @@ class _DiagnosticReportScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _SummaryCard(report: _report),
+            _SummaryCard(report: _report, hasAccount: hasAccount),
             const SizedBox(height: DesignTokens.space4),
             if (_report.reinforcementPriorities.isNotEmpty) ...[
               Text(
@@ -116,7 +117,7 @@ class _DiagnosticReportScreenState
                     ),
                   ),
                 )
-              else
+              else if (hasAccount)
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
@@ -271,8 +272,9 @@ class _DiagnosticReportScreenState
 
 class _SummaryCard extends StatelessWidget {
   final DiagnosticAssessmentReport report;
+  final bool hasAccount;
 
-  const _SummaryCard({required this.report});
+  const _SummaryCard({required this.report, required this.hasAccount});
 
   @override
   Widget build(BuildContext context) {
@@ -333,12 +335,18 @@ class _SummaryCard extends StatelessWidget {
             ),
             if (!report.evidencePersisted) ...[
               const SizedBox(height: DesignTokens.space3),
-              Text(
-                'This diagnostic was scored, but concept evidence could not be saved to your learner profile.',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.error,
+              if (hasAccount)
+                Text(
+                  'This diagnostic was scored, but concept evidence could not be saved to your learner profile.',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.error,
+                  ),
+                )
+              else
+                Text(
+                  'Log in before a diagnostic to save its results.',
+                  style: theme.textTheme.bodyMedium,
                 ),
-              ),
             ],
           ],
         ),
