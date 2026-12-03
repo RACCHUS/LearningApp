@@ -1,0 +1,190 @@
+# Held-out check items for Microsoft Word Fundamentals (headings and structure).
+#
+# Ingestion plan v1.2 §8.6 / D-14: 6 independent check items per objective,
+# none shared with lesson practice. ORIGINAL items written for LearningApp;
+# Microsoft Support (reference only) is cited only as an alignment reference.
+#
+# Status: AI-drafted (Claude Fable 5.2); all items approved 2026-12-02 by an
+# independent AI review (Claude Sonnet 5.5), evidence in
+# content/held_out/reviews/word_fundamentals/. An item counts toward readiness
+# only after an INDEPENDENT review approves it (decision D-16): a different
+# model, or a fresh session, working through AI review checklist v1.
+#
+# Word has no answer oracle, so every item carries a conceptual verify block
+# (`conceptual: true` with the author's key_rationale): the verifier checks
+# structure, independence from the lesson and answer spread, and the
+# independent reviewer checks the content. See
+# docs/content_intelligence/HELD_OUT_CHECKS_DESIGN.md.
+target_slug: software-word-fundamentals
+source_release_id: microsoft-word-support-2026-12
+manifest: content/word_fundamentals.yaml
+min_items_per_objective: 6
+author_ref: ai-drafted-by-claude
+ai_drafted: true
+objective_concepts:
+  DOCUMENT-1.1:
+  - document-heading-hierarchy
+  - document-heading-styles
+items:
+- id: wd-ho-1-1-a
+  objective: DOCUMENT-1.1
+  interaction_type: single_choice
+  prompt: A colleague's ten-page handbook has chapter names typed in large bold text. She opens the Navigation pane in Word, and its list of headings is empty. What should she do so that the chapter names appear there?
+  response_spec:
+    options:
+    - Make the chapter names larger still
+    - Save the handbook, close it and open it again
+    - Apply a heading style to each chapter name
+    - Type the chapter names again in capital letters
+  scoring_spec:
+    correct_index: 2
+  explanation: The list shows text that has a heading style. Size, bold and capitals change only how the chapter names look, and reopening the file changes nothing, so the fix is to apply a heading style to each one.
+  difficulty: beginner
+  cognitive_level: application
+  citation: 'Microsoft Support: Add a heading in a Word document; Use the Navigation pane in Word (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: The Navigation pane lists only text with heading styles; appearance changes and reopening the file do not give text a heading style.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-ho-1-1-b
+  objective: DOCUMENT-1.1
+  interaction_type: single_choice
+  prompt: 'A policy document has this outline: Leave (Heading 1), Annual leave (Heading 2), Sick leave (Heading 2), Expenses (Heading 1). A new part about travel claims belongs inside Expenses. Which style should its heading use?'
+  response_spec:
+    options:
+    - Heading 1
+    - Heading 2
+    - Title
+    - Normal
+  scoring_spec:
+    correct_index: 1
+  explanation: A part inside a Heading 1 section takes the next level down, Heading 2, just as Annual leave and Sick leave do inside Leave. Heading 1 would make it a new main section, and Title and Normal are not heading levels.
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Microsoft Support: Make your Word documents accessible to people with disabilities (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: A subsection of a Heading 1 section uses Heading 2; Heading 1 would start a new main section, and Title and Normal carry no heading level.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-ho-1-1-c
+  objective: DOCUMENT-1.1
+  interaction_type: single_choice
+  prompt: Each option lists a document's headings in the order they appear. In which one does a heading skip a level on the way down?
+  response_spec:
+    options:
+    - Heading 1, Heading 2, Heading 2, Heading 1
+    - Heading 1, Heading 2, Heading 3, Heading 2
+    - Heading 1, Heading 3, Heading 1, Heading 2
+    - Heading 1, Heading 1, Heading 2, Heading 3
+  scoring_spec:
+    correct_index: 2
+  explanation: Going from Heading 1 straight to Heading 3 leaves out Heading 2. In the other three, each step down goes one level at a time; stepping back up to a higher level is fine.
+  difficulty: intermediate
+  cognitive_level: analysis
+  citation: 'Microsoft Support: Make your Word documents accessible to people with disabilities (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Only the third sequence steps down by two levels (1 to 3); every downward step in the others is one level, and moving back up never skips.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-ho-1-1-d
+  objective: DOCUMENT-1.1
+  interaction_type: single_choice
+  prompt: A reader who uses a screen reader opens two copies of the same guide. In copy A the section names have heading styles. In copy B they are only bold. What can the reader do in copy A but not in copy B?
+  response_spec:
+    options:
+    - Have the whole guide read aloud from start to finish
+    - Search the guide for a word and go to each match
+    - Hear each section name read out when the cursor reaches it
+    - Jump straight from one section name to the next
+  scoring_spec:
+    correct_index: 3
+  explanation: Heading styles tell a screen reader where each section starts, so the reader can jump between the section names. Reading aloud and searching work the same in both copies, and the bold names in copy B are still read out, as ordinary text.
+  difficulty: intermediate
+  cognitive_level: comprehension
+  citation: 'Microsoft Support: Make your Word documents accessible to people with disabilities (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Heading styles are what let a screen reader navigate by heading; reading aloud, searching and reading a bold line as text do not depend on them.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-ho-1-1-e
+  objective: DOCUMENT-1.1
+  interaction_type: single_choice
+  prompt: In a project plan's Navigation pane, Budget appears indented under Schedule, which uses Heading 1. Budget should be a main section of its own, like Schedule. What puts this right?
+  response_spec:
+    options:
+    - Apply Heading 1 to Budget
+    - Apply Heading 2 to Schedule
+    - Move Budget above Schedule in the document
+    - Choose a larger font size for Budget
+  scoring_spec:
+    correct_index: 0
+  explanation: Budget is indented because its heading level is lower than Schedule's. Giving Budget the same level, Heading 1, makes it a main section. Changing Schedule to Heading 2 would leave the plan with no main section here, moving Budget does not change its level, and font size has no effect on the outline.
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Microsoft Support: Use the Navigation pane in Word (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: A main section needs the same level as Schedule, Heading 1; demoting Schedule, reordering and resizing do not make Budget a main section.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-ho-1-1-f
+  objective: DOCUMENT-1.1
+  interaction_type: single_choice
+  prompt: 'The lines of a short Word document have these styles, from top to bottom: Title, Heading 1, Normal, Heading 2, Normal, Heading 2, Heading 1, Normal. How many entries does the Navigation pane show in its list of headings?'
+  response_spec:
+    options:
+    - '3'
+    - '4'
+    - '5'
+    - '8'
+  scoring_spec:
+    correct_index: 1
+  explanation: 'The list shows only lines with a heading style: two in Heading 1 and two in Heading 2, which makes 4. The Title line and the three Normal lines are not headings.'
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Microsoft Support: Use the Navigation pane in Word (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Only the two Heading 1 and two Heading 2 lines are listed (4); Title and Normal have no heading level, which rules out 5 and 8, and 3 misses a heading.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved

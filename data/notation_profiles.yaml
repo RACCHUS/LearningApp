@@ -16,6 +16,7 @@ manifests:
   clep_college_algebra.yaml: {<<: *en_us, math_markup: latex, interval_notation: brackets, function_notation: f(x)}
   clep_introductory_psychology.yaml: {<<: *en_us, math_markup: latex}
   excel_fundamentals.yaml: {<<: *en_us, math_markup: plain, excel_function_case: upper}
+  word_fundamentals.yaml: {<<: *en_us, math_markup: plain}
   security_plus_sy0_701.yaml: {<<: *en_us, math_markup: latex}
   bs_computer_science.yaml: {<<: *en_us, math_markup: plain}
   software_engineer_career.yaml: {<<: *en_us, math_markup: plain}

@@ -1,0 +1,40 @@
+{
+  "item": "word-team-update-headings-v1",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewed_on": "2026-12-02",
+  "sources_fetched": [],
+  "verdict": "changes_required",
+  "first_pass_changes": [
+    {"change": 1, "applied": true, "comment": "Applied for Word for Windows: title-style, main-sections, subsections, body-text and body steps 2-5 now add the Apply Styles pane (Ctrl+Shift+S) Style Name box as a non-visual route, and it covers Title and Normal. Incomplete for Mac and Word for the web: the only route there is the gallery highlight (visual) and the Navigation pane (which cannot show Title or Normal), and the lesson neither gives a route nor states that limit. See required change 1."},
+    {"change": 2, "applied": true, "comment": "Mac equivalents for Heading 1, Heading 2 and Normal are given (Command+Option+1/2, Command+Shift+N), and Windows labels are explicit. Title now has a Windows keyboard route (Ctrl+Shift+S, type Title, Enter). Mac and web have no Title route and no 'no shortcut there' statement; the closing 'use the gallery' only partly covers it. Folded into required change 1."},
+    {"change": 3, "applied": true, "comment": "The restyle criterion is marked 'Optional, desktop Word only' in the criterion text, in how_to_check (with 'Skip this check in Word for the web; the other checks don't depend on it') and in body step 9. Correct and consistent."},
+    {"change": 4, "applied": true, "comment": "The More arrow is now labelled 'In Word for Windows', with a generic 'arrows at the edge of the gallery' sentence before it."}
+  ],
+  "checks": {
+    "word_facts": "pass",
+    "consistency": "pass",
+    "clarity": "pass",
+    "honesty": "pass",
+    "completeness": "pass",
+    "accessibility": "fail",
+    "originality": "pass"
+  },
+  "required_changes": [
+    "Block 2 (keyboard paragraph), the title-style, main-sections, subsections and body-text criteria, and body steps 2-5: the non-visual style check and the Title keyboard route exist only for Word for Windows. State the limit for Mac and Word for the web, in one or two sentences in block 2 or the callout. For example: 'On a Mac and in Word for the web there is no shortcut for Title, so choose it in the Styles gallery. The same gallery shows which style the cursor is in. The Navigation pane confirms only the headings, not Title or Normal.' If a Mac or web non-visual route can be confirmed, give it instead. A Mac or web learner using a screen reader should not be left to infer this."
+  ],
+  "suggestions": [
+    "Callout: 'Use the text instructions or the app's reading assistance' is vague. Say plainly what is meant, e.g. 'These instructions are text, so you can follow them with a screen reader.'",
+    "The 'jump' criterion is hard to observe in a one-page document where everything is visible; the cursor-moves wording is the right observable, but say 'the cursor lands at the start of that heading line'.",
+    "The 'no-skipped-level' check passes a document with a Heading 3 straight under a Heading 1, since both are merely indented; harmless here because the subsections criterion fixes Heading 2, but you could say 'only two indent levels appear'.",
+    "Question wd-pr-1-1-f explanation says the list shows 'text that has a heading style'. Strictly the pane lists paragraphs that have an outline level, which heading styles carry. Fine for beginners; optionally say 'heading levels'.",
+    "Optionally add one plain line that the lesson is independent and not affiliated with or endorsed by Microsoft; rights_note and version_description already imply it."
+  ],
+  "unconfirmed": [
+    "Apply Styles pane (Ctrl+Shift+S): the Style Name box shows the style at the cursor, and typing a style name then Enter applies it. My knowledge says yes, with focus landing in the box and its text selected so typing replaces it. Confidence about 90%.",
+    "Word for the web: you name a document by selecting its name at the top of the window. Confidence about 85%.",
+    "Selecting a heading in the Navigation pane moves the insertion point to that heading, not only scrolls. Confidence about 80%.",
+    "Word for the web has a headings navigation pane on the View tab. Confidence about 70%; the lesson hedges this ('can look different there') so it is not a blocker.",
+    "Ctrl+Alt+1/2 work in Word for the web; the lesson does not claim they do, so no issue."
+  ],
+  "notes": "Count check: 10 criteria (lines, title-style, main-sections, subsections, body-text, outline, no-skipped-level, jump, restyle, saved) match 10 numbered body steps one-to-one and in the same order. The ten lines, styles (1 Title, 3 Heading 1, 2 Heading 2, 4 Normal), five headings, indentation under Progress and file name Team-update.docx agree across block 2, practice answer, deliverable, criteria, exemplar and fallback body. Windows-only statements (Ctrl shortcuts, More arrow, Navigation Pane steps, Ctrl+Shift+S) are labelled. The self-check statement ('Self-checked against a published rubric. It isn't independently verified...') is present, with no credential or Microsoft-affiliation implication. Rubric separates a right document from wrong ones (style per line, outline, indent, round trip). Wording is original. The single blocker is the accessibility limit statement for Mac and web."
+}

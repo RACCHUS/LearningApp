@@ -1,0 +1,61 @@
+# Software learning plan, Phase 3: record
+
+**Started:** 2026-12-02, after Phase 2 went live ([EXCEL_WORKBOOK_CHECK.md](EXCEL_WORKBOOK_CHECK.md)).
+**Plan:** [SOFTWARE_LEARNING_PLAN.md](../../SOFTWARE_LEARNING_PLAN.md) §12, Phase 3 (controlled course expansion).
+**Status:** first slice (Word) built. Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
+
+**Who decided what.** The owner said "Proceed with plan" on 2026-12-02. Every choice below was made by the AI developer (Claude) under the owner's delegation of plan decisions (2026-11-24) and has had no human review.
+
+## Slice 1: Microsoft Word Fundamentals (`WORD-PILOT-1`)
+
+### What a learner gets
+
+One lesson, *Headings in Word*, in the target `software-word-fundamentals`:
+
+- instructions for building a ten-line "Team Update" document in the real Word application and giving it a heading structure (Title, Heading 1, Heading 2, Normal);
+- ten practice questions and five flashcards;
+- a self-checked hands-on task with a ten-point rubric, whose main check is the Navigation pane's list of headings;
+- six held-out check questions that count toward readiness.
+
+Nothing is uploaded. LearningApp does not see the document.
+
+### Decisions
+
+| Decision | Reason |
+|---|---|
+| Word first | The plan's order is Word, PowerPoint, Google Sheets |
+| One lesson on heading styles | The smallest Word skill that is transferable, checkable by the learner in the application itself, and useful to every later Word topic |
+| No `.docx` checker | A second file parser would run inside the Edge Function that holds the service key, which is already a narrower isolation than the plan asked for. That is not justified for a title with no measured learner demand in the app. The plan allows a transparent rubric with limited trust claims for this case |
+| Self-checked rubric, awarding nothing | The task says so on the page: it does not count toward readiness or award skills. Readiness comes only from the held-out checks |
+| Two new concepts, named without the product | `document-heading-styles` and `document-heading-hierarchy`. A Google Docs lesson would reuse them. Production had no concept about headings, documents or styles before this (checked 2026-12-02) |
+| No feature switch | The slice adds content only: no new server call, write or cost. AGENTS.md asks for a switch for new functionality, not for a new course |
+
+### Validation strategy
+
+- **Facts.** Statements about Word were checked against Microsoft Support pages (reference only; no text copied) and, for style behaviour, in desktop Word 16 for Windows by automation: a style applied with the cursor in a line covers the whole line; Title and Normal carry no heading level; changing the Heading 1 style recolours every Heading 1 and no Heading 2.
+- **Independent AI review (D-16).** A different model (Claude Sonnet 5.5) reviewed the lesson and task, and separately the sixteen questions, answering each question blind before seeing the keys. Evidence: `content/reviews/word-team-update-headings-v1/` and `content/held_out/reviews/word_fundamentals/`.
+- **Mechanical checks.** Manifest linter, dry-run ingestion, held-out and practice verifiers (conceptual mode), source-rights check, research check.
+- **Demand.** `data/research/opportunities/word-fundamentals.yaml`: Microsoft Word was listed in 956,468 of 46,885,153 US job postings in 2025 (O*NET OnLine). Only 35% of the priority weight is known, so the score is not usable for ranking. Word was chosen because the plan names it.
+
+### Not tested
+
+- Word for Mac and Word for the web. Their steps are taken from Microsoft Support or worded cautiously, and the rubric says where a check is for desktop Word only.
+- A real screen reader. The lesson gives keyboard routes and a non-visual way to read a line's style in Word for Windows, but nobody has tried them with assistive technology. On a Mac and in Word for the web the lesson says it has no keyboard-only route for the Title style.
+- The Apply Styles box (Ctrl+Shift+S). Microsoft's shortcut list names the pane; that its Style Name box shows the current style and applies a typed one rests on the reviewers' and the author's knowledge. An attempt to read the pane by automation failed.
+- Any learner. No one has used the lesson yet.
+
+## Phase 3 exit criteria
+
+| Criterion | Where it stands |
+|---|---|
+| A new software title can be added through seed, config and content changes with **zero changes to the shared learning engine** | **Shown for a content-only title.** The Word slice touches `content/`, `data/` and `docs/`, plus one line in a test's list of manifests. No file under `lib/`, `supabase/` or the ingestion tools changed. **Not shown for a title with a checked file:** the workbook check is wired to one exercise (the attempt table's `exercise_id` constraint, the function and the lesson card all name `excel-budget-total-v1`), so a second checked exercise needs engine work |
+| No duplicate skill nodes because an equivalent skill appears in another product | **Not yet exercised.** Word's concepts are new and product-neutral. The test is a second product reusing an existing concept, for example a Google Sheets lesson recording evidence on `spreadsheet-range-summation` with a different software context |
+| Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word makes no verified claim. Readiness for both titles comes from held-out checks whose reviews are recorded per item |
+
+## What comes next
+
+1. **PowerPoint**, content only, same pattern as Word.
+2. **Google Sheets**, reusing the two spreadsheet concepts. With the workbook check it needs engine work first: more than one exercise per attempt, the software context taken from the exercise, and fixtures exported by real Google Sheets. Producing those fixtures needs a Google account, which is the owner's to provide.
+3. A `.docx` check for Word only if learners use the Word lesson.
+
+None of these is promised by a date.

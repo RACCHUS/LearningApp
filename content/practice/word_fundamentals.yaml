@@ -1,0 +1,293 @@
+# Original practice questions for Microsoft Word Fundamentals.
+#
+# Ingestion plan v1.2 §8.6 / D-14: at least 10 practice questions per
+# objective. These are ORIGINAL items written for LearningApp (not copied from
+# the source); the cited pages are alignment references only. They are lesson
+# practice: never reuse one as a held-out check (content/held_out/).
+#
+# Status: AI-drafted (Claude Fable 5.2); all items approved 2026-12-02 by an
+# independent AI review (Claude Sonnet 5.5), evidence in
+# content/held_out/reviews/word_fundamentals/. Approved items are copied into the
+# hand-authored manifest's questions (the verifier checks they match). Only
+# items whose `review` is approved by an INDEPENDENT reviewer (D-16) are used.
+#
+# Word has no answer oracle, so every item carries a conceptual verify block
+# (`conceptual: true` with the author's key_rationale): the verifier checks
+# structure and the independent reviewer checks the content against Microsoft
+# Support. The author also checked the style facts in desktop Word 16.
+target_slug: software-word-fundamentals
+manifest: content/word_fundamentals.yaml
+min_practice_per_objective: 10
+author_ref: ai-drafted-by-claude
+ai_drafted: true
+items:
+- id: wd-pr-1-1-a
+  objective: DOCUMENT-1.1
+  citation: Microsoft Support - Add a heading in a Word document (reference only; original item)
+  interaction_type: single_choice
+  prompt: You make a section name bold and 16 pt by hand instead of applying a heading style. What is the result?
+  response_spec:
+    options:
+    - Word treats it as a heading, because any large bold line counts as one
+    - It looks like a heading, but Word does not record it as one
+    - Word records it as a heading the next time the document is saved
+    - Word records it as Heading 1 if it is the largest text on the page
+  scoring_spec:
+    correct_index: 1
+  explanation: Bold and size change only how the text looks. Word records a line as a heading when a heading style is applied, so this line is left out of the Navigation pane and of a table of contents.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: Only a heading style marks a paragraph as a heading; bold and size change appearance alone, and neither saving nor being the largest text gives a line a heading level.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-pr-1-1-b
+  objective: DOCUMENT-1.1
+  citation: Microsoft Support - Add a heading in a Word document (reference only; original item)
+  interaction_type: single_choice
+  prompt: On which tab of the Word ribbon is the Styles gallery, where you choose Heading 1?
+  response_spec:
+    options:
+    - Insert
+    - View
+    - Home
+    - References
+  scoring_spec:
+    correct_index: 2
+  explanation: The Styles gallery is on the Home tab. The View tab has the Navigation Pane box, and the References tab has Table of Contents.
+  difficulty: beginner
+  cognitive_level: recall
+  verify:
+    conceptual: true
+    key_rationale: Microsoft's steps put the Styles gallery on the Home tab; Insert, View and References hold other tools.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-pr-1-1-c
+  objective: DOCUMENT-1.1
+  citation: Microsoft Support - Make your Word documents accessible to people with disabilities (reference only; original item)
+  interaction_type: single_choice
+  prompt: A report has three main sections, and one of them contains two subsections. Which styles fit?
+  response_spec:
+    options:
+    - Heading 1 for the main sections and Heading 2 for the subsections
+    - Heading 2 for the main sections and Heading 1 for the subsections
+    - Heading 1 for every main section and every subsection
+    - Normal for the main sections and Heading 1 for the subsections
+  scoring_spec:
+    correct_index: 0
+  explanation: Main sections take the first level, Heading 1, and the parts inside a section take the next level down, Heading 2. Using Heading 1 for everything would hide which parts belong to which section.
+  difficulty: beginner
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Main sections take Heading 1 and their parts take Heading 2; the other options invert the levels, flatten them or leave the main sections unstyled.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-pr-1-1-d
+  objective: DOCUMENT-1.1
+  citation: Microsoft Support - Keyboard shortcuts in Word (reference only; original item)
+  interaction_type: single_choice
+  prompt: In Word for Windows, which keyboard shortcut applies the Heading 2 style to the line the cursor is in?
+  response_spec:
+    options:
+    - Ctrl+2
+    - Ctrl+Shift+N
+    - Ctrl+Alt+1
+    - Ctrl+Alt+2
+  scoring_spec:
+    correct_index: 3
+  explanation: Ctrl+Alt+2 applies Heading 2. Ctrl+Alt+1 applies Heading 1, and Ctrl+Shift+N applies Normal.
+  difficulty: beginner
+  cognitive_level: recall
+  verify:
+    conceptual: true
+    key_rationale: Word for Windows lists Ctrl+Alt+2 for Heading 2; Ctrl+Alt+1 is Heading 1, Ctrl+Shift+N is Normal and Ctrl+2 is not a heading shortcut.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-pr-1-1-e
+  objective: DOCUMENT-1.1
+  citation: Microsoft Support - Use the Navigation pane in Word (reference only; original item)
+  interaction_type: single_choice
+  prompt: In the Navigation pane's list of headings, Training appears indented under Progress. What does the indent show?
+  response_spec:
+    options:
+    - Training is typed in a smaller font than Progress
+    - Training is a lower heading level, inside the Progress section
+    - Training starts on a later page of the document than Progress
+    - Training has not been given any style yet
+  scoring_spec:
+    correct_index: 1
+  explanation: 'The pane shows the outline. A heading indented under another is one level lower and belongs to that section: here, a Heading 2 under a Heading 1.'
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The pane indents a heading that is one level lower than the heading above it; font size, page and missing styles are not what the indent shows.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-pr-1-1-f
+  objective: DOCUMENT-1.1
+  citation: Microsoft Support - Use the Navigation pane in Word (reference only; original item)
+  interaction_type: single_choice
+  prompt: The first line of the Team Update document uses the Title style. Why is it missing from the Navigation pane's list of headings?
+  response_spec:
+    options:
+    - Title is not a heading level, and the list shows only heading styles
+    - The pane always leaves out the first line of a document, whatever its style
+    - The line is too long to fit in the pane
+    - The pane lists Heading 2 and lower levels only
+  scoring_spec:
+    correct_index: 0
+  explanation: The list shows text that has a heading style. Title is a style for the document's name, not one of the heading levels, so it is not listed.
+  difficulty: intermediate
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: 'Title has no heading level (checked in Word 16: its outline level is body text), and the pane lists heading styles only; the pane does not skip first lines, long lines or Heading 1.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-pr-1-1-g
+  objective: DOCUMENT-1.1
+  citation: Microsoft Support - Customize or create new styles in Word (reference only; original item)
+  interaction_type: single_choice
+  prompt: You modify the Heading 1 style so that it uses a different colour. What happens in the document?
+  response_spec:
+    options:
+    - Only the heading that the cursor is in changes colour
+    - Every paragraph changes colour, headings and ordinary text alike
+    - Every paragraph that uses Heading 1 changes colour
+    - Only headings typed after the change use the new colour
+  scoring_spec:
+    correct_index: 2
+  explanation: A style is shared by every paragraph that uses it, so changing the style changes all of them at once. Paragraphs in other styles, such as Heading 2 and Normal, stay as they were.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: Modifying a style updates all text that uses that style and nothing else; it is not limited to one paragraph, does not touch other styles and applies to existing headings as well as new ones.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-pr-1-1-h
+  objective: DOCUMENT-1.1
+  citation: Microsoft Support - Make your Word documents accessible to people with disabilities (reference only; original item)
+  interaction_type: single_choice
+  prompt: A document's headings go from Heading 1 straight to Heading 3, and Heading 2 is never used. What is the problem?
+  response_spec:
+    options:
+    - Heading 3 text is too small to count as a real heading
+    - A level is skipped, which leaves a gap in the outline
+    - The Navigation pane leaves Heading 3 out of its list
+    - Nothing, provided the headings look right on the page
+  scoring_spec:
+    correct_index: 1
+  explanation: 'Heading levels should go in order: Heading 1, then Heading 2, then Heading 3. A skipped level leaves a gap in the outline that readers, and screen reader users most of all, have to work around. The Navigation pane still lists a Heading 3, and the size of its text does not matter.'
+  difficulty: intermediate
+  cognitive_level: analysis
+  verify:
+    conceptual: true
+    key_rationale: Microsoft's accessibility guidance says not to skip heading levels; Heading 3 is a real heading whatever its size, the pane lists it, and looking right does not fix the outline.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-pr-1-1-i
+  objective: DOCUMENT-1.1
+  citation: Microsoft Support - Keyboard shortcuts in Word (reference only; original item)
+  interaction_type: single_choice
+  prompt: A sentence of ordinary text was given Heading 1 by mistake. In Word for Windows, what turns it back into ordinary text?
+  response_spec:
+    options:
+    - Choosing a smaller size in the font size box
+    - Switching off bold for the sentence
+    - Applying the Normal style (Ctrl+Shift+N)
+    - Hiding the Navigation pane so the sentence is no longer listed
+  scoring_spec:
+    correct_index: 2
+  explanation: 'The sentence is a heading because of its style, so the fix is to change the style back to Normal. Changing the size or the bold changes only how it looks: it would still be listed as a heading.'
+  difficulty: beginner
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The heading status comes from the style, so only applying Normal removes it; size, bold and hiding the pane leave the style in place.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: wd-pr-1-1-j
+  objective: DOCUMENT-1.1
+  citation: Microsoft Support - Insert a table of contents (reference only; original item)
+  interaction_type: single_choice
+  prompt: What does Word use to build an automatic table of contents?
+  response_spec:
+    options:
+    - Every line that is in bold type
+    - The first line of each page
+    - Every line that is larger than ordinary text
+    - Text that has a heading style
+  scoring_spec:
+    correct_index: 3
+  explanation: An automatic table of contents is built from the document's headings, which is one more reason to apply heading styles instead of formatting by hand.
+  difficulty: beginner
+  cognitive_level: recall
+  verify:
+    conceptual: true
+    key_rationale: Word builds an automatic table of contents from text with heading styles; bold lines, first lines of pages and large text are not its source.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items; separate model from the author; answered every item blind from a copy with no keys before opening the keyed copy; checked the keys against Microsoft Support; scanned the lesson for copies. Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/word_fundamentals/ (one review covered the practice and held-out sets)'
+    reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
