@@ -245,6 +245,73 @@ void main() {
     });
   });
 
+  group('first steps', () {
+    Map<String, dynamic> steps(String name) =>
+        (jsonDecode(
+                  File(
+                    'test/fixtures/analytics/mkt_104_first_steps.json',
+                  ).readAsStringSync(),
+                )
+                as Map)[name]
+            as Map<String, dynamic>;
+
+    test('full answer, with the days of choosing kept in UTC', () {
+      final r = FirstStepsReport.fromJson(steps('full'));
+      expect(r.choseGoal!.people, 24);
+      expect(
+        {for (final e in r.steps!.entries) e.key: e.value.people},
+        {'started': 9, 'studied': 9, 'answered': 7, 'another_day': 9},
+      );
+      expect(r.startedShare, 0.375);
+      expect(r.firstDay, DateTime.utc(2026, 11, 20));
+      expect(r.lastDay, DateTime.utc(2026, 11, 26));
+      expect(r.notMeasured, hasLength(3));
+    });
+
+    test('a withheld step leaves the others', () {
+      final r = FirstStepsReport.fromJson(steps('part_withheld'));
+      expect(r.steps!['answered']!.isWithheld, isTrue);
+      expect(r.steps!['studied']!.people, 5);
+      expect(r.startedShare, isNull);
+    });
+
+    test('nobody, too few opted in and too few chose carry no steps', () {
+      for (final name in ['empty', 'small']) {
+        final r = FirstStepsReport.fromJson(steps(name));
+        expect(r.choseGoal, isNull);
+        expect(r.steps, isNull);
+      }
+      final few = FirstStepsReport.fromJson(steps('few_chose'));
+      expect(few.choseGoal!.isWithheld, isTrue);
+      expect(few.steps, isNull);
+    });
+
+    test('refuses figures that should have been withheld', () {
+      expect(
+        () => FirstStepsReport.fromJson(
+          steps('small')..['chose_goal'] = steps('full')['chose_goal'],
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => FirstStepsReport.fromJson(
+          steps('few_chose')..['steps'] = steps('full')['steps'],
+        ),
+        throwsFormatException,
+      );
+    });
+
+    test('refuses a missing step or day rather than guessing', () {
+      final json = steps('full');
+      (json['steps'] as List).removeLast();
+      expect(() => FirstStepsReport.fromJson(json), throwsFormatException);
+      expect(
+        () => FirstStepsReport.fromJson(steps('full')..remove('last_day')),
+        throwsFormatException,
+      );
+    });
+  });
+
   test('a count resting on one to four people is refused', () {
     expect(
       () => AnalyticsCount.fromJson({'status': 'measured', 'people': 3, 'count': 9}),

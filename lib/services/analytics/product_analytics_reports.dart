@@ -1,8 +1,9 @@
-/// The admin analytics reports beside the Overview (ANA-108, ANA-204), read
+/// The admin analytics reports beside the Overview (ANA-108, ANA-204, MKT-104), read
 /// from the protected RPCs in
 /// `20261205010000_ana_108_admin_analytics_surfaces.sql`,
 /// `20261208010000_ana_204_gap_report.sql`,
-/// `20261210010000_ana_201_official_link_journey.sql` and
+/// `20261210010000_ana_201_official_link_journey.sql`,
+/// `20261210020000_mkt_104_first_steps.sql` and
 /// `20261211010000_ana_202_learning_change.sql`.
 ///
 /// Parsing is strict on purpose: a malformed answer must show as unavailable,
@@ -28,6 +29,10 @@ DateTime _time(Object? value, String what) =>
 DateTime? _timeOrNull(Object? value, String what) => value == null
     ? null
     : (DateTime.tryParse('$value') ?? _bad(what)).toUtc();
+
+/// A UTC day. Without the zone it would be read as local midnight.
+DateTime _day(Object? value, String what) =>
+    _time('${value}T00:00:00Z', what);
 
 String _cohortStatus(Object? value) =>
     _cohortStatuses.contains(value) ? value! as String : _bad('status');
@@ -616,6 +621,78 @@ class GapReport {
   /// Null when withheld, or when one part rests on fewer than five people.
   final List<SearchGap>? searches;
   final List<UnmeasuredFact> notMeasured;
+}
+
+/// What people did in the seven days after choosing their first goal. Counts
+/// people who had opted in before they chose, and who have all had seven days.
+class FirstStepsReport {
+  const FirstStepsReport({
+    required this.status,
+    required this.asOf,
+    required this.firstDay,
+    required this.lastDay,
+    required this.notMeasured,
+    this.choseGoal,
+    this.steps,
+    this.startedShare,
+  });
+
+  factory FirstStepsReport.fromJson(Map<String, dynamic> json) {
+    final status = _cohortStatus(json['status']);
+    final steps = json['steps'];
+    if (steps is! List?) _bad('steps');
+    if (status != 'measured' &&
+        (json['chose_goal'] != null ||
+            steps != null ||
+            json['started_share'] != null)) {
+      _bad('withheld report with figures');
+    }
+    final choseGoal = status == 'measured'
+        ? AnalyticsCount.fromJson(json['chose_goal'])
+        : null;
+    if (steps != null && !choseGoal!.isMeasured) _bad('steps of a small group');
+    return FirstStepsReport(
+      status: status,
+      asOf: _time(json['as_of'], 'as_of'),
+      firstDay: _day(json['first_day'], 'first_day'),
+      lastDay: _day(json['last_day'], 'last_day'),
+      notMeasured: _unmeasured(json['not_measured']),
+      choseGoal: choseGoal,
+      steps: steps == null
+          ? null
+          : {
+              for (final key in const [
+                'started',
+                'studied',
+                'answered',
+                'another_day',
+              ])
+                key: AnalyticsCount.fromJson(
+                  steps.firstWhere(
+                    (s) => _map(s, 'step')['key'] == key,
+                    orElse: () => _bad(key),
+                  ),
+                ),
+            },
+      startedShare: _share(json['started_share']),
+    );
+  }
+
+  final String status;
+  final DateTime asOf;
+
+  /// The UTC days on which the goals were chosen.
+  final DateTime firstDay;
+  final DateTime lastDay;
+  final List<UnmeasuredFact> notMeasured;
+  final AnalyticsCount? choseGoal;
+
+  /// `started` (studied or answered), `studied`, `answered` and `another_day`.
+  /// Null when fewer than five people chose a goal.
+  final Map<String, AnalyticsCount>? steps;
+
+  /// Null under 20 people.
+  final double? startedShare;
 }
 
 /// Who could be counted. Guests are never counted.

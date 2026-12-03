@@ -6,7 +6,7 @@
 
 **Status:** Draft / Pending Operational & Legal Verification  
 **Effective Date:** Pending Public Launch  
-**Last Revised:** December 2026 (§2.4 searches, official links, failures and first answers in optional product analytics)  
+**Last Revised:** December 2026 (§2.4 searches, official links, failures and first answers in optional product analytics; §2.7 outside AI assistants)  
 **Application:** LearningApp (`RACCHUS/LearningApp`)  
 
 ---
@@ -64,6 +64,11 @@ Our core privacy principles:
 > Written by the AI building the app under the owner's delegation of privacy wording (2026-11-26), and accepted by the owner with the activation of the feature on 2026-12-02. Like the rest of this policy it still awaits qualified legal review before public launch.
 
 - **Excel workbook check**: in the Excel lesson, a signed-in learner may upload the practice workbook to have its total formula checked. The file is sent to LearningApp, checked, and discarded; it is not stored, and it is not sent to an AI service. We keep the result, a short hint code and a fingerprint of the file (SHA-256), never the file's name or its cells. A correct or not-yet result is saved to your skill record with your other learning history. An unfinished attempt is removed when you start over, or by routine cleanup from a day after it expires; everything is removed when you delete your account. Upload only the practice workbook, with nothing personal in it.
+
+### 2.7 Outside AI Assistants You Connect
+> Wording approved by the owner on 2026-12-03. The feature is switched off, so nobody can connect an assistant yet. Like the rest of this policy it still awaits qualified legal review before public launch.
+
+- **Outside AI assistants you connect**: if you connect an outside AI assistant to your account, it can read the names of your goals with their dates, counts of your study and of the reviews that are due, your email address, and the name and picture from your Google sign-in. It cannot read questions, your answers, notes or cards, or change anything. Nothing is shared unless you connect one. The company that runs the assistant handles what it reads under its own privacy policy. You can disconnect it at any time in Settings; that stops new reading and does not take back what it already has. We keep counts of its requests linked to your account for two days, and totals without you in them.
 
 ---
 

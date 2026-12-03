@@ -239,14 +239,14 @@ The REST layer picks the change up without a restart (run both ways on the throw
 In order.
 
 1. **Confine outside clients' tokens. In production since 2026-12-03.** Still to do before the OAuth server is enabled: redeploy `managed-ai-generate` and `excel-workbook-check` for their refusals, and confirm production still runs Auth 2.198.0 or later. With the first real token there, repeat the 403 checks from [the walk](#walked-on-2026-12-03).
-2. **The approval screen. Built 2026-12-03, off.** The owner approves its text ([the app screens](#the-app-screens)), and a web release carries it.
-3. **The "Connected assistants" screen. Built 2026-12-03, off.** The same.
+2. **The approval screen. Built 2026-12-03, off.** The owner approved its text on 2026-12-03, as shown in a screenshot of the screen. A change to that text needs a new approval. A web release carries it.
+3. **The "Connected assistants" screen. Built 2026-12-03, off.** Its text was not part of that approval: the owner has not been shown it yet.
 4. **Decide how hosts register.** Supabase offers manual client registration and optional dynamic registration. The 2026-07-28 specification deprecates dynamic registration in favour of client-identifier documents, which Supabase's documentation does not mention. Manual registration means one client per host, created by the owner. Dynamic registration lets any software register itself.
 5. **Owner steps in the Supabase dashboard** (none done; this work must not do them): Authentication → OAuth Server → enable, set the authorization path to `/connect-assistant.html`, choose dynamic registration on or off; check that the Site URL is the live app's address (Auth also refuses approvals sent from any other address that is not in the redirect list); create a client under OAuth Apps if registering by hand.
 6. **Test against a running Auth server: done locally on 2026-12-03 with a script as the host.** Still to do: a real AI host signing in.
 7. Deploy the functions (`supabase functions deploy mcp-personal`, and `managed-ai-generate` and `excel-workbook-check` for their refusals), check `mcp-personal` answers 401 without a token and 503 with one.
 8. A reviewed migration setting `release_ready` for the three keys, updating the first assertion of the pgTAP file, which pins the OFF state; then the switches in `/admin/features`.
-9. The privacy notice must say that a learner can connect an outside assistant and what it receives. Proposed text for the owner, not yet in `docs/legal/PRIVACY_POLICY.md`:
+9. The privacy notice must say that a learner can connect an outside assistant and what it receives. Done: the owner approved this text on 2026-12-03, and it is §2.7 of `docs/legal/PRIVACY_POLICY.md`:
 
    > **Outside AI assistants you connect**: if you connect an outside AI assistant to your account, it can read the names of your goals with their dates, counts of your study and of the reviews that are due, your email address, and the name and picture from your Google sign-in. It cannot read questions, your answers, notes or cards, or change anything. Nothing is shared unless you connect one. The company that runs the assistant handles what it reads under its own privacy policy. You can disconnect it at any time in Settings; that stops new reading and does not take back what it already has. We keep counts of its requests linked to your account for two days, and totals without you in them.
 

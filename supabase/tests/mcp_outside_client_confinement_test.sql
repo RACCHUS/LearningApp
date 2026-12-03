@@ -166,8 +166,14 @@ INSERT INTO auth.users (id, email, is_anonymous) VALUES
 INSERT INTO public.users (id, email) VALUES
  ('ac207000-0000-4000-8000-000000000001', 'mkt207-1@example.invalid')
 ON CONFLICT (id) DO NOTHING;
-INSERT INTO auth.oauth_clients (id, registration_type, redirect_uris, grant_types, client_name) VALUES
- ('ac207000-0000-4000-8000-0000000000a1', 'dynamic', 'http://localhost/callback', 'authorization_code', 'zq207 host');
+-- Through jsonb, because newer Auth versions require token_endpoint_auth_method
+-- and older ones do not have it.
+INSERT INTO auth.oauth_clients SELECT (jsonb_populate_record(NULL::auth.oauth_clients, jsonb_build_object(
+  'id', v.id, 'client_name', v.name, 'registration_type', 'dynamic', 'client_type', 'confidential',
+  'redirect_uris', 'http://localhost/callback', 'grant_types', 'authorization_code',
+  'token_endpoint_auth_method', 'client_secret_basic', 'created_at', now(), 'updated_at', now()))).*
+FROM (VALUES
+  ('ac207000-0000-4000-8000-0000000000a1', 'zq207 host')) AS v(id, name);
 INSERT INTO auth.oauth_consents (id, user_id, client_id, scopes) VALUES
  (gen_random_uuid(), 'ac207000-0000-4000-8000-000000000001', 'ac207000-0000-4000-8000-0000000000a1', 'email');
 -- 11 through the client, 12 in the app.
