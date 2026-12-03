@@ -1,6 +1,6 @@
 # MKT-104 — First steps after choosing a goal
 
-**Status:** Built 2026-12-03 (migration `20261210020000`). Plan: [marketing plan](../../LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md), MKT-104 (private conversion model).
+**Status:** Live since 2026-12-03 (migration `20261210020000` and that day's web release). Checked signed out: the function and the page refuse. Not yet opened by a signed-in administrator in production. Plan: [marketing plan](../../LEARNINGAPP_MARKETING_ADVERTISING_FINANCIAL_SUSTAINABILITY_MASTER_PLAN.md), MKT-104 (private conversion model).
 
 The "First steps" tab on `/admin/analytics` answers one question: of the people who chose their first goal, how many started on it within seven days? Administrators only. Function: `get_product_analytics_first_steps`.
 
@@ -45,7 +45,7 @@ The steps overlap, and an administrator can subtract one from another. For examp
 
 ## Today
 
-On 2026-12-02 production had no eligible account and no opt-in, so the report reads "Not measured" until there is one.
+On 2026-12-03 production had no opt-in, so the report reads "Not measured" until there is one.
 
 ## Tests
 
