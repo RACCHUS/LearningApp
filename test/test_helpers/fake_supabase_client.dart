@@ -292,11 +292,14 @@ class FakePostgrestFilterBuilder<T> implements PostgrestFilterBuilder<T> {
   @override
   PostgrestTransformBuilder<T> order(
     String column, {
-    bool ascending = true,
+    // Like postgrest-dart: descending unless the caller says otherwise.
+    bool ascending = false,
     bool nullsFirst = false,
     dynamic referencedTable,
   }) {
-    return FakeListTransformBuilder(data: data as T);
+    return FakeListTransformBuilder<T>(
+      data: data as T,
+    ).order(column, ascending: ascending, nullsFirst: nullsFirst);
   }
 
   @override
@@ -404,7 +407,13 @@ class FakeMaybeSingleBuilder
 class FakeListTransformBuilder<T> implements PostgrestTransformBuilder<T> {
   final T data;
 
-  FakeListTransformBuilder({required this.data});
+  /// Sort keys so far; a later `order` call only breaks ties of earlier ones.
+  final List<({String column, bool ascending, bool nullsFirst})> _orders;
+
+  FakeListTransformBuilder({
+    required this.data,
+    List<({String column, bool ascending, bool nullsFirst})> orders = const [],
+  }) : _orders = orders;
 
   @override
   Future<R> then<R>(FutureOr<R> Function(T) onValue, {Function? onError}) {
@@ -414,11 +423,36 @@ class FakeListTransformBuilder<T> implements PostgrestTransformBuilder<T> {
   @override
   PostgrestTransformBuilder<T> order(
     String column, {
-    bool ascending = true,
+    // Like postgrest-dart: descending unless the caller says otherwise.
+    bool ascending = false,
     bool nullsFirst = false,
     dynamic referencedTable,
   }) {
-    return this;
+    final rows = data;
+    if (rows is! List<Map<String, dynamic>>) return this;
+    final orders = [
+      ..._orders,
+      (column: column, ascending: ascending, nullsFirst: nullsFirst),
+    ];
+    final sorted = rows.indexed.toList()
+      ..sort((a, b) {
+        for (final o in orders) {
+          final x = a.$2[o.column];
+          final y = b.$2[o.column];
+          if (x == null && y == null) continue;
+          if (x == null) return o.nullsFirst ? -1 : 1;
+          if (y == null) return o.nullsFirst ? 1 : -1;
+          final c = x is bool
+              ? (x ? 1 : 0).compareTo(y == true ? 1 : 0)
+              : Comparable.compare(x as Comparable, y as Comparable);
+          if (c != 0) return o.ascending ? c : -c;
+        }
+        return a.$1.compareTo(b.$1);
+      });
+    return FakeListTransformBuilder<T>(
+      data: [for (final (_, row) in sorted) row] as T,
+      orders: orders,
+    );
   }
 
   @override

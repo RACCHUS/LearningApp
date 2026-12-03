@@ -114,7 +114,7 @@ class EducatorService {
           .select()
           .eq('educator_id', educatorId)
           .eq('status', 'active')
-          .order('created_at');
+          .order('created_at', ascending: true);
 
       return (res as List)
           .map((row) => EducatorSubject.fromJson(row as Map<String, dynamic>))

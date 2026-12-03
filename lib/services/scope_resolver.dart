@@ -3,6 +3,7 @@ import 'package:hive/hive.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/learning_context.dart';
 import '../models/scope.dart';
+import '../utils/outline_order.dart';
 import '../utils/uuid_validator.dart';
 
 /// Resolves the bounded learning scope and deterministic activity sequence
@@ -149,9 +150,13 @@ class ScopeResolver {
           .from('curriculum_nodes')
           .select('*')
           .eq('target_version_id', versionId)
-          .order('sort_order');
+          .order('sort_order', ascending: true)
+          .order('created_at', ascending: true)
+          .order('id', ascending: true);
 
-      final nodesList = (nodesRes as List).cast<Map<String, dynamic>>();
+      final nodesList = _nodesInOutlineOrder(
+        (nodesRes as List).cast<Map<String, dynamic>>(),
+      );
       final snapshotNodes = nodesList
           .map(
             (n) => SnapshotNode(
@@ -291,9 +296,13 @@ class ScopeResolver {
         .from('curriculum_nodes')
         .select('*')
         .eq('target_version_id', versionId)
-        .order('sort_order');
+        .order('sort_order', ascending: true)
+        .order('created_at', ascending: true)
+        .order('id', ascending: true);
 
-    final nodesList = (nodesRes as List).cast<Map<String, dynamic>>();
+    final nodesList = _nodesInOutlineOrder(
+      (nodesRes as List).cast<Map<String, dynamic>>(),
+    );
     final nodeIds = nodesList.map((n) => n['id'] as String).toSet();
 
     // Cache snapshot for instant offline outline
@@ -494,7 +503,7 @@ class ScopeResolver {
           .select('lesson_id, lessons(id, title)')
           .eq('concept_id', context.rootId)
           .eq('role', 'primary')
-          .order('sort_order');
+          .order('sort_order', ascending: true);
 
       for (final m in (mappedRes as List)) {
         final lesson = m['lessons'] as Map<String, dynamic>?;
@@ -566,7 +575,7 @@ class ScopeResolver {
         .from('course_lessons')
         .select('order_index, lessons(id, title)')
         .eq('course_id', context.rootId)
-        .order('order_index');
+        .order('order_index', ascending: true);
 
     final orderedActivities = <ScopedLearningActivity>[];
     final lessonIds = <String>[];
@@ -605,7 +614,7 @@ class ScopeResolver {
         .from('course_lessons')
         .select('order_index, lessons(id, title)')
         .eq('module_id', context.rootId)
-        .order('order_index');
+        .order('order_index', ascending: true);
 
     final orderedActivities = <ScopedLearningActivity>[];
     final lessonIds = <String>[];
@@ -971,7 +980,7 @@ class ScopeResolver {
           .from('user_curriculum_resources')
           .select('curriculum_node_id, sort_order, lessons(id, title)')
           .inFilter('curriculum_node_id', activeNodeIds.toList())
-          .order('sort_order');
+          .order('sort_order', ascending: true);
     } on PostgrestException catch (e) {
       debugPrint('Personal lessons unavailable for this scope: ${e.message}');
     }
@@ -1101,40 +1110,20 @@ class ScopeResolver {
   /// (objective 1.1 and 3.1 both have 1), so sorting lessons by it alone
   /// interleaved domains and started CLEP College Algebra at 3.1.
   @visibleForTesting
-  static Map<String, int> outlineOrder(List<Map<String, dynamic>> nodesList) {
-    int sortOf(Map<String, dynamic> n) =>
-        (n['sort_order'] as num?)?.toInt() ?? 0;
-    final ids = {for (final n in nodesList) n['id'] as String};
-    final children = <String?, List<Map<String, dynamic>>>{};
-    for (final n in nodesList) {
-      final parent = n['parent_id'] as String?;
-      children
-          .putIfAbsent(ids.contains(parent) ? parent : null, () => [])
-          .add(n);
-    }
-    for (final list in children.values) {
-      list.sort((a, b) {
-        final c = sortOf(a).compareTo(sortOf(b));
-        return c != 0 ? c : (a['id'] as String).compareTo(b['id'] as String);
-      });
-    }
-    final order = <String, int>{};
-    void visit(String? parent) {
-      for (final n in children[parent] ?? const <Map<String, dynamic>>[]) {
-        final id = n['id'] as String;
-        if (order.containsKey(id)) continue;
-        order[id] = order.length;
-        visit(id);
-      }
-    }
+  static Map<String, int> outlineOrder(List<Map<String, dynamic>> nodesList) =>
+      {
+        for (final (i, n) in _nodesInOutlineOrder(nodesList).indexed)
+          n['id'] as String: i,
+      };
 
-    visit(null);
-    // Nodes in a cycle (never reached from a root) keep a stable place last.
-    for (final n in nodesList) {
-      order.putIfAbsent(n['id'] as String, () => order.length);
-    }
-    return order;
-  }
+  static List<Map<String, dynamic>> _nodesInOutlineOrder(
+    List<Map<String, dynamic>> nodes,
+  ) => inOutlineOrder(
+    nodes,
+    id: (n) => n['id'] as String,
+    parentId: (n) => n['parent_id'] as String?,
+    sortOrder: (n) => (n['sort_order'] as num?)?.toInt() ?? 0,
+  );
 
   void _collectDescendantNodeIds(
     String parentId,

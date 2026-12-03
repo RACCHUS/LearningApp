@@ -174,7 +174,7 @@ class CheckDisputeService {
           'content_id, content_version, item_id, reason, note, created_at',
         )
         .eq('status', 'open')
-        .order('created_at')
+        .order('created_at', ascending: true)
         .limit(500);
     return groupOpen(rows);
   }

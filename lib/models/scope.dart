@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:hive/hive.dart';
 import 'package:learning_pwa/core/hive_type_ids.dart';
 import 'learning_strategy.dart';
+import '../utils/outline_order.dart';
 
 enum ScopeRole {
   core,
@@ -272,10 +273,15 @@ class ContextCurriculumSnapshot {
       ContextCurriculumSnapshot(
         contextId: json['context_id'] as String,
         targetVersionId: json['target_version_id'] as String,
-        nodes: (json['nodes'] as List?)
-                ?.map((e) => SnapshotNode.fromJson(e as Map<String, dynamic>))
-                .toList() ??
-            const [],
+        // Sorted here too: devices stored outlines last to first until
+        // 2026-12-03.
+        nodes: inOutlineOrder(
+          (json['nodes'] as List? ?? const [])
+              .map((e) => SnapshotNode.fromJson(e as Map<String, dynamic>)),
+          id: (n) => n.id,
+          parentId: (n) => n.parentId,
+          sortOrder: (n) => n.sortOrder,
+        ),
         activeFocusId: json['active_focus_id'] as String?,
         snapshotAt: json['snapshot_at'] != null
             ? DateTime.parse(json['snapshot_at'] as String)

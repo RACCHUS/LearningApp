@@ -397,7 +397,7 @@ class SavedStudySetService {
             .from('study_set_flashcards')
             .select('flashcards(id, front, back, user_id)')
             .eq('study_set_id', studySet.id)
-            .order('sort_order');
+            .order('sort_order', ascending: true);
         for (final row in (fcRes as List)) {
           final fc = row['flashcards'] as Map<String, dynamic>?;
           if (fc != null) {

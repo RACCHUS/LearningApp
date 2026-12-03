@@ -487,7 +487,7 @@ class TaxonomyCrosswalkService {
             .eq('is_active', true)
             .inFilter('level', ['detailed_occupation', 'onet_extension'])
             .ilike('title', '%$q%')
-            .order('title')
+            .order('title', ascending: true)
             .limit(8);
         return (rows as List).map((row) {
           final m = row as Map<String, dynamic>;
@@ -510,7 +510,7 @@ class TaxonomyCrosswalkService {
           .eq('version', '2020')
           .eq('level_code', 'program')
           .ilike('title', '%$q%')
-          .order('title')
+          .order('title', ascending: true)
           .limit(8);
       return (rows as List).map((row) {
         final m = row as Map<String, dynamic>;

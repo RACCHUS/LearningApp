@@ -200,7 +200,7 @@ class ContentLoadingService {
             .from('terms')
             .select('*')
             .eq('lesson_id', lessonId)
-            .order('created_at');
+            .order('created_at', ascending: true);
 
         for (final t in termsRaw) {
           if (t is Map<String, dynamic>) {
@@ -227,7 +227,7 @@ class ContentLoadingService {
           .from('questions')
           .select('*')
           .eq('lesson_id', lessonId)
-          .order('created_at');
+          .order('created_at', ascending: true);
 
       for (final q in questionsRaw) {
         if (q is Map<String, dynamic>) {
@@ -267,7 +267,7 @@ class ContentLoadingService {
             .from('concepts')
             .select('*')
             .eq('lesson_id', lessonId)
-            .order('created_at');
+            .order('created_at', ascending: true);
 
         for (final c in conceptsRaw) {
           if (c is Map<String, dynamic>) {

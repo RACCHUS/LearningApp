@@ -58,8 +58,9 @@ void main() {
         
         expect(lessons, isA<List>());
         expect(lessons.length, 2);
-        expect(lessons[0].title, 'Test Lesson 1');
-        expect(lessons[1].title, 'Test Lesson 2');
+        // Newest first.
+        expect(lessons[0].title, 'Test Lesson 2');
+        expect(lessons[1].title, 'Test Lesson 1');
       });
       
       test('returns empty list when no lessons exist', () async {

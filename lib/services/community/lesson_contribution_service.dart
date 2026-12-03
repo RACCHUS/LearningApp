@@ -290,7 +290,7 @@ class LessonContributionService {
           'status, review_note, created_at',
         )
         .eq('status', 'open')
-        .order('created_at')
+        .order('created_at', ascending: true)
         .limit(50);
     return [
       for (final r in rows)

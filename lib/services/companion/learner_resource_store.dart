@@ -61,7 +61,7 @@ class SupabaseLearnerResourceStore implements LearnerResourceStore {
           'learner_resource_sections(position,title,objective_keys,map_source,est_minutes,start_seconds,studied_at)',
         )
         .eq('target_id', targetId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [
       for (final r in rows as List) LearnerResource.fromJson(Map<String, dynamic>.from(r as Map)),
     ];
@@ -72,7 +72,7 @@ class SupabaseLearnerResourceStore implements LearnerResourceStore {
     final rows = await _client
         .from('learner_external_resources')
         .select('id,target_id,title,kind,url,access,catalog_resource_id')
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [
       for (final r in rows as List) LearnerResource.fromJson(Map<String, dynamic>.from(r as Map)),
     ];

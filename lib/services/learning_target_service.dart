@@ -5,6 +5,7 @@ import '../models/knowledge_concept.dart';
 import '../models/learning_target.dart';
 import '../models/catalog_cluster.dart';
 import '../models/canonical_field.dart';
+import '../utils/outline_order.dart';
 import '../utils/uuid_validator.dart';
 
 class LearningTargetService {
@@ -211,16 +212,23 @@ class LearningTargetService {
     }
   }
 
-  /// Get all curriculum nodes for a target version
+  /// Get all curriculum nodes for a target version, in outline order
   Future<List<CurriculumNode>> getCurriculumNodes(String targetVersionId) async {
     try {
       final res = await _supabase
           .from('curriculum_nodes')
           .select('*')
           .eq('target_version_id', targetVersionId)
-          .order('sort_order');
+          .order('sort_order', ascending: true)
+          .order('created_at', ascending: true)
+          .order('id', ascending: true);
 
-      return (res as List).map((json) => CurriculumNode.fromJson(json)).toList();
+      return inOutlineOrder(
+        (res as List).map((json) => CurriculumNode.fromJson(json)),
+        id: (n) => n.id,
+        parentId: (n) => n.parentId,
+        sortOrder: (n) => n.sortOrder,
+      );
     } catch (e) {
       debugPrint('❌ Error fetching curriculum nodes for $targetVersionId: $e');
       return [];
@@ -234,7 +242,7 @@ class LearningTargetService {
           .from('curriculum_node_lessons')
           .select('*, lessons(title)')
           .eq('curriculum_node_id', curriculumNodeId)
-          .order('sort_order');
+          .order('sort_order', ascending: true);
 
       return (res as List).map((json) => CurriculumNodeLesson.fromJson(json)).toList();
     } catch (e) {
@@ -282,7 +290,7 @@ class LearningTargetService {
           .from('lesson_concepts')
           .select('role, weight, sort_order, lessons(id, title, description, category)')
           .eq('concept_id', conceptId)
-          .order('sort_order');
+          .order('sort_order', ascending: true);
 
       return (res as List).cast<Map<String, dynamic>>();
     } catch (e) {
@@ -298,7 +306,7 @@ class LearningTargetService {
       if (query != null && query.trim().isNotEmpty) {
         q = q.ilike('name', '%${query.trim()}%');
       }
-      final res = await q.order('name').limit(limit);
+      final res = await q.order('name', ascending: true).limit(limit);
       return (res as List).map((json) => KnowledgeConcept.fromJson(json)).toList();
     } catch (e) {
       debugPrint('❌ Error searching concepts: $e');
@@ -385,18 +393,30 @@ class LearningTargetService {
     }
   }
 
-  /// Add a curriculum node to a target version
+  /// Add a curriculum node to a target version, after the ones already there
+  /// unless [sortOrder] says where
   Future<CurriculumNode?> addCurriculumNode({
     required String targetVersionId,
     required String title,
     String? description,
     String? code,
     String nodeType = 'domain',
-    int sortOrder = 0,
+    int? sortOrder,
     String? parentId,
     double weight = 1.0,
   }) async {
     try {
+      if (sortOrder == null) {
+        final last = await _supabase
+            .from('curriculum_nodes')
+            .select('sort_order')
+            .eq('target_version_id', targetVersionId)
+            .order('sort_order', ascending: false)
+            .limit(1);
+        sortOrder = (last as List).isEmpty
+            ? 0
+            : ((last.first['sort_order'] as num?)?.toInt() ?? 0) + 1;
+      }
       final res = await _supabase
           .from('curriculum_nodes')
           .insert({
@@ -539,7 +559,7 @@ class LearningTargetService {
           .from('catalog_clusters')
           .select('*')
           .eq('is_active', true)
-          .order('sort_order');
+          .order('sort_order', ascending: true);
       return (res as List).map((json) => CatalogCluster.fromJson(json)).toList();
     } catch (e) {
       debugPrint('❌ Error fetching catalog clusters: $e');
@@ -554,7 +574,7 @@ class LearningTargetService {
           .from('catalog_cluster_fields')
           .select('fields(*)')
           .eq('cluster_id', clusterId)
-          .order('sort_order');
+          .order('sort_order', ascending: true);
       final list = <CanonicalField>[];
       for (final row in (res as List)) {
         final f = row['fields'] as Map<String, dynamic>?;
@@ -576,7 +596,7 @@ class LearningTargetService {
       if (parentId != null) {
         query = query.eq('parent_id', parentId);
       }
-      final res = await query.order('sort_order').limit(limit);
+      final res = await query.order('sort_order', ascending: true).limit(limit);
       return (res as List).map((json) => CanonicalField.fromJson(json)).toList();
     } catch (e) {
       debugPrint('❌ Error fetching fields: $e');
@@ -599,7 +619,7 @@ class LearningTargetService {
           .select('*')
           .inFilter('field_id', fieldIds)
           .eq('status', 'published')
-          .order('title');
+          .order('title', ascending: true);
       for (final json in (res as List)) {
         final t = LearningTarget.fromJson(json);
         targetsMap[t.id] = t;

@@ -243,7 +243,7 @@ class WantedBoardService {
         .from('content_wanted_needs')
         .select('id, title, details, subject_tag, status')
         .eq('status', status)
-        .order('created_at')
+        .order('created_at', ascending: true)
         .limit(200);
     return [for (final r in rows) WantedNeed.fromJson(r)];
   });
