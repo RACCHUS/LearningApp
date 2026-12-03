@@ -51,6 +51,10 @@ import 'package:learning_pwa/screens/assessment/assessment_screen.dart';
 import 'package:learning_pwa/screens/assessment/diagnostic_assessment_screen.dart';
 import 'package:learning_pwa/screens/settings/reset_center_screen.dart'
     deferred as reset_center;
+import 'package:learning_pwa/screens/settings/connect_assistant_screen.dart'
+    deferred as connect_assistant;
+import 'package:learning_pwa/screens/settings/connected_assistants_screen.dart'
+    deferred as connected_assistants;
 import 'package:learning_pwa/screens/settings/delete_account_screen.dart'
     deferred as delete_account;
 import 'package:learning_pwa/screens/settings/product_analytics_privacy_screen.dart'
@@ -583,6 +587,26 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => DeferredLoaderWidget(
           loader: delete_account.loadLibrary,
           builder: () => delete_account.DeleteAccountScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/settings/connected-assistants',
+        name: 'connected-assistants',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: connected_assistants.loadLibrary,
+          builder: () => connected_assistants.ConnectedAssistantsScreen(),
+        ),
+      ),
+      // Opened by web/connect-assistant.html when someone connects an outside
+      // assistant (MKT-205).
+      GoRoute(
+        path: '/connect-assistant',
+        name: 'connect-assistant',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: connect_assistant.loadLibrary,
+          builder: () => connect_assistant.ConnectAssistantScreen(
+            requestId: state.uri.queryParameters['authorization_id'],
+          ),
         ),
       ),
       GoRoute(
