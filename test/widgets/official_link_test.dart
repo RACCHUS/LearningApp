@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,6 +31,16 @@ class _RecordingTelemetry implements ProductTelemetry {
   Future<void> track(ProductEventKind kind,
       [Map<String, String> dimensions = const {}]) async {
     events.add((kind, dimensions));
+  }
+
+  final shown = <String>[];
+
+  @override
+  Future<void> officialLinkShown({
+    required String catalogId,
+    required String kind,
+  }) async {
+    shown.add('$kind $catalogId');
   }
 
   @override
@@ -100,6 +112,8 @@ void main() {
         'resource_id': 'state:license-1',
         'provider_category': 'regulator',
       });
+      // An opened link was always shown, however quickly it was opened.
+      expect(telemetry.shown, ['regulator state:license-1']);
       expect(copied, isEmpty);
     });
 
@@ -109,6 +123,115 @@ void main() {
       expect(telemetry.events, isEmpty);
       expect(copied, ['https://example.org/board?licence=1']);
       expect(find.text('Copied instead'), findsOneWidget);
+    });
+  });
+
+  group('OfficialLinkShown', () {
+    Widget link(String id) => OfficialLinkShown(
+          key: ValueKey(id),
+          kind: OfficialLinkKind.issuer,
+          catalogId: id,
+          child: SizedBox(height: 100, child: Text(id)),
+        );
+    Widget app(Widget home) => ProviderScope(
+          overrides: [productTelemetryProvider.overrideWithValue(telemetry)],
+          child: MaterialApp(home: Scaffold(body: home)),
+        );
+    const second = Duration(seconds: 1);
+
+    testWidgets('records a link after a second on the screen, once',
+        (tester) async {
+      await tester.pumpWidget(app(link('a')));
+      await tester.pump(second);
+      expect(telemetry.shown, isEmpty);
+      await tester.pump(second);
+      expect(telemetry.shown, ['issuer a']);
+      await tester.pump(second * 5);
+      expect(telemetry.shown, ['issuer a']);
+    });
+
+    testWidgets('a link below the fold counts once it is scrolled to',
+        (tester) async {
+      final scroll = ScrollController();
+      addTearDown(scroll.dispose);
+      await tester.pumpWidget(app(Align(
+        alignment: Alignment.topCenter,
+        child: SizedBox(
+          height: 240,
+          // Builds everything at once, as the catalog list does.
+          child: SingleChildScrollView(
+            controller: scroll,
+            child: Column(children: [for (var i = 0; i < 6; i++) link('$i')]),
+          ),
+        ),
+      )));
+      await tester.pump(second);
+      await tester.pump(second);
+      // Less than half of the third link is inside the box.
+      expect(telemetry.shown, ['issuer 0', 'issuer 1']);
+      scroll.jumpTo(300);
+      await tester.pump();
+      await tester.pump(second);
+      await tester.pump(second);
+      expect(telemetry.shown.skip(2), ['issuer 3', 'issuer 4']);
+    });
+
+    testWidgets('a link scrolled past is not counted', (tester) async {
+      final scroll = ScrollController();
+      addTearDown(scroll.dispose);
+      await tester.pumpWidget(app(ListView(
+        controller: scroll,
+        children: [link('a'), const SizedBox(height: 3000)],
+      )));
+      await tester.pump(second);
+      scroll.jumpTo(90);
+      await tester.pump();
+      await tester.pump(second * 3);
+      expect(telemetry.shown, isEmpty);
+    });
+
+    testWidgets('a hidden tab or a page underneath is not shown',
+        (tester) async {
+      Widget page(bool onstage) => app(Offstage(
+            offstage: !onstage,
+            child: TickerMode(enabled: onstage, child: link('a')),
+          ));
+      await tester.pumpWidget(page(false));
+      await tester.pump(second * 3);
+      expect(telemetry.shown, isEmpty);
+      await tester.pumpWidget(page(true));
+      unawaited(showDialog<void>(
+        context: tester.element(find.text('a')),
+        builder: (_) => const Text('on top'),
+      ));
+      await tester.pumpAndSettle();
+      await tester.pump(second * 3);
+      expect(telemetry.shown, isEmpty);
+      Navigator.of(tester.element(find.text('on top'))).pop();
+      await tester.pumpAndSettle();
+      await tester.pump(second);
+      await tester.pump(second);
+      expect(telemetry.shown, ['issuer a']);
+    });
+
+    testWidgets('nothing is counted while the app is in the background',
+        (tester) async {
+      final binding = tester.binding;
+      addTearDown(() =>
+          binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed));
+      await tester.pumpWidget(app(link('a')));
+      binding
+        ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+        ..handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pump(second * 3);
+      expect(telemetry.shown, isEmpty);
+    });
+
+    testWidgets('works without a ProviderScope', (tester) async {
+      await tester.pumpWidget(MaterialApp(home: link('a')));
+      await tester.pump(second);
+      await tester.pump(second);
+      expect(find.text('a'), findsOneWidget);
     });
   });
 

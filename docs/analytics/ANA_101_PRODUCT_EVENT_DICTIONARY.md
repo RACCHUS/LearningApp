@@ -1,4 +1,4 @@
-# Product event dictionary (ANA-101, ANA-106)
+# Product event dictionary (ANA-101, ANA-106, ANA-201)
 
 **Status:** Live code. Nothing is collected today, because no account has been made eligible ([ANA-007](ANA_007_ELIGIBILITY_AND_ERASURE.md)). This page is the contract for every optional product event in [the analytics plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md).
 
@@ -23,13 +23,14 @@ Every value comes from the fixed list shown, except the resource ids. The server
 | `lesson_engaged` | `resource_id`; `mode`: `open` | A lesson opens |
 | `resource_opened` | `resource_id`; `resource_type`: `objective`; `source_tier`: `companion_gap` | A lesson is opened from a gap on a goal |
 | `resource_search_submitted` | `source_type`: `library`, `library_goal`; `result_band`: `none`, `few` (1 to 5), `many` (6 or more) | A Library search has loaded and stayed unchanged for a second. `library_goal` means it was limited to the active goal |
+| `external_resource_shown` | `resource_id`; `provider_category`: `issuer`, `regulator`, `preparation`, `exam_reference` | An official link from our reviewed catalog was on the screen for a second. Once per link per app run |
 | `external_resource_clicked` | `resource_id`; `provider_category`: `issuer`, `regulator`, `preparation`, `exam_reference` | An official link from our reviewed catalog opened |
 | `feature_error_observed` | `error_category`: `offline`, `timeout`, `denied`, `not_found`, `server`, `unknown`; `feature`: `library_search`, `library_catalog`, `goal`, `lesson`, `progress` | Something did not load. Once per pair per app run |
 
 Details that matter when reading the numbers:
 
 - **Searches.** The words are compared in memory and never sent. A search is skipped when any source was still loading or failed, because an incomplete count would read as "found nothing". Searches on other screens are not counted.
-- **Official links.** `resource_id` is `<source_namespace>:<source_key>` in `catalog_verified_destinations`, or the id of the exam reference revision. The server checks that the row exists. Links people add, outside-study resources and videos do not go through `openOfficialLink`, so they are never recorded. A click is not evidence of learning.
+- **Official links.** `resource_id` is `<source_namespace>:<source_key>` in `catalog_verified_destinations`, or the id of the exam reference revision. The server checks that the row exists. Links people add, outside-study resources and videos do not go through `openOfficialLink`, so they are never recorded. A click is not evidence of learning. What counts as shown, and the figures made from both events: [ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md).
 - **Failures.** The category comes from the error's type and status code. Its message is never read.
 
 ## Not sent, because the server already knows
@@ -52,6 +53,7 @@ To change the notice, get the owner's approval for the words, then in one PR cha
 |---|---|
 | `basic-2026-11-26` | Outside-study counts |
 | `basic-2026-12-02` | "We also record whether a search found anything, which official links you open, the type of goal you choose and when something fails. We never record the words you search for." |
+| `basic-2026-12-03` | "We also record whether a search found anything, which official links we show you and which you open, the type of goal you choose and when something fails. In groups of five or more people, we count how many come back to study after opening a link. We never record the words you search for." |
 
 ## Adding an event or value
 
@@ -66,4 +68,4 @@ To change the notice, get the owner's approval for the words, then in one PR cha
 
 ## Tests
 
-`test/services/product_event_contract_test.dart`, `library_search_observer_test.dart`, `feature_failures_test.dart`, `product_telemetry_test.dart`, `test/widgets/official_link_test.dart` and `supabase/tests/ana_106_high_value_events_test.sql`.
+`test/services/product_event_contract_test.dart`, `library_search_observer_test.dart`, `feature_failures_test.dart`, `product_telemetry_test.dart`, `test/widgets/official_link_test.dart`, `supabase/tests/ana_106_high_value_events_test.sql` and `ana_201_official_link_journey_test.sql`.

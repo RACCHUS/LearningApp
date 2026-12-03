@@ -3,10 +3,10 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(41);
+SELECT plan(46);
 
 SELECT is((SELECT approved_policy_version FROM analytics.product_release_gate WHERE id = 1),
-  'basic-2026-12-02', 'The approved notice is the one the app shows');
+  'basic-2026-12-03', 'The approved notice is the one the app shows');
 
 INSERT INTO auth.users (id, email, is_anonymous, raw_app_meta_data) VALUES
   ('a1060000-0000-4000-8000-000000000001', 'ana106@example.invalid', false,
@@ -82,15 +82,15 @@ SELECT ok(NOT has_function_privilege('authenticated',
   'The value list is internal');
 SELECT throws_ok($$ SELECT public.set_product_analytics_consent(true) $$, '42501', NULL,
   'An app that names no notice cannot opt anyone in');
-SELECT throws_ok($$ SELECT public.set_product_analytics_consent(true, 'basic-2026-11-26') $$,
+SELECT throws_ok($$ SELECT public.set_product_analytics_consent(true, 'basic-2026-12-02') $$,
   '42501', NULL, 'An app that shows the earlier notice cannot opt anyone in');
 SELECT is((SELECT count(*)::integer FROM analytics.product_consents
             WHERE user_id = 'a1060000-0000-4000-8000-000000000001'), 0,
   'A refused opt-in stores nothing');
-SELECT is(public.set_product_analytics_consent(true, 'basic-2026-12-02') ->> 'consented', 'true',
+SELECT is(public.set_product_analytics_consent(true, 'basic-2026-12-03') ->> 'consented', 'true',
   'The approved notice can be agreed to');
 SELECT is((SELECT policy_version FROM analytics.product_consents
-            WHERE user_id = 'a1060000-0000-4000-8000-000000000001'), 'basic-2026-12-02',
+            WHERE user_id = 'a1060000-0000-4000-8000-000000000001'), 'basic-2026-12-03',
   'The consent records which notice was agreed to');
 
 -- What the app sends is accepted ---------------------------------------------
@@ -103,6 +103,10 @@ FROM (VALUES
    '{"resource_id":"a1060000-0000-4000-8000-0000000000a1","resource_type":"objective","source_tier":"companion_gap"}'),
   ('resource_search_submitted', '{"source_type":"library","result_band":"none"}'),
   ('resource_search_submitted', '{"source_type":"library_goal","result_band":"many"}'),
+  ('external_resource_shown',
+   '{"resource_id":"ana106_fixture:license-1","provider_category":"issuer"}'),
+  ('external_resource_shown',
+   '{"resource_id":"a1060000-0000-4000-8000-0000000000a4","provider_category":"exam_reference"}'),
   ('external_resource_clicked',
    '{"resource_id":"ana106_fixture:license-1","provider_category":"issuer"}'),
   ('external_resource_clicked',
@@ -122,6 +126,13 @@ FROM (VALUES
    'the old search category'),
   ('resource_search_submitted', '{"source_type":"library"}', 'a search without a result'),
   ('resource_search_submitted', '{}', 'an empty search'),
+  ('external_resource_shown',
+   '{"resource_id":"my-own-link","provider_category":"issuer"}', 'showing a link that is not in the catalog'),
+  ('external_resource_shown',
+   '{"resource_id":"ana106_fixture:license-1"}', 'showing a link without its kind'),
+  ('external_resource_shown',
+   '{"resource_id":"ana106_fixture:license-1","provider_category":"video"}',
+   'showing a kind of link that is not listed'),
   ('external_resource_clicked',
    '{"resource_id":"my-own-link","provider_category":"issuer"}', 'a link that is not in the catalog'),
   ('external_resource_clicked',
@@ -150,7 +161,7 @@ FROM (VALUES
 ) AS e(name, props, why);
 
 SELECT is((SELECT count(*)::integer FROM analytics.product_events
-            WHERE user_id = 'a1060000-0000-4000-8000-000000000001'), 9,
+            WHERE user_id = 'a1060000-0000-4000-8000-000000000001'), 11,
   'Only the accepted events were stored');
 SELECT is(public.set_product_analytics_consent(false) ->> 'consented', 'false',
   'Opting out names no notice and works');

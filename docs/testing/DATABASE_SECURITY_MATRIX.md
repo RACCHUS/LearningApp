@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 139 test files, 3141 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 140 test files, 3177 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -27,7 +27,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Catalog, taxonomy & versioning | 16 | 331 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 59 | 1279 | 17 | 34 | 350 | 98 | 7 |
+| Other | 60 | 1315 | 17 | 34 | 352 | 100 | 7 |
 
 ## Files with no security signal
 
@@ -140,9 +140,10 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `ana_010_security_advisor_hardening_test.sql` | Other | 24 | anon, authenticated | 3 | 6 | 4 | 0 |
 | `ana_010_signed_in_definer_audit_test.sql` | Other | 28 | authenticated | 3 | 14 | 1 | 0 |
 | `ana_011_progress_reset_test.sql` | Other | 40 | authenticated | 4 | 12 | 7 | 0 |
-| `ana_106_high_value_events_test.sql` | Other | 41 | — | 1 | 5 | 3 | 0 |
+| `ana_106_high_value_events_test.sql` | Other | 46 | — | 1 | 5 | 3 | 0 |
 | `ana_107_product_daily_rollup_test.sql` | Other | 24 | authenticated | 4 | 6 | 3 | 0 |
 | `ana_108_admin_surfaces_test.sql` | Other | 67 | authenticated | 2 | 5 | 2 | 0 |
+| `ana_201_official_link_journey_test.sql` | Other | 31 | authenticated | 1 | 2 | 2 | 0 |
 | `ana_204_gap_report_test.sql` | Other | 42 | authenticated | 2 | 6 | 3 | 0 |
 | `analytics_retention_schedule_test.sql` | Other | 13 | authenticated | 2 | 3 | 3 | 0 |
 | `champion_challenger_test.sql` | Other | 18 | authenticated | 4 | 11 | 1 | 0 |

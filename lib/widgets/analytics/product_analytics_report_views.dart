@@ -12,11 +12,16 @@ String analyticsTime(DateTime t) {
 }
 
 /// `12 searches by 7 people`, or why there is no number.
-String analyticsCount(AnalyticsCount c, String one, String many) {
+String analyticsCount(
+  AnalyticsCount c,
+  String one,
+  String many, {
+  String by = 'by',
+}) {
   if (c.isWithheld) return 'Withheld (fewer than 5 people)';
   if (!c.isMeasured) return 'Not measured';
   if (c.count == 0) return 'None';
-  return '${c.count} ${c.count == 1 ? one : many} by ${c.people} people';
+  return '${c.count} ${c.count == 1 ? one : many} $by ${c.people} people';
 }
 
 class AnalyticsSection extends StatelessWidget {
@@ -101,17 +106,18 @@ List<Widget> _breakdown(
   String label,
   String one,
   String many,
-  Map<String, String> names,
-) {
+  Map<String, String> names, {
+  String by = 'by',
+}) {
   final total = b.total;
   return [
-    AnalyticsFigure(label, analyticsCount(total, one, many)),
+    AnalyticsFigure(label, analyticsCount(total, one, many, by: by)),
     if (total.isMeasured && total.count! > 0)
       if (b.parts case final parts?)
         for (final p in parts)
           AnalyticsFigure(
             names[p.key] ?? p.key,
-            analyticsCount(p.count, one, many),
+            analyticsCount(p.count, one, many, by: by),
             indent: true,
           )
       else
@@ -195,6 +201,24 @@ class _ScreenLink extends StatelessWidget {
   );
 }
 
+const _linkKinds = {
+  'issuer': 'Issuer or board',
+  'regulator': 'Regulator',
+  'preparation': 'Official preparation',
+  'exam_reference': 'Exam references',
+};
+
+/// `16 listings, checked 2026-10-01 to 2026-11-02`.
+String _linkSource(OfficialLinkSource s) {
+  if (s.listings == 0) return 'None';
+  String day(DateTime? t) => analyticsTime(t!).substring(0, 10);
+  final oldest = day(s.oldestCheck);
+  final newest = day(s.newestCheck);
+  final when = oldest == newest ? oldest : '$oldest to $newest';
+  return '${s.listings} ${s.listings == 1 ? 'listing' : 'listings'}, '
+      'checked $when';
+}
+
 class UsageReportView extends StatelessWidget {
   const UsageReportView(this.report, {super.key});
 
@@ -257,20 +281,93 @@ class UsageReportView extends StatelessWidget {
                 'Lessons for a gap in outside study',
                 analyticsCount(r.gapLessonsOpened!, 'time', 'times'),
               ),
-              ..._breakdown(r.officialLinks!, 'Official links', 'time', 'times', const {
-                'issuer': 'Issuer or board',
-                'regulator': 'Regulator',
-                'preparation': 'Official preparation',
-                'exam_reference': 'Exam references',
-              }),
+              ..._breakdown(
+                r.officialLinks!,
+                'Official links',
+                'time',
+                'times',
+                _linkKinds,
+              ),
             ],
           ),
+          AnalyticsSection(
+            title: 'Official links: shown and opened',
+            about: 'Seen by LearningApp. A link counts once for each person, '
+                'when it was on the screen for at least a second.',
+            children: [
+              ..._breakdown(
+                r.linkJourney!.shown,
+                'Links shown',
+                'link',
+                'links',
+                _linkKinds,
+                by: 'to',
+              ),
+              ..._breakdown(
+                r.linkJourney!.opened,
+                'Of those, opened',
+                'link',
+                'links',
+                _linkKinds,
+              ),
+              AnalyticsFigure(
+                'Share of shown links opened',
+                _shareText(r.linkJourney!.openedShare, 'Needs 20 people'),
+              ),
+            ],
+          ),
+          _afterLinks(r.linkJourney!.later),
         ],
+        AnalyticsSection(
+          title: 'Where official links come from',
+          about: 'Our own catalog today, not about people. Checked means we '
+              'looked at the page on that day.',
+          children: [
+            for (final s in r.linkSources)
+              AnalyticsFigure(_linkKinds[s.kind] ?? s.kind, _linkSource(s)),
+          ],
+        ),
         _NotMeasured(r.notMeasured),
       ],
     );
   }
 }
+
+Widget _afterLinks(AfterOfficialLinks? later) => AnalyticsSection(
+  title: 'In the 7 days after opening an official link',
+  about: later == null
+      ? null
+      : 'Links opened from ${analyticsTime(later.from)} to '
+            '${analyticsTime(later.to)}, so each has had 7 days. This does '
+            'not show what people did on the other site, or that the link '
+            'helped.',
+  children: later == null
+      ? const [Text('Not measured yet. Nothing recorded is 7 days old.')]
+      : [
+          AnalyticsFigure(
+            'Links opened',
+            analyticsCount(later.opened, 'time', 'times'),
+          ),
+          AnalyticsFigure(
+            'Came back to LearningApp',
+            analyticsCount(later.returned, 'time', 'times'),
+          ),
+          AnalyticsFigure(
+            'Opened a lesson (activity)',
+            analyticsCount(later.openedLesson, 'time', 'times'),
+            indent: true,
+          ),
+          AnalyticsFigure(
+            'Answered a question we scored',
+            analyticsCount(later.answered, 'time', 'times'),
+            indent: true,
+          ),
+          AnalyticsFigure(
+            'Share that came back',
+            _shareText(later.returnedShare, 'Needs 20 people'),
+          ),
+        ],
+);
 
 class LearningReportView extends StatelessWidget {
   const LearningReportView(this.report, {super.key});

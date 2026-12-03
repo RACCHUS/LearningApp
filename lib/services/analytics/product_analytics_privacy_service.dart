@@ -6,13 +6,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// and the Product analytics privacy screen). Change it together with that
 /// text and with `analytics.product_release_gate.approved_policy_version`.
 /// When the two differ, the app neither offers the opt-in nor records.
-const String productAnalyticsNoticeVersion = 'basic-2026-12-02';
+const String productAnalyticsNoticeVersion = 'basic-2026-12-03';
 
-/// Part of that notice, in the owner's approved words (2026-12-02).
+/// Part of that notice, in the owner's approved words (2026-12-03).
 const String searchesLinksAndFailuresNotice =
-    'We also record whether a search found anything, which official links you '
-    'open, the type of goal you choose and when something fails. We never '
-    'record the words you search for.';
+    'We also record whether a search found anything, which official links we '
+    'show you and which you open, the type of goal you choose and when '
+    'something fails. In groups of five or more people, we count how many come '
+    'back to study after opening a link. We never record the words you search '
+    'for.';
 
 /// Trusted server state, never a browser authorization claim.
 class ProductAnalyticsPrivacyStatus {

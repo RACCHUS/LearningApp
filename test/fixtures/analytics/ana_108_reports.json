@@ -227,8 +227,8 @@
    "status": "not_measured"
   },
   "retention": {
-   "last_run_at": null,
    "keep_days": 90,
+   "last_run_at": null,
    "overdue": false
   },
   "window_days": 7,
@@ -373,8 +373,8 @@
    "status": "measured"
   },
   "retention": {
-   "last_run_at": "2026-12-02T05:20:00.12345+00:00",
    "keep_days": 90,
+   "last_run_at": "2026-12-02T05:20:00.12345+00:00",
    "overdue": false
   },
   "window_days": 7,
@@ -429,8 +429,8 @@
    "status": "small_cohort_suppressed"
   },
   "retention": {
-   "last_run_at": null,
    "keep_days": 90,
+   "last_run_at": null,
    "overdue": false
   },
   "window_days": 7,
@@ -451,6 +451,32 @@
  "usage_empty": {
   "as_of": "2026-12-02T23:36:48.653482+00:00",
   "coverage": "opted_in_eligible_accounts_only",
+  "link_sources": [
+   {
+    "key": "issuer",
+    "listings": 1,
+    "newest_check": "2001-02-03T00:00:00+00:00",
+    "oldest_check": "2001-02-03T00:00:00+00:00"
+   },
+   {
+    "key": "regulator",
+    "listings": 0,
+    "newest_check": null,
+    "oldest_check": null
+   },
+   {
+    "key": "preparation",
+    "listings": 1,
+    "newest_check": "2001-02-05T00:00:00+00:00",
+    "oldest_check": "2001-02-04T00:00:00+00:00"
+   },
+   {
+    "key": "exam_reference",
+    "listings": 0,
+    "newest_check": null,
+    "oldest_check": null
+   }
+  ],
   "min_people": 5,
   "min_people_for_share": 20,
   "not_measured": [
@@ -459,12 +485,12 @@
     "reason": "They need a group of people who opted in when they signed up, followed for at least 30 days. There is none yet."
    },
    {
-    "measure": "How often a link shown is opened",
-    "reason": "The app does not record that a link was shown, only that it was opened."
-   },
-   {
     "measure": "What happens on the other site",
     "reason": "LearningApp cannot see other sites and does not try to."
+   },
+   {
+    "measure": "Whether an official link helped someone learn",
+    "reason": "Coming back or answering a question after opening a link does not show that the link caused it."
    }
   ],
   "status": "not_measured",
@@ -512,6 +538,124 @@
    "people": 5,
    "status": "measured"
   },
+  "link_journey": {
+   "later": {
+    "answered": {
+     "status": "withheld"
+    },
+    "from": "2026-11-19T05:50:00.127467+00:00",
+    "lesson": {
+     "count": 8,
+     "people": 8,
+     "status": "measured"
+    },
+    "opened": {
+     "count": 26,
+     "people": 26,
+     "status": "measured"
+    },
+    "returned": {
+     "count": 12,
+     "people": 12,
+     "status": "measured"
+    },
+    "returned_share": 0.462,
+    "to": "2026-11-26T05:50:00.127467+00:00"
+   },
+   "opened": {
+    "parts": [
+     {
+      "count": 7,
+      "key": "issuer",
+      "people": 7,
+      "status": "measured"
+     },
+     {
+      "count": 5,
+      "key": "regulator",
+      "people": 5,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "preparation",
+      "people": 0,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "exam_reference",
+      "people": 0,
+      "status": "measured"
+     }
+    ],
+    "total": {
+     "count": 12,
+     "people": 7,
+     "status": "measured"
+    }
+   },
+   "opened_share": 0.353,
+   "shown": {
+    "parts": [
+     {
+      "count": 24,
+      "key": "issuer",
+      "people": 24,
+      "status": "measured"
+     },
+     {
+      "count": 10,
+      "key": "regulator",
+      "people": 10,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "preparation",
+      "people": 0,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "exam_reference",
+      "people": 0,
+      "status": "measured"
+     }
+    ],
+    "total": {
+     "count": 34,
+     "people": 24,
+     "status": "measured"
+    }
+   }
+  },
+  "link_sources": [
+   {
+    "key": "issuer",
+    "listings": 1,
+    "newest_check": "2001-02-03T00:00:00+00:00",
+    "oldest_check": "2001-02-03T00:00:00+00:00"
+   },
+   {
+    "key": "regulator",
+    "listings": 0,
+    "newest_check": null,
+    "oldest_check": null
+   },
+   {
+    "key": "preparation",
+    "listings": 1,
+    "newest_check": "2001-02-05T00:00:00+00:00",
+    "oldest_check": "2001-02-04T00:00:00+00:00"
+   },
+   {
+    "key": "exam_reference",
+    "listings": 0,
+    "newest_check": null,
+    "oldest_check": null
+   }
+  ],
   "min_people": 5,
   "min_people_for_share": 20,
   "no_result_share": 0.185,
@@ -521,12 +665,12 @@
     "reason": "They need a group of people who opted in when they signed up, followed for at least 30 days. There is none yet."
    },
    {
-    "measure": "How often a link shown is opened",
-    "reason": "The app does not record that a link was shown, only that it was opened."
-   },
-   {
     "measure": "What happens on the other site",
     "reason": "LearningApp cannot see other sites and does not try to."
+   },
+   {
+    "measure": "Whether an official link helped someone learn",
+    "reason": "Coming back or answering a question after opening a link does not show that the link caused it."
    }
   ],
   "official_links": {
@@ -607,6 +751,50 @@
    "people": 5,
    "status": "measured"
   },
+  "link_journey": {
+   "later": null,
+   "opened": {
+    "parts": null,
+    "total": {
+     "status": "withheld"
+    }
+   },
+   "opened_share": null,
+   "shown": {
+    "parts": null,
+    "total": {
+     "count": 10,
+     "people": 7,
+     "status": "measured"
+    }
+   }
+  },
+  "link_sources": [
+   {
+    "key": "issuer",
+    "listings": 1,
+    "newest_check": "2001-02-03T00:00:00+00:00",
+    "oldest_check": "2001-02-03T00:00:00+00:00"
+   },
+   {
+    "key": "regulator",
+    "listings": 0,
+    "newest_check": null,
+    "oldest_check": null
+   },
+   {
+    "key": "preparation",
+    "listings": 1,
+    "newest_check": "2001-02-05T00:00:00+00:00",
+    "oldest_check": "2001-02-04T00:00:00+00:00"
+   },
+   {
+    "key": "exam_reference",
+    "listings": 0,
+    "newest_check": null,
+    "oldest_check": null
+   }
+  ],
   "min_people": 5,
   "min_people_for_share": 20,
   "no_result_share": null,
@@ -616,12 +804,12 @@
     "reason": "They need a group of people who opted in when they signed up, followed for at least 30 days. There is none yet."
    },
    {
-    "measure": "How often a link shown is opened",
-    "reason": "The app does not record that a link was shown, only that it was opened."
-   },
-   {
     "measure": "What happens on the other site",
     "reason": "LearningApp cannot see other sites and does not try to."
+   },
+   {
+    "measure": "Whether an official link helped someone learn",
+    "reason": "Coming back or answering a question after opening a link does not show that the link caused it."
    }
   ],
   "official_links": {
@@ -645,6 +833,32 @@
  "usage_small": {
   "as_of": "2026-12-02T23:36:48.653482+00:00",
   "coverage": "opted_in_eligible_accounts_only",
+  "link_sources": [
+   {
+    "key": "issuer",
+    "listings": 1,
+    "newest_check": "2001-02-03T00:00:00+00:00",
+    "oldest_check": "2001-02-03T00:00:00+00:00"
+   },
+   {
+    "key": "regulator",
+    "listings": 0,
+    "newest_check": null,
+    "oldest_check": null
+   },
+   {
+    "key": "preparation",
+    "listings": 1,
+    "newest_check": "2001-02-05T00:00:00+00:00",
+    "oldest_check": "2001-02-04T00:00:00+00:00"
+   },
+   {
+    "key": "exam_reference",
+    "listings": 0,
+    "newest_check": null,
+    "oldest_check": null
+   }
+  ],
   "min_people": 5,
   "min_people_for_share": 20,
   "not_measured": [
@@ -653,12 +867,12 @@
     "reason": "They need a group of people who opted in when they signed up, followed for at least 30 days. There is none yet."
    },
    {
-    "measure": "How often a link shown is opened",
-    "reason": "The app does not record that a link was shown, only that it was opened."
-   },
-   {
     "measure": "What happens on the other site",
     "reason": "LearningApp cannot see other sites and does not try to."
+   },
+   {
+    "measure": "Whether an official link helped someone learn",
+    "reason": "Coming back or answering a question after opening a link does not show that the link caused it."
    }
   ],
   "status": "small_cohort_suppressed",
