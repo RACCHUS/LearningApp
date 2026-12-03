@@ -107,6 +107,7 @@ jobs:
           deno test --allow-read test/web/share_sw_test.js
           deno check supabase/functions/send-study-reminders/index.ts
           deno test supabase/functions/managed-ai-generate/gemini_test.ts
+          deno test --allow-read supabase/functions/_shared/
           deno check supabase/functions/managed-ai-generate/index.ts
 
       # MKT-105: refused while mcp.remote is OFF, MCP 2026-07-28 and legacy

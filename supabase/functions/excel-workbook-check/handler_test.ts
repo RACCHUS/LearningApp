@@ -159,6 +159,27 @@ Deno.test('signed out: refused, no check is opened', async () => {
   assertEquals(w.calls, ['identify']);
 });
 
+Deno.test("an outside assistant's token: refused before anyone is asked", async () => {
+  const bearer = (claims: Record<string, unknown>) => `Bearer e30.${btoa(JSON.stringify(claims))}.signature`;
+  const outside = world();
+  const refused = await handle(
+    upload(minimalWorkbook(), { authorization: bearer({ session_id: SESSION, client_id: 'assistant' }) }),
+    outside.deps,
+  );
+  assertEquals(refused.status, 403);
+  assertEquals(await refused.json(), { code: 'outside_client_not_allowed' });
+  assertEquals(outside.calls, []);
+
+  // The same token without the claim is an ordinary session.
+  const ordinary = world();
+  const response = await handle(
+    upload(minimalWorkbook(), { authorization: bearer({ session_id: SESSION }) }),
+    ordinary.deps,
+  );
+  await response.body?.cancel();
+  assertEquals(ordinary.calls[0], 'identify');
+});
+
 Deno.test('a guest session: refused, no check is opened', async () => {
   const w = world({ learner: { ...LEARNER, anonymous: true } });
   const response = await handle(upload(minimalWorkbook()), w.deps);

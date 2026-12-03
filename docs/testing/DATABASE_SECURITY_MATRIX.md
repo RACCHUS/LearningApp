@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 138 test files, 3092 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 139 test files, 3141 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -27,7 +27,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Catalog, taxonomy & versioning | 16 | 331 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 58 | 1230 | 17 | 34 | 348 | 95 | 7 |
+| Other | 59 | 1279 | 17 | 34 | 350 | 98 | 7 |
 
 ## Files with no security signal
 
@@ -172,6 +172,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `learner_signal_report_test.sql` | Other | 19 | authenticated | 0 | 4 | 1 | 0 |
 | `learning_check_disputes_test.sql` | Other | 22 | anon, authenticated | 4 | 12 | 3 | 1 |
 | `learning_xp_achievements_test.sql` | Other | 24 | anon, authenticated | 7 | 6 | 0 | 0 |
+| `mcp_outside_client_confinement_test.sql` | Other | 49 | authenticated | 0 | 2 | 3 | 0 |
 | `mcp_personal_read_pilot_test.sql` | Other | 78 | authenticated | 0 | 2 | 7 | 1 |
 | `objective_readiness_view_test.sql` | Other | 18 | anon | 2 | 1 | 0 | 0 |
 | `operating_cost_entry_test.sql` | Other | 31 | anon, authenticated | 2 | 18 | 0 | 0 |
