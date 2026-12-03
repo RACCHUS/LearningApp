@@ -1,0 +1,8 @@
+[
+  {"id": "wd-ho-1-1-g", "answer": 1, "confidence": 92, "note": "A full sentence in the headings list most likely has a heading style applied; length, page position and bold do not put text in the list."},
+  {"id": "wd-ho-1-1-i", "answer": 0, "confidence": 95, "note": "Navigation pane headings follow current document order, so Warranty then Returns."},
+  {"id": "xl-ho-1-1-g", "answer": 2, "confidence": 99, "note": "E2=18, E3=12, E4=20; E5=SUM=50; E6=E5+10=60. 40 = old E5, 50 = new E5 (E6 not updated), 68 = old E6 50 + 18 perhaps."},
+  {"id": "xl-ho-1-1-h", "answer": 0, "confidence": 96, "note": "D7=D2+D3+D4 = 6+9+4 = 19; D5 not referenced so D7 stays 19."},
+  {"id": "xl-ho-1-1-j", "answer": 1, "confidence": 99, "note": "F7 = 5+10+0+20+25 = 60."},
+  {"id": "xl-ho-1-1-l", "answer": 3, "confidence": 97, "note": "Automatic calculation updates dependent formula immediately on Enter."}
+]

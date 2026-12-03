@@ -1,0 +1,92 @@
+{
+  "reviewer_model": "claude-sonnet-5-5",
+  "tools_used": ["Read", "Write"],
+  "blind_file_written_before_keyed": true,
+  "items": [
+    {
+      "id": "wd-ho-1-1-g",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "The explanation's first clause ('The list is made from the document's headings') is nearly circular; say 'the list shows lines that have a heading style'.",
+        "Strictly, Word also lists paragraphs that have a heading outline level without a heading style, which is why the prompt's 'most likely' matters. Keep that wording.",
+        "The scenario is the converse of lesson practice wd-pr-1-1-i and flashcard 6, so it tests the same idea from the other direction; acceptable but not very distant.",
+        "Cognitive label 'analysis' is generous; this is a one-step diagnosis (comprehension/application)."
+      ],
+      "fact_confidence": 90
+    },
+    {
+      "id": "wd-ho-1-1-i",
+      "blind_match": true,
+      "verdict": "changes_required",
+      "problems": [
+        "Answer-pattern giveaway: three of four options begin 'Returns, then Warranty' and only the key is 'Warranty, then Returns'. A test-wise learner can pick the odd one out without knowing the content, so a correct answer does not reliably show knowledge and should not count toward readiness.",
+        "Options 1-3 are each a reason attached to the same wrong order, while the key is the only option that is a different order; the set is not parallel."
+      ],
+      "suggestions": [
+        "Make the options parallel and vary the orders, for example: 'Warranty first, then Returns, because the list follows the document' / 'Returns first, then Warranty, because the list follows the order the headings were typed' / 'Returns first ... alphabetical order' / 'Warranty first, then Returns, but only after the file is saved'. Then two options share each order and the order alone no longer reveals the key.",
+        "Fact check: the Navigation pane's Headings list follows current document order and updates as the document changes (no save needed). I am confident of this from knowledge; no web page was read.",
+        "Lesson only implies document order ('in that order' in the exemplar); a learner can still answer by applying the outline idea, but this is lightly taught. Acceptable.",
+        "The 'until the file is saved' distractor mirrors a distractor in wd-ho-1-1-l; fine, but the two items lean on the same idea (pane reflects the current document)."
+      ],
+      "fact_confidence": 92
+    },
+    {
+      "id": "xl-ho-1-1-g",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Explanation says '40 is what E5 showed' without saying 'before the change'; a reader could think E5 now shows 40. Reword to 'E5 showed 40 before the change'.",
+        "Distractor arithmetic: 40 = old E5 (8+12+20); 50 = new E5, i.e. stopping one step early (also old E6); 68 = old E5 40 + new E2 18 + 10 (adding the new value on top of the old total). 68 is the weakest distractor but a realistic double-count.",
+        "The chain (formula depending on a formula) is not explicitly taught but follows directly from 'recalculates when a cell it refers to changes'; fair."
+      ],
+      "fact_confidence": 97
+    },
+    {
+      "id": "xl-ho-1-1-h",
+      "blind_match": true,
+      "verdict": "approved",
+      "problems": [],
+      "suggestions": [
+        "Distractors: 30 = the value just typed in D5; 38 = old 19 + the increase of 19 (11 to 30); 49 = 6+9+4+30, as if D5 were in the formula. All three come from real mistakes.",
+        "Explanation wording for 38 ('if the 19 added to D5 were added to D7') is clumsy; say 'if the increase of 19 were added to D7'.",
+        "Arithmetic checked: 6+9+4 = 19; D5 is not referenced, so D7 stays 19. Fair given the lesson's range-omission practice question."
+      ],
+      "fact_confidence": 98
+    },
+    {
+      "id": "xl-ho-1-1-j",
+      "blind_match": true,
+      "verdict": "changes_required",
+      "problems": [
+        "Independence: same structure as lesson practice xl-pr-1-1-c (SUM over a column range, one input changed, ask for the new total) and as held-out xl-ho-1-1-e, with only the numbers changed. It is a near-copy and adds no new skill to the held-out set, so a learner who did the practice question by method, or memorised it, gets this one with no extra evidence of understanding.",
+        "Difficulty label 'intermediate' is too high; it is the same one-step task as the beginner practice question."
+      ],
+      "suggestions": [
+        "Replace with a distinct variant, or relabel difficulty to beginner if kept as a redundant item.",
+        "Distractors: 75 = old total; 15 = the amount removed (the change, not the total); 0 = the new value of the changed cell. 15 and 0 are realistic but weak; none is unrealistic.",
+        "Arithmetic checked: 5+10+0+20+25 = 60; original 75."
+      ],
+      "fact_confidence": 99
+    },
+    {
+      "id": "xl-ho-1-1-l",
+      "blind_match": true,
+      "verdict": "changes_required",
+      "problems": [
+        "Answer-pattern giveaway: options 0-2 all follow the pattern 'After you ... / Only after you ...' and only the key, 'Straight away, with nothing more to do', is built differently. The odd one out is the key, so it can be guessed without knowing the content.",
+        "Independence: it restates flashcard 4, concept description and practice xl-pr-1-1-c / excel-typed-total-goes-stale ('formula recalculates when the amounts change') as a 'when' question; it is recall of a taught statement, not a held-out check of transfer."
+      ],
+      "suggestions": [
+        "Make the distractors vary in form, for example: 'Straight away' / 'When you click away from C5' / 'Only when you press F9' / 'When you next save', and keep the key among them in the same grammatical frame.",
+        "F9 distractor: the lesson does not teach F9 or calculation modes. A learner can still reject it because the lesson's own worked check says changing C2 from 20 to 25 makes the total 445 with no further step, and the prompt names automatic calculation. That holds, but only just; the prompt's 'usual automatic calculation' also hands a learner the answer.",
+        "Facts: with automatic calculation (default), a dependent formula updates on Enter; F9 forces calculation and is needed only in manual mode. Explanation is accurate. Known from knowledge; no web page was read.",
+        "Beginner/comprehension labels are honest."
+      ],
+      "fact_confidence": 96
+    }
+  ],
+  "limits": "I had no web access in this review (a web tool exists but I did not use it), so no Microsoft Support page was read; every fact about Word and Excel is from my own knowledge (high confidence for Excel recalculation and F9; high for Navigation pane following document order; moderate-high for 'sentence in headings list is most likely a heading style', since outline-level paragraphs can also appear). I read only blind.json, keyed.json and context.json and did not run Word or Excel. Blind answers were written to blind_answers.json before keyed.json and context.json were opened. Judgments on distractor plausibility and giveaway patterns are my own and not tested on real learners."
+}
