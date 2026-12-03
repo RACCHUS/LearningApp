@@ -72,6 +72,12 @@ The two CLEP courses were brought under the rule on 2026-12-03 (College Algebra 
 
 Checked in production with read-only queries: all 120 and 150 checks have a recorded review, and every link (124 and 150) is identical to the one in the held-out files. Both diagnostics were then taken on the live site as a guest, with some answers wrong on purpose. Each question carried the name of the concept it tests, and each concept got the score of its own answer (Algebra 4 of 8, Psychology 5 of 8), with no console errors. A signed-in sitting was not taken in production.
 
+**College Algebra `2026-R5` published the same day** from main at `276c7070`: dry run 47207229492, publish run 47207681253, `2026-R4` retired. Production was compared with the held-out file by read-only query: 142 checks, all with a recorded review, all 146 concept links identical, the keys and questions of the 89 single-choice checks identical, and a servable check on all 60 concepts.
+
+All 22 new checks were then answered on the live site as a guest, in sittings of 8, 8 and 6. The normal diagnostic does not show them to a guest, so the question list was filtered inside the test browser; nothing on the server changed. Every question and its formulas displayed correctly under the right concept name, every answer was scored as intended (4 of 8, 6 of 8, 5 of 6), and there were no console errors. No signed-in sitting was taken in production.
+
+**Fault found during that check, not fixed, and not caused by this content:** after a second sitting without reloading the page, "Close report" returns to question 8 of the finished diagnostic instead of the course page. It also happens without the filter. `DiagnosticAssessmentScreen` replaces itself with the report through `Navigator.pushReplacement`, which the app's router does not know about; the likely cause is that the router keeps the first diagnostic page in its stack. The finished sitting cannot be submitted again (`submitAssessment` refuses it), so nothing is recorded twice.
+
 ## AI review checklist v1 (R1)
 
 For each item, the reviewer works without the author's notes and records pass or fail with a reason:
