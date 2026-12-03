@@ -6,11 +6,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/screens/governance/product_analytics_overview_screen.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_overview_service.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
+import 'package:learning_pwa/widgets/analytics/product_analytics_report_views.dart';
 
 /// Answers captured from the real functions.
 final _answers =
     jsonDecode(
           File('test/fixtures/analytics/ana_108_reports.json').readAsStringSync(),
+        )
+        as Map<String, dynamic>;
+
+final _gaps =
+    jsonDecode(
+          File('test/fixtures/analytics/ana_204_gaps.json').readAsStringSync(),
         )
         as Map<String, dynamic>;
 
@@ -52,6 +59,13 @@ class _Service extends ProductAnalyticsOverviewService {
   @override
   Future<LearningReport> fetchLearning({int days = 7}) async =>
       LearningReport.fromJson(_give('learning', days));
+
+  @override
+  Future<GapReport> fetchGaps({int days = 7}) async {
+    calls.add('gaps $days');
+    if (fail) throw StateError('offline');
+    return GapReport.fromJson(_gaps[suffix] as Map<String, dynamic>);
+  }
 
   @override
   Future<OperationsReport> fetchOperations({int days = 7}) async =>
@@ -144,6 +158,48 @@ void main() {
     expect(find.text('Goals with a curriculum'), findsOneWidget);
   });
 
+  testWidgets('gaps names goals, missing parts, requests and empty searches', (
+    tester,
+  ) async {
+    await open(tester, _Service(), 'Gaps');
+    expect(valueOf('ANA-204 nothing'), 'Nothing yet, chosen by 7 people');
+    expect(valueOf('ANA-204 outline'), 'Outline only');
+    expect(valueOf('ANA-204 lessons'), 'Lessons, no objectives');
+    expect(find.textContaining('shown from 5 people'), findsOneWidget);
+    final report = GapReport.fromJson(_gaps['full'] as Map<String, dynamic>);
+    expect(valueOf('Goals'), '${report.goals.length} of ${report.publicGoals}');
+    expect(
+      valueOf('Fewer than 6 independent checks'),
+      '${report.missing['check']}',
+    );
+    expect(valueOf('Waiting for review'), '1');
+    expect(valueOf('Everything in Library'), '26 searches by 20 people');
+    expect(valueOf('Goals only'), '10 searches by 10 people');
+    expect(find.text('23.1%'), findsOneWidget);
+    expect(find.text('Needs 20 people'), findsOneWidget);
+    expect(find.textContaining('What people searched for'), findsOneWidget);
+  });
+
+  testWidgets('gaps says why a figure about people is missing', (tester) async {
+    for (final (suffix, choices, searches) in const [
+      ('empty', 'nobody has opted in', 'This is not zero searches'),
+      ('small', 'fewer than 5 have opted in', 'Fewer than five people searched'),
+      ('split_hidden', 'shown from 5 people', 'would give it away'),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await open(tester, _Service(suffix: suffix), 'Gaps');
+      expect(
+        find.textContaining(choices),
+        findsOneWidget,
+        reason: suffix,
+      );
+      expect(find.textContaining(searches), findsOneWidget, reason: suffix);
+      expect(find.text('Everything in Library'), findsNothing);
+      // Our own content does not depend on people.
+      expect(find.text('ANA-204 nothing'), findsOneWidget);
+    }
+  });
+
   testWidgets('operations shows gates, failures and gaps', (tester) async {
     await open(tester, _Service(), 'Operations & data quality');
     expect(valueOf('Product analytics switch'), 'On');
@@ -209,14 +265,25 @@ void main() {
     addTearDown(tester.view.reset);
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    for (final tab in [
-      null,
-      'Usage & discovery',
-      'Learning & content',
-      'Operations & data quality',
-    ]) {
+    const views = {
+      'Usage & discovery': UsageReportView,
+      'Learning & content': LearningReportView,
+      'Gaps': GapReportView,
+      'Operations & data quality': OperationsReportView,
+    };
+    for (final tab in [null, ...views.keys]) {
       await tester.pumpWidget(const SizedBox());
-      await open(tester, _Service(), tab);
+      await open(tester, _Service());
+      if (tab != null) {
+        // At this size a label can be wider than the screen, so a tap on its
+        // middle would miss.
+        final labels = tester.widgetList<Tab>(find.byType(Tab)).toList();
+        DefaultTabController.of(
+          tester.element(find.byType(TabBarView)),
+        ).index = labels.indexWhere((t) => t.text == tab);
+        await tester.pumpAndSettle();
+        expect(find.byType(views[tab]!), findsOneWidget);
+      }
       expect(tester.takeException(), isNull, reason: '$tab');
     }
   });

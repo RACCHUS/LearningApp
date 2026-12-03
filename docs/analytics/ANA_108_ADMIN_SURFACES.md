@@ -1,8 +1,8 @@
 # ANA-108 — Admin analytics reports
 
-**Status:** Built 2026-12-02 (migration `20261205010000`). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §11 and §12, ANA-108.
+**Status:** Live since 2026-12-02 (migration `20261205010000`). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §11 and §12, ANA-108.
 
-`/admin/analytics` has four reports over one period: the last 1, 7 or 30 days. Administrators only. Nothing new is collected for them, so the privacy notice does not change.
+`/admin/analytics` has these reports over one period: the last 1, 7 or 30 days. The Gaps report beside them is [ANA-204](ANA_204_GAP_REPORT.md). Administrators only. Nothing new is collected for them, so the privacy notice does not change.
 
 | Report | Function | Says |
 |---|---|---|
