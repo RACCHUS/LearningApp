@@ -128,8 +128,8 @@ class DiagnosticAssessmentService {
     }
   }
 
-  /// Answers are shown after a sitting, so asking the same questions again would
-  /// test memory of them. A repeat therefore asks new ones: first a question
+  /// Asking the same questions again would test memory of them. A repeat
+  /// therefore asks new ones: first a question
   /// like each earlier one (same objective, difficulty, thinking level and
   /// type), which is also what makes the two sittings comparable
   /// (docs/analytics/ANA_202_LEARNING_CHANGE.md), then any new question. Old

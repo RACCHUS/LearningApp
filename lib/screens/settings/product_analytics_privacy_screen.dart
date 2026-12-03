@@ -169,7 +169,8 @@ class _ProductAnalyticsPrivacyScreenState
     setState(() {
       _status = next;
       _message = 'Consent withdrawn. Server-stored product events and kept '
-          'first answers were erased and $cleared queued item(s) cleared on this device.';
+          'first answers were erased and $cleared queued item(s) cleared on '
+          'this device.';
     });
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(_message!)),
@@ -227,7 +228,8 @@ class _ProductAnalyticsPrivacyScreenState
     await Clipboard.setData(ClipboardData(text: json));
     if (!mounted || !_sameUser) return;
     setState(() {
-      _message = 'Your product event and first answer export was copied to the clipboard. '
+      _message = 'Your product event and first answer export was copied to '
+          'the clipboard. '
           'Save it privately, then clear the clipboard on a shared device.';
     });
     ScaffoldMessenger.of(context).showSnackBar(

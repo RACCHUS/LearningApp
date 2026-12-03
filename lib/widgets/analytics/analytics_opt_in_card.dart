@@ -76,7 +76,8 @@ class _AnalyticsOptInCardState extends ConsumerState<AnalyticsOptInCard> {
               'If you opt in, we record which main screens you open and '
               'which lessons you start, linked to your account. '
               '$searchesLinksAndFailuresNotice $firstAnswersNotice We never '
-              'record what you type, AI replies or lesson content, or the names or links of what you study outside '
+              'record what you type, AI replies or lesson content, or the '
+              'names or links of what you study outside '
               'LearningApp. You can withdraw at any time, which deletes '
               'what was recorded.',
             ),
