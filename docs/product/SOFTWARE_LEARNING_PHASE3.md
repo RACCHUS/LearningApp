@@ -15,7 +15,7 @@ One lesson, *Headings in Word*, in the target `software-word-fundamentals`:
 - instructions for building a ten-line "Team Update" document in the real Word application and giving it a heading structure (Title, Heading 1, Heading 2, Normal);
 - ten practice questions and five flashcards;
 - a self-checked hands-on task with a ten-point rubric, whose main check is the Navigation pane's list of headings;
-- six held-out check questions that count toward readiness.
+- six held-out check questions meant to count toward readiness. **A learner cannot take them yet**: see "Found while checking signed in" below.
 
 Nothing is uploaded. LearningApp does not see the document.
 
@@ -92,9 +92,34 @@ Checked afterwards:
 
 - **Production rows:** the only published targets typed `certification` are the three real ones. Five are `course` and the two CLEP entries are `standardized_exam`. The ingestion function in production requires a type and no longer reads `target_kind`.
 - **Live site as a guest, one desktop browser:** searching "Microsoft" lists Word and Excel Fundamentals as "Course · Catalog"; the Word course page badge says "Course"; "Courses & Lessons" lists the five courses; "Certifications" lists only CompTIA Security+, CompTIA A+ and AWS Certified Solutions Architect, each "Certification · Catalog"; "Exams" shows CLEP Introductory Psychology as "Standardized Exam". No console errors.
-- **Signed in:** checked in the database only. Read as a signed-in role, the 23 catalog rows carry the same types as for a guest. The Library was **not** opened in a browser with a signed-in account, and no phone was used.
+- **Signed in:** at release, checked in the database only: read as a signed-in role, the 23 catalog rows carry the same types as for a guest. The Library was opened in a browser with a signed-in account later the same day (see "Checked signed in" below). No phone was used.
 
 Not done: the `mcp-public` Edge Function was not redeployed, so its `category` filter does not yet accept `course` (`mcp.remote` is off; results already report the stored type).
+
+### Checked signed in (2026-12-03)
+
+The owner signed in to the live site in their own Chrome and asked for a test. One desktop browser, one account, no phone.
+
+- **Library:** searching "Fundamentals" lists Programming Fundamentals, Microsoft Word Fundamentals and Microsoft Excel Fundamentals, each as "Course". "Certifications" lists only the three real certifications. "Exams" lists seven entries. "Courses & Lessons" lists the five courses and, under them, the Word and Excel lessons.
+- **Course page:** the badge says "Course"; version `WORD-PILOT-1`; readiness "Not Yet Assessed" with the AI-review notice; the objective shows "Not started".
+- **Lesson:** renders as it does for a guest. One practice question was answered and showed its explanation. The rubric boxes were left unticked. No console errors.
+- **Learning record:** answering that practice question added no row to `public.learning_events`. That table holds one row in total, the Excel workbook-check evidence, so in-lesson practice answers do not appear to be recorded there for any lesson. Not looked into further.
+
+### Found while checking signed in: the readiness checks cannot be taken
+
+The course page offers no way to start the six held-out checks, and opening the diagnostic address directly shows "Diagnostic not available yet".
+
+The cause is a rule in the app, not a fault in the content. A diagnostic is offered only when a published version has at least six check items **and at least three concepts** (`DiagnosticAssessmentService.minimumItemCount` and `minimumConceptCount`). `WORD-PILOT-1` has six items on two concepts. The diagnostic is the only place a learner meets a course's held-out checks.
+
+`EXCEL-PILOT-6` has the same counts (six items, two concepts), so by the same rule its checks cannot be taken either. That was not opened in a browser. It has been true since the Excel course was first published.
+
+What this means today:
+
+- Readiness for Word stays "Not Yet Assessed" whatever a learner does.
+- For Excel, the workbook check still records verified evidence on one of its two concepts. How the course page's readiness figure treats that evidence was not checked.
+- The six approved checks in each course are stored and counted as coverage, but no learner has been able to answer one.
+
+Not fixed here. The two honest fixes are to give each software course a third concept with its own reviewed checks (content work), or to change the three-concept rule for small courses (a change to the shared engine, which was set that way so a diagnostic is not offered on thin evidence). Until one is done, a software course should not be described as having a working readiness check.
 
 ## Phase 3 exit criteria
 
@@ -102,11 +127,12 @@ Not done: the `mcp-public` Edge Function was not redeployed, so its `category` f
 |---|---|
 | A new software title can be added through seed, config and content changes with **zero changes to the shared learning engine** | **Shown for a content-only title.** The Word slice touches `content/`, `data/` and `docs/`, plus one line in a test's list of manifests. No file under `lib/`, `supabase/` or the ingestion tools changed. **Not shown for a title with a checked file:** the workbook check is wired to one exercise (the attempt table's `exercise_id` constraint, the function and the lesson card all name `excel-budget-total-v1`), so a second checked exercise needs engine work |
 | No duplicate skill nodes because an equivalent skill appears in another product | **Not yet exercised.** Word's concepts are new and product-neutral. The test is a second product reusing an existing concept, for example a Google Sheets lesson recording evidence on `spreadsheet-range-summation` with a different software context |
-| Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word makes no verified claim. Readiness for both titles comes from held-out checks whose reviews are recorded per item |
+| Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word makes no verified claim. Readiness for both titles is meant to come from held-out checks whose reviews are recorded per item, but a learner cannot take those checks yet (see "Found while checking signed in"), so today neither title makes a readiness claim from them |
 
 ## What comes next
 
-1. **PowerPoint**, content only, same pattern as Word.
+0. **Make the readiness checks reachable** for Word and Excel, before adding another title that would have the same gap.
+1. **PowerPoint**, content only, same pattern as Word, with at least three concepts.
 2. **Google Sheets**, reusing the two spreadsheet concepts. With the workbook check it needs engine work first: more than one exercise per attempt, the software context taken from the exercise, and fixtures exported by real Google Sheets. Producing those fixtures needs a Google account, which is the owner's to provide.
 3. A `.docx` check for Word only if learners use the Word lesson.
 
