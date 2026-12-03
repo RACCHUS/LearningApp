@@ -49,10 +49,26 @@ A second gap: the manifest schema only allows assessment items **inside lessons*
 
 **Name the concept each item tests (2026-12-03).** When an objective has more than one concept, every item needs a `concepts:` list with the slugs it really tests, normally one. The loader links the item only to those. Without the field the item is linked to all of the objective's concepts, and the diagnostic then gives every concept the same score. The verifier refuses a missing list and a slug outside the objective. In a course with at most four concepts it also refuses a concept with fewer than two items the diagnostic can serve. In a wider course the eight questions of a sitting cover about eight different concepts, so two items on each would not help one sitting.
 
-The two CLEP courses were brought under the rule on 2026-12-03 (College Algebra 2026-R4, Introductory Psychology 2026-R6). Two limits remain there, neither caused by the links:
+The two CLEP courses were brought under the rule on 2026-12-03 (College Algebra 2026-R4, Introductory Psychology 2026-R6). Two limits remain there:
 
 - **A first sitting always asks about the same eight concepts.** `_selectRepresentativeItems` takes the first eight concepts by id and the first item of each. Since ANA-202 a signed-in learner who repeats the diagnostic gets new questions ([ANA_202_LEARNING_CHANGE.md](../analytics/ANA_202_LEARNING_CHANGE.md)); a guest gets the same eight again. One sitting asks one question per concept, so it cannot show "strong" evidence, which needs two.
-- **Some concepts have no item the diagnostic could serve.** In College Algebra these are polynomial arithmetic, change of base, function arithmetic, verifying inverses, and end behavior of rational functions. Their held-out checks are typed numbers, or there are none. Every psychology concept has at least two.
+- **Some concepts have no item the diagnostic could serve.** The CLEP lessons' own questions are also the protected practice-exam questions, so the app cannot read them and the diagnostic uses the held-out checks alone. Counted in production on 2026-12-03:
+
+  | Course | Servable checks | Concepts with at least one | With exactly one | With none |
+  |---|---|---|---|---|
+  | College Algebra | 67 of 120 (the rest are typed answers) | 49 of 60 | 31 | 11 |
+  | Introductory Psychology | 150 of 150 | 52 of 52 | 4 | 0 |
+
+  The 11 are arithmetic sequences and series, change of base, end behavior of rational functions, exponential growth and decay, function arithmetic, infinite geometric series, polynomial arithmetic, quadratic applications, linear equations in one variable, the binomial theorem, and verifying inverses. Flashcard reviews record evidence on seven of them. **Four have no flashcard either, so a learner's readiness can never count them as assessed:** end behavior of rational functions, function arithmetic, polynomial arithmetic, and quadratic applications. Before `2026-R4` they only looked covered, because answers about other concepts counted toward them. They need single-choice checks of their own. An earlier version of this note said five, because it counted the protected lesson questions. `diagnostic_reach` in the verifier counts them too, so for these two courses its figure is too high; both pass its minimum either way.
+
+**Published on 2026-12-03** with the *Controlled curriculum ingestion* workflow from main at `6d6bf589`:
+
+| Course | Dry run | Publish run | Retired |
+|---|---|---|---|
+| College Algebra `2026-R4` | 47190231628 | 47190493929 | `2026-R3` |
+| Introductory Psychology `2026-R6` | 47190932113 | 47191204400 | `2026-R5` |
+
+Checked in production with read-only queries: all 120 and 150 checks have a recorded review, and every link (124 and 150) is identical to the one in the held-out files. Both diagnostics were then taken on the live site as a guest, with some answers wrong on purpose. Each question carried the name of the concept it tests, and each concept got the score of its own answer (Algebra 4 of 8, Psychology 5 of 8), with no console errors. A signed-in sitting was not taken in production.
 
 ## AI review checklist v1 (R1)
 
