@@ -220,7 +220,7 @@ A guest still sees the red "could not be saved" line described above.
 
 ## What comes next
 
-0. ~~Make the readiness checks reachable for Word and Excel.~~ Done and live (2026-12-03). Prealgebra has the same gap and belongs to the open-textbook work. Each check now names the concept it tests (see "The second fix"). The two CLEP courses still need the same.
+0. ~~Make the readiness checks reachable for Word and Excel.~~ Done and live (2026-12-03). Prealgebra has the same gap and belongs to the open-textbook work. Each check now names the concept it tests (see "The second fix"). The two CLEP courses were given the same fix afterwards ([HELD_OUT_CHECKS_DESIGN.md](../content_intelligence/HELD_OUT_CHECKS_DESIGN.md)).
 1. **PowerPoint**, content only, same pattern as Word, with at least three concepts, at least six single-choice checks, a named concept on every check and at least two servable checks per concept. The verifier refuses less.
 2. **Google Sheets**, reusing the two spreadsheet concepts. With the workbook check it needs engine work first: more than one exercise per attempt, the software context taken from the exercise, and fixtures exported by real Google Sheets. Producing those fixtures needs a Google account, which is the owner's to provide.
 3. A `.docx` check for Word only if learners use the Word lesson.

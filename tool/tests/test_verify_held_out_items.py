@@ -383,7 +383,7 @@ class ItemConceptTests(unittest.TestCase):
         self.assertEqual(v.diagnostic_reach([data])[self.SLUG][1], 1)
 
     def test_a_wide_course_is_not_held_to_two_items_per_concept(self):
-        # 60 concepts and eight questions: no concept can be asked about twice.
+        # 60 concepts and eight questions: one sitting cannot reach each twice.
         self.assertEqual(v.check_concept_depth([copy.deepcopy(CLEP)]), [])
 
 

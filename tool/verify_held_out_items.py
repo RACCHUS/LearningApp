@@ -801,8 +801,8 @@ def check_diagnostic_reach(held_out_files: list[dict], known_gaps: dict[str, str
 
 def check_concept_depth(held_out_files: list[dict]) -> list[str]:
     """In a course with few concepts, each needs enough items the diagnostic
-    can serve. In a wider one (the CLEP courses have 52 and 60) the diagnostic
-    asks at most one item per concept, so a second would never be seen."""
+    can serve. In a wider one (the CLEP courses have 52 and 60) one sitting
+    does not reach each concept twice, however many items there are."""
     problems = []
     for data in held_out_files:
         mapped = data.get("objective_concepts") or {}
