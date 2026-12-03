@@ -26,6 +26,7 @@ source_release:
 target:
   slug: "software-word-fundamentals"
   title: "Microsoft Word Fundamentals"
+  target_type: "course"
   version_code: "WORD-PILOT-1"
   version_title: "Headings and Document Structure"
   version_description: "Guided practice in the real Microsoft Word application: one lesson on heading styles and document structure. Not a software replica or a professional credential."

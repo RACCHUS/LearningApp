@@ -37,6 +37,7 @@ source_releases:
 target:
   slug: "career-software-engineer"
   title: "Software Engineer"
+  target_type: "career"
   version_code: "SWEBOK-v4"
   version_title: "Software Engineering Professional Core (SWEBOK v4)"
   version_description: "Authoritative engineering track encompassing data structures, distributed systems, API architecture, testing, and modern DevOps."

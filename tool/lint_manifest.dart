@@ -15,6 +15,7 @@ import 'package:yaml/yaml.dart';
 ///   6. Answer position balance (flags position clustering).
 ///   7. Citation completeness (flags nodes/lessons/items lacking provenance citations).
 ///   8. Duplicate prompt similarity (detects identical or near-duplicate prompts).
+///   9. Explicit target type (target.target_type is required; there is no default).
 ///
 /// Usage:
 ///   dart run tool/lint_manifest.dart content/security_plus_sy0_701.yaml
@@ -42,6 +43,21 @@ Map<String, dynamic> _loadManifest(String path) {
     return (jsonDecode(content) as Map).cast<String, dynamic>();
   }
 }
+
+/// The target types a manifest may declare. Mirrors the database check
+/// constraint `learning_targets_target_type_check` and `TargetType` in
+/// lib/models/learning_target.dart (test/models/target_type_test.dart keeps
+/// the lists together).
+const manifestTargetTypes = <String>[
+  'career',
+  'academic_program',
+  'certification',
+  'licensure_exam',
+  'standardized_exam',
+  'curriculum_standard',
+  'professional_license',
+  'course',
+];
 
 class LintIssue {
   final String level; // 'ERROR', 'WARNING', 'INFO'
@@ -93,6 +109,32 @@ class ManifestLinter {
           ));
         }
       }
+    }
+
+    // 0.1 Explicit target type. Ingestion has no default: a manifest that
+    // named no type used to be stored, and shown to learners, as a
+    // certification. Checked here as well as in the schema so the rule holds
+    // when the schema file cannot be loaded.
+    final manifestTarget = manifest['target'];
+    final declaredType =
+        manifestTarget is Map ? manifestTarget['target_type'] : null;
+    if (declaredType is! String || declaredType.trim().isEmpty) {
+      issues.add(LintIssue(
+        level: 'ERROR',
+        rule: 'target-type',
+        location: 'manifest.target',
+        message: 'target.target_type is required and has no default. Declare one of: '
+            '${manifestTargetTypes.join(', ')}. Use "course" for a plain course; '
+            '"certification" is only for a real certification.',
+      ));
+    } else if (!manifestTargetTypes.contains(declaredType)) {
+      issues.add(LintIssue(
+        level: 'ERROR',
+        rule: 'target-type',
+        location: 'manifest.target',
+        message: 'Unknown target.target_type "$declaredType". Declare one of: '
+            '${manifestTargetTypes.join(', ')}.',
+      ));
     }
 
     // 0.5 Source Releases Referential Validation

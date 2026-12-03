@@ -122,6 +122,8 @@ def build_manifest() -> dict:
         "target": {
             "slug": "clep-introductory-psychology",
             "title": "CLEP Introductory Psychology",
+            # A College Board exam, not a certification (migration 20261207010000).
+            "target_type": "standardized_exam",
             # 2026-R2 (2026-12-01): adds 150 AI-reviewed held-out checks
             # (content/held_out/clep_introductory_psychology.yaml). Held-out
             # checks attach per version, so publish them together.

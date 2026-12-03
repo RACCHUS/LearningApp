@@ -62,7 +62,7 @@ extension _LibrarySearchResults on _LibraryScreenState {
         ...targets.map(
           (t) => ListTile(
             key: Key('library-target-${t.id}'),
-            leading: Text(t.emoji ?? '🎯', style: const TextStyle(fontSize: 20)),
+            leading: Text(t.displayEmoji, style: const TextStyle(fontSize: 20)),
             title: Text(t.title),
             subtitle: Text(
               '${t.disambiguationTag} · ${t.sourceLabel}',
