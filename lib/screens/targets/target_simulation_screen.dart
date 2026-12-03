@@ -12,7 +12,7 @@ import '../assessment/mock_exam_screen.dart';
 
 /// Student-facing screen that guides learners through the pre-exam briefing,
 /// authentication verification, server-side issuance, attempt recovery, and execution of
-/// official, full-length timed simulation exams (e.g., CLEP College Algebra).
+/// our own full-length timed practice exams (e.g., for CLEP College Algebra).
 class TargetSimulationScreen extends ConsumerStatefulWidget {
   final String targetId;
   final String targetVersionId;
@@ -95,14 +95,18 @@ class _TargetSimulationScreenState
       });
     } on ClepSimulationException catch (e) {
       if (!mounted) return;
+      debugPrint('Practice exam not opened: $e');
       setState(() {
-        _errorMessage = e.message;
+        _errorMessage = e.code == '23505'
+            ? 'You have already taken this practice exam. It can be taken only once.'
+            : 'The exam could not be opened. Please try again.';
         _isIssuing = false;
       });
     } catch (e) {
       if (!mounted) return;
+      debugPrint('Practice exam not opened: $e');
       setState(() {
-        _errorMessage = 'Failed to issue or resume simulation exam: $e';
+        _errorMessage = 'The exam could not be opened. Please try again.';
         _isIssuing = false;
       });
     }
@@ -121,7 +125,7 @@ class _TargetSimulationScreenState
     // 1. Unauthenticated or Anonymous Guest Gate
     if (isGuestOrAnonymous) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Simulation Exam')),
+        appBar: AppBar(title: const Text('Practice exam')),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(DesignTokens.space4),
@@ -145,9 +149,7 @@ class _TargetSimulationScreenState
                       ),
                       const SizedBox(height: DesignTokens.space3),
                       Text(
-                        isGuestOrAnonymous
-                            ? 'Registered Account Required'
-                            : 'Authentication Required',
+                        'Sign in to take this exam',
                         style: theme.textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -155,9 +157,7 @@ class _TargetSimulationScreenState
                       ),
                       const SizedBox(height: DesignTokens.space2),
                       Text(
-                        isGuestOrAnonymous
-                            ? 'Official timed CLEP simulation exams enforce single-attempt security and require a verified, registered learner account. Anonymous guest sessions are not eligible to take or hold official attempts.'
-                            : 'Official timed CLEP simulation exams require an authenticated learner account to record attempt timing and protect exam bank confidentiality.',
+                        'You can take this practice exam only once, so it needs an account.',
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyMedium,
                       ),
@@ -168,9 +168,7 @@ class _TargetSimulationScreenState
                           key: const Key('simulation-auth-sign-in-button'),
                           onPressed: () => context.push('/login'),
                           icon: const Icon(Icons.login),
-                          label: Text(isGuestOrAnonymous
-                              ? 'Sign In / Register with Google'
-                              : 'Sign In to Continue'),
+                          label: const Text('Sign In / Register with Google'),
                         ),
                       ),
                       const SizedBox(height: DesignTokens.space2),
@@ -195,8 +193,8 @@ class _TargetSimulationScreenState
     return Scaffold(
       appBar: AppBar(
         title: Text(_hasActiveAttempt
-            ? 'Resume Simulation Exam'
-            : 'Official Simulation Exam Briefing'),
+            ? 'Resume practice exam'
+            : 'Practice exam'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.pop(),
@@ -216,7 +214,7 @@ class _TargetSimulationScreenState
                   child: Padding(
                     padding: const EdgeInsets.all(DesignTokens.space4),
                     child: Text(
-                      'This course does not offer an official timed simulation exam.',
+                      'This course does not have a practice exam.',
                       style: theme.textTheme.titleMedium,
                     ),
                   ),
@@ -234,6 +232,9 @@ class _TargetSimulationScreenState
                       60;
               final allowsCalculator = version.allowsCalculator;
               final allowedTools = version.allowedExamTools;
+              final creditScore = (meta['passing_score'] as num?)?.toInt();
+              final credits = (meta['recommended_credits'] as num?)?.toInt();
+              final topics = _topics(examCode, meta['total_domains']);
 
               return Center(
                 child: SingleChildScrollView(
@@ -290,8 +291,8 @@ class _TargetSimulationScreenState
                                       ),
                                       Text(
                                         _hasActiveAttempt
-                                            ? 'Active Simulation Attempt in Progress'
-                                            : 'Official Full-Length Timed Simulation ($examCode)',
+                                            ? 'Practice exam in progress'
+                                            : 'Full-length practice exam, made by LearningApp. Not an official exam.',
                                         style: theme.textTheme.bodyMedium?.copyWith(
                                           color: theme.colorScheme.onSurfaceVariant,
                                         ),
@@ -322,7 +323,7 @@ class _TargetSimulationScreenState
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            'In-Progress Examination Found',
+                                            'You have already started this exam',
                                             style: theme.textTheme.labelLarge?.copyWith(
                                               color: theme.colorScheme.onErrorContainer,
                                               fontWeight: FontWeight.bold,
@@ -330,9 +331,8 @@ class _TargetSimulationScreenState
                                           ),
                                           const SizedBox(height: 2),
                                           Text(
-                                            'You have an active attempt currently in progress with '
-                                            '${_secondsRemaining != null ? (_secondsRemaining! / 60).ceil() : timeLimit} minutes remaining. '
-                                            'You can resume your session seamlessly without penalty.',
+                                            '${_secondsRemaining != null ? (_secondsRemaining! / 60).ceil() : timeLimit} minutes left. '
+                                            'The clock keeps running until you finish.',
                                             style: theme.textTheme.bodySmall?.copyWith(
                                               color: theme.colorScheme.onErrorContainer,
                                             ),
@@ -346,7 +346,7 @@ class _TargetSimulationScreenState
                               const SizedBox(height: DesignTokens.space4),
                             ],
                             Text(
-                              'Examination Blueprint Specifications',
+                              'About this exam',
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
@@ -355,36 +355,41 @@ class _TargetSimulationScreenState
                             _buildSpecRow(
                               context,
                               icon: Icons.quiz_outlined,
-                              title: 'Total Questions',
-                              detail: '$questionCount multiple-choice questions',
+                              title: 'Questions',
+                              detail: '$questionCount multiple choice',
                             ),
                             _buildSpecRow(
                               context,
                               icon: Icons.timer_outlined,
-                              title: 'Time Limit',
+                              title: 'Time',
                               detail: _hasActiveAttempt && _secondsRemaining != null
-                                  ? '${(_secondsRemaining! / 60).ceil()} minutes remaining (from original $timeLimit continuous minutes)'
-                                  : '$timeLimit continuous minutes (timer cannot be paused)',
+                                  ? '${(_secondsRemaining! / 60).ceil()} of $timeLimit minutes left'
+                                  : '$timeLimit minutes. You cannot pause the clock.',
                             ),
-                            _buildSpecRow(
-                              context,
-                              icon: Icons.pie_chart_outline,
-                              title: 'Domain Allocations',
-                              detail: '1.0 Operations (25%) · 2.0 Equations (25%) · 3.0 Functions (30%) · 4.0 Number Systems (20%)',
-                            ),
+                            if (topics != null)
+                              _buildSpecRow(
+                                context,
+                                icon: Icons.pie_chart_outline,
+                                title: 'Topics',
+                                detail: topics,
+                              ),
                             if (allowsCalculator)
                               _buildSpecRow(
                                 context,
                                 icon: Icons.calculate_outlined,
-                                title: 'Permitted Tools',
-                                detail: 'Built-in Scientific Calculator available in the exam navigation bar',
+                                title: 'Calculator',
+                                detail: 'A scientific calculator is built in, at the top of the exam.',
                               ),
-                            _buildSpecRow(
-                              context,
-                              icon: Icons.verified_outlined,
-                              title: 'ACE Credit Recommendation',
-                              detail: 'Scaled score of 50 recommended for 3 semester credit hours (20-80 scale)',
-                            ),
+                            if (creditScore != null && credits != null)
+                              _buildSpecRow(
+                                context,
+                                icon: Icons.school_outlined,
+                                title: 'College credit',
+                                detail:
+                                    'This practice exam earns no credit. On the real exam, the American Council on '
+                                    'Education recommends $credits credits for a score of $creditScore (scale 20–80). '
+                                    'Each college decides for itself.',
+                              ),
                             const SizedBox(height: DesignTokens.space3),
                             Container(
                               padding: const EdgeInsets.all(DesignTokens.space3),
@@ -409,7 +414,7 @@ class _TargetSimulationScreenState
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Single Official Attempt Policy',
+                                          'You can take it only once',
                                           style: theme.textTheme.labelLarge?.copyWith(
                                             color: theme.colorScheme.onErrorContainer,
                                             fontWeight: FontWeight.bold,
@@ -417,8 +422,8 @@ class _TargetSimulationScreenState
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          'Exactly one official timed simulation attempt is permitted per learner account. '
-                                          'Answer keys and item explanations remain confidential to preserve testing integrity.',
+                                          '${_hasActiveAttempt ? '' : 'Choose a time when you can finish it in one go. '}'
+                                          'The correct answers stay hidden afterwards.',
                                           style: theme.textTheme.bodySmall?.copyWith(
                                             color: theme.colorScheme.onErrorContainer,
                                           ),
@@ -481,11 +486,11 @@ class _TargetSimulationScreenState
                                 label: Text(
                                   _isIssuing
                                       ? (_hasActiveAttempt
-                                          ? 'Resuming Secure Exam...'
-                                          : 'Issuing Secure Exam...')
+                                          ? 'Opening...'
+                                          : 'Starting...')
                                       : (_hasActiveAttempt
-                                          ? 'Resume In-Progress Exam (${(_secondsRemaining != null ? (_secondsRemaining! / 60).ceil() : timeLimit)} min left)'
-                                          : 'Begin $timeLimit-Minute Exam'),
+                                          ? 'Resume exam (${(_secondsRemaining != null ? (_secondsRemaining! / 60).ceil() : timeLimit)} min left)'
+                                          : 'Start the $timeLimit-minute exam'),
                                 ),
                               ),
                             ),
@@ -501,6 +506,19 @@ class _TargetSimulationScreenState
         },
       ),
     );
+  }
+
+  /// Each topic's share of the questions where we hold it, or how many topic
+  /// areas there are. This used to show College Algebra's shares for every exam.
+  String? _topics(String examCode, Object? totalDomains) {
+    final weights = ClepSimulationService.defaultClepDomainWeights(examCode);
+    if (weights.isNotEmpty) {
+      return weights
+          .map((w) => '${w.domainTitle} ${w.percentage.round()}%')
+          .join(' · ');
+    }
+    if (totalDomains is! num) return null;
+    return 'All ${totalDomains.toInt()} topic areas of the exam';
   }
 
   Widget _buildSpecRow(

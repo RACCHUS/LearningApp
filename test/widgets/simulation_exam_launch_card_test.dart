@@ -77,21 +77,126 @@ void main() {
 
       // 1. Verify card and header
       expect(find.byKey(const Key('simulation-exam-launch-card')), findsOneWidget);
-      expect(find.text('Official Simulation Exam'), findsOneWidget);
+      expect(find.text('Full-length practice exam'), findsOneWidget);
       expect(find.text('CLEP-ALG'), findsOneWidget);
 
       // 2. Verify specifications chips
       expect(find.text('60 Questions'), findsOneWidget);
       expect(find.text('90 Minutes'), findsOneWidget);
-      expect(find.text('Scientific Calculator Permitted'), findsOneWidget);
-      expect(find.text('ACE Passing: 50 / 80'), findsOneWidget);
+      expect(find.text('Calculator included'), findsOneWidget);
+      expect(find.text('Real exam credit score: 50'), findsOneWidget);
 
       // 3. Verify single-attempt security warning
-      expect(find.textContaining('Single Attempt Security: Exactly one official timed simulation attempt is permitted'), findsOneWidget);
+      expect(find.textContaining('You can take this exam only once'), findsOneWidget);
 
       // 4. Verify start simulation action button
       expect(find.byKey(const Key('start-simulation-exam-button')), findsOneWidget);
-      expect(find.text('Take Official Simulation (90 min)'), findsOneWidget);
+      expect(find.text('Take practice exam (90 min)'), findsOneWidget);
+    });
+
+    // Our own practice exam was called official, and Psychology's page listed
+    // College Algebra's topics (found 2026-12-03).
+    final psychologyVersion = TargetVersion(
+      id: 'tv-clep-psyc',
+      targetId: 'target-clep-psyc',
+      versionCode: '2026-R4',
+      title: 'CLEP Introductory Psychology',
+      status: TargetVersionStatus.published,
+      metadata: const {
+        'role': 'blueprint_authority',
+        'exam_code': 'CLEP-PSYC',
+        'total_domains': 13,
+        'passing_score': 50,
+        'recommended_credits': 3,
+        'time_limit_minutes': 90,
+        'default_question_count': 95,
+        'bank': 'simulation_exam',
+      },
+      createdAt: now,
+      updatedAt: now,
+    );
+
+    void expectNoOfficialClaim(WidgetTester tester) {
+      final claims = tester
+          .widgetList<Text>(find.byType(Text))
+          .map((t) => t.data ?? t.textSpan?.toPlainText() ?? '')
+          .where((t) => RegExp('official|psychometric', caseSensitive: false)
+              .hasMatch(t.replaceAll('Not an official exam.', '')));
+      expect(claims, isEmpty);
+      expect(find.textContaining('Not an official exam.'), findsOneWidget);
+    }
+
+    for (final width in [320.0, 375.0]) {
+      testWidgets('the card fits a $width px phone and does not claim to be official',
+          (tester) async {
+        tester.view.physicalSize = Size(width, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(ProviderScope(
+          overrides: [
+            authProvider.overrideWith((ref) => _MockAuthNotifier(GuestMode())),
+          ],
+          child: MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: SimulationExamLaunchCard(
+                  targetVersion: psychologyVersion,
+                  targetId: 'target-clep-psyc',
+                  targetTitle: 'CLEP Introductory Psychology',
+                ),
+              ),
+            ),
+          ),
+        ));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expectNoOfficialClaim(tester);
+      });
+    }
+
+    testWidgets('each exam describes its own topics, and a second try is explained',
+        (tester) async {
+      tester.view.physicalSize = const Size(1200, 1600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          authProvider.overrideWith(
+              (ref) => _MockAuthNotifier(AuthSuccess(mockAuthenticatedUser))),
+          clepSimulationServiceProvider.overrideWithValue(
+            ClepSimulationService(transport: (rpcName, params) async {
+              if (rpcName == 'clep_get_active_simulation_attempt') {
+                return {'has_active_attempt': false};
+              }
+              throw const ClepSimulationException(
+                'Simulation attempt already exists for this exam version',
+                code: '23505',
+              );
+            }),
+          ),
+          targetDetailProvider('target-clep-psyc')
+              .overrideWith((ref) async => null),
+          targetVersionProvider('target-clep-psyc')
+              .overrideWith((ref) async => psychologyVersion),
+        ],
+        child: const MaterialApp(
+          home: TargetSimulationScreen(
+            targetId: 'target-clep-psyc',
+            targetVersionId: 'tv-clep-psyc',
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('All 13 topic areas of the exam'), findsOneWidget);
+      expect(find.textContaining('Algebraic'), findsNothing);
+      expect(find.textContaining('3 credits for a score of 50'), findsOneWidget);
+      expectNoOfficialClaim(tester);
+
+      await tester.tap(find.byKey(const Key('confirm-start-simulation-button')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('You have already taken this practice exam'),
+          findsOneWidget);
     });
 
     testWidgets('Unauthenticated learner tapping start simulation sees authentication required dialog', (tester) async {
@@ -124,7 +229,7 @@ void main() {
       // Verify authentication dialog pops up
       expect(find.text('Sign In Required'), findsOneWidget);
       expect(find.byKey(const Key('simulation-auth-sign-in-button')), findsOneWidget);
-      expect(find.textContaining('Official timed CLEP simulation exams enforce a single-attempt security policy'), findsOneWidget);
+      expect(find.textContaining('You can take this practice exam only once'), findsOneWidget);
     });
 
     testWidgets('SimulationExamLaunchCard detects active attempt and renders resume button with remaining time', (tester) async {
@@ -169,9 +274,9 @@ void main() {
       await tester.pumpAndSettle();
 
       // Verify active attempt indicator and resume button
-      expect(find.text('Active Simulation in Progress'), findsOneWidget);
+      expect(find.text('Practice exam in progress'), findsOneWidget);
       expect(find.byKey(const Key('resume-simulation-exam-button')), findsOneWidget);
-      expect(find.textContaining('Resume Official Simulation (58 min remaining)'), findsOneWidget);
+      expect(find.textContaining('Resume practice exam (58 min left)'), findsOneWidget);
     });
 
     testWidgets('SimulationExamLaunchCard renders SizedBox.shrink if target version is not simulation exam eligible', (tester) async {
@@ -293,10 +398,10 @@ void main() {
       await tester.pumpAndSettle();
 
       // 1. Verify Briefing Screen Details
-      expect(find.text('Official Simulation Exam Briefing'), findsOneWidget);
-      expect(find.text('Examination Blueprint Specifications'), findsOneWidget);
-      expect(find.textContaining('1.0 Operations (25%) · 2.0 Equations (25%) · 3.0 Functions (30%) · 4.0 Number Systems (20%)'), findsOneWidget);
-      expect(find.textContaining('Built-in Scientific Calculator available in the exam navigation bar'), findsOneWidget);
+      expect(find.text('Practice exam'), findsOneWidget);
+      expect(find.text('About this exam'), findsOneWidget);
+      expect(find.textContaining('Algebraic operations 25% · Equations and inequalities 25%'), findsOneWidget);
+      expect(find.textContaining('A scientific calculator is built in'), findsOneWidget);
 
       // 2. Start Simulation Exam
       expect(find.byKey(const Key('confirm-start-simulation-button')), findsOneWidget);

@@ -7,11 +7,12 @@ import '../../providers/assessment_engine_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../theme/design_tokens.dart';
 
-/// Student-facing launch card for authoritative, full-length timed simulation exams
+/// Student-facing launch card for our own full-length timed practice exams
 /// (e.g., CLEP College Algebra).
 ///
 /// Discloses:
-/// - Official blueprint specifications (question count, time limit, domain weighting).
+/// - Question count and time limit, matching the real exam. It is our own
+///   practice exam: never call it official.
 /// - Tool policies (built-in scientific calculator permitted exclusively when blueprint allows).
 /// - Single-attempt policy to protect question bank security.
 /// - Clear registered account requirement (rejecting anonymous guest accounts).
@@ -80,6 +81,7 @@ class _SimulationExamLaunchCardState extends ConsumerState<SimulationExamLaunchC
         (meta['question_count_approx'] as num?)?.toInt() ??
         60;
     final allowsCalculator = widget.targetVersion.allowsCalculator;
+    final creditScore = (meta['passing_score'] as num?)?.toInt();
 
     return Card(
       key: const Key('simulation-exam-launch-card'),
@@ -122,17 +124,19 @@ class _SimulationExamLaunchCardState extends ConsumerState<SimulationExamLaunchC
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
                             _hasActiveAttempt
-                                ? 'Active Simulation in Progress'
-                                : 'Official Simulation Exam',
+                                ? 'Practice exam in progress'
+                                : 'Full-length practice exam',
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          const SizedBox(width: 8),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 6,
@@ -154,8 +158,8 @@ class _SimulationExamLaunchCardState extends ConsumerState<SimulationExamLaunchC
                       ),
                       Text(
                         _hasActiveAttempt
-                          ? 'You have an ongoing examination attempt with remaining time.'
-                          : 'Psychometrically balanced practice under full testing conditions',
+                          ? 'You still have time left on this exam.'
+                          : 'Made by LearningApp. Not an official exam.',
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -167,9 +171,8 @@ class _SimulationExamLaunchCardState extends ConsumerState<SimulationExamLaunchC
             ),
             const SizedBox(height: DesignTokens.space3),
             Text(
-              'Complete $questionCount questions across all official blueprint domains in $timeLimit minutes. '
-              'Server-side grading provides diagnostic scores, domain mastery analysis, '
-              'and recommended remediation topics upon submission.',
+              'Answer $questionCount questions across every topic area of the exam in $timeLimit minutes. '
+              'Afterwards you see your score, how you did in each topic and what to study next.',
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: DesignTokens.space3),
@@ -194,14 +197,15 @@ class _SimulationExamLaunchCardState extends ConsumerState<SimulationExamLaunchC
                   _buildInfoChip(
                     context,
                     icon: Icons.calculate_outlined,
-                    label: 'Scientific Calculator Permitted',
+                    label: 'Calculator included',
                     highlight: true,
                   ),
-                _buildInfoChip(
-                  context,
-                  icon: Icons.verified_outlined,
-                  label: 'ACE Passing: 50 / 80',
-                ),
+                if (creditScore != null)
+                  _buildInfoChip(
+                    context,
+                    icon: Icons.school_outlined,
+                    label: 'Real exam credit score: $creditScore',
+                  ),
               ],
             ),
             const SizedBox(height: DesignTokens.space3),
@@ -224,7 +228,7 @@ class _SimulationExamLaunchCardState extends ConsumerState<SimulationExamLaunchC
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Single Attempt Security: Exactly one official timed simulation attempt is permitted per learner. Questions are protected to prevent answer key disclosure.',
+                      'You can take this exam only once. The correct answers stay hidden afterwards.',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onErrorContainer,
                         fontWeight: FontWeight.w500,
@@ -246,8 +250,8 @@ class _SimulationExamLaunchCardState extends ConsumerState<SimulationExamLaunchC
                     ? Icons.replay_outlined
                     : Icons.play_circle_filled_outlined),
                 label: Text(_hasActiveAttempt
-                    ? 'Resume Official Simulation (${(_secondsRemaining != null ? (_secondsRemaining! / 60).ceil() : timeLimit)} min remaining)'
-                    : 'Take Official Simulation ($timeLimit min)'),
+                    ? 'Resume practice exam (${(_secondsRemaining != null ? (_secondsRemaining! / 60).ceil() : timeLimit)} min left)'
+                    : 'Take practice exam ($timeLimit min)'),
               ),
             ),
           ],
@@ -287,13 +291,15 @@ class _SimulationExamLaunchCardState extends ConsumerState<SimulationExamLaunchC
                 : theme.colorScheme.onSurfaceVariant,
           ),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: highlight
-                  ? theme.colorScheme.primary
-                  : theme.colorScheme.onSurfaceVariant,
-              fontWeight: highlight ? FontWeight.bold : FontWeight.normal,
+          Flexible(
+            child: Text(
+              label,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: highlight
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.onSurfaceVariant,
+                fontWeight: highlight ? FontWeight.bold : FontWeight.normal,
+              ),
             ),
           ),
         ],
@@ -317,10 +323,8 @@ class _SimulationExamLaunchCardState extends ConsumerState<SimulationExamLaunchC
             ],
           ),
           content: const Text(
-            'Official timed CLEP simulation exams enforce a single-attempt security policy and '
-            'require a verified, registered learner account (not a guest session) to ensure attempt '
-            'integrity and maintain official scoring records.\n\n'
-            'Please sign in or register with Google to access your official simulation examination.',
+            'You can take this practice exam only once, so it needs an account. '
+            'Sign in or register with Google to take it.',
           ),
           actions: [
             TextButton(
