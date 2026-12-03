@@ -1,7 +1,8 @@
 /// The admin analytics reports beside the Overview (ANA-108, ANA-204), read
 /// from the protected RPCs in
-/// `20261205010000_ana_108_admin_analytics_surfaces.sql` and
-/// `20261208010000_ana_204_gap_report.sql`.
+/// `20261205010000_ana_108_admin_analytics_surfaces.sql`,
+/// `20261208010000_ana_204_gap_report.sql` and
+/// `20261210010000_ana_201_official_link_journey.sql`.
 ///
 /// Parsing is strict on purpose: a malformed answer must show as unavailable,
 /// never as a zero or a half-filled report.
@@ -95,12 +96,116 @@ List<UnmeasuredFact> _unmeasured(Object? json) {
   }).toList();
 }
 
+/// How many of our listings have one kind of official link, and when we checked
+/// them. Not about people.
+typedef OfficialLinkSource = ({
+  String kind,
+  int listings,
+  DateTime? oldestCheck,
+  DateTime? newestCheck,
+});
+
+List<OfficialLinkSource> _linkSources(Object? json) {
+  if (json is! List) _bad('link_sources');
+  return json.map((e) {
+    final map = _map(e, 'link source');
+    final kind = map['key'];
+    final listings = _int(map['listings'], 'listings');
+    final oldest = _timeOrNull(map['oldest_check'], 'oldest check');
+    final newest = _timeOrNull(map['newest_check'], 'newest check');
+    if (kind is! String || (listings == 0) != (newest == null)) {
+      _bad('link source');
+    }
+    return (
+      kind: kind,
+      listings: listings,
+      oldestCheck: oldest,
+      newestCheck: newest,
+    );
+  }).toList();
+}
+
+/// What people did in LearningApp in the seven days after opening an official
+/// link. Counts openings made from [from] to [to], which have all had the full
+/// seven days. It does not say that the link caused anything.
+class AfterOfficialLinks {
+  const AfterOfficialLinks({
+    required this.from,
+    required this.to,
+    required this.opened,
+    required this.returned,
+    required this.returnedShare,
+    required this.openedLesson,
+    required this.answered,
+  });
+
+  factory AfterOfficialLinks.fromJson(Object? json) {
+    final map = _map(json, 'later');
+    return AfterOfficialLinks(
+      from: _time(map['from'], 'from'),
+      to: _time(map['to'], 'to'),
+      opened: AnalyticsCount.fromJson(map['opened']),
+      returned: AnalyticsCount.fromJson(map['returned']),
+      returnedShare: _share(map['returned_share']),
+      openedLesson: AnalyticsCount.fromJson(map['lesson']),
+      answered: AnalyticsCount.fromJson(map['answered']),
+    );
+  }
+
+  final DateTime from;
+  final DateTime to;
+  final AnalyticsCount opened;
+
+  /// Started the app again, opened a lesson or answered a scored question.
+  final AnalyticsCount returned;
+
+  /// Null under 20 people.
+  final double? returnedShare;
+  final AnalyticsCount openedLesson;
+  final AnalyticsCount answered;
+}
+
+/// Official links shown, opened, and what came after (ANA-201).
+class OfficialLinkJourney {
+  const OfficialLinkJourney({
+    required this.shown,
+    required this.opened,
+    required this.openedShare,
+    required this.later,
+  });
+
+  factory OfficialLinkJourney.fromJson(Object? json) {
+    final map = _map(json, 'link_journey');
+    return OfficialLinkJourney(
+      shown: AnalyticsBreakdown.fromJson(map['shown']),
+      opened: AnalyticsBreakdown.fromJson(map['opened']),
+      openedShare: _share(map['opened_share']),
+      later: map['later'] == null
+          ? null
+          : AfterOfficialLinks.fromJson(map['later']),
+    );
+  }
+
+  /// Links shown, each counted once per person.
+  final AnalyticsBreakdown shown;
+
+  /// Those of them the person then opened.
+  final AnalyticsBreakdown opened;
+
+  /// Null under 20 people.
+  final double? openedShare;
+
+  /// Null until something recorded is seven days old.
+  final AfterOfficialLinks? later;
+}
+
 /// Where people go, and what searching and opening lead to.
 class UsageReport {
   const UsageReport({
     required this.status,
     required this.asOf,
     required this.notMeasured,
+    required this.linkSources,
     this.activePeople,
     this.destinations,
     this.searches,
@@ -108,22 +213,32 @@ class UsageReport {
     this.lessonsOpened,
     this.gapLessonsOpened,
     this.officialLinks,
+    this.linkJourney,
   });
 
   factory UsageReport.fromJson(Map<String, dynamic> json) {
     final status = _cohortStatus(json['status']);
     final asOf = _time(json['as_of'], 'as_of');
     final notMeasured = _unmeasured(json['not_measured']);
+    final linkSources = _linkSources(json['link_sources']);
     if (status != 'measured') {
-      if (json['active_people'] != null || json['searches'] != null) {
+      if (json['active_people'] != null ||
+          json['searches'] != null ||
+          json['link_journey'] != null) {
         _bad('withheld report with figures');
       }
-      return UsageReport(status: status, asOf: asOf, notMeasured: notMeasured);
+      return UsageReport(
+        status: status,
+        asOf: asOf,
+        notMeasured: notMeasured,
+        linkSources: linkSources,
+      );
     }
     return UsageReport(
       status: status,
       asOf: asOf,
       notMeasured: notMeasured,
+      linkSources: linkSources,
       activePeople: _int(json['active_people'], 'active_people'),
       destinations: AnalyticsBreakdown.fromJson(json['destinations']),
       searches: AnalyticsBreakdown.fromJson(json['searches']),
@@ -131,6 +246,7 @@ class UsageReport {
       lessonsOpened: AnalyticsCount.fromJson(json['lessons_opened']),
       gapLessonsOpened: AnalyticsCount.fromJson(json['gap_lessons_opened']),
       officialLinks: AnalyticsBreakdown.fromJson(json['official_links']),
+      linkJourney: OfficialLinkJourney.fromJson(json['link_journey']),
     );
   }
 
@@ -146,6 +262,10 @@ class UsageReport {
   final AnalyticsCount? lessonsOpened;
   final AnalyticsCount? gapLessonsOpened;
   final AnalyticsBreakdown? officialLinks;
+  final OfficialLinkJourney? linkJourney;
+
+  /// Shown even when nobody is counted: it is about our own catalog.
+  final List<OfficialLinkSource> linkSources;
 }
 
 double? _share(Object? value) {

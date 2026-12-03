@@ -200,21 +200,25 @@ class _ExamPreparationOverviewCardState
           style: Theme.of(context).textTheme.bodySmall,
         ),
         if (revision.officialSourceUrl != null)
-          TextButton.icon(
-            onPressed: () {
-              final url = Uri.tryParse(revision.officialSourceUrl!);
-              if (url != null && url.scheme == 'https' && url.host.isNotEmpty) {
-                openOfficialLink(
-                  context,
-                  url,
-                  kind: OfficialLinkKind.examReference,
-                  catalogId: revision.id,
-                  copiedMessage: 'Source could not open; official URL copied',
-                );
-              }
-            },
-            icon: const Icon(Icons.open_in_new, size: 16),
-            label: const Text('Open official reference source'),
+          OfficialLinkShown(
+            kind: OfficialLinkKind.examReference,
+            catalogId: revision.id,
+            child: TextButton.icon(
+              onPressed: () {
+                final url = Uri.tryParse(revision.officialSourceUrl!);
+                if (url != null && url.scheme == 'https' && url.host.isNotEmpty) {
+                  openOfficialLink(
+                    context,
+                    url,
+                    kind: OfficialLinkKind.examReference,
+                    catalogId: revision.id,
+                    copiedMessage: 'Source could not open; official URL copied',
+                  );
+                }
+              },
+              icon: const Icon(Icons.open_in_new, size: 16),
+              label: const Text('Open official reference source'),
+            ),
           ),
         ReviewedReferenceDrillPracticeCard(
           manifestRevisionId: revision.id,

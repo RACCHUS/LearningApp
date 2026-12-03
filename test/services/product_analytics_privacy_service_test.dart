@@ -101,7 +101,7 @@ void main() {
 
   test('a notice this build does not show cannot be agreed to or used',
       () async {
-    for (final version in <String?>[null, 'basic-2026-11-26', 'later']) {
+    for (final version in <String?>[null, 'basic-2026-12-02', 'later']) {
       consent = true;
       final service = fake(
           collectionActive: true, policyReady: true, policyVersion: version);

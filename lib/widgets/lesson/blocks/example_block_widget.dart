@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:learning_pwa/models/lesson_block.dart';
+import 'package:learning_pwa/widgets/lesson/blocks/lesson_markdown_body.dart';
 
 class ExampleBlockWidget extends StatelessWidget {
   final LessonBlock block;
@@ -98,7 +99,7 @@ class ExampleBlockWidget extends StatelessWidget {
               children: [
                 if (scenario.isNotEmpty)
                   SelectionArea(
-                    child: MarkdownBody(
+                    child: LessonMarkdownBody(
                       data: scenario,
                       styleSheet: MarkdownStyleSheet(
                         p: GoogleFonts.inter(

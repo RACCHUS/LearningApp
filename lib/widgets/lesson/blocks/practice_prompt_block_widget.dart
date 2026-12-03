@@ -3,6 +3,7 @@ import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:learning_pwa/models/lesson_block.dart';
+import 'package:learning_pwa/widgets/lesson/blocks/lesson_markdown_body.dart';
 import 'package:learning_pwa/widgets/lesson/blocks/markdown_math.dart';
 import 'package:learning_pwa/models/simulation_activity.dart';
 import 'package:learning_pwa/providers/excel_workbook_check_provider.dart';
@@ -340,10 +341,8 @@ class _PracticePromptBlockWidgetState extends State<PracticePromptBlockWidget> {
                             const SizedBox(height: 6),
                           ],
                           if (explanation != null && explanation.isNotEmpty)
-                            MarkdownBody(
+                            LessonMarkdownBody(
                               data: explanation,
-                              inlineSyntaxes: lessonMarkdownInlineSyntaxes,
-                              builders: lessonMarkdownBuilders,
                               styleSheet: MarkdownStyleSheet(
                                 p: GoogleFonts.inter(
                                   fontSize: 13.5 * widget.fontSizeFactor,

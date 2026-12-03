@@ -56,8 +56,16 @@ class ProductTelemetry {
   String? _cachedFor;
   DateTime? _cachedAt;
   int _choices = 0;
+
+  /// The question being asked now, so that events recorded together (a page of
+  /// links) ask it once.
+  Future<ProductAnalyticsPrivacyStatus>? _asking;
+  (String?, int)? _askingFor;
   Timer? _flushTimer;
   bool _sessionStarted = false;
+
+  /// Official links already recorded as shown to this account in this run.
+  final _linksShown = <String>{};
 
   Future<ProductAnalyticsPrivacyStatus> _privacy() async {
     final user = _currentUserId();
@@ -68,7 +76,17 @@ class ProductTelemetry {
         _now().difference(_cachedAt!) < _privacyTtl;
     if (fresh) return _cached!;
     final choices = _choices;
-    final status = await _fetchPrivacy();
+    if (_asking == null || _askingFor != (user, choices)) {
+      _askingFor = (user, choices);
+      _asking = _fetchPrivacy();
+    }
+    final asked = _asking!;
+    final ProductAnalyticsPrivacyStatus status;
+    try {
+      status = await asked;
+    } finally {
+      if (identical(_asking, asked)) _asking = null;
+    }
     // Asked before the learner changed their choice: do not keep the answer.
     if (choices != _choices) return _privacy();
     _cached = status;
@@ -81,6 +99,7 @@ class ProductTelemetry {
   /// their choice, so the next event asks the server again.
   void invalidate() {
     _choices++;
+    _linksShown.clear();
     _cached = null;
     _cachedAt = null;
   }
@@ -142,6 +161,21 @@ class ProductTelemetry {
     _sessionStarted = await _record(ProductEventKind.appSessionStarted, {
       'surface': surface,
     });
+  }
+
+  /// `external_resource_shown`, once per link, account and app run.
+  /// Opening a link calls this first, so an opened link was always shown.
+  Future<void> officialLinkShown({
+    required String catalogId,
+    required String kind,
+  }) async {
+    final key = '${_currentUserId()} $kind $catalogId';
+    if (!_linksShown.add(key)) return;
+    final recorded = await _record(ProductEventKind.externalResourceShown, {
+      'resource_id': catalogId,
+      'provider_category': kind,
+    });
+    if (!recorded) _linksShown.remove(key);
   }
 
   void _scheduleFlush() {

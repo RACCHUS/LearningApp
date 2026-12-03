@@ -122,14 +122,38 @@ void main() {
     expect(valueOf('Share that found nothing'), '18.5%');
     expect(valueOf('Official links'), 'Withheld (fewer than 5 people)');
     expect(valueOf('Lessons for a gap in outside study'), 'None');
-    expect(find.text('Issuer or board'), findsNothing);
+    expect(valueOf('Links shown'), '34 links to 24 people');
+    expect(valueOf('Of those, opened'), '12 links by 7 people');
+    expect(valueOf('Share of shown links opened'), '35.3%');
+    expect(valueOf('Came back to LearningApp'), '12 times by 12 people');
+    expect(valueOf('Share that came back'), '46.2%');
+    expect(
+      valueOf('Answered a question we scored'),
+      'Withheld (fewer than 5 people)',
+    );
+    // Shown, opened, and where they come from; not the withheld total.
+    expect(find.text('Issuer or board'), findsNWidgets(3));
     expect(find.textContaining('Activation and retention'), findsOneWidget);
+  });
+
+  testWidgets('where official links come from shows without any people', (
+    tester,
+  ) async {
+    await open(tester, _Service(suffix: 'empty'), 'Usage & discovery');
+    expect(valueOf('Issuer or board'), '1 listing, checked 2001-02-03');
+    expect(
+      valueOf('Official preparation'),
+      '1 listing, checked 2001-02-04 to 2001-02-05',
+    );
+    expect(valueOf('Regulator'), 'None');
+    expect(find.text('Links shown'), findsNothing);
   });
 
   testWidgets('a withheld part is explained, not shown', (tester) async {
     await open(tester, _Service(suffix: 'part_withheld'), 'Usage & discovery');
     expect(valueOf('Searches'), '12 searches by 7 people');
     expect(valueOf('Split not shown'), 'One part rests on fewer than 5 people');
+    expect(find.textContaining('Nothing recorded is 7 days old'), findsOneWidget);
     expect(find.text('Found nothing'), findsNothing);
     expect(
       valueOf('Share that found nothing'),

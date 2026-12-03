@@ -497,18 +497,22 @@ class TargetDetailScreen extends ConsumerWidget {
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: DesignTokens.space2),
-            OutlinedButton.icon(
-              key: const Key('goal-view-official-source'),
-              onPressed: () => openOfficialLink(
-                context,
-                issuer.officialUrl,
-                kind: OfficialLinkKind.issuer,
-                catalogId: issuer.catalogId,
-                copiedMessage:
-                    'Source site could not open; official URL copied',
+            OfficialLinkShown(
+              kind: OfficialLinkKind.issuer,
+              catalogId: issuer.catalogId,
+              child: OutlinedButton.icon(
+                key: const Key('goal-view-official-source'),
+                onPressed: () => openOfficialLink(
+                  context,
+                  issuer.officialUrl,
+                  kind: OfficialLinkKind.issuer,
+                  catalogId: issuer.catalogId,
+                  copiedMessage:
+                      'Source site could not open; official URL copied',
+                ),
+                icon: const Icon(Icons.open_in_new, size: 18),
+                label: const Text('Official issuer or regulator page'),
               ),
-              icon: const Icon(Icons.open_in_new, size: 18),
-              label: const Text('Official issuer or regulator page'),
             ),
           ],
         ),
