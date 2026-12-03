@@ -118,7 +118,9 @@ def build_manifest() -> dict:
             # "psychometrically grounded"; lessons and items unchanged.
             # 2026-R4 (2026-12-03): each held-out check is linked to the concept it
             # tests, not to all of its objective's; lessons and items unchanged.
-            "version_code": "2026-R4",
+            # 2026-R5 (2026-12-03): 22 more held-out checks, for the 11 concepts the
+            # diagnostic had no question about; lessons and items unchanged.
+            "version_code": "2026-R5",
             "version_title": "CLEP College Algebra (2026)",
             "version_description": "Covers all 4 topic areas of the College Board's CLEP College Algebra exam. Made by LearningApp, with references to OpenStax College Algebra 1e. Not a College Board course.",
         },

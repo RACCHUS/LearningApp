@@ -1,0 +1,35 @@
+from sympy import *
+x = symbols('x', positive=True)
+T = symbols('T')
+k = symbols('k', real=True)
+# Q1
+sol = solve(Eq(8000*exp(10*k), 12000), k)[0]
+print("Q1 k=", sol, N(sol))
+for n, v in enumerate([log(1.5)/10, 1.5/10, 10*log(1.5), log(4000)/10]):
+    print(" opt", n, N(v), abs(N(v - sol)) < 1e-9)
+# Q2
+area = expand((2*x+5)*(x+3) - x**2)
+print("Q2", area)
+for n, v in enumerate([x**2+11*x+15, 2*x**2+11*x+15, x**2+15, 3*x**2+11*x+15]):
+    print(" opt", n, simplify(v-area) == 0)
+# Q3
+f = lambda u: 3*u+6
+g = lambda u: u/3-6
+print("Q3", expand(f(g(x))), "g(f(x))", expand(g(f(x))))
+for n, d in enumerate([0, -4, -12, -24]):
+    print(" opt", n, simplify(f(g(x)) - (x+d)) == 0)
+# Q4
+s = solve(Eq(-5*T**2+30*T, 40), T)
+print("Q4", s)
+for n, o in enumerate([[2, 4], [3], [2], [0, 6]]):
+    print(" opt", n, sorted(o) == sorted(s))
+# Q5
+opts = [lambda X: 3*log(X, 2), lambda X: log(X, 2)-3, lambda X: 3/log(X, 2), lambda X: log(X, 2)/3]
+for n, v in enumerate(opts):
+    print(" opt", n, [N(log(X, 8) - v(X)) for X in (2, 5, 10)])
+# Q6
+h = -16*T**2+96*T+5
+tv = solve(diff(h, T), T)[0]
+print("Q6", tv, h.subs(T, tv))
+for n, v in enumerate([144, 3, 149, 245]):
+    print(" opt", n, v == h.subs(T, tv))

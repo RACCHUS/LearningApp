@@ -1,0 +1,22 @@
+1-2-g first-sign-only: 2*x**2 - 8*x -> 2*x**2 - 13*x
+1-2-h wrong synthetic with +3: [2, 9, 19, 60]
+2-1-g sign slip: [4]  2-1-h slip: [4]
+4-3-h twelve adds: 56 456
+4-4-g terms: [1, 12, 54, 108, 81] no-binomial third: 9 18x^2 = 2*9 or 6*3?
+2-5-g simple interest 1+0.04*5 = 1.2
+4-3-i S= 27/5
+4-3-j 1-r= 2/5
+1-5-h x=8: 3log2x 9 (target 1)
+1-5-h x=8: log2x-3 0 (target 1)
+1-5-h x=8: 3/log2x 1 (target 1)
+1-5-h x=8: log2x/3 1 (target 1)
+1-5-h x=4: 3log2x 6 (target log_8 4 = 2/3)
+1-5-h x=4: log2x-3 -1 (target log_8 4 = 2/3)
+1-5-h x=4: 3/log2x 3/2 (target log_8 4 = 2/3)
+1-5-h x=4: log2x/3 2/3 (target log_8 4 = 2/3)
+bridge roots [0, 20] vertex x [10]
+garden roots [0, 20] vertex x [10]
+3-5-g g(f(x)) = x - 4  f(g) = x - 12
+-x + 1 + 2/(x + 1) x - 2 + 3/(x + 2)
+3-6 lesson example 2*x + 5 + 5/(x - 1)
+(2*x**2 - 3*x + 1, 0)

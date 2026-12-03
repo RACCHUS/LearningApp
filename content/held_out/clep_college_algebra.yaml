@@ -1,6 +1,6 @@
-# Held-out check items for CLEP College Algebra (20 objectives x 6 = 120).
+# Held-out check items for CLEP College Algebra (142: at least 6 for each of 20 objectives).
 #
-# Ingestion plan v1.2 §8.6 / D-14: 6 independent check items per objective,
+# Ingestion plan v1.2 §8.6 / D-14: at least 6 independent check items per objective,
 # none shared with the course's lessons, formative questions or protected
 # simulation-exam items. These are ORIGINAL items written for LearningApp.
 # The College Board outline and OpenStax College Algebra 1e are cited for
@@ -13,6 +13,9 @@
 # different model or a fresh session, working through the AI review
 # checklist with its own SymPy check.
 # Evidence: content/held_out/reviews/clep_college_algebra/.
+# 22 more (ids ending -g to -j) approved 2026-12-03 the same way, so that the
+# diagnostic, which serves only choice questions, can ask about every concept.
+# Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/.
 #
 # Every item carries a `verify` block that tool/verify_held_out_items.py
 # checks with sympy. See docs/content_intelligence/HELD_OUT_CHECKS_DESIGN.md.
@@ -474,6 +477,72 @@ items:
     reviewer_ref: ai-review:claude-sonnet-5-5
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; solved independently with its own SymPy check without reading verify blocks; scanned the course lessons and items for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_college_algebra/'
     reviewed_on: '2026-11-30'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-1-2-g
+  objective: '1.2'
+  concepts:
+  - alg-polynomial-arithmetic
+  citation: 'CLEP College Algebra objective 1.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.4: Polynomials; Section 1.5: Factoring Polynomials (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Simplify $(x + 4)(x^2 - 2x) - (x^3 - 5x)$.
+  response_spec:
+    options:
+    - $2x^2 - 13x$
+    - $6x^2 - 3x$
+    - $2x^2 - 3x$
+    - $2x^3 + 2x^2 - 13x$
+  scoring_spec:
+    correct_index: 2
+  explanation: 'Multiply first: $(x + 4)(x^2 - 2x) = x^3 + 2x^2 - 8x$. Subtracting $x^3 - 5x$ changes the sign of both of its terms: $x^3 + 2x^2 - 8x - x^3 + 5x = 2x^2 - 3x$. Changing only the first sign gives $2x^2 - 13x$.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    expression: (x + 4)*(x**2 - 2*x) - (x**3 - 5*x)
+    options:
+    - 2*x**2 - 13*x
+    - 6*x**2 - 3*x
+    - 2*x**2 - 3*x
+    - 2*x**3 + 2*x**2 - 13*x
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-1-2-h
+  objective: '1.2'
+  concepts:
+  - alg-polynomial-arithmetic
+  citation: 'CLEP College Algebra objective 1.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.4: Polynomials; Section 1.5: Factoring Polynomials (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A rectangular lawn measures $2x + 5$ by $x + 3$. A square pond with side $x$ is dug in it. Which polynomial gives the area of lawn that is left?
+  response_spec:
+    options:
+    - $x^2 + 11x + 15$
+    - $2x^2 + 11x + 15$
+    - $x^2 + 15$
+    - $3x^2 + 11x + 15$
+  scoring_spec:
+    correct_index: 0
+  explanation: 'The whole rectangle has area $(2x + 5)(x + 3) = 2x^2 + 6x + 5x + 15 = 2x^2 + 11x + 15$. Subtract the square: $2x^2 + 11x + 15 - x^2 = x^2 + 11x + 15$. Multiplying only the first terms and the last terms loses the $11x$.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    expression: (2*x + 5)*(x + 3) - x**2
+    options:
+    - x**2 + 11*x + 15
+    - 2*x**2 + 11*x + 15
+    - x**2 + 15
+    - 3*x**2 + 11*x + 15
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
     review_status: approved
     rights_review_status: approved
 - id: clepalg-ho-1-3-a
@@ -1001,6 +1070,74 @@ items:
     reviewed_on: '2026-11-30'
     review_status: approved
     rights_review_status: approved
+- id: clepalg-ho-1-5-g
+  objective: '1.5'
+  concepts:
+  - alg-change-of-base
+  citation: 'CLEP College Algebra objective 1.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.3: Logarithmic Functions; Section 6.5: Logarithmic Properties (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which expression equals $\log_7 20$?
+  response_spec:
+    options:
+    - $\dfrac{\ln 7}{\ln 20}$
+    - $\dfrac{\ln 20}{\ln 7}$
+    - $\ln \dfrac{20}{7}$
+    - $(\ln 20)(\ln 7)$
+  scoring_spec:
+    correct_index: 1
+  explanation: 'The change-of-base formula puts the logarithm of the argument over the logarithm of the old base: $\log_7 20 = \frac{\ln 20}{\ln 7}$. A quotient of logarithms is not the logarithm of a quotient, so $\ln \frac{20}{7}$ is a different number.'
+  difficulty: intermediate
+  cognitive_level: comprehension
+  verify:
+    expression: log(20)/log(7)
+    options:
+    - log(7)/log(20)
+    - log(20)/log(7)
+    - log(Rational(20, 7))
+    - log(20)*log(7)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-1-5-h
+  objective: '1.5'
+  concepts:
+  - alg-change-of-base
+  citation: 'CLEP College Algebra objective 1.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.3: Logarithmic Functions; Section 6.5: Logarithmic Properties (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: For $x > 0$, which expression equals $\log_8 x$?
+  response_spec:
+    options:
+    - $3\log_2 x$
+    - $\log_2 x - 3$
+    - $\dfrac{3}{\log_2 x}$
+    - $\dfrac{\log_2 x}{3}$
+  scoring_spec:
+    correct_index: 3
+  explanation: 'Changing to base 2, $\log_8 x = \frac{\log_2 x}{\log_2 8}$, and $\log_2 8 = 3$. Check with $x = 4$: $8^{2/3} = 4$, so $\log_8 4 = \frac{2}{3}$, and $\frac{\log_2 4}{3} = \frac{2}{3}$.'
+  difficulty: intermediate
+  cognitive_level: comprehension
+  verify:
+    expression: log(x, 8)
+    substitute:
+      x: 5
+    options:
+    - 3*log(x, 2)
+    - log(x, 2) - 3
+    - 3/log(x, 2)
+    - log(x, 2)/3
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
 - id: clepalg-ho-2-1-a
   objective: '2.1'
   concepts:
@@ -1175,6 +1312,72 @@ items:
     reviewed_on: '2026-11-30'
     review_status: approved
     rights_review_status: approved
+- id: clepalg-ho-2-1-g
+  objective: '2.1'
+  concepts:
+  - alg-linear-equations
+  citation: 'CLEP College Algebra objective 2.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.3: Models and Applications; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Solve $4(x - 2) = 7 - (x + 5)$.
+  response_spec:
+    options:
+    - $x = 4$
+    - $x = 2$
+    - $x = \frac{10}{3}$
+    - $x = \frac{4}{5}$
+  scoring_spec:
+    correct_index: 1
+  explanation: 'Distribute on both sides: $4x - 8 = 7 - x - 5 = 2 - x$. Then $5x = 10$ and $x = 2$. Forgetting to change the sign of the $5$ gives $x = 4$.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    real_root_of: 4*(x - 2) - (7 - (x + 5))
+    options:
+    - '4'
+    - '2'
+    - Rational(10, 3)
+    - Rational(4, 5)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-2-1-h
+  objective: '2.1'
+  concepts:
+  - alg-linear-equations
+  citation: 'CLEP College Algebra objective 2.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.3: Models and Applications; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Solve $\dfrac{3x + 1}{2} = 2x - 3$.
+  response_spec:
+    options:
+    - $x = 4$
+    - $x = -7$
+    - $x = 5$
+    - $x = 7$
+  scoring_spec:
+    correct_index: 3
+  explanation: 'Multiply both sides by 2, including the $-3$: $3x + 1 = 4x - 6$. Subtract $3x$ and add $6$: $x = 7$. Multiplying only the $2x$ by 2 gives $x = 4$.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    real_root_of: (3*x + 1)/2 - (2*x - 3)
+    options:
+    - '4'
+    - '-7'
+    - '5'
+    - '7'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
 - id: clepalg-ho-2-2-a
   objective: '2.2'
   concepts:
@@ -1341,6 +1544,72 @@ items:
     reviewer_ref: ai-review:claude-sonnet-5-5
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; solved independently with its own SymPy check without reading verify blocks; scanned the course lessons and items for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_college_algebra/'
     reviewed_on: '2026-11-30'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-2-2-g
+  objective: '2.2'
+  concepts:
+  - alg-quadratic-projectile-model
+  citation: 'CLEP College Algebra objective 2.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.5: Quadratic Equations; Section 5.1: Quadratic Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A ball is thrown straight up. Its height after $t$ seconds is $h(t) = -16t^2 + 96t + 5$ feet. What is its greatest height?
+  response_spec:
+    options:
+    - 144 feet
+    - 3 feet
+    - 149 feet
+    - 245 feet
+  scoring_spec:
+    correct_index: 2
+  explanation: 'The path is symmetric: the ball is 5 feet high at $t = 0$ and again at $t = 6$, so it is highest halfway, at $t = 3$ seconds (the vertex, $-\frac{b}{2a}$). Then $h(3) = -16(9) + 96(3) + 5 = 149$ feet. The number 3 is the time, not the height.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    maximum_of: -16*x**2 + 96*x + 5
+    options:
+    - '144'
+    - '3'
+    - '149'
+    - '245'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-2-2-h
+  objective: '2.2'
+  concepts:
+  - alg-quadratic-projectile-model
+  citation: 'CLEP College Algebra objective 2.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.5: Quadratic Equations; Section 5.1: Quadratic Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A ball is kicked from the ground. Its height after $t$ seconds is $h(t) = -5t^2 + 30t$ meters. When is it exactly 40 meters high?
+  response_spec:
+    options:
+    - After 2 seconds and again after 4 seconds
+    - After 3 seconds only
+    - After 2 seconds only
+    - After 0 seconds and again after 6 seconds
+  scoring_spec:
+    correct_index: 0
+  explanation: 'Set the height equal to 40: $-5t^2 + 30t = 40$, so $t^2 - 6t + 8 = 0$ and $(t - 2)(t - 4) = 0$. The ball passes 40 meters on the way up at 2 seconds and on the way down at 4 seconds. At 0 and 6 seconds it is on the ground.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    solution_set_of: -5*x**2 + 30*x - 40
+    options:
+    - FiniteSet(2, 4)
+    - FiniteSet(3)
+    - FiniteSet(2)
+    - FiniteSet(0, 6)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
     review_status: approved
     rights_review_status: approved
 - id: clepalg-ho-2-3-a
@@ -1874,6 +2143,72 @@ items:
     reviewed_on: '2026-11-30'
     review_status: approved
     rights_review_status: approved
+- id: clepalg-ho-2-5-g
+  objective: '2.5'
+  concepts:
+  - alg-growth-decay-models
+  citation: 'CLEP College Algebra objective 2.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.6: Exponential and Logarithmic Equations; Section 6.7: Exponential and Logarithmic Models (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: An account starts with 3,000 dollars and earns 4% a year, compounded continuously. Which expression gives the balance in dollars after 5 years?
+  response_spec:
+    options:
+    - $3000(1.04)^5$
+    - $3000e^{20}$
+    - $3000e^{0.2}$
+    - $3000(1.2)$
+  scoring_spec:
+    correct_index: 2
+  explanation: 'Continuous compounding uses $A = Pe^{rt}$ with the rate as a decimal: $rt = (0.04)(5) = 0.2$, so $A = 3000e^{0.2}$. $3000(1.04)^5$ is interest compounded once a year, and $3000(1.2)$ is simple interest.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    expression: 3000*exp(Rational(4, 100)*5)
+    options:
+    - 3000*Rational(104, 100)**5
+    - 3000*exp(20)
+    - 3000*exp(Rational(1, 5))
+    - 3000*Rational(12, 10)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-2-5-h
+  objective: '2.5'
+  concepts:
+  - alg-growth-decay-models
+  citation: 'CLEP College Algebra objective 2.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.6: Exponential and Logarithmic Equations; Section 6.7: Exponential and Logarithmic Models (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A town of 8,000 people grows according to $P(t) = 8000e^{kt}$, where $t$ is in years. After 10 years it has 12,000 people. Which expression gives $k$?
+  response_spec:
+    options:
+    - $\dfrac{\ln 1.5}{10}$
+    - $\dfrac{1.5}{10}$
+    - $10 \ln 1.5$
+    - $\dfrac{\ln 4000}{10}$
+  scoring_spec:
+    correct_index: 0
+  explanation: 'Put in the known values: $12000 = 8000e^{10k}$, so $1.5 = e^{10k}$. Take the natural logarithm: $\ln 1.5 = 10k$, so $k = \frac{\ln 1.5}{10}$. Leaving out the logarithm gives $\frac{1.5}{10}$, but $e^{10k}$ would then be $e^{1.5}$, about 4.5, not 1.5.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    real_root_of: 12000 - 8000*exp(10*x)
+    options:
+    - log(Rational(3, 2))/10
+    - Rational(15, 100)
+    - 10*log(Rational(3, 2))
+    - log(4000)/10
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
 - id: clepalg-ho-3-1-a
   objective: '3.1'
   concepts:
@@ -2249,6 +2584,72 @@ items:
     reviewer_ref: ai-review:claude-sonnet-5-5
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; solved independently with its own SymPy check without reading verify blocks; scanned the course lessons and items for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_college_algebra/'
     reviewed_on: '2026-11-30'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-3-2-g
+  objective: '3.2'
+  concepts:
+  - alg-function-arithmetic
+  citation: 'CLEP College Algebra objective 3.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.4: Composition of Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Let $f(x) = x^2 - 3x$ and $g(x) = 2x + 1$. Which expression is $(fg)(x)$?
+  response_spec:
+    options:
+    - $4x^2 - 2x - 2$
+    - $x^2 - x + 1$
+    - $2x^3 - 3x$
+    - $2x^3 - 5x^2 - 3x$
+  scoring_spec:
+    correct_index: 3
+  explanation: '$(fg)(x)$ means $f(x) \cdot g(x)$: $(x^2 - 3x)(2x + 1) = 2x^3 + x^2 - 6x^2 - 3x = 2x^3 - 5x^2 - 3x$. $4x^2 - 2x - 2$ is the composition $f(g(x))$, and $x^2 - x + 1$ is the sum.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    expression: (x**2 - 3*x)*(2*x + 1)
+    options:
+    - 4*x**2 - 2*x - 2
+    - x**2 - x + 1
+    - 2*x**3 - 3*x
+    - 2*x**3 - 5*x**2 - 3*x
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-3-2-h
+  objective: '3.2'
+  concepts:
+  - alg-function-arithmetic
+  citation: 'CLEP College Algebra objective 3.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.4: Composition of Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Let $f(x) = \sqrt{x + 2}$ and $g(x) = x - 3$. What is the domain of the quotient $f/g$?
+  response_spec:
+    options:
+    - $[-2, \infty)$
+    - $[-2, 3) \cup (3, \infty)$
+    - $(3, \infty)$
+    - $(-\infty, 3) \cup (3, \infty)$
+  scoring_spec:
+    correct_index: 1
+  explanation: The quotient needs both functions to be defined and $g(x) \neq 0$. $\sqrt{x + 2}$ needs $x \geq -2$, and $x - 3 \neq 0$ removes $x = 3$, leaving $[-2, 3) \cup (3, \infty)$.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    domain_of: sqrt(x + 2)/(x - 3)
+    options:
+    - Interval(-2, oo)
+    - Union(Interval.Ropen(-2, 3), Interval.open(3, oo))
+    - Interval.open(3, oo)
+    - Union(Interval.open(-oo, 3), Interval.open(3, oo))
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
     review_status: approved
     rights_review_status: approved
 - id: clepalg-ho-3-3-a
@@ -2794,6 +3195,76 @@ items:
     reviewed_on: '2026-11-30'
     review_status: approved
     rights_review_status: approved
+- id: clepalg-ho-3-5-g
+  objective: '3.5'
+  concepts:
+  - alg-inverse-verification
+  citation: 'CLEP College Algebra objective 3.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.7: Inverse Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A student says that $f(x) = 3x + 6$ and $g(x) = \dfrac{x}{3} - 6$ are inverses of each other. What does $f(g(x))$ show?
+  response_spec:
+    options:
+    - $f(g(x)) = x$, so they are inverses
+    - $f(g(x)) = x - 4$, so they are not inverses
+    - $f(g(x)) = x - 12$, so they are not inverses
+    - $f(g(x)) = x - 24$, so they are not inverses
+  scoring_spec:
+    correct_index: 2
+  explanation: $f(g(x)) = 3\left(\frac{x}{3} - 6\right) + 6 = x - 18 + 6 = x - 12$. Inverses must give exactly $x$, so these are not inverses. Forgetting to multiply the $-6$ by 3 gives $x$, and $x - 4$ is $g(f(x))$.
+  difficulty: intermediate
+  cognitive_level: analysis
+  verify:
+    expression: 3*(x/3 - 6) + 6
+    options:
+    - x
+    - x - 4
+    - x - 12
+    - x - 24
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-3-5-h
+  objective: '3.5'
+  concepts:
+  - alg-inverse-verification
+  citation: 'CLEP College Algebra objective 3.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.7: Inverse Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: For which pair of functions is it true that $f(g(x)) = x$ and $g(f(x)) = x$?
+  response_spec:
+    options:
+    - $f(x) = 2x - 8$ and $g(x) = \dfrac{x}{2} + 4$
+    - $f(x) = x + 5$ and $g(x) = 5 - x$
+    - $f(x) = 4x$ and $g(x) = \dfrac{1}{4x}$
+    - $f(x) = 3x + 1$ and $g(x) = \dfrac{x}{3} - 1$
+  scoring_spec:
+    correct_index: 0
+  explanation: $2\left(\frac{x}{2} + 4\right) - 8 = x$ and $\frac{2x - 8}{2} + 4 = x$, so the first pair are inverses. The others give $f(g(x)) = 10 - x$, $\frac{1}{x}$ and $x - 2$.
+  difficulty: intermediate
+  cognitive_level: analysis
+  verify:
+    composes_to: x
+    options:
+    - - 2*x - 8
+      - x/2 + 4
+    - - x + 5
+      - 5 - x
+    - - 4*x
+      - 1/(4*x)
+    - - 3*x + 1
+      - x/3 - 1
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
 - id: clepalg-ho-3-6-a
   objective: '3.6'
   concepts:
@@ -2959,6 +3430,72 @@ items:
     reviewer_ref: ai-review:claude-sonnet-5-5
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; solved independently with its own SymPy check without reading verify blocks; scanned the course lessons and items for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_college_algebra/'
     reviewed_on: '2026-11-30'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-3-6-g
+  objective: '3.6'
+  concepts:
+  - alg-rational-end-behavior
+  citation: 'CLEP College Algebra objective 3.6 (College Board outline, reference only); OpenStax College Algebra 1e, Section 5.6: Rational Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What happens to the values of $f(x) = \dfrac{x^2 + 1}{x - 3}$ as $x \to -\infty$?
+  response_spec:
+    options:
+    - They increase without bound
+    - They decrease without bound
+    - They approach 0
+    - They approach 1
+  scoring_spec:
+    correct_index: 1
+  explanation: The numerator has the higher degree, so far from zero $f(x)$ behaves like $\frac{x^2}{x} = x$. As $x \to -\infty$ the values therefore decrease without bound.
+  difficulty: intermediate
+  cognitive_level: analysis
+  verify:
+    expression: limit((x**2 + 1)/(x - 3), x, -oo)
+    options:
+    - oo
+    - -oo
+    - '0'
+    - '1'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-3-6-h
+  objective: '3.6'
+  concepts:
+  - alg-rational-end-behavior
+  citation: 'CLEP College Algebra objective 3.6 (College Board outline, reference only); OpenStax College Algebra 1e, Section 5.6: Rational Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: For which function do the values of $f(x)$ increase without bound as $x$ increases without bound?
+  response_spec:
+    options:
+    - $f(x) = \dfrac{4x + 1}{x - 5}$
+    - $f(x) = \dfrac{3 - x^2}{x + 1}$
+    - $f(x) = \dfrac{x + 7}{x^2 + 1}$
+    - $f(x) = \dfrac{x^2 - 1}{x + 2}$
+  scoring_spec:
+    correct_index: 3
+  explanation: Compare the leading terms. $\frac{x^2}{x} = x$ grows without bound. The others behave like $\frac{4x}{x} = 4$, $\frac{-x^2}{x} = -x$ and $\frac{x}{x^2} = \frac{1}{x}$, which approach 4, decrease without bound, and approach 0.
+  difficulty: intermediate
+  cognitive_level: analysis
+  verify:
+    expression: oo
+    options:
+    - limit((4*x + 1)/(x - 5), x, oo)
+    - limit((3 - x**2)/(x + 1), x, oo)
+    - limit((x + 7)/(x**2 + 1), x, oo)
+    - limit((x**2 - 1)/(x + 2), x, oo)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
     review_status: approved
     rights_review_status: approved
 - id: clepalg-ho-4-1-a
@@ -3477,6 +4014,140 @@ items:
     reviewed_on: '2026-11-30'
     review_status: approved
     rights_review_status: approved
+- id: clepalg-ho-4-3-g
+  objective: '4.3'
+  concepts:
+  - alg-arithmetic-sequences
+  citation: 'CLEP College Algebra objective 4.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.1: Sequences and Their Notations; Section 9.2: Arithmetic Sequences; Section 9.3: Geometric Sequences; Section 9.4: Series and Their Notations (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: In an arithmetic sequence, $a_3 = 11$ and $a_7 = 27$. What is $a_1$?
+  response_spec:
+    options:
+    - '7'
+    - '3'
+    - '4'
+    - '-1'
+  scoring_spec:
+    correct_index: 1
+  explanation: 'From the 3rd to the 7th term there are 4 steps, so $d = \frac{27 - 11}{4} = 4$. Going back 2 steps from $a_3$: $a_1 = 11 - 2(4) = 3$. The number 4 is the common difference, and 7 is $a_2$.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    system_solve_for:
+    - x + 2*y - 11
+    - x + 6*y - 27
+    variable: x
+    options:
+    - '7'
+    - '3'
+    - '4'
+    - '-1'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-4-3-h
+  objective: '4.3'
+  concepts:
+  - alg-arithmetic-sequences
+  citation: 'CLEP College Algebra objective 4.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.1: Sequences and Their Notations; Section 9.2: Arithmetic Sequences; Section 9.3: Geometric Sequences; Section 9.4: Series and Their Notations (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: The front row of a theater has 20 seats, and each row behind it has 3 more seats than the row in front. How many seats are in the first 12 rows altogether?
+  response_spec:
+    options:
+    - '53'
+    - '456'
+    - '240'
+    - '438'
+  scoring_spec:
+    correct_index: 3
+  explanation: The 12th row has $20 + 11(3) = 53$ seats. The total is $\frac{12}{2}(20 + 53) = 438$. Adding 3 twelve times instead of eleven gives 456, and 53 is only the last row.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    expression: Sum(20 + 3*(n - 1), (n, 1, 12)).doit()
+    options:
+    - '53'
+    - '456'
+    - '240'
+    - '438'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-4-3-i
+  objective: '4.3'
+  concepts:
+  - alg-infinite-geometric-series
+  citation: 'CLEP College Algebra objective 4.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.1: Sequences and Their Notations; Section 9.2: Arithmetic Sequences; Section 9.3: Geometric Sequences; Section 9.4: Series and Their Notations (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which infinite geometric series has a finite sum?
+  response_spec:
+    options:
+    - $1 + 1.1 + 1.21 + \cdots$
+    - $2 - 3 + 4.5 - \cdots$
+    - $9 - 6 + 4 - \cdots$
+    - $4 - 4 + 4 - \cdots$
+  scoring_spec:
+    correct_index: 2
+  explanation: 'The sum is finite only when $|r| < 1$. The ratios are $1.1$, $-1.5$, $-\frac{2}{3}$ and $-1$, so only $9 - 6 + 4 - \cdots$ has a finite sum: $\frac{9}{1 + 2/3} = 5.4$.'
+  difficulty: intermediate
+  cognitive_level: analysis
+  verify:
+    largest_of:
+    - -Abs(Rational(11, 10))
+    - -Abs(Rational(-3, 2))
+    - -Abs(Rational(-6, 9))
+    - -Abs(-1)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-4-3-j
+  objective: '4.3'
+  concepts:
+  - alg-infinite-geometric-series
+  citation: 'CLEP College Algebra objective 4.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.1: Sequences and Their Notations; Section 9.2: Arithmetic Sequences; Section 9.3: Geometric Sequences; Section 9.4: Series and Their Notations (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: An infinite geometric series has first term 10 and sum 25. What is its common ratio?
+  response_spec:
+    options:
+    - $\frac{3}{5}$
+    - $\frac{2}{5}$
+    - $-\frac{3}{5}$
+    - $\frac{5}{2}$
+  scoring_spec:
+    correct_index: 0
+  explanation: $\frac{10}{1 - r} = 25$ gives $1 - r = \frac{10}{25} = \frac{2}{5}$, so $r = \frac{3}{5}$. $\frac{2}{5}$ is $1 - r$, not $r$.
+  difficulty: intermediate
+  cognitive_level: analysis
+  verify:
+    real_root_of: 10/(1 - x) - 25
+    options:
+    - Rational(3, 5)
+    - Rational(2, 5)
+    - Rational(-3, 5)
+    - Rational(5, 2)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
 - id: clepalg-ho-4-4-a
   objective: '4.4'
   concepts:
@@ -3634,5 +4305,71 @@ items:
     reviewer_ref: ai-review:claude-sonnet-5-5
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; solved independently with its own SymPy check without reading verify blocks; scanned the course lessons and items for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_college_algebra/'
     reviewed_on: '2026-11-30'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-4-4-g
+  objective: '4.4'
+  concepts:
+  - alg-binomial-theorem
+  citation: 'CLEP College Algebra objective 4.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.5: Counting Principles; Section 9.6: Binomial Theorem (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: When $(x + 3)^4$ is expanded in descending powers of $x$, what is the third term?
+  response_spec:
+    options:
+    - $9x^2$
+    - $54x^2$
+    - $108x$
+    - $18x^2$
+  scoring_spec:
+    correct_index: 1
+  explanation: 'The third term has $k = 2$: $\binom{4}{2}x^{2}(3)^2 = 6 \cdot 9x^2 = 54x^2$. Leaving out $\binom{4}{2}$ gives $9x^2$, and $108x$ is the fourth term.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    expression: (x + 3)**4 - x**4 - 12*x**3 - 108*x - 81
+    options:
+    - 9*x**2
+    - 54*x**2
+    - 108*x
+    - 18*x**2
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: clepalg-ho-4-4-h
+  objective: '4.4'
+  concepts:
+  - alg-binomial-theorem
+  citation: 'CLEP College Algebra objective 4.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.5: Counting Principles; Section 9.6: Binomial Theorem (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which is the expansion of $(3x - 1)^3$?
+  response_spec:
+    options:
+    - $27x^3 - 1$
+    - $27x^3 - 9x^2 + 9x - 1$
+    - $27x^3 + 27x^2 + 9x + 1$
+    - $27x^3 - 27x^2 + 9x - 1$
+  scoring_spec:
+    correct_index: 3
+  explanation: '$(3x)^3 + 3(3x)^2(-1) + 3(3x)(-1)^2 + (-1)^3 = 27x^3 - 27x^2 + 9x - 1$. In the second term the 3 inside $(3x)^2$ is squared too: $3 \cdot 9x^2$.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    expression: (3*x - 1)**3
+    options:
+    - 27*x**3 - 1
+    - 27*x**3 - 9*x**2 + 9*x - 1
+    - 27*x**3 + 27*x**2 + 9*x + 1
+    - 27*x**3 - 27*x**2 + 9*x - 1
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, College Board and OpenStax cited for alignment only. Evidence: content/held_out/reviews/clep_algebra_uncovered_concepts/'
+    reviewed_on: '2026-12-03'
     review_status: approved
     rights_review_status: approved
