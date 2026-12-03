@@ -80,6 +80,22 @@ Fixing it needs a new target type in the database and a label for it in the app,
 
 A new software title therefore declares `target_type: course` in its manifest and needs nothing else for its label.
 
+**Released 2026-12-03 (UTC):**
+
+| Step | Record |
+|---|---|
+| Pull request | #496, merged as `c512529c`; Flutter CI run 47010508386 passed |
+| Web release | Built from the merged tree, preview channel `course-type`, cloned to live; live `main.dart.js` hash `b9af4679` (was `a7b32c11`). Released before the migration, because the old app shows a type it does not know as "Career" |
+| Migration | Guarded deploy from `c512529c`, deployment id `2026-12-03T01:31:13.074020Z`; one migration applied, production 212/212 with exact parity |
+
+Checked afterwards:
+
+- **Production rows:** the only published targets typed `certification` are the three real ones. Five are `course` and the two CLEP entries are `standardized_exam`. The ingestion function in production requires a type and no longer reads `target_kind`.
+- **Live site as a guest, one desktop browser:** searching "Microsoft" lists Word and Excel Fundamentals as "Course · Catalog"; the Word course page badge says "Course"; "Courses & Lessons" lists the five courses; "Certifications" lists only CompTIA Security+, CompTIA A+ and AWS Certified Solutions Architect, each "Certification · Catalog"; "Exams" shows CLEP Introductory Psychology as "Standardized Exam". No console errors.
+- **Signed in:** checked in the database only. Read as a signed-in role, the 23 catalog rows carry the same types as for a guest. The Library was **not** opened in a browser with a signed-in account, and no phone was used.
+
+Not done: the `mcp-public` Edge Function was not redeployed, so its `category` filter does not yet accept `course` (`mcp.remote` is off; results already report the stored type).
+
 ## Phase 3 exit criteria
 
 | Criterion | Where it stands |
