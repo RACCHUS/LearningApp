@@ -1,0 +1,14 @@
+[
+{"id":"wd-ho-1-1-g","answer":1,"confidence":92,"note":"Only heading-styled lines appear in the Headings list."},
+{"id":"wd-ho-1-1-h","answer":2,"confidence":85,"note":"Overview, Costs, Timeline are top level; Staff and Equipment are indented sub-headings. Answer 3. Assumes indented = lower level."},
+{"id":"wd-ho-1-1-i","answer":0,"confidence":95,"note":"Pane lists in document order; Warranty now first."},
+{"id":"wd-ho-1-1-j","answer":3,"confidence":97,"note":"Selecting a heading jumps to it."},
+{"id":"wd-ho-1-1-k","answer":1,"confidence":95,"note":"Navigation pane Headings."},
+{"id":"wd-ho-1-1-l","answer":2,"confidence":93,"note":"Pane updates with the edit."},
+{"id":"xl-ho-1-1-g","answer":60,"confidence":99,"note":"18+12+20=50, +10=60 (PowerShell arithmetic; python is only a Store stub here)."},
+{"id":"xl-ho-1-1-h","answer":19,"confidence":96,"note":"D7 sums D2:D4 only; D5 not referenced, so unchanged. Slight risk the item intends a trap."},
+{"id":"xl-ho-1-1-i","answer":0,"confidence":90,"note":"Formula bar shows formula vs constant."},
+{"id":"xl-ho-1-1-j","answer":60,"confidence":98,"note":"5+10+20+25=60."},
+{"id":"xl-ho-1-1-k","answer":2,"confidence":97,"note":"=SUM(G2:G4)."},
+{"id":"xl-ho-1-1-l","answer":3,"confidence":95,"note":"Automatic calculation recalculates immediately."}
+]

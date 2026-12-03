@@ -2,7 +2,7 @@
 
 **Started:** 2026-12-02, after Phase 2 went live ([EXCEL_WORKBOOK_CHECK.md](EXCEL_WORKBOOK_CHECK.md)).
 **Plan:** [SOFTWARE_LEARNING_PLAN.md](../../SOFTWARE_LEARNING_PLAN.md) §12, Phase 3 (controlled course expansion).
-**Status:** first slice (Word) published to production on 2026-12-03 (UTC). Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
+**Status:** first slice (Word) published to production on 2026-12-03 (UTC). A second version of the Word and Excel courses adds a third concept so learners can take the readiness checks. Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
 
 **Who decided what.** The owner said "Proceed with plan" on 2026-12-02. Every choice below was made by the AI developer (Claude) under the owner's delegation of plan decisions (2026-11-24) and has had no human review.
 
@@ -15,7 +15,7 @@ One lesson, *Headings in Word*, in the target `software-word-fundamentals`:
 - instructions for building a ten-line "Team Update" document in the real Word application and giving it a heading structure (Title, Heading 1, Heading 2, Normal);
 - ten practice questions and five flashcards;
 - a self-checked hands-on task with a ten-point rubric, whose main check is the Navigation pane's list of headings;
-- six held-out check questions meant to count toward readiness. **A learner cannot take them yet**: see "Found while checking signed in" below.
+- six held-out check questions meant to count toward readiness. In `WORD-PILOT-1` a learner could not take them; `WORD-PILOT-2` adds six more and a third concept so that they can. See "Found while checking signed in" and "The fix" below.
 
 Nothing is uploaded. LearningApp does not see the document.
 
@@ -119,7 +119,33 @@ What this means today:
 - For Excel, the workbook check still records verified evidence on one of its two concepts. How the course page's readiness figure treats that evidence was not checked.
 - The six approved checks in each course are stored and counted as coverage, but no learner has been able to answer one.
 
-Not fixed here. The two honest fixes are to give each software course a third concept with its own reviewed checks (content work), or to change the three-concept rule for small courses (a change to the shared engine, which was set that way so a diagnostic is not offered on thin evidence). Until one is done, a software course should not be described as having a working readiness check.
+The two honest fixes were to give each software course a third concept with its own reviewed checks (content work), or to change the three-concept rule for small courses (a change to the shared engine, which was set that way so a diagnostic is not offered on thin evidence). The owner chose the first ("Yes, add concepts").
+
+### The fix: a third concept and six more checks in each course
+
+Reading the diagnostic code for the fix showed the rule is stricter than the paragraph above says. The diagnostic serves only **single-choice and multi-select** items; typed-number items are stored but never offered. So a version needs at least six single-choice or multi-select items on at least three core concepts. Word had six such items; Excel had two (its other four are typed numbers).
+
+| Course | New version | Third concept | New checks |
+|---|---|---|---|
+| Word | `WORD-PILOT-2` | `document-heading-navigation`: using the headings as a list to see the outline and move to a section | `wd-ho-1-1-g` to `-l`, six single-choice |
+| Excel | `EXCEL-PILOT-7` | `spreadsheet-formula-recalculation`: a formula's result updates when a cell it refers to changes | `xl-ho-1-1-g` to `-l`, six single-choice |
+
+Each course now has twelve approved held-out checks: Word twelve single-choice, Excel eight single-choice and four typed-number. The lesson text of both courses is unchanged. Both lessons already taught the third idea (the Navigation pane's list of headings; why a formula's total follows the data), so each third concept names something the lesson covers, and the existing flashcards and practice questions about it are now tagged with it. Word also has one new flashcard.
+
+Two limits to know:
+
+- Every check of an objective is linked to all of that objective's concepts. That is how the held-out loader works for every course. A diagnostic result is therefore evidence about the objective as a whole, not about one concept at a time.
+- The Word navigation concept is narrow: its six checks are all about one list.
+
+**Review.** A different model (Claude Sonnet 5.5) reviewed the twelve new checks in three passes, answering blind before seeing the keys each time. The first pass approved all twelve. A second reviewer, given the six items changed after the first pass, required changes to three: two could be guessed from the pattern of the options and one was a near-copy of a practice question. Those three were rewritten, and a third reviewer approved all six. No reviewer read a Microsoft page or ran Word or Excel. Evidence and the notes that were not acted on: `content/held_out/reviews/software_third_concept/`.
+
+**A guard so this is caught before publishing.** `tool/verify_held_out_items.py`, which CI runs, now fails when a target's held-out checks could not be taken: fewer than six single-choice or multi-select items, or fewer than three concepts. The two numbers are copied from `DiagnosticAssessmentService` and a test compares them with the Dart file.
+
+The guard found one more course with the same problem: the open textbook **Prealgebra** (`open-openstax-prealgebra-1e`) has five single-choice items, the rest typed numbers, so its diagnostic is not offered either. It is listed in the verifier as a known gap and is not fixed here. The other three courses with held-out checks pass.
+
+**Published.** Run numbers and the live check are added below when both versions have been published.
+
+Still not tested: a phone, a screen reader, Word for Mac or the web.
 
 ## Phase 3 exit criteria
 
@@ -127,12 +153,12 @@ Not fixed here. The two honest fixes are to give each software course a third co
 |---|---|
 | A new software title can be added through seed, config and content changes with **zero changes to the shared learning engine** | **Shown for a content-only title.** The Word slice touches `content/`, `data/` and `docs/`, plus one line in a test's list of manifests. No file under `lib/`, `supabase/` or the ingestion tools changed. **Not shown for a title with a checked file:** the workbook check is wired to one exercise (the attempt table's `exercise_id` constraint, the function and the lesson card all name `excel-budget-total-v1`), so a second checked exercise needs engine work |
 | No duplicate skill nodes because an equivalent skill appears in another product | **Not yet exercised.** Word's concepts are new and product-neutral. The test is a second product reusing an existing concept, for example a Google Sheets lesson recording evidence on `spreadsheet-range-summation` with a different software context |
-| Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word makes no verified claim. Readiness for both titles is meant to come from held-out checks whose reviews are recorded per item, but a learner cannot take those checks yet (see "Found while checking signed in"), so today neither title makes a readiness claim from them |
+| Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word makes no verified claim. Readiness for both titles is meant to come from held-out checks whose reviews are recorded per item, and a learner could not take those checks until each course had a third concept (see "The fix"). A readiness figure from them is evidence about the course's one objective as a whole, because every check is linked to all of its concepts |
 
 ## What comes next
 
-0. **Make the readiness checks reachable** for Word and Excel, before adding another title that would have the same gap.
-1. **PowerPoint**, content only, same pattern as Word, with at least three concepts.
+0. ~~Make the readiness checks reachable for Word and Excel.~~ Done by the third-concept change above. Prealgebra has the same gap and belongs to the open-textbook work.
+1. **PowerPoint**, content only, same pattern as Word, with at least three concepts and at least six single-choice checks. The verifier now refuses less.
 2. **Google Sheets**, reusing the two spreadsheet concepts. With the workbook check it needs engine work first: more than one exercise per attempt, the software context taken from the exercise, and fixtures exported by real Google Sheets. Producing those fixtures needs a Google account, which is the owner's to provide.
 3. A `.docx` check for Word only if learners use the Word lesson.
 

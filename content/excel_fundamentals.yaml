@@ -27,9 +27,13 @@ target:
   # EXCEL-PILOT-6 (2026-12-02): the two notes that said uploads are disabled now
   # describe the workbook check (docs/product/EXCEL_WORKBOOK_CHECK.md). Their
   # wording holds whether the switch is on or off.
-  version_code: "EXCEL-PILOT-6"
+  # EXCEL-PILOT-7 (2026-12-02): a third concept, spreadsheet-formula-recalculation,
+  # with six more held-out checks. The diagnostic that serves held-out checks
+  # needs three concepts, so earlier versions' checks could not be taken
+  # (docs/product/SOFTWARE_LEARNING_PHASE3.md). The lesson text is unchanged.
+  version_code: "EXCEL-PILOT-7"
   version_title: "Spreadsheet Basics and Budget Totals"
-  version_description: "Guided practice in the real Microsoft Excel application: one lesson on cell references and summing a range. Not a software replica or a professional credential."
+  version_description: "Guided practice in the real Microsoft Excel application: one lesson on cell references, summing a range and why a formula's total follows the data. Not a software replica or a professional credential."
   # Plan v2.6 §7.1: software documentation changes, so review every 9 months (V2).
   volatility_class: "V2"
 domains:
@@ -66,6 +70,14 @@ domains:
             source_release_id: "microsoft-excel-support-2026-11"
             citation: "Microsoft Support — SUM function"
             prerequisites: ["spreadsheet-cell-reference"]
+          - slug: "spreadsheet-formula-recalculation"
+            name: "Spreadsheet Formula Recalculation"
+            emoji: "🔄"
+            short_definition: "A formula's result updates when a cell it refers to changes."
+            description: "A formula stores a calculation, not its answer. When a cell it refers to changes, the spreadsheet works the result out again; a typed number stays as it was."
+            source_release_id: "microsoft-excel-support-2026-11"
+            citation: "Microsoft Support — Basic tasks in Excel; SUM function"
+            prerequisites: ["spreadsheet-cell-reference"]
         flashcards:
           - front: "In the cell address C2, what do C and 2 mean?"
             back: "C is the column and 2 is the row."
@@ -81,7 +93,7 @@ domains:
             citation: "Microsoft Support — SUM function"
           - front: "Why use a formula instead of typing the total?"
             back: "A formula recalculates when the amounts change; a typed number does not."
-            concept_slugs: ["spreadsheet-range-summation"]
+            concept_slugs: ["spreadsheet-formula-recalculation"]
             citation: "Microsoft Support — SUM function"
           - front: "What is a workbook?"
             back: "A file that contains one or more worksheets, such as an .xlsx file."
@@ -97,6 +109,7 @@ domains:
             concept_slugs:
               - "spreadsheet-cell-reference"
               - "spreadsheet-range-summation"
+              - "spreadsheet-formula-recalculation"
             blocks:
               - sort_order: 1
                 block_type: "markdown"
@@ -246,7 +259,7 @@ domains:
                 correct_answer: 1
                 type: "mcq"
                 explanation: "A formula recomputes from its cell references; a typed total is not connected to its inputs."
-                concept_slugs: ["spreadsheet-range-summation"]
+                concept_slugs: ["spreadsheet-range-summation", "spreadsheet-formula-recalculation"]
                 citation: "Microsoft Support — SUM function"
               - id: "excel-sum-formula-for-range"
                 question_text: "Which formula adds every value from C2 through C9?"
@@ -294,7 +307,7 @@ domains:
                 correct_answer: 1
                 type: "mcq"
                 explanation: "A typed number is not connected to the cells above it, so it does not update. A formula such as =SUM(C2:C9) would show 445."
-                concept_slugs: ["spreadsheet-range-summation"]
+                concept_slugs: ["spreadsheet-range-summation", "spreadsheet-formula-recalculation"]
                 citation: "Microsoft Support — SUM function"
               - id: "xl-pr-1-1-a"
                 question_text: "In the Budget worksheet, C2 through C9 hold 20, 30, 40, 50, 60, 70, 80 and 90. What value does =SUM(C2:C5) show?"
@@ -330,7 +343,7 @@ domains:
                 correct_answer: 0
                 type: "mcq"
                 explanation: "The formula recalculates from its cells. C6 went up by 15, so the total goes up by 15: 440 + 15 = 455."
-                concept_slugs: ["spreadsheet-range-summation"]
+                concept_slugs: ["spreadsheet-range-summation", "spreadsheet-formula-recalculation"]
                 citation: "Microsoft Support - SUM function (reference only; original item)"
               - id: "xl-pr-1-1-d"
                 question_text: "The Budget table, headings included, fills A1 through C9. How many cells does the range A1:C9 contain?"

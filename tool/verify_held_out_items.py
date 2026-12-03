@@ -12,6 +12,9 @@ Checks every file in content/held_out/:
     interaction types, a keyed answer, an explanation and a citation;
   * depth: at least ``min_items_per_objective`` items for every objective of
     the target's published manifest (content/open_<source>.yaml);
+  * reach: each target has enough items of a type the app's diagnostic can
+    serve, on enough concepts, for a learner to be offered them at all
+    (targets known to fall short are listed in KNOWN_DIAGNOSTIC_GAPS);
   * independence: no prompt repeats a lesson item or practice prompt from
     that manifest;
   * answer-position spread: no single option position keys more than half
@@ -692,13 +695,80 @@ def check_file(path: Path) -> list[str]:
     return problems
 
 
+# A learner meets a course's held-out checks in one place, the diagnostic, and
+# the app offers it only when the published version has this many items of a
+# type it can serve, on this many concepts. Below that the checks are stored
+# and reviewed but nobody can take them, which is how the Excel and Word
+# courses were first published (docs/product/SOFTWARE_LEARNING_PHASE3.md).
+# Keep in step with lib/services/assessment/diagnostic_assessment_service.dart
+# (minimumItemCount, minimumConceptCount, _isSupportedDiagnosticItem);
+# tool/tests/test_verify_held_out_items.py checks the two numbers.
+DIAGNOSTIC_MIN_ITEMS = 6
+DIAGNOSTIC_MIN_CONCEPTS = 3
+DIAGNOSTIC_TYPES = {"single_choice", "multi_select"}
+# Targets known to fall short, each with why. An open gap, not an exemption:
+# a target listed here that does reach the diagnostic fails the check, so the
+# list cannot go stale.
+KNOWN_DIAGNOSTIC_GAPS: dict[str, str] = {
+    "open-openstax-prealgebra-1e": "5 single-choice items; the rest are numeric entry, which the "
+                                   "diagnostic does not serve (found 2026-12-03, not yet fixed)",
+}
+
+
+def diagnostic_reach(held_out_files: list[dict]) -> dict[str, tuple[int, int]]:
+    """For each target: (items the diagnostic can serve, concepts they cover).
+
+    Counts what the diagnostic reads for a version: the held-out items and the
+    lessons' own assessment items, of a served type, and the concepts of the
+    manifest's objectives.
+    """
+    served: Counter = Counter()
+    concepts: dict[str, set[str]] = {}
+    seen_manifests: set[str] = set()
+    for data in held_out_files:
+        slug = data.get("target_slug") or ""
+        served[slug] += sum(1 for i in data.get("items") or []
+                            if i.get("interaction_type") in DIAGNOSTIC_TYPES)
+        key = f"{data.get('source_release_id')}|{data.get('manifest')}"
+        if key in seen_manifests:
+            continue
+        seen_manifests.add(key)
+        manifest = published_manifest(data.get("source_release_id", ""), data.get("manifest"))
+        for domain in manifest["domains"]:
+            for o in domain["objectives"]:
+                concepts.setdefault(slug, set()).update(c["slug"] for c in o.get("concepts") or [])
+                for lesson in o.get("lessons") or []:
+                    served[slug] += sum(1 for q in lesson.get("assessment_items") or []
+                                        if q.get("interaction_type") in DIAGNOSTIC_TYPES)
+    return {slug: (served[slug], len(concepts.get(slug, ()))) for slug in served}
+
+
+def check_diagnostic_reach(held_out_files: list[dict], known_gaps: dict[str, str] | None = None) -> list[str]:
+    known = KNOWN_DIAGNOSTIC_GAPS if known_gaps is None else known_gaps
+    problems = []
+    for slug, (items, concepts) in sorted(diagnostic_reach(held_out_files).items()):
+        reaches = items >= DIAGNOSTIC_MIN_ITEMS and concepts >= DIAGNOSTIC_MIN_CONCEPTS
+        if not reaches and slug not in known:
+            problems.append(
+                f"{slug}: learners could not take these checks. The diagnostic needs {DIAGNOSTIC_MIN_ITEMS} "
+                f"single-choice or multi-select items on {DIAGNOSTIC_MIN_CONCEPTS} concepts; "
+                f"this target has {items} on {concepts}")
+        if reaches and slug in known:
+            problems.append(f"{slug}: now reaches the diagnostic; remove it from KNOWN_DIAGNOSTIC_GAPS")
+    return problems
+
+
 def main() -> int:
     files = sorted(DRAFTS.glob("*.yaml"))
     problems: list[str] = []
     count = 0
+    loaded = []
     for f in files:
         problems += check_file(f)
-        count += len((yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("items") or [])
+        data = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        loaded.append(data)
+        count += len(data.get("items") or [])
+    problems += check_diagnostic_reach(loaded)
     for p in problems:
         print(f"ERROR: {p}")
     if problems:
