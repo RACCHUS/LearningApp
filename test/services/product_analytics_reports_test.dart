@@ -98,6 +98,58 @@ void main() {
     });
   });
 
+  group('gaps', () {
+    Map<String, dynamic> gaps(String name) =>
+        (jsonDecode(
+                  File(
+                    'test/fixtures/analytics/ana_204_gaps.json',
+                  ).readAsStringSync(),
+                )
+                as Map)[name]
+            as Map<String, dynamic>;
+
+    test('full answer', () {
+      final r = GapReport.fromJson(gaps('full'));
+      expect(r.goals.first, (title: 'ANA-204 nothing', has: 'nothing', people: 7));
+      expect(r.goals.where((g) => g.people != null), hasLength(1));
+      expect(r.missing.keys, ['teach', 'example', 'practice', 'check']);
+      expect((r.openRequests, r.requestsToReview), (2, 1));
+      expect(r.searches!.first.foundNothing.count, 6);
+      expect(r.searches!.first.share, 0.231);
+      expect(r.searches!.last.share, isNull);
+    });
+
+    test('content is there when nobody opted in or searched', () {
+      final r = GapReport.fromJson(gaps('empty'));
+      expect(r.choiceStatus, 'not_measured');
+      expect(r.searchStatus, 'not_measured');
+      expect(r.searches, isNull);
+      expect(r.goals, isNotEmpty);
+    });
+
+    test('refuses a goal chosen by one to four people', () {
+      final json = gaps('full');
+      ((json['goals'] as Map)['without_curriculum'] as List)[1]['people'] = 3;
+      expect(() => GapReport.fromJson(json), throwsFormatException);
+    });
+
+    test('refuses choices or searches in a withheld report', () {
+      final goals = gaps('small');
+      ((goals['goals'] as Map)['without_curriculum'] as List)[0]['people'] = 7;
+      expect(() => GapReport.fromJson(goals), throwsFormatException);
+      final searches = gaps('small');
+      (searches['searches'] as Map)['places'] =
+          (gaps('full')['searches'] as Map)['places'];
+      expect(() => GapReport.fromJson(searches), throwsFormatException);
+    });
+
+    test('refuses a missing figure rather than showing zero', () {
+      final json = gaps('full');
+      ((json['objectives'] as Map)['missing'] as Map).remove('check');
+      expect(() => GapReport.fromJson(json), throwsFormatException);
+    });
+  });
+
   test('a count resting on one to four people is refused', () {
     expect(
       () => AnalyticsCount.fromJson({'status': 'measured', 'people': 3, 'count': 9}),

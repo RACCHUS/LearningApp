@@ -1,0 +1,699 @@
+{
+ "empty": {
+  "as_of": "2026-12-03T01:05:21.083957+00:00",
+  "goals": {
+   "choice_status": "not_measured",
+   "public": 26,
+   "without_curriculum": [
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "ana-204-nothing",
+     "title": "ANA-204 nothing"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "ana-204-old",
+     "title": "ANA-204 old"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-aws-solutions-architect",
+     "title": "AWS Certified Solutions Architect"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-computer-science",
+     "title": "B.S. in Computer Science"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-electrical-engineering",
+     "title": "B.S. in Electrical Engineering"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-nursing",
+     "title": "B.S. in Nursing (BSN)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-comptia-a-plus",
+     "title": "CompTIA A+ (Core 1 & 2)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "career-cybersecurity-analyst",
+     "title": "Information Security Analyst"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-mba",
+     "title": "Master of Business Administration (MBA)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-mcat",
+     "title": "Medical College Admission Test (MCAT)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-nclex-rn",
+     "title": "NCLEX-RN Licensure Exam"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "career-registered-nurse",
+     "title": "Registered Nurse"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-sat-math",
+     "title": "SAT Mathematics"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-usmle-step-1",
+     "title": "USMLE Step 1"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "ana-204-outline",
+     "title": "ANA-204 outline"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "cert-comptia-security-plus",
+     "title": "CompTIA Security+ (SY0-701)"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "career-data-scientist",
+     "title": "Data Scientist"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "exam-gre",
+     "title": "GRE General Test"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "programming-fundamentals",
+     "title": "Programming Fundamentals"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "career-software-engineer",
+     "title": "Software Engineer"
+    },
+    {
+     "has": "lessons",
+     "people": null,
+     "slug": "ana-204-lessons",
+     "title": "ANA-204 lessons"
+    }
+   ]
+  },
+  "min_people": 5,
+  "min_people_for_share": 20,
+  "not_measured": [
+   {
+    "measure": "What people searched for",
+    "reason": "The words are never recorded, so a search that found nothing cannot name the missing topic. Requests can."
+   },
+   {
+    "measure": "Official pages we list but do not teach",
+    "reason": "The directory of official pages is not linked to our goals yet."
+   }
+  ],
+  "objectives": {
+   "incomplete": 24,
+   "missing": {
+    "check": 2,
+    "example": 24,
+    "practice": 2,
+    "teach": 2
+   },
+   "total": 49
+  },
+  "requests": {
+   "open": 2,
+   "to_review": 1
+  },
+  "searches": {
+   "places": null,
+   "status": "not_measured"
+  },
+  "window_days": 7,
+  "window_start": "2026-11-26T01:05:21.083957+00:00"
+ },
+ "full": {
+  "as_of": "2026-12-03T01:05:21.083957+00:00",
+  "goals": {
+   "choice_status": "measured",
+   "public": 26,
+   "without_curriculum": [
+    {
+     "has": "nothing",
+     "people": 7,
+     "slug": "ana-204-nothing",
+     "title": "ANA-204 nothing"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "ana-204-old",
+     "title": "ANA-204 old"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-aws-solutions-architect",
+     "title": "AWS Certified Solutions Architect"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-computer-science",
+     "title": "B.S. in Computer Science"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-electrical-engineering",
+     "title": "B.S. in Electrical Engineering"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-nursing",
+     "title": "B.S. in Nursing (BSN)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-comptia-a-plus",
+     "title": "CompTIA A+ (Core 1 & 2)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "career-cybersecurity-analyst",
+     "title": "Information Security Analyst"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-mba",
+     "title": "Master of Business Administration (MBA)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-mcat",
+     "title": "Medical College Admission Test (MCAT)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-nclex-rn",
+     "title": "NCLEX-RN Licensure Exam"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "career-registered-nurse",
+     "title": "Registered Nurse"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-sat-math",
+     "title": "SAT Mathematics"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-usmle-step-1",
+     "title": "USMLE Step 1"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "ana-204-outline",
+     "title": "ANA-204 outline"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "cert-comptia-security-plus",
+     "title": "CompTIA Security+ (SY0-701)"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "career-data-scientist",
+     "title": "Data Scientist"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "exam-gre",
+     "title": "GRE General Test"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "programming-fundamentals",
+     "title": "Programming Fundamentals"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "career-software-engineer",
+     "title": "Software Engineer"
+    },
+    {
+     "has": "lessons",
+     "people": null,
+     "slug": "ana-204-lessons",
+     "title": "ANA-204 lessons"
+    }
+   ]
+  },
+  "min_people": 5,
+  "min_people_for_share": 20,
+  "not_measured": [
+   {
+    "measure": "What people searched for",
+    "reason": "The words are never recorded, so a search that found nothing cannot name the missing topic. Requests can."
+   },
+   {
+    "measure": "Official pages we list but do not teach",
+    "reason": "The directory of official pages is not linked to our goals yet."
+   }
+  ],
+  "objectives": {
+   "incomplete": 24,
+   "missing": {
+    "check": 2,
+    "example": 24,
+    "practice": 2,
+    "teach": 2
+   },
+   "total": 49
+  },
+  "requests": {
+   "open": 2,
+   "to_review": 1
+  },
+  "searches": {
+   "places": [
+    {
+     "found_nothing": {
+      "count": 6,
+      "people": 6,
+      "status": "measured"
+     },
+     "place": "library",
+     "searches": {
+      "count": 26,
+      "people": 20,
+      "status": "measured"
+     },
+     "share": 0.231
+    },
+    {
+     "found_nothing": {
+      "count": 0,
+      "people": 0,
+      "status": "measured"
+     },
+     "place": "library_goal",
+     "searches": {
+      "count": 10,
+      "people": 10,
+      "status": "measured"
+     },
+     "share": null
+    }
+   ],
+   "status": "measured"
+  },
+  "window_days": 7,
+  "window_start": "2026-11-26T01:05:21.083957+00:00"
+ },
+ "small": {
+  "as_of": "2026-12-03T01:05:21.083957+00:00",
+  "goals": {
+   "choice_status": "small_cohort_suppressed",
+   "public": 26,
+   "without_curriculum": [
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "ana-204-nothing",
+     "title": "ANA-204 nothing"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "ana-204-old",
+     "title": "ANA-204 old"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-aws-solutions-architect",
+     "title": "AWS Certified Solutions Architect"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-computer-science",
+     "title": "B.S. in Computer Science"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-electrical-engineering",
+     "title": "B.S. in Electrical Engineering"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-nursing",
+     "title": "B.S. in Nursing (BSN)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-comptia-a-plus",
+     "title": "CompTIA A+ (Core 1 & 2)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "career-cybersecurity-analyst",
+     "title": "Information Security Analyst"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-mba",
+     "title": "Master of Business Administration (MBA)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-mcat",
+     "title": "Medical College Admission Test (MCAT)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-nclex-rn",
+     "title": "NCLEX-RN Licensure Exam"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "career-registered-nurse",
+     "title": "Registered Nurse"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-sat-math",
+     "title": "SAT Mathematics"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-usmle-step-1",
+     "title": "USMLE Step 1"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "ana-204-outline",
+     "title": "ANA-204 outline"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "cert-comptia-security-plus",
+     "title": "CompTIA Security+ (SY0-701)"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "career-data-scientist",
+     "title": "Data Scientist"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "exam-gre",
+     "title": "GRE General Test"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "programming-fundamentals",
+     "title": "Programming Fundamentals"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "career-software-engineer",
+     "title": "Software Engineer"
+    },
+    {
+     "has": "lessons",
+     "people": null,
+     "slug": "ana-204-lessons",
+     "title": "ANA-204 lessons"
+    }
+   ]
+  },
+  "min_people": 5,
+  "min_people_for_share": 20,
+  "not_measured": [
+   {
+    "measure": "What people searched for",
+    "reason": "The words are never recorded, so a search that found nothing cannot name the missing topic. Requests can."
+   },
+   {
+    "measure": "Official pages we list but do not teach",
+    "reason": "The directory of official pages is not linked to our goals yet."
+   }
+  ],
+  "objectives": {
+   "incomplete": 24,
+   "missing": {
+    "check": 2,
+    "example": 24,
+    "practice": 2,
+    "teach": 2
+   },
+   "total": 49
+  },
+  "requests": {
+   "open": 2,
+   "to_review": 1
+  },
+  "searches": {
+   "places": null,
+   "status": "small_cohort_suppressed"
+  },
+  "window_days": 7,
+  "window_start": "2026-11-26T01:05:21.083957+00:00"
+ },
+ "split_hidden": {
+  "as_of": "2026-12-03T01:05:21.083957+00:00",
+  "goals": {
+   "choice_status": "measured",
+   "public": 26,
+   "without_curriculum": [
+    {
+     "has": "nothing",
+     "people": 7,
+     "slug": "ana-204-nothing",
+     "title": "ANA-204 nothing"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "ana-204-old",
+     "title": "ANA-204 old"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-aws-solutions-architect",
+     "title": "AWS Certified Solutions Architect"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-computer-science",
+     "title": "B.S. in Computer Science"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-electrical-engineering",
+     "title": "B.S. in Electrical Engineering"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-bs-nursing",
+     "title": "B.S. in Nursing (BSN)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-comptia-a-plus",
+     "title": "CompTIA A+ (Core 1 & 2)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "career-cybersecurity-analyst",
+     "title": "Information Security Analyst"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "program-mba",
+     "title": "Master of Business Administration (MBA)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-mcat",
+     "title": "Medical College Admission Test (MCAT)"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "cert-nclex-rn",
+     "title": "NCLEX-RN Licensure Exam"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "career-registered-nurse",
+     "title": "Registered Nurse"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-sat-math",
+     "title": "SAT Mathematics"
+    },
+    {
+     "has": "nothing",
+     "people": null,
+     "slug": "exam-usmle-step-1",
+     "title": "USMLE Step 1"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "ana-204-outline",
+     "title": "ANA-204 outline"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "cert-comptia-security-plus",
+     "title": "CompTIA Security+ (SY0-701)"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "career-data-scientist",
+     "title": "Data Scientist"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "exam-gre",
+     "title": "GRE General Test"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "programming-fundamentals",
+     "title": "Programming Fundamentals"
+    },
+    {
+     "has": "outline",
+     "people": null,
+     "slug": "career-software-engineer",
+     "title": "Software Engineer"
+    },
+    {
+     "has": "lessons",
+     "people": null,
+     "slug": "ana-204-lessons",
+     "title": "ANA-204 lessons"
+    }
+   ]
+  },
+  "min_people": 5,
+  "min_people_for_share": 20,
+  "not_measured": [
+   {
+    "measure": "What people searched for",
+    "reason": "The words are never recorded, so a search that found nothing cannot name the missing topic. Requests can."
+   },
+   {
+    "measure": "Official pages we list but do not teach",
+    "reason": "The directory of official pages is not linked to our goals yet."
+   }
+  ],
+  "objectives": {
+   "incomplete": 24,
+   "missing": {
+    "check": 2,
+    "example": 24,
+    "practice": 2,
+    "teach": 2
+   },
+   "total": 49
+  },
+  "requests": {
+   "open": 2,
+   "to_review": 1
+  },
+  "searches": {
+   "places": null,
+   "status": "measured"
+  },
+  "window_days": 7,
+  "window_start": "2026-11-26T01:05:21.083957+00:00"
+ }
+}

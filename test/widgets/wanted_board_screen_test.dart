@@ -127,6 +127,38 @@ void main() {
     expect(find.byKey(const Key('wanted_need_n1')), findsNothing);
   });
 
+  testWidgets('loads when the switch arrives after the page opens', (
+    tester,
+  ) async {
+    final on = StateProvider<bool>((ref) => false);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          wantedBoardEnabledProvider.overrideWith((ref) => ref.watch(on)),
+          wantedBoardServiceProvider.overrideWithValue(
+            FakeWanted(needs: [vlookup]),
+          ),
+          contributionRolesProvider.overrideWith(
+            (ref) async => const ContributionRoles(
+              moderator: false,
+              admin: false,
+            ),
+          ),
+        ],
+        child: const MaterialApp(home: WantedBoardScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('wanted_off')), findsOneWidget);
+
+    ProviderScope.containerOf(
+      tester.element(find.byType(WantedBoardScreen)),
+    ).read(on.notifier).state = true;
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('wanted_need_n1')), findsOneWidget);
+  });
+
   testWidgets('the board shows suppressed and real demand', (tester) async {
     await pump(
       tester,
