@@ -1,3 +1,5 @@
+import 'package:learning_pwa/utils/account_owner.dart';
+
 enum StudyMode { flashcard, mcq, concept, lesson }
 
 class UserProgress {
@@ -221,4 +223,25 @@ UserProgress userProgressFromProjection(
       'remote_projection': true,
     },
   );
+}
+
+/// Lessons finished on this device by [userId] (null for a guest). The latest
+/// "finished" or "marked incomplete" record decides; other study does not.
+Set<String> locallyCompletedLessonIds(
+  Iterable<UserProgress> progress,
+  String? userId,
+) {
+  final latest = <String, UserProgress>{};
+  for (final p in progress) {
+    if (!belongsToLearner(p.userId, userId)) continue;
+    if (!p.lessonCompleted && p.metadata?['completion_override'] != true) {
+      continue;
+    }
+    final known = latest[p.lessonId];
+    if (known == null || p.date.isAfter(known.date)) latest[p.lessonId] = p;
+  }
+  return {
+    for (final p in latest.values)
+      if (p.lessonCompleted) p.lessonId,
+  };
 }

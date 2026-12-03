@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/fast_plan_result.dart';
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/models/learning_strategy.dart';
+import 'package:learning_pwa/models/lesson_progress.dart'
+    show locallyCompletedLessonIds;
 import 'package:learning_pwa/models/overview_outline.dart';
 import 'package:learning_pwa/models/scope.dart';
 import 'package:learning_pwa/models/spaced_repetition.dart';
@@ -23,6 +25,7 @@ import 'package:learning_pwa/services/scope_resolver.dart';
 import 'package:learning_pwa/services/spaced_repetition_service.dart';
 import 'package:learning_pwa/services/hive_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:learning_pwa/utils/account_owner.dart';
 import 'package:learning_pwa/utils/uuid_validator.dart';
 
 final courseServiceProvider = Provider<CourseService>((ref) => CourseService());
@@ -122,7 +125,9 @@ class ContextSnapshotResolver {
     }
 
     final completed = <String>{};
-    String? effectiveUserId = context.userId.isNotEmpty ? context.userId : null;
+    // A guest's goal is owned by a placeholder such as 'local-user'.
+    String? effectiveUserId =
+        isAccountId(context.userId) ? context.userId : null;
     if (effectiveUserId == null) {
       try {
         effectiveUserId = Supabase.instance.client.auth.currentUser?.id;
@@ -131,24 +136,10 @@ class ContextSnapshotResolver {
 
     // 1. Check local Hive progress first (instant & offline)
     try {
-      final progressList = await hiveService.getProgress();
-      for (final p in progressList) {
-        if (p.lessonCompleted) {
-          if (effectiveUserId != null && effectiveUserId.isNotEmpty) {
-            // Strict isolation for signed-in / owned contexts
-            if (p.userId == effectiveUserId) {
-              completed.add(p.lessonId);
-            }
-          } else {
-            // Guest mode: only match unowned / guest rows
-            if (p.userId.isEmpty ||
-                p.userId == 'anonymous' ||
-                p.userId == 'guest') {
-              completed.add(p.lessonId);
-            }
-          }
-        }
-      }
+      completed.addAll(locallyCompletedLessonIds(
+        await hiveService.getProgress(),
+        effectiveUserId,
+      ));
     } catch (e) {
       debugPrint('⚠️ Could not load local completed lessons: $e');
     }

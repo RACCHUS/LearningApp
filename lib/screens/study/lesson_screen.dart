@@ -625,6 +625,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   Future<void> _onLessonComplete() async {
     if (_completionInFlight || _completionHandled) return;
     _completionInFlight = true;
+    final providers = ProviderScope.containerOf(context, listen: false);
     try {
       // Completion becomes visible only after durable local persistence.
       await ref.read(studyProvider.notifier).markLessonAsCompleted(widget.lessonId);
@@ -638,6 +639,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       return;
     }
     _completionInFlight = false;
+    // Learn stays open underneath, so it must be told to move on.
+    refreshLessonProgress(providers.invalidate, widget.lessonId);
     if (!mounted) return;
     _completionHandled = true;
 
