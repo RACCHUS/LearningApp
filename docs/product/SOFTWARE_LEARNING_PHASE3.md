@@ -190,7 +190,25 @@ The owner said "Yes, fix it" (2026-12-03). New versions: `WORD-PILOT-3` and `EXC
 - **Verifier.** `tool/verify_held_out_items.py` fails when a check of an objective with several concepts names none, or when a concept of such a course has fewer than two servable checks. The two CLEP courses are listed as known and are not fixed here.
 - **Review.** A different model (Claude Sonnet 5.5) chose a concept for all 27 checks without seeing the author's links: 25 matched, and it wanted none changed. It approved the three new checks after answering them blind. Evidence: `content/held_out/reviews/software_check_concepts/`.
 
-**A signed-in result is saved (local copy).** Both courses were published with the production ingestion tool into a separate local database, and a throwaway learner took the Excel diagnostic in a browser, answering cell references right, range summation wrong and recalculation two out of three. The results page showed 100% across 3 items, 0% across 2 and 67% across 3, and each question's label matched what it asked. Eight `concept_evidence` rows were stored, one per answer, and the learner's concept records held the same three scores. The course page then showed "3 of 3 core concepts assessed". Word was not taken there. Production has still never stored such a row, because no signed-in learner has finished a diagnostic.
+**A signed-in result is saved (local copy).** Both courses were published with the production ingestion tool into a separate local database, and a throwaway learner took the Excel diagnostic in a browser, answering cell references right, range summation wrong and recalculation two out of three. The results page showed 100% across 3 items, 0% across 2 and 67% across 3, and each question's label matched what it asked. Eight `concept_evidence` rows were stored, one per answer, and the learner's concept records held the same three scores. The course page then showed "3 of 3 core concepts assessed". Word was not taken there. No signed-in diagnostic has been taken in production as part of this work, so the saving step has not been seen there.
+
+**Published (2026-12-03).** Merged in RACCHUS/LearningApp#506. The owner said "Check and publish" in chat; the AI developer approved the production gate for each run.
+
+| Course | Dry run | Publish | Result |
+|---|---|---|---|
+| Word | 47166258212 | 47167179409 | `WORD-PILOT-3` published, `WORD-PILOT-2` retired |
+| Excel | 47166703268 | 47167660702 | `EXCEL-PILOT-8` published, `EXCEL-PILOT-7` retired |
+
+Checked in production (read-only query): every check in both versions is linked to exactly one concept and has a recorded review, and the servable counts are those in the table above.
+
+Checked on the live site as a guest, in one desktop browser: both diagnostics were taken to the end with a planned mix of right and wrong answers. Every question's label named the concept it tests, the per-concept scores matched the answers, and there were no console errors.
+
+| Course | Scores shown |
+|---|---|
+| Word (4 of 8) | styles 100% of 2, hierarchy 0% of 3, navigation 67% of 3 |
+| Excel (4 of 8) | range summation 100% of 2, cell references 0% of 3, recalculation 67% of 3 |
+
+A guest still sees the red "could not be saved" line described above.
 
 ## Phase 3 exit criteria
 
