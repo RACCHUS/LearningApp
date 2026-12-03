@@ -111,6 +111,20 @@ void main() {
         ['target-direct', 'target-supporting']);
   });
 
+  test('only goals whose published version has content count as having content',
+      () async {
+    final fake = FakeSupabaseClient();
+    fake.setTableData('target_versions', [
+      {'target_id': 'algebra', 'status': 'published'},
+      {'target_id': 'old-course', 'status': 'retired'},
+    ]);
+
+    expect(
+      await LearningTargetService(supabase: fake).getTargetIdsWithContent(),
+      {'algebra'},
+    );
+  });
+
   test('getNodeLessons parses joined lesson title', () async {
     final fake = FakeSupabaseClient();
     fake.setTableData('curriculum_node_lessons', [

@@ -9,11 +9,7 @@ class AudioPhonicsWidget extends ConsumerStatefulWidget {
   final PhonicsItem item;
   final VoidCallback? onCompleted;
 
-  const AudioPhonicsWidget({
-    super.key,
-    required this.item,
-    this.onCompleted,
-  });
+  const AudioPhonicsWidget({super.key, required this.item, this.onCompleted});
 
   @override
   ConsumerState<AudioPhonicsWidget> createState() => _AudioPhonicsWidgetState();
@@ -27,8 +23,9 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
   @override
   void initState() {
     super.initState();
-    _confettiController =
-        ConfettiController(duration: const Duration(seconds: 1));
+    _confettiController = ConfettiController(
+      duration: const Duration(seconds: 1),
+    );
 
     // Auto-announce on open if auto-speak is enabled
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -114,53 +111,60 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    InkWell(
-                      onTap: () {
-                        ref.read(preReaderProvider.notifier).speak(
-                              'The letter ${widget.item.letter} makes the "${widget.item.phonemeSound}" sound. Tap the picture that starts with ${widget.item.letter}!',
-                            );
-                      },
-                      borderRadius:
-                          BorderRadius.circular(DesignTokens.radiusLg),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 64,
-                            height: 64,
-                            decoration: BoxDecoration(
-                              color: colorScheme.primaryContainer,
-                              borderRadius:
-                                  BorderRadius.circular(DesignTokens.radiusLg),
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              widget.item.letter,
-                              style: theme.textTheme.displaySmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: colorScheme.onPrimaryContainer,
+                    Expanded(
+                      child: InkWell(
+                        onTap: () {
+                          ref
+                              .read(preReaderProvider.notifier)
+                              .speak(
+                                'The letter ${widget.item.letter} makes the "${widget.item.phonemeSound}" sound. Tap the picture that starts with ${widget.item.letter}!',
+                              );
+                        },
+                        borderRadius: BorderRadius.circular(
+                          DesignTokens.radiusLg,
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 64,
+                              height: 64,
+                              decoration: BoxDecoration(
+                                color: colorScheme.primaryContainer,
+                                borderRadius: BorderRadius.circular(
+                                  DesignTokens.radiusLg,
+                                ),
                               ),
-                            ),
-                          ),
-                          const SizedBox(width: DesignTokens.space4),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Sound: "${widget.item.phonemeSound}"',
-                                style: theme.textTheme.titleMedium?.copyWith(
+                              alignment: Alignment.center,
+                              child: Text(
+                                widget.item.letter,
+                                style: theme.textTheme.displaySmall?.copyWith(
                                   fontWeight: FontWeight.bold,
+                                  color: colorScheme.onPrimaryContainer,
                                 ),
                               ),
-                              const SizedBox(height: 2),
-                              Text(
-                                widget.item.explanation,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: colorScheme.onSurfaceVariant,
-                                ),
+                            ),
+                            const SizedBox(width: DesignTokens.space4),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Sound: "${widget.item.phonemeSound}"',
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(fontWeight: FontWeight.bold),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    widget.item.explanation,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                        ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     IconButton.filled(
@@ -168,7 +172,9 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                       icon: const Icon(Icons.volume_up, size: 28),
                       tooltip: 'Listen to instructions',
                       onPressed: () {
-                        ref.read(preReaderProvider.notifier).speak(
+                        ref
+                            .read(preReaderProvider.notifier)
+                            .speak(
                               'The letter ${widget.item.letter} makes the "${widget.item.phonemeSound}" sound. Tap the picture that starts with ${widget.item.letter}!',
                             );
                       },
@@ -181,8 +187,7 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
 
                 Row(
                   children: [
-                    Icon(Icons.touch_app,
-                        size: 22, color: colorScheme.primary),
+                    Icon(Icons.touch_app, size: 22, color: colorScheme.primary),
                     const SizedBox(width: DesignTokens.space2),
                     Expanded(
                       child: Text(
@@ -196,7 +201,9 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                       icon: const Icon(Icons.volume_up, size: 22),
                       tooltip: 'Listen to instruction',
                       onPressed: () {
-                        ref.read(preReaderProvider.notifier).speak(
+                        ref
+                            .read(preReaderProvider.notifier)
+                            .speak(
                               'Tap the picture that starts with ${widget.item.letter}!',
                             );
                       },
@@ -220,27 +227,31 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                             (_isSuccess && anchor.isCorrect) || isCorrectCard;
 
                         return SizedBox(
-                          width: isNarrow ? (constraints.maxWidth - 20) / 2 : 124,
+                          width: isNarrow
+                              ? (constraints.maxWidth - 20) / 2
+                              : 124,
                           child: Material(
                             color: isCorrectCard
                                 ? Colors.green.withValues(alpha: 0.15)
                                 : colorScheme.surfaceContainerHigh,
                             shape: RoundedRectangleBorder(
-                              borderRadius:
-                                  BorderRadius.circular(DesignTokens.radiusLg),
+                              borderRadius: BorderRadius.circular(
+                                DesignTokens.radiusLg,
+                              ),
                               side: BorderSide(
                                 color: isCorrectCard
                                     ? Colors.green
                                     : (isSelected && !anchor.isCorrect
-                                        ? colorScheme.error
-                                        : colorScheme.outlineVariant),
+                                          ? colorScheme.error
+                                          : colorScheme.outlineVariant),
                                 width: isSelected ? 2 : 1,
                               ),
                             ),
                             child: InkWell(
                               key: Key('anchor-card-${anchor.label}'),
-                              borderRadius:
-                                  BorderRadius.circular(DesignTokens.radiusLg),
+                              borderRadius: BorderRadius.circular(
+                                DesignTokens.radiusLg,
+                              ),
                               onTap: () => _onCardTapped(anchor),
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
@@ -253,8 +264,13 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                                     Align(
                                       alignment: Alignment.topRight,
                                       child: IconButton(
-                                        key: Key('anchor-listen-${anchor.label}'),
-                                        icon: const Icon(Icons.volume_up, size: 20),
+                                        key: Key(
+                                          'anchor-listen-${anchor.label}',
+                                        ),
+                                        icon: const Icon(
+                                          Icons.volume_up,
+                                          size: 20,
+                                        ),
                                         padding: EdgeInsets.zero,
                                         constraints: const BoxConstraints(
                                           minWidth: 28,
@@ -279,17 +295,20 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                                             MainAxisAlignment.center,
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(Icons.check_circle,
-                                              size: 15, color: Colors.green),
+                                          const Icon(
+                                            Icons.check_circle,
+                                            size: 15,
+                                            color: Colors.green,
+                                          ),
                                           const SizedBox(width: 4),
                                           Flexible(
                                             child: Text(
                                               anchor.label,
                                               style: theme.textTheme.labelLarge
                                                   ?.copyWith(
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.green,
-                                              ),
+                                                    fontWeight: FontWeight.bold,
+                                                    color: Colors.green,
+                                                  ),
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
@@ -298,13 +317,16 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                                     else
                                       Container(
                                         padding: const EdgeInsets.symmetric(
-                                            horizontal: 8, vertical: 3),
+                                          horizontal: 8,
+                                          vertical: 3,
+                                        ),
                                         decoration: BoxDecoration(
                                           color: colorScheme
                                               .surfaceContainerHighest
                                               .withValues(alpha: 0.6),
                                           borderRadius: BorderRadius.circular(
-                                              DesignTokens.radiusSm),
+                                            DesignTokens.radiusSm,
+                                          ),
                                         ),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
@@ -319,11 +341,11 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                                               'Tap',
                                               style: theme.textTheme.labelSmall
                                                   ?.copyWith(
-                                                fontSize: 11,
-                                                fontWeight: FontWeight.bold,
-                                                color: colorScheme
-                                                    .onSurfaceVariant,
-                                              ),
+                                                    fontSize: 11,
+                                                    fontWeight: FontWeight.bold,
+                                                    color: colorScheme
+                                                        .onSurfaceVariant,
+                                                  ),
                                             ),
                                           ],
                                         ),
@@ -347,7 +369,12 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
           confettiController: _confettiController,
           blastDirectionality: BlastDirectionality.explosive,
           shouldLoop: false,
-          colors: const [Colors.green, Colors.blue, Colors.orange, Colors.purple],
+          colors: const [
+            Colors.green,
+            Colors.blue,
+            Colors.orange,
+            Colors.purple,
+          ],
         ),
       ],
     );

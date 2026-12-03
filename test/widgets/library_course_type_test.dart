@@ -40,6 +40,7 @@ Future<void> _settle(WidgetTester tester) async {
 
 Widget _library() => ProviderScope(
       overrides: [
+        targetIdsWithContentProvider.overrideWith((ref) => Future.value(null)),
         authProvider.overrideWith((ref) => _GuestAuthNotifier()),
         learningContextsProvider.overrideWith(
           (ref) => LearningContextsNotifier.stub(const LearningContextsState()),
@@ -116,6 +117,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          targetIdsWithContentProvider.overrideWith((ref) => Future.value(null)),
           authProvider.overrideWith((ref) => _GuestAuthNotifier()),
           targetDetailProvider('word').overrideWith((ref) => Future.value(_word)),
           targetVersionProvider('word').overrideWith((ref) => Future.value(null)),

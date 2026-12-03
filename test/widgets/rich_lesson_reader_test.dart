@@ -179,8 +179,8 @@ void main() {
         expect(find.text('Public Key Cryptography & PKI'), findsWidgets);
         expect(find.text('RSA Algorithm'), findsOneWidget);
 
-        // Verify Blueprint chip in action bar
-        expect(find.text('Blueprint'), findsOneWidget);
+        // Verify Sources chip in action bar
+        expect(find.text('Sources'), findsOneWidget);
 
         // Verify Callout block
         expect(find.byType(CalloutBlockWidget), findsOneWidget);

@@ -254,7 +254,7 @@ class _TargetOutlineScreenState extends ConsumerState<TargetOutlineScreen> {
             ),
             const SizedBox(height: DesignTokens.space3),
             Text(
-              canEditCurriculum ? 'No Curriculum Nodes Yet' : 'Curriculum Outline Empty',
+              'No topics yet',
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -263,7 +263,7 @@ class _TargetOutlineScreenState extends ConsumerState<TargetOutlineScreen> {
             Text(
               canEditCurriculum
                   ? 'Start building this curriculum outline by adding topics or generating with AI.'
-                  : 'This official target has no topics defined yet. You can create a standalone lesson in your Library.',
+                  : 'This goal has no topics yet. You can create your own lesson in your Library.',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colorScheme.onSurfaceVariant,

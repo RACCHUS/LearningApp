@@ -424,7 +424,7 @@ class _OverviewTourScreenState extends ConsumerState<OverviewTourScreen> {
       if (mounted) {
         setState(() {
           _targetResolutionError =
-              'Could not verify the canonical goal identity right now. Please try again when connected or browse from the Library.';
+              'Could not check this goal right now. Please try again when connected or browse from the Library.';
         });
       }
       return;
@@ -453,7 +453,7 @@ class _OverviewTourScreenState extends ConsumerState<OverviewTourScreen> {
       if (mounted) {
         setState(() {
           _targetResolutionError =
-              'Could not verify the canonical goal identity right now. Please try again when connected or start from the Library.';
+              'Could not check this goal right now. Please try again when connected or start from the Library.';
         });
       }
       return;

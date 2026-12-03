@@ -4,8 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/lesson.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/lesson_provider.dart';
+import 'package:learning_pwa/providers/study_provider.dart';
 import 'package:learning_pwa/screens/study/lesson_screen.dart';
 import 'package:learning_pwa/services/lesson/lesson_crud_service.dart';
+import '../test_helpers/fake_study_notifier.dart';
 import '../test_helpers/fake_supabase_client.dart';
 
 class _FakeCrudService extends LessonCrudService {
@@ -57,6 +59,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          studyProvider.overrideWith((ref) => FakeStudyNotifier()),
           learnerIdProvider.overrideWith((ref) => 'owner-1'),
           lessonProvider('lesson-1')
               .overrideWith((ref) => privateLesson),
@@ -117,6 +120,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          studyProvider.overrideWith((ref) => FakeStudyNotifier()),
           learnerIdProvider.overrideWith((ref) => 'owner-1'),
           lessonProvider('lesson-1')
               .overrideWith((ref) => privateLesson),
@@ -161,6 +165,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          studyProvider.overrideWith((ref) => FakeStudyNotifier()),
           learnerIdProvider.overrideWith((ref) => 'reader-user'),
           lessonProvider('lesson-2')
               .overrideWith((ref) => publicLesson),

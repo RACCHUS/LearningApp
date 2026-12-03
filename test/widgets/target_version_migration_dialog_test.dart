@@ -97,9 +97,8 @@ void main() {
       expect(find.text('2'), findsOneWidget);
       expect(find.text('Retired Topics'), findsOneWidget);
 
-      // Invariant 6 Guarantee Banner
-      expect(find.textContaining('Invariant 6'), findsOneWidget);
-      expect(find.textContaining('Progress Preservation Guarantee'), findsOneWidget);
+      // Progress is kept (Invariant 6)
+      expect(find.textContaining('Your progress is kept'), findsOneWidget);
 
       // Action Buttons
       expect(find.byKey(const Key('confirm-migration-button')), findsOneWidget);

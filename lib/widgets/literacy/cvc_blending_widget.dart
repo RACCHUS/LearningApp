@@ -117,11 +117,14 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
                       tooltip: 'Previous word',
                       onPressed: _prevWord,
                     ),
-                    Text(
-                      'Word ${_currentIndex + 1} of ${_words.length}',
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
+                    Flexible(
+                      child: Text(
+                        'Word ${_currentIndex + 1} of ${_words.length}',
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                     IconButton.filledTonal(
@@ -209,25 +212,27 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
                         style: const TextStyle(fontSize: 48),
                       ),
                       const SizedBox(width: DesignTokens.space4),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            w.word,
-                            style: theme.textTheme.headlineMedium?.copyWith(
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 4.0,
-                              color: colorScheme.onSurface,
+                      Flexible(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              w.word,
+                              style: theme.textTheme.headlineMedium?.copyWith(
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 4.0,
+                                color: colorScheme.onSurface,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: DesignTokens.space1),
-                          Text(
-                            w.sentence,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
+                            const SizedBox(height: DesignTokens.space1),
+                            Text(
+                              w.sentence,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -293,10 +298,15 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
               ),
             ),
             const SizedBox(height: DesignTokens.space1),
-            Text(
-              '"$sound"',
-              style: theme.textTheme.labelMedium?.copyWith(
-                fontWeight: FontWeight.w600,
+            Flexible(
+              child: Text(
+                '"$sound"',
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  height: 1.1,
+                ),
               ),
             ),
           ],

@@ -27,6 +27,11 @@ final targetsListProvider = FutureProvider.family<List<LearningTarget>,
   },
 );
 
+/// Goals with something to study, or null when that could not be checked.
+final targetIdsWithContentProvider = FutureProvider<Set<String>?>(
+  (ref) => ref.watch(learningTargetServiceProvider).getTargetIdsWithContent(),
+);
+
 /// Eligible official and reviewed community records for goal-form suggestions.
 final targetSuggestionsProvider =
     FutureProvider.family<List<LearningTarget>, TargetType>((ref, type) async {

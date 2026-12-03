@@ -86,9 +86,9 @@ DOMAIN_06 = {
                             "sort_order": 3,
                             "block_type": "callout",
                             "content": {
-                                "type": "warning",
-                                "title": "The Interference Mnemonic: PORN",
-                                "body": "Use the acronym **PORN**:\n- **P**roactive: **O**ld disrupts new.\n- **R**etroactive: **N**ew disrupts old.",
+                                "type": "info",
+                                "title": "Telling the Two Kinds of Interference Apart",
+                                "body": "Match the first letters:\n- **P**roactive: the **P**ast gets in the way. Old learning disrupts new.\n- **R**etroactive: the **R**ecent gets in the way. New learning disrupts old.",
                             },
                         },
                         {

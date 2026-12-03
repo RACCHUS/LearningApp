@@ -52,6 +52,11 @@ class TargetDetailScreen extends ConsumerWidget {
           final currentAuth = ref.watch(authProvider);
           final viewerOwnsGoal = currentAuth is AuthSuccess &&
               currentAuth.user.id == target.createdBy;
+          final contentIds =
+              ref.watch(targetIdsWithContentProvider).valueOrNull;
+          final hasNoLessons = !viewerOwnsGoal &&
+              contentIds != null &&
+              !contentIds.contains(target.id);
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(DesignTokens.space4),
@@ -197,6 +202,17 @@ class TargetDetailScreen extends ConsumerWidget {
                 ],
 
                 // Action buttons
+                if (hasNoLessons) ...[
+                  Text(
+                    'LearningApp has no lessons for this goal yet. You can '
+                    'still track it and add what you study elsewhere.',
+                    key: const Key('target-no-lessons-note'),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: DesignTokens.space3),
+                ],
                 Row(
                   children: [
                     Expanded(
@@ -220,8 +236,12 @@ class TargetDetailScreen extends ConsumerWidget {
                             context.go('/learn');
                           }
                         },
-                        icon: const Icon(Icons.play_arrow),
-                        label: const Text('Start Learning'),
+                        icon: Icon(hasNoLessons
+                            ? Icons.flag_outlined
+                            : Icons.play_arrow),
+                        label: Text(hasNoLessons
+                            ? 'Track this goal'
+                            : 'Start Learning'),
                       ),
                     ),
                     const SizedBox(width: DesignTokens.space3),

@@ -532,7 +532,7 @@ class _TaxonomyExplorerScreenState
               if (fields.isEmpty) {
                 return const Padding(
                   padding: EdgeInsets.all(16.0),
-                  child: Text('No canonical fields bound to this cluster.'),
+                  child: Text('No related fields yet.'),
                 );
               }
 

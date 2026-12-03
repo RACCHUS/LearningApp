@@ -115,7 +115,7 @@ class CommunityAiExplanationService {
         explanationMarkdown:
             'Unable to generate AI explanation: Your inquiry contains system instruction overrides or prohibited control phrases. Please rephrase your question using standard educational terminology.',
         confidenceLevel: 'low',
-        uncertaintyDisclosure: 'Flagged by Prompt-Injection Defense Filter (Invariant 4).',
+        uncertaintyDisclosure: 'Flagged by Prompt-Injection Defense Filter.',
         citedAuthorities: [],
         disclaimer: 'System instruction overrides and adversarial inputs are blocked by platform security invariants.',
         promptInjectionDetected: true,

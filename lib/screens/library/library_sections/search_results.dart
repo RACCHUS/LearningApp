@@ -11,6 +11,7 @@ extension _LibrarySearchResults on _LibraryScreenState {
     required List<BaseLesson> lessons,
     required TargetType? targetTypeFilter,
     required List<LearningTarget> targets,
+    required bool Function(LearningTarget) hasContent,
     required List<Course> courses,
     required List<KnowledgeConcept> concepts,
     required bool effectiveScoped,
@@ -65,7 +66,9 @@ extension _LibrarySearchResults on _LibraryScreenState {
             leading: Text(t.displayEmoji, style: const TextStyle(fontSize: 20)),
             title: Text(t.title),
             subtitle: Text(
-              '${t.disambiguationTag} · ${t.sourceLabel}',
+              hasContent(t)
+                  ? '${t.disambiguationTag} · ${t.sourceLabel}'
+                  : '${t.disambiguationTag} · No lessons yet',
               style: TextStyle(
                 color: theme.colorScheme.primary,
                 fontWeight: FontWeight.w500,

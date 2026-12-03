@@ -129,7 +129,9 @@ def build_manifest() -> dict:
             # checks attach per version, so publish them together.
             # 2026-R3 (2026-12-01): 62 OpenStax 1e section citations corrected;
             # lesson text and items unchanged.
-            "version_code": "2026-R3",
+            # 2026-R4 (2026-12-03): a crude memory aid in the memory lesson
+            # replaced; nothing else changed.
+            "version_code": "2026-R4",
             "version_title": "CLEP Introductory Psychology (2026 Official Blueprint Edition)",
             "version_description": "Authoritative, psychometrically grounded curriculum covering all 13 official College Board domains for the CLEP Introductory Psychology examination. Grounded in College Board blueprints and OpenStax Psychology 1e open educational resources.",
         },

@@ -373,7 +373,7 @@ class _LongAnswerGradingWidgetState extends State<LongAnswerGradingWidget> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Invariant 4: Adversarial prompt instructions were detected and stripped.',
+                        'Instructions aimed at the grader were found in this answer and ignored.',
                         style: theme.textTheme.labelSmall?.copyWith(
                           color: Colors.red.shade900,
                           fontWeight: FontWeight.bold,
