@@ -63,6 +63,23 @@ The Library and the course page label this course, and Excel Fundamentals, "Cert
 
 Fixing it needs a new target type in the database and a label for it in the app, so it is engine work and was not done in this content-only slice. It should be fixed before a third software title is added.
 
+**Fix (2026-12-03, migration `20261207010000_course_target_type.sql`):**
+
+- There is now a `course` target type, shown as "Course" with its own icon. The Library's "Courses & Lessons" chip lists course targets.
+- The seven rows were corrected by slug in the migration:
+
+  | Target | Was | Now |
+  |---|---|---|
+  | `software-excel-fundamentals`, `software-word-fundamentals`, `programming-fundamentals` | certification | course |
+  | `open-openstax-college-algebra-1e`, `open-openstax-prealgebra-1e` | certification | course |
+  | `clep-college-algebra`, `clep-introductory-psychology` | certification | standardized_exam |
+
+  The CLEP entries are College Board exams, so they now sit with the other exams and appear under the Library's "Exams" chip. `cert-aws-solutions-architect`, `cert-comptia-a-plus` and `cert-comptia-security-plus` are real certifications and were not changed.
+- A manifest must declare `target.target_type`. The schema, the linter (rule `target-type`) and the ingestion function each refuse a manifest without a known type, and there is no default. A manifest cannot change the type of a target that already exists; that needs a migration.
+- Every manifest under `content/` declares its type. `program-adult-literacy-foundations`, which is not in production, is declared a course.
+
+A new software title therefore declares `target_type: course` in its manifest and needs nothing else for its label.
+
 ## Phase 3 exit criteria
 
 | Criterion | Where it stands |

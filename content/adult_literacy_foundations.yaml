@@ -23,6 +23,7 @@ source_release:
 target:
   slug: "program-adult-literacy-foundations"
   title: "Adult Literacy & Foundational Phonics"
+  target_type: "course"
   version_code: "LIT-2026"
   version_title: "Sublexical Orthographic & Environmental Literacy (LIT-2026)"
   version_description: "Untimed decoding mastery, phonemic awareness, grapheme-phoneme mapping, CVC patterns, and high-stakes survival environmental vocabulary grounded in Tighe et al. (2026) and Haladyna (2002)."

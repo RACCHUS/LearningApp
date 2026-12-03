@@ -200,11 +200,14 @@ class LearningDataSource {
             'slug': slug,
             'title': title,
             'description': desc,
-            'category': slug.startsWith('cert-')
-                ? 'certification'
-                : slug.startsWith('bs-')
-                    ? 'degree'
-                    : 'career_pathway',
+            // The manifest's declared type, as the database stores it.
+            // The slug guess is only for a file that declares none.
+            'category': target['target_type']?.toString() ??
+                (slug.startsWith('cert-')
+                    ? 'certification'
+                    : slug.startsWith('bs-')
+                        ? 'degree'
+                        : 'career_pathway'),
             'issuer': publisher,
             'version': target['version_code'],
             'source': 'local_manifest',

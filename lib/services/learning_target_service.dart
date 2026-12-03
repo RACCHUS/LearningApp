@@ -278,7 +278,7 @@ class LearningTargetService {
     }
   }
 
-  /// Create a new learning target (career, certification, exam, academic program, curriculum standard).
+  /// Create a new learning target (career, certification, exam, academic program, curriculum standard, course).
   ///
   /// Defaults to private (`is_public = false`) and `status = 'draft'` to avoid polluting
   /// the canonical catalog and protect learner privacy per V2 architecture rules.
@@ -307,16 +307,7 @@ class LearningTargetService {
             'provider_name': providerName?.trim(),
             'institution_name': institutionName?.trim(),
             'jurisdiction': jurisdiction?.trim(),
-            'emoji': emoji ??
-                (targetType == TargetType.career
-                    ? '💼'
-                    : (targetType == TargetType.certification
-                        ? '📜'
-                        : (targetType == TargetType.standardizedExam
-                            ? '📝'
-                            : (targetType == TargetType.academicProgram
-                                ? '🎓'
-                                : '🎯')))),
+            'emoji': emoji ?? targetType.emoji,
             'is_public': false,
             'is_official': false,
             'review_status': 'unreviewed',

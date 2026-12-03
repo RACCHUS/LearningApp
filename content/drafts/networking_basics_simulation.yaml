@@ -32,6 +32,7 @@ source_release:
 target:
   slug: "draft-simulation-networking-basics"
   title: "Home Network Troubleshooting (Simulation Pilot)"
+  target_type: "course"
   version_code: "SIM-NET-DRAFT-1"
   version_title: "Simulation Pilot Draft"
   version_description: "Draft lesson pairing the networking-basics simulation with an equivalent non-simulation alternative."

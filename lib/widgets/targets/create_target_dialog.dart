@@ -411,7 +411,9 @@ class _CreateTargetDialogState extends ConsumerState<CreateTargetDialog> {
                                 ? 'e.g., USMLE Step 1'
                                 : _selectedType == TargetType.professionalLicense
                                     ? 'e.g., Florida Real Estate Sales Associate License'
-                                    : 'What would you like to learn?',
+                                    : _selectedType == TargetType.course
+                                        ? 'e.g., Introduction to Statistics'
+                                        : 'What would you like to learn?',
                     prefixIcon: const Icon(Icons.edit_outlined),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(DesignTokens.radiusMd),

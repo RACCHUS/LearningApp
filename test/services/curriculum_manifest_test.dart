@@ -268,6 +268,75 @@ void main() {
     });
   });
 
+  group('Explicit target type (migration 20261207010000)', () {
+    const path = 'content/word_fundamentals.yaml';
+
+    List<LintIssue> lintWith(void Function(Map<String, dynamic> target) change) {
+      final manifest = loadManifest(path);
+      change((manifest['target'] as Map).cast<String, dynamic>());
+      return (ManifestLinter()..lint(path, manifest)).issues;
+    }
+
+    Iterable<LintIssue> typeErrors(List<LintIssue> issues) =>
+        issues.where((i) => i.rule == 'target-type' && i.level == 'ERROR');
+
+    test('a manifest that names no target type is an error', () {
+      final issues = lintWith((t) => t.remove('target_type'));
+      expect(typeErrors(issues), hasLength(1));
+      expect(typeErrors(issues).single.message, contains('has no default'));
+      // The schema refuses it as well, so ingestion stops before the database.
+      expect(issues.any((i) => i.rule == 'json-schema' && i.level == 'ERROR'), isTrue);
+    });
+
+    test('a blank or unknown target type is an error', () {
+      expect(typeErrors(lintWith((t) => t['target_type'] = ' ')), hasLength(1));
+      final unknown = lintWith((t) => t['target_type'] = 'training_course');
+      expect(typeErrors(unknown).single.message, contains('"training_course"'));
+    });
+
+    test('the legacy target_kind key does not stand in for target_type', () {
+      final issues = lintWith((t) {
+        t.remove('target_type');
+        t['target_kind'] = 'certification';
+      });
+      expect(typeErrors(issues), hasLength(1));
+    });
+
+    test('a declared type passes', () {
+      expect(typeErrors(lintWith((_) {})), isEmpty);
+    });
+
+    test('every manifest declares a type, and the reviewed ones the right one', () {
+      const expected = {
+        'content/excel_fundamentals.yaml': 'course',
+        'content/word_fundamentals.yaml': 'course',
+        'content/open_openstax_college_algebra_1e.yaml': 'course',
+        'content/open_openstax_prealgebra_1e.yaml': 'course',
+        'content/adult_literacy_foundations.yaml': 'course',
+        'content/drafts/networking_basics_simulation.yaml': 'course',
+        'content/clep_college_algebra.yaml': 'standardized_exam',
+        'content/clep_introductory_psychology.yaml': 'standardized_exam',
+        'content/security_plus_sy0_701.yaml': 'certification',
+        'content/bs_computer_science.yaml': 'academic_program',
+        'content/software_engineer_career.yaml': 'career',
+      };
+      final manifests = [
+        ...Directory('content').listSync(),
+        ...Directory('content/drafts').listSync(),
+      ]
+          .whereType<File>()
+          .map((f) => f.path.replaceAll(r'\', '/'))
+          .where((p) => p.endsWith('.yaml') || p.endsWith('.yml'))
+          .toSet();
+      expect(manifests, containsAll(expected.keys));
+      for (final file in manifests) {
+        final type = (loadManifest(file)['target'] as Map)['target_type'];
+        expect(manifestTargetTypes, contains(type), reason: file);
+        if (expected.containsKey(file)) expect(type, expected[file], reason: file);
+      }
+    });
+  });
+
   group('Teaching-only objectives (ingestion plan v1.2 §7.4)', () {
     const path = 'content/open_openstax_prealgebra_1e.yaml';
 

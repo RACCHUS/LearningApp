@@ -949,6 +949,8 @@ def import_book(source_id: str, chapters: set[int], delay: float, *,
         "target": {
             "slug": f"open-{source_id}",
             "title": f"{meta.get('title', '')} (open textbook)",
+            # An open textbook is a plain course, never a certification.
+            "target_type": "course",
             "version_code": f"OPENSTAX-{book['book'].split('@')[1].upper()}-R{IMPORT_REVISION}",
             "version_title": f"{meta.get('title', '')} by OpenStax, {lic_short}",
             "version_description": "Open textbook sections imported as LearningApp lessons.",

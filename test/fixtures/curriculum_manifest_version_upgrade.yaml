@@ -20,6 +20,7 @@ source_release:
 target:
   slug: "cert-comptia-security-plus"
   title: "CompTIA Security+ (SY0-701)"
+  target_type: "certification"
   version_code: "SY0-701"
   version_title: "CompTIA Security+ (SY0-701) Modernized Blueprint Edition"
   version_description: "Updated version testing cross-version concept mappings and progress transfer from SY0-601."

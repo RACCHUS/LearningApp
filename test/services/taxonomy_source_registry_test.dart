@@ -92,7 +92,7 @@ void main() {
     );
   });
 
-  test('all six learnable target types are included in the baseline', () {
+  test('all seven learnable target types are included in the baseline', () {
     expect(
       (registry['target_types'] as List).cast<String>().toSet(),
       {
@@ -102,6 +102,7 @@ void main() {
         'licensure_exam',
         'standardized_exam',
         'curriculum_standard',
+        'course',
       },
     );
   });
