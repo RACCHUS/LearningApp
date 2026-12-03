@@ -69,7 +69,7 @@ Migration `20261130010000` adds two groups. Both cover opted-in learners with an
 
 The opt-in card adds that it never records "the names or links of what you study outside LearningApp", and `docs/legal/PRIVACY_POLICY.md` §2.4 has the same sentence. Migration `20261126050000` approves the notice as policy version `basic-2026-11-26`; the existing trigger withdraws consent given under the old version, so nobody is counted under wording they did not see. Production had no opted-in account when it was written.
 
-**Since 2026-12-02** the notice is version `basic-2026-12-02` (migration `20261203080000`, ANA-106). The sentence above is unchanged; the new version adds searches, official links, goals and failures. Version `basic-2026-12-03` (ANA-201) adds official links shown. See [the event dictionary](ANA_101_PRODUCT_EVENT_DICTIONARY.md#the-notice).
+**Since 2026-12-02** the notice is version `basic-2026-12-02` (migration `20261203080000`, ANA-106). The sentence above is unchanged; the new version adds searches, official links, goals and failures. Version `basic-2026-12-03` (ANA-201) adds official links shown, and `basic-2026-12-04` (ANA-202) adds first answers. See [the event dictionary](ANA_101_PRODUCT_EVENT_DICTIONARY.md#the-notice).
 
 ## Reading it
 

@@ -63,7 +63,9 @@ class DiagnosticLaunchBanner extends ConsumerWidget {
                 const SizedBox(height: DesignTokens.space2),
                 Text(
                   'Use reviewed practice items to get a quick snapshot of '
-                  'which concepts may need reinforcement before you begin.',
+                  'which concepts may need reinforcement before you begin. '
+                  'Take it again after studying: you get new questions while '
+                  'there are any left.',
                   style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: DesignTokens.space1),

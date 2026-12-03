@@ -8,6 +8,7 @@ void main() {
   var consent = false;
   var pageCalls = 0;
   Object? sentVersion;
+  Object? answers;
 
   ProductAnalyticsPrivacyService fake({
     bool eligible = true,
@@ -60,6 +61,7 @@ void main() {
               };
             }
           }
+          if (name == 'export_my_scored_answers') return answers;
           throw StateError('Unexpected RPC: $name');
         });
 
@@ -67,6 +69,9 @@ void main() {
     user = 'synthetic-user';
     consent = false;
     pageCalls = 0;
+    answers = [
+      {'question_id': 'q1', 'score': 1, 'option_chosen': '2'},
+    ];
   });
 
   test('unapproved consent and collection remain disabled by default',
@@ -101,7 +106,7 @@ void main() {
 
   test('a notice this build does not show cannot be agreed to or used',
       () async {
-    for (final version in <String?>[null, 'basic-2026-12-02', 'later']) {
+    for (final version in <String?>[null, 'basic-2026-12-03', 'later']) {
       consent = true;
       final service = fake(
           collectionActive: true, policyReady: true, policyVersion: version);
@@ -135,6 +140,15 @@ void main() {
     expect((json['events'] as List).length, 3);
     expect(pageCalls, 2);
     expect(json['format'], 'learningapp-product-analytics-export');
+    expect((json['first_answers'] as List).single['question_id'], 'q1');
+  });
+
+  test('an export without the first answers is refused, not half given',
+      () async {
+    for (final missing in <Object?>[null, {}]) {
+      answers = missing;
+      await expectLater(fake().exportJson(), throwsStateError);
+    }
   });
 
   test('account switch interrupts export before exposing prior account data',

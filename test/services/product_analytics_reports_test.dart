@@ -104,11 +104,60 @@ void main() {
       expect(r.goalsCreated!.parts, hasLength(7));
     });
 
+    test('before and after, and a part that is not shown', () {
+      final c = LearningReport.fromJson(answer('learning_full')).learningChange!;
+      expect(c.finished.isWithheld, isTrue);
+      expect(c.after.compared.people, 20);
+      expect(c.after.averages!.change, 0.475);
+      expect(c.after.directions, (higher: 15, same: 0, lower: 5));
+      expect(c.later.compared.people, 8);
+      expect(c.later.averages, isNull);
+      expect(c.later.directions, isNull);
+    });
+
+    test('an answer that says more than it may is refused', () {
+      void refused(void Function(Map<String, dynamic> after) change) {
+        final json = answer('learning_full');
+        change((json['learning_change'] as Map)['after'] as Map<String, dynamic>);
+        expect(() => LearningReport.fromJson(json), throwsFormatException);
+      }
+
+      // Averages of fewer than 20 people.
+      refused((a) => a
+        ..['compared'] = {'status': 'measured', 'people': 19, 'count': 21}
+        ..['directions'] = {'higher': 14, 'same': 0, 'lower': 5});
+      // A direction that rests on three people.
+      refused((a) => a['directions'] = {'higher': 17, 'same': 0, 'lower': 3});
+      // Directions that are not about the people compared.
+      refused((a) => a['directions'] = {'higher': 15, 'same': 5, 'lower': 5});
+      // Directions beside a withheld number of people.
+      refused((a) => a
+        ..['compared'] = {'status': 'withheld'}
+        ..['averages'] = null);
+      refused((a) => (a['averages'] as Map)['first'] = 1.2);
+      refused((a) => (a['averages'] as Map)['low'] = 0.6);
+      refused((a) => a.remove('compared'));
+      expect(
+        () => LearningReport.fromJson(
+          answer('learning_full')..remove('learning_change'),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => LearningReport.fromJson(
+          answer('learning_small')
+            ..['learning_change'] = answer('learning_full')['learning_change'],
+        ),
+        throwsFormatException,
+      );
+    });
+
     test('content is there when nobody opted in', () {
       final r = LearningReport.fromJson(answer('learning_empty'));
       expect(r.status, 'not_measured');
       expect(r.scoredQuestions, isNull);
       expect(r.content.objectives, greaterThan(0));
+      expect(r.content.objectivesComparable, greaterThan(0));
     });
   });
 

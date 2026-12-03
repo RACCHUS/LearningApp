@@ -37,3 +37,16 @@ The protocol adds **no new collection, table, event or switch**. It reads aggreg
 ## 4. Verdict
 
 Acceptable as written. Nothing changes for learners. Revisit before any route assignment, delayed-retention follow-up or new pilot instrumentation is built.
+
+## 5. Addendum: scores before and after the lessons (ANA-202, 2026-12-03)
+
+Reviewer: Claude (AI agent), under the owner's delegation. Reviewed: [ANA-202](../analytics/ANA_202_LEARNING_CHANGE.md), migration `20261211010000`.
+
+- **Correction.** This review passed `private.item_response_log` on consent, but missed that the opt-in notice said "never your answers". The notice now names first answers, and its new version withdraws every earlier opt-in. On 2026-12-03 production had no opt-in and no logged answer, so nobody was affected.
+- **New use.** First answers are also used to compare a person's scores before finishing an objective's lessons, in the week after, and up to day 60. The notice says so. Nobody is asked to come back, reminded or assigned to anything, so this is not the delayed follow-up that §4 holds back, and `analytics.pilot_outcomes` is still not needed.
+- **New record.** None.
+- **Retention.** First answers are kept until the person opts out or deletes the account. Comparing needs months, and the notice says it.
+- **Access.** The person's export now includes them.
+- **Disclosure.** Administrators only. Five people or zero, averages from 20 people, directions all together or not at all, and the number who finished is withheld when it would reveal a group of one to four.
+
+Verdict: acceptable. The owner approved the words of the notice on 2026-12-03. §4 still applies to route assignment, reminders to come back, and new pilot instrumentation.

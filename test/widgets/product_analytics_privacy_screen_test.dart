@@ -118,6 +118,18 @@ void main() {
         'something fails. In groups of five or more people, we count how many '
         'come back to study after opening a link. We never record the words '
         'you search for.');
+    // The owner's approved words, 2026-12-03. The server keeps first answers
+    // (private.item_response_log), so nothing may say we never record answers.
+    expect(find.text(firstAnswersNotice), findsOneWidget);
+    expect(firstAnswersNotice,
+        'When we score a question, we also keep your first answer to it: '
+        'whether it was right and, for multiple choice, which option you '
+        'picked. We use this to find faulty questions and, in groups of five '
+        'or more people, to see whether scores go up after studying. We keep '
+        'it until you opt out or delete your account. In groups of five or '
+        'more people, we also count how many study or answer a question in '
+        'the week after choosing their first goal.');
+    expect(find.textContaining('your answers'), findsNothing);
     expect(outsideStudyCountsNotice,
         contains('never record the names or links'));
     final optIn = find.widgetWithText(
@@ -134,6 +146,11 @@ void main() {
         find.descendant(of: find.byType(AlertDialog),
             matching: find.textContaining(searchesLinksAndFailuresNotice)),
         findsOneWidget);
+    expect(
+        find.descendant(of: find.byType(AlertDialog),
+            matching: find.textContaining(firstAnswersNotice)),
+        findsOneWidget);
+    expect(find.textContaining('your answers'), findsNothing);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
   });

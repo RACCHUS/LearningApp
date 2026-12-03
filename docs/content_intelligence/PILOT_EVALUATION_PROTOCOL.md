@@ -22,7 +22,7 @@ The two algebra targets are the faithful and optimized routes of §16.3. They ov
 - **Primary outcomes** (§16.2):
   1. first-attempt held-out accuracy per objective (from `private.item_response_log`);
   2. study effort to competence: active study seconds on the objective's lessons before the first held-out answer (from `learner_activity_progress`, an active-study proxy, not total time);
-  3. delayed performance: **not measurable yet**. The log keeps only the first answer per item, so a 7- or 30-day follow-up needs new instrumentation (see §6).
+  3. delayed performance: since ANA-202 ([definitions](../analytics/ANA_202_LEARNING_CHANGE.md)), a person's first answers to *different* questions of the same kind, 7 to 60 days after finishing the objective's lessons. Asking people to come back at a fixed time would still need new instrumentation (see §6).
 - **Secondary:** completion of every linked lesson, the §16.4 learner signals (`get_learner_signal_report`), "Rate this lesson" chips on AI-written lessons, and return after a gap. Self-reported exam results are not collected.
 - Absence of evidence is reported as missing, never as failure.
 

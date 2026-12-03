@@ -324,7 +324,8 @@ void main() {
     ) async {
       await pump(tester, status(consented: false));
       expect(find.byKey(const Key('analytics_opt_in_card')), findsOneWidget);
-      expect(find.textContaining('never record your answers'), findsOneWidget);
+      expect(find.textContaining(firstAnswersNotice), findsOneWidget);
+      expect(find.textContaining('your answers'), findsNothing);
     });
 
     testWidgets('hidden when not eligible, already opted in, or unknown', (
