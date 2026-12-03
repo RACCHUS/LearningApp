@@ -80,7 +80,7 @@ Both run in CI.
 ## Not built
 
 - Any connection to an advertising account. Campaigns are typed in by hand from the sheet.
-- Conversion tracking. Whether a click became a learner needs the analytics plan's private conversion model (MKT-104).
+- Conversion tracking. The private conversion model ([MKT-104](../analytics/MKT_104_FIRST_STEPS.md)) shows how many opted-in people start within seven days of choosing a goal. It does not record where anyone came from, so it cannot say whether a click became a learner.
 - A screen in the app. The plan, sheet and report are files and commands.
 
 ## Going live (owner decisions; not part of this change)

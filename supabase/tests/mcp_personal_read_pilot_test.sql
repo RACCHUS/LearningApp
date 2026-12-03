@@ -23,9 +23,16 @@ SELECT id, email FROM auth.users WHERE id::text LIKE 'ac205000-%'
 ON CONFLICT (id) DO NOTHING;
 
 -- OAuth clients: a1 in use, a2 deleted by the operator.
-INSERT INTO auth.oauth_clients (id, registration_type, redirect_uris, grant_types, client_name, deleted_at) VALUES
- ('ac205000-0000-4000-8000-0000000000a1', 'dynamic', 'http://localhost/callback', 'authorization_code', 'zq205 host', NULL),
- ('ac205000-0000-4000-8000-0000000000a2', 'dynamic', 'http://localhost/callback', 'authorization_code', 'zq205 gone', now());
+-- Through jsonb, because newer Auth versions require token_endpoint_auth_method
+-- and older ones do not have it.
+INSERT INTO auth.oauth_clients SELECT (jsonb_populate_record(NULL::auth.oauth_clients, jsonb_build_object(
+  'id', v.id, 'client_name', v.name, 'registration_type', 'dynamic', 'client_type', 'confidential',
+  'redirect_uris', 'http://localhost/callback', 'grant_types', 'authorization_code',
+  'token_endpoint_auth_method', 'client_secret_basic', 'created_at', now(), 'updated_at', now(),
+  'deleted_at', v.gone))).*
+FROM (VALUES
+  ('ac205000-0000-4000-8000-0000000000a1', 'zq205 host', NULL),
+  ('ac205000-0000-4000-8000-0000000000a2', 'zq205 gone', now())) AS v(id, name, gone);
 INSERT INTO auth.oauth_consents (id, user_id, client_id, scopes, granted_at, revoked_at)
 SELECT gen_random_uuid(), u.id, 'ac205000-0000-4000-8000-0000000000a1', 'email',
        now() - interval '1 day',

@@ -21,6 +21,14 @@ final _gaps =
         )
         as Map<String, dynamic>;
 
+final _steps =
+    jsonDecode(
+          File(
+            'test/fixtures/analytics/mkt_104_first_steps.json',
+          ).readAsStringSync(),
+        )
+        as Map<String, dynamic>;
+
 Map<String, dynamic> _answer(String name) =>
     jsonDecode(jsonEncode(_answers[name])) as Map<String, dynamic>;
 
@@ -59,6 +67,13 @@ class _Service extends ProductAnalyticsOverviewService {
   @override
   Future<LearningReport> fetchLearning({int days = 7}) async =>
       LearningReport.fromJson(_give('learning', days));
+
+  @override
+  Future<FirstStepsReport> fetchFirstSteps({int days = 7}) async {
+    calls.add('first_steps $days');
+    if (fail) throw StateError('offline');
+    return FirstStepsReport.fromJson(_steps[suffix] as Map<String, dynamic>);
+  }
 
   @override
   Future<GapReport> fetchGaps({int days = 7}) async {
@@ -159,6 +174,44 @@ void main() {
       valueOf('Share that found nothing'),
       'Needs 20 people and the full split',
     );
+  });
+
+  testWidgets('first steps shows who started, and when they chose', (
+    tester,
+  ) async {
+    final service = _Service();
+    await open(tester, service, 'First steps');
+    expect(service.calls.last, 'first_steps 7');
+    expect(find.textContaining('2026-11-20 to 2026-11-26'), findsOneWidget);
+    expect(valueOf('Chose a first goal'), '24 people');
+    expect(valueOf('Studied or answered a question'), '9 people');
+    expect(valueOf('Answered a question we scored'), '7 people');
+    expect(valueOf('Did so on another day too'), '9 people');
+    expect(valueOf('Share that started'), '37.5%');
+    expect(find.textContaining('Where people came from'), findsOneWidget);
+  });
+
+  testWidgets('first steps says why a figure is missing', (tester) async {
+    await open(tester, _Service(suffix: 'part_withheld'), 'First steps');
+    expect(
+      valueOf('Answered a question we scored'),
+      'Withheld (a group under 5 people)',
+    );
+    expect(
+      valueOf('Share that started'),
+      'Needs 20 people and no small group',
+    );
+    for (final (suffix, why) in const [
+      ('empty', 'This is not zero new learners'),
+      ('small', 'Fewer than five people'),
+      ('few_chose', 'Withheld (a group under 5 people)'),
+    ]) {
+      await tester.pumpWidget(const SizedBox());
+      await open(tester, _Service(suffix: suffix), 'First steps');
+      expect(find.textContaining(why), findsOneWidget, reason: suffix);
+      expect(find.text('Studied or answered a question'), findsNothing);
+      expect(find.textContaining(RegExp(r'^\d+ people')), findsNothing);
+    }
   });
 
   testWidgets('learning keeps evidence apart and always shows our content', (
@@ -297,6 +350,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     const views = {
       'Usage & discovery': UsageReportView,
+      'First steps': FirstStepsReportView,
       'Learning & content': LearningReportView,
       'Gaps': GapReportView,
       'Operations & data quality': OperationsReportView,

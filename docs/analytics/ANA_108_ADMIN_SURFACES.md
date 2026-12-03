@@ -2,7 +2,7 @@
 
 **Status:** Live since 2026-12-02 (migration `20261205010000`). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §11 and §12, ANA-108.
 
-`/admin/analytics` has these reports over one period: the last 1, 7 or 30 days. The Gaps report beside them is [ANA-204](ANA_204_GAP_REPORT.md). Administrators only. Nothing new was collected for them. The official-link figures added since need one new event ([ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md)).
+`/admin/analytics` has these reports over one period: the last 1, 7 or 30 days. Beside them are the Gaps report ([ANA-204](ANA_204_GAP_REPORT.md)) and the First steps report ([MKT-104](MKT_104_FIRST_STEPS.md)). Administrators only. Nothing new was collected for them. The official-link figures added since need one new event ([ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md)).
 
 | Report | Function | Says |
 |---|---|---|
@@ -77,7 +77,7 @@ Our content today. These figures are not about people and do not depend on the p
 
 ## Not measured, and why
 
-- **Activation and retention:** they need people who opted in when they signed up, followed for at least 30 days. There is none yet.
+- **Activation and retention:** they need people who opted in when they signed up, followed for at least 30 days. There is none yet. The first seven days after choosing a goal are in [First steps](MKT_104_FIRST_STEPS.md).
 - **What happens on the other site, or whether a link helped:** LearningApp cannot see other sites, and coming back does not show why ([ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md)).
 - **How much people learned, verified goal completion, readiness across people:** ANA-202.
 - **Refused and repeated events:** the server keeps no record of them.
