@@ -28,7 +28,7 @@ People who had opted in **before** they chose their first goal, and chose it on 
 Two details of how the app stores things:
 
 - Study is stored per lesson and UTC day. On the day of choosing, a record counts if it was last touched after the choice, so study begun just before and continued after counts.
-- The answer log keeps each person's latest answer to each question. Someone who answers the same question again later than the seven days loses the earlier date, so the figures can be slightly low, and lower for a period looked at long afterwards.
+- The answer log keeps each person's first answer to each question and never changes it. Answering the same question again is not recorded, so someone who only repeats questions on another day is missed and that figure can be slightly low.
 
 ## Withholding
 
