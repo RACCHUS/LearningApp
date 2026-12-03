@@ -50,6 +50,18 @@ class QuickOverviewEntry extends ConsumerWidget {
           ).toString()
         : '/overview/$targetId';
 
+    // On a phone the labelled button leaves a list row no room for its title.
+    // The goal's own page still shows the full label.
+    if (compact && MediaQuery.sizeOf(context).width < 600) {
+      return IconButton(
+        key: Key('quick-overview-entry-$targetId'),
+        tooltip: 'Quick overview for ${outline.title}'
+            '${experimental ? ' (Experimental)' : ''}',
+        onPressed: () => context.push(route),
+        icon: const Icon(Icons.explore_outlined),
+      );
+    }
+
     if (compact) {
       return Semantics(
         button: true,
