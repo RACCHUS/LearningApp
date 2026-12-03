@@ -11,7 +11,49 @@ import 'package:learning_pwa/screens/assessment/diagnostic_report_screen.dart';
 import 'package:learning_pwa/services/assessment/diagnostic_assessment_service.dart';
 import '../../test_helpers/fake_supabase_client.dart';
 
+const _account = '11111111-2222-3333-4444-555555555555';
+const _logIn = 'Log in before a diagnostic to save its results.';
+
 void main() {
+  Future<void> pumpUnsaved(WidgetTester tester, String learner) =>
+      tester.pumpWidget(
+        ProviderScope(
+          overrides: [learnerIdProvider.overrideWith((ref) => learner)],
+          child: MaterialApp(
+            home: DiagnosticReportScreen(
+              report: _report(evidencePersisted: false),
+            ),
+          ),
+        ),
+      );
+
+  // Both placeholders the app uses when nobody is logged in.
+  for (final guest in ['local-user', '']) {
+    testWidgets('a guest ("$guest") is told to log in, not shown an error',
+        (tester) async {
+      await pumpUnsaved(tester, guest);
+      expect(find.text(_logIn), findsOneWidget);
+      expect(find.textContaining('could not be saved'), findsNothing);
+      // Making a study set needs an account, so it could only fail.
+      expect(
+        find.byKey(const Key('generate-remedial-set-button')),
+        findsNothing,
+      );
+      expect(find.text('Gap Concept'), findsWidgets);
+    });
+  }
+
+  testWidgets('a logged-in learner still sees that saving failed',
+      (tester) async {
+    await pumpUnsaved(tester, _account);
+    expect(find.textContaining('could not be saved'), findsOneWidget);
+    expect(find.text(_logIn), findsNothing);
+    expect(
+      find.byKey(const Key('generate-remedial-set-button')),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('remedial persistence failure is surfaced and never reports success',
       (tester) async {
     await tester.pumpWidget(
@@ -20,6 +62,7 @@ void main() {
           diagnosticAssessmentServiceProvider.overrideWithValue(
             _FailingDiagnosticService(),
           ),
+          learnerIdProvider.overrideWith((ref) => _account),
         ],
         child: MaterialApp(
           home: DiagnosticReportScreen(report: _report()),
@@ -107,7 +150,7 @@ void main() {
   });
 }
 
-DiagnosticAssessmentReport _report() {
+DiagnosticAssessmentReport _report({bool evidencePersisted = true}) {
   const gap = DiagnosticConceptEvaluation(
     conceptId: 'concept-gap',
     conceptName: 'Gap Concept',
@@ -133,7 +176,7 @@ DiagnosticAssessmentReport _report() {
     conceptEvaluations: const [gap],
     reinforcementPriorities: const [gap],
     strongEvidenceConcepts: const [],
-    evidencePersisted: true,
+    evidencePersisted: evidencePersisted,
   );
 }
 
