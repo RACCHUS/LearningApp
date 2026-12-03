@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/providers/assessment_engine_provider.dart';
@@ -9,12 +10,25 @@ import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/screens/assessment/mock_exam_screen.dart';
 import 'package:learning_pwa/screens/targets/target_simulation_screen.dart';
 import 'package:learning_pwa/services/assessment/clep_simulation_service.dart';
+import 'package:learning_pwa/services/assessment/exam_evaluation_service.dart';
+import 'package:learning_pwa/services/assessment/exam_practice_elapsed_clock.dart';
 import 'package:learning_pwa/widgets/targets/simulation_exam_launch_card.dart';
 
 class _MockAuthNotifier extends StateNotifier<AuthState> implements AuthNotifier {
   _MockAuthNotifier(super.initial);
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _ManualClock implements ExamPracticeElapsedClock {
+  @override
+  Duration elapsed = Duration.zero;
+  @override
+  void start() {}
+  @override
+  void stop() {}
+  @override
+  void reset() => elapsed = Duration.zero;
 }
 
 void main() {
@@ -413,6 +427,185 @@ void main() {
       expect(find.byKey(const Key('exam_calculator_button')), findsOneWidget);
       expect(find.text('Solve the linear inequality 3x - 5 > 7.'), findsOneWidget);
       expect(find.text('x > 4'), findsOneWidget);
+    });
+
+    group('opened through the app router', () {
+      late _ManualClock clock;
+      late List<String> rpcCalls;
+
+      Future<void> startExam(WidgetTester tester) async {
+        tester.view.physicalSize = const Size(1200, 2000);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        clock = _ManualClock();
+        rpcCalls = [];
+
+        final service = ClepSimulationService(transport: (rpcName, params) async {
+          rpcCalls.add(rpcName);
+          return switch (rpcName) {
+            'clep_issue_simulation_exam' => {
+                'attempt_id': 'att-router',
+                'target_version_id': 'tv-clep-alg-2026',
+                'total_questions': 1,
+                'time_limit_minutes': 90,
+                'issued_at': now.toIso8601String(),
+                'expires_at':
+                    now.add(const Duration(minutes: 95)).toIso8601String(),
+                'domains': [
+                  {'id': 'd1', 'code': '1.0', 'title': 'Algebra', 'weight': 1.0},
+                ],
+                'questions': [
+                  {
+                    'id': 'item-1',
+                    'interaction_type': 'single_choice',
+                    'prompt': 'Solve 2x + 6 = 14.',
+                    'domain_code': '1.0',
+                    'response_spec': {
+                      'options': ['x = 4', 'x = 5', 'x = 3', 'x = 10'],
+                    },
+                    'metadata': {'bank': 'simulation_exam', 'domain_code': '1.0'},
+                    'concept_ids': ['concept-1'],
+                  },
+                ],
+              },
+            'clep_submit_simulation_exam' => {
+                'attempt_id': params['p_attempt_id'],
+                'target_version_id': 'tv-clep-alg-2026',
+                'raw_score': 1,
+                'total_questions': 1,
+                'accuracy_percentage': 100.0,
+                'time_spent_seconds': 120,
+                'readiness_indicator': 'Ready',
+                'is_calibrated_clep_score': false,
+                'scoring_disclaimer': 'Estimate only.',
+                'results': [
+                  {
+                    'id': 'item-1',
+                    'answered': true,
+                    'is_correct': true,
+                    'user_answer': 0,
+                    'concept_ids': ['concept-1'],
+                  },
+                ],
+              },
+            _ => throw UnimplementedError('Unexpected RPC $rpcName'),
+          };
+        });
+
+        final router = GoRouter(
+          initialLocation: '/target/target-clep-alg',
+          routes: [
+            GoRoute(
+              path: '/target/:targetId',
+              builder: (context, _) => Scaffold(
+                body: Column(
+                  children: [
+                    const Text('TARGET PAGE'),
+                    TextButton(
+                      onPressed: () => context.push(
+                          '/target/target-clep-alg/simulation/tv-clep-alg-2026'),
+                      child: const Text('Open exam'),
+                    ),
+                    TextButton(
+                      onPressed: () =>
+                          context.push('/target/target-clep-alg/outline'),
+                      child: const Text('Open outline'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            GoRoute(
+              path: '/target/:targetId/simulation/:targetVersionId',
+              builder: (_, state) => TargetSimulationScreen(
+                targetId: state.pathParameters['targetId']!,
+                targetVersionId: state.pathParameters['targetVersionId']!,
+              ),
+            ),
+            GoRoute(
+              path: '/target/:targetId/outline',
+              builder: (_, __) =>
+                  Scaffold(appBar: AppBar(), body: const Text('OUTLINE PAGE')),
+            ),
+          ],
+        );
+        addTearDown(router.dispose);
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              authProvider.overrideWith(
+                  (ref) => _MockAuthNotifier(AuthSuccess(mockAuthenticatedUser))),
+              clepSimulationServiceProvider.overrideWithValue(service),
+              examSessionProvider.overrideWith((ref) => ExamSessionNotifier(
+                    ExamEvaluationService(),
+                    clock: clock,
+                    clepSimulationService: service,
+                  )),
+              targetDetailProvider('target-clep-alg')
+                  .overrideWith((ref) async => null),
+              targetVersionProvider('target-clep-alg')
+                  .overrideWith((ref) async => testCollegeAlgebraVersion),
+            ],
+            child: MaterialApp.router(routerConfig: router),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Open exam'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('confirm-start-simulation-button')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('x = 4'));
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> expectReportClosesToTargetPage(WidgetTester tester) async {
+        expect(find.text('Practice Results'), findsOneWidget);
+        await tester.tap(find.byTooltip('Done'));
+        await tester.pumpAndSettle();
+        expect(find.text('TARGET PAGE'), findsOneWidget);
+
+        await tester.tap(find.text('Open outline'));
+        await tester.pumpAndSettle();
+        expect(find.text('OUTLINE PAGE'), findsOneWidget);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        expect(find.byType(TargetSimulationScreen), findsNothing);
+        expect(find.text('TARGET PAGE'), findsOneWidget);
+        expect(rpcCalls.where((c) => c == 'clep_issue_simulation_exam'),
+            hasLength(1));
+        expect(rpcCalls.where((c) => c == 'clep_submit_simulation_exam'),
+            hasLength(1));
+      }
+
+      testWidgets('a finished exam does not come back after the next page',
+          (tester) async {
+        await startExam(tester);
+        await tester.tap(find.text('Finish Exam'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Submit Practice'));
+        await tester.pumpAndSettle();
+        await expectReportClosesToTargetPage(tester);
+      });
+
+      testWidgets('time running out with the calculator open leads to the report',
+          (tester) async {
+        await startExam(tester);
+        await tester.tap(find.byKey(const Key('exam_calculator_button')));
+        await tester.pumpAndSettle();
+
+        clock.elapsed = const Duration(minutes: 90);
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pumpAndSettle();
+        final closeCalculator =
+            find.byKey(const Key('close_calculator_sheet_button'));
+        if (closeCalculator.evaluate().isNotEmpty) {
+          await tester.tap(closeCalculator);
+          await tester.pumpAndSettle();
+        }
+        await expectReportClosesToTargetPage(tester);
+      });
     });
   });
 }
