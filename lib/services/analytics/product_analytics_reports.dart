@@ -1,0 +1,375 @@
+/// The admin analytics reports beside the Overview (ANA-108), read from the
+/// protected RPCs in `20261205010000_ana_108_admin_analytics_surfaces.sql`.
+///
+/// Parsing is strict on purpose: a malformed answer must show as unavailable,
+/// never as a zero or a half-filled report.
+library;
+
+const _cohortStatuses = {'not_measured', 'small_cohort_suppressed', 'measured'};
+
+Never _bad(String what) =>
+    throw FormatException('Invalid analytics report: $what');
+
+Map<String, dynamic> _map(Object? value, String what) =>
+    value is Map ? Map<String, dynamic>.from(value) : _bad(what);
+
+int _int(Object? value, String what) =>
+    value is int && value >= 0 ? value : _bad(what);
+
+bool _bool(Object? value, String what) => value is bool ? value : _bad(what);
+
+DateTime _time(Object? value, String what) =>
+    _timeOrNull(value, what) ?? _bad(what);
+
+DateTime? _timeOrNull(Object? value, String what) => value == null
+    ? null
+    : (DateTime.tryParse('$value') ?? _bad(what)).toUtc();
+
+String _cohortStatus(Object? value) =>
+    _cohortStatuses.contains(value) ? value! as String : _bad('status');
+
+/// A count of what people did. The server withholds it when one to four people
+/// did it, so [people] and [count] are null unless [isMeasured].
+class AnalyticsCount {
+  const AnalyticsCount._(this.isMeasured, this.isWithheld, this.people, this.count);
+
+  factory AnalyticsCount.fromJson(Object? json) {
+    final map = _map(json, 'count');
+    switch (map['status']) {
+      case 'measured':
+        final people = _int(map['people'], 'people');
+        final count = _int(map['count'], 'count');
+        if (people > 0 && people < 5) _bad('small group');
+        return AnalyticsCount._(true, false, people, count);
+      case 'withheld' || 'not_measured':
+        if (map['people'] != null || map['count'] != null) _bad('withheld count');
+        return AnalyticsCount._(false, map['status'] == 'withheld', null, null);
+      default:
+        _bad('count status');
+    }
+  }
+
+  final bool isMeasured;
+  final bool isWithheld;
+  final int? people;
+  final int? count;
+}
+
+/// A total and what it is made of. [parts] is null when one part is withheld,
+/// because the others would give it away.
+class AnalyticsBreakdown {
+  const AnalyticsBreakdown(this.total, this.parts);
+
+  factory AnalyticsBreakdown.fromJson(Object? json) {
+    final map = _map(json, 'breakdown');
+    final parts = map['parts'];
+    if (parts is! List?) _bad('parts');
+    return AnalyticsBreakdown(
+      AnalyticsCount.fromJson(map['total']),
+      parts?.map((p) {
+        final key = _map(p, 'part')['key'];
+        final count = AnalyticsCount.fromJson(p);
+        if (key is! String || !count.isMeasured) _bad('part');
+        return (key: key, count: count);
+      }).toList(),
+    );
+  }
+
+  final AnalyticsCount total;
+  final List<({String key, AnalyticsCount count})>? parts;
+}
+
+/// Something a report cannot say yet, and why.
+typedef UnmeasuredFact = ({String measure, String reason});
+
+List<UnmeasuredFact> _unmeasured(Object? json) {
+  if (json is! List) _bad('not_measured');
+  return json.map((e) {
+    final map = _map(e, 'not_measured');
+    final measure = map['measure'];
+    final reason = map['reason'];
+    if (measure is! String || reason is! String) _bad('not_measured');
+    return (measure: measure, reason: reason);
+  }).toList();
+}
+
+/// Where people go, and what searching and opening lead to.
+class UsageReport {
+  const UsageReport({
+    required this.status,
+    required this.asOf,
+    required this.notMeasured,
+    this.activePeople,
+    this.destinations,
+    this.searches,
+    this.noResultShare,
+    this.lessonsOpened,
+    this.gapLessonsOpened,
+    this.officialLinks,
+  });
+
+  factory UsageReport.fromJson(Map<String, dynamic> json) {
+    final status = _cohortStatus(json['status']);
+    final asOf = _time(json['as_of'], 'as_of');
+    final notMeasured = _unmeasured(json['not_measured']);
+    if (status != 'measured') {
+      if (json['active_people'] != null || json['searches'] != null) {
+        _bad('withheld report with figures');
+      }
+      return UsageReport(status: status, asOf: asOf, notMeasured: notMeasured);
+    }
+    final share = json['no_result_share'];
+    if (share is! num? || (share != null && (share < 0 || share > 1))) {
+      _bad('share');
+    }
+    return UsageReport(
+      status: status,
+      asOf: asOf,
+      notMeasured: notMeasured,
+      activePeople: _int(json['active_people'], 'active_people'),
+      destinations: AnalyticsBreakdown.fromJson(json['destinations']),
+      searches: AnalyticsBreakdown.fromJson(json['searches']),
+      noResultShare: share?.toDouble(),
+      lessonsOpened: AnalyticsCount.fromJson(json['lessons_opened']),
+      gapLessonsOpened: AnalyticsCount.fromJson(json['gap_lessons_opened']),
+      officialLinks: AnalyticsBreakdown.fromJson(json['official_links']),
+    );
+  }
+
+  final String status;
+  final DateTime asOf;
+  final List<UnmeasuredFact> notMeasured;
+  final int? activePeople;
+  final AnalyticsBreakdown? destinations;
+  final AnalyticsBreakdown? searches;
+
+  /// Searches that found nothing, of all searches. Null under 20 searchers.
+  final double? noResultShare;
+  final AnalyticsCount? lessonsOpened;
+  final AnalyticsCount? gapLessonsOpened;
+  final AnalyticsBreakdown? officialLinks;
+}
+
+/// What the published curriculum holds today. Not about people.
+class ContentCoverage {
+  const ContentCoverage({
+    required this.goals,
+    required this.goalsWithCurriculum,
+    required this.goalsWithReviewDate,
+    required this.goalsReviewOverdue,
+    required this.objectives,
+    required this.objectivesWithLesson,
+    required this.objectivesWithChecks,
+    required this.checksPerObjective,
+    required this.lessons,
+    required this.lessonsWithSource,
+  });
+
+  factory ContentCoverage.fromJson(Object? json) {
+    final map = _map(json, 'content');
+    int n(String key) => _int(map[key], key);
+    return ContentCoverage(
+      goals: n('goals'),
+      goalsWithCurriculum: n('goals_with_curriculum'),
+      goalsWithReviewDate: n('goals_with_review_date'),
+      goalsReviewOverdue: n('goals_review_overdue'),
+      objectives: n('objectives'),
+      objectivesWithLesson: n('objectives_with_lesson'),
+      objectivesWithChecks: n('objectives_with_checks'),
+      checksPerObjective: n('checks_per_objective'),
+      lessons: n('lessons'),
+      lessonsWithSource: n('lessons_with_source'),
+    );
+  }
+
+  final int goals;
+  final int goalsWithCurriculum;
+  final int goalsWithReviewDate;
+  final int goalsReviewOverdue;
+  final int objectives;
+  final int objectivesWithLesson;
+  final int objectivesWithChecks;
+  final int checksPerObjective;
+  final int lessons;
+  final int lessonsWithSource;
+}
+
+/// Scored answers, people's own marks and plain activity, kept apart.
+class LearningReport {
+  const LearningReport({
+    required this.status,
+    required this.asOf,
+    required this.content,
+    required this.notMeasured,
+    this.optedInPeople,
+    this.goalsCreated,
+    this.scoredQuestions,
+    this.timedExamsFinished,
+    this.lessonsMarkedComplete,
+    this.studyMinutes,
+  });
+
+  factory LearningReport.fromJson(Map<String, dynamic> json) {
+    final status = _cohortStatus(json['status']);
+    final asOf = _time(json['as_of'], 'as_of');
+    final content = ContentCoverage.fromJson(json['content']);
+    final notMeasured = _unmeasured(json['not_measured']);
+    if (status != 'measured') {
+      if (json['opted_in_people'] != null || json['scored_questions'] != null) {
+        _bad('withheld report with figures');
+      }
+      return LearningReport(
+        status: status,
+        asOf: asOf,
+        content: content,
+        notMeasured: notMeasured,
+      );
+    }
+    return LearningReport(
+      status: status,
+      asOf: asOf,
+      content: content,
+      notMeasured: notMeasured,
+      optedInPeople: _int(json['opted_in_people'], 'opted_in_people'),
+      goalsCreated: AnalyticsBreakdown.fromJson(json['goals_created']),
+      scoredQuestions: AnalyticsCount.fromJson(json['scored_questions']),
+      timedExamsFinished: AnalyticsCount.fromJson(json['timed_exams_finished']),
+      lessonsMarkedComplete: AnalyticsCount.fromJson(
+        json['lessons_marked_complete'],
+      ),
+      studyMinutes: AnalyticsCount.fromJson(json['study_minutes']),
+    );
+  }
+
+  final String status;
+  final DateTime asOf;
+  final ContentCoverage content;
+  final List<UnmeasuredFact> notMeasured;
+  final int? optedInPeople;
+  final AnalyticsBreakdown? goalsCreated;
+  final AnalyticsCount? scoredQuestions;
+  final AnalyticsCount? timedExamsFinished;
+  final AnalyticsCount? lessonsMarkedComplete;
+  final AnalyticsCount? studyMinutes;
+}
+
+/// Who could be counted. Guests are never counted.
+class AnalyticsAccounts {
+  const AnalyticsAccounts({
+    required this.guests,
+    required this.registered,
+    required this.eligible,
+    required this.optedIn,
+  });
+
+  factory AnalyticsAccounts.fromJson(Object? json) {
+    final map = _map(json, 'accounts');
+    return AnalyticsAccounts(
+      guests: _int(map['guests'], 'guests'),
+      registered: _int(map['registered'], 'registered'),
+      eligible: _int(map['eligible'], 'eligible'),
+      optedIn: AnalyticsCount.fromJson(map['opted_in']),
+    );
+  }
+
+  final int guests;
+  final int registered;
+  final int eligible;
+  final AnalyticsCount optedIn;
+}
+
+/// Whether the other reports can be trusted.
+class OperationsReport {
+  const OperationsReport({
+    required this.asOf,
+    required this.accounts,
+    required this.switchOn,
+    required this.noticeApproved,
+    required this.noticeVersion,
+    required this.noticeApprovedAt,
+    required this.pipelineStatus,
+    required this.eventsAccepted,
+    required this.lateEvents,
+    required this.clockAheadEvents,
+    required this.lastReceivedAt,
+    required this.failuresByFeature,
+    required this.failuresByCause,
+    required this.daysStored,
+    required this.lastRefreshedAt,
+    required this.keepDays,
+    required this.cleanUpOverdue,
+    required this.managedAiOn,
+    required this.managedAiRequests,
+    required this.managedAiDailyLimit,
+    required this.managedAiPausedUntil,
+    required this.notMeasured,
+  });
+
+  factory OperationsReport.fromJson(Map<String, dynamic> json) {
+    final collection = _map(json['collection'], 'collection');
+    final pipeline = _map(json['pipeline'], 'pipeline');
+    final daily = _map(json['daily_totals'], 'daily_totals');
+    final retention = _map(json['retention'], 'retention');
+    final ai = _map(json['managed_ai'], 'managed_ai');
+    final status = _cohortStatus(pipeline['status']);
+    final measured = status == 'measured';
+    if (!measured && pipeline.length > 1) _bad('withheld pipeline with figures');
+    final limit = ai['daily_limit'];
+    return OperationsReport(
+      asOf: _time(json['as_of'], 'as_of'),
+      accounts: AnalyticsAccounts.fromJson(json['accounts']),
+      switchOn: _bool(collection['switch_on'], 'switch_on'),
+      noticeApproved: _bool(collection['notice_approved'], 'notice_approved'),
+      noticeVersion: collection['notice_version'] as String?,
+      noticeApprovedAt: _timeOrNull(
+        collection['notice_approved_at'],
+        'notice_approved_at',
+      ),
+      pipelineStatus: status,
+      eventsAccepted: measured ? _int(pipeline['events_accepted'], 'events') : null,
+      lateEvents: measured ? _int(pipeline['late_events'], 'late') : null,
+      clockAheadEvents: measured
+          ? _int(pipeline['clock_ahead_events'], 'clock ahead')
+          : null,
+      lastReceivedAt: _timeOrNull(pipeline['last_received_at'], 'last event'),
+      failuresByFeature: measured
+          ? AnalyticsBreakdown.fromJson(pipeline['failures_by_feature'])
+          : null,
+      failuresByCause: measured
+          ? AnalyticsBreakdown.fromJson(pipeline['failures_by_cause'])
+          : null,
+      daysStored: _int(daily['days_stored'], 'days_stored'),
+      lastRefreshedAt: _timeOrNull(daily['last_refreshed_at'], 'last refresh'),
+      keepDays: _int(retention['keep_days'], 'keep_days'),
+      cleanUpOverdue: _bool(retention['overdue'], 'overdue'),
+      managedAiOn: _bool(ai['switch_on'], 'managed AI switch'),
+      managedAiRequests: _int(ai['requests'], 'managed AI requests'),
+      managedAiDailyLimit: limit == null ? null : _int(limit, 'daily limit'),
+      managedAiPausedUntil: _timeOrNull(ai['paused_until'], 'paused until'),
+      notMeasured: _unmeasured(json['not_measured']),
+    );
+  }
+
+  final DateTime asOf;
+  final AnalyticsAccounts accounts;
+  final bool switchOn;
+  final bool noticeApproved;
+  final String? noticeVersion;
+  final DateTime? noticeApprovedAt;
+  final String pipelineStatus;
+  final int? eventsAccepted;
+  final int? lateEvents;
+  final int? clockAheadEvents;
+  final DateTime? lastReceivedAt;
+  final AnalyticsBreakdown? failuresByFeature;
+  final AnalyticsBreakdown? failuresByCause;
+  final int daysStored;
+  final DateTime? lastRefreshedAt;
+  final int keepDays;
+  final bool cleanUpOverdue;
+  final bool managedAiOn;
+  final int managedAiRequests;
+  final int? managedAiDailyLimit;
+  final DateTime? managedAiPausedUntil;
+  final List<UnmeasuredFact> notMeasured;
+}

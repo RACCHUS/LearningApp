@@ -17,7 +17,7 @@
 
 - `public.get_product_analytics_overview(p_days)` is a SECURITY DEFINER aggregate with fixed empty search path and **server-side** `public.is_admin()` gate, plus an explicit anonymous-account denial.
 - Rolling windows: 1, 7, or 30 days, based on *received_at* (not the client clock). Returns `as_of`, coverage `opted_in_eligible_accounts_only`, and counts of distinct user IDs with events, received events, session-start actions, resource opens and external clicks. It is not a census of all platform activity, revenue, or verified learning.
-- **Zero received eligible events => `not_measured` with null counts**, never fabricated platform zero. Between one and four distinct eligible users => `small_cohort_suppressed` with null counts. For five or more eligible users, the server returns counts, not raw rows.
+- **Zero received eligible events => `not_measured` with null counts**, never fabricated platform zero. Between one and four distinct eligible users => `small_cohort_suppressed` with null counts. For five or more eligible users, the server returns counts, not raw rows. Since `20261205010000` each total must itself rest on five people or be zero, and three more reports sit beside this one: [ANA_108_ADMIN_SURFACES.md](ANA_108_ADMIN_SURFACES.md).
 - The first Flutter view at `/admin/analytics` is deferred/lazy and linked from the existing admin Cost & Observability console. Client-side `isAdmin` is only UX; the RPC enforces authorization.
 
 ## Retention, deployment, and outstanding gates

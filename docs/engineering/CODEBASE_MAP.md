@@ -203,7 +203,7 @@ Gate `learning.reinforcement_suggestions` (OFF, read-only): the §5.5 list in Re
 ## Product analytics and privacy {#analytics}
 
 <!-- map-ref path="lib/services/analytics/product_analytics_privacy_service.dart" role="owner" -->
-- Consent/erasure: `lib/services/analytics/product_analytics_privacy_service.dart`; events `product_analytics_service.dart`, outbox `product_event_outbox.dart`.
+- Consent/erasure: `lib/services/analytics/product_analytics_privacy_service.dart`; events `product_analytics_service.dart`, outbox `product_event_outbox.dart`; admin reports `product_analytics_reports.dart`.
 <!-- map-ref path="test/services/product_analytics_privacy_service_test.dart" role="test" -->
 - Tests: `test/services/product_analytics_privacy_service_test.dart`, `test/widgets/product_analytics_privacy_screen_test.dart`.
 
