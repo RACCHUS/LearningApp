@@ -437,7 +437,7 @@ void main() {
 
       expect(find.text('Finish & Submit Practice?'), findsOneWidget);
       expect(
-        find.text('Protected simulation exams require at least one answered question before submitting.'),
+        find.text('Answer at least one question before you submit.'),
         findsOneWidget,
       );
 
