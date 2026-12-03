@@ -116,7 +116,9 @@ def build_manifest() -> dict:
             # tag. Held-out checks attach per version, so publish them together.
             # 2026-R3 (2026-12-03): title and description no longer say "Official" or
             # "psychometrically grounded"; lessons and items unchanged.
-            "version_code": "2026-R3",
+            # 2026-R4 (2026-12-03): each held-out check is linked to the concept it
+            # tests, not to all of its objective's; lessons and items unchanged.
+            "version_code": "2026-R4",
             "version_title": "CLEP College Algebra (2026)",
             "version_description": "Covers all 4 topic areas of the College Board's CLEP College Algebra exam. Made by LearningApp, with references to OpenStax College Algebra 1e. Not a College Board course.",
         },

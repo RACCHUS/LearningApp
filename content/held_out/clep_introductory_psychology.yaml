@@ -18,6 +18,11 @@
 # checks structure, independence from the lessons and answer spread, and the
 # independent reviewer checks the content. One statistics item is checked
 # with sympy. See docs/content_intelligence/HELD_OUT_CHECKS_DESIGN.md.
+#
+# Each item names the concepts it really tests (`concepts:`), so the diagnostic
+# gives each concept its own score. One concept, unless the item cannot be
+# answered without both. Choices checked blind by an independent AI review
+# (2026-12-03): content/held_out/reviews/clep_check_concepts/.
 target_slug: clep-introductory-psychology
 source_release_id: college-board-clep-psyc-2026
 manifest: content/clep_introductory_psychology.yaml
@@ -105,6 +110,8 @@ objective_concepts:
 items:
 - id: cleppsy-ho-1-1-a
   objective: '1.1'
+  concepts:
+  - psyc-structuralism
   citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.2: History of Psychology; Section 1.3: Contemporary Psychology (alignment only; original item)'
   interaction_type: single_choice
   prompt: In an 1890s laboratory, trained observers listen to a metronome and report only the elementary sensations and feelings each click produces, so the director can catalog the basic elements of the mind. Which school of psychology does this work represent?
@@ -132,6 +139,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-1-b
   objective: '1.1'
+  concepts:
+  - psyc-functionalism
   citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.2: History of Psychology; Section 1.3: Contemporary Psychology (alignment only; original item)'
   interaction_type: single_choice
   prompt: Around 1900, a psychologist sets aside the question of what consciousness is made of and instead asks how habits and attention help a person cope with the demands of daily life. This question is most characteristic of which school?
@@ -159,6 +168,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-1-c
   objective: '1.1'
+  concepts:
+  - psyc-structuralism
   citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.2: History of Psychology; Section 1.3: Contemporary Psychology (alignment only; original item)'
   interaction_type: single_choice
   prompt: Max Wertheimer noted that two lights flashed one after the other at the right interval are seen as a single light moving between them. What broad conclusion did Gestalt psychologists draw from observations like this?
@@ -186,6 +197,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-1-d
   objective: '1.1'
+  concepts:
+  - psyc-contemporary-perspectives
   citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.2: History of Psychology; Section 1.3: Contemporary Psychology (alignment only; original item)'
   interaction_type: single_choice
   prompt: A researcher measures how quickly anxious and non-anxious adults notice threatening words on a screen, and models how attention and interpretation of ambiguous events keep anxiety going. Which contemporary perspective guides this research?
@@ -213,6 +226,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-1-e
   objective: '1.1'
+  concepts:
+  - psyc-contemporary-perspectives
   citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.2: History of Psychology; Section 1.3: Contemporary Psychology (alignment only; original item)'
   interaction_type: single_choice
   prompt: A team compares how often adolescents in collectivist and individualist societies describe themselves by their group roles ("I am a daughter") rather than by personal traits ("I am outgoing"). Which perspective best describes this research?
@@ -240,6 +255,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-1-f
   objective: '1.1'
+  concepts:
+  - psyc-structuralism
   citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.2: History of Psychology; Section 1.3: Contemporary Psychology (alignment only; original item)'
   interaction_type: single_choice
   prompt: What was John B. Watson's main objection to introspection as a scientific method?
@@ -267,6 +284,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-2-a
   objective: '1.2'
+  concepts:
+  - psyc-experimental-methodology
   citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research; Section 2.3: Analyzing Findings; Section 2.4: Ethics (alignment only; original item)'
   interaction_type: single_choice
   prompt: A researcher studying aggression in preschoolers decides to measure it as the number of times each child pushes or hits another child during a 20-minute recess. What has the researcher created?
@@ -294,6 +313,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-2-b
   objective: '1.2'
+  concepts:
+  - psyc-experimental-methodology
   citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research; Section 2.3: Analyzing Findings; Section 2.4: Ethics (alignment only; original item)'
   interaction_type: single_choice
   prompt: Volunteers who signed up for a morning session learned a new memory strategy; volunteers who signed up for an afternoon session did not. The strategy group recalled more words. What is the main weakness of this study?
@@ -321,6 +342,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-2-c
   objective: '1.2'
+  concepts:
+  - psyc-correlational-research
   citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research; Section 2.3: Analyzing Findings; Section 2.4: Ethics (alignment only; original item)'
   interaction_type: single_choice
   prompt: Across a large sample, children who have more books at home score higher on reading tests. Which conclusion is best supported by this finding alone?
@@ -348,6 +371,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-2-d
   objective: '1.2'
+  concepts:
+  - psyc-experimental-methodology
   citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research; Section 2.3: Analyzing Findings; Section 2.4: Ethics (alignment only; original item)'
   interaction_type: single_choice
   prompt: Before a university study with human participants can begin, which body reviews the plan to judge whether risks are justified and consent procedures are adequate?
@@ -375,6 +400,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-2-e
   objective: '1.2'
+  concepts:
+  - psyc-experimental-methodology
   citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research; Section 2.3: Analyzing Findings; Section 2.4: Ethics (alignment only; original item)'
   interaction_type: single_choice
   prompt: A researcher wants results that apply to all adults in a country, so she selects participants from a national list in a way that gives every adult an equal chance of being chosen. What does this procedure accomplish?
@@ -402,6 +429,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-1-2-f
   objective: '1.2'
+  concepts:
+  - psyc-correlational-research
   citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research; Section 2.3: Analyzing Findings; Section 2.4: Ethics (alignment only; original item)'
   interaction_type: single_choice
   prompt: A researcher tests the same 200 people every five years from age 20 to age 60 to see how their vocabulary changes. Which design is this?
@@ -429,6 +458,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-1-a
   objective: '2.1'
+  concepts:
+  - psyc-neuron-structure
   citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which sequence correctly traces an incoming signal through a single neuron?
@@ -456,6 +487,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-1-b
   objective: '2.1'
+  concepts:
+  - psyc-neuron-structure
   citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
   interaction_type: single_choice
   prompt: A stimulus that is already above a neuron's threshold is made much stronger. How does the neuron's signaling change?
@@ -483,6 +516,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-1-c
   objective: '2.1'
+  concepts:
+  - psyc-neurotransmitters
   citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
   interaction_type: single_choice
   prompt: After a neurotransmitter has acted on the receiving cell, much of it is taken back into the sending neuron's terminal. What is this process called?
@@ -510,6 +545,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-1-d
   objective: '2.1'
+  concepts:
+  - psyc-neurotransmitters
   citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
   interaction_type: single_choice
   prompt: Curare occupies acetylcholine receptors at the junction between nerves and muscles and prevents acetylcholine from activating them, so the muscles cannot contract. How is curare best described?
@@ -537,6 +574,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-1-e
   objective: '2.1'
+  concepts:
+  - psyc-neurotransmitters
   citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
   interaction_type: single_choice
   prompt: A runner who is hurt in a fall partway through a race feels little pain until after crossing the finish line. Which neurotransmitters most likely helped dull the pain?
@@ -564,6 +603,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-1-f
   objective: '2.1'
+  concepts:
+  - psyc-neuron-structure
   citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
   interaction_type: single_choice
   prompt: Why do myelinated axons conduct impulses faster than unmyelinated axons of the same width?
@@ -591,6 +632,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-2-a
   objective: '2.2'
+  concepts:
+  - psyc-brain-structures
   citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.3: Parts of the Nervous System; Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
   interaction_type: single_choice
   prompt: After a stroke, a patient walks with a wide, unsteady gait and cannot smoothly bring a finger to her nose, although her strength and sensation are normal. Which structure is most likely damaged?
@@ -618,6 +661,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-2-b
   objective: '2.2'
+  concepts:
+  - psyc-brain-structures
   citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.3: Parts of the Nervous System; Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
   interaction_type: single_choice
   prompt: A patient speaks fluently and with normal rhythm, but the speech is full of wrong or invented words, and he understands little of what others say. Where is the damage most likely?
@@ -645,6 +690,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-2-c
   objective: '2.2'
+  concepts:
+  - psyc-hemispheric-specialization
   citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.3: Parts of the Nervous System; Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
   interaction_type: single_choice
   prompt: After a large holiday meal, a person relaxes on the couch; her heart rate slows and her digestion is active. Which division of the nervous system is dominant?
@@ -672,6 +719,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-2-d
   objective: '2.2'
+  concepts:
+  - psyc-hemispheric-specialization
   citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.3: Parts of the Nervous System; Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
   interaction_type: single_choice
   prompt: A split-brain patient holds a comb in his right hand, out of sight behind a screen. What is he most likely able to do?
@@ -699,6 +748,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-2-e
   objective: '2.2'
+  concepts:
+  - psyc-brain-structures
   citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.3: Parts of the Nervous System; Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
   interaction_type: single_choice
   prompt: A small tumor presses on the strip of cortex just behind the central sulcus, at the front of the parietal lobe. Which problem is it most likely to cause first?
@@ -726,6 +777,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-2-2-f
   objective: '2.2'
+  concepts:
+  - psyc-brain-structures
   citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.3: Parts of the Nervous System; Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
   interaction_type: single_choice
   prompt: Monkeys with damage to a small almond-shaped structure deep in each temporal lobe lose their normal fear of snakes. Which structure was damaged?
@@ -753,6 +806,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-1-a
   objective: '3.1'
+  concepts:
+  - psyc-sensory-thresholds
   citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: What is the conversion of physical energy, such as light striking the retina, into neural signals called?
@@ -780,6 +835,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-1-b
   objective: '3.1'
+  concepts:
+  - psyc-sensory-thresholds
   citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which statement best expresses Weber's law?
@@ -807,6 +864,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-1-c
   objective: '3.1'
+  concepts:
+  - psyc-sensory-thresholds
   citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'In a hearing test, the softest tone a person detects on half of the trials is that person''s:'
@@ -834,6 +893,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-1-d
   objective: '3.1'
+  concepts:
+  - psyc-signal-detection
   citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: A radiologist reviewing a scan fails to report a small tumor that is actually present. In signal detection theory, what is this outcome?
@@ -861,6 +922,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-1-e
   objective: '3.1'
+  concepts:
+  - psyc-signal-detection
   citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: After being told that a missed tumor could be fatal, the same radiologist begins reporting any faint shadow as possibly abnormal. Her ability to see shadows has not changed. Compared with before, what should we expect?
@@ -888,6 +951,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-1-f
   objective: '3.1'
+  concepts:
+  - psyc-signal-detection
   citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: A reader correctly reads a sloppily handwritten word because the rest of the sentence makes its meaning easy to predict. Which kind of processing does this show?
@@ -915,6 +980,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-2-a
   objective: '3.2'
+  concepts:
+  - psyc-visual-auditory-systems
   citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.3: Vision; Section 5.4: Hearing; Section 5.6: Gestalt Principles of Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: Why does each eye have a small blind spot?
@@ -942,6 +1009,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-2-b
   objective: '3.2'
+  concepts:
+  - psyc-visual-auditory-systems
   citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.3: Vision; Section 5.4: Hearing; Section 5.6: Gestalt Principles of Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which observation is better explained by opponent-process theory than by trichromatic theory?
@@ -969,6 +1038,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-2-c
   objective: '3.2'
+  concepts:
+  - psyc-visual-auditory-systems
   citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.3: Vision; Section 5.4: Hearing; Section 5.6: Gestalt Principles of Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which theory explains our perception of high-pitched sounds by where along the basilar membrane the vibration is greatest?
@@ -996,6 +1067,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-2-d
   objective: '3.2'
+  concepts:
+  - psyc-visual-auditory-systems
   citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.3: Vision; Section 5.4: Hearing; Section 5.6: Gestalt Principles of Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: After years of loud concerts, a musician has damaged hair cells in the cochlea and cannot hear some frequencies. What kind of hearing loss is this?
@@ -1023,6 +1096,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-2-e
   objective: '3.2'
+  concepts:
+  - psyc-perceptual-organization
   citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.3: Vision; Section 5.4: Hearing; Section 5.6: Gestalt Principles of Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: On a web page, six identical icons are seen as two groups of three because of the larger gap in the middle of the row. Which Gestalt principle explains this?
@@ -1050,6 +1125,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-3-2-f
   objective: '3.2'
+  concepts:
+  - psyc-perceptual-organization
   citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.3: Vision; Section 5.4: Hearing; Section 5.6: Gestalt Principles of Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which depth cue requires the use of both eyes?
@@ -1077,6 +1154,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-1-a
   objective: '4.1'
+  concepts:
+  - psyc-circadian-rhythms
   citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.2: Sleep and Why We Sleep; Section 4.3: Stages of Sleep (alignment only; original item)'
   interaction_type: single_choice
   prompt: A traveler flies from New York to Paris, six hours ahead, and feels sleepy and dull during the Paris afternoon for several days. What is the main cause?
@@ -1104,6 +1183,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-1-b
   objective: '4.1'
+  concepts:
+  - psyc-circadian-rhythms
   citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.2: Sleep and Why We Sleep; Section 4.3: Stages of Sleep (alignment only; original item)'
   interaction_type: single_choice
   prompt: Why do sleep researchers advise people to avoid bright screens in the hour before bed?
@@ -1131,6 +1212,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-1-c
   objective: '4.1'
+  concepts:
+  - psyc-sleep-stages
   citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.2: Sleep and Why We Sleep; Section 4.3: Stages of Sleep (alignment only; original item)'
   interaction_type: single_choice
   prompt: During which stage of sleep is a person hardest to awaken, with the EEG dominated by large, slow delta waves?
@@ -1158,6 +1241,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-1-d
   objective: '4.1'
+  concepts:
+  - psyc-sleep-stages
   citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.2: Sleep and Why We Sleep; Section 4.3: Stages of Sleep (alignment only; original item)'
   interaction_type: single_choice
   prompt: How does sleep usually change from the first cycles of the night to the last?
@@ -1185,6 +1270,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-1-e
   objective: '4.1'
+  concepts:
+  - psyc-sleep-stages
   citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.2: Sleep and Why We Sleep; Section 4.3: Stages of Sleep (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which pattern most clearly distinguishes REM sleep from stage N3 sleep?
@@ -1212,6 +1299,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-1-f
   objective: '4.1'
+  concepts:
+  - psyc-sleep-stages
   citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.2: Sleep and Why We Sleep; Section 4.3: Stages of Sleep (alignment only; original item)'
   interaction_type: single_choice
   prompt: Compared with young adults, healthy older adults typically show which change in their sleep?
@@ -1239,6 +1328,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-2-a
   objective: '4.2'
+  concepts:
+  - psyc-sleep-disorders-dreams
   citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep; Section 4.4: Sleep Problems and Disorders; Section 4.5: Substance Use and Abuse; Section 4.6: Other States of Consciousness (alignment only; original item)'
   interaction_type: single_choice
   prompt: Sleepwalking most often begins during which part of the night's sleep?
@@ -1266,6 +1357,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-2-b
   objective: '4.2'
+  concepts:
+  - psyc-sleep-disorders-dreams
   citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep; Section 4.4: Sleep Problems and Disorders; Section 4.5: Substance Use and Abuse; Section 4.6: Other States of Consciousness (alignment only; original item)'
   interaction_type: single_choice
   prompt: A therapist suggests that a client's dream of missing a train expresses a hidden fear of change. In Freud's terms, which pairing is correct?
@@ -1293,6 +1386,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-2-c
   objective: '4.2'
+  concepts:
+  - psyc-psychoactive-drugs
   citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep; Section 4.4: Sleep Problems and Disorders; Section 4.5: Substance Use and Abuse; Section 4.6: Other States of Consciousness (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which view holds that hypnotized people are acting out the social role of a hypnotized person, guided by expectations, rather than entering a special altered state?
@@ -1320,6 +1415,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-2-d
   objective: '4.2'
+  concepts:
+  - psyc-psychoactive-drugs
   citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep; Section 4.4: Sleep Problems and Disorders; Section 4.5: Substance Use and Abuse; Section 4.6: Other States of Consciousness (alignment only; original item)'
   interaction_type: single_choice
   prompt: A person who drinks alcohol daily finds that the same amount now has a much weaker effect than it did months ago. What is this?
@@ -1347,6 +1444,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-2-e
   objective: '4.2'
+  concepts:
+  - psyc-psychoactive-drugs
   citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep; Section 4.4: Sleep Problems and Disorders; Section 4.5: Substance Use and Abuse; Section 4.6: Other States of Consciousness (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which of these substances is classified as a stimulant?
@@ -1374,6 +1473,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-4-2-f
   objective: '4.2'
+  concepts:
+  - psyc-psychoactive-drugs
   citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep; Section 4.4: Sleep Problems and Disorders; Section 4.5: Substance Use and Abuse; Section 4.6: Other States of Consciousness (alignment only; original item)'
   interaction_type: single_choice
   prompt: Why is it especially dangerous to combine alcohol with sedative medications such as sleeping pills?
@@ -1401,6 +1502,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-1-a
   objective: '5.1'
+  concepts:
+  - psyc-classical-conditioning
   citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.1: What Is Learning?; Section 6.2: Classical Conditioning (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'A new office printer beeps just before it ejects a jammed sheet with a loud bang that startles workers. After a week, workers flinch at the beep alone. In this example, the flinch to the beep alone is the:'
@@ -1428,6 +1531,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-1-b
   objective: '5.1'
+  concepts:
+  - psyc-classical-conditioning
   citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.1: What Is Learning?; Section 6.2: Classical Conditioning (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which timing arrangement usually produces the fastest classical conditioning?
@@ -1455,6 +1560,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-1-c
   objective: '5.1'
+  concepts:
+  - psyc-classical-conditioning
   citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.1: What Is Learning?; Section 6.2: Classical Conditioning (alignment only; original item)'
   interaction_type: single_choice
   prompt: A child learned to feel anxious at the school bell because it used to announce a daily spelling test with harsh criticism. The tests stop, but the bell keeps ringing every day, and over several weeks the anxiety fades. What is this fading called?
@@ -1482,6 +1589,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-1-d
   objective: '5.1'
+  concepts:
+  - psyc-classical-conditioning
   citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.1: What Is Learning?; Section 6.2: Classical Conditioning (alignment only; original item)'
   interaction_type: single_choice
   prompt: A dog hears a 1,000 Hz tone that is always followed by food and a 1,500 Hz tone that never is. Eventually it salivates only to the 1,000 Hz tone. What has the dog learned?
@@ -1509,6 +1618,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-1-e
   objective: '5.1'
+  concepts:
+  - psyc-classical-conditioning
   citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.1: What Is Learning?; Section 6.2: Classical Conditioning (alignment only; original item)'
   interaction_type: single_choice
   prompt: After a light reliably predicts food for a rat, the light is paired with a buzzer and no food is given. The rat begins to respond to the buzzer. What does this show?
@@ -1536,6 +1647,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-1-f
   objective: '5.1'
+  concepts:
+  - psyc-biological-constraints
   citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.1: What Is Learning?; Section 6.2: Classical Conditioning (alignment only; original item)'
   interaction_type: single_choice
   prompt: People develop phobias of snakes and heights far more readily than of electrical outlets, even though outlets injure more people today. Which explanation fits best?
@@ -1563,6 +1676,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-2-a
   objective: '5.2'
+  concepts:
+  - psyc-operant-conditioning
   citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.3: Operant Conditioning; Section 6.4: Observational Learning (Modeling) (alignment only; original item)'
   interaction_type: single_choice
   prompt: A teenager's phone is taken away for a week after she comes home past curfew, to make late arrivals less likely. Which operant procedure is this?
@@ -1590,6 +1705,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-2-b
   objective: '5.2'
+  concepts:
+  - psyc-operant-conditioning
   citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.3: Operant Conditioning; Section 6.4: Observational Learning (Modeling) (alignment only; original item)'
   interaction_type: single_choice
   prompt: A message that matters can arrive in someone's inbox at any unpredictable time, and he checks his email at a slow, steady rate throughout the day. Which reinforcement schedule is at work?
@@ -1617,6 +1734,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-2-c
   objective: '5.2'
+  concepts:
+  - psyc-observational-learning
   citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.3: Operant Conditioning; Section 6.4: Observational Learning (Modeling) (alignment only; original item)'
   interaction_type: single_choice
   prompt: A younger child watches her older brother get praised for setting the table, and she starts setting the table too. What did she experience?
@@ -1644,6 +1763,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-2-d
   objective: '5.2'
+  concepts:
+  - psyc-operant-conditioning
   citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.3: Operant Conditioning; Section 6.4: Observational Learning (Modeling) (alignment only; original item)'
   interaction_type: single_choice
   prompt: A trainer teaches a dog to ring a bell by rewarding it first for looking at the bell, then for walking toward it, then for touching it, and finally only for ringing it. What is this procedure?
@@ -1671,6 +1792,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-2-e
   objective: '5.2'
+  concepts:
+  - psyc-observational-learning
   citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.3: Operant Conditioning; Section 6.4: Observational Learning (Modeling) (alignment only; original item)'
   interaction_type: single_choice
   prompt: Rats explored a maze for several days with no food reward. When food was then placed at the goal, they quickly ran the maze as well as rats that had been rewarded all along. What does this suggest?
@@ -1698,6 +1821,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-5-2-f
   objective: '5.2'
+  concepts:
+  - psyc-operant-conditioning
   citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.3: Operant Conditioning; Section 6.4: Observational Learning (Modeling) (alignment only; original item)'
   interaction_type: single_choice
   prompt: Why is money called a secondary (conditioned) reinforcer?
@@ -1725,6 +1850,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-1-a
   objective: '6.1'
+  concepts:
+  - psyc-memory-models
   citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions; Section 8.2: Parts of the Brain Involved with Memory; Section 8.3: Problems with Memory (alignment only; original item)'
   interaction_type: single_choice
   prompt: In Sperling's partial-report studies, people saw a grid of letters for a split second and could report any row a tone pointed to, but only if the tone came within about a second. What does this show?
@@ -1752,6 +1879,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-1-b
   objective: '6.1'
+  concepts:
+  - psyc-memory-models
   citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions; Section 8.2: Parts of the Brain Involved with Memory; Section 8.3: Problems with Memory (alignment only; original item)'
   interaction_type: single_choice
   prompt: Someone remembers the digit string 1 4 9 2 1 7 7 6 by treating it as two famous years. What strategy is this?
@@ -1779,6 +1908,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-1-c
   objective: '6.1'
+  concepts:
+  - psyc-memory-models
   citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions; Section 8.2: Parts of the Brain Involved with Memory; Section 8.3: Problems with Memory (alignment only; original item)'
   interaction_type: single_choice
   prompt: Students asked whether each word describes them later recall more of the words than students asked whether each word is printed in capital letters. Which idea explains this?
@@ -1806,6 +1937,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-1-d
   objective: '6.1'
+  concepts:
+  - psyc-memory-systems-forgetting
   citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions; Section 8.2: Parts of the Brain Involved with Memory; Section 8.3: Problems with Memory (alignment only; original item)'
   interaction_type: single_choice
   prompt: After a concussion, a cyclist cannot remember the hour before the crash but forms new memories normally afterward. What is this?
@@ -1833,6 +1966,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-1-e
   objective: '6.1'
+  concepts:
+  - psyc-memory-systems-forgetting
   citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions; Section 8.2: Parts of the Brain Involved with Memory; Section 8.3: Problems with Memory (alignment only; original item)'
   interaction_type: single_choice
   prompt: A woman who has not ridden a bicycle for 20 years rides one easily, though she cannot explain how she keeps her balance. Which kind of memory is she using?
@@ -1860,6 +1995,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-1-f
   objective: '6.1'
+  concepts:
+  - psyc-memory-systems-forgetting
   citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions; Section 8.2: Parts of the Brain Involved with Memory; Section 8.3: Problems with Memory (alignment only; original item)'
   interaction_type: single_choice
   prompt: What did Hermann Ebbinghaus find about the course of forgetting for nonsense syllables?
@@ -1887,6 +2024,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-2-a
   objective: '6.2'
+  concepts:
+  - psyc-problem-solving-biases
   citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.2: Language; Section 7.3: Problem Solving (alignment only; original item)'
   interaction_type: single_choice
   prompt: A student solves an equation with the quadratic formula, a step-by-step procedure that always gives the right answer when applied correctly. What kind of strategy is this?
@@ -1914,6 +2053,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-2-b
   objective: '6.2'
+  concepts:
+  - psyc-problem-solving-biases
   citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.2: Language; Section 7.3: Problem Solving (alignment only; original item)'
   interaction_type: single_choice
   prompt: Told that Jordan is quiet, loves poetry and wears glasses, most people guess Jordan is a classics professor rather than a truck driver, ignoring that truck drivers far outnumber classics professors. Which error is this?
@@ -1941,6 +2082,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-2-c
   objective: '6.2'
+  concepts:
+  - psyc-problem-solving-biases
   citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.2: Language; Section 7.3: Problem Solving (alignment only; original item)'
   interaction_type: single_choice
   prompt: A manager who believes a new hire is lazy notices every late arrival but overlooks the many evenings the new hire stays late. What is this?
@@ -1968,6 +2111,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-2-d
   objective: '6.2'
+  concepts:
+  - psyc-problem-solving-biases
   citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.2: Language; Section 7.3: Problem Solving (alignment only; original item)'
   interaction_type: single_choice
   prompt: Patients are more willing to have an operation described as having a 90% survival rate than one described as having a 10% death rate, though the odds are identical. What does this show?
@@ -1995,6 +2140,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-2-e
   objective: '6.2'
+  concepts:
+  - psyc-language-development
   citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.2: Language; Section 7.3: Problem Solving (alignment only; original item)'
   interaction_type: single_choice
   prompt: A three-year-old says, "I goed to the park and saw two mouses." What does this tell us about the child's language learning?
@@ -2022,6 +2169,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-6-2-f
   objective: '6.2'
+  concepts:
+  - psyc-language-development
   citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.2: Language; Section 7.3: Problem Solving (alignment only; original item)'
   interaction_type: single_choice
   prompt: A toddler says "Daddy go car" to mean that her father is driving away. What stage of language development does this show?
@@ -2049,6 +2198,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-1-a
   objective: '7.1'
+  concepts:
+  - psyc-motivation-theories
   citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation; Section 10.2: Hunger and Eating (alignment only; original item)'
   interaction_type: single_choice
   prompt: According to drive-reduction theory, why does a thirsty hiker stop to drink?
@@ -2076,6 +2227,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-1-b
   objective: '7.1'
+  concepts:
+  - psyc-hunger-physiology
   citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation; Section 10.2: Hunger and Eating (alignment only; original item)'
   interaction_type: single_choice
   prompt: Children who already love drawing are promised a certificate for drawing. Later, when no reward is offered, they draw less than they did before. What is this?
@@ -2103,6 +2256,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-1-c
   objective: '7.1'
+  concepts:
+  - psyc-hunger-physiology
   citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation; Section 10.2: Hunger and Eating (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which hormone, released mainly by the empty stomach, increases feelings of hunger?
@@ -2130,6 +2285,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-1-d
   objective: '7.1'
+  concepts:
+  - psyc-hunger-physiology
   citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation; Section 10.2: Hunger and Eating (alignment only; original item)'
   interaction_type: single_choice
   prompt: In a well-fed rat, researchers electrically stimulate the lateral hypothalamus. What is the rat most likely to do?
@@ -2157,6 +2314,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-1-e
   objective: '7.1'
+  concepts:
+  - psyc-hunger-physiology
   citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation; Section 10.2: Hunger and Eating (alignment only; original item)'
   interaction_type: single_choice
   prompt: After a strict diet, a person's metabolism slows and her weight drifts back toward its earlier level. Which theory best fits this pattern?
@@ -2184,6 +2343,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-1-f
   objective: '7.1'
+  concepts:
+  - psyc-motivation-theories
   citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation; Section 10.2: Hunger and Eating (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which example is better explained by incentive theory than by drive-reduction theory?
@@ -2211,6 +2372,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-2-a
   objective: '7.2'
+  concepts:
+  - psyc-emotion-theories
   citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.4: Emotion; Section 14.1: What Is Stress? (alignment only; original item)'
   interaction_type: single_choice
   prompt: Participants injected with adrenaline, and not told what it does, felt either cheerful or irritated depending on how a stranger in the waiting room behaved. Which theory does this support?
@@ -2238,6 +2401,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-2-b
   objective: '7.2'
+  concepts:
+  - psyc-emotion-theories
   citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.4: Emotion; Section 14.1: What Is Stress? (alignment only; original item)'
   interaction_type: single_choice
   prompt: Two students receive the same exam grade. One sees it as a threat to her plans and feels anxious; the other sees it as a challenge and feels motivated. According to Richard Lazarus, what mainly explains their different emotions?
@@ -2265,6 +2430,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-2-c
   objective: '7.2'
+  concepts:
+  - psyc-stress-gas
   citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.4: Emotion; Section 14.1: What Is Stress? (alignment only; original item)'
   interaction_type: single_choice
   prompt: Moments after hearing that her company will lay off staff, a worker's heart races and stress hormones surge. Which stage of Selye's general adaptation syndrome is this?
@@ -2292,6 +2459,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-2-d
   objective: '7.2'
+  concepts:
+  - psyc-stress-gas
   citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.4: Emotion; Section 14.1: What Is Stress? (alignment only; original item)'
   interaction_type: single_choice
   prompt: According to Selye's model, why does stress that continues for many months raise the risk of illness?
@@ -2319,6 +2488,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-2-e
   objective: '7.2'
+  concepts:
+  - psyc-emotion-theories
   citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.4: Emotion; Section 14.1: What Is Stress? (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which argument did Walter Cannon use against the James-Lange theory of emotion?
@@ -2346,6 +2517,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-7-2-f
   objective: '7.2'
+  concepts:
+  - psyc-emotion-theories
   citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.4: Emotion; Section 14.1: What Is Stress? (alignment only; original item)'
   interaction_type: single_choice
   prompt: Paul Ekman found that people in an isolated New Guinea community, with little contact with outsiders, recognized photographed facial expressions of basic emotions. What does this support?
@@ -2373,6 +2546,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-1-a
   objective: '8.1'
+  concepts:
+  - psyc-prenatal-infant-development
   citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which sequence lists the stages of prenatal development in order?
@@ -2400,6 +2575,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-1-b
   objective: '8.1'
+  concepts:
+  - psyc-prenatal-infant-development
   citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: When startled by a loud noise, a newborn flings out its arms and then brings them back in toward its body. Which reflex is this?
@@ -2427,6 +2604,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-1-c
   objective: '8.1'
+  concepts:
+  - psyc-cognitive-development-stages
   citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: A four-year-old picks a toy dump truck as a birthday present for her grandmother, because she herself loves dump trucks. Which feature of Piaget's preoperational stage does this show?
@@ -2454,6 +2633,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-1-d
   objective: '8.1'
+  concepts:
+  - psyc-cognitive-development-stages
   citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: A fifteen-year-old works out what controls how fast a pendulum swings by changing one factor at a time and holding the others constant. Which Piagetian stage does this reasoning show?
@@ -2481,6 +2662,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-1-e
   objective: '8.1'
+  concepts:
+  - psyc-cognitive-development-stages
   citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'A child cannot finish a jigsaw puzzle alone but succeeds when a parent suggests starting with the edge pieces. Lev Vygotsky would say the puzzle lies within the child''s:'
@@ -2508,6 +2691,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-1-f
   objective: '8.1'
+  concepts:
+  - psyc-cognitive-development-stages
   citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: A child who has called whales 'fish' learns that whales breathe air and nurse their young, and she makes a new category for sea mammals. In Piaget's terms, what has she done?
@@ -2535,6 +2720,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-2-a
   objective: '8.2'
+  concepts:
+  - psyc-attachment-parenting
   citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: In the Strange Situation, a one-year-old shows little distress when her mother leaves and ignores or turns away from her when she returns. Which attachment pattern is this?
@@ -2562,6 +2749,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-2-b
   objective: '8.2'
+  concepts:
+  - psyc-attachment-parenting
   citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: Parents set clear rules, explain the reasons behind them, and are warm and open to their child's point of view. Which parenting style is this?
@@ -2589,6 +2778,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-2-c
   objective: '8.2'
+  concepts:
+  - psyc-psychosocial-moral-development
   citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: According to Erik Erikson, an infant whose caregivers reliably meet her needs is most likely to resolve which crisis favorably?
@@ -2616,6 +2807,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-2-d
   objective: '8.2'
+  concepts:
+  - psyc-psychosocial-moral-development
   citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: A fifty-year-old engineer mentors younger coworkers and volunteers in her community because she wants to leave something for the next generation. Which Eriksonian crisis is she addressing?
@@ -2643,6 +2836,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-2-e
   objective: '8.2'
+  concepts:
+  - psyc-psychosocial-moral-development
   citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: Asked why a person should not cheat on a test, a child answers, "Because you'll get in trouble if you get caught." Which Kohlberg level does this reasoning reflect?
@@ -2670,6 +2865,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-8-2-f
   objective: '8.2'
+  concepts:
+  - psyc-psychosocial-moral-development
   citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories; Section 9.3: Stages of Development (alignment only; original item)'
   interaction_type: single_choice
   prompt: What was Carol Gilligan's main criticism of Kohlberg's theory of moral development?
@@ -2697,6 +2894,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-1-a
   objective: '9.1'
+  concepts:
+  - psyc-freudian-psychodynamics
   citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.2: Freud and the Psychodynamic Perspective; Section 11.5: Humanistic Approaches (alignment only; original item)'
   interaction_type: single_choice
   prompt: A man has strong hostile feelings toward a coworker that he cannot admit to himself. He insists that the coworker is the one who is hostile toward him. Which defense mechanism is this?
@@ -2724,6 +2923,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-1-b
   objective: '9.1'
+  concepts:
+  - psyc-freudian-psychodynamics
   citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.2: Freud and the Psychodynamic Perspective; Section 11.5: Humanistic Approaches (alignment only; original item)'
   interaction_type: single_choice
   prompt: A teenager with strong aggressive urges channels them into training hard and competing as a boxer. In Freud's terms, which defense mechanism is this?
@@ -2751,6 +2952,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-1-c
   objective: '9.1'
+  concepts:
+  - psyc-freudian-psychodynamics
   citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.2: Freud and the Psychodynamic Perspective; Section 11.5: Humanistic Approaches (alignment only; original item)'
   interaction_type: single_choice
   prompt: According to Freud, unresolved conflict during which psychosexual stage may lead to adult traits of extreme orderliness and stubbornness?
@@ -2778,6 +2981,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-1-d
   objective: '9.1'
+  concepts:
+  - psyc-freudian-psychodynamics
   citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.2: Freud and the Psychodynamic Perspective; Section 11.5: Humanistic Approaches (alignment only; original item)'
   interaction_type: single_choice
   prompt: A woman feels intense guilt for days after telling a harmless lie to avoid a party. In Freud's model, which part of personality is producing the guilt?
@@ -2805,6 +3010,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-1-e
   objective: '9.1'
+  concepts:
+  - psyc-humanistic-personality
   citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.2: Freud and the Psychodynamic Perspective; Section 11.5: Humanistic Approaches (alignment only; original item)'
   interaction_type: single_choice
   prompt: Carl Rogers used which term for the standards a child believes must be met in order to earn love and approval from parents?
@@ -2832,6 +3039,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-1-f
   objective: '9.1'
+  concepts:
+  - psyc-humanistic-personality
   citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.2: Freud and the Psychodynamic Perspective; Section 11.5: Humanistic Approaches (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'Abraham Maslow based his description of self-actualization mainly on:'
@@ -2859,6 +3068,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-2-a
   objective: '9.2'
+  concepts:
+  - psyc-big-five-traits
   citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.4: Learning Approaches; Section 11.6: Biological Approaches; Section 11.7: Trait Theorists; Section 11.9: Personality Assessment (alignment only; original item)'
   interaction_type: single_choice
   prompt: A person often worries, is easily upset, and has frequent swings in mood. On which Big Five dimension would this person score high?
@@ -2886,6 +3097,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-2-b
   objective: '9.2'
+  concepts:
+  - psyc-big-five-traits
   citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.4: Learning Approaches; Section 11.6: Biological Approaches; Section 11.7: Trait Theorists; Section 11.9: Personality Assessment (alignment only; original item)'
   interaction_type: single_choice
   prompt: A person enjoys abstract art, tries unfamiliar foods, and likes debating new ideas. Which Big Five dimension describes these tendencies?
@@ -2913,6 +3126,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-2-c
   objective: '9.2'
+  concepts:
+  - psyc-social-cognitive-assessment
   citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.4: Learning Approaches; Section 11.6: Biological Approaches; Section 11.7: Trait Theorists; Section 11.9: Personality Assessment (alignment only; original item)'
   interaction_type: single_choice
   prompt: What is Albert Bandura's term for a person's belief that he or she can succeed at a particular task?
@@ -2940,6 +3155,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-2-d
   objective: '9.2'
+  concepts:
+  - psyc-social-cognitive-assessment
   citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.4: Learning Approaches; Section 11.6: Biological Approaches; Section 11.7: Trait Theorists; Section 11.9: Personality Assessment (alignment only; original item)'
   interaction_type: single_choice
   prompt: A test asks people to make up stories about ambiguous pictures of people in social scenes, and the psychologist infers their needs and motives from the stories. What kind of test is this?
@@ -2967,6 +3184,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-2-e
   objective: '9.2'
+  concepts:
+  - psyc-social-cognitive-assessment
   citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.4: Learning Approaches; Section 11.6: Biological Approaches; Section 11.7: Trait Theorists; Section 11.9: Personality Assessment (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'Walter Mischel''s research challenged trait theories of personality by showing that:'
@@ -2994,6 +3213,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-9-2-f
   objective: '9.2'
+  concepts:
+  - psyc-big-five-traits
   citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.4: Learning Approaches; Section 11.6: Biological Approaches; Section 11.7: Trait Theorists; Section 11.9: Personality Assessment (alignment only; original item)'
   interaction_type: single_choice
   prompt: What do twin and adoption studies generally find about the Big Five personality traits?
@@ -3021,6 +3242,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-1-a
   objective: '10.1'
+  concepts:
+  - psyc-disorder-classification
   citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.1: What Are Psychological Disorders?; Section 15.2: Diagnosing and Classifying Psychological Disorders; Section 15.3: Perspectives on Psychological Disorders; Section 15.4: Anxiety Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: A man with a family history of depression stays well for years and develops major depression only after losing his job and going through a divorce in the same year. Which model fits this best?
@@ -3048,6 +3271,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-1-b
   objective: '10.1'
+  concepts:
+  - psyc-disorder-classification
   citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.1: What Are Psychological Disorders?; Section 15.2: Diagnosing and Classifying Psychological Disorders; Section 15.3: Perspectives on Psychological Disorders; Section 15.4: Anxiety Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which feature is central to how the DSM defines a mental disorder?
@@ -3075,6 +3300,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-1-c
   objective: '10.1'
+  concepts:
+  - psyc-anxiety-ocd-ptsd
   citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.1: What Are Psychological Disorders?; Section 15.2: Diagnosing and Classifying Psychological Disorders; Section 15.3: Perspectives on Psychological Disorders; Section 15.4: Anxiety Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: For more than six months, a woman has worried excessively on most days about money, her health, work and her family, and she cannot control the worry. No single object or situation is the focus. Which diagnosis fits best?
@@ -3102,6 +3329,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-1-d
   objective: '10.1'
+  concepts:
+  - psyc-anxiety-ocd-ptsd
   citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.1: What Are Psychological Disorders?; Section 15.2: Diagnosing and Classifying Psychological Disorders; Section 15.3: Perspectives on Psychological Disorders; Section 15.4: Anxiety Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: A college student avoids speaking in class and eating in the dining hall because she is intensely afraid that others will judge her and that she will be embarrassed. Which diagnosis fits best?
@@ -3129,6 +3358,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-1-e
   objective: '10.1'
+  concepts:
+  - psyc-disorder-classification
   citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.1: What Are Psychological Disorders?; Section 15.2: Diagnosing and Classifying Psychological Disorders; Section 15.3: Perspectives on Psychological Disorders; Section 15.4: Anxiety Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: To explain a client's anxiety disorder, a clinician considers her genetic risk, her habit of expecting the worst, and the stress in her neighborhood. Which approach is the clinician using?
@@ -3156,6 +3387,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-1-f
   objective: '10.1'
+  concepts:
+  - psyc-disorder-classification
   citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.1: What Are Psychological Disorders?; Section 15.2: Diagnosing and Classifying Psychological Disorders; Section 15.3: Perspectives on Psychological Disorders; Section 15.4: Anxiety Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which statement about the DSM-5 is accurate?
@@ -3183,6 +3416,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-2-a
   objective: '10.2'
+  concepts:
+  - psyc-mood-bipolar-disorders
   citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.7: Mood Disorders; Section 15.8: Schizophrenia; Section 15.9: Dissociative Disorders; Section 15.10: Personality Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'To meet the criteria for major depressive disorder, symptoms such as depressed mood or loss of interest must be present for at least:'
@@ -3210,6 +3445,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-2-b
   objective: '10.2'
+  concepts:
+  - psyc-mood-bipolar-disorders
   citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.7: Mood Disorders; Section 15.8: Schizophrenia; Section 15.9: Dissociative Disorders; Section 15.10: Personality Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'Dogs that had received electric shocks they could not escape later failed to escape shocks that they could easily avoid. Martin Seligman proposed this learned helplessness as a model of:'
@@ -3237,6 +3474,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-2-c
   objective: '10.2'
+  concepts:
+  - psyc-schizophrenia-personality
   citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.7: Mood Disorders; Section 15.8: Schizophrenia; Section 15.9: Dissociative Disorders; Section 15.10: Personality Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'A patient''s speech jumps between unrelated ideas: "I went to the store, the sky is a chair, numbers sing to the river." Which symptom of schizophrenia is this?'
@@ -3264,6 +3503,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-2-d
   objective: '10.2'
+  concepts:
+  - psyc-schizophrenia-personality
   citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.7: Mood Disorders; Section 15.8: Schizophrenia; Section 15.9: Dissociative Disorders; Section 15.10: Personality Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which finding supports the dopamine hypothesis of schizophrenia?
@@ -3291,6 +3532,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-2-e
   objective: '10.2'
+  concepts:
+  - psyc-schizophrenia-personality
   citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.7: Mood Disorders; Section 15.8: Schizophrenia; Section 15.9: Dissociative Disorders; Section 15.10: Personality Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: A young adult has a long pattern of unstable, intense relationships, a desperate fear of being abandoned, impulsive self-harm, and a sense of self that shifts quickly. Which personality disorder fits best?
@@ -3318,6 +3561,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-10-2-f
   objective: '10.2'
+  concepts:
+  - psyc-schizophrenia-personality
   citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.7: Mood Disorders; Section 15.8: Schizophrenia; Section 15.9: Dissociative Disorders; Section 15.10: Personality Disorders (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which statement correctly distinguishes schizophrenia from dissociative identity disorder?
@@ -3345,6 +3590,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-1-a
   objective: '11.1'
+  concepts:
+  - psyc-psychotherapy-modalities
   citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: In psychoanalysis, the patient is asked to say whatever comes to mind, without censoring it. What is this technique called?
@@ -3372,6 +3619,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-1-b
   objective: '11.1'
+  concepts:
+  - psyc-psychotherapy-modalities
   citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: A therapist restates and reflects a client's feelings ("It sounds like you felt ignored at the meeting") and avoids giving advice or interpretations. Which approach is this?
@@ -3399,6 +3648,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-1-c
   objective: '11.1'
+  concepts:
+  - psyc-psychotherapy-modalities
   citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: A person trying to stop biting her nails paints them with a bitter-tasting liquid, so biting now produces an unpleasant taste. Which technique is this?
@@ -3426,6 +3677,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-1-d
   objective: '11.1'
+  concepts:
+  - psyc-psychotherapy-modalities
   citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: In a residential program, residents earn points for making their beds and attending group sessions, and they can trade the points for privileges. What is this?
@@ -3453,6 +3706,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-1-e
   objective: '11.1'
+  concepts:
+  - psyc-cognitive-behavioral-therapy
   citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: A therapist forcefully disputes a client's belief that "I must be liked by everyone, or I am worthless," calling it irrational and asking for evidence. Which therapy is this most like?
@@ -3480,6 +3735,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-1-f
   objective: '11.1'
+  concepts:
+  - psyc-psychotherapy-modalities
   citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: To treat a fear of elevators, a therapist has the client ride an elevator again and again for an hour, without relaxation training and without letting her leave early. Which technique is this?
@@ -3507,6 +3764,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-2-a
   objective: '11.2'
+  concepts:
+  - psyc-biomedical-pharmacology
   citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which medication has long been used as a mood stabilizer for bipolar disorder?
@@ -3534,6 +3793,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-2-b
   objective: '11.2'
+  concepts:
+  - psyc-biomedical-pharmacology
   citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'Today, electroconvulsive therapy (ECT) is used mainly for:'
@@ -3561,6 +3822,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-2-c
   objective: '11.2'
+  concepts:
+  - psyc-biomedical-pharmacology
   citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which treatment uses magnetic pulses through the scalp to stimulate parts of the cortex, without anesthesia or seizures?
@@ -3588,6 +3851,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-2-d
   objective: '11.2'
+  concepts:
+  - psyc-treatment-efficacy-meta-analysis
   citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: In a trial of a new antidepressant, why is it essential to compare the drug with a placebo rather than only with no treatment?
@@ -3615,6 +3880,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-2-e
   objective: '11.2'
+  concepts:
+  - psyc-treatment-efficacy-meta-analysis
   citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: Meta-analyses comparing established psychotherapies often find broadly similar overall benefits. What is a leading explanation for this?
@@ -3642,6 +3909,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-11-2-f
   objective: '11.2'
+  concepts:
+  - psyc-treatment-efficacy-meta-analysis
   citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which psychological treatment has the strongest research support for obsessive-compulsive disorder?
@@ -3669,6 +3938,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-1-a
   objective: '12.1'
+  concepts:
+  - psyc-attribution-dissonance
   citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.1: What Is Social Psychology?; Section 12.3: Attitudes and Persuasion; Section 12.4: Conformity, Compliance, and Obedience (alignment only; original item)'
   interaction_type: single_choice
   prompt: When Dana misses a deadline, she blames a sudden flood of client requests. When a coworker misses a deadline, Dana decides the coworker is disorganized. Which bias does Dana show?
@@ -3696,6 +3967,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-1-b
   objective: '12.1'
+  concepts:
+  - psyc-attribution-dissonance
   citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.1: What Is Social Psychology?; Section 12.3: Attitudes and Persuasion; Section 12.4: Conformity, Compliance, and Obedience (alignment only; original item)'
   interaction_type: single_choice
   prompt: After a win, a basketball team credits its skill and teamwork; after a loss, it blames the referees and the travel schedule. What is this?
@@ -3723,6 +3996,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-1-c
   objective: '12.1'
+  concepts:
+  - psyc-attribution-dissonance
   citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.1: What Is Social Psychology?; Section 12.3: Attitudes and Persuasion; Section 12.4: Conformity, Compliance, and Obedience (alignment only; original item)'
   interaction_type: single_choice
   prompt: People who go through a harsh, embarrassing initiation to join a club later rate the club as more interesting than people who joined after a mild initiation. Which theory explains this best?
@@ -3750,6 +4025,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-1-d
   objective: '12.1'
+  concepts:
+  - psyc-conformity-obedience
   citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.1: What Is Social Psychology?; Section 12.3: Attitudes and Persuasion; Section 12.4: Conformity, Compliance, and Obedience (alignment only; original item)'
   interaction_type: single_choice
   prompt: A volunteer first agrees to sign a petition for safer roads. A week later, she agrees to put a large sign on her lawn for the same cause. Which compliance technique was used?
@@ -3777,6 +4054,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-1-e
   objective: '12.1'
+  concepts:
+  - psyc-conformity-obedience
   citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.1: What Is Social Psychology?; Section 12.3: Attitudes and Persuasion; Section 12.4: Conformity, Compliance, and Obedience (alignment only; original item)'
   interaction_type: single_choice
   prompt: In Asch-type conformity experiments, which change most reduced conformity to the group's wrong answer?
@@ -3804,6 +4083,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-1-f
   objective: '12.1'
+  concepts:
+  - psyc-conformity-obedience
   citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.1: What Is Social Psychology?; Section 12.3: Attitudes and Persuasion; Section 12.4: Conformity, Compliance, and Obedience (alignment only; original item)'
   interaction_type: single_choice
   prompt: At a formal dinner, a guest unsure which fork to use watches the other diners and copies them. What mainly drives this behavior?
@@ -3831,6 +4112,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-2-a
   objective: '12.2'
+  concepts:
+  - psyc-group-dynamics
   citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.4: Conformity, Compliance, and Obedience; Section 12.5: Prejudice and Discrimination; Section 12.6: Aggression; Section 12.7: Prosocial Behavior (alignment only; original item)'
   interaction_type: single_choice
   prompt: A skilled pianist plays better with an audience watching, while a beginner makes more mistakes with an audience. What does this pattern show?
@@ -3858,6 +4141,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-2-b
   objective: '12.2'
+  concepts:
+  - psyc-group-dynamics
   citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.4: Conformity, Compliance, and Obedience; Section 12.5: Prejudice and Discrimination; Section 12.6: Aggression; Section 12.7: Prosocial Behavior (alignment only; original item)'
   interaction_type: single_choice
   prompt: Masked fans in a large, excited crowd smash property that none of them would damage on their own. Which concept best explains this?
@@ -3885,6 +4170,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-2-c
   objective: '12.2'
+  concepts:
+  - psyc-prejudice-altruism
   citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.4: Conformity, Compliance, and Obedience; Section 12.5: Prejudice and Discrimination; Section 12.6: Aggression; Section 12.7: Prosocial Behavior (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'In Muzafer Sherif''s summer camp study, hostility between two groups of boys was reduced most when:'
@@ -3912,6 +4199,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-2-d
   objective: '12.2'
+  concepts:
+  - psyc-prejudice-altruism
   citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.4: Conformity, Compliance, and Obedience; Section 12.5: Prejudice and Discrimination; Section 12.6: Aggression; Section 12.7: Prosocial Behavior (alignment only; original item)'
   interaction_type: single_choice
   prompt: A landlord refuses to rent apartments to applicants of a particular ethnic group. How is this action best described?
@@ -3939,6 +4228,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-2-e
   objective: '12.2'
+  concepts:
+  - psyc-prejudice-altruism
   citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.4: Conformity, Compliance, and Obedience; Section 12.5: Prejudice and Discrimination; Section 12.6: Aggression; Section 12.7: Prosocial Behavior (alignment only; original item)'
   interaction_type: single_choice
   prompt: A person collapses on a busy sidewalk. Which step is most likely to increase the chance that someone in the crowd helps quickly?
@@ -3966,6 +4257,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-12-2-f
   objective: '12.2'
+  concepts:
+  - psyc-prejudice-altruism
   citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.4: Conformity, Compliance, and Obedience; Section 12.5: Prejudice and Discrimination; Section 12.6: Aggression; Section 12.7: Prosocial Behavior (alignment only; original item)'
   interaction_type: single_choice
   prompt: People who are split into two groups by a coin toss still give more rewards to members of their own group. What does this show?
@@ -3993,6 +4286,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-13-1-a
   objective: '13.1'
+  concepts:
+  - psyc-descriptive-inferential-statistics
   citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.3: Analyzing Findings; Section 7.4: What Are Intelligence and Creativity?; Section 7.5: Measures of Intelligence (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which statistic changes least when one extremely high score is added to a set of test scores?
@@ -4020,6 +4315,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-13-1-b
   objective: '13.1'
+  concepts:
+  - psyc-descriptive-inferential-statistics
   citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.3: Analyzing Findings; Section 7.4: What Are Intelligence and Creativity?; Section 7.5: Measures of Intelligence (alignment only; original item)'
   interaction_type: single_choice
   prompt: On a test with a mean of 100 and a standard deviation of 15, how many standard deviations above the mean is a score of 130?
@@ -4051,6 +4348,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-13-1-c
   objective: '13.1'
+  concepts:
+  - psyc-psychometric-reliability-validity
   citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.3: Analyzing Findings; Section 7.4: What Are Intelligence and Creativity?; Section 7.5: Measures of Intelligence (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'Scores on a new aptitude test strongly predict students'' grades in college several years later. This is evidence of the test''s:'
@@ -4078,6 +4377,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-13-1-d
   objective: '13.1'
+  concepts:
+  - psyc-intelligence-theories-measurement
   citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.3: Analyzing Findings; Section 7.4: What Are Intelligence and Creativity?; Section 7.5: Measures of Intelligence (alignment only; original item)'
   interaction_type: single_choice
   prompt: A theorist argues that a person can be gifted in music or in understanding other people while being only average in logic, and that these are separate abilities. Whose theory is this?
@@ -4105,6 +4406,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-13-1-e
   objective: '13.1'
+  concepts:
+  - psyc-intelligence-theories-measurement
   citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.3: Analyzing Findings; Section 7.4: What Are Intelligence and Creativity?; Section 7.5: Measures of Intelligence (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which ability typically stays stable or even improves into late adulthood?
@@ -4132,6 +4435,8 @@ items:
     rights_review_status: approved
 - id: cleppsy-ho-13-1-f
   objective: '13.1'
+  concepts:
+  - psyc-intelligence-theories-measurement
   citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.3: Analyzing Findings; Section 7.4: What Are Intelligence and Creativity?; Section 7.5: Measures of Intelligence (alignment only; original item)'
   interaction_type: single_choice
   prompt: Average raw scores on intelligence tests rose substantially across the 20th century in many countries, so the tests had to be re-normed. What is this called?

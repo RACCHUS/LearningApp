@@ -133,7 +133,9 @@ def build_manifest() -> dict:
             # replaced; nothing else changed.
             # 2026-R5 (2026-12-03): title and description no longer say "Official" or
             # "psychometrically grounded"; lessons and items unchanged.
-            "version_code": "2026-R5",
+            # 2026-R6 (2026-12-03): each held-out check is linked to the concept it
+            # tests, not to all of its objective's; lessons and items unchanged.
+            "version_code": "2026-R6",
             "version_title": "CLEP Introductory Psychology (2026)",
             "version_description": "Covers all 13 topic areas of the College Board's CLEP Introductory Psychology exam. Made by LearningApp, with references to OpenStax Psychology 1e. Not a College Board course.",
         },

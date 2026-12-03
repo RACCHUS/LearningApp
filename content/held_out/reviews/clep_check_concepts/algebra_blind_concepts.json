@@ -1,0 +1,966 @@
+[
+ {
+  "id": "clepalg-ho-1-1-c",
+  "concepts": [
+   "alg-rational-exponents"
+  ],
+  "fit": "good",
+  "reason": "Simplifying radicals to 6sqrt2+5sqrt2=11sqrt2."
+ },
+ {
+  "id": "clepalg-ho-1-1-a",
+  "concepts": [
+   "alg-rational-exponents",
+   "alg-exponent-rules"
+  ],
+  "fit": "good",
+  "reason": "16^(3/4)=8 needs rational exponent, then 2^-1 needs negative exponent rule."
+ },
+ {
+  "id": "clepalg-ho-1-1-b",
+  "concepts": [
+   "alg-exponent-rules"
+  ],
+  "fit": "good",
+  "reason": "Power, product, quotient and negative exponent rules give x."
+ },
+ {
+  "id": "clepalg-ho-1-1-f",
+  "concepts": [
+   "alg-scientific-notation"
+  ],
+  "fit": "good",
+  "reason": "Choose the correct a x 10^n form."
+ },
+ {
+  "id": "clepalg-ho-1-1-e",
+  "concepts": [
+   "alg-rational-exponents"
+  ],
+  "fit": "good",
+  "reason": "Convert a cube root of x^2 to a fractional exponent."
+ },
+ {
+  "id": "clepalg-ho-1-1-d",
+  "concepts": [
+   "alg-scientific-notation"
+  ],
+  "fit": "good",
+  "reason": "Multiply coefficients and add exponents in scientific notation."
+ },
+ {
+  "id": "clepalg-ho-1-2-c",
+  "concepts": [
+   "alg-polynomial-arithmetic"
+  ],
+  "fit": "good",
+  "reason": "Remainder of polynomial division by x-3 (value at 3 is 2)."
+ },
+ {
+  "id": "clepalg-ho-1-2-d",
+  "concepts": [
+   "alg-special-products"
+  ],
+  "fit": "good",
+  "reason": "Sum of cubes pattern gives x^3+125."
+ },
+ {
+  "id": "clepalg-ho-1-2-a",
+  "concepts": [
+   "alg-special-products"
+  ],
+  "fit": "good",
+  "reason": "Perfect square binomial expansion with middle term -12x."
+ },
+ {
+  "id": "clepalg-ho-1-2-b",
+  "concepts": [
+   "alg-factoring-techniques"
+  ],
+  "fit": "good",
+  "reason": "Take out GCF 2x, then difference of squares, to factor completely."
+ },
+ {
+  "id": "clepalg-ho-1-2-e",
+  "concepts": [
+   "alg-factoring-techniques"
+  ],
+  "fit": "good",
+  "reason": "ac-method on a non-monic trinomial."
+ },
+ {
+  "id": "clepalg-ho-1-2-f",
+  "concepts": [
+   "alg-polynomial-arithmetic"
+  ],
+  "fit": "good",
+  "reason": "Multiply polynomials and collect the x^2 terms (-9)."
+ },
+ {
+  "id": "clepalg-ho-1-3-d",
+  "concepts": [
+   "alg-complex-fractions"
+  ],
+  "fit": "good",
+  "reason": "Complex fraction simplified by LCD x^2 gives x/(x-2)."
+ },
+ {
+  "id": "clepalg-ho-1-3-b",
+  "concepts": [
+   "alg-domain-restrictions"
+  ],
+  "fit": "good",
+  "reason": "Find where denominator (x-2)(x-5) is zero; larger is 5."
+ },
+ {
+  "id": "clepalg-ho-1-3-c",
+  "concepts": [
+   "alg-rational-operations"
+  ],
+  "fit": "good",
+  "reason": "Subtract fractions with LCD x(x+1)."
+ },
+ {
+  "id": "clepalg-ho-1-3-f",
+  "concepts": [
+   "alg-rational-operations"
+  ],
+  "fit": "good",
+  "reason": "Divide by multiplying by reciprocal and cancel; a=2."
+ },
+ {
+  "id": "clepalg-ho-1-3-e",
+  "concepts": [
+   "alg-domain-restrictions"
+  ],
+  "fit": "good",
+  "reason": "Domain of original expression excludes both 5 and -5 even though x+5 cancels."
+ },
+ {
+  "id": "clepalg-ho-1-3-a",
+  "concepts": [
+   "alg-rational-operations"
+  ],
+  "fit": "weak",
+  "reason": "Reducing a rational expression by factoring; no concept is specifically about simplifying single fractions."
+ },
+ {
+  "id": "clepalg-ho-1-4-b",
+  "concepts": [
+   "alg-distance-real-line"
+  ],
+  "fit": "good",
+  "reason": "Distance between two points is |a-b|=10."
+ },
+ {
+  "id": "clepalg-ho-1-4-c",
+  "concepts": [
+   "alg-absolute-value-definition"
+  ],
+  "fit": "good",
+  "reason": "Remove absolute value by sign of x-3 using piecewise definition."
+ },
+ {
+  "id": "clepalg-ho-1-4-d",
+  "concepts": [
+   "alg-absolute-value-properties"
+  ],
+  "fit": "good",
+  "reason": "Only |ab|=|a||b| holds for all reals."
+ },
+ {
+  "id": "clepalg-ho-1-4-f",
+  "concepts": [
+   "alg-absolute-value-definition"
+  ],
+  "fit": "good",
+  "reason": "Evaluate |x| for negative x via piecewise definition."
+ },
+ {
+  "id": "clepalg-ho-1-4-a",
+  "concepts": [
+   "alg-absolute-value-definition"
+  ],
+  "fit": "good",
+  "reason": "Evaluate absolute values of numbers then order of operations."
+ },
+ {
+  "id": "clepalg-ho-1-4-e",
+  "concepts": [
+   "alg-distance-real-line"
+  ],
+  "fit": "good",
+  "reason": "Distance from 4 at most 3 is |x-4|<=3."
+ },
+ {
+  "id": "clepalg-ho-1-5-f",
+  "concepts": [
+   "alg-log-definition"
+  ],
+  "fit": "good",
+  "reason": "Convert ln y=2x to exponential form y=e^(2x)."
+ },
+ {
+  "id": "clepalg-ho-1-5-c",
+  "concepts": [
+   "alg-log-definition"
+  ],
+  "fit": "good",
+  "reason": "log_4 8 = 3/2 via 4^y=8 (change of base also works)."
+ },
+ {
+  "id": "clepalg-ho-1-5-b",
+  "concepts": [
+   "alg-log-properties"
+  ],
+  "fit": "good",
+  "reason": "Quotient and power rules expand the log."
+ },
+ {
+  "id": "clepalg-ho-1-5-d",
+  "concepts": [
+   "alg-log-definition"
+  ],
+  "fit": "good",
+  "reason": "log_5 x=3 means x=5^3."
+ },
+ {
+  "id": "clepalg-ho-1-5-a",
+  "concepts": [
+   "alg-log-definition"
+  ],
+  "fit": "good",
+  "reason": "Each log evaluated as an exponent: 5 - (-2) = 7."
+ },
+ {
+  "id": "clepalg-ho-1-5-e",
+  "concepts": [
+   "alg-log-properties"
+  ],
+  "fit": "good",
+  "reason": "log 18 = log 2 + 2 log 3 using product and power rules."
+ },
+ {
+  "id": "clepalg-ho-2-1-d",
+  "concepts": [
+   "alg-linear-models"
+  ],
+  "fit": "weak",
+  "reason": "Build a line equation from two points; closest is linear model y=mx+b."
+ },
+ {
+  "id": "clepalg-ho-2-1-a",
+  "concepts": [
+   "alg-linear-equations"
+  ],
+  "fit": "good",
+  "reason": "Clear denominators with LCD and solve."
+ },
+ {
+  "id": "clepalg-ho-2-1-f",
+  "concepts": [
+   "alg-linear-models"
+  ],
+  "fit": "good",
+  "reason": "Interpret 0.05m+12 as rate model and solve for m."
+ },
+ {
+  "id": "clepalg-ho-2-1-c",
+  "concepts": [
+   "alg-linear-inequalities"
+  ],
+  "fit": "good",
+  "reason": "Dividing by -2 reverses the inequality."
+ },
+ {
+  "id": "clepalg-ho-2-1-b",
+  "concepts": [
+   "alg-linear-models"
+  ],
+  "fit": "good",
+  "reason": "Set up and solve fee plus rate model."
+ },
+ {
+  "id": "clepalg-ho-2-1-e",
+  "concepts": [
+   "alg-linear-inequalities"
+  ],
+  "fit": "good",
+  "reason": "Solve compound inequality and keep correct interval ends."
+ },
+ {
+  "id": "clepalg-ho-2-2-b",
+  "concepts": [
+   "alg-discriminant-nature"
+  ],
+  "fit": "good",
+  "reason": "Compute b^2-4ac=-44."
+ },
+ {
+  "id": "clepalg-ho-2-2-a",
+  "concepts": [
+   "alg-quadratic-methods"
+  ],
+  "fit": "good",
+  "reason": "Factor or formula gives x=7 or -1."
+ },
+ {
+  "id": "clepalg-ho-2-2-e",
+  "concepts": [
+   "alg-quadratic-methods"
+  ],
+  "fit": "good",
+  "reason": "Completing the square method."
+ },
+ {
+  "id": "clepalg-ho-2-2-f",
+  "concepts": [
+   "alg-quadratic-methods"
+  ],
+  "fit": "good",
+  "reason": "Quadratic formula with correct substitution."
+ },
+ {
+  "id": "clepalg-ho-2-2-c",
+  "concepts": [
+   "alg-discriminant-nature"
+  ],
+  "fit": "good",
+  "reason": "Discriminant zero means one repeated real root."
+ },
+ {
+  "id": "clepalg-ho-2-2-d",
+  "concepts": [
+   "alg-quadratic-projectile-model"
+  ],
+  "fit": "good",
+  "reason": "Projectile height equals zero gives impact time."
+ },
+ {
+  "id": "clepalg-ho-2-3-e",
+  "concepts": [
+   "alg-radical-equations"
+  ],
+  "fit": "good",
+  "reason": "Isolate radical and square; check x=13."
+ },
+ {
+  "id": "clepalg-ho-2-3-d",
+  "concepts": [
+   "alg-rational-equations"
+  ],
+  "fit": "good",
+  "reason": "Candidate x=3 makes denominator zero, so extraneous."
+ },
+ {
+  "id": "clepalg-ho-2-3-a",
+  "concepts": [
+   "alg-radical-equations"
+  ],
+  "fit": "good",
+  "reason": "Squaring introduces extraneous root x=-3."
+ },
+ {
+  "id": "clepalg-ho-2-3-f",
+  "concepts": [
+   "alg-abs-equations"
+  ],
+  "fit": "good",
+  "reason": "Split into two cases and reject x=-4 since RHS negative."
+ },
+ {
+  "id": "clepalg-ho-2-3-b",
+  "concepts": [
+   "alg-rational-equations"
+  ],
+  "fit": "good",
+  "reason": "Cross-multiply/LCD to get x=7."
+ },
+ {
+  "id": "clepalg-ho-2-3-c",
+  "concepts": [
+   "alg-abs-equations"
+  ],
+  "fit": "good",
+  "reason": "Split into 3x+2=11 or -11."
+ },
+ {
+  "id": "clepalg-ho-2-4-f",
+  "concepts": [
+   "alg-system-classification"
+  ],
+  "fit": "good",
+  "reason": "Parallel lines, inconsistent."
+ },
+ {
+  "id": "clepalg-ho-2-4-e",
+  "concepts": [
+   "alg-linear-systems"
+  ],
+  "fit": "good",
+  "reason": "Elimination gives x=3, y=-1."
+ },
+ {
+  "id": "clepalg-ho-2-4-b",
+  "concepts": [
+   "alg-linear-systems"
+  ],
+  "fit": "good",
+  "reason": "Word problem to two-variable linear system."
+ },
+ {
+  "id": "clepalg-ho-2-4-c",
+  "concepts": [
+   "alg-system-classification"
+  ],
+  "fit": "good",
+  "reason": "Both equations are the same line, infinitely many."
+ },
+ {
+  "id": "clepalg-ho-2-4-a",
+  "concepts": [
+   "alg-linear-systems"
+  ],
+  "fit": "good",
+  "reason": "Substitution or elimination gives (3,2)."
+ },
+ {
+  "id": "clepalg-ho-2-4-d",
+  "concepts": [
+   "alg-nonlinear-systems"
+  ],
+  "fit": "good",
+  "reason": "Substitute line into parabola for intersection points."
+ },
+ {
+  "id": "clepalg-ho-2-5-d",
+  "concepts": [
+   "alg-growth-decay-models"
+  ],
+  "fit": "good",
+  "reason": "Doubling model gives 2000*2^4."
+ },
+ {
+  "id": "clepalg-ho-2-5-c",
+  "concepts": [
+   "alg-logarithmic-equations"
+  ],
+  "fit": "good",
+  "reason": "Condense logs, convert, reject negative argument."
+ },
+ {
+  "id": "clepalg-ho-2-5-e",
+  "concepts": [
+   "alg-growth-decay-models"
+  ],
+  "fit": "good",
+  "reason": "Half-life decay model solved for time."
+ },
+ {
+  "id": "clepalg-ho-2-5-a",
+  "concepts": [
+   "alg-exponential-equations"
+  ],
+  "fit": "good",
+  "reason": "Match bases 3 and equate exponents."
+ },
+ {
+  "id": "clepalg-ho-2-5-f",
+  "concepts": [
+   "alg-exponential-equations"
+  ],
+  "fit": "good",
+  "reason": "Take natural log of both sides of e^(2x)=7."
+ },
+ {
+  "id": "clepalg-ho-2-5-b",
+  "concepts": [
+   "alg-logarithmic-equations"
+  ],
+  "fit": "good",
+  "reason": "Convert log equation to exponential form."
+ },
+ {
+  "id": "clepalg-ho-3-1-e",
+  "concepts": [
+   "alg-domain-algebraic"
+  ],
+  "fit": "good",
+  "reason": "Radicand positive and in denominator, so x>-5."
+ },
+ {
+  "id": "clepalg-ho-3-1-f",
+  "concepts": [
+   "alg-function-definition"
+  ],
+  "fit": "weak",
+  "reason": "Evaluating and solving f(x)=2 for a rational function; no evaluation concept exists, nearest is function definition."
+ },
+ {
+  "id": "clepalg-ho-3-1-c",
+  "concepts": [
+   "alg-range-intervals"
+  ],
+  "fit": "good",
+  "reason": "Range from vertex of parabola."
+ },
+ {
+  "id": "clepalg-ho-3-1-b",
+  "concepts": [
+   "alg-domain-algebraic"
+  ],
+  "fit": "good",
+  "reason": "Radicand non-negative gives x<=3."
+ },
+ {
+  "id": "clepalg-ho-3-1-a",
+  "concepts": [
+   "alg-function-definition"
+  ],
+  "fit": "weak",
+  "reason": "Plain function evaluation p(-2); nearest concept is function definition and notation."
+ },
+ {
+  "id": "clepalg-ho-3-1-d",
+  "concepts": [
+   "alg-function-definition"
+  ],
+  "fit": "good",
+  "reason": "Repeated input 2 breaks the function definition."
+ },
+ {
+  "id": "clepalg-ho-3-2-e",
+  "concepts": [
+   "alg-function-arithmetic"
+  ],
+  "fit": "good",
+  "reason": "Subtract function values at 3."
+ },
+ {
+  "id": "clepalg-ho-3-2-d",
+  "concepts": [
+   "alg-composition-domain"
+  ],
+  "fit": "good",
+  "reason": "Need x-4>=0 for the composite to be defined."
+ },
+ {
+  "id": "clepalg-ho-3-2-b",
+  "concepts": [
+   "alg-function-composition"
+  ],
+  "fit": "good",
+  "reason": "Substitute f inside g."
+ },
+ {
+  "id": "clepalg-ho-3-2-a",
+  "concepts": [
+   "alg-function-composition"
+  ],
+  "fit": "good",
+  "reason": "Evaluate inner function first, then outer."
+ },
+ {
+  "id": "clepalg-ho-3-2-f",
+  "concepts": [
+   "alg-function-composition"
+  ],
+  "fit": "good",
+  "reason": "Decompose into outer root and inner x^2+1."
+ },
+ {
+  "id": "clepalg-ho-3-2-c",
+  "concepts": [
+   "alg-function-arithmetic"
+  ],
+  "fit": "good",
+  "reason": "Quotient of function values at 5."
+ },
+ {
+  "id": "clepalg-ho-3-3-c",
+  "concepts": [
+   "alg-function-symmetry"
+  ],
+  "fit": "good",
+  "reason": "Even function is symmetric about y-axis."
+ },
+ {
+  "id": "clepalg-ho-3-3-b",
+  "concepts": [
+   "alg-function-symmetry"
+  ],
+  "fit": "good",
+  "reason": "f(-x)=-f(x), so odd."
+ },
+ {
+  "id": "clepalg-ho-3-3-d",
+  "concepts": [
+   "alg-function-intercepts"
+  ],
+  "fit": "good",
+  "reason": "Zeros of x^3-9x are -3, 0, 3."
+ },
+ {
+  "id": "clepalg-ho-3-3-e",
+  "concepts": [
+   "alg-extrema-intervals"
+  ],
+  "fit": "good",
+  "reason": "Vertex gives maximum value 13."
+ },
+ {
+  "id": "clepalg-ho-3-3-a",
+  "concepts": [
+   "alg-function-intercepts"
+  ],
+  "fit": "good",
+  "reason": "y-intercept is f(0)=-7."
+ },
+ {
+  "id": "clepalg-ho-3-3-f",
+  "concepts": [
+   "alg-extrema-intervals"
+  ],
+  "fit": "good",
+  "reason": "Parabola decreases left of vertex."
+ },
+ {
+  "id": "clepalg-ho-3-4-c",
+  "concepts": [
+   "alg-shifts",
+   "alg-stretches-compressions"
+  ],
+  "fit": "good",
+  "reason": "Needs horizontal shift and vertical stretch plus shift applied to a point."
+ },
+ {
+  "id": "clepalg-ho-3-4-a",
+  "concepts": [
+   "alg-shifts"
+  ],
+  "fit": "good",
+  "reason": "Left 3 is x+3, down 2 is -2."
+ },
+ {
+  "id": "clepalg-ho-3-4-d",
+  "concepts": [
+   "alg-reflections"
+  ],
+  "fit": "good",
+  "reason": "Reflection across y-axis versus x-axis is the main trap; shift is easy."
+ },
+ {
+  "id": "clepalg-ho-3-4-b",
+  "concepts": [
+   "alg-reflections",
+   "alg-shifts",
+   "alg-stretches-compressions"
+  ],
+  "fit": "good",
+  "reason": "Options vary shift direction, stretch vs compression and reflection axis, so all three are required."
+ },
+ {
+  "id": "clepalg-ho-3-4-e",
+  "concepts": [
+   "alg-stretches-compressions"
+  ],
+  "fit": "good",
+  "reason": "Halving x-coordinates is a horizontal compression g(2x)."
+ },
+ {
+  "id": "clepalg-ho-3-4-f",
+  "concepts": [
+   "alg-shifts"
+  ],
+  "fit": "good",
+  "reason": "Vertical shift of the vertex sets the minimum value -8."
+ },
+ {
+  "id": "clepalg-ho-3-5-e",
+  "concepts": [
+   "alg-inverse-algebraic"
+  ],
+  "fit": "good",
+  "reason": "Solve x-1=8 for the input that gives 2."
+ },
+ {
+  "id": "clepalg-ho-3-5-c",
+  "concepts": [
+   "alg-one-to-one-functions"
+  ],
+  "fit": "good",
+  "reason": "Cubic is strictly monotonic; others fail horizontal line test."
+ },
+ {
+  "id": "clepalg-ho-3-5-b",
+  "concepts": [
+   "alg-inverse-algebraic"
+  ],
+  "fit": "good",
+  "reason": "Solve 5x-7=8."
+ },
+ {
+  "id": "clepalg-ho-3-5-a",
+  "concepts": [
+   "alg-inverse-algebraic"
+  ],
+  "fit": "good",
+  "reason": "Swap x and y and solve for y."
+ },
+ {
+  "id": "clepalg-ho-3-5-f",
+  "concepts": [
+   "alg-inverse-algebraic"
+  ],
+  "fit": "good",
+  "reason": "Swap and solve with ln."
+ },
+ {
+  "id": "clepalg-ho-3-5-d",
+  "concepts": [
+   "alg-inverse-algebraic"
+  ],
+  "fit": "good",
+  "reason": "Inputs and outputs swap for the inverse, giving (-5,2)."
+ },
+ {
+  "id": "clepalg-ho-3-6-b",
+  "concepts": [
+   "alg-vertical-asymptotes"
+  ],
+  "fit": "good",
+  "reason": "Factor denominator for vertical asymptotes."
+ },
+ {
+  "id": "clepalg-ho-3-6-d",
+  "concepts": [
+   "alg-horizontal-asymptotes"
+  ],
+  "fit": "good",
+  "reason": "Polynomial division gives slant asymptote y=x+2."
+ },
+ {
+  "id": "clepalg-ho-3-6-a",
+  "concepts": [
+   "alg-horizontal-asymptotes"
+  ],
+  "fit": "good",
+  "reason": "Equal degrees give ratio of leading coefficients."
+ },
+ {
+  "id": "clepalg-ho-3-6-f",
+  "concepts": [
+   "alg-horizontal-asymptotes"
+  ],
+  "fit": "good",
+  "reason": "Numerator degree less than denominator gives y=0."
+ },
+ {
+  "id": "clepalg-ho-3-6-e",
+  "concepts": [
+   "alg-vertical-asymptotes"
+  ],
+  "fit": "weak",
+  "reason": "X-intercept from numerator zero; no intercept concept here, nearest is zeros and asymptotes analysis."
+ },
+ {
+  "id": "clepalg-ho-3-6-c",
+  "concepts": [
+   "alg-vertical-asymptotes"
+  ],
+  "fit": "good",
+  "reason": "Hole value after cancelling common factor."
+ },
+ {
+  "id": "clepalg-ho-4-1-b",
+  "concepts": [
+   "alg-divisibility-primes"
+  ],
+  "fit": "good",
+  "reason": "GCF via prime factorization."
+ },
+ {
+  "id": "clepalg-ho-4-1-c",
+  "concepts": [
+   "alg-divisibility-primes"
+  ],
+  "fit": "good",
+  "reason": "Test primality."
+ },
+ {
+  "id": "clepalg-ho-4-1-d",
+  "concepts": [
+   "alg-real-number-subsets"
+  ],
+  "fit": "good",
+  "reason": "Classify rational vs irrational numbers."
+ },
+ {
+  "id": "clepalg-ho-4-1-a",
+  "concepts": [
+   "alg-field-properties"
+  ],
+  "fit": "good",
+  "reason": "Regrouping is associative property."
+ },
+ {
+  "id": "clepalg-ho-4-1-f",
+  "concepts": [
+   "alg-divisibility-primes"
+  ],
+  "fit": "weak",
+  "reason": "Remainder of 2^10 mod 7 is a divisibility computation; not exactly prime factorization."
+ },
+ {
+  "id": "clepalg-ho-4-1-e",
+  "concepts": [
+   "alg-divisibility-primes"
+  ],
+  "fit": "good",
+  "reason": "LCM via prime factorization."
+ },
+ {
+  "id": "clepalg-ho-4-2-e",
+  "concepts": [
+   "alg-imaginary-unit"
+  ],
+  "fit": "weak",
+  "reason": "Quadratic with negative discriminant leading to sqrt(-36)=6i; nearest is imaginary unit, but it is mostly the quadratic formula."
+ },
+ {
+  "id": "clepalg-ho-4-2-d",
+  "concepts": [
+   "alg-complex-conjugates"
+  ],
+  "fit": "good",
+  "reason": "Product with conjugate is a^2+b^2=25."
+ },
+ {
+  "id": "clepalg-ho-4-2-b",
+  "concepts": [
+   "alg-imaginary-unit"
+  ],
+  "fit": "good",
+  "reason": "Reduce exponent 47 mod 4."
+ },
+ {
+  "id": "clepalg-ho-4-2-f",
+  "concepts": [
+   "alg-complex-conjugates"
+  ],
+  "fit": "weak",
+  "reason": "Modulus sqrt(a^2+b^2); nearest is conjugate product a^2+b^2."
+ },
+ {
+  "id": "clepalg-ho-4-2-a",
+  "concepts": [
+   "alg-complex-arithmetic"
+  ],
+  "fit": "good",
+  "reason": "FOIL with i^2=-1."
+ },
+ {
+  "id": "clepalg-ho-4-2-c",
+  "concepts": [
+   "alg-complex-conjugates"
+  ],
+  "fit": "good",
+  "reason": "Multiply by conjugate of denominator."
+ },
+ {
+  "id": "clepalg-ho-4-3-c",
+  "concepts": [
+   "alg-geometric-sequences"
+  ],
+  "fit": "good",
+  "reason": "nth term with r=-3."
+ },
+ {
+  "id": "clepalg-ho-4-3-d",
+  "concepts": [
+   "alg-infinite-geometric-series"
+  ],
+  "fit": "good",
+  "reason": "Sum a/(1-r) with r=1/3."
+ },
+ {
+  "id": "clepalg-ho-4-3-f",
+  "concepts": [
+   "alg-arithmetic-sequences"
+  ],
+  "fit": "good",
+  "reason": "Sum of arithmetic series."
+ },
+ {
+  "id": "clepalg-ho-4-3-e",
+  "concepts": [
+   "alg-geometric-sequences"
+  ],
+  "fit": "good",
+  "reason": "Constant ratio identifies geometric sequence."
+ },
+ {
+  "id": "clepalg-ho-4-3-b",
+  "concepts": [
+   "alg-arithmetic-sequences"
+  ],
+  "fit": "good",
+  "reason": "Arithmetic series sum formula."
+ },
+ {
+  "id": "clepalg-ho-4-3-a",
+  "concepts": [
+   "alg-arithmetic-sequences"
+  ],
+  "fit": "good",
+  "reason": "nth term of arithmetic sequence."
+ },
+ {
+  "id": "clepalg-ho-4-4-f",
+  "concepts": [
+   "alg-factorials-permutations"
+  ],
+  "fit": "good",
+  "reason": "Ordered arrangement 10P4."
+ },
+ {
+  "id": "clepalg-ho-4-4-a",
+  "concepts": [
+   "alg-factorials-permutations"
+  ],
+  "fit": "good",
+  "reason": "Ordered offices make it a permutation 9P3."
+ },
+ {
+  "id": "clepalg-ho-4-4-c",
+  "concepts": [
+   "alg-combinations"
+  ],
+  "fit": "good",
+  "reason": "Expression equals C(8,2)."
+ },
+ {
+  "id": "clepalg-ho-4-4-d",
+  "concepts": [
+   "alg-binomial-theorem"
+  ],
+  "fit": "good",
+  "reason": "Binomial term coefficient C(5,3)*2^2."
+ },
+ {
+  "id": "clepalg-ho-4-4-e",
+  "concepts": [
+   "alg-factorials-permutations"
+  ],
+  "fit": "good",
+  "reason": "Permutations with repeated letters."
+ },
+ {
+  "id": "clepalg-ho-4-4-b",
+  "concepts": [
+   "alg-combinations"
+  ],
+  "fit": "good",
+  "reason": "Unordered selection C(10,3)."
+ }
+]

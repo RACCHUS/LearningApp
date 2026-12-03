@@ -17,8 +17,8 @@ Checks every file in content/held_out/:
     (targets known to fall short are listed in KNOWN_DIAGNOSTIC_GAPS);
   * concepts: where an objective has several, every item names the ones it
     tests (``concepts:``; one, unless it cannot be answered without both),
-    and each concept has at least two items the diagnostic can serve (older
-    files that do not yet are listed in KNOWN_SHARED_CONCEPTS);
+    and in a course narrow enough for the diagnostic to ask about each
+    concept twice, each has at least two items it can serve;
   * independence: no prompt repeats a lesson item or practice prompt from
     that manifest;
   * answer-position spread: no single option position keys more than half
@@ -605,16 +605,6 @@ def check_review(item: dict, author: str) -> list[str]:
     return problems
 
 
-# Files written before items could name their own concepts. Every item of an
-# objective is linked to all of that objective's concepts, so the diagnostic
-# gives those concepts the same score. An open gap, not an exemption: a listed
-# target whose items all name their concepts fails the check.
-KNOWN_SHARED_CONCEPTS: dict[str, str] = {
-    "clep-college-algebra": "written before per-item concepts (found 2026-12-03, not yet fixed)",
-    "clep-introductory-psychology": "written before per-item concepts (found 2026-12-03, not yet fixed)",
-}
-
-
 def item_concepts(item: dict, objective_concepts: dict) -> list[str]:
     """The concepts an item is linked to: the ones it names, otherwise all of
     its objective's (as tool/ingest_curriculum.dart buildHeldOutPayload does)."""
@@ -624,14 +614,12 @@ def item_concepts(item: dict, objective_concepts: dict) -> list[str]:
     return list(objective_concepts.get(item.get("objective")) or [])
 
 
-def check_item_concepts(item: dict, objective_concepts: dict, target_slug: str,
-                        known: dict[str, str] | None = None) -> list[str]:
+def check_item_concepts(item: dict, objective_concepts: dict) -> list[str]:
     """An item must name the concepts it tests when its objective has several."""
-    known = KNOWN_SHARED_CONCEPTS if known is None else known
     iid = item.get("id", "?")
     allowed = objective_concepts.get(item.get("objective")) or []
     if "concepts" not in item:
-        if len(allowed) > 1 and target_slug not in known:
+        if len(allowed) > 1:
             return [f"{iid}: name the concepts this item tests (`concepts:`, from {sorted(allowed)}); without it "
                     "the diagnostic gives every concept of the objective the same score"]
         return []
@@ -703,7 +691,7 @@ def check_file(path: Path) -> list[str]:
         if not str(item.get("citation", "")).strip():
             problems.append(f"{name}: {iid} needs a citation")
         problems += [f"{name}: {p}" for p in check_review(item, author)]
-        problems += [f"{name}: {p}" for p in check_item_concepts(item, mapped, data.get("target_slug") or "")]
+        problems += [f"{name}: {p}" for p in check_item_concepts(item, mapped)]
         if _norm(item.get("prompt", "")) in seen_prompts:
             problems.append(f"{name}: {iid} repeats a lesson prompt, so it isn't held out")
         for seg in math_segments(item.get("prompt", "")):
@@ -742,8 +730,10 @@ def check_file(path: Path) -> list[str]:
 # and reviewed but nobody can take them, which is how the Excel and Word
 # courses were first published (docs/product/SOFTWARE_LEARNING_PHASE3.md).
 # Keep in step with lib/services/assessment/diagnostic_assessment_service.dart
-# (minimumItemCount, minimumConceptCount, _isSupportedDiagnosticItem);
-# tool/tests/test_verify_held_out_items.py checks the two numbers.
+# (defaultItemCount, minimumItemCount, minimumConceptCount,
+# _isSupportedDiagnosticItem); tool/tests/test_verify_held_out_items.py checks
+# the three numbers.
+DIAGNOSTIC_ITEMS_ASKED = 8
 DIAGNOSTIC_MIN_ITEMS = 6
 DIAGNOSTIC_MIN_CONCEPTS = 3
 DIAGNOSTIC_TYPES = {"single_choice", "multi_select"}
@@ -809,34 +799,23 @@ def check_diagnostic_reach(held_out_files: list[dict], known_gaps: dict[str, str
     return problems
 
 
-def check_concept_depth(held_out_files: list[dict], known: dict[str, str] | None = None) -> list[str]:
-    """Where items name their concepts, each concept needs enough items the
-    diagnostic can serve. Also reports a KNOWN_SHARED_CONCEPTS entry that is
-    no longer true."""
-    known = KNOWN_SHARED_CONCEPTS if known is None else known
+def check_concept_depth(held_out_files: list[dict]) -> list[str]:
+    """In a course with few concepts, each needs enough items the diagnostic
+    can serve. In a wider one (the CLEP courses have 52 and 60) the diagnostic
+    asks at most one item per concept, so a second would never be seen."""
     problems = []
-    unnamed: Counter = Counter()
     for data in held_out_files:
-        slug = data.get("target_slug") or ""
         mapped = data.get("objective_concepts") or {}
-        per_concept: Counter = Counter()
-        wanted: set[str] = set()
-        for i in data.get("items") or []:
-            allowed = mapped.get(i.get("objective")) or []
-            if "concepts" not in i:
-                unnamed[slug] += len(allowed) > 1
-                continue
-            wanted |= set(allowed)
-            if i.get("interaction_type") in DIAGNOSTIC_TYPES:
-                per_concept.update(set(item_concepts(i, mapped)))
-        unnamed[slug] += 0
+        wanted = {c for concepts in mapped.values() if len(concepts) > 1 for c in concepts}
+        if len(wanted) * DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT > DIAGNOSTIC_ITEMS_ASKED:
+            continue
+        per_concept = Counter(c for i in data.get("items") or [] if i.get("interaction_type") in DIAGNOSTIC_TYPES
+                              for c in set(item_concepts(i, mapped)))
         for c in sorted(wanted):
             if per_concept[c] < DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT:
-                problems.append(f"{slug}: concept {c} has {per_concept[c]} single-choice or multi-select item(s); "
-                                f"the diagnostic needs {DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT} to say anything about it")
-    for slug, n in sorted(unnamed.items()):
-        if slug in known and n == 0:
-            problems.append(f"{slug}: every item now names its concepts; remove it from KNOWN_SHARED_CONCEPTS")
+                problems.append(f"{data.get('target_slug')}: concept {c} has {per_concept[c]} single-choice or "
+                                f"multi-select item(s); the diagnostic needs {DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT} "
+                                "to say anything about it")
     return problems
 
 

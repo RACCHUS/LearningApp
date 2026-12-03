@@ -1,0 +1,4 @@
+[
+ {"id": "clepalg-ho-3-4-b", "decision": "author_ok", "concepts": ["alg-shifts", "alg-reflections"], "reason": "Stretch versus compression is only distinguished in option C, which also has the wrong reflection axis, so a learner with shifts and reflections right reaches the correct option; blaming stretches would not be supported."},
+ {"id": "clepalg-ho-3-4-d", "decision": "author_ok", "concepts": ["alg-shifts", "alg-reflections"], "reason": "Wrong options |x+4| and |-x-4| are horizontal-shift mistakes while -|x|+4 is a reflection-axis mistake, so a wrong answer can come from either concept."}
+]

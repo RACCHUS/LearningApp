@@ -344,36 +344,35 @@ class ItemConceptTests(unittest.TestCase):
         it.update(changes)
         return it
 
-    def check(self, it, known=None):
-        return v.check_item_concepts(it, XL["objective_concepts"], self.SLUG, known=known or {})
+    def check(self, it):
+        return v.check_item_concepts(it, XL["objective_concepts"])
 
-    def test_every_software_item_names_its_concepts(self):
-        for data in (XL, WORD):
+    def test_every_item_of_the_real_courses_names_its_concepts(self):
+        for data in (XL, WORD, CLEP, PSY):
             for it in data["items"]:
                 self.assertTrue(it.get("concepts"), it["id"])
 
-    def test_an_unnamed_item_is_refused_unless_the_file_is_listed(self):
+    def test_an_unnamed_item_is_refused(self):
         it = self.item()
         del it["concepts"]
         self.assertIn("same score", self.check(it)[0])
-        self.assertEqual(self.check(it, known={self.SLUG: "test"}), [])
 
     def test_a_single_concept_objective_needs_no_names(self):
         it = self.item()
         del it["concepts"]
-        self.assertEqual(v.check_item_concepts(it, {it["objective"]: ["only-one"]}, "x", known={}), [])
+        self.assertEqual(v.check_item_concepts(it, {it["objective"]: ["only-one"]}), [])
 
     def test_bad_lists_are_refused(self):
         own = XL["items"][0]["concepts"][0]
         for bad in ([], None, own, [own, own], ["document-heading-styles"]):
-            self.assertTrue(self.check(self.item(concepts=bad), known={self.SLUG: "test"}), bad)
+            self.assertTrue(self.check(self.item(concepts=bad)), bad)
 
     def test_a_concept_with_one_servable_item_is_reported(self):
         data = copy.deepcopy(XL)
         keep = next(i for i in data["items"] if i["concepts"] == ["spreadsheet-cell-reference"])
         data["items"] = [i for i in data["items"]
                          if i is keep or i["concepts"] != ["spreadsheet-cell-reference"]]
-        problems = v.check_concept_depth([data], known={})
+        problems = v.check_concept_depth([data])
         self.assertEqual(len(problems), 1)
         self.assertIn("spreadsheet-cell-reference has 1 ", problems[0])
 
@@ -383,16 +382,17 @@ class ItemConceptTests(unittest.TestCase):
             it["concepts"] = ["spreadsheet-cell-reference"]
         self.assertEqual(v.diagnostic_reach([data])[self.SLUG][1], 1)
 
-    def test_a_stale_listing_is_reported(self):
-        problems = v.check_concept_depth([copy.deepcopy(XL)], known={self.SLUG: "test"})
-        self.assertTrue(any("remove it from KNOWN_SHARED_CONCEPTS" in p for p in problems))
+    def test_a_wide_course_is_not_held_to_two_items_per_concept(self):
+        # 60 concepts and eight questions: no concept can be asked about twice.
+        self.assertEqual(v.check_concept_depth([copy.deepcopy(CLEP)]), [])
 
 
 class DiagnosticReachTests(unittest.TestCase):
     """Checks a learner can actually take must reach the app's diagnostic."""
 
-    def test_the_two_numbers_match_the_app(self):
+    def test_the_numbers_match_the_app(self):
         dart = (v.REPO / "lib/services/assessment/diagnostic_assessment_service.dart").read_text(encoding="utf-8")
+        self.assertIn(f"defaultItemCount = {v.DIAGNOSTIC_ITEMS_ASKED};", dart)
         self.assertIn(f"minimumItemCount = {v.DIAGNOSTIC_MIN_ITEMS};", dart)
         self.assertIn(f"minimumConceptCount = {v.DIAGNOSTIC_MIN_CONCEPTS};", dart)
 
