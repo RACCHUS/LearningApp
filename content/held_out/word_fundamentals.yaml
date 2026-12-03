@@ -18,6 +18,9 @@
 # structure, independence from the lesson and answer spread, and the
 # independent reviewer checks the content. See
 # docs/content_intelligence/HELD_OUT_CHECKS_DESIGN.md.
+# Each item names the concepts it really tests (`concepts:`), so the diagnostic
+# can score each concept on its own. Reviewed separately; evidence in
+# content/held_out/reviews/software_check_concepts/.
 target_slug: software-word-fundamentals
 source_release_id: microsoft-word-support-2026-12
 manifest: content/word_fundamentals.yaml
@@ -32,6 +35,8 @@ objective_concepts:
 items:
 - id: wd-ho-1-1-a
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-styles
   interaction_type: single_choice
   prompt: A colleague's ten-page handbook has chapter names typed in large bold text. She opens the Navigation pane in Word, and its list of headings is empty. What should she do so that the chapter names appear there?
   response_spec:
@@ -59,6 +64,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-b
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-hierarchy
   interaction_type: single_choice
   prompt: 'A policy document has this outline: Leave (Heading 1), Annual leave (Heading 2), Sick leave (Heading 2), Expenses (Heading 1). A new part about travel claims belongs inside Expenses. Which style should its heading use?'
   response_spec:
@@ -86,6 +93,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-c
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-hierarchy
   interaction_type: single_choice
   prompt: Each option lists a document's headings in the order they appear. In which one does a heading skip a level on the way down?
   response_spec:
@@ -113,6 +122,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-d
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-navigation
   interaction_type: single_choice
   prompt: A reader who uses a screen reader opens two copies of the same guide. In copy A the section names have heading styles. In copy B they are only bold. What can the reader do in copy A but not in copy B?
   response_spec:
@@ -140,6 +151,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-e
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-hierarchy
   interaction_type: single_choice
   prompt: In a project plan's Navigation pane, Budget appears indented under Schedule, which uses Heading 1. Budget should be a main section of its own, like Schedule. What puts this right?
   response_spec:
@@ -167,6 +180,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-f
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-styles
   interaction_type: single_choice
   prompt: 'The lines of a short Word document have these styles, from top to bottom: Title, Heading 1, Normal, Heading 2, Normal, Heading 2, Heading 1, Normal. How many entries does the Navigation pane show in its list of headings?'
   response_spec:
@@ -194,6 +209,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-g
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-styles
   interaction_type: single_choice
   prompt: 'The Navigation pane''s list of headings for a price guide shows a whole sentence, "All invoices are due within 30 days.", between two section names. What is the most likely reason?'
   response_spec:
@@ -221,6 +238,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-h
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-hierarchy
   interaction_type: single_choice
   prompt: 'The Navigation pane lists a plan''s headings like this, top to bottom: Overview; Costs; Staff, indented; Equipment, indented; Timeline. How many main sections does the plan have?'
   response_spec:
@@ -248,6 +267,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-i
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-navigation
   interaction_type: single_choice
   prompt: In a shop's handbook the Warranty section comes after the Returns section, and both names use Heading 1. You move the Warranty section, heading and text together, so that it comes before Returns. In what order does the Navigation pane's list of headings show the two now, and why?
   response_spec:
@@ -275,6 +296,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-j
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-navigation
   interaction_type: single_choice
   prompt: A 30-page manual uses heading styles throughout, and the Navigation pane's list of headings is open. What happens when you select "Safety checks" in that list?
   response_spec:
@@ -302,6 +325,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-k
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-navigation
   interaction_type: single_choice
   prompt: Before a meeting you want to look over a long report's section and subsection names as an outline, without its body text. The report uses heading styles. Which part of Word shows this?
   response_spec:
@@ -329,6 +354,8 @@ items:
     rights_review_status: approved
 - id: wd-ho-1-1-l
   objective: DOCUMENT-1.1
+  concepts:
+  - document-heading-navigation
   interaction_type: single_choice
   prompt: You change the wording of a heading from "Costs" to "Costs and funding" and leave its style as it is. What does the Navigation pane's list of headings show for it?
   response_spec:

@@ -1,0 +1,36 @@
+{
+ "links": {
+  "wd-ho-1-1-h": {"concepts": ["document-heading-hierarchy"], "second_best": "document-heading-navigation", "confidence": 70, "note": "Reading indentation as levels to count top-level sections."},
+  "wd-ho-1-1-l": {"concepts": ["document-heading-navigation"], "second_best": "document-heading-styles", "confidence": 60, "note": "Pane list reflects the heading text live; style stays so it remains listed."},
+  "wd-ho-1-1-d": {"concepts": ["document-heading-styles"], "second_best": "document-heading-navigation", "confidence": 60, "note": "Styles vs bold: announce/jump only works if the style marks it as a heading."},
+  "wd-ho-1-1-k": {"concepts": ["document-heading-navigation"], "second_best": null, "confidence": 90, "note": "Which tool lists headings as an outline."},
+  "wd-ho-1-1-i": {"concepts": ["document-heading-navigation"], "second_best": "document-heading-hierarchy", "confidence": 70, "note": "List follows document order, not typing order."},
+  "wd-ho-1-1-e": {"concepts": ["document-heading-hierarchy"], "second_best": "document-heading-styles", "confidence": 85, "note": "Fix a wrong level."},
+  "wd-ho-1-1-j": {"concepts": ["document-heading-navigation"], "second_best": null, "confidence": 92, "note": "Selecting an entry jumps there."},
+  "wd-ho-1-1-b": {"concepts": ["document-heading-hierarchy"], "second_best": null, "confidence": 92, "note": "Subpart takes next level down."},
+  "wd-ho-1-1-a": {"concepts": ["document-heading-styles"], "second_best": null, "confidence": 90, "note": "Large bold text is not a heading; apply the style."},
+  "wd-ho-1-1-g": {"concepts": ["document-heading-styles"], "second_best": null, "confidence": 85, "note": "A heading style makes any line a heading."},
+  "wd-ho-1-1-c": {"concepts": ["document-heading-hierarchy"], "second_best": null, "confidence": 95, "note": "No level skipped."},
+  "wd-ho-1-1-f": {"concepts": ["document-heading-styles"], "second_best": "document-heading-navigation", "confidence": 65, "note": "Which styles count as headings (Title and Normal do not)."},
+  "xl-ho-1-1-d": {"concepts": ["spreadsheet-cell-reference"], "second_best": "spreadsheet-range-summation", "confidence": 50, "note": "Counting cells in a range; range notation is under range concept by definition, but no summing involved."},
+  "xl-ho-1-1-m": {"concepts": ["spreadsheet-cell-reference"], "second_best": null, "confidence": 95, "note": "Locate a cell by column and row."},
+  "xl-ho-1-1-o": {"concepts": ["spreadsheet-range-summation"], "second_best": null, "confidence": 95, "note": "Two-column range sum."},
+  "xl-ho-1-1-h": {"concepts": ["spreadsheet-formula-recalculation"], "second_best": "spreadsheet-range-summation", "confidence": 80, "note": "Changed cell is not in the formula, so result unchanged."},
+  "xl-ho-1-1-l": {"concepts": ["spreadsheet-formula-recalculation"], "second_best": null, "confidence": 95, "note": "Formula updates, typed number does not."},
+  "xl-ho-1-1-e": {"concepts": ["spreadsheet-formula-recalculation"], "second_best": "spreadsheet-range-summation", "confidence": 80, "note": "SUM updates after an input change."},
+  "xl-ho-1-1-n": {"concepts": ["spreadsheet-cell-reference"], "second_best": null, "confidence": 95, "note": "Relative movement between addresses."},
+  "xl-ho-1-1-j": {"concepts": ["spreadsheet-formula-recalculation"], "second_best": null, "confidence": 85, "note": "Typed constant inside formula does not change; F4 not referenced."},
+  "xl-ho-1-1-i": {"concepts": ["spreadsheet-formula-recalculation"], "second_best": null, "confidence": 90, "note": "Telling formula from typed number."},
+  "xl-ho-1-1-b": {"concepts": ["spreadsheet-range-summation"], "second_best": "spreadsheet-cell-reference", "confidence": 85, "note": "Choosing range vs separate cells."},
+  "xl-ho-1-1-a": {"concepts": ["spreadsheet-range-summation"], "second_best": null, "confidence": 95, "note": "Plain SUM of a range."},
+  "xl-ho-1-1-k": {"concepts": ["spreadsheet-formula-recalculation"], "second_best": "spreadsheet-range-summation", "confidence": 60, "note": "Emphasis on keeping right when amounts change; but needs SUM range knowledge (=G2+G3 incomplete)."},
+  "xl-ho-1-1-g": {"concepts": ["spreadsheet-formula-recalculation"], "second_best": "spreadsheet-range-summation", "confidence": 80, "note": "Chain recalculation."},
+  "xl-ho-1-1-c": {"concepts": ["spreadsheet-range-summation"], "second_best": null, "confidence": 88, "note": "Partial range plus single cell."},
+  "xl-ho-1-1-f": {"concepts": ["spreadsheet-cell-reference"], "second_best": null, "confidence": 97, "note": "Valid address format."}
+ },
+ "answers": {
+  "xl-ho-1-1-m": {"index": 2, "confidence": 97, "note": "Paper row 3, Quantity column C -> C3."},
+  "xl-ho-1-1-n": {"index": 1, "confidence": 97, "note": "D5: down 2 -> row 7, left 1 -> column C: C7."},
+  "xl-ho-1-1-o": {"index": 3, "confidence": 98, "note": "4+6+5=15; 10+20+30=60; total 75."}
+ }
+}

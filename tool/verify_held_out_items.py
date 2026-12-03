@@ -15,6 +15,10 @@ Checks every file in content/held_out/:
   * reach: each target has enough items of a type the app's diagnostic can
     serve, on enough concepts, for a learner to be offered them at all
     (targets known to fall short are listed in KNOWN_DIAGNOSTIC_GAPS);
+  * concepts: where an objective has several, every item names the ones it
+    tests (``concepts:``; one, unless it cannot be answered without both),
+    and each concept has at least two items the diagnostic can serve (older
+    files that do not yet are listed in KNOWN_SHARED_CONCEPTS);
   * independence: no prompt repeats a lesson item or practice prompt from
     that manifest;
   * answer-position spread: no single option position keys more than half
@@ -601,6 +605,42 @@ def check_review(item: dict, author: str) -> list[str]:
     return problems
 
 
+# Files written before items could name their own concepts. Every item of an
+# objective is linked to all of that objective's concepts, so the diagnostic
+# gives those concepts the same score. An open gap, not an exemption: a listed
+# target whose items all name their concepts fails the check.
+KNOWN_SHARED_CONCEPTS: dict[str, str] = {
+    "clep-college-algebra": "written before per-item concepts (found 2026-12-03, not yet fixed)",
+    "clep-introductory-psychology": "written before per-item concepts (found 2026-12-03, not yet fixed)",
+}
+
+
+def item_concepts(item: dict, objective_concepts: dict) -> list[str]:
+    """The concepts an item is linked to: the ones it names, otherwise all of
+    its objective's (as tool/ingest_curriculum.dart buildHeldOutPayload does)."""
+    if "concepts" in item:
+        own = item["concepts"]
+        return [str(c) for c in own] if isinstance(own, list) else []
+    return list(objective_concepts.get(item.get("objective")) or [])
+
+
+def check_item_concepts(item: dict, objective_concepts: dict, target_slug: str,
+                        known: dict[str, str] | None = None) -> list[str]:
+    """An item must name the concepts it tests when its objective has several."""
+    known = KNOWN_SHARED_CONCEPTS if known is None else known
+    iid = item.get("id", "?")
+    allowed = objective_concepts.get(item.get("objective")) or []
+    if "concepts" not in item:
+        if len(allowed) > 1 and target_slug not in known:
+            return [f"{iid}: name the concepts this item tests (`concepts:`, from {sorted(allowed)}); without it "
+                    "the diagnostic gives every concept of the objective the same score"]
+        return []
+    own = item_concepts(item, objective_concepts)
+    if not own or len(set(own)) != len(own) or not set(own) <= set(allowed):
+        return [f"{iid}: concepts must list one or more of {sorted(allowed)}, each once"]
+    return []
+
+
 def published_manifest(source_release_id: str, manifest: str | None = None) -> dict:
     """The manifest the held-out file belongs to: `manifest:` if given,
     otherwise the open-textbook manifest for the source release."""
@@ -663,6 +703,7 @@ def check_file(path: Path) -> list[str]:
         if not str(item.get("citation", "")).strip():
             problems.append(f"{name}: {iid} needs a citation")
         problems += [f"{name}: {p}" for p in check_review(item, author)]
+        problems += [f"{name}: {p}" for p in check_item_concepts(item, mapped, data.get("target_slug") or "")]
         if _norm(item.get("prompt", "")) in seen_prompts:
             problems.append(f"{name}: {iid} repeats a lesson prompt, so it isn't held out")
         for seg in math_segments(item.get("prompt", "")):
@@ -706,6 +747,9 @@ def check_file(path: Path) -> list[str]:
 DIAGNOSTIC_MIN_ITEMS = 6
 DIAGNOSTIC_MIN_CONCEPTS = 3
 DIAGNOSTIC_TYPES = {"single_choice", "multi_select"}
+# The results page calls a concept "strong" only from this many items
+# (_conceptEvidenceBand), so a concept with fewer could never show it.
+DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT = 2
 # Targets known to fall short, each with why. An open gap, not an exemption:
 # a target listed here that does reach the diagnostic fails the check, so the
 # list cannot go stale.
@@ -719,16 +763,20 @@ def diagnostic_reach(held_out_files: list[dict]) -> dict[str, tuple[int, int]]:
     """For each target: (items the diagnostic can serve, concepts they cover).
 
     Counts what the diagnostic reads for a version: the held-out items and the
-    lessons' own assessment items, of a served type, and the concepts of the
-    manifest's objectives.
+    lessons' own assessment items, of a served type, and the concepts those
+    items are linked to.
     """
     served: Counter = Counter()
     concepts: dict[str, set[str]] = {}
     seen_manifests: set[str] = set()
     for data in held_out_files:
         slug = data.get("target_slug") or ""
-        served[slug] += sum(1 for i in data.get("items") or []
-                            if i.get("interaction_type") in DIAGNOSTIC_TYPES)
+        mapped = data.get("objective_concepts") or {}
+        served[slug] += 0  # a target with no served item must still be reported
+        for i in data.get("items") or []:
+            if i.get("interaction_type") in DIAGNOSTIC_TYPES:
+                served[slug] += 1
+                concepts.setdefault(slug, set()).update(item_concepts(i, mapped))
         key = f"{data.get('source_release_id')}|{data.get('manifest')}"
         if key in seen_manifests:
             continue
@@ -736,10 +784,13 @@ def diagnostic_reach(held_out_files: list[dict]) -> dict[str, tuple[int, int]]:
         manifest = published_manifest(data.get("source_release_id", ""), data.get("manifest"))
         for domain in manifest["domains"]:
             for o in domain["objectives"]:
-                concepts.setdefault(slug, set()).update(c["slug"] for c in o.get("concepts") or [])
+                own = [c["slug"] for c in o.get("concepts") or []]
                 for lesson in o.get("lessons") or []:
-                    served[slug] += sum(1 for q in lesson.get("assessment_items") or []
-                                        if q.get("interaction_type") in DIAGNOSTIC_TYPES)
+                    for q in lesson.get("assessment_items") or []:
+                        if q.get("interaction_type") in DIAGNOSTIC_TYPES:
+                            served[slug] += 1
+                            concepts.setdefault(slug, set()).update(
+                                q.get("concept_slugs") or lesson.get("concept_slugs") or own)
     return {slug: (served[slug], len(concepts.get(slug, ()))) for slug in served}
 
 
@@ -758,6 +809,37 @@ def check_diagnostic_reach(held_out_files: list[dict], known_gaps: dict[str, str
     return problems
 
 
+def check_concept_depth(held_out_files: list[dict], known: dict[str, str] | None = None) -> list[str]:
+    """Where items name their concepts, each concept needs enough items the
+    diagnostic can serve. Also reports a KNOWN_SHARED_CONCEPTS entry that is
+    no longer true."""
+    known = KNOWN_SHARED_CONCEPTS if known is None else known
+    problems = []
+    unnamed: Counter = Counter()
+    for data in held_out_files:
+        slug = data.get("target_slug") or ""
+        mapped = data.get("objective_concepts") or {}
+        per_concept: Counter = Counter()
+        wanted: set[str] = set()
+        for i in data.get("items") or []:
+            allowed = mapped.get(i.get("objective")) or []
+            if "concepts" not in i:
+                unnamed[slug] += len(allowed) > 1
+                continue
+            wanted |= set(allowed)
+            if i.get("interaction_type") in DIAGNOSTIC_TYPES:
+                per_concept.update(set(item_concepts(i, mapped)))
+        unnamed[slug] += 0
+        for c in sorted(wanted):
+            if per_concept[c] < DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT:
+                problems.append(f"{slug}: concept {c} has {per_concept[c]} single-choice or multi-select item(s); "
+                                f"the diagnostic needs {DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT} to say anything about it")
+    for slug, n in sorted(unnamed.items()):
+        if slug in known and n == 0:
+            problems.append(f"{slug}: every item now names its concepts; remove it from KNOWN_SHARED_CONCEPTS")
+    return problems
+
+
 def main() -> int:
     files = sorted(DRAFTS.glob("*.yaml"))
     problems: list[str] = []
@@ -769,6 +851,7 @@ def main() -> int:
         loaded.append(data)
         count += len(data.get("items") or [])
     problems += check_diagnostic_reach(loaded)
+    problems += check_concept_depth(loaded)
     for p in problems:
         print(f"ERROR: {p}")
     if problems:
