@@ -1,6 +1,6 @@
 # ANA-204 — Gap report
 
-**Status:** Built 2026-12-02 (migration `20261208010000`). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-204.
+**Status:** Live since 2026-12-03 (migration `20261208010000`). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-204.
 
 The **Gaps** tab of `/admin/analytics` shows what learners look for and do not find, over the last 1, 7 or 30 days. It is for administrators only and reads `get_product_analytics_gaps`. Nothing new is collected, so the privacy notice does not change. The rules of [ANA-108](ANA_108_ADMIN_SURFACES.md) apply.
 
@@ -39,7 +39,7 @@ The moderators' **fill list** (`get_coverage_fill_list`) now uses it too. Since 
 
 ## Known limits
 
-- **Examples are counted by their label.** The matrix looks for an example block, or reading text that starts with "Example". The 20 CLEP College Algebra lessons have worked problems headed "Applied Problem", so they count as having none. That is why the report says "No block marked as an example".
+- **Examples are counted by their label.** One rule (`private.is_example_block`, migration `20261208020000`) decides for the matrix, the rescue suggestions and the version evidence: an example block, or reading text that starts with "Example" or with the heading "Applied Problem". An example inside other text, such as a call-out, is not counted. That is why the report says "No block marked as an example".
 - **Small groups and periods:** as in ANA-108, comparing two periods can show that one more person did something. It does not show who.
 
 ## Tests

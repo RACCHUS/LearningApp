@@ -25,7 +25,7 @@ insert into public.lessons (id, title, visibility, user_id, tags) values
   -- someone else's private lesson used as the query
   ('d4000000-0000-4000-8000-000000000105', 'Rz secret', 'private', 'd4000000-0000-4000-8000-000000000002', array['rz-percent']);
 insert into public.lesson_blocks (lesson_id, block_type, sort_order, content) values
-  ('d4000000-0000-4000-8000-000000000101', 'markdown', 1, '{"text":"**Example 1: 20% of 50**"}'),
+  ('d4000000-0000-4000-8000-000000000101', 'markdown', 1, '{"text":"### Applied Problem: 20% of 50"}'),
   ('d4000000-0000-4000-8000-000000000101', 'practice_prompt', 2, '{"prompt":"Try"}');
 
 update private.site_feature_controls set enabled = true, release_ready = true where feature_key = 'learning.quick_rescue';
