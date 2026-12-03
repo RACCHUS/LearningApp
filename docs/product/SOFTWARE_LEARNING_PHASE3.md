@@ -143,7 +143,35 @@ Two limits to know:
 
 The guard found one more course with the same problem: the open textbook **Prealgebra** (`open-openstax-prealgebra-1e`) has five single-choice items, the rest typed numbers, so its diagnostic is not offered either. It is listed in the verifier as a known gap and is not fixed here. The other three courses with held-out checks pass.
 
-**Published.** Run numbers and the live check are added below when both versions have been published.
+### The fix, published (2026-12-03)
+
+Merged in RACCHUS/LearningApp#499. The owner said "Check and publish" in chat; the AI developer approved the production gate for each run.
+
+| Course | Dry run | Publish | Result |
+|---|---|---|---|
+| Word | 47139274358 | 47140029036 | `WORD-PILOT-2` published, `WORD-PILOT-1` retired |
+| Excel | 47139549798 | 47140559901 | `EXCEL-PILOT-7` published, `EXCEL-PILOT-6` retired |
+
+Checked in production (read-only queries): each course has three core concepts and twelve held-out checks, each with a recorded review. The diagnostic can serve twelve of them for Word and eight for Excel.
+
+Checked on the live site, in desktop browsers:
+
+- **As a guest:** both course pages now show "Take Diagnostic" (Word "12 eligible items across 3 core concepts", Excel "8 eligible items across 3 core concepts"). Both diagnostics were taken to the end with some answers deliberately wrong. The scores matched the keys: 7 of 8 for Word, 4 of 8 for Excel. No console errors.
+- **Signed in, in the owner's Chrome:** both pages offer the diagnostic. The Excel page still counts the earlier verified workbook check under the new version ("1 of 3 core concepts assessed").
+
+**Not checked: whether a signed-in learner's diagnostic result is saved.** The diagnostic was not taken on the owner's account, because it would have put made-up results in their learning record. At the time of writing `learning_events` holds no `concept_evidence` row from anyone, so the saving step has never been seen to work in production for any course.
+
+### Found while checking live: the results page says more than the checks show
+
+Every held-out check of an objective is linked to all of that objective's concepts (the first limit above). On screen that looks like this:
+
+- All three concepts always get the same score, each "across 8 items · high confidence". Eight answers are shown as if each concept had been tested eight times.
+- The label above a question names one concept for the whole session, whatever the question is about. "Which of these is a valid cell reference?" is labelled "Spreadsheet Range Summation".
+- The same would go into a signed-in learner's record: one answer is sent as evidence on all three concepts.
+
+The overall score is right. The breakdown by concept is not meaningful for these two courses. It is probably blurred in the two CLEP courses too: 126 of 180 College Algebra checks and 151 of 245 Psychology checks are linked to two or three concepts. Their results pages were not opened. The two open textbooks have one concept per check and are not affected. The fix is to let each held-out check name the concepts it really tests and to load that instead of the objective's whole list. It touches the held-out loader and verifier and needs a new version of each course. Not done here.
+
+A smaller point: a guest sees "concept evidence could not be saved to your learner profile" in red. That is expected, since a guest has no profile, but it reads like a fault.
 
 Still not tested: a phone, a screen reader, Word for Mac or the web.
 
@@ -157,7 +185,7 @@ Still not tested: a phone, a screen reader, Word for Mac or the web.
 
 ## What comes next
 
-0. ~~Make the readiness checks reachable for Word and Excel.~~ Done by the third-concept change above. Prealgebra has the same gap and belongs to the open-textbook work.
+0. ~~Make the readiness checks reachable for Word and Excel.~~ Done and live (2026-12-03). Prealgebra has the same gap and belongs to the open-textbook work. **Next: link each held-out check to the concepts it really tests** (see "Found while checking live"), and see a signed-in diagnostic result saved.
 1. **PowerPoint**, content only, same pattern as Word, with at least three concepts and at least six single-choice checks. The verifier now refuses less.
 2. **Google Sheets**, reusing the two spreadsheet concepts. With the workbook check it needs engine work first: more than one exercise per attempt, the software context taken from the exercise, and fixtures exported by real Google Sheets. Producing those fixtures needs a Google account, which is the owner's to provide.
 3. A `.docx` check for Word only if learners use the Word lesson.
