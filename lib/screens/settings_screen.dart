@@ -15,6 +15,7 @@ import 'package:learning_pwa/utils/constants.dart';
 import 'package:learning_pwa/utils/pwa_install_utils.dart';
 import 'package:learning_pwa/providers/scratchpad_provider.dart';
 import 'package:learning_pwa/providers/account_deletion_provider.dart';
+import 'package:learning_pwa/providers/outside_assistant_provider.dart';
 import 'package:learning_pwa/widgets/support/support_link_tile.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 
@@ -485,6 +486,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 onChanged: (value) =>
                     ref.read(scratchpadPreferenceProvider.notifier).set(value),
               ),
+
+            // Registered accounts only, while outside assistants can be
+            // connected (MKT-205).
+            if (ref.watch(outsideAssistantsEnabledProvider) == true)
+              if (ref.watch(authProvider) case AuthSuccess(
+                :final user,
+              ) when !user.isAnonymous) ...[
+                const Divider(height: 32),
+                ListTile(
+                  key: const Key('settings-connected-assistants'),
+                  leading: const Icon(Icons.link_outlined),
+                  title: const Text('Connected assistants'),
+                  subtitle: const Text(
+                    'Outside AI assistants that can read a summary of your '
+                    'study',
+                  ),
+                  trailing: const Icon(Icons.arrow_forward_ios),
+                  onTap: () => context.push('/settings/connected-assistants'),
+                ),
+              ],
 
             // Only someone with an account, guests included
             // (account.self_service_deletion).
