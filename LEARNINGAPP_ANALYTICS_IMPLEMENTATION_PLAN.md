@@ -37,7 +37,8 @@ Checked against `main` and the production migration ledger (read-only) on 2026-1
 | ANA-106 | Done | Session start, destination viewed, lesson opened (#331), objective opened from a gap, and since `20261203080000`: searches (result count band only), official catalog links, and load failures. Goal choice, study time and follow-up checks are read from the records the server already keeps. [Dictionary](docs/analytics/ANA_101_PRODUCT_EVENT_DICTIONARY.md) |
 | ANA-107 | Done | [`docs/analytics/ANA_107_DAILY_ROLLUP.md`](docs/analytics/ANA_107_DAILY_ROLLUP.md): UTC daily rollup (`20261201040000`), 8-day late-arrival recompute, quality counters, consented learning outcomes from the canonical projection; refresh on admin read and before purge (no `pg_cron`) |
 | ANA-108 | Done | [`docs/analytics/ANA_108_ADMIN_SURFACES.md`](docs/analytics/ANA_108_ADMIN_SURFACES.md): Overview (#212) plus Usage & discovery, Learning & content, and Operations & data quality (`20261205010000`). Every count rests on five people or is zero; unknown reads "Not measured" with the reason |
-| ANA-201–203, 205 | Open | Companion outcome report (`docs/analytics/COMPANION_OUTCOME_REPORT.md`) covers part of ANA-201's follow-up step |
+| ANA-201 | Done | [`docs/analytics/ANA_201_OFFICIAL_LINK_JOURNEY.md`](docs/analytics/ANA_201_OFFICIAL_LINK_JOURNEY.md): official links shown, opened, and what the person did in LearningApp in the next 7 days, with where the links come from and when they were checked (`20261210010000`). One new event; the notice changed to cover it. Outside study people add themselves stays in the companion outcome report (`docs/analytics/COMPANION_OUTCOME_REPORT.md`) |
+| ANA-202, 203, 205 | Open | |
 | ANA-204 | Done | [`docs/analytics/ANA_204_GAP_REPORT.md`](docs/analytics/ANA_204_GAP_REPORT.md): goals without a curriculum, objectives missing a part, requests, and searches that found nothing, by place (`20261208010000`). No new data and no typed words. The moderators' fill list now uses the coverage matrix's rules |
 | ANA-301–304 | Not started | No payment provider; conditional on monetization |
 | ANA-401–404 | Not started | Volume-triggered |
@@ -476,7 +477,7 @@ All items should be independently testable GitHub issues/PRs. **Do not merge ana
 
 ### Phase 2 — Educational and resource optimization
 
-- [ ] **ANA-201 [P2/M]** Link source/versioned resource impressions→opens→external referrals→optional in-app follow-up.
+- [x] **ANA-201 [P2/M]** Link source/versioned resource impressions→opens→external referrals→optional in-app follow-up.
 - [ ] **ANA-202 [P2/M]** Add learning-effectiveness metrics from validated comparable pre/post, delayed retention, evidence-tier and rubric matching; explicitly exclude engagement-only proxies.
 - [ ] **ANA-203 [P2/M]** Instrument simulations host lifecycle (T0–T3) using existing trust boundaries; prevent client-supplied grading/mastery changes.
 - [x] **ANA-204 [P2/S]** Build search-gap and content-gap reports with safe categorical data instead of unnecessary raw text.

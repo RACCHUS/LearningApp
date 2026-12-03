@@ -244,6 +244,65 @@ void main() {
     },
   );
 
+  test('a shown link is recorded once per app run and choice', () async {
+    final t = make();
+    Future<void> show(String id, [String kind = 'issuer']) =>
+        t.officialLinkShown(catalogId: id, kind: kind);
+    await Future.wait([show('state:a'), show('state:a')]);
+    await show('state:a');
+    await show('state:a', 'preparation');
+    await show('state:b');
+    await settle();
+    expect(sink.sent.map((e) => e.kind).toSet(),
+        {ProductEventKind.externalResourceShown});
+    expect(sink.sent.map((e) => e.dimensions.values.join(' ')),
+        ['state:a issuer', 'state:a preparation', 'state:b issuer']);
+    // Withdrawing deletes what was recorded, so a new opt-in starts again.
+    t.invalidate();
+    await show('state:a');
+    await settle();
+    expect(sink.sent, hasLength(4));
+  });
+
+  test('links shown together ask for the privacy status once', () async {
+    final t = make();
+    await Future.wait([
+      for (final id in ['a', 'b', 'c'])
+        t.officialLinkShown(catalogId: 'state:$id', kind: 'issuer'),
+    ]);
+    await settle();
+    expect(sink.sent, hasLength(3));
+    expect(fetches, 1);
+  });
+
+  test('a link shown before the person opted in can be recorded later',
+      () async {
+    var consented = false;
+    sink = _Sink();
+    Future<ProductAnalyticsPrivacyStatus> privacy() async =>
+        status(consented: consented);
+    final t = ProductTelemetry(
+      enabled: () => true,
+      currentUserId: () => 'u-1',
+      isGuest: () => false,
+      fetchPrivacy: privacy,
+      outbox: (p) => ProductEventOutbox(
+        sender: sink,
+        getPrivacy: p,
+        currentUserId: () => 'u-1',
+        now: () => _now,
+      ),
+      now: () => _now,
+      privacyTtl: Duration.zero,
+      flushDelay: Duration.zero,
+    );
+    await t.officialLinkShown(catalogId: 'state:a', kind: 'issuer');
+    consented = true;
+    await t.officialLinkShown(catalogId: 'state:a', kind: 'issuer');
+    await settle();
+    expect(sink.sent, hasLength(1));
+  });
+
   group('opt-in card', () {
     Future<void> pump(
       WidgetTester tester,
