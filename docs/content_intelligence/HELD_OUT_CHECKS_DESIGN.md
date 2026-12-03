@@ -47,7 +47,12 @@ A second gap: the manifest schema only allows assessment items **inside lessons*
 4. **Ingest:** run the *Controlled curriculum ingestion* workflow with the R5 manifest and `held_out: content/held_out/open_openstax_college_algebra_1e_ch1.yaml`. Only approved items are sent, each with its approval row and a fingerprint of its content. Then publish with `retire_previous`.
 5. **Count:** `get_target_readiness_coverage` counts an item while its approval is in place and its fingerprint still matches the item.
 
-**Name the concept each item tests (2026-12-03).** When an objective has more than one concept, every item needs a `concepts:` list with the slugs it really tests, normally one. The loader links the item only to those. Without the field the item is linked to all of the objective's concepts, and the diagnostic then gives every concept the same score. The verifier refuses a missing list, a slug outside the objective, and a concept with fewer than two items the diagnostic can serve. The two CLEP files predate the rule and are listed in `KNOWN_SHARED_CONCEPTS`.
+**Name the concept each item tests (2026-12-03).** When an objective has more than one concept, every item needs a `concepts:` list with the slugs it really tests, normally one. The loader links the item only to those. Without the field the item is linked to all of the objective's concepts, and the diagnostic then gives every concept the same score. The verifier refuses a missing list and a slug outside the objective. In a course with at most four concepts it also refuses a concept with fewer than two items the diagnostic can serve. In a wider course the eight questions of a sitting cover about eight different concepts, so two items on each would not help one sitting.
+
+The two CLEP courses were brought under the rule on 2026-12-03 (College Algebra 2026-R4, Introductory Psychology 2026-R6). Two limits remain there, neither caused by the links:
+
+- **A first sitting always asks about the same eight concepts.** `_selectRepresentativeItems` takes the first eight concepts by id and the first item of each. Since ANA-202 a signed-in learner who repeats the diagnostic gets new questions ([ANA_202_LEARNING_CHANGE.md](../analytics/ANA_202_LEARNING_CHANGE.md)); a guest gets the same eight again. One sitting asks one question per concept, so it cannot show "strong" evidence, which needs two.
+- **Some concepts have no item the diagnostic could serve.** In College Algebra these are polynomial arithmetic, change of base, function arithmetic, verifying inverses, and end behavior of rational functions. Their held-out checks are typed numbers, or there are none. Every psychology concept has at least two.
 
 ## AI review checklist v1 (R1)
 

@@ -16,6 +16,11 @@
 #
 # Every item carries a `verify` block that tool/verify_held_out_items.py
 # checks with sympy. See docs/content_intelligence/HELD_OUT_CHECKS_DESIGN.md.
+#
+# Each item names the concepts it really tests (`concepts:`), so the diagnostic
+# gives each concept its own score. One concept, unless the item cannot be
+# answered without both. Choices checked blind by an independent AI review
+# (2026-12-03): content/held_out/reviews/clep_check_concepts/.
 target_slug: clep-college-algebra
 source_release_id: college-board-clep-alg-2026
 manifest: content/clep_college_algebra.yaml
@@ -106,6 +111,9 @@ objective_concepts:
 items:
 - id: clepalg-ho-1-1-a
   objective: '1.1'
+  concepts:
+  - alg-exponent-rules
+  - alg-rational-exponents
   citation: 'CLEP College Algebra objective 1.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.2: Exponents and Scientific Notation; Section 1.3: Radicals and Rational Exponents (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Evaluate $16^{3/4} \cdot 2^{-1}$.
@@ -127,6 +135,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-1-b
   objective: '1.1'
+  concepts:
+  - alg-exponent-rules
   citation: 'CLEP College Algebra objective 1.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.2: Exponents and Scientific Notation; Section 1.3: Radicals and Rational Exponents (alignment only; original item)'
   interaction_type: single_choice
   prompt: Simplify $\dfrac{(2x^3)^2 \cdot x^{-4}}{4x}$ for $x \neq 0$.
@@ -158,6 +168,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-1-c
   objective: '1.1'
+  concepts:
+  - alg-rational-exponents
   citation: 'CLEP College Algebra objective 1.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.2: Exponents and Scientific Notation; Section 1.3: Radicals and Rational Exponents (alignment only; original item)'
   interaction_type: single_choice
   prompt: Write $\sqrt{72} + \sqrt{50}$ in simplest radical form.
@@ -189,6 +201,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-1-d
   objective: '1.1'
+  concepts:
+  - alg-scientific-notation
   citation: 'CLEP College Algebra objective 1.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.2: Exponents and Scientific Notation; Section 1.3: Radicals and Rational Exponents (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Compute $(6 \times 10^{5})(4 \times 10^{-2})$ and enter the result as an ordinary number.
@@ -210,6 +224,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-1-e
   objective: '1.1'
+  concepts:
+  - alg-rational-exponents
   citation: 'CLEP College Algebra objective 1.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.2: Exponents and Scientific Notation; Section 1.3: Radicals and Rational Exponents (alignment only; original item)'
   interaction_type: single_choice
   prompt: For $x > 0$, which expression equals $\sqrt[3]{x^{2}}$?
@@ -243,6 +259,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-1-f
   objective: '1.1'
+  concepts:
+  - alg-scientific-notation
   citation: 'CLEP College Algebra objective 1.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.2: Exponents and Scientific Notation; Section 1.3: Radicals and Rational Exponents (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which of these is $0.000\,407$ written in scientific notation?
@@ -277,6 +295,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-2-a
   objective: '1.2'
+  concepts:
+  - alg-special-products
   citation: 'CLEP College Algebra objective 1.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.4: Polynomials; Section 1.5: Factoring Polynomials (alignment only; original item)'
   interaction_type: single_choice
   prompt: Expand $(3x - 2)^2$.
@@ -308,6 +328,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-2-b
   objective: '1.2'
+  concepts:
+  - alg-factoring-techniques
   citation: 'CLEP College Algebra objective 1.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.4: Polynomials; Section 1.5: Factoring Polynomials (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'Factor completely: $2x^3 - 18x$.'
@@ -341,6 +363,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-2-c
   objective: '1.2'
+  concepts:
+  - alg-polynomial-arithmetic
   citation: 'CLEP College Algebra objective 1.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.4: Polynomials; Section 1.5: Factoring Polynomials (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the remainder when $x^3 - 4x^2 + 2x + 5$ is divided by $x - 3$?
@@ -364,6 +388,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-2-d
   objective: '1.2'
+  concepts:
+  - alg-special-products
   citation: 'CLEP College Algebra objective 1.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.4: Polynomials; Section 1.5: Factoring Polynomials (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which polynomial is the product $(x + 5)(x^2 - 5x + 25)$?
@@ -395,6 +421,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-2-e
   objective: '1.2'
+  concepts:
+  - alg-factoring-techniques
   citation: 'CLEP College Algebra objective 1.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.4: Polynomials; Section 1.5: Factoring Polynomials (alignment only; original item)'
   interaction_type: single_choice
   prompt: Factor $6x^2 + x - 12$.
@@ -426,6 +454,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-2-f
   objective: '1.2'
+  concepts:
+  - alg-polynomial-arithmetic
   citation: 'CLEP College Algebra objective 1.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.4: Polynomials; Section 1.5: Factoring Polynomials (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the coefficient of $x^2$ in the product $(2x^2 - x + 3)(x - 4)$?
@@ -448,6 +478,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-3-a
   objective: '1.3'
+  concepts:
+  - alg-rational-operations
   citation: 'CLEP College Algebra objective 1.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.6: Rational Expressions; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: single_choice
   prompt: Simplify $\dfrac{x^2 - 9}{x^2 + x - 6}$ for the values of $x$ where it is defined.
@@ -479,6 +511,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-3-b
   objective: '1.3'
+  concepts:
+  - alg-domain-restrictions
   citation: 'CLEP College Algebra objective 1.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.6: Rational Expressions; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: The expression $\dfrac{x + 1}{x^2 - 7x + 10}$ is undefined for two values of $x$. Enter the larger one.
@@ -500,6 +534,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-3-c
   objective: '1.3'
+  concepts:
+  - alg-rational-operations
   citation: 'CLEP College Algebra objective 1.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.6: Rational Expressions; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: single_choice
   prompt: Write $\dfrac{3}{x} - \dfrac{2}{x + 1}$ as a single fraction.
@@ -531,6 +567,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-3-d
   objective: '1.3'
+  concepts:
+  - alg-complex-fractions
   citation: 'CLEP College Algebra objective 1.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.6: Rational Expressions; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: single_choice
   prompt: Simplify the complex fraction $\dfrac{1 + \frac{2}{x}}{1 - \frac{4}{x^2}}$.
@@ -562,6 +600,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-3-e
   objective: '1.3'
+  concepts:
+  - alg-domain-restrictions
   citation: 'CLEP College Algebra objective 1.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.6: Rational Expressions; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which values must be excluded from the domain of $r(x) = \dfrac{x + 5}{x^2 - 25}$?
@@ -593,6 +633,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-3-f
   objective: '1.3'
+  concepts:
+  - alg-rational-operations
   citation: 'CLEP College Algebra objective 1.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.6: Rational Expressions; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Simplify $\dfrac{x^2 - 4}{3x} \div \dfrac{x - 2}{6x^2}$. The result can be written as $a\,x(x + 2)$. What is $a$?
@@ -614,6 +656,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-4-a
   objective: '1.4'
+  concepts:
+  - alg-absolute-value-definition
   citation: 'CLEP College Algebra objective 1.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials; Section 2.6: Other Types of Equations; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Evaluate $|3 - 8| - |{-4}| \cdot |2 - 5|$.
@@ -635,6 +679,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-4-b
   objective: '1.4'
+  concepts:
+  - alg-distance-real-line
   citation: 'CLEP College Algebra objective 1.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials; Section 2.6: Other Types of Equations; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the distance on the number line between $-7.5$ and $2.5$?
@@ -656,6 +702,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-4-c
   objective: '1.4'
+  concepts:
+  - alg-absolute-value-definition
   citation: 'CLEP College Algebra objective 1.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials; Section 2.6: Other Types of Equations; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: single_choice
   prompt: If $x < 3$, which expression is equal to $|x - 3|$?
@@ -689,6 +737,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-4-d
   objective: '1.4'
+  concepts:
+  - alg-absolute-value-properties
   citation: 'CLEP College Algebra objective 1.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials; Section 2.6: Other Types of Equations; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which statement is true for all real numbers $a$ and $b$?
@@ -719,6 +769,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-4-e
   objective: '1.4'
+  concepts:
+  - alg-distance-real-line
   citation: 'CLEP College Algebra objective 1.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials; Section 2.6: Other Types of Equations; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which inequality describes all numbers $x$ whose distance from 4 is at most 3?
@@ -752,6 +804,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-4-f
   objective: '1.4'
+  concepts:
+  - alg-absolute-value-definition
   citation: 'CLEP College Algebra objective 1.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials; Section 2.6: Other Types of Equations; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Evaluate $\dfrac{|x| - x}{2}$ when $x = -6$.
@@ -775,6 +829,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-5-a
   objective: '1.5'
+  concepts:
+  - alg-log-definition
   citation: 'CLEP College Algebra objective 1.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.3: Logarithmic Functions; Section 6.5: Logarithmic Properties (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Evaluate $\log_2 32 - \log_3 \frac{1}{9}$.
@@ -796,6 +852,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-5-b
   objective: '1.5'
+  concepts:
+  - alg-log-properties
   citation: 'CLEP College Algebra objective 1.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.3: Logarithmic Functions; Section 6.5: Logarithmic Properties (alignment only; original item)'
   interaction_type: single_choice
   prompt: For $x, y > 0$, which expression equals $\log_b \left(\dfrac{x^3}{y}\right)$?
@@ -831,6 +889,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-5-c
   objective: '1.5'
+  concepts:
+  - alg-log-definition
   citation: 'CLEP College Algebra objective 1.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.3: Logarithmic Functions; Section 6.5: Logarithmic Properties (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Evaluate $\log_4 8$.
@@ -852,6 +912,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-5-d
   objective: '1.5'
+  concepts:
+  - alg-log-definition
   citation: 'CLEP College Algebra objective 1.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.3: Logarithmic Functions; Section 6.5: Logarithmic Properties (alignment only; original item)'
   interaction_type: single_choice
   prompt: If $\log_5 x = 3$, what is $x$?
@@ -883,6 +945,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-5-e
   objective: '1.5'
+  concepts:
+  - alg-log-properties
   citation: 'CLEP College Algebra objective 1.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.3: Logarithmic Functions; Section 6.5: Logarithmic Properties (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Given $\log_b 2 = 0.356$ and $\log_b 3 = 0.565$, find $\log_b 18$.
@@ -904,6 +968,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-1-5-f
   objective: '1.5'
+  concepts:
+  - alg-log-definition
   citation: 'CLEP College Algebra objective 1.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.3: Logarithmic Functions; Section 6.5: Logarithmic Properties (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which equation is equivalent to $\ln y = 2x$?
@@ -937,6 +1003,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-1-a
   objective: '2.1'
+  concepts:
+  - alg-linear-equations
   citation: 'CLEP College Algebra objective 2.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.3: Models and Applications; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: 'Solve for $x$: $\dfrac{x}{3} - \dfrac{x - 4}{5} = 2$.'
@@ -958,6 +1026,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-1-b
   objective: '2.1'
+  concepts:
+  - alg-linear-models
   citation: 'CLEP College Algebra objective 2.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.3: Models and Applications; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: A plumber charges a 45-dollar call-out fee plus 30 dollars per hour. A bill came to 180 dollars. How many hours did the job take?
@@ -979,6 +1049,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-1-c
   objective: '2.1'
+  concepts:
+  - alg-linear-inequalities
   citation: 'CLEP College Algebra objective 2.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.3: Models and Applications; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which inequality is equivalent to $5 - 2x > 11$?
@@ -1010,6 +1082,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-1-d
   objective: '2.1'
+  concepts:
+  - alg-linear-models
   citation: 'CLEP College Algebra objective 2.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.3: Models and Applications; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: single_choice
   prompt: A line passes through $(-2, 7)$ and $(4, -5)$. Which is its equation?
@@ -1045,6 +1119,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-1-e
   objective: '2.1'
+  concepts:
+  - alg-linear-inequalities
   citation: 'CLEP College Algebra objective 2.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.3: Models and Applications; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: single_choice
   prompt: Solve the compound inequality $-3 \le 2x + 1 < 7$.
@@ -1078,6 +1154,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-1-f
   objective: '2.1'
+  concepts:
+  - alg-linear-models
   citation: 'CLEP College Algebra objective 2.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.3: Models and Applications; Section 2.7: Linear Inequalities and Absolute Value Inequalities (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: A phone plan costs $C = 0.05m + 12$ dollars a month, where $m$ is the number of minutes used. One month's bill was 19.50 dollars. How many minutes were used?
@@ -1099,6 +1177,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-2-a
   objective: '2.2'
+  concepts:
+  - alg-quadratic-methods
   citation: 'CLEP College Algebra objective 2.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.5: Quadratic Equations; Section 5.1: Quadratic Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Solve $x^2 - 6x - 7 = 0$.
@@ -1130,6 +1210,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-2-b
   objective: '2.2'
+  concepts:
+  - alg-discriminant-nature
   citation: 'CLEP College Algebra objective 2.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.5: Quadratic Equations; Section 5.1: Quadratic Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the discriminant of $3x^2 - 4x + 5 = 0$?
@@ -1151,6 +1233,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-2-c
   objective: '2.2'
+  concepts:
+  - alg-discriminant-nature
   citation: 'CLEP College Algebra objective 2.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.5: Quadratic Equations; Section 5.1: Quadratic Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: How many real solutions does $4x^2 - 12x + 9 = 0$ have?
@@ -1182,6 +1266,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-2-d
   objective: '2.2'
+  concepts:
+  - alg-quadratic-projectile-model
   citation: 'CLEP College Algebra objective 2.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.5: Quadratic Equations; Section 5.1: Quadratic Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: A ball's height after $t$ seconds is $h(t) = -16t^2 + 64t + 80$ feet. After how many seconds does it hit the ground?
@@ -1203,6 +1289,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-2-e
   objective: '2.2'
+  concepts:
+  - alg-quadratic-methods
   citation: 'CLEP College Algebra objective 2.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.5: Quadratic Equations; Section 5.1: Quadratic Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Completing the square, $x^2 + 10x + 7 = (x + h)^2 + k$. What is $k$?
@@ -1224,6 +1312,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-2-f
   objective: '2.2'
+  concepts:
+  - alg-quadratic-methods
   citation: 'CLEP College Algebra objective 2.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.5: Quadratic Equations; Section 5.1: Quadratic Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: What are the solutions of $2x^2 + 3x - 4 = 0$?
@@ -1255,6 +1345,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-3-a
   objective: '2.3'
+  concepts:
+  - alg-radical-equations
   citation: 'CLEP College Algebra objective 2.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.6: Other Types of Equations (alignment only; original item)'
   interaction_type: single_choice
   prompt: Solve $\sqrt{x + 7} = x + 1$.
@@ -1286,6 +1378,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-3-b
   objective: '2.3'
+  concepts:
+  - alg-rational-equations
   citation: 'CLEP College Algebra objective 2.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.6: Other Types of Equations (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Solve $\dfrac{4}{x - 1} = \dfrac{6}{x + 2}$.
@@ -1307,6 +1401,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-3-c
   objective: '2.3'
+  concepts:
+  - alg-abs-equations
   citation: 'CLEP College Algebra objective 2.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.6: Other Types of Equations (alignment only; original item)'
   interaction_type: single_choice
   prompt: Solve $|3x + 2| = 11$.
@@ -1338,6 +1434,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-3-d
   objective: '2.3'
+  concepts:
+  - alg-rational-equations
   citation: 'CLEP College Algebra objective 2.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.6: Other Types of Equations (alignment only; original item)'
   interaction_type: single_choice
   prompt: Solve $\dfrac{x}{x - 3} + 1 = \dfrac{3}{x - 3}$.
@@ -1369,6 +1467,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-3-e
   objective: '2.3'
+  concepts:
+  - alg-radical-equations
   citation: 'CLEP College Algebra objective 2.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.6: Other Types of Equations (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Solve $\sqrt{2x - 1} + 3 = 8$.
@@ -1390,6 +1490,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-3-f
   objective: '2.3'
+  concepts:
+  - alg-abs-equations
   citation: 'CLEP College Algebra objective 2.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.2: Linear Equations in One Variable; Section 2.6: Other Types of Equations (alignment only; original item)'
   interaction_type: single_choice
   prompt: Solve $|x - 5| = 2x - 1$.
@@ -1421,6 +1523,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-4-a
   objective: '2.4'
+  concepts:
+  - alg-linear-systems
   citation: 'CLEP College Algebra objective 2.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 7.1: Systems of Linear Equations: Two Variables; Section 7.3: Systems of Nonlinear Equations and Inequalities: Two Variables (alignment only; original item)'
   interaction_type: single_choice
   prompt: Solve the system $2x + 3y = 12$ and $x - y = 1$.
@@ -1454,6 +1558,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-4-b
   objective: '2.4'
+  concepts:
+  - alg-linear-systems
   citation: 'CLEP College Algebra objective 2.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 7.1: Systems of Linear Equations: Two Variables; Section 7.3: Systems of Nonlinear Equations and Inequalities: Two Variables (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Adult tickets cost 8 dollars and child tickets cost 5 dollars. A group bought 20 tickets for 133 dollars. How many adult tickets did they buy?
@@ -1478,6 +1584,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-4-c
   objective: '2.4'
+  concepts:
+  - alg-system-classification
   citation: 'CLEP College Algebra objective 2.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 7.1: Systems of Linear Equations: Two Variables; Section 7.3: Systems of Nonlinear Equations and Inequalities: Two Variables (alignment only; original item)'
   interaction_type: single_choice
   prompt: How many solutions does the system $y = 3x - 2$ and $6x - 2y = 4$ have?
@@ -1511,6 +1619,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-4-d
   objective: '2.4'
+  concepts:
+  - alg-nonlinear-systems
   citation: 'CLEP College Algebra objective 2.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 7.1: Systems of Linear Equations: Two Variables; Section 7.3: Systems of Nonlinear Equations and Inequalities: Two Variables (alignment only; original item)'
   interaction_type: single_choice
   prompt: At which points do the graphs of $y = x^2 - 3$ and $y = 2x$ intersect?
@@ -1544,6 +1654,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-4-e
   objective: '2.4'
+  concepts:
+  - alg-linear-systems
   citation: 'CLEP College Algebra objective 2.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 7.1: Systems of Linear Equations: Two Variables; Section 7.3: Systems of Nonlinear Equations and Inequalities: Two Variables (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: 'Solve by elimination: $3x + 2y = 7$ and $5x - 2y = 17$. What is $y$?'
@@ -1568,6 +1680,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-4-f
   objective: '2.4'
+  concepts:
+  - alg-system-classification
   citation: 'CLEP College Algebra objective 2.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 7.1: Systems of Linear Equations: Two Variables; Section 7.3: Systems of Nonlinear Equations and Inequalities: Two Variables (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'The system $x + 2y = 5$ and $2x + 4y = 7$ is:'
@@ -1601,6 +1715,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-5-a
   objective: '2.5'
+  concepts:
+  - alg-exponential-equations
   citation: 'CLEP College Algebra objective 2.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.6: Exponential and Logarithmic Equations; Section 6.7: Exponential and Logarithmic Models (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Solve $3^{2x - 1} = 243$.
@@ -1622,6 +1738,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-5-b
   objective: '2.5'
+  concepts:
+  - alg-logarithmic-equations
   citation: 'CLEP College Algebra objective 2.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.6: Exponential and Logarithmic Equations; Section 6.7: Exponential and Logarithmic Models (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Solve $\log_2 (x + 3) = 5$.
@@ -1643,6 +1761,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-5-c
   objective: '2.5'
+  concepts:
+  - alg-logarithmic-equations
   citation: 'CLEP College Algebra objective 2.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.6: Exponential and Logarithmic Equations; Section 6.7: Exponential and Logarithmic Models (alignment only; original item)'
   interaction_type: single_choice
   prompt: Solve $\log x + \log(x + 9) = 1$, where $\log$ is the common (base 10) logarithm.
@@ -1677,6 +1797,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-5-d
   objective: '2.5'
+  concepts:
+  - alg-growth-decay-models
   citation: 'CLEP College Algebra objective 2.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.6: Exponential and Logarithmic Equations; Section 6.7: Exponential and Logarithmic Models (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: A culture of 2,000 bacteria doubles every 3 hours. How many bacteria are there after 12 hours?
@@ -1698,6 +1820,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-5-e
   objective: '2.5'
+  concepts:
+  - alg-growth-decay-models
   citation: 'CLEP College Algebra objective 2.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.6: Exponential and Logarithmic Equations; Section 6.7: Exponential and Logarithmic Models (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: A 400 mg dose of a medicine halves every 6 hours, so $A(t) = 400\left(\frac{1}{2}\right)^{t/6}$. After how many hours are 25 mg left?
@@ -1719,6 +1843,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-2-5-f
   objective: '2.5'
+  concepts:
+  - alg-exponential-equations
   citation: 'CLEP College Algebra objective 2.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 6.6: Exponential and Logarithmic Equations; Section 6.7: Exponential and Logarithmic Models (alignment only; original item)'
   interaction_type: single_choice
   prompt: Solve $e^{2x} = 7$.
@@ -1750,6 +1876,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-1-a
   objective: '3.1'
+  concepts:
+  - alg-function-definition
   citation: 'CLEP College Algebra objective 3.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.1: Functions and Function Notation; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: If $p(x) = 3x^2 - x + 4$, find $p(-2)$.
@@ -1773,6 +1901,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-1-b
   objective: '3.1'
+  concepts:
+  - alg-domain-algebraic
   citation: 'CLEP College Algebra objective 3.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.1: Functions and Function Notation; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: single_choice
   prompt: What is the domain of $g(x) = \sqrt{6 - 2x}$?
@@ -1804,6 +1934,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-1-c
   objective: '3.1'
+  concepts:
+  - alg-range-intervals
   citation: 'CLEP College Algebra objective 3.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.1: Functions and Function Notation; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: single_choice
   prompt: What is the range of $h(x) = (x - 1)^2 + 4$?
@@ -1835,6 +1967,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-1-d
   objective: '3.1'
+  concepts:
+  - alg-function-definition
   citation: 'CLEP College Algebra objective 3.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.1: Functions and Function Notation; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which relation is NOT a function of $x$?
@@ -1885,6 +2019,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-1-e
   objective: '3.1'
+  concepts:
+  - alg-domain-algebraic
   citation: 'CLEP College Algebra objective 3.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.1: Functions and Function Notation; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: single_choice
   prompt: What is the domain of $k(x) = \dfrac{1}{\sqrt{x + 5}}$?
@@ -1916,6 +2052,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-1-f
   objective: '3.1'
+  concepts:
+  - alg-function-definition
   citation: 'CLEP College Algebra objective 3.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.1: Functions and Function Notation; Section 3.2: Domain and Range (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: For $f(x) = \dfrac{x + 3}{x - 2}$, find the value of $x$ for which $f(x) = 2$.
@@ -1937,6 +2075,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-2-a
   objective: '3.2'
+  concepts:
+  - alg-function-composition
   citation: 'CLEP College Algebra objective 3.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.4: Composition of Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Let $f(x) = 3x - 1$ and $g(x) = x^2 + 2$. Find $f(g(2))$.
@@ -1960,6 +2100,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-2-b
   objective: '3.2'
+  concepts:
+  - alg-function-composition
   citation: 'CLEP College Algebra objective 3.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.4: Composition of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Let $f(x) = 2x + 5$ and $g(x) = x^2 - 1$. Which expression is $g(f(x))$?
@@ -1991,6 +2133,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-2-c
   objective: '3.2'
+  concepts:
+  - alg-function-arithmetic
   citation: 'CLEP College Algebra objective 3.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.4: Composition of Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: If $f(x) = x^2 - 4$ and $g(x) = x + 2$, evaluate $\left(\dfrac{f}{g}\right)(5)$.
@@ -2014,6 +2158,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-2-d
   objective: '3.2'
+  concepts:
+  - alg-composition-domain
   citation: 'CLEP College Algebra objective 3.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.4: Composition of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Let $p(x) = \sqrt{x}$ and $q(x) = x - 4$. What is the domain of the composite function $p(q(x))$?
@@ -2045,6 +2191,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-2-e
   objective: '3.2'
+  concepts:
+  - alg-function-arithmetic
   citation: 'CLEP College Algebra objective 3.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.4: Composition of Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: If $f(x) = 4x + 1$ and $g(x) = 2x - 3$, find $(f - g)(3)$.
@@ -2068,6 +2216,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-2-f
   objective: '3.2'
+  concepts:
+  - alg-function-composition
   citation: 'CLEP College Algebra objective 3.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.4: Composition of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which pair of functions satisfies $f(g(x)) = \sqrt{x^2 + 1}$?
@@ -2103,6 +2253,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-3-a
   objective: '3.3'
+  concepts:
+  - alg-function-intercepts
   citation: 'CLEP College Algebra objective 3.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.1: The Rectangular Coordinate Systems and Graphs; Section 3.3: Rates of Change and Behavior of Graphs; Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the $y$-intercept of the graph of $f(x) = (x - 3)(x + 4) + 5$?
@@ -2126,6 +2278,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-3-b
   objective: '3.3'
+  concepts:
+  - alg-function-symmetry
   citation: 'CLEP College Algebra objective 3.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.1: The Rectangular Coordinate Systems and Graphs; Section 3.3: Rates of Change and Behavior of Graphs; Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Is $f(x) = x^3 - 4x$ even, odd, or neither?
@@ -2157,6 +2311,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-3-c
   objective: '3.3'
+  concepts:
+  - alg-function-symmetry
   citation: 'CLEP College Algebra objective 3.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.1: The Rectangular Coordinate Systems and Graphs; Section 3.3: Rates of Change and Behavior of Graphs; Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which function's graph is symmetric about the $y$-axis?
@@ -2188,6 +2344,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-3-d
   objective: '3.3'
+  concepts:
+  - alg-function-intercepts
   citation: 'CLEP College Algebra objective 3.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.1: The Rectangular Coordinate Systems and Graphs; Section 3.3: Rates of Change and Behavior of Graphs; Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: What are the $x$-intercepts of $f(x) = x^3 - 9x$?
@@ -2219,6 +2377,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-3-e
   objective: '3.3'
+  concepts:
+  - alg-extrema-intervals
   citation: 'CLEP College Algebra objective 3.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.1: The Rectangular Coordinate Systems and Graphs; Section 3.3: Rates of Change and Behavior of Graphs; Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: The function $f(x) = -2x^2 + 12x - 5$ has a maximum value. What is it?
@@ -2240,6 +2400,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-3-f
   objective: '3.3'
+  concepts:
+  - alg-extrema-intervals
   citation: 'CLEP College Algebra objective 3.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.1: The Rectangular Coordinate Systems and Graphs; Section 3.3: Rates of Change and Behavior of Graphs; Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: On which interval is $f(x) = (x + 2)^2 - 1$ decreasing?
@@ -2271,6 +2433,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-4-a
   objective: '3.4'
+  concepts:
+  - alg-shifts
   citation: 'CLEP College Algebra objective 3.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: The graph of $y = \sqrt{x}$ is shifted 3 units left and 2 units down. Which equation describes the new graph?
@@ -2304,6 +2468,9 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-4-b
   objective: '3.4'
+  concepts:
+  - alg-shifts
+  - alg-reflections
   citation: 'CLEP College Algebra objective 3.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: 'Compared with the graph of $y = x^2$, the graph of $y = -3(x - 1)^2$ is:'
@@ -2335,6 +2502,9 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-4-c
   objective: '3.4'
+  concepts:
+  - alg-shifts
+  - alg-stretches-compressions
   citation: 'CLEP College Algebra objective 3.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: The point $(4, 6)$ lies on the graph of $y = f(x)$. What is the $y$-value of the graph of $y = 2f(x - 3) + 1$ at $x = 7$?
@@ -2358,6 +2528,9 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-4-d
   objective: '3.4'
+  concepts:
+  - alg-shifts
+  - alg-reflections
   citation: 'CLEP College Algebra objective 3.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: The graph of $y = |x|$ is reflected across the $y$-axis and then shifted up 4 units. Which equation describes the result?
@@ -2389,6 +2562,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-4-e
   objective: '3.4'
+  concepts:
+  - alg-stretches-compressions
   citation: 'CLEP College Algebra objective 3.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Every $x$-coordinate on the graph of $y = g(x)$ is halved, and the $y$-coordinates stay the same. Which equation describes the new graph?
@@ -2420,6 +2595,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-4-f
   objective: '3.4'
+  concepts:
+  - alg-shifts
   citation: 'CLEP College Algebra objective 3.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.5: Transformation of Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: The graph of $y = x^2$ is stretched vertically by 2, shifted right 5 and shifted down 8, giving $y = 2(x - 5)^2 - 8$. What is the minimum value of the new function?
@@ -2441,6 +2618,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-5-a
   objective: '3.5'
+  concepts:
+  - alg-inverse-algebraic
   citation: 'CLEP College Algebra objective 3.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.7: Inverse Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which function is the inverse of $h(x) = \dfrac{3x - 2}{x + 4}$?
@@ -2472,6 +2651,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-5-b
   objective: '3.5'
+  concepts:
+  - alg-inverse-algebraic
   citation: 'CLEP College Algebra objective 3.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.7: Inverse Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: If $f(x) = 5x - 7$, what is $f^{-1}(8)$?
@@ -2493,6 +2674,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-5-c
   objective: '3.5'
+  concepts:
+  - alg-one-to-one-functions
   citation: 'CLEP College Algebra objective 3.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.7: Inverse Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which function is one-to-one on all real numbers?
@@ -2524,6 +2707,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-5-d
   objective: '3.5'
+  concepts:
+  - alg-inverse-algebraic
   citation: 'CLEP College Algebra objective 3.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.7: Inverse Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: The point $(2, -5)$ is on the graph of a one-to-one function $f$. Which point must be on the graph of $f^{-1}$?
@@ -2555,6 +2740,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-5-e
   objective: '3.5'
+  concepts:
+  - alg-inverse-algebraic
   citation: 'CLEP College Algebra objective 3.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.7: Inverse Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: For $f(x) = \sqrt[3]{x - 1}$, find $f^{-1}(2)$.
@@ -2576,6 +2763,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-5-f
   objective: '3.5'
+  concepts:
+  - alg-inverse-algebraic
   citation: 'CLEP College Algebra objective 3.5 (College Board outline, reference only); OpenStax College Algebra 1e, Section 3.7: Inverse Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which function is the inverse of $f(x) = e^{x} + 2$?
@@ -2607,6 +2796,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-6-a
   objective: '3.6'
+  concepts:
+  - alg-horizontal-asymptotes
   citation: 'CLEP College Algebra objective 3.6 (College Board outline, reference only); OpenStax College Algebra 1e, Section 5.6: Rational Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: The graph of $f(x) = \dfrac{6x^2 - 1}{3x^2 + 4x}$ has a horizontal asymptote $y = c$. What is $c$?
@@ -2628,6 +2819,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-6-b
   objective: '3.6'
+  concepts:
+  - alg-vertical-asymptotes
   citation: 'CLEP College Algebra objective 3.6 (College Board outline, reference only); OpenStax College Algebra 1e, Section 5.6: Rational Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: What are the vertical asymptotes of $g(x) = \dfrac{x + 1}{x^2 - x - 6}$?
@@ -2659,6 +2852,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-6-c
   objective: '3.6'
+  concepts:
+  - alg-vertical-asymptotes
   citation: 'CLEP College Algebra objective 3.6 (College Board outline, reference only); OpenStax College Algebra 1e, Section 5.6: Rational Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: The graph of $h(x) = \dfrac{x^2 - 4}{x - 2}$ has a hole at $x = 2$. What is the $y$-coordinate of the hole?
@@ -2680,6 +2875,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-6-d
   objective: '3.6'
+  concepts:
+  - alg-horizontal-asymptotes
   citation: 'CLEP College Algebra objective 3.6 (College Board outline, reference only); OpenStax College Algebra 1e, Section 5.6: Rational Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: What is the slant (oblique) asymptote of $f(x) = \dfrac{x^2 + 3x + 1}{x + 1}$?
@@ -2711,6 +2908,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-6-e
   objective: '3.6'
+  concepts:
+  - alg-vertical-asymptotes
   citation: 'CLEP College Algebra objective 3.6 (College Board outline, reference only); OpenStax College Algebra 1e, Section 5.6: Rational Functions (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the $x$-coordinate of the $x$-intercept of $r(x) = \dfrac{2x - 8}{x + 3}$?
@@ -2732,6 +2931,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-3-6-f
   objective: '3.6'
+  concepts:
+  - alg-horizontal-asymptotes
   citation: 'CLEP College Algebra objective 3.6 (College Board outline, reference only); OpenStax College Algebra 1e, Section 5.6: Rational Functions (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which function has the horizontal asymptote $y = 0$?
@@ -2762,6 +2963,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-1-a
   objective: '4.1'
+  concepts:
+  - alg-field-properties
   citation: 'CLEP College Algebra objective 4.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials (divisibility and primes are original LearningApp content) (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which property justifies $(3 + x) + 7 = 3 + (x + 7)$?
@@ -2788,6 +2991,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-1-b
   objective: '4.1'
+  concepts:
+  - alg-divisibility-primes
   citation: 'CLEP College Algebra objective 4.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials (divisibility and primes are original LearningApp content) (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the greatest common factor of 84 and 120?
@@ -2809,6 +3014,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-1-c
   objective: '4.1'
+  concepts:
+  - alg-divisibility-primes
   citation: 'CLEP College Algebra objective 4.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials (divisibility and primes are original LearningApp content) (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which number is prime?
@@ -2839,6 +3046,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-1-d
   objective: '4.1'
+  concepts:
+  - alg-real-number-subsets
   citation: 'CLEP College Algebra objective 4.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials (divisibility and primes are original LearningApp content) (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which set contains only rational numbers?
@@ -2877,6 +3086,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-1-e
   objective: '4.1'
+  concepts:
+  - alg-divisibility-primes
   citation: 'CLEP College Algebra objective 4.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials (divisibility and primes are original LearningApp content) (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the least common multiple of 18 and 30?
@@ -2898,6 +3109,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-1-f
   objective: '4.1'
+  concepts:
+  - alg-divisibility-primes
   citation: 'CLEP College Algebra objective 4.1 (College Board outline, reference only); OpenStax College Algebra 1e, Section 1.1: Real Numbers: Algebra Essentials (divisibility and primes are original LearningApp content) (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the remainder when $2^{10}$ is divided by 7?
@@ -2919,6 +3132,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-2-a
   objective: '4.2'
+  concepts:
+  - alg-complex-arithmetic
   citation: 'CLEP College Algebra objective 4.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.4: Complex Numbers (alignment only; original item)'
   interaction_type: single_choice
   prompt: Simplify $(3 + 2i)(4 - i)$.
@@ -2950,6 +3165,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-2-b
   objective: '4.2'
+  concepts:
+  - alg-imaginary-unit
   citation: 'CLEP College Algebra objective 4.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.4: Complex Numbers (alignment only; original item)'
   interaction_type: single_choice
   prompt: Simplify $i^{47}$.
@@ -2981,6 +3198,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-2-c
   objective: '4.2'
+  concepts:
+  - alg-complex-conjugates
   citation: 'CLEP College Algebra objective 4.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.4: Complex Numbers (alignment only; original item)'
   interaction_type: single_choice
   prompt: Write $\dfrac{5}{2 - i}$ in the form $a + bi$.
@@ -3012,6 +3231,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-2-d
   objective: '4.2'
+  concepts:
+  - alg-complex-conjugates
   citation: 'CLEP College Algebra objective 4.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.4: Complex Numbers (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the product of $3 - 4i$ and its complex conjugate?
@@ -3033,6 +3254,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-2-e
   objective: '4.2'
+  concepts:
+  - alg-imaginary-unit
   citation: 'CLEP College Algebra objective 4.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.4: Complex Numbers (alignment only; original item)'
   interaction_type: single_choice
   prompt: Solve $x^2 + 4x + 13 = 0$.
@@ -3064,6 +3287,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-2-f
   objective: '4.2'
+  concepts:
+  - alg-complex-conjugates
   citation: 'CLEP College Algebra objective 4.2 (College Board outline, reference only); OpenStax College Algebra 1e, Section 2.4: Complex Numbers (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the modulus $|z|$ of $z = 6 - 8i$, its distance from 0 in the complex plane?
@@ -3085,6 +3310,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-3-a
   objective: '4.3'
+  concepts:
+  - alg-arithmetic-sequences
   citation: 'CLEP College Algebra objective 4.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.1: Sequences and Their Notations; Section 9.2: Arithmetic Sequences; Section 9.3: Geometric Sequences; Section 9.4: Series and Their Notations (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: An arithmetic sequence has $a_1 = 15$ and common difference $d = -2$. What is $a_{25}$?
@@ -3106,6 +3333,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-3-b
   objective: '4.3'
+  concepts:
+  - alg-arithmetic-sequences
   citation: 'CLEP College Algebra objective 4.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.1: Sequences and Their Notations; Section 9.2: Arithmetic Sequences; Section 9.3: Geometric Sequences; Section 9.4: Series and Their Notations (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Find the sum of the first 25 terms of the arithmetic sequence $4, 9, 14, 19, \ldots$
@@ -3127,6 +3356,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-3-c
   objective: '4.3'
+  concepts:
+  - alg-geometric-sequences
   citation: 'CLEP College Algebra objective 4.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.1: Sequences and Their Notations; Section 9.2: Arithmetic Sequences; Section 9.3: Geometric Sequences; Section 9.4: Series and Their Notations (alignment only; original item)'
   interaction_type: single_choice
   prompt: What is the 6th term of the geometric sequence $2, -6, 18, \ldots$?
@@ -3158,6 +3389,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-3-d
   objective: '4.3'
+  concepts:
+  - alg-infinite-geometric-series
   citation: 'CLEP College Algebra objective 4.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.1: Sequences and Their Notations; Section 9.2: Arithmetic Sequences; Section 9.3: Geometric Sequences; Section 9.4: Series and Their Notations (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Find the sum of the infinite geometric series $18 + 6 + 2 + \cdots$
@@ -3179,6 +3412,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-3-e
   objective: '4.3'
+  concepts:
+  - alg-geometric-sequences
   citation: 'CLEP College Algebra objective 4.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.1: Sequences and Their Notations; Section 9.2: Arithmetic Sequences; Section 9.3: Geometric Sequences; Section 9.4: Series and Their Notations (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which sequence is geometric?
@@ -3221,6 +3456,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-3-f
   objective: '4.3'
+  concepts:
+  - alg-arithmetic-sequences
   citation: 'CLEP College Algebra objective 4.3 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.1: Sequences and Their Notations; Section 9.2: Arithmetic Sequences; Section 9.3: Geometric Sequences; Section 9.4: Series and Their Notations (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: Evaluate $\displaystyle\sum_{k=1}^{5} (2k + 1)$.
@@ -3242,6 +3479,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-4-a
   objective: '4.4'
+  concepts:
+  - alg-factorials-permutations
   citation: 'CLEP College Algebra objective 4.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.5: Counting Principles; Section 9.6: Binomial Theorem (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: A club of 9 members chooses a president, a vice president and a secretary, with no one holding two offices. In how many ways can this be done?
@@ -3263,6 +3502,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-4-b
   objective: '4.4'
+  concepts:
+  - alg-combinations
   citation: 'CLEP College Algebra objective 4.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.5: Counting Principles; Section 9.6: Binomial Theorem (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: How many different 3-person committees can be chosen from 10 people?
@@ -3284,6 +3525,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-4-c
   objective: '4.4'
+  concepts:
+  - alg-combinations
   citation: 'CLEP College Algebra objective 4.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.5: Counting Principles; Section 9.6: Binomial Theorem (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which expression equals $\dfrac{8!}{6!\,2!}$?
@@ -3315,6 +3558,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-4-d
   objective: '4.4'
+  concepts:
+  - alg-binomial-theorem
   citation: 'CLEP College Algebra objective 4.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.5: Counting Principles; Section 9.6: Binomial Theorem (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: What is the coefficient of $x^3$ in the expansion of $(x + 2)^5$?
@@ -3337,6 +3582,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-4-e
   objective: '4.4'
+  concepts:
+  - alg-factorials-permutations
   citation: 'CLEP College Algebra objective 4.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.5: Counting Principles; Section 9.6: Binomial Theorem (alignment only; original item)'
   interaction_type: single_choice
   prompt: How many distinct arrangements are there of the letters in the word LEVEL?
@@ -3368,6 +3615,8 @@ items:
     rights_review_status: approved
 - id: clepalg-ho-4-4-f
   objective: '4.4'
+  concepts:
+  - alg-factorials-permutations
   citation: 'CLEP College Algebra objective 4.4 (College Board outline, reference only); OpenStax College Algebra 1e, Section 9.5: Counting Principles; Section 9.6: Binomial Theorem (alignment only; original item)'
   interaction_type: numeric_entry
   prompt: A 4-digit PIN uses the digits 0 to 9 and no digit may repeat. How many PINs are possible?

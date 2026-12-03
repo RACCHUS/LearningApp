@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "cleppsy-ho-1-1-c",
+  "concepts": [
+   "psyc-structuralism"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 1.1 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-1-1-a",
+  "concepts": [
+   "psyc-structuralism"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-1-1-b",
+  "concepts": [
+   "psyc-functionalism"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-1-1-f",
+  "concepts": [
+   "psyc-structuralism"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-1-1-e",
+  "concepts": [
+   "psyc-contemporary-perspectives"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-1-1-d",
+  "concepts": [
+   "psyc-contemporary-perspectives"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-1-2-c",
+  "concepts": [
+   "psyc-correlational-research"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-1-2-d",
+  "concepts": [
+   "psyc-experimental-methodology"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 1.2 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-1-2-a",
+  "concepts": [
+   "psyc-experimental-methodology"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 1.2 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-1-2-b",
+  "concepts": [
+   "psyc-experimental-methodology"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-1-2-e",
+  "concepts": [
+   "psyc-experimental-methodology"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 1.2 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-1-2-f",
+  "concepts": [
+   "psyc-correlational-research"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 1.2 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-2-1-d",
+  "concepts": [
+   "psyc-neurotransmitters"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-1-f",
+  "concepts": [
+   "psyc-neuron-structure"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-1-c",
+  "concepts": [
+   "psyc-neurotransmitters"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-1-e",
+  "concepts": [
+   "psyc-neurotransmitters"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-1-a",
+  "concepts": [
+   "psyc-neuron-structure"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-1-b",
+  "concepts": [
+   "psyc-neuron-structure"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-2-d",
+  "concepts": [
+   "psyc-hemispheric-specialization"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-2-a",
+  "concepts": [
+   "psyc-brain-structures"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-2-c",
+  "concepts": [
+   "psyc-hemispheric-specialization"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-2-b",
+  "concepts": [
+   "psyc-brain-structures"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-2-e",
+  "concepts": [
+   "psyc-brain-structures"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-2-2-f",
+  "concepts": [
+   "psyc-brain-structures"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-1-d",
+  "concepts": [
+   "psyc-signal-detection"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-1-c",
+  "concepts": [
+   "psyc-sensory-thresholds"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-1-e",
+  "concepts": [
+   "psyc-signal-detection"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-1-b",
+  "concepts": [
+   "psyc-sensory-thresholds"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-1-f",
+  "concepts": [
+   "psyc-signal-detection"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 3.1 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-3-1-a",
+  "concepts": [
+   "psyc-sensory-thresholds"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-2-e",
+  "concepts": [
+   "psyc-perceptual-organization"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-2-a",
+  "concepts": [
+   "psyc-visual-auditory-systems"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-2-f",
+  "concepts": [
+   "psyc-perceptual-organization"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-2-b",
+  "concepts": [
+   "psyc-visual-auditory-systems"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-2-d",
+  "concepts": [
+   "psyc-visual-auditory-systems"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-3-2-c",
+  "concepts": [
+   "psyc-visual-auditory-systems"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-1-f",
+  "concepts": [
+   "psyc-sleep-stages"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-1-c",
+  "concepts": [
+   "psyc-sleep-stages"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-1-b",
+  "concepts": [
+   "psyc-circadian-rhythms"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-1-e",
+  "concepts": [
+   "psyc-sleep-stages"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-1-a",
+  "concepts": [
+   "psyc-circadian-rhythms"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-1-d",
+  "concepts": [
+   "psyc-sleep-stages"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-2-d",
+  "concepts": [
+   "psyc-psychoactive-drugs"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-2-f",
+  "concepts": [
+   "psyc-psychoactive-drugs"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-2-b",
+  "concepts": [
+   "psyc-sleep-disorders-dreams"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-2-c",
+  "concepts": [
+   "psyc-psychoactive-drugs"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 4.2 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-4-2-a",
+  "concepts": [
+   "psyc-sleep-disorders-dreams"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-4-2-e",
+  "concepts": [
+   "psyc-psychoactive-drugs"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-1-c",
+  "concepts": [
+   "psyc-classical-conditioning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-1-d",
+  "concepts": [
+   "psyc-classical-conditioning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-1-b",
+  "concepts": [
+   "psyc-classical-conditioning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-1-e",
+  "concepts": [
+   "psyc-classical-conditioning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-1-f",
+  "concepts": [
+   "psyc-biological-constraints"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-1-a",
+  "concepts": [
+   "psyc-classical-conditioning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-2-b",
+  "concepts": [
+   "psyc-operant-conditioning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-2-f",
+  "concepts": [
+   "psyc-operant-conditioning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-2-c",
+  "concepts": [
+   "psyc-observational-learning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-2-e",
+  "concepts": [
+   "psyc-observational-learning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-2-a",
+  "concepts": [
+   "psyc-operant-conditioning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-5-2-d",
+  "concepts": [
+   "psyc-operant-conditioning"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-1-e",
+  "concepts": [
+   "psyc-memory-systems-forgetting"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-1-c",
+  "concepts": [
+   "psyc-memory-models"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 6.1 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-6-1-f",
+  "concepts": [
+   "psyc-memory-systems-forgetting"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-1-d",
+  "concepts": [
+   "psyc-memory-systems-forgetting"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-1-a",
+  "concepts": [
+   "psyc-memory-models"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-1-b",
+  "concepts": [
+   "psyc-memory-models"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-2-f",
+  "concepts": [
+   "psyc-language-development"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-2-d",
+  "concepts": [
+   "psyc-problem-solving-biases"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-2-c",
+  "concepts": [
+   "psyc-problem-solving-biases"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-2-b",
+  "concepts": [
+   "psyc-problem-solving-biases"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-2-e",
+  "concepts": [
+   "psyc-language-development"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-6-2-a",
+  "concepts": [
+   "psyc-problem-solving-biases"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-7-1-d",
+  "concepts": [
+   "psyc-hunger-physiology"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-7-1-b",
+  "concepts": [
+   "psyc-hunger-physiology"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-7-1-f",
+  "concepts": [
+   "psyc-motivation-theories"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-7-1-e",
+  "concepts": [
+   "psyc-hunger-physiology"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 7.1 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-7-1-c",
+  "concepts": [
+   "psyc-hunger-physiology"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-7-1-a",
+  "concepts": [
+   "psyc-motivation-theories"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-7-2-e",
+  "concepts": [
+   "psyc-emotion-theories"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-7-2-c",
+  "concepts": [
+   "psyc-stress-gas"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-7-2-d",
+  "concepts": [
+   "psyc-stress-gas"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-7-2-a",
+  "concepts": [
+   "psyc-emotion-theories"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-7-2-f",
+  "concepts": [
+   "psyc-emotion-theories"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 7.2 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-7-2-b",
+  "concepts": [
+   "psyc-emotion-theories"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-1-c",
+  "concepts": [
+   "psyc-cognitive-development-stages"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-1-a",
+  "concepts": [
+   "psyc-prenatal-infant-development"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-1-f",
+  "concepts": [
+   "psyc-cognitive-development-stages"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-1-e",
+  "concepts": [
+   "psyc-cognitive-development-stages"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-1-b",
+  "concepts": [
+   "psyc-prenatal-infant-development"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-1-d",
+  "concepts": [
+   "psyc-cognitive-development-stages"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-2-e",
+  "concepts": [
+   "psyc-psychosocial-moral-development"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-2-c",
+  "concepts": [
+   "psyc-psychosocial-moral-development"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-2-b",
+  "concepts": [
+   "psyc-attachment-parenting"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-2-a",
+  "concepts": [
+   "psyc-attachment-parenting"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-2-f",
+  "concepts": [
+   "psyc-psychosocial-moral-development"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-8-2-d",
+  "concepts": [
+   "psyc-psychosocial-moral-development"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-1-b",
+  "concepts": [
+   "psyc-freudian-psychodynamics"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-1-d",
+  "concepts": [
+   "psyc-freudian-psychodynamics"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-1-f",
+  "concepts": [
+   "psyc-humanistic-personality"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-1-e",
+  "concepts": [
+   "psyc-humanistic-personality"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-1-c",
+  "concepts": [
+   "psyc-freudian-psychodynamics"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-1-a",
+  "concepts": [
+   "psyc-freudian-psychodynamics"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-2-b",
+  "concepts": [
+   "psyc-big-five-traits"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-2-c",
+  "concepts": [
+   "psyc-social-cognitive-assessment"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-2-f",
+  "concepts": [
+   "psyc-big-five-traits"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-2-a",
+  "concepts": [
+   "psyc-big-five-traits"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-2-e",
+  "concepts": [
+   "psyc-social-cognitive-assessment"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-9-2-d",
+  "concepts": [
+   "psyc-social-cognitive-assessment"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-1-f",
+  "concepts": [
+   "psyc-disorder-classification"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-1-b",
+  "concepts": [
+   "psyc-disorder-classification"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-1-e",
+  "concepts": [
+   "psyc-disorder-classification"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-1-a",
+  "concepts": [
+   "psyc-disorder-classification"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-1-c",
+  "concepts": [
+   "psyc-anxiety-ocd-ptsd"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-1-d",
+  "concepts": [
+   "psyc-anxiety-ocd-ptsd"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-2-b",
+  "concepts": [
+   "psyc-mood-bipolar-disorders"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-2-c",
+  "concepts": [
+   "psyc-schizophrenia-personality"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-2-f",
+  "concepts": [
+   "psyc-schizophrenia-personality"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-2-e",
+  "concepts": [
+   "psyc-schizophrenia-personality"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-2-a",
+  "concepts": [
+   "psyc-mood-bipolar-disorders"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-10-2-d",
+  "concepts": [
+   "psyc-schizophrenia-personality"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-1-f",
+  "concepts": [
+   "psyc-psychotherapy-modalities"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-1-d",
+  "concepts": [
+   "psyc-psychotherapy-modalities"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-1-b",
+  "concepts": [
+   "psyc-psychotherapy-modalities"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-1-c",
+  "concepts": [
+   "psyc-psychotherapy-modalities"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-1-e",
+  "concepts": [
+   "psyc-cognitive-behavioral-therapy"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-1-a",
+  "concepts": [
+   "psyc-psychotherapy-modalities"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-2-c",
+  "concepts": [
+   "psyc-biomedical-pharmacology"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-2-a",
+  "concepts": [
+   "psyc-biomedical-pharmacology"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-2-f",
+  "concepts": [
+   "psyc-treatment-efficacy-meta-analysis"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 11.2 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-11-2-b",
+  "concepts": [
+   "psyc-biomedical-pharmacology"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-2-d",
+  "concepts": [
+   "psyc-treatment-efficacy-meta-analysis"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-11-2-e",
+  "concepts": [
+   "psyc-treatment-efficacy-meta-analysis"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-1-d",
+  "concepts": [
+   "psyc-conformity-obedience"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-1-a",
+  "concepts": [
+   "psyc-attribution-dissonance"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-1-f",
+  "concepts": [
+   "psyc-conformity-obedience"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-1-e",
+  "concepts": [
+   "psyc-conformity-obedience"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-1-b",
+  "concepts": [
+   "psyc-attribution-dissonance"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-1-c",
+  "concepts": [
+   "psyc-attribution-dissonance"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-2-a",
+  "concepts": [
+   "psyc-group-dynamics"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-2-d",
+  "concepts": [
+   "psyc-prejudice-altruism"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-2-c",
+  "concepts": [
+   "psyc-prejudice-altruism"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-2-b",
+  "concepts": [
+   "psyc-group-dynamics"
+  ],
+  "fit": "weak",
+  "reason": "Nearest concept in objective 12.2 for this question's core idea."
+ },
+ {
+  "id": "cleppsy-ho-12-2-e",
+  "concepts": [
+   "psyc-prejudice-altruism"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-12-2-f",
+  "concepts": [
+   "psyc-prejudice-altruism"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-13-1-b",
+  "concepts": [
+   "psyc-descriptive-inferential-statistics"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-13-1-c",
+  "concepts": [
+   "psyc-psychometric-reliability-validity"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-13-1-f",
+  "concepts": [
+   "psyc-intelligence-theories-measurement"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-13-1-d",
+  "concepts": [
+   "psyc-intelligence-theories-measurement"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-13-1-a",
+  "concepts": [
+   "psyc-descriptive-inferential-statistics"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ },
+ {
+  "id": "cleppsy-ho-13-1-e",
+  "concepts": [
+   "psyc-intelligence-theories-measurement"
+  ],
+  "fit": "good",
+  "reason": "Core idea matches this concept."
+ }
+]
