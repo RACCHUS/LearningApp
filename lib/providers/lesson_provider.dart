@@ -72,7 +72,7 @@ final lessonProvider =
           .from('terms')
           .select('*')
           .eq('lesson_id', lessonId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       log('✅ Terms query completed. Type: ${termsData.runtimeType}, Data: $termsData', name: 'LessonProvider');
     } catch (e) {
       log('❌ Terms query failed: $e', name: 'LessonProvider');
@@ -85,7 +85,7 @@ final lessonProvider =
           .from('questions')
           .select('*')
           .eq('lesson_id', lessonId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       log('✅ Questions query completed. Type: ${questionsData.runtimeType}, Data: $questionsData', name: 'LessonProvider');
     } catch (e) {
       log('❌ Questions query failed: $e', name: 'LessonProvider');
@@ -98,7 +98,7 @@ final lessonProvider =
           .from('concepts')
           .select('*')
           .eq('lesson_id', lessonId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       log('✅ Concepts query completed. Type: ${conceptsData.runtimeType}, Data: $conceptsData', name: 'LessonProvider');
     } catch (e) {
       log('❌ Concepts query failed: $e', name: 'LessonProvider');
@@ -113,7 +113,7 @@ final lessonProvider =
           .from('lesson_texts')
           .select('*')
           .eq('lesson_id', lessonId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       log('✅ Texts query completed. Type: ${textsData.runtimeType}, Data: $textsData', name: 'LessonProvider');
     } catch (e) {
       log('❌ Texts query failed: $e', name: 'LessonProvider');

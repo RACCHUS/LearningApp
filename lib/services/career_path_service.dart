@@ -47,7 +47,7 @@ class CareerPathService {
       }
 
       final response =
-          await query.order('title').range(offset, offset + limit - 1);
+          await query.order('title', ascending: true).range(offset, offset + limit - 1);
 
       return (response as List)
           .map((json) => CareerPath.fromJson(json))

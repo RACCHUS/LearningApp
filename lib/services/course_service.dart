@@ -156,7 +156,7 @@ class CourseService {
       if (query != null && query.trim().isNotEmpty) {
         q = q.ilike('title', '%${query.trim()}%');
       }
-      final response = await q.order('title').limit(limit);
+      final response = await q.order('title', ascending: true).limit(limit);
       return (response as List).map((c) => _courseFromJson(c)).toList();
     } catch (e) {
       debugPrint('❌ Error searching courses: $e');
@@ -257,7 +257,7 @@ class CourseService {
           .from('course_lessons')
           .select()
           .eq('course_id', courseId)
-          .order('order_index');
+          .order('order_index', ascending: true);
 
       return (response as List).map((a) => _associationFromJson(a)).toList();
     } catch (e) {

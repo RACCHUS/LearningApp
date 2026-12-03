@@ -177,7 +177,7 @@ final officialPreparationLinksProvider = FutureProvider.family<
       .eq('source_namespace', identity.namespace)
       .eq('source_key', identity.key)
       .eq('status', 'published')
-      .order('sort_order')
+      .order('sort_order', ascending: true)
       .limit(30);
   return [
     for (final row in rows)

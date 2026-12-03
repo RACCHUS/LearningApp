@@ -100,9 +100,9 @@ Future<List<LearnerActivityRow>> fetchLearnerActivityRows(
         .select(LearnerActivityRow.selectColumns)
         .eq('user_id', userId)
         .order('reporting_date_utc', ascending: false)
-        .order('content_kind')
-        .order('content_id')
-        .order('version_key')
+        .order('content_kind', ascending: true)
+        .order('content_id', ascending: true)
+        .order('version_key', ascending: true)
         .range(from, from + _pageSize - 1);
     final batch = (response as List).cast<Map<String, dynamic>>();
     rows.addAll(batch.map(LearnerActivityRow.fromJson));

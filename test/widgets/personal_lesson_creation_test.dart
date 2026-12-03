@@ -350,7 +350,7 @@ class _MockTargetService extends LearningTargetService {
     String? description,
     String? code,
     String nodeType = 'domain',
-    int sortOrder = 0,
+    int? sortOrder,
     String? parentId,
     double weight = 1.0,
   }) async {
@@ -360,7 +360,7 @@ class _MockTargetService extends LearningTargetService {
       id: 'node-gen-123',
       targetVersionId: targetVersionId,
       title: title,
-      sortOrder: sortOrder,
+      sortOrder: sortOrder ?? 0,
       nodeType: nodeType,
       createdAt: DateTime(2026),
       updatedAt: DateTime(2026),

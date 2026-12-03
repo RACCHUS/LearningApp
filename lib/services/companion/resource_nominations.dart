@@ -120,7 +120,7 @@ class SupabaseResourceNominationApi implements ResourceNominationApi {
         .select('id,target_id,title,kind,url,access,status,review_note')
         .eq('target_id', targetId)
         .eq('user_id', userId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [for (final r in rows as List) ResourceNomination.fromJson(Map<String, dynamic>.from(r as Map))];
   }
 

@@ -25,7 +25,7 @@ class SkillAssessmentService {
         query = query.eq('category', category);
       }
 
-      final response = await query.order('name');
+      final response = await query.order('name', ascending: true);
       return (response as List).map((json) => Skill.fromJson(json)).toList();
     } catch (e) {
       debugPrint('❌ Error fetching skills: $e');
@@ -118,7 +118,7 @@ class SkillAssessmentService {
           .select('*, skills(*)')
           .eq('skill_id', skillId)
           .eq('is_active', true)
-          .order('difficulty');
+          .order('difficulty', ascending: true);
 
       return (response as List)
           .map((json) => SkillAssessment.fromJson(json))
@@ -386,7 +386,7 @@ class SkillAssessmentService {
           .from('skill_leaderboard')
           .select()
           .eq('skill_id', skillId)
-          .order('rank')
+          .order('rank', ascending: true)
           .limit(limit);
 
       return (response as List)
