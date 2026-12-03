@@ -16,9 +16,9 @@ Checks every file in content/held_out/:
     serve, on enough concepts, for a learner to be offered them at all
     (targets known to fall short are listed in KNOWN_DIAGNOSTIC_GAPS);
   * concepts: where an objective has several, every item names the ones it
-    tests (``concepts:``; one, unless it cannot be answered without both),
-    and in a course narrow enough for the diagnostic to ask about each
-    concept twice, each has at least two items it can serve;
+    tests (``concepts:``; one, unless it cannot be answered without both);
+    every concept has at least one item the diagnostic can serve, and in a
+    course narrow enough to be asked about each concept twice, at least two;
   * independence: no prompt repeats a lesson item or practice prompt from
     that manifest;
   * answer-position spread: no single option position keys more than half
@@ -749,12 +749,20 @@ KNOWN_DIAGNOSTIC_GAPS: dict[str, str] = {
 }
 
 
+def is_protected(item: dict) -> bool:
+    """A question kept for the timed practice exam. Learners' apps cannot read
+    it (public.is_protected_simulation_item), so the diagnostic never asks it."""
+    meta = item.get("metadata") or {}
+    return (meta.get("is_protected") is True or meta.get("bank") == "simulation_exam"
+            or meta.get("exposure") == "timed_exam_only")
+
+
 def diagnostic_reach(held_out_files: list[dict]) -> dict[str, tuple[int, int]]:
     """For each target: (items the diagnostic can serve, concepts they cover).
 
     Counts what the diagnostic reads for a version: the held-out items and the
-    lessons' own assessment items, of a served type, and the concepts those
-    items are linked to.
+    lessons' own assessment items unless protected, of a served type, and the
+    concepts those items are linked to.
     """
     served: Counter = Counter()
     concepts: dict[str, set[str]] = {}
@@ -777,7 +785,7 @@ def diagnostic_reach(held_out_files: list[dict]) -> dict[str, tuple[int, int]]:
                 own = [c["slug"] for c in o.get("concepts") or []]
                 for lesson in o.get("lessons") or []:
                     for q in lesson.get("assessment_items") or []:
-                        if q.get("interaction_type") in DIAGNOSTIC_TYPES:
+                        if q.get("interaction_type") in DIAGNOSTIC_TYPES and not is_protected(q):
                             served[slug] += 1
                             concepts.setdefault(slug, set()).update(
                                 q.get("concept_slugs") or lesson.get("concept_slugs") or own)
@@ -799,20 +807,29 @@ def check_diagnostic_reach(held_out_files: list[dict], known_gaps: dict[str, str
     return problems
 
 
-def check_concept_depth(held_out_files: list[dict]) -> list[str]:
-    """In a course with few concepts, each needs enough items the diagnostic
-    can serve. In a wider one (the CLEP courses have 52 and 60) one sitting
-    does not reach each concept twice, however many items there are."""
+def check_concept_depth(held_out_files: list[dict], known_gaps: dict[str, str] | None = None) -> list[str]:
+    """Every concept needs an item the diagnostic can serve; without one no
+    check can tell a learner anything about it (11 College Algebra concepts
+    had only typed-number items, or none, until 2026-R5). In a course with few
+    concepts each needs two. In a wider one (the CLEP courses have 52 and 60)
+    one sitting does not reach each concept twice, however many there are."""
+    known = KNOWN_DIAGNOSTIC_GAPS if known_gaps is None else known_gaps
     problems = []
     for data in held_out_files:
         mapped = data.get("objective_concepts") or {}
+        if data.get("target_slug") not in known:
+            served = {c for i in data.get("items") or [] if i.get("interaction_type") in DIAGNOSTIC_TYPES
+                      for c in item_concepts(i, mapped)}
+            missing = {c for concepts in mapped.values() for c in concepts} - served
+            problems += [f"{data.get('target_slug')}: concept {c} has no single-choice or multi-select item, so the "
+                         "diagnostic can never ask about it" for c in sorted(missing)]
         wanted = {c for concepts in mapped.values() if len(concepts) > 1 for c in concepts}
         if len(wanted) * DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT > DIAGNOSTIC_ITEMS_ASKED:
             continue
         per_concept = Counter(c for i in data.get("items") or [] if i.get("interaction_type") in DIAGNOSTIC_TYPES
                               for c in set(item_concepts(i, mapped)))
         for c in sorted(wanted):
-            if per_concept[c] < DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT:
+            if 0 < per_concept[c] < DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT:
                 problems.append(f"{data.get('target_slug')}: concept {c} has {per_concept[c]} single-choice or "
                                 f"multi-select item(s); the diagnostic needs {DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT} "
                                 "to say anything about it")

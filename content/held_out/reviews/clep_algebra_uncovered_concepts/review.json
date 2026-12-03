@@ -1,0 +1,416 @@
+[
+ {
+  "id": "clepalg-ho-1-2-g",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-1-2-f (coefficient in a polynomial product); lesson 1.2 teaches distribution and like terms only",
+  "blocking": [],
+  "notes": [
+   "Subtracting a parenthesis is not named in the 1.2 lesson (it is in the 2.1 pitfall box). Fine.",
+   "Explanation checked: first-sign-only slip gives 2x^2-13x (confirmed)."
+  ]
+ },
+ {
+  "id": "clepalg-ho-1-2-h",
+  "verdict": "changes_required",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "fail: Lesson 1.2 never teaches polynomial long or synthetic division (only lesson 3.6 says 'found by polynomial division'). A learner who studied this course cannot do the item.",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-1-2-c (remainder of x^3-4x^2+2x+5 by x-3); same skill, different ask, not a copy",
+  "blocking": [
+   "Not answerable from the course: no division method in lesson 1.2."
+  ],
+  "notes": [
+   "Fix: add a worked synthetic division example (divide by x - c, use c) to lesson 1.2, then the item is fine; or swap the item for one the lesson teaches.",
+   "Key, calculation and explanation are correct (using +3 gives 2x^2+9x+19, confirmed). Distractors 2x^2-3x-17 and 2x^2+3x-8 are not explained but are plausible."
+  ]
+ },
+ {
+  "id": "clepalg-ho-1-5-g",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "lesson 1.5 table row log_2(10)=ln10/ln2 (same formula, other numbers) and its pitfall 2",
+  "blocking": [],
+  "notes": [
+   "Closest to a worked example only in that it applies the same stated formula; the item asks for recognition among expressions. Acceptable; a numeric change-of-base evaluation would sit further from the lesson.",
+   "Distractor ln(20/7) matches the lesson pitfall; the product distractor is unexplained but fine."
+  ]
+ },
+ {
+  "id": "clepalg-ho-1-5-h",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-1-5-c (Evaluate log_4 8) and the lesson change-of-base row",
+  "blocking": [],
+  "notes": [
+   "Explanation check 'x = 8' does not rule out option C (3/log_2 x also equals 1 at x = 8; confirmed). The statements are true, but the check does not help someone who chose C. Suggest x = 4: log_8 4 = 2/3 and only (log_2 x)/3 gives 2/3."
+  ]
+ },
+ {
+  "id": "clepalg-ho-2-1-g",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "lesson 2.1 pitfall box 5-(2x-3) (distributing a negative) and existing check clepalg-ho-2-1-a",
+  "blocking": [],
+  "notes": [
+   "Distractors 10/3 and 4/5 have no explained mistake but are not trivially wrong."
+  ]
+ },
+ {
+  "id": "clepalg-ho-2-1-h",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-2-1-a (fractional linear equation) and simulation item alg-sim-linear-equation-with-fractions",
+  "blocking": [],
+  "notes": [
+   "Same skill (clear fractions) as existing items but different form (single fraction, variable on both sides); not a near-copy."
+  ]
+ },
+ {
+  "id": "clepalg-ho-2-2-g",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-2-2-d (ball h=-16t^2+64t+80, when does it hit the ground) and the lesson 2.2 projectile example",
+  "blocking": [],
+  "notes": [
+   "Same model family, different question (maximum, not landing time): acceptable.",
+   "Lesson 2.2 does not state the vertex formula -b/(2a) or the maximum idea; it can be reached via completing the square (taught) or vertex form (lesson 3.1). Suggest adding a vertex line to lesson 2.2, since the 2.2 concept definition names parabolic optimization.",
+   "Distractor 144 (h(3) without the +5) is not explained; fine."
+  ]
+ },
+ {
+  "id": "clepalg-ho-2-2-h",
+  "verdict": "changes_required",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "fail: Lesson 2.2 does not teach the vertex or maximum; the only place it appears is 3.3 (symmetry between intercepts).",
+   "6": "fail: Near-copy of the lesson 3.3 worked example 'Optimization and Parabolic Vertex': y=-0.05x^2+x has intercepts 0 and 20 and its maximum is at x=10 by symmetry; here A=x(40-2x) has intercepts 0 and 20 and the maximum is also at x=10. Same structure and the same answer.",
+   "7": "pass"
+  },
+  "closest_match": "lesson 3.3 block 'Applied Problem: Optimization and Parabolic Vertex' (bridge y=-0.05x^2+x, answer x=10)",
+  "blocking": [
+   "Near-copy of a lesson worked example (same intercepts 0 and 20, same answer 10)."
+  ],
+  "notes": [
+   "Fix: change the numbers so the intercepts and vertex differ, e.g. 52 m of fencing, A=x(52-2x), answer 13 (distractors 26 and 338), and add a vertex line to lesson 2.2.",
+   "Distractor 13 here is weak (no real mistake leads to it); 200 and 20 are good."
+  ]
+ },
+ {
+  "id": "clepalg-ho-2-5-g",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "lesson 2.5 pitfall 2 (continuous vs discrete) and flashcard alg-fmt-continuous-compound-interest-formula",
+  "blocking": [],
+  "notes": [
+   "Explanation true: 3000(1.2)=3000(1+0.04*5) is simple interest (confirmed). 3000e^20 (using 4 instead of 0.04) is not explained."
+  ]
+ },
+ {
+  "id": "clepalg-ho-2-5-h",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "lesson 2.5 doubling-time example (2=e^{0.06t}, take ln) and existing check clepalg-ho-2-5-f",
+  "blocking": [],
+  "notes": [
+   "Same technique as the doubling example, with unknown k instead of t and a different target; acceptable.",
+   "Explanation only addresses the subtraction slip (ln 4000/10); options 1.5/10 (forgetting ln) and 10 ln 1.5 (multiplying instead of dividing) are not explained.",
+   "Concept could equally be alg-exponential-equations."
+  ]
+ },
+ {
+  "id": "clepalg-ho-3-2-g",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "lesson 3.2 pitfall 1 ((f o g) is not f*g) and existing check clepalg-ho-3-2-b (g(f(x)))",
+  "blocking": [],
+  "notes": [
+   "Explanation confirmed: f(g(x))=4x^2-2x-2 and f+g=x^2-x+1.",
+   "Citation Section 3.4 (Composition of Functions) is where OpenStax College Algebra 1e introduces combining functions: plausible."
+  ]
+ },
+ {
+  "id": "clepalg-ho-3-2-h",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-3-2-d (domain of a sqrt composite) and simulation item alg-sim-composition-domain-sqrt-linear",
+  "blocking": [],
+  "notes": [
+   "Lesson 3.2 states the quotient needs g(x) != 0 but does not teach the domain of a quotient as an intersection; the square-root domain comes from earlier lessons. Fair for the target audience.",
+   "Distractor (3, infinity) is weak."
+  ]
+ },
+ {
+  "id": "clepalg-ho-3-5-g",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "lesson 3.5 temperature example (verify an inverse by composition)",
+  "blocking": [],
+  "notes": [
+   "Option 4 (x-12 so they are inverses) is self-contradictory and option 1 is easy to eliminate; test-wise, the two 'x-12' options point at the answer. Non-blocking.",
+   "The x-4 distractor equals g(f(x)) (wrong composition order); not stated in the explanation, optional to add. Explanation statements are correct (inverse of f is x/3-2)."
+  ]
+ },
+ {
+  "id": "clepalg-ho-3-5-h",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-3-5-a (find inverse) and the lesson 3.5 composition identity row",
+  "blocking": [],
+  "notes": [
+   "Explanation values 10-x, 1/x, x-2 confirmed."
+  ]
+ },
+ {
+  "id": "clepalg-ho-3-6-g",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "lesson 3.6 slant asymptote example (2x^2+3x)/(x-1) and existing check clepalg-ho-3-6-d",
+  "blocking": [],
+  "notes": [
+   "Lesson gives n=d+1 only as 'slant asymptote' and does not state the end-behaviour reading (to +/- infinity); a learner must infer it. Fair but could be added to the lesson.",
+   "Options 'approach 0' and 'approach 1' are plausible wrong-degree mistakes."
+  ]
+ },
+ {
+  "id": "clepalg-ho-3-6-h",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-3-6-f (which function has HA y=0; four rational functions, one per degree case)",
+  "blocking": [],
+  "notes": [
+   "Same layout as 3-6-f (four rational functions covering the degree cases) with a different property asked; not a near-copy, but do not show the two together in one session.",
+   "Explanation correct (confirmed limits 4, -oo, 0, +oo)."
+  ]
+ },
+ {
+  "id": "clepalg-ho-4-3-g",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-4-3-a (a_25 of an arithmetic sequence) and flashcard alg-fmt-arithmetic-sequence-term",
+  "blocking": [],
+  "notes": [
+   "Needs two-equation reasoning (find d first): above the lesson's direct a_n formula but fair."
+  ]
+ },
+ {
+  "id": "clepalg-ho-4-3-h",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-4-3-b (sum of first 25 terms of 4, 9, 14, ...) and simulation item alg-sim-arithmetic-series-sum",
+  "blocking": [],
+  "notes": [
+   "Word-problem form of an already tested series sum; different numbers and context, acceptable. Explanation confirmed: twelve additions give 456."
+  ]
+ },
+ {
+  "id": "clepalg-ho-4-3-i",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "flashcard alg-fmt-geometric-series-convergence and the lesson key concept (r=1.05 or r=-2 diverge); existing check clepalg-ho-4-3-e",
+  "blocking": [],
+  "notes": [
+   "Applies the convergence criterion to four series; closest to the flashcard in skill but not in form. Explanation confirmed (sum 5.4)."
+  ]
+ },
+ {
+  "id": "clepalg-ho-4-3-j",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-4-3-d (sum of 18+6+2+...) and simulation item alg-sim-infinite-geometric-series-sum",
+  "blocking": [],
+  "notes": [
+   "Reverse of the usual direction (given sum, find r), so not a copy."
+  ]
+ },
+ {
+  "id": "clepalg-ho-4-4-g",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "existing check clepalg-ho-4-4-d (coefficient of x^3 in (x+2)^5) and lesson pitfall 2 (k=3 is the 4th term)",
+  "blocking": [],
+  "notes": [
+   "Same technique as existing check 4-4-d with a similar shape (x+c)^n; different target (position of a term). Acceptable; vary the shape if more 4.4 items are added.",
+   "Explanation correct (108x is the fourth term; confirmed expansion 1, 12, 54, 108, 81)."
+  ]
+ },
+ {
+  "id": "clepalg-ho-4-4-h",
+  "verdict": "approved",
+  "points": {
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "pass",
+   "6": "pass",
+   "7": "pass"
+  },
+  "closest_match": "simulation item alg-sim-binomial-expansion-coefficient ((2x-1)^5) and lesson pitfall 1 ((2x-3)^4 signs)",
+  "blocking": [],
+  "notes": [
+   "Full expansion of a cube with a negative term; the lesson's Pascal table has n=3 but with a, b generic. Acceptable."
+  ]
+ }
+]

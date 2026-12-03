@@ -1,0 +1,33 @@
+from sympy import *
+x, t, r, k = symbols('x t r k')
+def p(*a): print(*a)
+
+p("2-1-h options 4,-7,5,7 satisfy:", [simplify((3*v+1)/2-(2*v-3)) == 0 for v in (4, -7, 5, 7)])
+p("4-3-h sum", sum(20+3*i for i in range(12)), "options 53,456,240,438")
+p("4-4-g coeffs", Poly(expand((x+3)**4), x).all_coeffs(), "third term 54x^2")
+for n, f in enumerate([(4*x+1)/(x-5), (3-x**2)/(x+1), (x+7)/(x**2+1), (x**2-1)/(x+2)]):
+    p("3-6-h option", n, "limit at +oo", limit(f, x, oo))
+p("2-2-h critical", solve(diff(x*(40-2*x), x), x), "A(10)=", 10*20, "A(20)=", 0, "A(13)=", 13*14, "A(200)<0:", 200*(40-400))
+p("3-6-g limit -oo", limit((x**2+1)/(x-3), x, -oo))
+p("4-4-h", expand((3*x-1)**3))
+p("4-3-j r=", solve(Eq(10/(1-r), 25), r))
+for rr in (Rational(3,5), Rational(2,5), -Rational(3,5), Rational(5,2)):
+    p("  sum with r=", rr, 10/(1-rr))
+h = -16*t**2+96*t+5
+p("2-2-g vertex t", solve(diff(h, t), t), "h=", h.subs(t, 3), "options 144,3,149,245")
+p("4-3-i ratios 1.1, -1.5, -2/3, -1 -> only |r|<1 is -2/3 (option 2)")
+pairs = [(2*x-8, x/2+4), (x+5, 5-x), (4*x, 1/(4*x)), (3*x+1, x/3-1)]
+for n, (f, g) in enumerate(pairs):
+    p("3-5-h option", n, "f(g)=", simplify(f.subs(x, g)), "g(f)=", simplify(g.subs(x, f)))
+a1, d = symbols('a1 d')
+p("4-3-g", solve([a1+2*d-11, a1+6*d-27], [a1, d]))
+p("2-5-g e^0.2*3000=", N(3000*exp(Rational(1, 5))), "others:", N(3000*Rational(104, 100)**5), N(3000*1.2))
+p("1-2-g", expand((x+4)*(x**2-2*x)-(x**3-5*x)))
+p("2-5-h", solve(Eq(8000*exp(10*k), 12000), k), N(log(1.5)/10), N(1.5/10), N(10*log(1.5)), N(log(4000)/10))
+p("3-2-h domain: x+2>=0 and x-3!=0 -> [-2,3) U (3,oo)")
+p("1-5-h log_8 5=", N(log(5, 8)), "cand:", N(3*log(5, 2)), N(log(5, 2)-3), N(3/log(5, 2)), N(log(5, 2)/3))
+p("1-5-g log_7 20=", N(log(20, 7)), "cand:", N(log(7)/log(20)), N(log(20)/log(7)), N(log(Rational(20, 7))), N(log(20)*log(7)))
+p("1-2-h", div(2*x**3+3*x**2-8*x+3, x+3, x))
+p("3-5-g f(g(x))=", expand((3*x+6).subs(x, x/3-6)))
+p("2-1-g", solve(Eq(4*(x-2), 7-(x+5)), x))
+p("3-2-g", expand((x**2-3*x)*(2*x+1)))

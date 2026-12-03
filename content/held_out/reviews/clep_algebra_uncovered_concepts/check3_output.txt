@@ -1,0 +1,29 @@
+﻿Q1 k= log(2**(9/10)*3**(1/10)/2) 0.0405465108108164
+ opt 0 0.0405465108108164 True
+ opt 1 0.150000000000000 False
+ opt 2 4.05465108108164 False
+ opt 3 0.829404964010203 False
+Q2 x**2 + 11*x + 15
+ opt 0 True
+ opt 1 False
+ opt 2 False
+ opt 3 False
+Q3 x - 12 g(f(x)) x - 4
+ opt 0 False
+ opt 1 False
+ opt 2 True
+ opt 3 False
+Q4 [2, 4]
+ opt 0 True
+ opt 1 False
+ opt 2 False
+ opt 3 False
+ opt 0 [-2.66666666666667, -6.19180825303297, -8.85847491969963]
+ opt 1 [2.33333333333333, 1.45204793674176, 0.785381270075092]
+ opt 2 [-2.66666666666667, -0.518053642591058, 0.204219377970511]
+ opt 3 [0.e-125, 0.e-125, -0.e-124]
+Q6 3 149
+ opt 0 False
+ opt 1 False
+ opt 2 True
+ opt 3 False

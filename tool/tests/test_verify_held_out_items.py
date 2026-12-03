@@ -382,6 +382,28 @@ class ItemConceptTests(unittest.TestCase):
             it["concepts"] = ["spreadsheet-cell-reference"]
         self.assertEqual(v.diagnostic_reach([data])[self.SLUG][1], 1)
 
+    def test_a_concept_the_diagnostic_cannot_ask_about_is_reported(self):
+        # How College Algebra was published until 2026-R5: typed numbers only.
+        data = copy.deepcopy(CLEP)
+        for it in data["items"]:
+            if "alg-polynomial-arithmetic" in it["concepts"]:
+                it["interaction_type"] = "numeric_entry"
+        problems = v.check_concept_depth([data])
+        self.assertEqual(len(problems), 1)
+        self.assertIn("alg-polynomial-arithmetic has no ", problems[0])
+        self.assertEqual(v.check_concept_depth([data], known_gaps={data["target_slug"]: "test"}), [])
+
+    def test_a_narrow_course_reports_a_missing_concept_once(self):
+        data = copy.deepcopy(XL)
+        data["items"] = [i for i in data["items"] if i["concepts"] != ["spreadsheet-cell-reference"]]
+        self.assertEqual(len(v.check_concept_depth([data])), 1)
+
+    def test_practice_exam_questions_do_not_count(self):
+        # Both CLEP courses keep every lesson question for the practice exam.
+        for data in (CLEP, PSY):
+            served = sum(i["interaction_type"] in v.DIAGNOSTIC_TYPES for i in data["items"])
+            self.assertEqual(v.diagnostic_reach([copy.deepcopy(data)])[data["target_slug"]][0], served)
+
     def test_a_wide_course_is_not_held_to_two_items_per_concept(self):
         # 60 concepts and eight questions: one sitting cannot reach each twice.
         self.assertEqual(v.check_concept_depth([copy.deepcopy(CLEP)]), [])
