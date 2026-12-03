@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Connect an assistant to LearningApp</title>
+  <style>
+    body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; color: #1b1b1f; background: #fff; }
+    a { color: #2b55c2; }
+    @media (prefers-color-scheme: dark) { body { color: #e6e6ea; background: #121215; } a { color: #9db6ff; } }
+  </style>
+  <!--
+    Supabase's sign-in server sends people here with ?authorization_id=...
+    when they connect an outside assistant (MKT-205). The app's routes live
+    after the "#", so this page passes the id on and does nothing else. The
+    app decides whether the feature is on, who is signed in and what to show.
+  -->
+  <script>
+    var id = new URLSearchParams(location.search).get('authorization_id') || '';
+    location.replace('./#/connect-assistant' +
+      (/^[A-Za-z0-9_-]{8,128}$/.test(id) ? '?authorization_id=' + id : ''));
+  </script>
+</head>
+<body>
+  <noscript><p>LearningApp needs JavaScript. Nothing was shared with the assistant.</p></noscript>
+  <p>Opening <a href="./">LearningApp</a>…</p>
+</body>
+</html>

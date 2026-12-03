@@ -118,7 +118,7 @@ Learner feature (switch `learning.excel_workbook_check`): a workbook is checked 
 - Keys: `lib/models/governance/site_feature_keys.dart`; client check `isSiteFeatureEnabled` in `lib/providers/site_feature_provider.dart`.
 - **Server gate is SQL**: each gated RPC calls `if not private.site_feature_enabled('<key>')`. Grep `site_feature_enabled('<key>')` in `supabase/migrations/` for a feature's enforcement points. Helper: `20261110220000_marketing_feature_control_foundation.sql`. `lib/services/governance/site_feature_service.dart` only fetches snapshots.
 <!-- map-ref path="supabase/functions/mcp-public/protocol.ts" role="owner" -->
-- MCP (OFF): public `mcp_public_call` (`20261203010000`, `mcp-public/`, `MKT_105_*.md`); signed-in `mcp_personal_call` + token guard `api_guard` (`202612030[57]0000`, `mcp-personal/`, `MKT_205_*.md`); pgTAP `*mcp*_test.sql`
+- MCP (OFF): public `mcp_public_call` (`20261203010000`, `mcp-public/`, `MKT_105_*.md`); signed-in `mcp_personal_call`, guard `api_guard`, app `outside_assistant*` (`mcp-personal/`, `MKT_205_*.md`); pgTAP `*mcp*_test.sql`
 - Off: support `docs/implementation/MKT_103_VOLUNTARY_SUPPORT.md`; ad spend `MKT_302_PAID_ACQUISITION.md`. Emergency OFF, drill: `docs/deployment/FEATURE_SWITCH_RUNBOOK.md`.
 <!-- map-ref path="tool/tests/test_verify_feature_registry.py" role="test" -->
 - Tests: `tool/tests/test_verify_feature_registry.py` (`python3 tool/verify_feature_registry.py`); the per-feature refused-while-OFF pgTAP is in `supabase/tests/<feature>_test.sql` (e.g. `content_refresh_proposals_test.sql`).
