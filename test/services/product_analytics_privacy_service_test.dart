@@ -69,14 +69,9 @@ void main() {
     user = 'synthetic-user';
     consent = false;
     pageCalls = 0;
-    answers = {
-      'first_answers': [
-        {'question_id': 'q1', 'score': 1, 'option_chosen': '2'},
-      ],
-      'answers_shown': [
-        {'question_id': 'q2'},
-      ],
-    };
+    answers = [
+      {'question_id': 'q1', 'score': 1, 'option_chosen': '2'},
+    ];
   });
 
   test('unapproved consent and collection remain disabled by default',
@@ -146,12 +141,11 @@ void main() {
     expect(pageCalls, 2);
     expect(json['format'], 'learningapp-product-analytics-export');
     expect((json['first_answers'] as List).single['question_id'], 'q1');
-    expect((json['answers_shown'] as List).single['question_id'], 'q2');
   });
 
   test('an export without the first answers is refused, not half given',
       () async {
-    for (final missing in <Object?>[null, {}, {'first_answers': []}]) {
+    for (final missing in <Object?>[null, {}]) {
       answers = missing;
       await expectLater(fake().exportJson(), throwsStateError);
     }

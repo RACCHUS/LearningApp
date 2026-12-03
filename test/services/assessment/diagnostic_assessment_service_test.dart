@@ -5,6 +5,7 @@ import 'package:learning_pwa/models/user_concept_state.dart';
 import 'package:learning_pwa/services/assessment/diagnostic_assessment_service.dart';
 import 'package:learning_pwa/services/concept_evidence_service.dart';
 import 'package:learning_pwa/services/saved_study_set_service.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show User;
 import '../../test_helpers/fake_supabase_client.dart';
 
 void main() {
@@ -208,6 +209,119 @@ void main() {
     });
   });
 
+  group('a repeated diagnostic', () {
+    // Objective 1 has concepts 1 and 2, objective 2 has concept 3. Letters are
+    // the labels: questions with the same letter are alike.
+    const kinds = {
+      'c1-a': ('concept-1', 'a'),
+      'c1-b': ('concept-1', 'b'),
+      'c2-a': ('concept-2', 'a'),
+      'c2-c': ('concept-2', 'c'),
+      'c3-a': ('concept-3', 'a'),
+      'c3-d': ('concept-3', 'd'),
+      'c3-e': ('concept-3', 'e'),
+    };
+
+    Future<List<String>> ask(
+      List<String> answered, {
+      int count = 3,
+      User? user = _signedIn,
+    }) async {
+      final fake = FakeSupabaseClient(currentUser: user)
+        ..setTableData('target_versions', [
+          {'id': 'version-1', 'target_id': 'target-1', 'status': 'published'},
+        ])
+        ..setTableData('curriculum_nodes', [
+          {'id': 'node-1', 'target_version_id': 'version-1'},
+          {'id': 'node-2', 'target_version_id': 'version-1'},
+        ])
+        ..setTableData('curriculum_node_concepts', [
+          for (final (n, c) in [(1, 1), (1, 2), (2, 3)])
+            {
+              'curriculum_node_id': 'node-$n',
+              'concept_id': 'concept-$c',
+              'weight': 1.0,
+              'relevance': 'core',
+            },
+        ])
+        ..setTableData('assessment_items', [
+          for (final MapEntry(key: id, value: (_, kind)) in kinds.entries)
+            {
+              'id': id,
+              'origin_target_version_id': 'version-1',
+              'interaction_type': kind == 'e' ? 'multi_select' : 'single_choice',
+              'prompt': id,
+              'response_spec': {
+                'options': ['A', 'B'],
+              },
+              'difficulty': kind == 'b' ? 'advanced' : 'beginner',
+              'cognitive_level': switch (kind) {
+                'c' => 'recall',
+                'd' => 'analysis',
+                _ => 'application',
+              },
+            },
+        ])
+        ..setTableData('assessment_item_concepts', [
+          for (final MapEntry(key: id, value: (concept, _)) in kinds.entries)
+            {
+              'assessment_item_id': id,
+              'concept_id': concept,
+              'role': 'primary',
+              'weight': 1.0,
+            },
+        ])
+        ..setTableData('knowledge_concepts', [
+          for (final n in [1, 2, 3]) {'id': 'concept-$n', 'name': 'Concept $n'},
+        ])
+        ..setTableData('learning_events', [
+          for (final id in answered)
+            {'item_type': 'assessment_item', 'item_id': id},
+          // Something else with the same id is not an answer to the question.
+          {'item_type': 'lesson', 'item_id': 'c2-a'},
+        ]);
+      final items = await DiagnosticAssessmentService(
+        supabase: fake,
+      ).generatePreAssessment(
+        targetId: 'target-1',
+        targetVersionId: 'version-1',
+        itemCount: count,
+      );
+      return [for (final entry in items) entry.item.id];
+    }
+
+    test('a first sitting is as before', () async {
+      expect(await ask([]), ['c1-a', 'c2-a', 'c3-a']);
+    });
+
+    test('asks a question like an earlier one of the same objective first, and '
+        'none again', () async {
+      // Like c1-a: c2-a (another concept of the objective), not c3-a (another
+      // objective), not c1-b (harder).
+      expect((await ask(['c1-a'])).first, 'c2-a');
+      // Then new questions, starting with concepts this sitting lacks.
+      expect(await ask(['c1-a', 'c3-a']), ['c2-a', 'c1-b', 'c3-d']);
+      expect(
+        await ask(['c1-a', 'c2-a', 'c3-a'], count: 4),
+        unorderedEquals(['c1-b', 'c2-c', 'c3-d', 'c3-e']),
+      );
+    });
+
+    test('old questions come back only when the new ones run out', () async {
+      final asked = await ask(
+        ['c1-a', 'c2-a', 'c3-a', 'c1-b', 'c2-c'],
+        count: 4,
+      );
+      expect(asked.take(2), ['c3-d', 'c3-e']);
+      expect(asked, hasLength(4));
+      expect(asked.toSet(), hasLength(4));
+    });
+
+    test('a signed-out visitor has no earlier answers to read', () async {
+      expect(await ask(['c1-a'], user: null), ['c1-a', 'c2-a', 'c3-a']);
+    });
+  });
+
   test('assessment-item evidence goes to the server as concept events', () async {
     // user_concept_state is written by the server only (client writes are
     // revoked); evidence is sent through record_events (found 2026-11-30).
@@ -271,6 +385,14 @@ void main() {
     );
   });
 }
+
+const _signedIn = User(
+  id: 'user-1',
+  appMetadata: {},
+  userMetadata: {},
+  aud: 'authenticated',
+  createdAt: '2026-01-01T00:00:00Z',
+);
 
 FakeSupabaseClient _canonicalDiagnosticClient({
   required int itemCount,

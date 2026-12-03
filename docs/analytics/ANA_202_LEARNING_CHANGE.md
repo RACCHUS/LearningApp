@@ -13,7 +13,6 @@ The same person, on the same objective, with **different questions of the same k
 | Only independent checks: not used in lessons, approved, unchanged since their review, not reported as unreliable (`analytics.independent_checks()`, the rule of `get_coverage_matrix`) | A lesson's own questions can be answered from memory of the lesson |
 | Only questions with the same difficulty, thinking level and question type are compared with each other. A question without a thinking level is never compared | An easier second test would look like learning |
 | Only a person's **first** answer to a question, scored by the server | Answers are shown after scoring, so a second try proves nothing |
-| A question whose answer was shown before it was answered never counts | The same |
 | When a new version of a goal copies a question, only the first meeting counts | It is the same question |
 | The dividing time is when the person had marked every lesson of the objective complete, and not taken one back | It only says which answers came before. It is never counted as a result |
 
@@ -42,18 +41,24 @@ People who opted in and finished an objective's lessons in the last 180 days. Th
 - **Verified goal completion.** No outside result, such as a passed exam, is recorded.
 - **Readiness across people.** It is worked out for one person at a time.
 
-A limit to know: the diagnostic of a goal asks the same questions each time, so repeating it gives no new first answers. Later evidence comes from practice exams and other checks.
+## Where the answers come from
+
+Today, only from a goal's **diagnostic**. Timed exams use protected questions and are scored apart, and lesson questions are not independent checks. The diagnostic used to ask the same eight questions every time, so a repeat could never give a second first answer, and this report would have stayed empty.
+
+A repeat now asks new questions: first one like each earlier question (same objective, difficulty, thinking level and type), then any new one. Old questions come back only when the new ones run out. The app reads the person's own `learning_events` to know what they answered; nothing new is recorded. The diagnostic card says that a second sitting asks new questions.
+
+A limit to know: the diagnostic uses choice questions only. On 2026-12-03, in a local copy, 5 of the 8 questions of a first College Algebra sitting and 3 of 8 in Psychology had a question like them in the same objective. More alike questions per objective would let more sittings be compared.
 
 ## First answers: what is kept
 
 `private.item_response_log` (since `20261124120000`) keeps the first answer of people who opted in: the score, the option picked and the time. Three things changed here:
 
 - **The notice said "never your answers".** It was wrong from 2026-11-24. It now names first answers ([words](ANA_101_PRODUCT_EVENT_DICTIONARY.md#the-notice), version `basic-2026-12-04`, approved by the owner on OWNERDATE). On 2026-12-03 production had no opt-in and no logged answer, so nobody was affected.
-- **A question left unanswered in a practice exam was logged as a wrong first answer.** It is now kept apart in `private.item_answers_shown`, and a later answer to it is not a first answer. This also corrects the question statistics.
-- **The export now includes both** (`export_my_scored_answers()`, the person's own only).
+- **A question sent unanswered, only to see its answer, was logged as a wrong first answer.** It is no longer logged. No screen does this today. If the practice exam that does (`MockExamGeneratorService`, not connected) is ever connected, record that the answer was shown first, or a later answer would pass for a first one.
+- **The export now includes first answers** (`export_my_scored_answers()`, the person's own only).
 
-Both are deleted when the person opts out or deletes their account. They are not part of the 90-day clean-up.
+They are deleted when the person opts out or deletes their account. They are not part of the 90-day clean-up.
 
 ## Tests
 
-`supabase/tests/ana_202_learning_change_test.sql` (42 assertions; 29 deliberate faults were tried, and each was caught), the report tests of ANA-108, `test/widgets/product_analytics_privacy_screen_test.dart` and `test/services/product_analytics_privacy_service_test.dart`.
+`supabase/tests/ana_202_learning_change_test.sql` (39 assertions; 26 deliberate faults were tried, and each was caught), the report tests of ANA-108, `test/widgets/product_analytics_privacy_screen_test.dart`, `test/services/product_analytics_privacy_service_test.dart`, and for the repeated diagnostic `test/services/assessment/diagnostic_assessment_service_test.dart`.

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -100,10 +101,86 @@ class DiagnosticAssessmentService {
       );
     }
 
-    return _selectRepresentativeItems(
-      snapshot.items,
-      math.min(itemCount, snapshot.items.length),
+    final count = math.min(itemCount, snapshot.items.length);
+    return _selectForSitting(
+      snapshot,
+      count,
+      await _answeredBefore(snapshot.items),
     );
+  }
+
+  /// The questions this person has answered before, from their own events. When
+  /// that cannot be read, they get the questions of a first sitting.
+  Future<Set<String>> _answeredBefore(
+    List<DiagnosticAssessmentItem> items,
+  ) async {
+    if (_supabase.auth.currentUser == null) return const {};
+    try {
+      final rows = await _supabase
+          .from('learning_events')
+          .select('item_id')
+          .eq('item_type', 'assessment_item')
+          .inFilter('item_id', [for (final entry in items) entry.item.id]);
+      return {for (final row in rows as List) row['item_id'].toString()};
+    } catch (e) {
+      debugPrint('Earlier diagnostic answers could not be read: $e');
+      return const {};
+    }
+  }
+
+  /// Answers are shown after a sitting, so asking the same questions again would
+  /// test memory of them. A repeat therefore asks new ones: first a question
+  /// like each earlier one (same objective, difficulty, thinking level and
+  /// type), which is also what makes the two sittings comparable
+  /// (docs/analytics/ANA_202_LEARNING_CHANGE.md), then any new question. Old
+  /// ones come back only when the new ones run out.
+  List<DiagnosticAssessmentItem> _selectForSitting(
+    _CandidateSnapshot snapshot,
+    int count,
+    Set<String> answered,
+  ) {
+    final fresh = <DiagnosticAssessmentItem>[];
+    final old = <DiagnosticAssessmentItem>[];
+    for (final entry in snapshot.items) {
+      (answered.contains(entry.item.id) ? old : fresh).add(entry);
+    }
+    if (old.isEmpty) return _selectRepresentativeItems(fresh, count);
+
+    Set<String> objectives(DiagnosticAssessmentItem entry) => {
+      for (final concept in entry.concepts)
+        ...?snapshot.objectivesByConcept[concept.conceptId],
+    };
+    (String, Object?, Object) labels(DiagnosticAssessmentItem entry) => (
+      entry.item.difficulty,
+      entry.item.cognitiveLevel,
+      entry.item.interactionType,
+    );
+
+    final selected = <DiagnosticAssessmentItem>[];
+    // In the order of a first sitting, so that its questions are matched first.
+    for (final earlier in _selectRepresentativeItems(old, old.length)) {
+      if (selected.length == count) break;
+      final where = objectives(earlier);
+      for (final entry in fresh) {
+        if (labels(entry) == labels(earlier) &&
+            objectives(entry).any(where.contains)) {
+          selected.add(entry);
+          fresh.remove(entry);
+          break;
+        }
+      }
+    }
+    void fill(Iterable<DiagnosticAssessmentItem> from) => selected.addAll(
+      _selectRepresentativeItems(
+        from.where((entry) => !selected.contains(entry)).toList(),
+        count - selected.length,
+      ),
+    );
+    final covered = {for (final e in selected) e.primaryConcept.conceptId};
+    fill(fresh.where((e) => !covered.contains(e.primaryConcept.conceptId)));
+    fill(fresh);
+    fill(old);
+    return selected;
   }
 
   Future<DiagnosticAssessmentReport> evaluateDiagnosticSession({
@@ -439,14 +516,19 @@ class DiagnosticAssessmentService {
 
     final nodeConceptRows = await _supabase
         .from('curriculum_node_concepts')
-        .select('concept_id, weight, relevance')
+        .select('curriculum_node_id, concept_id, weight, relevance')
         .inFilter('curriculum_node_id', nodeIds)
         .eq('relevance', 'core');
 
     final coreConceptWeights = <String, double>{};
+    final objectivesByConcept = <String, Set<String>>{};
     for (final row in nodeConceptRows as List) {
       final conceptId = row['concept_id']?.toString();
       if (conceptId == null || conceptId.isEmpty) continue;
+      final nodeId = row['curriculum_node_id']?.toString();
+      if (nodeId != null) {
+        objectivesByConcept.putIfAbsent(conceptId, () => {}).add(nodeId);
+      }
       final weight = (row['weight'] as num?)?.toDouble() ?? 1.0;
       final current = coreConceptWeights[conceptId];
       if (current == null || weight > current) {
@@ -598,6 +680,7 @@ class DiagnosticAssessmentService {
       isPublishedVersion: true,
       items: candidates,
       representedConceptIds: represented,
+      objectivesByConcept: objectivesByConcept,
     );
   }
 
@@ -727,10 +810,12 @@ class _CandidateSnapshot {
   final bool isPublishedVersion;
   final List<DiagnosticAssessmentItem> items;
   final Set<String> representedConceptIds;
+  final Map<String, Set<String>> objectivesByConcept;
 
   const _CandidateSnapshot({
     required this.isPublishedVersion,
     required this.items,
     required this.representedConceptIds,
+    this.objectivesByConcept = const {},
   });
 }

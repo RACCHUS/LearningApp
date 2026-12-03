@@ -54,7 +54,7 @@ To change the notice, get the owner's approval for the words, then in one PR cha
 | `basic-2026-11-26` | Outside-study counts |
 | `basic-2026-12-02` | "We also record whether a search found anything, which official links you open, the type of goal you choose and when something fails. We never record the words you search for." |
 | `basic-2026-12-03` | "We also record whether a search found anything, which official links we show you and which you open, the type of goal you choose and when something fails. In groups of five or more people, we count how many come back to study after opening a link. We never record the words you search for." |
-| `basic-2026-12-04` | Adds: "When we score a question, we also keep your first answer to it: whether it was right and, for multiple choice, which option you picked. If you skip a question in a practice exam, we keep only that its answer was shown. We use this to find faulty questions and, in groups of five or more people, to see whether scores go up after studying. We keep it until you opt out or delete your account." "Never your answers" is gone: it was wrong ([ANA-202](ANA_202_LEARNING_CHANGE.md#first-answers-what-is-kept)) |
+| `basic-2026-12-04` | Adds: "When we score a question, we also keep your first answer to it: whether it was right and, for multiple choice, which option you picked. We use this to find faulty questions and, in groups of five or more people, to see whether scores go up after studying. We keep it until you opt out or delete your account." "Never your answers" is gone: it was wrong ([ANA-202](ANA_202_LEARNING_CHANGE.md#first-answers-what-is-kept)) |
 
 ## Adding an event or value
 

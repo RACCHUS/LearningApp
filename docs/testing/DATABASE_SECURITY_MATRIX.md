@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 141 test files, 3219 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 141 test files, 3216 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -27,7 +27,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Catalog, taxonomy & versioning | 16 | 331 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 61 | 1357 | 18 | 35 | 357 | 104 | 7 |
+| Other | 61 | 1354 | 18 | 35 | 356 | 102 | 7 |
 
 ## Files with no security signal
 
@@ -144,7 +144,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `ana_107_product_daily_rollup_test.sql` | Other | 24 | authenticated | 4 | 6 | 3 | 0 |
 | `ana_108_admin_surfaces_test.sql` | Other | 67 | authenticated | 2 | 5 | 2 | 0 |
 | `ana_201_official_link_journey_test.sql` | Other | 31 | authenticated | 1 | 2 | 2 | 0 |
-| `ana_202_learning_change_test.sql` | Other | 42 | anon, authenticated | 3 | 5 | 4 | 0 |
+| `ana_202_learning_change_test.sql` | Other | 39 | anon, authenticated | 3 | 4 | 2 | 0 |
 | `ana_204_gap_report_test.sql` | Other | 42 | authenticated | 2 | 6 | 3 | 0 |
 | `analytics_retention_schedule_test.sql` | Other | 13 | authenticated | 2 | 3 | 3 | 0 |
 | `champion_challenger_test.sql` | Other | 18 | authenticated | 4 | 11 | 1 | 0 |

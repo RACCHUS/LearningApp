@@ -188,7 +188,11 @@ void main() {
     await open(tester, _Service(), 'Learning & content');
     final compared = find.text('Could be compared');
     expect(compared, findsNWidgets(2));
-    expect(valueOf('Finished all lessons'), 'Withheld (fewer than 5 people)');
+    // Four more than the twenty below finished.
+    expect(
+      valueOf('Finished all lessons'),
+      'Withheld (fewer than 5 other people)',
+    );
     expect(valueOf('Could be compared'), '21 objectives by 20 people');
     expect(valueOf('Scored higher'), '15 people');
     expect(valueOf('Scored the same'), '0 people');

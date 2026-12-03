@@ -2,7 +2,7 @@
 
 **Status:** Live since 2026-12-02 (migration `20261205010000`). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §11 and §12, ANA-108.
 
-`/admin/analytics` has these reports over one period: the last 1, 7 or 30 days. The Gaps report beside them is [ANA-204](ANA_204_GAP_REPORT.md). Administrators only. Nothing new was collected for them. The official-link figures added since need one new event ([ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md)), and the scores before and after the lessons need one new record ([ANA-202](ANA_202_LEARNING_CHANGE.md)).
+`/admin/analytics` has these reports over one period: the last 1, 7 or 30 days. The Gaps report beside them is [ANA-204](ANA_204_GAP_REPORT.md). Administrators only. Nothing new was collected for them. The official-link figures added since need one new event ([ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md)).
 
 | Report | Function | Says |
 |---|---|---|

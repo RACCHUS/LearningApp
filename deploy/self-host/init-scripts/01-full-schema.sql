@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 218 immutable migrations
--- Generated: 2026-12-03T16:46:30.908913Z
+-- Generated: 2026-12-03T17:14:58.235605Z
 -- ====================================================================
 
 BEGIN;
@@ -63691,10 +63691,10 @@ INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261
 --    they finished its lessons, in the week after, and later. Only independent
 --    checks count. Lessons opened, study time and people's own marks never do;
 --    finishing the lessons only says which answers came before and which after.
--- 2. The answer log keeps first answers. A question left unanswered in a
---    practice exam was logged as a wrong first answer, and its answer was then
---    shown. It is now kept apart as "answer shown", and a later answer to it is
---    not a first answer.
+-- 2. The answer log keeps first answers. A question sent unanswered, only to see
+--    its answer, was logged as a wrong first answer. It is no longer logged. No
+--    screen does this today. Before one does, "answer shown" must be recorded,
+--    or a later answer would pass for a first one.
 -- 3. People can export the first answers kept about them.
 -- 4. The notice said we never record answers, but the log has kept first
 --    answers of people who opted in since 20261124120000. The notice now says
@@ -63704,39 +63704,6 @@ INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261
 --    answer.
 
 -- 1. The answer log --------------------------------------------------------------
-
-CREATE TABLE private.item_answers_shown (
-  item_id uuid NOT NULL REFERENCES public.assessment_items(id) ON DELETE CASCADE,
-  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  shown_at timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (item_id, user_id)
-);
-CREATE INDEX item_answers_shown_user_idx ON private.item_answers_shown (user_id);
-ALTER TABLE private.item_answers_shown ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE private.item_answers_shown FROM PUBLIC, anon, authenticated;
-GRANT ALL ON TABLE private.item_answers_shown TO service_role;
-COMMENT ON TABLE private.item_answers_shown IS
-  'Opted-in learners only: a question whose answer was shown before they answered it. Deleted with the consent or the account.';
-
-CREATE OR REPLACE FUNCTION private.forget_item_responses_on_consent_change()
-RETURNS trigger
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = ''
-AS $$
-BEGIN
-  IF TG_OP = 'DELETE' THEN
-    DELETE FROM private.item_response_log WHERE user_id = OLD.user_id;
-    DELETE FROM private.item_answers_shown WHERE user_id = OLD.user_id;
-    RETURN OLD;
-  END IF;
-  IF NOT NEW.consented THEN
-    DELETE FROM private.item_response_log WHERE user_id = NEW.user_id;
-    DELETE FROM private.item_answers_shown WHERE user_id = NEW.user_id;
-  END IF;
-  RETURN NEW;
-END;
-$$;
 
 CREATE OR REPLACE FUNCTION public.grade_and_record_assessment_items(p_responses jsonb)
 RETURNS jsonb
@@ -63753,18 +63720,6 @@ BEGIN
   IF v_uid IS NOT NULL AND EXISTS (
     SELECT 1 FROM analytics.product_consents pc WHERE pc.user_id = v_uid AND pc.consented
   ) THEN
-    -- Left unanswered: the app sends false to see the answer. Not an answer.
-    INSERT INTO private.item_answers_shown (item_id, user_id)
-    SELECT DISTINCT ai.id, v_uid
-    FROM jsonb_array_elements(v_results) r
-    JOIN public.assessment_items ai ON ai.id::text = r.value->>'item_id'
-    WHERE r.value->>'error' IS NULL
-      AND EXISTS (SELECT 1 FROM jsonb_array_elements(p_responses) q
-                   WHERE q.value->>'item_id' = r.value->>'item_id'
-                     AND q.value->'response' = 'false'::jsonb)
-      AND NOT EXISTS (SELECT 1 FROM private.item_response_log l
-                       WHERE l.item_id = ai.id AND l.user_id = v_uid)
-    ON CONFLICT (item_id, user_id) DO NOTHING;
     INSERT INTO private.item_response_log (item_id, user_id, score, selected)
     SELECT DISTINCT ON (ai.id) ai.id, v_uid,
            greatest(0, least(1, (r.value->>'score')::numeric)),
@@ -63779,9 +63734,8 @@ BEGIN
     ) req ON true
     WHERE r.value->>'error' IS NULL
       AND jsonb_typeof(r.value->'score') = 'number'
-      -- Nothing answered after its answer was shown is a first answer.
-      AND NOT EXISTS (SELECT 1 FROM private.item_answers_shown s
-                       WHERE s.item_id = ai.id AND s.user_id = v_uid)
+      -- Left unanswered: the app sends false to see the answer. Not an answer.
+      AND req.value->'response' <> 'false'::jsonb
     ON CONFLICT (item_id, user_id) DO NOTHING;
   END IF;
   RETURN v_results;
@@ -63802,18 +63756,12 @@ BEGIN
   IF v_user IS NULL THEN
     RAISE EXCEPTION 'Authenticated account required' USING ERRCODE = '42501';
   END IF;
-  RETURN pg_catalog.jsonb_build_object(
-    'first_answers', (
-      SELECT coalesce(pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object(
-               'question_id', r.item_id, 'score', r.score,
-               'option_chosen', r.selected, 'answered_at', r.responded_at)
-               ORDER BY r.responded_at, r.item_id), '[]'::jsonb)
-        FROM private.item_response_log AS r WHERE r.user_id = v_user),
-    'answers_shown', (
-      SELECT coalesce(pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object(
-               'question_id', s.item_id, 'shown_at', s.shown_at)
-               ORDER BY s.shown_at, s.item_id), '[]'::jsonb)
-        FROM private.item_answers_shown AS s WHERE s.user_id = v_user));
+  RETURN (
+    SELECT coalesce(pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object(
+             'question_id', r.item_id, 'score', r.score,
+             'option_chosen', r.selected, 'answered_at', r.responded_at)
+             ORDER BY r.responded_at, r.item_id), '[]'::jsonb)
+      FROM private.item_response_log AS r WHERE r.user_id = v_user);
 END;
 $$;
 REVOKE ALL ON FUNCTION public.export_my_scored_answers() FROM PUBLIC, anon, authenticated;
@@ -64003,21 +63951,14 @@ AS $$
        AND max(d.at) >= p_asof - interval '180 days'
   ), questions AS (
     SELECT DISTINCT c.item_id, c.content_sha256 FROM checks AS c
-  ), seen AS (
-    SELECT r.user_id, q.content_sha256, r.item_id, r.score, r.responded_at AS at
+  ), firsts AS (
+    -- A new version of a goal copies its questions. Only the first time counts.
+    SELECT DISTINCT ON (r.user_id, q.content_sha256)
+           r.user_id, r.item_id, r.score, r.responded_at AS at
       FROM private.item_response_log AS r
       JOIN questions AS q ON q.item_id = r.item_id
       JOIN people AS p ON p.user_id = r.user_id
-    UNION ALL
-    SELECT s.user_id, q.content_sha256, s.item_id, NULL, s.shown_at
-      FROM private.item_answers_shown AS s
-      JOIN questions AS q ON q.item_id = s.item_id
-      JOIN people AS p ON p.user_id = s.user_id
-  ), firsts AS (
-    -- A new version of a goal copies its questions. Only the first time counts.
-    SELECT DISTINCT ON (s.user_id, s.content_sha256) s.*
-      FROM seen AS s
-     ORDER BY s.user_id, s.content_sha256, s.at, s.score NULLS FIRST
+     ORDER BY r.user_id, q.content_sha256, r.responded_at, r.item_id
   ), marks AS (
     SELECT a.user_id, c.objective_id, c.difficulty, c.cognitive_level, c.interaction_type,
            a.score, a.at < f.at AS before_lessons,
@@ -64026,7 +63967,6 @@ AS $$
       FROM firsts AS a
       JOIN checks AS c ON c.item_id = a.item_id AND c.cognitive_level IS NOT NULL
       JOIN finished AS f ON f.user_id = a.user_id AND f.objective_id = c.objective_id
-     WHERE a.score IS NOT NULL
   ), matched AS (
     -- Questions are compared only with questions carrying the same three labels.
     SELECT m.user_id, m.objective_id,

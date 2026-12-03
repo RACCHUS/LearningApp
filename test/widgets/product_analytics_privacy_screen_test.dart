@@ -124,10 +124,9 @@ void main() {
     expect(firstAnswersNotice,
         'When we score a question, we also keep your first answer to it: '
         'whether it was right and, for multiple choice, which option you '
-        'picked. If you skip a question in a practice exam, we keep only that '
-        'its answer was shown. We use this to find faulty questions and, in '
-        'groups of five or more people, to see whether scores go up after '
-        'studying. We keep it until you opt out or delete your account.');
+        'picked. We use this to find faulty questions and, in groups of five '
+        'or more people, to see whether scores go up after studying. We keep '
+        'it until you opt out or delete your account.');
     expect(find.textContaining('your answers'), findsNothing);
     expect(outsideStudyCountsNotice,
         contains('never record the names or links'));

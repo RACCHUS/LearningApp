@@ -420,7 +420,10 @@ List<Widget> _learningChange(LearningChange c) => [
     children: [
       AnalyticsFigure(
         'Finished all lessons',
-        analyticsCount(c.finished, 'objective', 'objectives'),
+        // Fewer than five finished, or fewer than five more than those compared.
+        c.finished.isWithheld && (c.after.compared.count ?? 0) > 0
+            ? 'Withheld (fewer than 5 other people)'
+            : analyticsCount(c.finished, 'objective', 'objectives'),
       ),
       ..._comparison(
         c.after,

@@ -5,7 +5,7 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(42);
+SELECT plan(39);
 
 SELECT is((SELECT approved_policy_version FROM analytics.product_release_gate WHERE id = 1),
   'basic-2026-12-04', 'The notice that names first answers is the approved one');
@@ -107,27 +107,21 @@ BEGIN
   RESET ROLE;
   RETURN v;
 END $$;
-CREATE FUNCTION pg_temp.kept(n integer) RETURNS integer[] LANGUAGE sql AS $$
-  SELECT ARRAY[(SELECT count(*)::int FROM private.item_response_log WHERE user_id = pg_temp.person(n)),
-               (SELECT count(*)::int FROM private.item_answers_shown WHERE user_id = pg_temp.person(n))] $$;
+CREATE FUNCTION pg_temp.kept(n integer) RETURNS integer LANGUAGE sql AS
+$$ SELECT count(*)::int FROM private.item_response_log WHERE user_id = pg_temp.person(n) $$;
 SELECT is(pg_temp.grade(11, 1, 'false')->0->'scoring_spec'->'correct_value', '21'::jsonb,
   'A question left unanswered still shows its answer');
-SELECT is(pg_temp.kept(11), ARRAY[0, 1], 'but is not logged as a wrong first answer');
-SELECT is(pg_temp.grade(11, 1, '"21"')->0->>'is_correct', 'true', 'Answering it later is graded');
-SELECT is(pg_temp.kept(11), ARRAY[0, 1], 'and is not a first answer: the answer had been shown');
+SELECT is(pg_temp.kept(11), 0, 'but is not logged as a wrong first answer');
 SELECT pg_temp.grade(11, 2, '"0"');
-SELECT pg_temp.grade(11, 2, 'false');
-SELECT is(pg_temp.kept(11), ARRAY[1, 1], 'A question answered first stays a first answer');
+SELECT pg_temp.grade(11, 2, '"22"');
+SELECT is(pg_temp.kept(11), 1, 'Answering twice keeps one answer');
 SELECT is((SELECT score FROM private.item_response_log WHERE user_id = pg_temp.person(11)), 0::numeric,
-  'A wrong answer is logged as wrong');
-SELECT pg_temp.grade(3, 1, 'false'), pg_temp.grade(3, 2, '"22"');
-SELECT is(pg_temp.kept(3), ARRAY[0, 0], 'Nothing is kept about a person who did not opt in');
-SELECT pg_temp.grade(NULL, 1, 'false');
-SELECT is((SELECT count(*)::int FROM private.item_answers_shown s JOIN q ON q.id = s.item_id), 1,
+  'the first, which was wrong');
+SELECT pg_temp.grade(3, 2, '"22"');
+SELECT is(pg_temp.kept(3), 0, 'Nothing is kept about a person who did not opt in');
+SELECT pg_temp.grade(NULL, 2, '"22"');
+SELECT is((SELECT count(*)::int FROM private.item_response_log r JOIN q ON q.id = r.item_id), 1,
   'nor about a signed-out visitor');
-SELECT ok(NOT has_table_privilege('authenticated', 'private.item_answers_shown', 'select, insert, update, delete')
-      AND NOT has_table_privilege('anon', 'private.item_answers_shown', 'select, insert, update, delete'),
-  'Nobody but the server can read or write it');
 
 -- Export ---------------------------------------------------------------------
 CREATE FUNCTION pg_temp.export(n integer) RETURNS jsonb LANGUAGE plpgsql AS $$
@@ -141,18 +135,16 @@ BEGIN
   RESET ROLE;
   RETURN v;
 END $$;
-SELECT is((SELECT jsonb_build_array(e->'first_answers'->0->'question_id', e->'first_answers'->0->'score',
-                    jsonb_array_length(e->'first_answers'), e->'answers_shown'->0->'question_id',
-                    jsonb_array_length(e->'answers_shown'))
+SELECT is((SELECT jsonb_build_array(e->0->'question_id', e->0->'score', jsonb_array_length(e))
              FROM pg_temp.export(11) AS e),
-  (SELECT jsonb_build_array((SELECT id FROM q WHERE n = 2), 0, 1, (SELECT id FROM q WHERE n = 1), 1)),
-  'The export holds the person''s own first answer and shown answer');
-SELECT is(pg_temp.export(12), '{"first_answers":[],"answers_shown":[]}'::jsonb, 'and nobody else''s');
+  jsonb_build_array((SELECT id FROM q WHERE n = 2), 0, 1),
+  'The export holds the person''s own first answer');
+SELECT is(pg_temp.export(12), '[]'::jsonb, 'and nobody else''s');
 SELECT throws_ok($$ SELECT pg_temp.export(NULL) $$, '42501', NULL, 'It needs a signed-in person');
 SELECT ok(NOT has_function_privilege('anon', 'public.export_my_scored_answers()', 'execute'),
   'A signed-out visitor cannot call it');
 UPDATE analytics.product_consents SET consented = false WHERE user_id = pg_temp.person(11);
-SELECT is(pg_temp.kept(11), ARRAY[0, 0], 'Withdrawing deletes both');
+SELECT is(pg_temp.kept(11), 0, 'Withdrawing deletes it');
 UPDATE analytics.product_consents SET consented = true WHERE user_id = pg_temp.person(11);
 
 -- Before and after -------------------------------------------------------------
@@ -219,12 +211,10 @@ SELECT is(pg_temp.change(), (SELECT r FROM base), 'Finished more than 180 days a
 -- Person 39 only answered afterwards.
 SELECT pg_temp.mark(n, n, 1, '31 days'), pg_temp.mark(n, n, 2, '30 days')
   FROM (VALUES (34), (35), (36), (37), (39)) AS x(n);
-SELECT pg_temp.answer(34, 35, 0, 0, '50 days'), pg_temp.answer(34, 37, 4, 0, '40 days'),
+SELECT pg_temp.answer(34, 36, 0, 0, '50 days'), pg_temp.answer(34, 37, 4, 0, '40 days'),
        pg_temp.answer(34, 36, 1, 1, '29 days'), pg_temp.answer(39, 39, 2, 1, '29 days');
-INSERT INTO private.item_answers_shown (item_id, user_id, shown_at)
-SELECT q.id, pg_temp.person(36), now() - interval '50 days' FROM q WHERE q.n = 0;
 SELECT is(pg_temp.change()->'after', (SELECT r->'after' FROM base),
-  'A question already answered or shown in an older version is not new evidence, and one side is no pair');
+  'A question already answered in an older version is not new evidence, and one side is no pair');
 SELECT is(pg_temp.change()->'finished', '{"status":"measured","people":25,"count":25}'::jsonb,
   'Those five finished, without a pair');
 DELETE FROM private.learner_progress_events WHERE user_id = pg_temp.person(37);

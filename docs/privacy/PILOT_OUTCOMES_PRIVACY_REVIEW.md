@@ -44,9 +44,9 @@ Reviewer: Claude (AI agent), under the owner's delegation. Reviewed: [ANA-202](.
 
 - **Correction.** This review passed `private.item_response_log` on consent, but missed that the opt-in notice said "never your answers". The notice now names first answers, and its new version withdraws every earlier opt-in. On 2026-12-03 production had no opt-in and no logged answer, so nobody was affected.
 - **New use.** First answers are also used to compare a person's scores before finishing an objective's lessons, in the week after, and up to day 60. The notice says so. Nobody is asked to come back, reminded or assigned to anything, so this is not the delayed follow-up that §4 holds back, and `analytics.pilot_outcomes` is still not needed.
-- **New record.** `private.item_answers_shown`: item, person and time, for a question whose answer was shown before it was answered. Same consent, same deletion and no reader except the server.
-- **Retention.** Both are kept until the person opts out or deletes the account. Comparing needs months, and the notice says it.
-- **Access.** The person's export includes both.
+- **New record.** None.
+- **Retention.** First answers are kept until the person opts out or deletes the account. Comparing needs months, and the notice says it.
+- **Access.** The person's export now includes them.
 - **Disclosure.** Administrators only. Five people or zero, averages from 20 people, directions all together or not at all, and the number who finished is withheld when it would reveal a group of one to four.
 
 Verdict: acceptable once the owner has approved the words of the notice (approved OWNERDATE). §4 still applies to route assignment, reminders to come back, and new pilot instrumentation.
