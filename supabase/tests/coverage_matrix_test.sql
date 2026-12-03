@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(9);
+select plan(13);
 
 insert into public.learning_targets (id, target_type, title, slug) values
   ('ce000000-0000-4000-8000-000000000010', 'curriculum_standard', 'Cov Book', 'test-cov-book');
@@ -18,6 +18,8 @@ insert into public.curriculum_node_lessons (curriculum_node_id, lesson_id, sort_
 insert into public.lesson_blocks (lesson_id, block_type, sort_order, content) values
   ('ce000000-0000-4000-8000-000000000101', 'markdown', 1, '{"text":"Read this."}'),
   ('ce000000-0000-4000-8000-000000000101', 'markdown', 2, '{"text":"**Example 1: Find it**"}'),
+  ('ce000000-0000-4000-8000-000000000101', 'markdown', 4, '{"text":"### Applied Problem: Break-even\n\nSo x = 240."}'),
+  ('ce000000-0000-4000-8000-000000000101', 'markdown', 5, '{"text":"See the Applied Problem above."}'),
   ('ce000000-0000-4000-8000-000000000101', 'practice_prompt', 3, '{"prompt":"Try it"}');
 
 select is(public.get_coverage_matrix('test-cov-book')->'objectives', '[]'::jsonb,
@@ -27,8 +29,19 @@ update public.target_versions set status = 'published' where id = 'ce000000-0000
 
 create temp table m as select public.get_coverage_matrix('test-cov-book')->'objectives' as v;
 select is(jsonb_array_length((select v from m)), 2, 'one row per objective');
-select is((select v->0->>'teach_blocks' from m), '2', 'reading blocks count as teach');
-select is((select v->0->>'example_blocks' from m), '1', 'imported worked examples count as examples');
+select is((select v->0->>'teach_blocks' from m), '4', 'reading blocks count as teach');
+select is((select v->0->>'example_blocks' from m), '2',
+  'imported worked examples, and problems worked under an Applied Problem heading, count as examples');
+-- One rule (migration 20261208020000) for the matrix, rescue and version evidence.
+select ok(private.is_example_block('example', '{}'), 'an example block is an example');
+select ok(not private.is_example_block('callout', '{"text":"**Example**"}')
+  and not private.is_example_block('markdown', '{}') and not private.is_example_block('markdown', null),
+  'other blocks and empty text are not');
+select is(private.version_evidence('ce000000-0000-4000-8000-000000000011')->>'example_blocks', '2',
+  'version evidence counts the same blocks');
+select ok(not has_function_privilege('authenticated', 'private.is_example_block(text, jsonb)', 'execute')
+  and not has_function_privilege('anon', 'private.is_example_block(text, jsonb)', 'execute'),
+  'the rule is not callable from the app');
 select is((select v->0->>'unreviewed' from m), 'true', 'unreviewed content is flagged');
 select is((select v->1->>'lessons' from m), '0', 'an objective with no lesson is a gap row');
 -- Reuse-value priority (migration 20261123030000): missing roles / 4 times

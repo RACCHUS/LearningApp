@@ -123,6 +123,11 @@ class WantedBoardException implements Exception {
     for (final c in codes) {
       if (text.contains(c)) return WantedBoardException(c);
     }
+    // Without a session the database refuses the call before the function's own
+    // checks run, so there is no code of ours to read.
+    if (text.contains('permission denied for function')) {
+      return WantedBoardException('authentication_required');
+    }
     return WantedBoardException('unknown');
   }
 

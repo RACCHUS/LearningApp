@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/providers/lesson_contribution_provider.dart';
 import 'package:learning_pwa/screens/community/wanted_board_screen.dart';
 import 'package:learning_pwa/services/community/wanted_board_service.dart';
@@ -18,6 +19,7 @@ class FakeWanted extends WantedBoardService {
   final List<WantedNeed> proposed;
   final calls = <String>[];
   WantedBoardException? failNext;
+  WantedBoardException? failBoard;
 
   Future<void> _maybeFail() async {
     final f = failNext;
@@ -26,7 +28,12 @@ class FakeWanted extends WantedBoardService {
   }
 
   @override
-  Future<List<WantedNeed>> board() async => needs;
+  Future<List<WantedNeed>> board() async {
+    final f = failBoard;
+    failBoard = null;
+    if (f != null) throw f;
+    return needs;
+  }
 
   List<WantedPriority> priorities = const [];
 
@@ -156,6 +163,67 @@ void main() {
     ).read(on.notifier).state = true;
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('wanted_need_n1')), findsOneWidget);
+  });
+
+  testWidgets('signed out: asks to log in, then loads', (tester) async {
+    final service = FakeWanted(needs: [vlookup])
+      ..failBoard = WantedBoardException.from(
+        const PostgrestException(
+          message: 'permission denied for function wanted_board',
+          code: '42501',
+        ),
+      );
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const WantedBoardScreen()),
+        GoRoute(
+          path: '/login',
+          builder: (context, _) => TextButton(
+            onPressed: () => context.pop(),
+            child: const Text('login page'),
+          ),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          wantedBoardEnabledProvider.overrideWithValue(true),
+          wantedBoardServiceProvider.overrideWithValue(service),
+          contributionRolesProvider.overrideWith(
+            (ref) async =>
+                const ContributionRoles(moderator: false, admin: false),
+          ),
+        ],
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Please sign in to use the Wanted Board.'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('wanted_propose')), findsNothing);
+    expect(find.textContaining('Retry'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('wanted_log_in')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('login page'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('wanted_need_n1')), findsOneWidget);
+    expect(find.byKey(const Key('wanted_propose')), findsOneWidget);
+  });
+
+  testWidgets('any other failure offers Retry', (tester) async {
+    await pump(
+      tester,
+      FakeWanted(needs: [vlookup])..failBoard = WantedBoardException('unknown'),
+    );
+    expect(find.byKey(const Key('wanted_log_in')), findsNothing);
+    await tester.tap(find.byKey(const Key('wanted_retry')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('wanted_need_n1')), findsOneWidget);
   });
 
