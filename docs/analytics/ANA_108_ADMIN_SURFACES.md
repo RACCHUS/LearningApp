@@ -22,7 +22,10 @@
 
 The overview follows the second rule since this migration. Before, it showed each total once five people were active, even if one person had done the thing counted.
 
-One limit remains. The overview shows all events of the period together, so an administrator who subtracts every shown count can learn how many *events* a withheld group caused. They cannot learn who, or how many people.
+Two limits remain, both for an administrator who does arithmetic:
+
+- The overview shows all events of the period together. Subtracting every shown count gives how many *events* a withheld group caused, but not who, or how many people.
+- Each period is checked alone. Comparing two periods, or the same one before and after a new event, can show that one more person did something. It does not show who.
 
 ## Definitions
 
