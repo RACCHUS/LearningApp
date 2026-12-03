@@ -2,7 +2,7 @@
 
 **Started:** 2026-12-02, after Phase 2 went live ([EXCEL_WORKBOOK_CHECK.md](EXCEL_WORKBOOK_CHECK.md)).
 **Plan:** [SOFTWARE_LEARNING_PLAN.md](../../SOFTWARE_LEARNING_PLAN.md) §12, Phase 3 (controlled course expansion).
-**Status:** first slice (Word) built. Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
+**Status:** first slice (Word) published to production on 2026-12-03 (UTC). Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
 
 **Who decided what.** The owner said "Proceed with plan" on 2026-12-02. Every choice below was made by the AI developer (Claude) under the owner's delegation of plan decisions (2026-11-24) and has had no human review.
 
@@ -43,6 +43,25 @@ Nothing is uploaded. LearningApp does not see the document.
 - A real screen reader. The lesson gives keyboard routes and a non-visual way to read a line's style in Word for Windows, but nobody has tried them with assistive technology. On a Mac and in Word for the web the lesson says it has no keyboard-only route for the Title style.
 - The Apply Styles box (Ctrl+Shift+S). Microsoft's shortcut list names the pane; that its Style Name box shows the current style and applies a typed one rests on the reviewers' and the author's knowledge. An attempt to read the pane by automation failed.
 - Any learner. No one has used the lesson yet.
+
+### Published
+
+Merged in RACCHUS/LearningApp#494 and published through the controlled curriculum ingestion workflow from main, with the held-out file. The owner said "Proceed" in chat; the AI developer approved the production gate for both runs under the owner's standing delegation.
+
+| Step | Run | Result |
+|---|---|---|
+| Dry run | 47005551339 | Passed, no writes |
+| Publish | 47005699762 | Passed: draft, held-out checks, review-ready, published |
+
+Checked in production afterwards (read-only queries): target `software-word-fundamentals` is published and public; version `WORD-PILOT-1` is published; one public lesson with five blocks, ten questions and five flashcards; one domain and one objective; both concepts active; six held-out checks, each recorded as approved by an AI reviewer.
+
+Checked on the live site as a guest, in one desktop browser: the course is found by Library search; its page shows the version, readiness as "Not Yet Assessed" and the notice that the checks were written and reviewed by AI; the lesson shows the table, the instructions, the accessibility note, the ten-point rubric with its "isn't independently verified" line, and the questions; one question was answered and showed its explanation. No console errors. Not checked: signed in, a phone, or the held-out check session itself.
+
+### Found while checking: the Library calls the course a "Certification"
+
+The Library and the course page label this course, and Excel Fundamentals, "Certification". Neither is one, and each course's description says so. The cause is older than this slice: a manifest that names no target type is stored as `certification`, and the allowed types (career, academic program, certification, licensure exam, standardized exam, curriculum standard, professional license) have none for a plain course. Ten published targets carry the label. Three are real certifications. The other seven are not: the two software courses, Programming Fundamentals, the two open textbooks, and the two CLEP exams (which are exams, not certifications).
+
+Fixing it needs a new target type in the database and a label for it in the app, so it is engine work and was not done in this content-only slice. It should be fixed before a third software title is added.
 
 ## Phase 3 exit criteria
 
