@@ -43,6 +43,7 @@ void main() {
     WidgetTester tester,
     Widget screen, {
     required Set<String>? withContent,
+    List<LearningTarget>? goals,
   }) async {
     tester.view.physicalSize = const Size(1200, 4000);
     tester.view.devicePixelRatio = 1;
@@ -62,7 +63,7 @@ void main() {
             .overrideWith((ref) => Future.value(const [])),
         for (final search in [null, 'Goal'])
           targetsListProvider((type: null, types: null, search: search))
-              .overrideWith((ref) => Future.value([_empty, _full])),
+              .overrideWith((ref) => Future.value(goals ?? [_empty, _full])),
         targetIdsWithContentProvider
             .overrideWith((ref) => Future.value(withContent)),
         searchConceptsProvider('Goal')
@@ -88,6 +89,15 @@ void main() {
     await pump(tester, const LibraryScreen(), withContent: {_full.id});
     expect(fullTile, findsOneWidget);
     expect(emptyTile, findsNothing);
+  });
+
+  testWidgets('browsing leaves out no goal you can study', (tester) async {
+    final goals = [for (var i = 0; i < 9; i++) _goal('full-$i')];
+    await pump(tester, const LibraryScreen(),
+        goals: goals, withContent: {for (final g in goals) g.id});
+    for (final g in goals) {
+      expect(find.byKey(Key('library-target-${g.id}')), findsOneWidget);
+    }
   });
 
   testWidgets('a failed check never hides goals', (tester) async {

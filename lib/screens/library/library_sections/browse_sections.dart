@@ -200,7 +200,7 @@ extension _LibraryBrowseSections on _LibraryScreenState {
           ),
         )
       else
-        ...targets.take(6).map(
+        ...targets.map(
           (t) => ListTile(
             key: Key('library-target-${t.id}'),
             leading: Text(t.displayEmoji, style: const TextStyle(fontSize: 20)),

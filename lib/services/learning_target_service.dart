@@ -64,7 +64,7 @@ class LearningTargetService {
         query = query.ilike('title', '%${search.trim()}%');
       }
 
-      final response = await query.order('title').limit(limit);
+      final response = await query.order('title', ascending: true).limit(limit);
       return (response as List).map((json) => LearningTarget.fromJson(json)).toList();
     } catch (e) {
       debugPrint('❌ Error fetching learning targets: $e');
