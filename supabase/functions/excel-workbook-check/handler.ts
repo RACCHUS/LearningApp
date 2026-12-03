@@ -3,7 +3,8 @@
 //
 // Order matters here and the tests pin it:
 //   1. cheap refusals (method, attempt id, declared size) before anything else;
-//   2. the learner's token is confirmed by the Auth server;
+//   2. a token issued to an outside assistant is refused (MKT-205), then the
+//      learner's token is confirmed by the Auth server;
 //   3. the database opens a check (gate on, attempt theirs, open, under its
 //      limits) BEFORE one byte of the upload is read;
 //   4. the upload is read into memory, never more than the limit, and never
@@ -12,6 +13,7 @@
 // The response and the logs carry codes and counts only: no workbook content,
 // no formula text, no account or attempt identifiers.
 
+import { isOutsideClientToken } from '../_shared/outside_client.ts';
 import { MAX_WORKBOOK_BYTES, readBudgetWorkbook } from './xlsx_reader.ts';
 import {
   type Assessment,
@@ -166,9 +168,12 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
     if (Number(declared) === 0) return reply(400, { code: 'empty' });
   }
 
+  const authorization = req.headers.get('authorization') ?? '';
+  if (isOutsideClientToken(authorization)) return reply(403, { code: 'outside_client_not_allowed' });
+
   let learner: Learner | null;
   try {
-    learner = await deps.identify(req.headers.get('authorization') ?? '');
+    learner = await deps.identify(authorization);
   } catch {
     deps.note('identify_failed', {});
     return reply(503, { code: 'unavailable' });

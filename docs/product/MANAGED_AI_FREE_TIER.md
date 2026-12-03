@@ -16,6 +16,7 @@ Switch: `ai.managed`. It is **off**, and `release_ready` is true, so the owner c
 | $0 ceiling | Use a key from a Google AI Studio project **without billing**. Google then stops at the free quota instead of charging |
 | Switch off means zero calls | `public.ai_managed_admit` refuses before any provider call |
 | Signed-in learners only | The function checks the user's JWT |
+| Not for outside assistants (MKT-205) | A token issued to an outside OAuth client is refused with 403 before anything is counted (`supabase/functions/_shared/outside_client.ts`) |
 | Per-learner cap (default 10 a day) | `private.ai_managed_settings.per_user_daily_limit` |
 | Shared cap (default 200 a day) | `shared_daily_limit`. Reaching it pauses free AI for everyone until the next reset |
 | Gemini says the daily quota is used up | `429 RESOURCE_EXHAUSTED` with a per-day quota pauses free AI until the next **midnight Pacific**, when Gemini resets daily quotas |
