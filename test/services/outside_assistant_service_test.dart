@@ -168,10 +168,10 @@ void main() {
 
   test('a name cannot hide or reorder text, and is cut', () {
     expect(assistantName('  Study\n\thelper '), 'Study helper');
-    expect(assistantName('Safe‮gnp.exe\u0000​'), 'Safegnp.exe');
+    expect(assistantName('Safe\u202Egnp.exe\u0000\u200B'), 'Safegnp.exe');
     expect(assistantName('a' * 80), '${'a' * 60}…');
     expect(assistantName('📚' * 80), '${'📚' * 60}…');
-    for (final empty in [null, 7, '', ' ​ ']) {
+    for (final empty in [null, 7, '', ' \u200B ']) {
       expect(assistantName(empty), 'An assistant without a name');
     }
   });
