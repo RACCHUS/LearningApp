@@ -220,6 +220,25 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
 
     final bool isSearching = _query.trim().isNotEmpty;
+
+    // Goals nobody has written lessons for are not offered while browsing.
+    // Search still finds them, labelled and after the ones you can study.
+    final targetIdsWithContent = ref.watch(targetIdsWithContentProvider);
+    final contentIds = targetIdsWithContent.valueOrNull;
+    bool hasContent(LearningTarget t) =>
+        contentIds == null ||
+        contentIds.contains(t.id) ||
+        (userId != null && t.createdBy == userId);
+    if (isSearching) {
+      targets = [
+        ...targets.where(hasContent),
+        ...targets.where((t) => !hasContent(t)),
+      ];
+    } else if (!effectiveScoped) {
+      targets = targetIdsWithContent.isLoading && !targetIdsWithContent.hasValue
+          ? const []
+          : targets.where(hasContent).toList();
+    }
     final bool showWordsResult = isSearching && _matchesWordPractice(_query);
     final int totalSearchResults = targets.length +
         courses.length +
@@ -382,6 +401,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               lessons: lessons,
               targetTypeFilter: targetTypeFilter,
               targets: targets,
+              hasContent: hasContent,
               courses: courses,
               concepts: concepts,
               effectiveScoped: effectiveScoped,
@@ -468,17 +488,22 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     ),
                     const Divider(height: DesignTokens.space5),
                     Text(
-                      'Learning Targets in this Domain',
+                      'Goals in this area',
                       style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: DesignTokens.space2),
                     targetsAsync.when(
-                      data: (targets) {
+                      data: (clusterTargets) {
+                        final contentIds =
+                            ref.watch(targetIdsWithContentProvider).valueOrNull;
+                        final targets = clusterTargets
+                            .where((t) => contentIds?.contains(t.id) ?? true)
+                            .toList();
                         if (targets.isEmpty) {
                           return Padding(
                             padding: const EdgeInsets.symmetric(vertical: DesignTokens.space2),
                             child: Text(
-                              'No learning targets linked to this cluster yet.',
+                              'Nothing to study in this area yet.',
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -508,7 +533,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                     ),
                     const SizedBox(height: DesignTokens.space4),
                     Text(
-                      'Canonical Fields (CIP Series & Programs)',
+                      'Related fields of study',
                       style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: DesignTokens.space2),
@@ -518,7 +543,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                           return Padding(
                             padding: const EdgeInsets.symmetric(vertical: DesignTokens.space2),
                             child: Text(
-                              'No canonical fields found.',
+                              'No related fields yet.',
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),

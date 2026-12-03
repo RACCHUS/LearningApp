@@ -5,6 +5,7 @@ import 'package:learning_pwa/models/cvc_word_item.dart';
 import 'package:learning_pwa/models/letter_stroke_data.dart';
 import 'package:learning_pwa/models/phonics_item.dart';
 import 'package:learning_pwa/screens/literacy/foundational_literacy_screen.dart';
+import 'package:learning_pwa/widgets/literacy/audio_phonics_widget.dart';
 import 'package:learning_pwa/widgets/literacy/cvc_blending_widget.dart';
 import 'package:learning_pwa/widgets/literacy/personal_id_form_widget.dart';
 import 'package:learning_pwa/widgets/literacy/survival_words_widget.dart';
@@ -83,10 +84,47 @@ void main() {
       }
     });
 
+    test('every vowel is taught with its own sound', () {
+      final vowels = foundationalPhonicsCatalog.where((i) => i.isVowel);
+      expect(vowels.map((i) => i.phonemeSound).toSet(), hasLength(5));
+
+      // Word blending uses the same sound for a vowel as the letter page.
+      final byLetter = {for (final v in vowels) v.letter: v.phonemeSound};
+      for (final word in decodableCvcWordBank) {
+        expect(word.nucleusSound, byLetter[word.nucleus], reason: word.word);
+      }
+    });
+
     test('short vowels are properly flagged', () {
       final vowels = foundationalPhonicsCatalog.where((i) => i.isVowel).map((i) => i.letter).toSet();
       expect(vowels, equals({'A', 'E', 'I', 'O', 'U'}));
     });
+  });
+
+  testWidgets('letter A and the word CAT fit a narrow phone', (tester) async {
+    tester.view.physicalSize = const Size(320, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: ListView(
+              children: [
+                AudioPhonicsWidget(
+                  item: foundationalPhonicsCatalog.first,
+                  onCompleted: () {},
+                ),
+                const CvcBlendingWidget(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Sound: "a as in apple"'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   group('Phase 2: CVC Word Blending Widget Tests', () {

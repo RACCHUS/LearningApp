@@ -244,11 +244,8 @@ class _FoundationalLiteracyScreenState
                       section: LiteracyHubSection.topics,
                       colorScheme: colorScheme,
                     ),
-                    _buildHubNavChip(
-                      label: '🚀 Field Pilot & Gain',
-                      section: LiteracyHubSection.pilot,
-                      colorScheme: colorScheme,
-                    ),
+                    // LiteracyHubSection.pilot has no chip: it is a tool for
+                    // running a pilot, not a lesson (PARKED_FEATURES.md).
                 ],
               ),
               const SizedBox(height: DesignTokens.space4),

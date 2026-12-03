@@ -7,12 +7,15 @@ import 'package:learning_pwa/providers/available_lessons_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/lesson_provider.dart';
 import 'package:learning_pwa/screens/study/concept_screen.dart';
+import 'package:learning_pwa/providers/study_provider.dart';
 import 'package:learning_pwa/screens/study/lesson_screen.dart';
 import 'package:learning_pwa/widgets/community/in_context_qa_sheet.dart';
 
 import 'package:learning_pwa/providers/audio_provider.dart';
 import 'package:learning_pwa/providers/community_qa_provider.dart';
 import 'package:learning_pwa/services/community/community_qa_service.dart';
+
+import '../../test_helpers/fake_study_notifier.dart';
 
 import '../../test_helpers/offline_supabase_client.dart';
 
@@ -38,6 +41,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            studyProvider.overrideWith((ref) => FakeStudyNotifier()),
             learnerIdProvider.overrideWith((ref) => 'user-1'),
             lessonProvider('lesson-qa-101').overrideWith((ref) => sampleLesson),
             canSpeakProvider.overrideWithValue(false),
@@ -84,6 +88,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            studyProvider.overrideWith((ref) => FakeStudyNotifier()),
             learnerIdProvider.overrideWith((ref) => 'user-1'),
             lessonProvider('prog_06_recursion').overrideWith((ref) => bundled),
             canSpeakProvider.overrideWithValue(false),

@@ -148,7 +148,7 @@ class TargetReadinessCard extends ConsumerWidget {
                 const SizedBox(height: DesignTokens.space2),
                 const Divider(),
                 Text(
-                  'Knowledge state is independent of structural course completion (Invariant 5).',
+                  'Finishing lessons and remembering them are tracked separately.',
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
                     fontStyle: FontStyle.italic,

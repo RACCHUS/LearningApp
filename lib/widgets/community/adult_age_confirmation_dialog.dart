@@ -41,7 +41,7 @@ class _AdultAgeConfirmationDialogState extends State<AdultAgeConfirmationDialog>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Under our Child Safety & Minor Protection standards (Invariant 3), posting questions, sharing explanations, and community contributions are strictly restricted to adult learners aged 18 and older.',
+              'Under our Child Safety & Minor Protection standards, posting questions, sharing explanations, and community contributions are strictly restricted to adult learners aged 18 and older.',
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 12),

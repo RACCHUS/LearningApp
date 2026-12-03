@@ -64,12 +64,41 @@ class LearningTargetService {
         query = query.ilike('title', '%${search.trim()}%');
       }
 
-      final response = await query.order('title').limit(limit);
+      final response = await query.order('title', ascending: true).limit(limit);
       return (response as List).map((json) => LearningTarget.fromJson(json)).toList();
     } catch (e) {
       debugPrint('❌ Error fetching learning targets: $e');
       onListFailed?.call(e, search: search);
       return [];
+    }
+  }
+
+  /// Ids of goals whose published curriculum has something to study (a lesson,
+  /// course or module on any of its topics).
+  ///
+  /// Returns null when this could not be checked, so a failed read never makes
+  /// real courses disappear from the Library.
+  Future<Set<String>?> getTargetIdsWithContent() async {
+    const links = [
+      'curriculum_node_lessons',
+      'curriculum_node_courses',
+      'curriculum_node_modules',
+    ];
+    try {
+      final responses = await Future.wait([
+        for (final link in links)
+          _supabase
+              .from('target_versions')
+              .select('target_id,curriculum_nodes!inner($link!inner(curriculum_node_id))')
+              .eq('status', 'published'),
+      ]);
+      return {
+        for (final rows in responses)
+          for (final row in rows) row['target_id'] as String,
+      };
+    } catch (e) {
+      debugPrint('Could not check which goals have lessons: $e');
+      return null;
     }
   }
 

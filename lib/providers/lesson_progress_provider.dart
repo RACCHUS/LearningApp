@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:learning_pwa/services/progress_sync_service.dart';
 import 'package:uuid/uuid.dart';
 import '../models/lesson_progress.dart' as progress_model;
+import 'daily_plan_provider.dart';
 import 'dashboard_progress_provider.dart';
 import '../services/hive_service.dart';
 import 'next_action_provider.dart';
@@ -79,7 +80,14 @@ final lessonLastStudiedProvider =
 final lessonProgressProvider =
     FutureProvider.family<double, String>((ref, lessonId) async {
   final userId = Supabase.instance.client.auth.currentUser?.id;
-  if (userId == null) return 0.0;
+  if (userId == null) {
+    // A guest's progress is only on this device.
+    final hive = HiveService();
+    await hive.init();
+    final done = progress_model.locallyCompletedLessonIds(
+        await hive.getProgress(), null);
+    return done.contains(lessonId) ? 1.0 : 0.0;
+  }
   final kind = progress_model.isLegacyProgressLessonId(lessonId)
       ? 'legacy_lesson'
       : 'bundled_asset_lesson';
@@ -208,9 +216,18 @@ Future<void> toggleLessonCompletion(
   if (userId != null) {
     unawaited(_syncManualCompletion(hive, supabase));
   }
-  ref.invalidate(lessonProgressProvider(lessonId));
-  ref.invalidate(nextActionProvider);
-  ref.invalidate(dashboardProgressProvider);
+  refreshLessonProgress(ref.invalidate, lessonId);
+}
+
+/// Makes Learn, Progress and the lesson itself notice a changed completion.
+void refreshLessonProgress(
+  void Function(ProviderOrFamily provider) invalidate,
+  String lessonId,
+) {
+  invalidate(lessonProgressProvider(lessonId));
+  invalidate(dailyPlanProvider);
+  invalidate(nextActionProvider);
+  invalidate(dashboardProgressProvider);
 }
 
 Future<void> _syncManualCompletion(

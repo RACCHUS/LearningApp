@@ -296,6 +296,37 @@ void main() {
       },
     );
 
+    testWidgets('a phone list row keeps room for the goal title', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(375, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: ListTile(
+                title: Text('CLEP Introductory Psychology'),
+                trailing: QuickOverviewEntry(
+                  targetId: 'a0000000-0000-0000-0000-000000000001',
+                  targetSlug: 'clep-introductory-psychology',
+                  compact: true,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(IconButton), findsOneWidget);
+      expect(
+        tester.getSize(find.text('CLEP Introductory Psychology')).width,
+        greaterThan(200),
+      );
+    });
+
     testWidgets(
       'Flag-off regression hides QuickOverviewEntry and renders unavailable state on OverviewTourScreen',
       (tester) async {

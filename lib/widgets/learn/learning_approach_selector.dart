@@ -98,7 +98,7 @@ class LearningApproachSelector extends ConsumerWidget {
                   Text(
                     pref.strategy == PersistedLearningStrategy.fast
                         ? 'Study the most relevant material first'
-                        : 'Full curriculum in canonical order',
+                        : 'Full curriculum in order',
                     key: const Key('learning-approach-subtitle'),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,

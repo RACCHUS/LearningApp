@@ -5,7 +5,10 @@ import 'package:learning_pwa/models/lesson.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/lesson_progress_provider.dart';
 import 'package:learning_pwa/providers/lesson_provider.dart';
+import 'package:learning_pwa/providers/study_provider.dart';
 import 'package:learning_pwa/screens/study/lesson_screen.dart';
+
+import '../test_helpers/fake_study_notifier.dart';
 
 /// Manual lesson completion lives in the lesson screen's "More options"
 /// menu (moved from the retired LessonCard, code-efficiency plan §14).
@@ -28,6 +31,7 @@ void main() {
     );
     await tester.pumpWidget(ProviderScope(
       overrides: [
+        studyProvider.overrideWith((ref) => FakeStudyNotifier()),
         learnerIdProvider.overrideWith((ref) => 'learner-1'),
         lessonProvider('lesson-1').overrideWith((ref) => lesson),
         lessonProgressProvider('lesson-1').overrideWith((ref) => progress),

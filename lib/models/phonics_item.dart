@@ -48,9 +48,11 @@ final List<PhonicsItem> foundationalPhonicsCatalog = [
   const PhonicsItem(
     letter: 'A',
     letterName: 'Ay',
-    phonemeSound: 'ah',
+    // Not "ah": that is the short O sound, and speech engines have no
+    // respelling that reliably says the short A on its own.
+    phonemeSound: 'a as in apple',
     isVowel: true,
-    explanation: 'A makes the short "ah" sound.',
+    explanation: 'A makes the short "a" sound, as in apple.',
     adultAnchors: [
       PhonicsAnchor(label: 'Apple', emoji: '🍎', isCorrect: true),
       PhonicsAnchor(label: 'Door', emoji: '🚪', isCorrect: false),

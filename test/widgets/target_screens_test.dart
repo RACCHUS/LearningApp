@@ -41,6 +41,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            targetIdsWithContentProvider.overrideWith((ref) => Future.value(null)),
             authProvider.overrideWith((ref) => _GuestAuthNotifier()),
             targetDetailProvider(
               target.id,
@@ -94,6 +95,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            targetIdsWithContentProvider.overrideWith((ref) => Future.value(null)),
             authProvider.overrideWith((ref) => _GuestAuthNotifier()),
             targetDetailProvider(
               'target-hvac',
@@ -344,6 +346,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            targetIdsWithContentProvider.overrideWith((ref) => Future.value(null)),
             authProvider.overrideWith((ref) => _GuestAuthNotifier()),
             targetDetailProvider(target.id)
                 .overrideWith((ref) => Future.value(target)),
@@ -405,6 +408,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            targetIdsWithContentProvider.overrideWith((ref) => Future.value(null)),
             authProvider.overrideWith((ref) => _UserAuthNotifier('user-draft-owner')),
             targetDetailProvider(target.id)
                 .overrideWith((ref) => Future.value(target)),

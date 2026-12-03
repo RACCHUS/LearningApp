@@ -59,14 +59,14 @@ class LessonScreen extends ConsumerStatefulWidget {
 }
 
 class _LessonScreenState extends ConsumerState<LessonScreen> {
-  bool _modeDialogShown = false;
+  bool _openingModeChosen = false;
   bool _isLessonMode = false; // Track lesson mode state
   int _restartCounter = 0; // Track restarts to force rebuild
   bool _nudgeChecked = false; // Anti-cramming nudge shown at most once
   bool _completionInFlight = false;
   bool _completionHandled = false;
   
-  /// Launch a previously saved study mode without showing the dialog
+  /// Open a study mode without showing the dialog
   void _launchSavedMode(StudyModePreference mode) {
     final lessonData = ref.read(lessonProvider(widget.lessonId)).asData?.value;
     final lessonContent = lessonData?.lessonContent ?? [];
@@ -257,7 +257,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final theme = Theme.of(context);
     final lessonAsync = ref.watch(lessonProvider(widget.lessonId));
 
-    // Show mode selection dialog on first build
+    // Open straight into the lesson, or into the mode the learner asked to
+    // remember. Other modes are one tap away under "Change study mode".
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!_nudgeChecked) {        _nudgeChecked = true;
         _maybeShowAntiCrammingNudge();
@@ -267,34 +268,12 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           {'resource_id': widget.lessonId, 'mode': 'open'},
         );
       }
-      if (!_modeDialogShown && ModalRoute.of(context)?.isCurrent == true) {
-        _modeDialogShown = true;
+      if (!_openingModeChosen && ModalRoute.of(context)?.isCurrent == true) {
+        _openingModeChosen = true;
         
-        // Check for saved preference
         final savedMode = await getSavedStudyMode(widget.lessonId);
-        if (savedMode != null && mounted) {
-          _launchSavedMode(savedMode);
-          return;
-        }
-        
-        if (!mounted || !context.mounted) return;
-        showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (context) => LessonModeDialog(
-            lessonId: widget.lessonId,
-            onLessonModeSelected: () {
-              // Reset study session scores for fresh lesson tracking
-              ref.read(studyProvider.notifier).resetStudySession();
-              setState(() {
-                _isLessonMode = true;
-              });
-              
-              // Check if auto hands-free for lessons is enabled
-              _checkAutoEnableLessonHandsFree();
-            },
-          ),
-        );
+        if (!mounted) return;
+        _launchSavedMode(savedMode ?? StudyModePreference.lesson);
       }
     });
 
@@ -560,6 +539,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                                       lessonId: widget.lessonId,
                                       child: RichLessonReader(
                                         unifiedLesson: unified,
+                                        embedded: true,
                                         onCompleted: _onLessonComplete,
                                         onVisibleBlockChanged: (id) => ref
                                             .read(readingBlockProvider(widget.lessonId).notifier)
@@ -604,16 +584,16 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                                     ),
                                     const SizedBox(height: 16),
                                     Text(
-                                      'Select a Study Mode',
+                                      'Ready to read the lesson?',
                                       style: theme.textTheme.titleMedium,
                                     ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      'Choose how you want to study this lesson from the dialog.',
-                                      style: theme.textTheme.bodyMedium?.copyWith(
-                                        color: theme.colorScheme.onSurfaceVariant,
+                                    const SizedBox(height: 16),
+                                    FilledButton(
+                                      key: const Key('lesson-open-reader'),
+                                      onPressed: () => _launchSavedMode(
+                                        StudyModePreference.lesson,
                                       ),
-                                      textAlign: TextAlign.center,
+                                      child: const Text('Open lesson'),
                                     ),
                                   ],
                                 ),
@@ -645,6 +625,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   Future<void> _onLessonComplete() async {
     if (_completionInFlight || _completionHandled) return;
     _completionInFlight = true;
+    final providers = ProviderScope.containerOf(context, listen: false);
     try {
       // Completion becomes visible only after durable local persistence.
       await ref.read(studyProvider.notifier).markLessonAsCompleted(widget.lessonId);
@@ -658,6 +639,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       return;
     }
     _completionInFlight = false;
+    // Learn stays open underneath, so it must be told to move on.
+    refreshLessonProgress(providers.invalidate, widget.lessonId);
     if (!mounted) return;
     _completionHandled = true;
 

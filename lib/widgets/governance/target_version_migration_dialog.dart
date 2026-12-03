@@ -207,7 +207,7 @@ class _TargetVersionMigrationDialogState
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Progress Preservation Guarantee: Your historical spaced repetition flashcards, question results, and learning history are never discarded (Invariant 6).',
+                              'Your progress is kept: your flashcards, question results and learning history are never discarded.',
                               style: theme.textTheme.labelSmall?.copyWith(
                                 color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.8),
                                 height: 1.3,

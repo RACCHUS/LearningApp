@@ -41,7 +41,7 @@ void main() {
     expect(find.text('Knowledge Readiness'), findsOneWidget);
     expect(find.text('Strong Coverage'), findsOneWidget);
     expect(find.text('8 of 10 core concepts assessed'), findsOneWidget);
-    expect(find.textContaining('independent of structural course completion'), findsOneWidget);
+    expect(find.textContaining('remembering them are tracked separately'), findsOneWidget);
     expect(find.text('4 Well Established'), findsOneWidget);
     expect(find.text('4 Well Retained'), findsOneWidget);
     expect(find.text('2 Not Assessed'), findsOneWidget);
