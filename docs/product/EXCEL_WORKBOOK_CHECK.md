@@ -71,6 +71,8 @@ This is narrower protection than a container with no network. A bug in the JavaS
 | Mobile, resume, screen reader, upload guidance | Mobile width and resume-after-reload walked in a browser. **Not tested** on a real phone or with a real screen reader |
 | Retention, deletion, non-AI handling visible | The card states it before the file is chosen. "Start over" deletes the attempt. Account deletion removes attempts and evidence |
 
+**Production walk, 2026-12-02.** After the switch-on, the owner signed in on the live site and the AI developer drove the lesson in the owner's browser: amounts issued, a workbook built with those amounts in desktop Excel 16 and uploaded, result "Checked: correct". Read back from production: the attempt was `processed` with outcome `pass` and one check used; exactly one `verified_activity_evidence` row, marked `server_verified` and `independent`, carrying the file's SHA-256; the concept moved to *developing* with low confidence; storage held no objects; no console errors. The same lesson as a guest shows the sign-in prompt.
+
 ## Phase 2: trusted evidence
 
 | Exit criterion | Evidence (`supabase/tests/software_learning_excel_check_test.sql`, and a 33-step walk against a local Auth server, gateway, function and database) |

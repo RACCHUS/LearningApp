@@ -1,0 +1,34 @@
+{
+  "item": "word-team-update-headings-v1",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewed_on": "2026-12-02",
+  "sources_fetched": [],
+  "verdict": "approved",
+  "first_pass_changes": [
+    {"change": 1, "applied": true, "comment": "Satisfied. Block 2 now says Windows has Ctrl+Shift+S plus the Style Name box, and that on a Mac and in Word for the web Title is chosen from the Styles gallery with no keyboard-only route given. A new paragraph says the gallery marks the style the cursor is in, and that the Navigation pane shows headings only so it cannot confirm Title or Normal. This states the Mac/web limit plainly."},
+    {"change": 2, "applied": true, "comment": "Unchanged and correct: Windows and Mac shortcuts labelled; Title route and its Mac/web limit stated."},
+    {"change": 3, "applied": true, "comment": "Unchanged and correct: restyle is optional and desktop-only in criterion, check and body step 9."},
+    {"change": 4, "applied": true, "comment": "Unchanged and correct: More arrow labelled Windows."}
+  ],
+  "checks": {
+    "word_facts": "pass",
+    "consistency": "pass",
+    "clarity": "pass",
+    "honesty": "pass",
+    "completeness": "pass",
+    "accessibility": "pass",
+    "originality": "pass"
+  },
+  "required_changes": [],
+  "suggestions": [
+    "Body step 8 says 'moves the cursor to that heading' while the jump criterion now says 'to the start of that heading'. Not a contradiction; optionally align the wording.",
+    "The new paragraph says the gallery 'marks' the style; criteria use 'outlined'. Same meaning; optionally use one word."
+  ],
+  "unconfirmed": [
+    "Apply Styles pane (Ctrl+Shift+S): Style Name box shows the cursor's style and typing a name then Enter applies it. Not machine-verified by the author; rests on Microsoft's shortcut list and my knowledge. Confidence about 90%.",
+    "Word for the web: name a document by selecting its name at the top of the window. About 85%.",
+    "Selecting a heading in the Navigation pane places the insertion point at the start of that heading. About 80%.",
+    "Word for the web has a headings navigation pane on the View tab. About 70%; the lesson hedges it."
+  ],
+  "notes": "Re-counted: 10 criteria (lines, title-style, main-sections, subsections, body-text, outline, no-skipped-level, jump, restyle, saved) and 10 numbered body steps, in the same order, one-to-one. The edit introduced no inconsistency. The new paragraph's claims are accurate: Title and Normal have body-text outline level so the Navigation pane cannot show them, and the gallery highlights the current style. Self-check statement still present."
+}

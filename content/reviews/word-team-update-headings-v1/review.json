@@ -1,0 +1,49 @@
+{
+  "item": "word-team-update-headings-v1",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewed_on": "2026-12-02",
+  "sources_fetched": [
+    "https://support.microsoft.com/en-us/office/add-a-heading-3eb8b917-56dc-4a17-891a-a026b2c790f2",
+    "https://support.microsoft.com/en-us/office/use-the-navigation-pane-in-word-394787be-bca7-459b-894e-3f8511515e55",
+    "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-word-95ef89dd-7142-4b50-afb2-f762f663ceb2",
+    "https://support.microsoft.com/en-us/office/customize-or-create-new-styles-d38d6e47-f6fc-48eb-a607-1eb120dec563",
+    "https://support.microsoft.com/en-us/office/make-your-word-documents-accessible-to-people-with-disabilities-d9bf3683-87ac-47ea-b91a-78dcacb3c66d"
+  ],
+  "verdict": "changes_required",
+  "checks": {
+    "word_facts": "pass",
+    "consistency": "pass",
+    "clarity": "pass",
+    "honesty": "pass",
+    "completeness": "pass",
+    "accessibility": "fail",
+    "originality": "pass"
+  },
+  "required_changes": [
+    "Accessibility, criteria title-style, main-sections, subsections, body-text (and body steps 1-4): every check relies on seeing the style 'outlined' in the Styles gallery, which a screen-reader or low-vision keyboard user cannot do. Add a non-visual route (for example open the Styles pane from the Home tab and read the name of the style the cursor is in, or listen for the screen reader announcing the style or heading level), or say plainly that these four checks are visual and name the alternative. The Navigation pane check covers headings but cannot confirm Title or Normal, so a non-visual route is needed for those two. The Styles-pane route was not on the fetched pages; verify the wording before adding it.",
+    "Block 2 (applying styles): the gallery steps are mouse-led, and the only keyboard route (Ctrl+Alt+1, Ctrl+Alt+2, Ctrl+Shift+N) is Windows only and has no shortcut for Title. A keyboard-only learner has no stated way to apply Title. Add a keyboard route for choosing a style (for example via the Styles pane) or state that Title needs the gallery. Also give the Mac equivalents (Cmd+Option+1, Cmd+Option+2, Cmd+Shift+N, confirmed on Microsoft's shortcuts page) or say the shortcuts are Windows only and describe the Mac route.",
+    "Criterion 'restyle' and body step 8: it is a required criterion but its how_to_check is written for Word for Windows only. The Modify dialog is not available in Word for the web, so a web learner cannot meet it. Microsoft's styles page also describes the 'all text with the style changes' effect for Update-to-Match-Selection, not for the Modify dialog (the effect is real, but not confirmed there). Mark the criterion as optional or 'Word for Windows and Mac only', say what a web learner should skip, and make clear it is not needed for the other criteria.",
+    "Block 2 and criterion title-style: 'select the More arrow at the corner of the gallery' is Windows wording. Microsoft's Add-a-heading page says on Mac you use the left, right or down arrow to see more styles. Say 'the arrow that opens more styles (on Mac, the arrows beside the gallery)' or similar."
+  ],
+  "suggestions": [
+    "Block 2: on some non-US keyboard layouts Ctrl+Alt is AltGr and the shortcut can type a character instead; add 'if a shortcut does nothing, use the gallery'.",
+    "Block 2: say that clicking anywhere in a line is enough (a style applies to the whole paragraph), and what to do if a narrow window shows only a 'Styles' button instead of the gallery.",
+    "Block 2: say how to name the file in Word for the web (click the document name at the top), since the saved criterion expects the name there.",
+    "Callout: 'Heading styles are an accessibility feature in their own right' is slightly strong. Microsoft says built-in styles help screen reader users determine structure and navigate headings. Consider 'Heading styles are one of the main things that make a document usable with a screen reader'.",
+    "Callout: 'the app's reading assistance' matches the approved Excel lesson but is vague here because no app feature is named; consider 'the text instructions on this page'.",
+    "Consider an explicit 'not affiliated with or endorsed by Microsoft' line; the YAML only has the rights_note (the approved Excel lesson has no such line either, so not blocking).",
+    "Completeness: the rubric does not check that the ten lines were typed as given (spelling, order, four sentences present) or that there are no extra lines. Add a criterion such as 'the ten lines are in the order shown' so a wrong-text document fails.",
+    "no-skipped-level is almost implied by the outline criterion and cannot fail in this document unless a Heading 3 is used; fine to keep.",
+    "Flashcard 5 and the hierarchy concept: 'breaks the outline' is stronger than Microsoft's 'do not skip heading levels'; consider 'leaves a gap in the outline'."
+  ],
+  "unconfirmed": [
+    "That Title is not listed in the Navigation pane Headings tab: true to my knowledge of Word (Title has no outline level) and consistent with the page saying the tab lists heading-style text, but the fetched page does not mention Title.",
+    "That the current style is shown outlined/highlighted in the Styles gallery: standard Word behaviour, not stated on any fetched page; also not confirmed for Word for the web or Mac.",
+    "That Heading 2 is indented under Heading 1 in the pane: standard behaviour, not stated on the fetched page (it only says selecting a heading goes to it).",
+    "Navigation pane steps (View > Navigation Pane then Headings) were confirmed for Windows only; Microsoft gives no Mac or web steps and says the pane behaves differently there, which the lesson already hedges.",
+    "That Enter after Title, Heading 1 and Heading 2 returns to Normal in a default blank document: true of default templates to my knowledge, not on a fetched page.",
+    "File > Save As with 'Word Document (*.docx)', and Word for the web saving as you work: not covered by the fetched pages; accurate to my knowledge. On current Microsoft 365 with AutoSave/OneDrive, Save As may show a Browse step first.",
+    "That Heading 2 is based on Normal, so changing Heading 1 does not alter Heading 2: true for default Word styles, not on a fetched page."
+  ],
+  "notes": "Confirmed against the fetched Microsoft pages: Windows Home tab > Styles gallery > More; Ctrl+Alt+1, Ctrl+Alt+2, Ctrl+Shift+N; View > Navigation Pane; selecting a heading in the pane goes to it; right-click a style > Modify with a font colour option; use the built-in Title style for the title; do not skip heading levels; built-in headings help screen reader navigation. Consistency: I counted the ten lines in block 2 and in the exemplar (identical): 1 Title, 3 Heading 1 (Summary, Progress, Next steps), 2 Heading 2 (Training, Booking system), 4 Normal. Deliverable, criteria, practice answer, body, five-heading pane list and file name Team-update.docx all agree. Completeness: a bold-only section name would show Normal and fail main-sections/subsections and the five-heading count; a Heading 2 used for a main section fails main-sections and the indent check; a Heading 1 on the title fails title-style and the five-heading count. Misses: wrong or misspelled text, extra or missing lines. Honesty: self-check statement present and accurate; no upload; no claim of verification, credential or Microsoft affiliation; the privacy sentence is scoped to LearningApp and consistent (Word itself may sync to Microsoft services, outside that claim). Originality: wording is independent of the Microsoft pages. Accessibility is the only failing check; the Windows-only restyle criterion and Windows-only 'More arrow' wording are listed as required because they would mislead Mac or web learners."
+}

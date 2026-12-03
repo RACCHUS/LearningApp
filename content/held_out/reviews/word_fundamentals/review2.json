@@ -1,0 +1,57 @@
+{
+ "reviewer_model": "claude-sonnet-5-5",
+ "reviewed_on": "2026-12-02",
+ "sources_fetched": [
+  "https://support.microsoft.com/en-us/office/use-the-navigation-pane-in-word-394787be-bca7-459b-894e-3f8511515e55",
+  "https://support.microsoft.com/en-us/office/make-your-word-documents-accessible-to-people-with-disabilities-d9bf3683-87ac-47ea-b91a-78dcacb3c66d"
+ ],
+ "blind_matches_key": 8,
+ "blind_mismatches": [],
+ "items": [
+  {
+   "id": "wd-pr-1-1-a", "set": "practice", "verdict": "approved",
+   "checks": {"correct": "pass", "single_best": "pass", "distractors": "pass", "clear": "pass", "aligned": "pass", "independent": "pass", "explanation": "pass"},
+   "reason": "Key (looks like a heading but is not recorded as one) is right: the Navigation pane lists only text with heading styles (fetched). Wrong options are plausible beginner beliefs; the key is not the longest option. Explanation addresses the size/bold misconception and the consequence.",
+   "suggestion": "Option 4 (largest text on the page) is a little contrived; optional to replace."
+  },
+  {
+   "id": "wd-pr-1-1-g", "set": "practice", "verdict": "approved",
+   "checks": {"correct": "pass", "single_best": "pass", "distractors": "pass", "clear": "pass", "aligned": "pass", "independent": "pass", "explanation": "pass"},
+   "reason": "Modifying a style updates every paragraph using it; this is standard Word behaviour on Windows, Mac and web. Customize-styles page not fetched; confirmed from knowledge. Distractors cover the common direct-formatting and 'only new text' misconceptions. Explanation covers the other styles."
+  },
+  {
+   "id": "wd-pr-1-1-h", "set": "practice", "verdict": "approved",
+   "checks": {"correct": "pass", "single_best": "pass", "distractors": "pass", "clear": "pass", "aligned": "pass", "independent": "pass", "explanation": "pass"},
+   "reason": "Accessibility page (fetched) says to use headings in logical order and not skip levels (Heading 1, 2, 3). Option 4 ('nothing') is clearly wrong under that guidance. Explanation rules out the size and Navigation-pane options."
+  },
+  {
+   "id": "wd-pr-1-1-j", "set": "practice", "verdict": "approved",
+   "checks": {"correct": "pass", "single_best": "pass", "distractors": "pass", "clear": "pass", "aligned": "pass", "independent": "pass", "explanation": "pass"},
+   "reason": "Automatic TOC is built from heading styles (TOC page not fetched; standard, and consistent with the accessibility page's TOC remark). Key is the shortest option, so it is not given away by length. Explanation is brief.",
+   "suggestion": "Explanation could name why bold or larger text does not count, for learners who chose option 1 or 3."
+  },
+  {
+   "id": "wd-ho-1-1-a", "set": "held_out", "verdict": "approved",
+   "checks": {"correct": "pass", "single_best": "pass", "distractors": "pass", "clear": "pass", "aligned": "pass", "independent": "pass", "explanation": "pass"},
+   "reason": "Navigation pane lists text with heading styles (fetched), so applying a heading style is the fix. The lesson states the idea (practice_prompt answer, flashcard) but this is a new scenario (handbook, empty pane, fix), not a rewording of any lesson question. Distractors are plausible; explanation covers the wrong options."
+  },
+  {
+   "id": "wd-ho-1-1-d", "set": "held_out", "verdict": "approved",
+   "checks": {"correct": "pass", "single_best": "pass", "distractors": "pass", "clear": "pass", "aligned": "pass", "independent": "pass", "explanation": "pass"},
+   "reason": "Accessibility page (fetched) says heading styles let screen reader users determine structure and navigate the headings. Reading aloud, searching and hearing the bold names (options 1 to 3) work the same in both copies, so only the last option (jump between section names) is unique to copy A. Explanation deals with each wrong option. Scenario differs from every lesson question and flashcard.",
+   "suggestion": "Option 3 depends on the reader knowing screen readers read bold text as plain text; the explanation handles this, so it is acceptable."
+  },
+  {
+   "id": "wd-ho-1-1-e", "set": "held_out", "verdict": "approved",
+   "checks": {"correct": "pass", "single_best": "pass", "distractors": "pass", "clear": "pass", "aligned": "pass", "independent": "pass", "explanation": "pass"},
+   "reason": "Indent in the pane reflects heading level; Budget indented under a Heading 1 means it is a lower level, so Heading 1 makes it a main section. Heading 2 on Schedule would not make Budget a main section; moving it and changing size do not change level. New scenario, not near the lesson's Training/Progress question. Explanation covers every wrong option."
+  },
+  {
+   "id": "wd-ho-1-1-f", "set": "held_out", "verdict": "approved",
+   "checks": {"correct": "pass", "single_best": "pass", "distractors": "pass", "clear": "pass", "aligned": "pass", "independent": "pass", "explanation": "pass"},
+   "reason": "Two Heading 1 plus two Heading 2 = 4; Title and Normal are not listed in default Word (Title has no outline level). The fetched Navigation pane page confirms only heading-styled text is listed but does not mention Title, so the Title point is from my knowledge, not confirmed in a fetched source. Style sequence and count differ from the lesson's Team Update (5), though it reuses the same Title/Heading/Normal pattern; same idea in a new arrangement, which is allowed. Distractors (3, 5 counting Title, 8 all lines) are plausible.",
+   "suggestion": "Would be safer to vary the pattern further from the lesson's document, and to cite a Microsoft source for Title not being listed."
+  }
+ ],
+ "summary": "All 8 items approved; blind answers matched the key on 8/8. Held-out items are not copies of lesson questions, flashcards, practice prompt or task criteria. Caveats: customize-styles and TOC pages were not fetched (knowledge only), and the Title-not-listed fact in wd-ho-1-1-f is not stated on the fetched Navigation pane page. Non-blocking suggestions on pr-j explanation and ho-f similarity."
+}
