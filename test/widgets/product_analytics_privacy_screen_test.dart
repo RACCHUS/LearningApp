@@ -118,7 +118,7 @@ void main() {
         'something fails. In groups of five or more people, we count how many '
         'come back to study after opening a link. We never record the words '
         'you search for.');
-    // The owner's approved words, OWNERDATE. The server keeps first answers
+    // The owner's approved words, 2026-12-03. The server keeps first answers
     // (private.item_response_log), so nothing may say we never record answers.
     expect(find.text(firstAnswersNotice), findsOneWidget);
     expect(firstAnswersNotice,

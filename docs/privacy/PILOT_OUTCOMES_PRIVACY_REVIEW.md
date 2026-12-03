@@ -38,7 +38,7 @@ The protocol adds **no new collection, table, event or switch**. It reads aggreg
 
 Acceptable as written. Nothing changes for learners. Revisit before any route assignment, delayed-retention follow-up or new pilot instrumentation is built.
 
-## 5. Addendum: scores before and after the lessons (ANA-202, OWNERDATE)
+## 5. Addendum: scores before and after the lessons (ANA-202, 2026-12-03)
 
 Reviewer: Claude (AI agent), under the owner's delegation. Reviewed: [ANA-202](../analytics/ANA_202_LEARNING_CHANGE.md), migration `20261211010000`.
 
@@ -49,4 +49,4 @@ Reviewer: Claude (AI agent), under the owner's delegation. Reviewed: [ANA-202](.
 - **Access.** The person's export now includes them.
 - **Disclosure.** Administrators only. Five people or zero, averages from 20 people, directions all together or not at all, and the number who finished is withheld when it would reveal a group of one to four.
 
-Verdict: acceptable once the owner has approved the words of the notice (approved OWNERDATE). §4 still applies to route assignment, reminders to come back, and new pilot instrumentation.
+Verdict: acceptable. The owner approved the words of the notice on 2026-12-03. §4 still applies to route assignment, reminders to come back, and new pilot instrumentation.

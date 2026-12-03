@@ -1,6 +1,6 @@
 # ANA-202 — Scores before and after the lessons
 
-**Status:** Built OWNERDATE (migration `20261211010000`). Nothing is counted until people opt in. Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §7, ANA-202.
+**Status:** Built 2026-12-03 (migration `20261211010000`). Nothing is counted until people opt in. Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §7, ANA-202.
 
 Do people score higher on an objective after finishing its lessons, and does it last? This is part of the **Learning & content** tab of `/admin/analytics` ([ANA-108](ANA_108_ADMIN_SURFACES.md)), for administrators only. It shows groups, never a person.
 
@@ -53,7 +53,7 @@ A limit to know: the diagnostic uses choice questions only. On 2026-12-03, in a 
 
 `private.item_response_log` (since `20261124120000`) keeps the first answer of people who opted in: the score, the option picked and the time. Three things changed here:
 
-- **The notice said "never your answers".** It was wrong from 2026-11-24. It now names first answers ([words](ANA_101_PRODUCT_EVENT_DICTIONARY.md#the-notice), version `basic-2026-12-04`, approved by the owner on OWNERDATE). On 2026-12-03 production had no opt-in and no logged answer, so nobody was affected.
+- **The notice said "never your answers".** It was wrong from 2026-11-24. It now names first answers ([words](ANA_101_PRODUCT_EVENT_DICTIONARY.md#the-notice), version `basic-2026-12-04`, approved by the owner on 2026-12-03). On 2026-12-03 production had no opt-in and no logged answer, so nobody was affected.
 - **A question sent unanswered, only to see its answer, was logged as a wrong first answer.** It is no longer logged. No screen does this today. If the practice exam that does (`MockExamGeneratorService`, not connected) is ever connected, record that the answer was shown first, or a later answer would pass for a first one.
 - **The export now includes first answers** (`export_my_scored_answers()`, the person's own only).
 

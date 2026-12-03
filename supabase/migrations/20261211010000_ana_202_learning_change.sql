@@ -15,7 +15,7 @@
 -- 3. People can export the first answers kept about them.
 -- 4. The notice said we never record answers, but the log has kept first
 --    answers of people who opted in since 20261124120000. The notice now says
---    so (owner approved, OWNERDATE), so its version changes.
+--    so (owner approved, 2026-12-03), so its version changes.
 --    analytics.invalidate_old_product_policy() then withdraws every earlier
 --    consent. On 2026-12-03 production had no consent, no event and no logged
 --    answer.
@@ -449,7 +449,7 @@ $$;
 UPDATE analytics.product_release_gate
    SET approved_policy_version = 'basic-2026-12-04',
        policy_approved_at = now(),
-       reviewed_by = 'owner (notice wording approved in chat, OWNERDATE)',
+       reviewed_by = 'owner (notice wording approved in chat, 2026-12-03)',
        changed_at = now()
  WHERE id = 1
    AND approved_policy_version IS DISTINCT FROM 'basic-2026-12-04';

@@ -16,7 +16,7 @@ const String searchesLinksAndFailuresNotice =
     'back to study after opening a link. We never record the words you search '
     'for.';
 
-/// Part of that notice, in the owner's approved words (OWNERDATE). It covers
+/// Part of that notice, in the owner's approved words (2026-12-03). It covers
 /// `private.item_response_log`.
 const String firstAnswersNotice =
     'When we score a question, we also keep your first answer to it: whether '
