@@ -250,7 +250,10 @@ class ProductAnalyticsOverviewService {
   Future<OperationsReport> fetchOperations({int days = 7}) async =>
       OperationsReport.fromJson(await _report('operations', days));
 
-  /// ANA-108. Each RPC checks for an administrator on the server, every call.
+  Future<GapReport> fetchGaps({int days = 7}) async =>
+      GapReport.fromJson(await _report('gaps', days));
+
+  /// ANA-108, ANA-204. Each RPC checks for an administrator on the server, every call.
   Future<Map<String, dynamic>> _report(String name, int days) async {
     final result = await _client.rpc(
       'get_product_analytics_$name',

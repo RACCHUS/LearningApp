@@ -1,5 +1,7 @@
-/// The admin analytics reports beside the Overview (ANA-108), read from the
-/// protected RPCs in `20261205010000_ana_108_admin_analytics_surfaces.sql`.
+/// The admin analytics reports beside the Overview (ANA-108, ANA-204), read
+/// from the protected RPCs in
+/// `20261205010000_ana_108_admin_analytics_surfaces.sql` and
+/// `20261208010000_ana_204_gap_report.sql`.
 ///
 /// Parsing is strict on purpose: a malformed answer must show as unavailable,
 /// never as a zero or a half-filled report.
@@ -118,10 +120,6 @@ class UsageReport {
       }
       return UsageReport(status: status, asOf: asOf, notMeasured: notMeasured);
     }
-    final share = json['no_result_share'];
-    if (share is! num? || (share != null && (share < 0 || share > 1))) {
-      _bad('share');
-    }
     return UsageReport(
       status: status,
       asOf: asOf,
@@ -129,7 +127,7 @@ class UsageReport {
       activePeople: _int(json['active_people'], 'active_people'),
       destinations: AnalyticsBreakdown.fromJson(json['destinations']),
       searches: AnalyticsBreakdown.fromJson(json['searches']),
-      noResultShare: share?.toDouble(),
+      noResultShare: _share(json['no_result_share']),
       lessonsOpened: AnalyticsCount.fromJson(json['lessons_opened']),
       gapLessonsOpened: AnalyticsCount.fromJson(json['gap_lessons_opened']),
       officialLinks: AnalyticsBreakdown.fromJson(json['official_links']),
@@ -148,6 +146,13 @@ class UsageReport {
   final AnalyticsCount? lessonsOpened;
   final AnalyticsCount? gapLessonsOpened;
   final AnalyticsBreakdown? officialLinks;
+}
+
+double? _share(Object? value) {
+  if (value is! num? || (value != null && (value < 0 || value > 1))) {
+    _bad('share');
+  }
+  return value?.toDouble();
 }
 
 /// What the published curriculum holds today. Not about people.
@@ -251,6 +256,112 @@ class LearningReport {
   final AnalyticsCount? timedExamsFinished;
   final AnalyticsCount? lessonsMarkedComplete;
   final AnalyticsCount? studyMinutes;
+}
+
+/// A public goal without objectives. [has] is `nothing`, `outline` or
+/// `lessons`. [people] chose it; null under five, zero included.
+typedef GoalGap = ({String title, String has, int? people});
+
+/// Searches made in one place: `library`, or `library_goal` for goals only.
+typedef SearchGap = ({
+  String place,
+  AnalyticsCount searches,
+  AnalyticsCount foundNothing,
+  double? share,
+});
+
+/// What learners look for and do not find.
+class GapReport {
+  const GapReport({
+    required this.asOf,
+    required this.publicGoals,
+    required this.goals,
+    required this.choiceStatus,
+    required this.objectives,
+    required this.incompleteObjectives,
+    required this.missing,
+    required this.openRequests,
+    required this.requestsToReview,
+    required this.searchStatus,
+    required this.searches,
+    required this.notMeasured,
+  });
+
+  factory GapReport.fromJson(Map<String, dynamic> json) {
+    final goals = _map(json['goals'], 'goals');
+    final list = goals['without_curriculum'];
+    final choiceStatus = _cohortStatus(goals['choice_status']);
+    final objectives = _map(json['objectives'], 'objectives');
+    final missing = _map(objectives['missing'], 'missing');
+    final requests = _map(json['requests'], 'requests');
+    final searches = _map(json['searches'], 'searches');
+    final searchStatus = _cohortStatus(searches['status']);
+    final places = searches['places'];
+    if (list is! List) _bad('goal list');
+    if (places is! List? || (places != null && searchStatus != 'measured')) {
+      _bad('searches');
+    }
+    return GapReport(
+      asOf: _time(json['as_of'], 'as_of'),
+      publicGoals: _int(goals['public'], 'public goals'),
+      goals: list.map((e) {
+        final goal = _map(e, 'goal');
+        final title = goal['title'];
+        final has = goal['has'];
+        final people = goal['people'] == null
+            ? null
+            : _int(goal['people'], 'people');
+        if (title is! String || has is! String) _bad('goal');
+        if (people != null && (choiceStatus != 'measured' || people < 5)) {
+          _bad('small group');
+        }
+        return (title: title, has: has, people: people);
+      }).toList(),
+      choiceStatus: choiceStatus,
+      objectives: _int(objectives['total'], 'objectives'),
+      incompleteObjectives: _int(objectives['incomplete'], 'incomplete'),
+      missing: {
+        for (final part in const ['teach', 'example', 'practice', 'check'])
+          part: _int(missing[part], part),
+      },
+      openRequests: _int(requests['open'], 'open requests'),
+      requestsToReview: _int(requests['to_review'], 'requests to review'),
+      searchStatus: searchStatus,
+      searches: places?.map((e) {
+        final place = _map(e, 'place');
+        final name = place['place'];
+        final searches = AnalyticsCount.fromJson(place['searches']);
+        final foundNothing = AnalyticsCount.fromJson(place['found_nothing']);
+        if (name is! String || !searches.isMeasured || !foundNothing.isMeasured) {
+          _bad('place');
+        }
+        return (
+          place: name,
+          searches: searches,
+          foundNothing: foundNothing,
+          share: _share(place['share']),
+        );
+      }).toList(),
+      notMeasured: _unmeasured(json['not_measured']),
+    );
+  }
+
+  final DateTime asOf;
+  final int publicGoals;
+  final List<GoalGap> goals;
+  final String choiceStatus;
+  final int objectives;
+  final int incompleteObjectives;
+
+  /// Objectives without teaching, an example, practice or six independent checks.
+  final Map<String, int> missing;
+  final int openRequests;
+  final int requestsToReview;
+  final String searchStatus;
+
+  /// Null when withheld, or when one part rests on fewer than five people.
+  final List<SearchGap>? searches;
+  final List<UnmeasuredFact> notMeasured;
 }
 
 /// Who could be counted. Guests are never counted.

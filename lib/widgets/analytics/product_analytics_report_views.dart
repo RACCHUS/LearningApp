@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
 
-/// The three reports beside the Overview on `/admin/analytics` (ANA-108).
+/// The reports beside the Overview on `/admin/analytics` (ANA-108, ANA-204).
 /// They show what the server answered and nothing else: no figure is added up,
 /// filled in or estimated here.
 
@@ -91,6 +91,9 @@ class AnalyticsFigure extends StatelessWidget {
     );
   }
 }
+
+String _shareText(double? share, String none) =>
+    share == null ? none : '${(share * 100).toStringAsFixed(1)}%';
 
 /// A total, then its parts, or why the parts are not shown.
 List<Widget> _breakdown(
@@ -238,9 +241,7 @@ class UsageReportView extends StatelessWidget {
               }),
               AnalyticsFigure(
                 'Share that found nothing',
-                r.noResultShare == null
-                    ? 'Needs 20 people and the full split'
-                    : '${(r.noResultShare! * 100).toStringAsFixed(1)}%',
+                _shareText(r.noResultShare, 'Needs 20 people and the full split'),
               ),
             ],
           ),
@@ -368,6 +369,122 @@ class LearningReportView extends StatelessWidget {
             const _ScreenLink('Open the coverage matrix', '/admin/coverage'),
             const _ScreenLink('Open curriculum freshness', '/admin/freshness'),
             const _ScreenLink('Open learner signals', '/admin/learner-signals'),
+          ],
+        ),
+        _NotMeasured(r.notMeasured),
+      ],
+    );
+  }
+}
+
+/// What to build next: goals without a curriculum, objectives missing a part,
+/// requests, and where searches come up empty.
+class GapReportView extends StatelessWidget {
+  const GapReportView(this.report, {super.key});
+
+  final GapReport report;
+
+  static const _has = {
+    'nothing': 'Nothing yet',
+    'outline': 'Outline only',
+    'lessons': 'Lessons, no objectives',
+  };
+  static const _places = {
+    'library': 'Everything in Library',
+    'library_goal': 'Goals only',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final r = report;
+    final choices = switch (r.choiceStatus) {
+      'measured' =>
+        'How many people chose a goal is shown from 5 people who opted in.',
+      'small_cohort_suppressed' =>
+        'How many people chose each is withheld: fewer than 5 have opted in.',
+      _ => 'How many people chose each is not measured: nobody has opted in.',
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _AsOf(r.asOf, 'What learners look for and do not find.'),
+        AnalyticsSection(
+          title: 'Goals without a full curriculum',
+          about: 'Public goals a learner can choose today. $choices',
+          children: [
+            AnalyticsFigure('Goals', '${r.goals.length} of ${r.publicGoals}'),
+            for (final g in r.goals)
+              AnalyticsFigure(
+                g.title,
+                '${_has[g.has] ?? g.has}'
+                '${g.people == null ? '' : ', chosen by ${g.people} people'}',
+                indent: true,
+              ),
+          ],
+        ),
+        AnalyticsSection(
+          title: 'Objectives missing something',
+          about: 'In goals that have a curriculum. Not about people.',
+          children: [
+            AnalyticsFigure(
+              'Objectives',
+              '${r.incompleteObjectives} of ${r.objectives}',
+            ),
+            if (r.incompleteObjectives > 0)
+              for (final (part, label) in const [
+                ('teach', 'No teaching'),
+                ('example', 'No block marked as an example'),
+                ('practice', 'No practice'),
+                ('check', 'Fewer than 6 independent checks'),
+              ])
+                AnalyticsFigure(label, '${r.missing[part]}', indent: true),
+            const _ScreenLink('Open the coverage matrix', '/admin/coverage'),
+          ],
+        ),
+        AnalyticsSection(
+          title: 'Requests',
+          about: 'Topics people asked for on the Wanted Board.',
+          children: [
+            AnalyticsFigure('Open', '${r.openRequests}'),
+            AnalyticsFigure('Waiting for review', '${r.requestsToReview}'),
+            const _ScreenLink('Open the Wanted Board', '/community/wanted'),
+          ],
+        ),
+        AnalyticsSection(
+          title: 'Searches that found nothing',
+          about: 'Opted-in people only. The words are never recorded.',
+          children: [
+            if (r.searchStatus == 'small_cohort_suppressed')
+              const Text('Withheld. Fewer than five people searched.')
+            else if (r.searchStatus != 'measured')
+              const Text(
+                'Not measured. No searches are stored for this period. This is '
+                'not zero searches.',
+              )
+            else if (r.searches case final places?)
+              for (final p in places) ...[
+                AnalyticsFigure(
+                  _places[p.place] ?? p.place,
+                  analyticsCount(p.searches, 'search', 'searches'),
+                ),
+                if (p.searches.count! > 0) ...[
+                  AnalyticsFigure(
+                    'Found nothing',
+                    analyticsCount(p.foundNothing, 'search', 'searches'),
+                    indent: true,
+                  ),
+                  AnalyticsFigure(
+                    'Share',
+                    _shareText(p.share, 'Needs 20 people'),
+                    indent: true,
+                  ),
+                ],
+              ]
+            else
+              const Text(
+                'Not shown. One part rests on fewer than 5 people, and the '
+                'others would give it away.',
+              ),
           ],
         ),
         _NotMeasured(r.notMeasured),
