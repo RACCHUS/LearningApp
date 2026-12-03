@@ -22,6 +22,7 @@ source_release:
 target:
   slug: "software-excel-fundamentals"
   title: "Microsoft Excel Fundamentals"
+  target_type: "course"
   # EXCEL-PILOT-5 (2026-11-30): lesson tagged ai-generated (its prose is AI-written; D-16 labels).
   # EXCEL-PILOT-6 (2026-12-02): the two notes that said uploads are disabled now
   # describe the workbook check (docs/product/EXCEL_WORKBOOK_CHECK.md). Their

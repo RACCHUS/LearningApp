@@ -129,6 +129,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     if (_selectedCategory == 'certification') targetTypeFilter = TargetType.certification;
     if (_selectedCategory == 'academic_program') targetTypeFilter = TargetType.academicProgram;
     if (_selectedCategory == 'curriculum_standard') targetTypeFilter = TargetType.curriculumStandard;
+    if (_selectedCategory == 'course') targetTypeFilter = TargetType.course;
 
     // Query targets
     final targetsAsync = ref.watch(targetsListProvider((
@@ -146,7 +147,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               t.targetType == TargetType.standardizedExam ||
               t.targetType == TargetType.licensureExam)
           .toList();
-    } else if (_selectedCategory == 'course' || _selectedCategory == 'milestones') {
+    } else if (_selectedCategory == 'milestones') {
       targets = const [];
     }
 
@@ -486,7 +487,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                         }
                         return Column(
                           children: targets.map((t) => ListTile(
-                            leading: Text(t.emoji ?? '🎯', style: const TextStyle(fontSize: 20)),
+                            leading: Text(t.displayEmoji, style: const TextStyle(fontSize: 20)),
                             title: Text(t.title),
                             subtitle: Text(t.disambiguationTag),
                             trailing: const Icon(Icons.chevron_right),

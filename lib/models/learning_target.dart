@@ -5,7 +5,11 @@ enum TargetType {
   professionalLicense,
   licensureExam,
   standardizedExam,
-  curriculumStandard;
+  curriculumStandard,
+
+  /// A plain course of study that leads to no credential, such as a software
+  /// course or an open textbook. Never label one a certification.
+  course;
 
   static TargetType fromString(String value) {
     switch (value) {
@@ -23,6 +27,8 @@ enum TargetType {
         return TargetType.standardizedExam;
       case 'curriculum_standard':
         return TargetType.curriculumStandard;
+      case 'course':
+        return TargetType.course;
       default:
         return TargetType.career;
     }
@@ -44,6 +50,8 @@ enum TargetType {
         return 'standardized_exam';
       case TargetType.curriculumStandard:
         return 'curriculum_standard';
+      case TargetType.course:
+        return 'course';
     }
   }
 
@@ -63,6 +71,28 @@ enum TargetType {
         return 'Standardized Exam';
       case TargetType.curriculumStandard:
         return 'Curriculum Standard';
+      case TargetType.course:
+        return 'Course';
+    }
+  }
+
+  /// Icon shown for a target of this type that has no emoji of its own.
+  String get emoji {
+    switch (this) {
+      case TargetType.career:
+        return '💼';
+      case TargetType.certification:
+        return '📜';
+      case TargetType.standardizedExam:
+        return '📝';
+      case TargetType.academicProgram:
+        return '🎓';
+      case TargetType.course:
+        return '📚';
+      case TargetType.professionalLicense:
+      case TargetType.licensureExam:
+      case TargetType.curriculumStandard:
+        return '🎯';
     }
   }
 }
@@ -306,8 +336,16 @@ class LearningTarget {
         return jurisdiction != null && jurisdiction!.trim().isNotEmpty
             ? 'Curriculum Standard ($jurisdiction)'
             : 'Curriculum Standard';
+      case TargetType.course:
+        return providerName != null && providerName!.trim().isNotEmpty
+            ? 'Course ($providerName)'
+            : 'Course';
     }
   }
+
+  /// The target's own emoji, or the icon of its type.
+  String get displayEmoji =>
+      emoji != null && emoji!.trim().isNotEmpty ? emoji! : targetType.emoji;
 }
 
 class TargetVersion {

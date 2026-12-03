@@ -19,10 +19,24 @@
     "target": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["slug", "version_code"],
+      "required": ["slug", "target_type", "version_code"],
       "properties": {
         "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
         "title": { "type": "string" },
+        "target_type": {
+          "type": "string",
+          "enum": [
+            "career",
+            "academic_program",
+            "certification",
+            "licensure_exam",
+            "standardized_exam",
+            "curriculum_standard",
+            "professional_license",
+            "course"
+          ],
+          "description": "What the target is; shown to learners as its label. Required, with no default: 'course' is a plain course of study that leads to no credential, and 'certification' is only for a real certification. Mirrors learning_targets_target_type_check; an existing target cannot be retyped by a manifest."
+        },
         "version_code": { "type": "string", "minLength": 1 },
         "version_title": { "type": "string" },
         "version_description": { "type": "string" },

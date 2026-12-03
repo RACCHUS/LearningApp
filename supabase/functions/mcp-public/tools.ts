@@ -31,6 +31,7 @@ export const CATEGORIES = [
   'standardized_exam',
   'curriculum_standard',
   'professional_license',
+  'course',
 ] as const;
 
 export const TOOL_NAMES = ['search_catalog', 'get_target_outline', 'get_target_sources'] as const;
@@ -61,7 +62,7 @@ export const TOOLS = [
     name: 'search_catalog',
     title: 'Search the LearningApp catalog',
     description:
-      'Find published study goals (certifications, exams, licences, programmes, careers) in ' +
+      'Find published study goals (certifications, exams, licences, programmes, careers, courses) in ' +
       "LearningApp's catalog. Only goals with a recorded source are listed. Returns slug, " +
       'title, category, issuer and catalog version. At most 20 results.',
     inputSchema: {
