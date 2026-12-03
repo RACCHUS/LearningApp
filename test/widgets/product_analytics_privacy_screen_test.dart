@@ -126,7 +126,9 @@ void main() {
         'whether it was right and, for multiple choice, which option you '
         'picked. We use this to find faulty questions and, in groups of five '
         'or more people, to see whether scores go up after studying. We keep '
-        'it until you opt out or delete your account.');
+        'it until you opt out or delete your account. In groups of five or '
+        'more people, we also count how many study or answer a question in '
+        'the week after choosing their first goal.');
     expect(find.textContaining('your answers'), findsNothing);
     expect(outsideStudyCountsNotice,
         contains('never record the names or links'));

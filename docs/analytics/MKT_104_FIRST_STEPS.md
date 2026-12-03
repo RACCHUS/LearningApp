@@ -4,7 +4,7 @@
 
 The "First steps" tab on `/admin/analytics` answers one question: of the people who chose their first goal, how many started on it within seven days? Administrators only. Function: `get_product_analytics_first_steps`.
 
-**Nothing new is collected**, so the privacy notice, the consent screen and `analytics.product_release_gate` are unchanged. The report reads goals, study days and scored answers the server already keeps, and only for people who opted in.
+**Nothing new is collected.** The notice `basic-2026-12-04` says that this is counted (owner approved, 2026-12-03); earlier notices did not. The report reads goals, study days and scored answers the server already keeps, and only for people who opted in.
 
 ## Who is counted
 

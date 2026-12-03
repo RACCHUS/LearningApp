@@ -17,13 +17,15 @@ const String searchesLinksAndFailuresNotice =
     'for.';
 
 /// Part of that notice, in the owner's approved words (2026-12-03). It covers
-/// `private.item_response_log`.
+/// `private.item_response_log` and the first-steps report (MKT-104).
 const String firstAnswersNotice =
     'When we score a question, we also keep your first answer to it: whether '
     'it was right and, for multiple choice, which option you picked. We use '
     'this to find faulty questions and, in groups of five or more people, to '
     'see whether scores go up after studying. We keep it until you opt out or '
-    'delete your account.';
+    'delete your account. In groups of five or more people, we also count how '
+    'many study or answer a question in the week after choosing their first '
+    'goal.';
 
 /// Trusted server state, never a browser authorization claim.
 class ProductAnalyticsPrivacyStatus {
