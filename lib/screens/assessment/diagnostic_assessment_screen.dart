@@ -91,6 +91,12 @@ class _DiagnosticAssessmentScreenState
         : ref.watch(scopedDiagnosticSessionProvider(_scopedSessionKey));
     final theme = Theme.of(context);
 
+    // The report takes this screen's place instead of replacing its route.
+    // go_router does not see Navigator.pushReplacement, so it kept the finished
+    // diagnostic in its stack and showed it again later.
+    final report = session.report;
+    if (report != null) return DiagnosticReportScreen(report: report);
+
     return targetAsync.when(
       loading: () => const Scaffold(
         body: Center(child: CircularProgressIndicator()),
@@ -265,11 +271,10 @@ class _DiagnosticAssessmentScreenState
                                           ref.read(learnerIdProvider);
                                       final submittingPart = widget.examPartKey;
                                       try {
-                                        final report = await _notifier()
-                                            .submitAssessment(
-                                              userId: submittingLearner,
-                                              targetTitle: target.title,
-                                            );
+                                        await _notifier().submitAssessment(
+                                          userId: submittingLearner,
+                                          targetTitle: target.title,
+                                        );
                                         if (!context.mounted ||
                                             ref.read(learnerIdProvider) !=
                                                 submittingLearner ||
@@ -288,14 +293,6 @@ class _DiagnosticAssessmentScreenState
                                             examPartKey: submittingPart,
                                           )));
                                         }
-                                        Navigator.of(context).pushReplacement(
-                                          MaterialPageRoute(
-                                            builder: (_) =>
-                                                DiagnosticReportScreen(
-                                              report: report,
-                                            ),
-                                          ),
-                                        );
                                       } catch (error) {
                                         if (!context.mounted ||
                                             ref.read(learnerIdProvider) !=

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/assessment/diagnostic_assessment.dart';
 import 'package:learning_pwa/models/assessment_item.dart';
 import 'package:learning_pwa/models/learning_target.dart';
@@ -75,6 +76,126 @@ void main() {
       expect(service.lastItemIds, ['item-1', 'item-2']);
     },
   );
+
+  group('opened through the app router', () {
+    late int itemLoads;
+
+    Future<void> pumpTargetPage(WidgetTester tester) async {
+      itemLoads = 0;
+      final target = LearningTarget(
+        id: 'target-1',
+        targetType: TargetType.certification,
+        title: 'Security Fundamentals',
+        slug: 'security-fundamentals',
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      );
+      final router = GoRouter(
+        initialLocation: '/target/target-1',
+        routes: [
+          GoRoute(
+            path: '/target/:targetId',
+            builder: (context, _) => Scaffold(
+              body: TextButton(
+                onPressed: () =>
+                    context.push('/target/target-1/diagnostic/version-1'),
+                child: const Text('Take Diagnostic'),
+              ),
+            ),
+          ),
+          GoRoute(
+            path: '/target/:targetId/diagnostic/:targetVersionId',
+            builder: (_, state) => DiagnosticAssessmentScreen(
+              targetId: state.pathParameters['targetId']!,
+              targetVersionId: state.pathParameters['targetVersionId']!,
+            ),
+          ),
+          GoRoute(
+            path: '/target/:targetId/outline',
+            builder: (_, __) => Scaffold(
+              appBar: AppBar(),
+              body: const Text('OUTLINE DESTINATION'),
+            ),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            targetDetailProvider('target-1')
+                .overrideWith((ref) => Future.value(target)),
+            // Each sitting gets its own questions, as for a returning learner.
+            diagnosticItemsProvider((
+              targetId: 'target-1',
+              targetVersionId: 'version-1',
+            )).overrideWith((ref) {
+              itemLoads++;
+              return Future.value([
+                _item('sitting-$itemLoads-a', 'Concept One'),
+                _item('sitting-$itemLoads-b', 'Concept Two'),
+              ]);
+            }),
+            diagnosticAssessmentServiceProvider
+                .overrideWithValue(_FakeDiagnosticService()),
+            learnerIdProvider.overrideWith((ref) => 'user-1'),
+          ],
+          child: MaterialApp.router(routerConfig: router),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> takeDiagnostic(WidgetTester tester, int sitting) async {
+      await tester.tap(find.text('Take Diagnostic'));
+      await tester.pumpAndSettle();
+      expect(find.text('Question 1 of 2'), findsOneWidget);
+      expect(find.text('Canonical prompt sitting-$sitting-a'), findsOneWidget);
+      await tester.tap(find.text('Answer A'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Answer A'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Complete Diagnostic'));
+      await tester.pumpAndSettle();
+      expect(find.text('Diagnostic Results'), findsOneWidget);
+    }
+
+    testWidgets('closing the report returns to the target page every time',
+        (tester) async {
+      await pumpTargetPage(tester);
+      for (var sitting = 1; sitting <= 3; sitting++) {
+        await takeDiagnostic(tester, sitting);
+        await tester.tap(find.byTooltip('Close report'));
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Take Diagnostic'),
+          findsOneWidget,
+          reason: 'after sitting $sitting',
+        );
+        expect(find.textContaining('Question '), findsNothing);
+      }
+    });
+
+    testWidgets('the outline opened from the report leads back to the report',
+        (tester) async {
+      await pumpTargetPage(tester);
+      await takeDiagnostic(tester, 1);
+      await tester.tap(find.text('View Target Outline'));
+      await tester.pumpAndSettle();
+      expect(find.text('OUTLINE DESTINATION'), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('Diagnostic Results'), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('Take Diagnostic'), findsOneWidget);
+    });
+  });
 
   testWidgets('explicit exam part never invokes raw legacy item loader',
       (tester) async {
