@@ -62,12 +62,11 @@ target:
   slug: clep-college-algebra
   title: CLEP College Algebra
   target_type: standardized_exam
-  version_code: 2026-R2
-  version_title: CLEP College Algebra (2026 Official Blueprint Edition)
-  version_description: Authoritative, psychometrically grounded curriculum covering
-    all 4 official College Board domains for the CLEP College Algebra examination.
-    Grounded in College Board blueprints and OpenStax College Algebra 1e open educational
-    resources.
+  version_code: 2026-R3
+  version_title: CLEP College Algebra (2026)
+  version_description: Covers all 4 topic areas of the College Board's CLEP College
+    Algebra exam. Made by LearningApp, with references to OpenStax College Algebra
+    1e. Not a College Board course.
 stimuli:
 - id: stim-algebra-projectile-trajectory
   stimulus_type: scenario
