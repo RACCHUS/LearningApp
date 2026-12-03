@@ -28,6 +28,41 @@ void main() {
       expect(r.notMeasured, hasLength(3));
     });
 
+    test('official links: shown, opened and the seven days after', () {
+      final r = UsageReport.fromJson(answer('usage_full'));
+      final j = r.linkJourney!;
+      expect(j.shown.total.count, 34);
+      expect(j.opened.parts!.first.count.people, 7);
+      expect(j.openedShare, 0.353);
+      expect(j.later!.returned.count, 12);
+      expect(j.later!.returnedShare, 0.462);
+      expect(j.later!.answered.isWithheld, isTrue);
+      expect(j.later!.to.difference(j.later!.from), const Duration(days: 7));
+      expect(r.linkSources.map((s) => s.listings), [1, 0, 1, 0]);
+      expect(r.linkSources[2].newestCheck, DateTime.utc(2001, 2, 5));
+    });
+
+    test('nothing is seven days old: unknown, not zero', () {
+      final r = UsageReport.fromJson(answer('usage_part_withheld'));
+      expect(r.linkJourney!.later, isNull);
+      expect(r.linkJourney!.openedShare, isNull);
+      expect(r.linkJourney!.opened.total.isWithheld, isTrue);
+    });
+
+    test('where links come from is there without any figures', () {
+      final r = UsageReport.fromJson(answer('usage_empty'));
+      expect(r.linkJourney, isNull);
+      expect(r.linkSources, hasLength(4));
+      expect(
+        () => UsageReport.fromJson(answer('usage_empty')..remove('link_sources')),
+        throwsFormatException,
+      );
+      expect(
+        () => UsageReport.fromJson(answer('usage_full')..remove('link_journey')),
+        throwsFormatException,
+      );
+    });
+
     test('a withheld part leaves the total and hides every part', () {
       final r = UsageReport.fromJson(answer('usage_part_withheld'));
       expect(r.searches!.total.count, 12);

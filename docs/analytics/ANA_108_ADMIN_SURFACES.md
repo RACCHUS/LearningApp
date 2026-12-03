@@ -2,12 +2,12 @@
 
 **Status:** Live since 2026-12-02 (migration `20261205010000`). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §11 and §12, ANA-108.
 
-`/admin/analytics` has these reports over one period: the last 1, 7 or 30 days. The Gaps report beside them is [ANA-204](ANA_204_GAP_REPORT.md). Administrators only. Nothing new is collected for them, so the privacy notice does not change.
+`/admin/analytics` has these reports over one period: the last 1, 7 or 30 days. The Gaps report beside them is [ANA-204](ANA_204_GAP_REPORT.md). Administrators only. Nothing new was collected for them. The official-link figures added since need one new event ([ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md)).
 
 | Report | Function | Says |
 |---|---|---|
 | Overview | `get_product_analytics_overview`, `get_product_analytics_daily` | Active people, events, accounts by kind, totals by UTC day |
-| Usage & discovery | `get_product_analytics_usage` | Main screens opened, search outcomes, lessons and official links opened |
+| Usage & discovery | `get_product_analytics_usage` | Main screens opened, search outcomes, lessons and official links opened, and what came after a link ([ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md)) |
 | Learning & content | `get_product_analytics_learning` | Scored answers, people's own marks and plain activity, kept apart; then what our own curriculum holds |
 | Operations & data quality | `get_product_analytics_operations` | Whether collecting is on and approved, late events, failures, stored days, overdue clean-up, managed AI requests |
 
@@ -16,7 +16,7 @@
 - **Administrators only**, checked by the server on every call. A guest is refused even if they hold the role.
 - **Five people or zero.** A count of what people did is shown when nobody did it or at least five people did. Otherwise it is withheld. If fewer than five people are in the whole group, the report has no counts at all.
 - **No working it out.** When a total is shown with its parts, all parts are shown or none is.
-- **A share needs 20 people.** Only one share exists: searches that found nothing.
+- **A share needs 20 people.** There are three: searches that found nothing, shown links that were opened, and openings the person came back from.
 - **Unknown is never zero.** Nothing recorded reads "Not measured". Each report lists what it cannot measure, with the reason.
 - **No one and nothing is named.** No report returns a person, a session, a lesson, a link, a question or a score.
 
@@ -78,7 +78,7 @@ Our content today. These figures are not about people and do not depend on the p
 ## Not measured, and why
 
 - **Activation and retention:** they need people who opted in when they signed up, followed for at least 30 days. There is none yet.
-- **How often a link shown is opened:** the app records opening, not showing. That is ANA-201.
+- **What happens on the other site, or whether a link helped:** LearningApp cannot see other sites, and coming back does not show why ([ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md)).
 - **How much people learned, verified goal completion, readiness across people:** ANA-202.
 - **Refused and repeated events:** the server keeps no record of them.
 - **Estimated cost:** only bills typed in by an administrator exist, under Support and costs (`/admin/support`).

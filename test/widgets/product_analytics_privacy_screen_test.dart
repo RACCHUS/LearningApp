@@ -111,11 +111,13 @@ void main() {
     await show(tester, _PrivacyStub(ready));
     expect(find.textContaining(outsideStudyCountsNotice), findsOneWidget);
     expect(find.text(searchesLinksAndFailuresNotice), findsOneWidget);
-    // The owner's approved words, 2026-12-02.
+    // The owner's approved words, 2026-12-03.
     expect(searchesLinksAndFailuresNotice,
         'We also record whether a search found anything, which official links '
-        'you open, the type of goal you choose and when something fails. We '
-        'never record the words you search for.');
+        'we show you and which you open, the type of goal you choose and when '
+        'something fails. In groups of five or more people, we count how many '
+        'come back to study after opening a link. We never record the words '
+        'you search for.');
     expect(outsideStudyCountsNotice,
         contains('never record the names or links'));
     final optIn = find.widgetWithText(

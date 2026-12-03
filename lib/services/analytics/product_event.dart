@@ -8,6 +8,7 @@ enum ProductEventKind {
   surfaceViewed,
   resourceSearchSubmitted,
   resourceOpened,
+  externalResourceShown,
   externalResourceClicked,
   lessonEngaged,
   featureErrorObserved,
@@ -20,6 +21,7 @@ extension ProductEventKindWire on ProductEventKind {
         ProductEventKind.resourceSearchSubmitted =>
           'resource_search_submitted',
         ProductEventKind.resourceOpened => 'resource_opened',
+        ProductEventKind.externalResourceShown => 'external_resource_shown',
         ProductEventKind.externalResourceClicked =>
           'external_resource_clicked',
         ProductEventKind.lessonEngaged => 'lesson_engaged',
@@ -31,6 +33,14 @@ class ProductEvent {
   static const int schemaVersion = 1;
 
   static const Set<String> _surfaces = {'learn', 'library', 'progress'};
+
+  /// An official link of our own catalog, shown or opened.
+  static const Map<String, Set<String>> _officialLink = {
+    'resource_id': anyResourceId,
+    'provider_category': {
+      'issuer', 'regulator', 'preparation', 'exam_reference',
+    },
+  };
 
   /// A value that is an id of something in the app, not one of a fixed list.
   static const Set<String> anyResourceId = {};
@@ -52,12 +62,8 @@ class ProductEvent {
       'resource_type': {'objective'},
       'source_tier': {'companion_gap'},
     },
-    ProductEventKind.externalResourceClicked: {
-      'resource_id': anyResourceId,
-      'provider_category': {
-        'issuer', 'regulator', 'preparation', 'exam_reference',
-      },
-    },
+    ProductEventKind.externalResourceShown: _officialLink,
+    ProductEventKind.externalResourceClicked: _officialLink,
     ProductEventKind.lessonEngaged: {
       'resource_id': anyResourceId,
       'mode': {'open'},
@@ -75,6 +81,7 @@ class ProductEvent {
   /// Events the server refuses unless every key is present.
   static const Set<ProductEventKind> completeKinds = {
     ProductEventKind.resourceSearchSubmitted,
+    ProductEventKind.externalResourceShown,
     ProductEventKind.externalResourceClicked,
     ProductEventKind.featureErrorObserved,
   };
