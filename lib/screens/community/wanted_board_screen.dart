@@ -182,6 +182,10 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Opened by its address, the page is here before the switches are.
+    ref.listen(wantedBoardEnabledProvider, (_, on) {
+      if (on && _needs == null) _load();
+    });
     final enabled = ref.watch(wantedBoardEnabledProvider);
     final isModerator =
         ref.watch(contributionRolesProvider).valueOrNull?.moderator == true;
