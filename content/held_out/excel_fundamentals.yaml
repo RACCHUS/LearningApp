@@ -19,6 +19,10 @@
 #
 # Every item carries a `verify` block checked by tool/verify_held_out_items.py
 # (SymPy, or the spreadsheet-formula evaluator for Excel items).
+# Each item names the concepts it really tests (`concepts:`), so the diagnostic
+# can score each concept on its own. Items m to o were added with this
+# (EXCEL-PILOT-8, 2026-12-03). Reviewed separately; evidence in
+# content/held_out/reviews/software_check_concepts/.
 target_slug: software-excel-fundamentals
 source_release_id: microsoft-excel-support-2026-11
 manifest: content/excel_fundamentals.yaml
@@ -33,6 +37,8 @@ objective_concepts:
 items:
 - id: xl-ho-1-1-a
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-range-summation
   interaction_type: numeric_entry
   prompt: Cells B2, B3, B4 and B5 contain 12, 7, 15 and 6. What value does the formula =SUM(B2:B5) show?
   scoring_spec:
@@ -60,6 +66,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-b
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-range-summation
   interaction_type: single_choice
   prompt: Cells D3, D4, D5, D6 and D7 contain 10, 1, 20, 2 and 30. Which formula adds only D3, D5 and D7?
   response_spec:
@@ -98,6 +106,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-c
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-range-summation
   interaction_type: numeric_entry
   prompt: Cells B2 to B6 contain 9, 14, 6, 11 and 10. What value does the formula =SUM(B2:B4)+B6 show?
   scoring_spec:
@@ -126,6 +136,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-d
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-range-summation
   interaction_type: numeric_entry
   prompt: How many cells are in the range A1:B3?
   scoring_spec:
@@ -148,6 +160,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-e
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
   interaction_type: numeric_entry
   prompt: Cells D2 to D6 contain 12, 25, 8, 30 and 15, and D7 contains =SUM(D2:D6), which shows 90. You change D4 from 8 to 20. What does D7 show now?
   scoring_spec:
@@ -176,6 +190,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-f
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-cell-reference
   interaction_type: single_choice
   prompt: Which of these is a valid cell reference?
   response_spec:
@@ -206,6 +222,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-g
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
   interaction_type: single_choice
   prompt: Cells E2, E3 and E4 contain 8, 12 and 20. E5 contains =SUM(E2:E4) and E6 contains =E5+10. You change E2 from 8 to 18. What does E6 show now?
   response_spec:
@@ -237,6 +255,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-h
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
   interaction_type: single_choice
   prompt: Cells D2 to D5 contain 6, 9, 4 and 11. D7 contains =D2+D3+D4 and shows 19. You change D5 from 11 to 30. What does D7 show now?
   response_spec:
@@ -268,6 +288,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-i
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
   interaction_type: single_choice
   prompt: A total cell in a colleague's worksheet shows 500. How can you tell whether it will change when the amounts above it change?
   response_spec:
@@ -295,6 +317,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-j
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
   interaction_type: single_choice
   prompt: Cells F2, F3 and F4 contain 10, 30 and 40. F5 contains =F2+F3+40, with the 40 typed into the formula, and shows 80. You change F2 from 10 to 25 and F4 from 40 to 50. What does F5 show now?
   response_spec:
@@ -326,6 +350,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-k
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
   interaction_type: single_choice
   prompt: Cells G2, G3 and G4 contain 100, 250 and 150. Which entry in G5 gives their total and keeps it right, without retyping, when any of the three amounts changes?
   response_spec:
@@ -353,6 +379,8 @@ items:
     rights_review_status: approved
 - id: xl-ho-1-1-l
   objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
   interaction_type: single_choice
   prompt: B2 contains 45. D2 contains =B2 and E2 contains the typed number 45, so all three cells show 45. You change B2 to 60. What do D2 and E2 show now?
   response_spec:
@@ -376,5 +404,96 @@ items:
     reviewer_ref: ai-review:claude-sonnet-5-5
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered each item blind, from a copy with no keys, before reading the keyed copy and worked the arithmetic by hand; checked keys, distractors, fairness and independence from the lesson and the other items. Facts rest on the reviewer''s knowledge (no Microsoft page read, Excel not run). Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/software_third_concept/'
     reviewed_on: '2026-12-02'
+    review_status: approved
+    rights_review_status: approved
+- id: xl-ho-1-1-m
+  objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-cell-reference
+  interaction_type: single_choice
+  prompt: 'A stock list has its headings in row 1: Item in A1, Price in B1 and Quantity in C1. Pens are in row 2, Paper in row 3 and Tape in row 4. Which cell holds the quantity of Paper?'
+  response_spec:
+    options:
+    - A3
+    - B3
+    - C3
+    - C2
+  scoring_spec:
+    correct_index: 2
+  explanation: Quantity is column C and Paper is row 3, so the cell is C3. A3 holds the name Paper, B3 its price, and C2 the quantity of Pens.
+  difficulty: beginner
+  cognitive_level: application
+  citation: 'Microsoft Support: Basic tasks in Excel (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: The quantity column is C and the Paper row is 3, which meet only at C3; each other option is in the wrong column or the wrong row.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered each item blind, from a copy with no keys, before reading the keyed copy and worked the arithmetic by hand; also chose its concept blind. Facts rest on the reviewer''s knowledge (no Microsoft page read, Excel not run). Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/software_check_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: xl-ho-1-1-n
+  objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-cell-reference
+  interaction_type: single_choice
+  prompt: The selected cell is D5. You move the selection two rows down and one column to the left. Which cell is selected now?
+  response_spec:
+    options:
+    - B6
+    - C7
+    - E7
+    - C3
+  scoring_spec:
+    correct_index: 1
+  explanation: Two rows down from row 5 is row 7, and one column to the left of D is C, so the cell is C7. B6 swaps the two moves, E7 goes right instead of left, and C3 goes up instead of down.
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Microsoft Support: Basic tasks in Excel (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Row numbers grow downwards (5 to 7) and column letters grow to the right, so one to the left of D is C; only C7 has both.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered each item blind, from a copy with no keys, before reading the keyed copy and worked the arithmetic by hand; also chose its concept blind. Facts rest on the reviewer''s knowledge (no Microsoft page read, Excel not run). Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/software_check_concepts/'
+    reviewed_on: '2026-12-03'
+    review_status: approved
+    rights_review_status: approved
+- id: xl-ho-1-1-o
+  objective: SPREADSHEET-1.1
+  concepts:
+  - spreadsheet-range-summation
+  interaction_type: single_choice
+  prompt: Cells B2, B3 and B4 contain 4, 6 and 5. Cells C2, C3 and C4 contain 10, 20 and 30. What value does =SUM(B2:C4) show?
+  response_spec:
+    options:
+    - '15'
+    - '34'
+    - '60'
+    - '75'
+  scoring_spec:
+    correct_index: 3
+  explanation: 'B2:C4 is the whole block from B2 to C4, six cells in two columns: 4 + 6 + 5 + 10 + 20 + 30 = 75. 34 adds only the two corner cells, 15 only column B and 60 only column C.'
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Microsoft Support: SUM function (alignment only; original item)'
+  verify:
+    expression: 4 + 6 + 5 + 10 + 20 + 30
+    options:
+    - '15'
+    - '34'
+    - '60'
+    - '75'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered each item blind, from a copy with no keys, before reading the keyed copy and worked the arithmetic by hand; also chose its concept blind. Facts rest on the reviewer''s knowledge (no Microsoft page read, Excel not run). Rights: original item, Microsoft Support cited as reference only. Evidence: content/held_out/reviews/software_check_concepts/'
+    reviewed_on: '2026-12-03'
     review_status: approved
     rights_review_status: approved

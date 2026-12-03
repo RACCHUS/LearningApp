@@ -47,6 +47,8 @@ A second gap: the manifest schema only allows assessment items **inside lessons*
 4. **Ingest:** run the *Controlled curriculum ingestion* workflow with the R5 manifest and `held_out: content/held_out/open_openstax_college_algebra_1e_ch1.yaml`. Only approved items are sent, each with its approval row and a fingerprint of its content. Then publish with `retire_previous`.
 5. **Count:** `get_target_readiness_coverage` counts an item while its approval is in place and its fingerprint still matches the item.
 
+**Name the concept each item tests (2026-12-03).** When an objective has more than one concept, every item needs a `concepts:` list with the slugs it really tests, normally one. The loader links the item only to those. Without the field the item is linked to all of the objective's concepts, and the diagnostic then gives every concept the same score. The verifier refuses a missing list, a slug outside the objective, and a concept with fewer than two items the diagnostic can serve. The two CLEP files predate the rule and are listed in `KNOWN_SHARED_CONCEPTS`.
+
 ## AI review checklist v1 (R1)
 
 For each item, the reviewer works without the author's notes and records pass or fail with a reason:

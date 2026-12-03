@@ -1501,9 +1501,22 @@ List<Map<String, Object>> _lessonTags(Map<String, dynamic> manifest) {
       skipped++;
       continue;
     }
-    final slugs = (concepts[item['objective']?.toString()] as List?)?.map((e) => e.toString()).toList();
-    if (slugs == null || slugs.isEmpty) {
+    final objectiveSlugs =
+        (concepts[item['objective']?.toString()] as List?)?.map((e) => e.toString()).toList();
+    if (objectiveSlugs == null || objectiveSlugs.isEmpty) {
       throw Exception('Held-out item ${item['id']}: no concepts for objective ${item['objective']}.');
+    }
+    // An item that names the concepts it tests is linked to those only. The
+    // diagnostic scores each concept from its linked items, so linking every
+    // item to the whole objective gives every concept the same score.
+    var slugs = objectiveSlugs;
+    if (item.containsKey('concepts')) {
+      final own = item['concepts'];
+      slugs = own is List ? own.map((e) => e.toString()).toList() : const <String>[];
+      if (slugs.isEmpty || slugs.any((s) => !objectiveSlugs.contains(s))) {
+        throw Exception('Held-out item ${item['id']}: concepts must be a list of one or more of '
+            '${item['objective']}\'s concepts ($objectiveSlugs).');
+      }
     }
     out.add({
       'key': item['id'],
