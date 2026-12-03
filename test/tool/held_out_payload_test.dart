@@ -7,15 +7,17 @@ import '../../tool/ingest_curriculum.dart';
 
 /// Ingestion plan D-14 (option B): only approved held-out items are sent.
 void main() {
-  Map<String, dynamic> load() {
+  Map<String, dynamic> loadFile(String name) {
     dynamic toDart(dynamic n) => n is YamlMap
-        ? n.map((k, v) => MapEntry(k.toString(), toDart(v)))
+        ? <String, dynamic>{for (final e in n.entries) e.key.toString(): toDart(e.value)}
         : n is YamlList
             ? n.map(toDart).toList()
             : n;
-    final raw = File('content/held_out/open_openstax_college_algebra_1e_ch1.yaml').readAsStringSync();
+    final raw = File('content/held_out/$name.yaml').readAsStringSync();
     return (toDart(loadYaml(raw)) as Map).cast<String, dynamic>();
   }
+
+  Map<String, dynamic> load() => loadFile('open_openstax_college_algebra_1e_ch1');
 
   const slug = 'open-openstax-college-algebra-1e';
 
@@ -65,23 +67,38 @@ void main() {
     expect(sent.containsKey('verify'), isFalse, reason: 'the sympy block stays in the repository');
   });
 
-  test('the Excel set links each item to all three objective concepts', () {
-    dynamic toDart(dynamic n) => n is YamlMap
-        ? n.map((k, v) => MapEntry(k.toString(), toDart(v)))
-        : n is YamlList
-            ? n.map(toDart).toList()
-            : n;
-    final file = (toDart(loadYaml(File('content/held_out/excel_fundamentals.yaml').readAsStringSync())) as Map)
-        .cast<String, dynamic>();
+  test('each Excel item is linked only to the concepts it names', () {
+    final payload = buildHeldOutPayload(loadFile('excel_fundamentals'), targetSlug: 'software-excel-fundamentals');
+    expect(payload.items, hasLength(15));
+    final byKey = {for (final i in payload.items) i['key']: i['concept_slugs']};
+    expect(byKey['xl-ho-1-1-a'], ['spreadsheet-range-summation']);
+    expect(byKey['xl-ho-1-1-f'], ['spreadsheet-cell-reference']);
+    expect(byKey['xl-ho-1-1-g'], ['spreadsheet-formula-recalculation']);
+  });
+
+  test('an item that names no concepts gets all of its objective\'s', () {
+    final file = loadFile('excel_fundamentals');
+    final first = (file['items'] as List).cast<Map<String, dynamic>>().first..remove('concepts');
     final payload = buildHeldOutPayload(file, targetSlug: 'software-excel-fundamentals');
-    // Six items since EXCEL-PILOT-2, six more with the third concept
-    // (EXCEL-PILOT-7). The diagnostic that serves them needs three concepts.
-    expect(payload.items, hasLength(12));
-    expect(payload.items.first['concept_slugs'], [
+    expect(payload.items.firstWhere((i) => i['key'] == first['id'])['concept_slugs'], [
       'spreadsheet-cell-reference',
       'spreadsheet-formula-recalculation',
       'spreadsheet-range-summation',
     ]);
+  });
+
+  test('an item naming no concept, or one outside its objective, is refused', () {
+    for (final bad in [
+      <String>[],
+      ['document-heading-styles'],
+      'spreadsheet-cell-reference',
+      null,
+    ]) {
+      final file = loadFile('excel_fundamentals');
+      (file['items'] as List).cast<Map<String, dynamic>>().first['concepts'] = bad;
+      expect(() => buildHeldOutPayload(file, targetSlug: 'software-excel-fundamentals'),
+          throwsA(isA<Exception>()), reason: '$bad');
+    }
   });
 
   test('a file for another target is refused', () {
