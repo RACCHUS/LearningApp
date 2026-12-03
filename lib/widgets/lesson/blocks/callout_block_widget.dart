@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:learning_pwa/models/lesson_block.dart';
-import 'package:learning_pwa/widgets/lesson/blocks/markdown_math.dart';
+import 'package:learning_pwa/widgets/lesson/blocks/lesson_markdown_body.dart';
 
 class CalloutBlockWidget extends StatelessWidget {
   final LessonBlock block;
@@ -50,136 +50,130 @@ class CalloutBlockWidget extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(11),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        // Accent color side strip. A border, not a stretched Row: measuring the
+        // card's height ahead of layout cut off text containing root signs.
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border(
+              left: BorderSide(color: style.accentColor, width: 5),
+            ),
+          ),
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Accent color side strip
-              Container(width: 5, color: style.accentColor),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
+              // Header with icon and title badge
+              Row(
+                children: [
+                  Icon(
+                    style.icon,
+                    color: style.accentColor,
+                    size: 20 * fontSizeFactor,
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: style.accentColor.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      _badgeLabel(type),
+                      style: GoogleFonts.outfit(
+                        fontSize: 11 * fontSizeFactor,
+                        fontWeight: FontWeight.bold,
+                        color: style.accentColor,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ),
+                  if (title.isNotEmpty &&
+                      title.toLowerCase() != type) ...[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: GoogleFonts.outfit(
+                          fontSize: 15 * fontSizeFactor,
+                          fontWeight: FontWeight.w600,
+                          color: isDark
+                              ? Colors.white
+                              : const Color(0xFF0F172A),
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              if (body.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                SelectionArea(
+                  child: LessonMarkdownBody(
+                    data: body,
+                    styleSheet: MarkdownStyleSheet(
+                      p: GoogleFonts.inter(
+                        fontSize: 14.5 * fontSizeFactor,
+                        height: 1.5,
+                        color: isDark
+                            ? const Color(0xFFE2E8F0)
+                            : const Color(0xFF334155),
+                      ),
+                      strong: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                      em: const TextStyle(fontStyle: FontStyle.italic),
+                      code: GoogleFonts.jetBrainsMono(
+                        fontSize: 13 * fontSizeFactor,
+                        backgroundColor: isDark
+                            ? Colors.black.withValues(alpha: 0.3)
+                            : Colors.white.withValues(alpha: 0.7),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+              if (example != null && example.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? Colors.black.withValues(alpha: 0.2)
+                        : Colors.white.withValues(alpha: 0.6),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: style.borderColor.withValues(alpha: 0.5),
+                    ),
+                  ),
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Header with icon and title badge
-                      Row(
-                        children: [
-                          Icon(
-                            style.icon,
-                            color: style.accentColor,
-                            size: 20 * fontSizeFactor,
-                          ),
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: style.accentColor.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Text(
-                              _badgeLabel(type),
-                              style: GoogleFonts.outfit(
-                                fontSize: 11 * fontSizeFactor,
-                                fontWeight: FontWeight.bold,
-                                color: style.accentColor,
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                          ),
-                          if (title.isNotEmpty &&
-                              title.toLowerCase() != type) ...[
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                title,
-                                style: GoogleFonts.outfit(
-                                  fontSize: 15 * fontSizeFactor,
-                                  fontWeight: FontWeight.w600,
-                                  color: isDark
-                                      ? Colors.white
-                                      : const Color(0xFF0F172A),
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
-                        ],
+                      Icon(
+                        Icons.format_quote_rounded,
+                        size: 16,
+                        color: style.accentColor.withValues(alpha: 0.8),
                       ),
-                      if (body.isNotEmpty) ...[
-                        const SizedBox(height: 10),
-                        SelectionArea(
-                          child: MarkdownBody(
-                            data: body,
-                            inlineSyntaxes: lessonMarkdownInlineSyntaxes,
-                            builders: lessonMarkdownBuilders,
-                            styleSheet: MarkdownStyleSheet(
-                              p: GoogleFonts.inter(
-                                fontSize: 14.5 * fontSizeFactor,
-                                height: 1.5,
-                                color: isDark
-                                    ? const Color(0xFFE2E8F0)
-                                    : const Color(0xFF334155),
-                              ),
-                              strong: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                              ),
-                              em: const TextStyle(fontStyle: FontStyle.italic),
-                              code: GoogleFonts.jetBrainsMono(
-                                fontSize: 13 * fontSizeFactor,
-                                backgroundColor: isDark
-                                    ? Colors.black.withValues(alpha: 0.3)
-                                    : Colors.white.withValues(alpha: 0.7),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                      if (example != null && example.isNotEmpty) ...[
-                        const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          example,
+                          style: GoogleFonts.inter(
+                            fontSize: 13.5 * fontSizeFactor,
+                            fontStyle: FontStyle.italic,
                             color: isDark
-                                ? Colors.black.withValues(alpha: 0.2)
-                                : Colors.white.withValues(alpha: 0.6),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                              color: style.borderColor.withValues(alpha: 0.5),
-                            ),
-                          ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Icon(
-                                Icons.format_quote_rounded,
-                                size: 16,
-                                color: style.accentColor.withValues(alpha: 0.8),
-                              ),
-                              const SizedBox(width: 6),
-                              Expanded(
-                                child: Text(
-                                  example,
-                                  style: GoogleFonts.inter(
-                                    fontSize: 13.5 * fontSizeFactor,
-                                    fontStyle: FontStyle.italic,
-                                    color: isDark
-                                        ? Colors.grey[300]
-                                        : const Color(0xFF475569),
-                                  ),
-                                ),
-                              ),
-                            ],
+                                ? Colors.grey[300]
+                                : const Color(0xFF475569),
                           ),
                         ),
-                      ],
+                      ),
                     ],
                   ),
                 ),
-              ),
+              ],
             ],
           ),
         ),

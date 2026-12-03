@@ -426,14 +426,16 @@ class _RichLessonReaderState extends State<RichLessonReader> {
                                         color: Color(0xFF6366F1),
                                       ),
                                       const SizedBox(width: 5),
-                                      Text(
-                                        c.name,
-                                        style: GoogleFonts.inter(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
-                                          color: isDark
-                                              ? Colors.grey[200]
-                                              : const Color(0xFF334155),
+                                      Flexible(
+                                        child: Text(
+                                          c.name,
+                                          style: GoogleFonts.inter(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            color: isDark
+                                                ? Colors.grey[200]
+                                                : const Color(0xFF334155),
+                                          ),
                                         ),
                                       ),
                                     ],
