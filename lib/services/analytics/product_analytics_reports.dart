@@ -1,7 +1,7 @@
 /// The admin analytics reports beside the Overview (ANA-108, ANA-204), read
 /// from the protected RPCs in
 /// `20261205010000_ana_108_admin_analytics_surfaces.sql` and
-/// `20261206010000_ana_204_gap_report.sql`.
+/// `20261208010000_ana_204_gap_report.sql`.
 ///
 /// Parsing is strict on purpose: a malformed answer must show as unavailable,
 /// never as a zero or a half-filled report.

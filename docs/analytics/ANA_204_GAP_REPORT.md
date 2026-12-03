@@ -1,6 +1,6 @@
 # ANA-204 — Gap report
 
-**Status:** Built 2026-12-02 (migration `20261206010000`). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-204.
+**Status:** Built 2026-12-02 (migration `20261208010000`). Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §12, ANA-204.
 
 The **Gaps** tab of `/admin/analytics` shows what learners look for and do not find, over the last 1, 7 or 30 days. It is for administrators only and reads `get_product_analytics_gaps`. Nothing new is collected, so the privacy notice does not change. The rules of [ANA-108](ANA_108_ADMIN_SURFACES.md) apply.
 

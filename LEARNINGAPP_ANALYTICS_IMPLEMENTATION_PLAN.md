@@ -38,7 +38,7 @@ Checked against `main` and the production migration ledger (read-only) on 2026-1
 | ANA-107 | Done | [`docs/analytics/ANA_107_DAILY_ROLLUP.md`](docs/analytics/ANA_107_DAILY_ROLLUP.md): UTC daily rollup (`20261201040000`), 8-day late-arrival recompute, quality counters, consented learning outcomes from the canonical projection; refresh on admin read and before purge (no `pg_cron`) |
 | ANA-108 | Done | [`docs/analytics/ANA_108_ADMIN_SURFACES.md`](docs/analytics/ANA_108_ADMIN_SURFACES.md): Overview (#212) plus Usage & discovery, Learning & content, and Operations & data quality (`20261205010000`). Every count rests on five people or is zero; unknown reads "Not measured" with the reason |
 | ANA-201–203, 205 | Open | Companion outcome report (`docs/analytics/COMPANION_OUTCOME_REPORT.md`) covers part of ANA-201's follow-up step |
-| ANA-204 | Done | [`docs/analytics/ANA_204_GAP_REPORT.md`](docs/analytics/ANA_204_GAP_REPORT.md): goals without a curriculum, objectives missing a part, requests, and searches that found nothing, by place (`20261206010000`). No new data and no typed words. The moderators' fill list now uses the coverage matrix's rules |
+| ANA-204 | Done | [`docs/analytics/ANA_204_GAP_REPORT.md`](docs/analytics/ANA_204_GAP_REPORT.md): goals without a curriculum, objectives missing a part, requests, and searches that found nothing, by place (`20261208010000`). No new data and no typed words. The moderators' fill list now uses the coverage matrix's rules |
 | ANA-301–304 | Not started | No payment provider; conditional on monetization |
 | ANA-401–404 | Not started | Volume-triggered |
 
