@@ -178,10 +178,10 @@ def test_guest_deep_link_to_protected_console_is_denied(page: Page, route: str, 
         expect(page.get_by_role(role)).to_have_count(0)
 
 
-def test_guest_deep_link_to_official_simulation_requires_registration(page: Page):
+def test_guest_deep_link_to_practice_exam_requires_registration(page: Page):
     page.goto(f"{BASE_URL.rstrip('/')}/#/target/e2e-target/simulation/e2e-version")
-    expect(announced(page, re.compile("Registered Account Required"))).to_be_visible(
+    expect(announced(page, re.compile("Sign in to take this exam"))).to_be_visible(
         timeout=APP_READY_TIMEOUT_MS)
-    expect(announced(page, re.compile("Anonymous guest sessions are not eligible"))).to_be_visible()
+    expect(announced(page, re.compile("only once, so it needs an account"))).to_be_visible()
     expect(page.get_by_role("button", name=re.compile(r"^Sign In .{1,3} Register"))).to_be_visible()
     expect(page.get_by_role("button", name=re.compile(r"\b(Start|Begin)\b.*(exam|simulation|attempt)", re.I))).to_have_count(0)
