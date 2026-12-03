@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:learning_pwa/models/lesson_block.dart';
+import 'package:learning_pwa/widgets/lesson/blocks/lesson_markdown_body.dart';
 
 class TableBlockWidget extends StatelessWidget {
   final LessonBlock block;
@@ -146,24 +147,21 @@ class TableBlockWidget extends StatelessWidget {
   ) {
     return Padding(
       padding: const EdgeInsets.all(12.0),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: MarkdownBody(
-          data: markdown,
-          styleSheet: MarkdownStyleSheet(
-            tableHead: GoogleFonts.outfit(
-              fontSize: 13.5 * fontSizeFactor,
-              fontWeight: FontWeight.bold,
-              color: isDark ? Colors.white : const Color(0xFF0F172A),
-            ),
-            tableBody: GoogleFonts.inter(
-              fontSize: 13.5 * fontSizeFactor,
-              color: isDark ? const Color(0xFFE2E8F0) : const Color(0xFF334155),
-            ),
-            tableBorder: TableBorder.all(
-              color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-              width: 1,
-            ),
+      child: LessonMarkdownBody(
+        data: markdown,
+        styleSheet: MarkdownStyleSheet(
+          tableHead: GoogleFonts.outfit(
+            fontSize: 13.5 * fontSizeFactor,
+            fontWeight: FontWeight.bold,
+            color: isDark ? Colors.white : const Color(0xFF0F172A),
+          ),
+          tableBody: GoogleFonts.inter(
+            fontSize: 13.5 * fontSizeFactor,
+            color: isDark ? const Color(0xFFE2E8F0) : const Color(0xFF334155),
+          ),
+          tableBorder: TableBorder.all(
+            color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
+            width: 1,
           ),
         ),
       ),
