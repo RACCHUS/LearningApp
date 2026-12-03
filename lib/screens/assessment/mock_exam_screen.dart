@@ -100,7 +100,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Protected simulation exams require at least one answered question before submitting.',
+                          'Answer at least one question before you submit.',
                           style: GoogleFonts.inter(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w600,
