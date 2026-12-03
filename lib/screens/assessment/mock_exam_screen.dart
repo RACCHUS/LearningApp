@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../models/assessment_engine/exam_diagnostic_report.dart';
 import '../../models/assessment_engine/mock_exam_session.dart';
 import '../../providers/assessment_engine_provider.dart';
 import '../../services/assessment/assessment_grading_service.dart';
@@ -25,6 +26,7 @@ class MockExamScreen extends ConsumerStatefulWidget {
 class _MockExamScreenState extends ConsumerState<MockExamScreen> {
   int _currentIndex = 0;
   bool _isAutoSubmitting = false;
+  ExamDiagnosticReport? _report;
 
   @override
   void initState() {
@@ -191,11 +193,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
       final report =
           await ref.read(examSessionProvider.notifier).submitExam();
       if (report != null && mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
-            builder: (_) => ExamReportScreen(report: report),
-          ),
-        );
+        setState(() => _report = report);
       }
     } on AssessmentGradingException catch (error) {
       if (mounted) {
@@ -428,6 +426,12 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
         administrationDate: widget.initialSession.blueprint.administrationDate,
       );
     }
+
+    // The report takes this screen's place instead of replacing its route.
+    // go_router does not see Navigator.pushReplacement, so it kept the finished
+    // exam in its stack and showed it again later.
+    final report = _report;
+    if (report != null) return ExamReportScreen(report: report);
 
     final session = ref.watch(examSessionProvider) ?? widget.initialSession;
     final theme = Theme.of(context);
