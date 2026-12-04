@@ -80,6 +80,8 @@ All 22 new checks were then answered on the live site as a guest, in sittings of
 
 Both fixes are in the web release of 2026-12-03 from main at `e0b082c5`. On the preview channel, as a guest, repeated sittings without a reload each closed to the course page, and the outline opened from the report led back to the report. On the live site, two sittings in a row closed to the course page, with no console errors. The practice exam fix is covered by widget tests only: the exam needs an account and can be taken once.
 
+**Reversed outline, found during the same check, fixed and live 2026-12-03** (RACCHUS/LearningApp#522, web release from main at `18bb07df`): the outline opened from a course listed its topics from last to first. The cause, a sort direction left out of 41 queries, is described in the pull request. On the live site, as a guest, the College Algebra and Introductory Psychology outlines now start 1.0, 1.1, 1.2, with no console errors. Lists that need an account, such as the moderation queues, were not opened in a browser.
+
 ## AI review checklist v1 (R1)
 
 For each item, the reviewer works without the author's notes and records pass or fail with a reason:
