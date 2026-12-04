@@ -2,7 +2,7 @@
 
 **Started:** 2026-12-02, after Phase 2 went live ([EXCEL_WORKBOOK_CHECK.md](EXCEL_WORKBOOK_CHECK.md)).
 **Plan:** [SOFTWARE_LEARNING_PLAN.md](../../SOFTWARE_LEARNING_PLAN.md) §12, Phase 3 (controlled course expansion).
-**Status:** first slice (Word) published to production on 2026-12-03 (UTC). A second version of the Word and Excel courses adds a third concept so learners can take the readiness checks. The second slice (PowerPoint) was published on 2026-12-04. The third slice (Google Sheets) is written, reviewed and tested locally, not yet published. Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
+**Status:** first slice (Word) published to production on 2026-12-03 (UTC). A second version of the Word and Excel courses adds a third concept so learners can take the readiness checks. The second slice (PowerPoint) was published on 2026-12-04. The third slice (Google Sheets) was published on 2026-12-04; its subject migration is not in production yet. Phase 3 is **not** complete: one of its three exit criteria is only partly shown.
 
 **Who decided what.** The owner said "Proceed with plan" on 2026-12-02. Every choice below was made by the AI developer (Claude) under the owner's delegation of plan decisions (2026-11-24) and has had no human review.
 
@@ -266,7 +266,7 @@ Checked on the live site as a guest, in one desktop browser: the course page off
 
 ## Slice 3: Google Sheets Fundamentals (`SHEETS-PILOT-1`)
 
-Started 2026-12-04 on the owner's "Yes, Google Sheets". Not published yet.
+Started 2026-12-04 on the owner's "Yes, Google Sheets". Published the same day.
 
 ### What a learner gets
 
@@ -299,6 +299,21 @@ Nothing is uploaded and no Google account is connected. LearningApp does not see
 - **In the app.** "Learning help" in the Google Sheets lesson offers the Excel lesson as another lesson on the topic. The lesson was also opened at phone width.
 - **Demand.** `data/research/opportunities/google-sheets-fundamentals.yaml`: Google Sheets was listed in 53,396 of 46,885,153 US job postings in 2025 (O*NET OnLine), about one for every 60 that list Excel. The course was built because the plan names it and it tests concept sharing, not because of demand.
 
+### Published (2026-12-04)
+
+Merged in RACCHUS/LearningApp#529 (`f900512e`) and published through the controlled curriculum ingestion workflow from main (`0e6cabe9`), with the held-out file. The owner said "Check and publish" in chat; the AI developer approved the production gate for both runs.
+
+| Step | Run | Result |
+|---|---|---|
+| Dry run | 47392788265 | Passed, no writes |
+| Publish | 47393048396 | Passed: draft, held-out checks, review-ready, published |
+
+Checked in production before and after (read-only queries): target `software-google-sheets-fundamentals` and version `SHEETS-PILOT-1` are published; one lesson (`075a357e-a71e-446e-8c82-91715e486fd2`) with twelve questions and four concepts; sixteen held-out checks, four on each concept. The three concepts shared with Excel are the same rows as before, unchanged, and no second copy exists. `EXCEL-PILOT-8` still has its fifteen checks.
+
+Checked on the live site as a guest, in headless Chromium at desktop width: the Library lists the course, its page offers the diagnostic ("16 eligible items across 4 core concepts") and the lesson opens. A diagnostic taken to the end with both version history questions wrong on purpose scored that concept 0% and the other three 100%. "Close report" returned to the course page. There were no console errors. Not tried signed in or on a phone, so adding up a learner's Excel and Google Sheets results was seen on the local database only.
+
+**Subject:** migration `20261212020000_google_sheets_course_subject.sql` gives the course `computer-sciences`. Not in production yet. Until then the Library's "Computing & Information Technology" page does not list the course. Tested on a separate local database with all 223 migrations: the course gets the subject, no other course changes, a subject that is already set is kept, and the migration stops with an error if the subject does not exist.
+
 ### Not tested
 
 - Google Sheets itself, on any computer or phone.
@@ -314,14 +329,14 @@ After a first diagnostic with every answer correct, the course page's overall la
 | Criterion | Where it stands |
 |---|---|
 | A new software title can be added through seed, config and content changes with **zero changes to the shared learning engine** | **Shown for a content-only title.** The Word slice touches `content/`, `data/` and `docs/`, plus one line in a test's list of manifests. No file under `lib/`, `supabase/` or the ingestion tools changed. PowerPoint was added the same way, apart from the one-row subject migration that every new course needs. **Not shown for a title with a checked file:** the workbook check is wired to one exercise (the attempt table's `exercise_id` constraint, the function and the lesson card all name `excel-budget-total-v1`), so a second checked exercise needs engine work |
-| No duplicate skill nodes because an equivalent skill appears in another product | **Shown on a local database, not yet in production.** Google Sheets reuses three of Excel's concepts. With both courses published, each concept exists once, and checks from both courses add to the same record (slice 3). A result per concept doesn't say which application the answers came from: it says "can sum a range", never "can use Google Sheets". The application is recorded only for Excel's workbook check |
+| No duplicate skill nodes because an equivalent skill appears in another product | **Shown in production (2026-12-04).** Google Sheets reuses three of Excel's concepts. With both courses published, each concept exists once. That a learner's checks from both courses add to the same record was seen on a local database only (slice 3). A result per concept doesn't say which application the answers came from: it says "can sum a range", never "can use Google Sheets". The application is recorded only for Excel's workbook check |
 | Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word, PowerPoint and Google Sheets make no verified claim. Readiness for these titles is meant to come from held-out checks whose reviews are recorded per item, and a learner could not take those checks until each course had a third concept (see "The fix"). From `WORD-PILOT-3` and `EXCEL-PILOT-8` each check is evidence on the one concept it tests |
 
 ## What comes next
 
 0. ~~Make the readiness checks reachable for Word and Excel.~~ Done and live (2026-12-03). Prealgebra has the same gap and belongs to the open-textbook work. Each check now names the concept it tests (see "The second fix"). The two CLEP courses were given the same fix afterwards ([HELD_OUT_CHECKS_DESIGN.md](../content_intelligence/HELD_OUT_CHECKS_DESIGN.md)).
 1. **PowerPoint:** done (slice 2 above).
-2. **Google Sheets:** written, reviewed and tested locally (slice 3 above). Next: publish `SHEETS-PILOT-1`, then its subject migration. A checked file for Google Sheets would still need engine work (more than one exercise per attempt, the software context taken from the exercise) and fixtures exported by real Google Sheets, so a Google account, which is the owner's to provide.
+2. **Google Sheets:** published (slice 3 above). Next: deploy its subject migration. A checked file for Google Sheets would still need engine work (more than one exercise per attempt, the software context taken from the exercise) and fixtures exported by real Google Sheets, so a Google account, which is the owner's to provide.
 3. A `.docx` check for Word only if learners use the Word lesson.
 
 None of these is promised by a date.
