@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 142 test files, 3243 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 143 test files, 3246 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -27,7 +27,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Catalog, taxonomy & versioning | 16 | 331 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 62 | 1381 | 18 | 35 | 361 | 103 | 7 |
+| Other | 63 | 1384 | 19 | 35 | 361 | 103 | 7 |
 
 ## Files with no security signal
 
@@ -40,6 +40,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 - `companion_extension_activation_test.sql` (Other, 5 assertions)
 - `content_primitives_v2.sql` (Content, lessons & import, 16 assertions)
 - `content_provenance.sql` (Content, lessons & import, 12 assertions)
+- `course_subjects_test.sql` (Other, 3 assertions)
 - `device_avatar_customizer_flag_test.sql` (Other, 3 assertions)
 - `educator_profiles_flag_test.sql` (Community, educators & moderation, 2 assertions)
 - `library_search_performance_test.sql` (Content, lessons & import, 3 assertions)
@@ -155,6 +156,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `concept_state_bands_test.sql` | Other | 9 | authenticated | 1 | 2 | 1 | 0 |
 | `consented_response_feed_test.sql` | Other | 18 | anon, authenticated | 0 | 2 | 2 | 0 |
 | `contribution_duplicate_candidates_test.sql` | Other | 8 | authenticated | 2 | 3 | 0 | 0 |
+| `course_subjects_test.sql` | Other | 3 | anon | 0 | 0 | 0 | 0 |
 | `course_target_type_test.sql` | Other | 16 | service_role | 0 | 6 | 0 | 0 |
 | `coverage_fill_list_test.sql` | Other | 10 | authenticated | 2 | 1 | 0 | 0 |
 | `coverage_independent_checks_test.sql` | Other | 9 | anon | 0 | 0 | 1 | 0 |

@@ -78,7 +78,7 @@ Fixing it needs a new target type in the database and a label for it in the app,
 - A manifest must declare `target.target_type`. The schema, the linter (rule `target-type`) and the ingestion function each refuse a manifest without a known type, and there is no default. A manifest cannot change the type of a target that already exists; that needs a migration.
 - Every manifest under `content/` declares its type. `program-adult-literacy-foundations`, which is not in production, is declared a course.
 
-A new software title therefore declares `target_type: course` in its manifest and needs nothing else for its label.
+A new software title therefore declares `target_type: course` in its manifest and needs nothing else for its label. It does need a subject (`computer-sciences`, like Excel and Word since migration `20261211020000`), or no subject page in the Library lists it: see "Subject" in `docs/content_intelligence/CONTENT_INGESTION_RUNBOOK.md`.
 
 **Released 2026-12-03 (UTC):**
 
