@@ -42,7 +42,8 @@ Checked against `main` and the production migration ledger (read-only) on 2026-1
 | ANA-203, 205 | Open | |
 | ANA-204 | Done | [`docs/analytics/ANA_204_GAP_REPORT.md`](docs/analytics/ANA_204_GAP_REPORT.md): goals without a curriculum, objectives missing a part, requests, and searches that found nothing, by place (`20261208010000`). No new data and no typed words. The moderators' fill list now uses the coverage matrix's rules |
 | ANA-301–304 | Not started | No payment provider; conditional on monetization |
-| ANA-401–404 | Not started | Volume-triggered |
+| ANA-403 | Done | [`docs/analytics/ANA_403_DAILY_CHECKS.md`](docs/analytics/ANA_403_DAILY_CHECKS.md): seven checks every morning in the database, and an email from GitHub when one fails or they stop (`20261212030000`) |
+| ANA-401, 402, 404 | In progress | Owner decision 2026-12-04: build now, not when volume asks for it |
 
 **Collection reality:** product analytics is released but no account is eligible yet, so no product events are collected (#331).
 
@@ -499,7 +500,7 @@ All items should be independently testable GitHub issues/PRs. **Do not merge ana
 
 - [ ] **ANA-401** Stress test event ingestion under realistic/high volume; add only the necessary indexes, summaries, partitions and retention pruning.
 - [ ] **ANA-402** Monitor instrumented versus control app cohorts for INP/LCP/CPU/network/storage regression.
-- [ ] **ANA-403** Automated daily discrepancy checks and data-quality dashboard; alert on stale rollups and out-of-range rates.
+- [x] **ANA-403** Automated daily discrepancy checks and data-quality dashboard; alert on stale rollups and out-of-range rates.
 - [ ] **ANA-404** Reassess whether a dedicated analytics platform (e.g., PostHog) adds value after comparing native cost, query flexibility, consent/privacy, instrumentation and migration expense. **No vendor purchase without explicit approval.**
 
 ### Recommended first PR order

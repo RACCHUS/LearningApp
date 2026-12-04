@@ -108,12 +108,12 @@ Accepted as they are:
 
 The plan assumed `pg_cron` was available but not installed. In fact it **is installed** in production (`pg_catalog`, v1.6), and has been since the study-reminder work ([STUDY_REMINDERS_WEB_PUSH.md](../deployment/STUDY_REMINDERS_WEB_PUSH.md)). One job, `send-study-reminders`, runs every 5 minutes: 576 successful runs in the last two days and no failures. Browser roles have no access to the `cron` schema.
 
-**Decision (changed 2026-12-03):** analytics has one cron job, the 90-day clean-up.
+**Decision (changed 2026-12-04):** analytics has two cron jobs, the 90-day clean-up and the daily checks.
 
 - `purge-expired-analytics` runs `analytics.run_retention()` every day at 05:20 UTC (migration `20261209010000`). It deletes product and prompt-quality events past 90 days, rolls each day up first, fails if anything is left, and notes when it finished. The Operations report shows that time.
 - It replaces `.github/workflows/analytics-retention.yml`, which never ran. That job needed a database password stored in GitHub, and it asked for a certificate check without supplying the certificate. The database job needs no password, and nothing leaves the database.
 - It was first planned for when collection starts. It runs now, on empty tables, so that it is known to work before anyone can opt in.
-- The daily rollup still refreshes when an admin reads it ([ANA-107](ANA_107_DAILY_ROLLUP.md)).
+- `check-analytics` runs `analytics.run_daily_checks()` at 05:40 UTC (migration `20261212030000`). It refreshes the daily totals and checks that everything adds up ([ANA-403](ANA_403_DAILY_CHECKS.md)).
 
 ## Owner actions
 
