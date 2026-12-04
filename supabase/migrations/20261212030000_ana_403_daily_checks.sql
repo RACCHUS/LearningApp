@@ -17,7 +17,7 @@ CREATE TABLE analytics.daily_checks (
   day date NOT NULL,
   check_key text NOT NULL CHECK (check_key IN (
     'clean_up_ran', 'nothing_too_old', 'only_opted_in', 'totals_match',
-    'totals_possible', 'study_time_matches', 'events_arriving')),
+    'totals_possible', 'study_time_matches', 'events_arriving', 'room_left')),
   problems bigint NOT NULL CHECK (problems >= 0),
   checked_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (day, check_key)
@@ -89,7 +89,23 @@ $$;
 REVOKE ALL ON FUNCTION analytics.study_time_differences(timestamptz)
   FROM PUBLIC, anon, authenticated, service_role;
 
-CREATE FUNCTION analytics.run_daily_checks()
+-- Everyone with something kept under the analytics opt-in. Add a table here when
+-- it keeps more.
+CREATE FUNCTION analytics.people_with_records()
+RETURNS SETOF uuid
+LANGUAGE sql
+STABLE
+SET search_path = ''
+AS $$
+  SELECT e.user_id FROM analytics.product_events AS e
+   UNION SELECT r.user_id FROM private.item_response_log AS r;
+$$;
+REVOKE ALL ON FUNCTION analytics.people_with_records()
+  FROM PUBLIC, anon, authenticated, service_role;
+
+-- p_size_limit: 80% of the 500 MB of the free plan. Past 500 MB the whole
+-- database turns read-only, and nobody's progress can be saved.
+CREATE FUNCTION analytics.run_daily_checks(p_size_limit bigint DEFAULT 400000000)
 RETURNS void
 LANGUAGE plpgsql
 SECURITY INVOKER
@@ -122,8 +138,7 @@ BEGIN
       -- Only permanent, eligible accounts that agreed to the notice of today.
       SELECT 'only_opted_in', (
         SELECT count(*)
-          FROM (SELECT e.user_id FROM analytics.product_events AS e
-                 UNION SELECT r.user_id FROM private.item_response_log AS r) AS p
+          FROM analytics.people_with_records() AS p(user_id)
           JOIN auth.users AS u ON u.id = p.user_id
           LEFT JOIN analytics.product_consents AS c ON c.user_id = p.user_id
          WHERE c.consented IS DISTINCT FROM true
@@ -160,6 +175,9 @@ BEGIN
                 WHERE c.consented AND c.changed_at < now() - interval '3 days') >= 5
           AND NOT EXISTS (SELECT 1 FROM analytics.product_events AS e
                            WHERE e.received_at >= now() - interval '3 days'))::int::bigint
+      UNION ALL
+      SELECT 'room_left', (pg_catalog.pg_database_size(pg_catalog.current_database())
+                           > p_size_limit)::int::bigint
     ) AS c
   ON CONFLICT (day, check_key) DO UPDATE
     SET problems = excluded.problems, checked_at = excluded.checked_at;
@@ -167,7 +185,7 @@ BEGIN
   DELETE FROM analytics.daily_checks WHERE day < v_today - 90;
 END;
 $$;
-REVOKE ALL ON FUNCTION analytics.run_daily_checks()
+REVOKE ALL ON FUNCTION analytics.run_daily_checks(bigint)
   FROM PUBLIC, anon, authenticated, service_role;
 
 -- The last run: when, and which checks found something. A run older than 26

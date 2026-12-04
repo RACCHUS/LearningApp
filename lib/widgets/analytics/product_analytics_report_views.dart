@@ -778,6 +778,7 @@ const _dailyChecks = {
   'totals_possible': 'Stored daily totals are possible',
   'study_time_matches': 'Study time matches its records',
   'events_arriving': 'Events are arriving',
+  'room_left': 'The database has room left',
 };
 
 /// `All passed`, or what is wrong.

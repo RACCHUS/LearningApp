@@ -6,15 +6,24 @@ import 'package:learning_pwa/services/analytics/product_analytics_service.dart';
 import 'package:learning_pwa/services/analytics/product_event.dart';
 import 'package:learning_pwa/services/analytics/product_event_outbox.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 class _Sink implements ProductEventSink {
   final sent = <String>[];
+  final batches = <int>[];
   bool fail = false;
+  bool offline = false;
+  String? refuses;
 
   @override
-  Future<void> send(ProductEvent event) async {
+  Future<void> send(List<ProductEvent> events) async {
+    batches.add(events.length);
+    if (offline) throw Exception('Failed to fetch');
     if (fail) throw StateError('Temporary network failure');
-    sent.add(event.eventId);
+    if (events.any((e) => e.eventId == refuses)) {
+      throw const PostgrestException(message: 'Unapproved product event');
+    }
+    sent.addAll(events.map((e) => e.eventId));
   }
 }
 
@@ -85,6 +94,41 @@ void main() {
     expect(good.acknowledged, 1);
     expect(sink.sent, [eventId(2)]);
     expect(await queue.pendingCount(), 0);
+  });
+
+  test('events that wait together are sent together, oldest first', () async {
+    final queue = create();
+    for (var i = 1; i <= 30; i++) {
+      await queue.enqueue(event(i, at: anchor.subtract(Duration(minutes: i))));
+    }
+    final result = await queue.flush();
+    expect(result.acknowledged, 30);
+    expect(sink.batches, [25, 5]);
+    expect(sink.sent, [for (var i = 30; i >= 1; i--) eventId(i)]);
+    expect(await queue.pendingCount(), 0);
+  });
+
+  test('a refused event holds back only itself and those after it', () async {
+    final queue = create();
+    for (var i = 1; i <= 10; i++) {
+      await queue.enqueue(event(i, at: anchor.add(Duration(seconds: i))));
+    }
+    sink.refuses = eventId(8);
+    final result = await queue.flush();
+    expect(result.deliveryFailed, isTrue);
+    expect(result.acknowledged, 7);
+    expect(sink.sent, [for (var i = 1; i <= 7; i++) eventId(i)]);
+    expect(await queue.pendingCount(), 3);
+  });
+
+  test('without a connection it tries once', () async {
+    final queue = create();
+    for (var i = 1; i <= 10; i++) {
+      await queue.enqueue(event(i));
+    }
+    sink.offline = true;
+    expect((await queue.flush()).remaining, 10);
+    expect(sink.batches, [10]);
   });
 
   test('account switch cannot deliver or delete old-user queue', () async {

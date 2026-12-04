@@ -328,6 +328,10 @@
      "ok": true
     },
     {
+     "key": "room_left",
+     "ok": true
+    },
+    {
      "key": "study_time_matches",
      "ok": true
     },
@@ -503,6 +507,10 @@
     },
     {
      "key": "only_opted_in",
+     "ok": true
+    },
+    {
+     "key": "room_left",
      "ok": true
     },
     {

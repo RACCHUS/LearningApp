@@ -15,7 +15,7 @@ class _Sink implements ProductEventSink {
   final sent = <ProductEvent>[];
 
   @override
-  Future<void> send(ProductEvent event) async => sent.add(event);
+  Future<void> send(List<ProductEvent> events) async => sent.addAll(events);
 }
 
 final _now = DateTime.utc(2026, 11, 19, 12);
@@ -109,6 +109,17 @@ void main() {
     expect(fetches, 1);
     t.invalidate();
     await t.track(ProductEventKind.surfaceViewed, {'surface': 'learn'});
+    expect(fetches, 2);
+  });
+
+  test('the opt-in card shares that answer', () async {
+    final t = make();
+    await t.privacyStatus();
+    await t.privacyStatus();
+    await t.track(ProductEventKind.surfaceViewed, {'surface': 'progress'});
+    expect(fetches, 1);
+    t.invalidate();
+    await t.privacyStatus();
     expect(fetches, 2);
   });
 

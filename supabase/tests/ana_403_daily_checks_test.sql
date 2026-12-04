@@ -4,7 +4,7 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(37);
+SELECT plan(38);
 
 -- Only this fixture's people, so that shared local data cannot interfere.
 DELETE FROM analytics.product_events;
@@ -85,13 +85,13 @@ SELECT pg_temp.ev(11, '40 days');
 SELECT pg_temp.ev(11, '6 days');
 SELECT analytics.refresh_product_daily_rollup((now() - interval '41 days')::date, (now() - interval '39 days')::date);
 SELECT is(pg_temp.found(), 'nothing', 'Correct data passes every check');
-SELECT is((SELECT count(*) FROM analytics.daily_checks), 7::bigint, 'and every check leaves a result');
+SELECT is((SELECT count(*) FROM analytics.daily_checks), 8::bigint, 'and every check leaves a result');
 SELECT is(public.get_analytics_check_status()->>'status', 'ok', 'The status says so');
 SELECT is((SELECT events FROM analytics.product_daily_rollup
             WHERE day = ((now() - interval '6 days') AT TIME ZONE 'UTC')::date), 1,
   'The daily totals no longer wait for someone to open the report');
 SELECT is(pg_temp.found(), 'nothing', 'A second run on one day replaces the first');
-SELECT is((SELECT count(*) FROM analytics.daily_checks), 7::bigint, 'and does not add to it');
+SELECT is((SELECT count(*) FROM analytics.daily_checks), 8::bigint, 'and does not add to it');
 
 -- One fault each --------------------------------------------------------------------
 UPDATE analytics.retention_state SET last_run_at = now() - interval '27 hours';
@@ -199,6 +199,10 @@ DELETE FROM analytics.product_events WHERE received_at >= now() - interval '3 da
 SELECT is(pg_temp.found(), 'events_arriving 1', 'Five people agreed and nothing has arrived for three days');
 UPDATE analytics.product_consents SET changed_at = now() WHERE user_id = pg_temp.person(15);
 SELECT is(pg_temp.found(), 'nothing', 'With four people, silence is normal');
+
+SELECT analytics.run_daily_checks(1000);
+SELECT is((SELECT string_agg(check_key, ',') FROM analytics.daily_checks WHERE problems > 0), 'room_left',
+  'A database that is nearly full is found');
 
 -- An old result -----------------------------------------------------------------------------
 UPDATE analytics.daily_checks SET checked_at = now() - interval '27 hours';

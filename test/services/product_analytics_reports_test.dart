@@ -177,7 +177,7 @@ void main() {
       final json = answer('operations_full');
       final r = OperationsReport.fromJson(json).dailyChecks;
       expect(r.status, 'ok');
-      expect(r.checks, hasLength(7));
+      expect(r.checks, hasLength(8));
       final never = OperationsReport.fromJson(answer('operations_empty'));
       expect(never.dailyChecks.status, 'not_running');
       expect(never.dailyChecks.lastRunAt, isNull);

@@ -26,6 +26,7 @@ Each one found its own fault, and no other check did, in the tests.
 | `totals_match` | A stored day with fewer events than there are, or no stored day | `SELECT analytics.refresh_product_daily_rollup(from, to)`, then find out why |
 | `totals_possible` | A stored day with more people than events, parts that do not make the total, or more than 24 hours of study for each person | A fault in the daily totals. Do not trust the Overview until it is found |
 | `study_time_matches` | Study time or completion that differs from the records it is made of, in rows changed in the last two days. Worked out a second time, without the app's function | A fault in `private.record_learner_progress_core()`. It concerns every learner's progress, not only analytics |
+| `room_left` | A database over 400 MB, of the 500 MB of the free plan. Past that, Supabase makes it read-only and nobody's progress is saved | See what is large with `pg_total_relation_size`. Analytics first: switch collection off, or keep events for fewer days ([ANA-401](ANA_401_LOAD_TEST.md)) |
 | `events_arriving` | Five people or more agreed over three days ago, and nothing has arrived for three days | The app and the server may disagree: a notice version or an event the server refuses |
 
 A higher stored total than the events left is normal: withdrawing deletes the events, and the totals stay ([ANA-107](ANA_107_DAILY_ROLLUP.md)). Progress carried over from an earlier version of a lesson has no records of its own and is left out.
@@ -43,4 +44,4 @@ Without `pg_cron` nothing is scheduled, and the report says that the checks have
 
 ## Tests
 
-`supabase/tests/ana_403_daily_checks_test.sql` (37 assertions), and the report tests of [ANA-108](ANA_108_ADMIN_SURFACES.md#tests).
+`supabase/tests/ana_403_daily_checks_test.sql` (38 assertions), and the report tests of [ANA-108](ANA_108_ADMIN_SURFACES.md#tests).
