@@ -1,0 +1,46 @@
+{
+  "item": "powerpoint-open-day-slides-v1",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewed_on": "2026-12-04",
+  "sources_fetched": [],
+  "verdict": "changes_required",
+  "first_pass_changes": [
+    {"change": 1, "applied": true, "comment": "two-content and other-layouts now say plainly that on a Mac and the web the only check is to look; Windows has the Selection pane. Body steps 4 and 5 match. Relies on the author's evidence for the Selection-pane object names."},
+    {"change": 2, "applied": false, "comment": "Partly applied. Block 2 now says 'Some versions call the button Slide Layout'. The flashcard 'How do you change the layout of a slide that already exists?' still says only 'choose Layout', and the first review asked for the flashcard too."},
+    {"change": 3, "applied": true, "comment": "Reset is marked desktop only in block 3, the criterion and body step 8, with 'skip on the web'."},
+    {"change": 4, "applied": true, "comment": "The 'highlighted layout' claim is gone from the criteria and the body. The lack of a web check for layouts is stated."},
+    {"change": 5, "applied": true, "comment": "The 1 and 2 numbers are now limited to PowerPoint for Windows, in block 3 only, and are not used as a check in any criterion. Rests on the author's Outline View picture; I could not confirm it."}
+  ],
+  "checks": {
+    "powerpoint_facts": "pass (relies on the author's observations listed in the brief; not confirmed in the app by me)",
+    "consistency": "fail (flashcard label only)",
+    "clarity": "fail (how to tell a placeholder from a text box by looking is not explained)",
+    "honesty": "pass",
+    "completeness": "pass (web and Mac gaps are stated plainly)",
+    "accessibility": "pass (Selection pane route on Windows; absence of other non-visual routes is stated; mouse-only steps are labelled optional)",
+    "originality": "pass"
+  },
+  "required_changes": [
+    "consistency, flashcard 2: change the back to 'Select the slide, then on the Home tab choose Layout (called Slide Layout in some versions) and pick another one. The text you have typed is kept.'",
+    "clarity, criteria 'main-text' (web check), 'two-content' and 'other-layouts' (look-only checks): the lesson tells learners to look and confirm a box 'came with the layout' but never says how to tell a placeholder from a drawn text box by looking. Add one sentence, for example: 'If you did not draw a text box yourself (Insert > Text Box), every box you typed in came with the layout.' Put it in the 'main-text' how_to_check and in body step 3."
+  ],
+  "suggestions": [
+    "Tell learners the Selection pane (Alt+F10) lists the slide that is currently shown, so they must select slide 3 first.",
+    "Block 2: say that New Slide gives the new slide the same layout as the one before it (except after a Title Slide, where it gives Title and Content), so slide 4 will come up as Two Content and needs changing to Title and Content. The author only observed the Title Slide case.",
+    "The 'reset' criterion says dragging needs a mouse, trackpad or touch. It does not say plainly that no keyboard route is given, as the text-box criterion does. Add the same sentence.",
+    "The flashcard on opening the outline says only 'Outline View'. Add 'may be labelled Outline'.",
+    "Callout: 'Use the text instructions or the app's reading assistance' is vague. Say which, or drop it.",
+    "Block 1 'name slides when you link to them' is a true behaviour (slide links list titles) but was not in the author's evidence; consider a source or removing it."
+  ],
+  "unconfirmed": [
+    "I fetched no pages in this round; sources_fetched is empty. Facts rest on the first reviewer's fetched pages and the author's stated observations.",
+    "Ctrl+Shift+Tab as a way to open Outline View: the first review called it confirmed, but in older versions it switches between the thumbnail pane tabs. Not checked here.",
+    "Command+4 and the View tab location for Outline View on Mac.",
+    "PowerPoint for the web: file naming by selecting the name at the top, Check Accessibility on the Review tab, and the web label of the Layout button.",
+    "Check Accessibility on the web reporting repeated titles (first reviewer found support on the title page only).",
+    "Numbers 1 and 2 beside the lines on slide 3: author's evidence only.",
+    "Reset keeping text and size on the web and Mac: the lesson limits it to desktop, which I did not verify on Mac.",
+    "Whether a new slide after a Two Content slide copies that layout: my own knowledge, not in the author's evidence."
+  ],
+  "notes": "The five first-review changes are mostly satisfied. Table, body steps (nine, one to one with the nine criteria), exemplar and terms are consistent. Honest about gaps and about self-check status. Two small fixes remain, then this should be approved. I did not run PowerPoint."
+}

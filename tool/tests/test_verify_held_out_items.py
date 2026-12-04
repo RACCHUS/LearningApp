@@ -14,6 +14,7 @@ REAL = yaml.safe_load(DRAFT.read_text(encoding="utf-8"))
 PRE = yaml.safe_load((v.DRAFTS / "open_openstax_prealgebra_1e_ch6.yaml").read_text(encoding="utf-8"))
 XL = yaml.safe_load((v.DRAFTS / "excel_fundamentals.yaml").read_text(encoding="utf-8"))
 WORD = yaml.safe_load((v.DRAFTS / "word_fundamentals.yaml").read_text(encoding="utf-8"))
+PPT = yaml.safe_load((v.DRAFTS / "powerpoint_fundamentals.yaml").read_text(encoding="utf-8"))
 
 
 def item(iid):
@@ -348,7 +349,7 @@ class ItemConceptTests(unittest.TestCase):
         return v.check_item_concepts(it, XL["objective_concepts"])
 
     def test_every_item_of_the_real_courses_names_its_concepts(self):
-        for data in (XL, WORD, CLEP, PSY):
+        for data in (XL, WORD, PPT, CLEP, PSY):
             for it in data["items"]:
                 self.assertTrue(it.get("concepts"), it["id"])
 
@@ -419,8 +420,9 @@ class DiagnosticReachTests(unittest.TestCase):
         self.assertIn(f"minimumConceptCount = {v.DIAGNOSTIC_MIN_CONCEPTS};", dart)
 
     def test_the_software_courses_reach_the_diagnostic(self):
-        reach = v.diagnostic_reach([copy.deepcopy(XL), copy.deepcopy(WORD)])
-        for slug in ("software-excel-fundamentals", "software-word-fundamentals"):
+        reach = v.diagnostic_reach([copy.deepcopy(d) for d in (XL, WORD, PPT)])
+        for slug in ("software-excel-fundamentals", "software-word-fundamentals",
+                     "software-powerpoint-fundamentals"):
             items, concepts = reach[slug]
             self.assertGreaterEqual(items, v.DIAGNOSTIC_MIN_ITEMS, slug)
             self.assertGreaterEqual(concepts, v.DIAGNOSTIC_MIN_CONCEPTS, slug)

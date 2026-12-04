@@ -1,0 +1,34 @@
+{
+  "item": "powerpoint-open-day-slides-v1",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewed_on": "2026-12-04",
+  "sources_fetched": ["https://support.microsoft.com/en-us/powerpoint/title-a-slide"],
+  "verdict": "approved",
+  "first_pass_changes": [
+    {"change": 1, "applied": true, "comment": "Flashcard 2 now reads 'choose Layout (called Slide Layout in some versions)', matching block 2."},
+    {"change": 2, "applied": true, "comment": "main-text and body step 3 now say: if you never added a text box yourself (Insert > Text Box), every box you typed in came with the layout. The criterion also says plainly that the web has no check that does not need you to see the slide."}
+  ],
+  "checks": {
+    "powerpoint_facts": "pass (New Slide layout behaviour rests on the author's check in PowerPoint 16; the 'link to slides by title' claim is confirmed by the fetched Microsoft page)",
+    "consistency": "pass",
+    "clarity": "pass",
+    "honesty": "pass",
+    "completeness": "pass",
+    "accessibility": "pass",
+    "originality": "pass"
+  },
+  "required_changes": [],
+  "suggestions": [
+    "Body steps 7 and 8 say drawing and dragging need a mouse, trackpad or touch screen, but only the criteria add 'these instructions give no keyboard-only route'. Add the same sentence to the body steps for one-to-one wording.",
+    "Slide 4 is added after slide 3, so the new slide arrives as Two Content: the lesson says this correctly, and slide 3 arrives as Title and Content (after slide 2). Consider showing this in one clause, but it is not wrong now."
+  ],
+  "unconfirmed": [
+    "Ctrl+Shift+Tab opening Outline View on Windows (older versions switch the thumbnail pane tabs).",
+    "Command+4 and the View tab location on a Mac.",
+    "PowerPoint for the web: file naming by selecting the name at the top, the Layout button label, and Check Accessibility sitting on the Review tab. The fetched page confirms 'Review > Check Accessibility' and finding missing or duplicate titles via the pane.",
+    "Numbers 1 and 2 beside slide 3's lines, Selection-pane names, Reset behaviour, layout and text retention: author's observations only.",
+    "Reset on a Mac.",
+    "I did not run PowerPoint."
+  ],
+  "notes": "Both required changes and the suggestions were applied correctly. The New Slide wording is internally consistent with the table: slide 2 follows a Title Slide (Title and Content), slide 3 follows slide 2 and needs changing to Two Content, slide 4 follows Two Content and needs changing back. The nine body steps match the nine criteria one to one. The 'name slides when you link to them' claim is supported: the Title a slide page says Insert Hyperlink, Insert Zoom and custom shows refer to slides by their titles."
+}

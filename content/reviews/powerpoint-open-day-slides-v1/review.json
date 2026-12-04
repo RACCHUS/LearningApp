@@ -1,0 +1,49 @@
+{
+  "item": "powerpoint-open-day-slides-v1",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewed_on": "2026-12-04",
+  "sources_fetched": [
+    "https://support.microsoft.com/en-us/powerpoint/title-a-slide",
+    "https://support.microsoft.com/en-us/office/keyboard-shortcuts-to-create-presentations-in-powerpoint-ebb3d20e-dcd4-444f-a38e-bb5c5ed180f4",
+    "https://support.microsoft.com/en-us/office/make-your-powerpoint-presentations-accessible-to-people-with-disabilities-6f7772b2-2f33-4bd2-8ca7-dae3b2b3ef25 (first 100000 of 127074 characters; the web section was cut off)",
+    "https://support.microsoft.com/en-us/office/create-and-print-a-presentation-in-outline-view-3516310c-c9c0-4d4f-8c11-2759313477a5",
+    "https://support.microsoft.com/en-us/powerpoint/training/apply-a-slide-layout",
+    "Two guessed URLs for the layout and outline pages returned 404 and were not used. A web search result snippet also confirmed that Reset keeps content."
+  ],
+  "checks": {
+    "powerpoint_facts": "pass",
+    "consistency": "pass",
+    "clarity": "pass",
+    "honesty": "pass",
+    "completeness": "fail",
+    "accessibility": "fail",
+    "originality": "pass"
+  },
+  "required_changes": [
+    "completeness/accessibility, criterion 'two-content': the how_to_check offers only Outline View (not in PowerPoint for the web) and Alt+F10 (Windows only; Microsoft's shortcut page lists no Mac or web equivalent). A web learner has no route to confirm slide 3 uses Two Content, so a web learner can pass without ever checking it. Add a web route (for example, Home > Slide Layout, then read the highlighted layout name, if you can confirm that on the web), or say plainly in the criterion and in body step 4 that there is no web check and the learner should compare the slide with the Two Content wording in the lesson. A Mac route is also needed: say Outline View on Mac, or say there is no Selection pane shortcut.",
+    "facts, web label: the lesson and the flashcard say 'Layout' on the Home tab. Microsoft's apply-a-layout page says the web (and the older Windows wording) uses 'Slide Layout'. Say 'Layout (called Slide Layout in some versions and in PowerPoint for the web)' in block 2 and in the flashcard.",
+    "facts, Reset on the web: the criterion 'reset' and block 3 do not say Reset is desktop-only. Microsoft's page does not describe Reset on the web. Either mark it 'Optional, desktop PowerPoint only; skip on the web', or verify it first.",
+    "facts, unsupported claim: 'the layout the slide has now is highlighted in the list' (criterion other-layouts, body step 5) is not stated by Microsoft's page. If you cannot verify it in the real app, soften it ('it is usually highlighted') or remove it and keep the Selection pane and Outline checks. The web also has no Selection pane, so criterion other-layouts has no confirmed web check; state that.",
+    "facts, unsupported claim: 'the small numbers 1 and 2 show which of the two boxes each line is in' (block 3, criterion two-content, body step 4) is not on any Microsoft page I fetched. Verify it in desktop PowerPoint, or reword and do not make it the only Mac check."
+  ],
+  "suggestions": [
+    "Block 2 says 'On a Mac, Command+Shift+N adds a slide'. Microsoft says this is not available in PowerPoint for the web on a Mac. Say 'in the desktop app'.",
+    "Ctrl+Enter, Alt+H L and Alt+F10 are Windows-only on Microsoft's shortcut page. The lesson already says 'for Windows'; add 'no Mac shortcut listed' so Mac learners don't hunt.",
+    "The Selection pane names objects like 'Title 1' and 'Content Placeholder 2'. Tell learners the names are numbered so they don't expect 'Subtitle' wording.",
+    "'Outline View' is the button label in the title-a-slide page; the outline page still says 'Outline' in Presentation Views. Add 'it may be labelled Outline' for older versions.",
+    "'Changing a layout keeps your text' is true in my knowledge, but the apply-a-layout page does not say so. It is worth a quick check in the app.",
+    "Title page (web section) does confirm Review > Check Accessibility and duplicate-title detection; the accessibility page itself only says missing titles. Wording 'reports slides with no title and titles used twice' is supported by the title page only."
+  ],
+  "unconfirmed": [
+    "Whether the current layout is highlighted in the Layout list (desktop and web): confidence about 75% true on desktop, about 50% on web.",
+    "The small 1 and 2 in the Outline View of a Two Content slide: confidence about 60%. Not on any fetched page.",
+    "Whether changing a layout keeps typed text: about 95% true, not on the fetched pages.",
+    "Reset on PowerPoint for the web: about 50% available; the Microsoft page does not describe it.",
+    "Text drawn in a text box not appearing in Outline View: about 95% true. Microsoft's outline page doesn't say so.",
+    "Check Accessibility in PowerPoint for the web is on the Review tab: the title page's web section mentions the Accessibility ribbon (about 85%). The accessibility page's web section was cut off.",
+    "Exact web steps for naming the file and the web Slide Layout dialog.",
+    "The Mac Outline View on the View tab: Command+4 is confirmed; the tab location was not directly confirmed (about 85%).",
+    "I did not run PowerPoint; nothing here was checked in the app."
+  ],
+  "notes": "Consistency is good: the 9 numbered body steps match the 9 criteria one to one, and the table, exemplar, terms and flashcards agree. Wording appears original and nothing implies credit, certification or Microsoft affiliation. Confirmed by Microsoft pages: Ctrl+M, Command+Shift+N, Ctrl+Enter (and that it adds a slide on the last placeholder), Alt+H L, Ctrl+Shift+Tab, Command+4, Alt+F10, off-slide titles, Review > Check Accessibility, Reset keeps content, titles let screen readers and navigation tell slides apart, and slides without titles show nothing beside their number in the outline. The verdict is changes_required because required web and Mac verification routes are missing for two required criteria, and a few statements are not verified."
+}

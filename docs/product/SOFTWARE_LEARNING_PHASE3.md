@@ -2,7 +2,7 @@
 
 **Started:** 2026-12-02, after Phase 2 went live ([EXCEL_WORKBOOK_CHECK.md](EXCEL_WORKBOOK_CHECK.md)).
 **Plan:** [SOFTWARE_LEARNING_PLAN.md](../../SOFTWARE_LEARNING_PLAN.md) §12, Phase 3 (controlled course expansion).
-**Status:** first slice (Word) published to production on 2026-12-03 (UTC). A second version of the Word and Excel courses adds a third concept so learners can take the readiness checks. Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
+**Status:** first slice (Word) published to production on 2026-12-03 (UTC). A second version of the Word and Excel courses adds a third concept so learners can take the readiness checks. The second slice (PowerPoint) is written and reviewed, not yet published. Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
 
 **Who decided what.** The owner said "Proceed with plan" on 2026-12-02. Every choice below was made by the AI developer (Claude) under the owner's delegation of plan decisions (2026-11-24) and has had no human review.
 
@@ -210,18 +210,57 @@ Checked on the live site as a guest, in one desktop browser: both diagnostics we
 
 A guest still sees the red "could not be saved" line described above.
 
+## Slice 2: Microsoft PowerPoint Fundamentals (`POWERPOINT-PILOT-1`)
+
+Started 2026-12-04 on the owner's "Yes, PowerPoint". Not published yet.
+
+### What a learner gets
+
+One lesson, *Slide Titles and Layouts in PowerPoint*, in the new target `software-powerpoint-fundamentals` (type `course`):
+
+- instructions for building a four-slide "Community Garden Open Day" presentation in the real PowerPoint application, with the layouts Title Slide, Title and Content, and Two Content;
+- ten practice questions and six flashcards;
+- a self-checked hands-on task with a nine-point rubric (three points optional), whose main check is Outline View;
+- twelve held-out check questions, all single-choice, four on each of three concepts, so the diagnostic can be taken from the first version and scores each concept on its own.
+
+Nothing is uploaded. LearningApp does not see the presentation.
+
+### Decisions
+
+| Decision | Reason |
+|---|---|
+| One lesson on layouts, titles and the outline | The PowerPoint counterpart of Word's headings: text typed in the right place is recorded as structure, a learner can check it in the application itself, and later PowerPoint topics build on it |
+| Three new concepts, named without the product | `presentation-slide-layouts`, `presentation-slide-titles` and `presentation-outline`. A Google Slides lesson would reuse them. Production had no concept about slides or presentations (checked 2026-12-04) |
+| Not Word's heading concepts | A slide title is not a heading level and an outline of slides is not a document's headings. Counting one as evidence of the other would overstate what a learner has shown |
+| No `.pptx` checker, self-checked rubric that awards nothing, no feature switch | The same reasons as for Word |
+| The subject is set after publishing | A migration can only give a subject to a course that exists, so it follows the publish run (see "Subject" in the ingestion runbook) |
+
+### Validation strategy
+
+- **Facts.** Statements about PowerPoint were checked against Microsoft Support pages (reference only; no text copied) and in desktop PowerPoint 16 for Windows by automation, on the lesson's own four slides: the outline lists titles, subtitles and the text of content placeholders, in slide order; text in a drawn text box or shape is not listed; a slide whose title is only in a text box has no title; changing a layout keeps the text; Reset restores a placeholder's place and text size and keeps its words; a title moved off the slide, or made very small, is still the title; a duplicated slide has the same title; New Slide gives Title and Content after a Title Slide, and otherwise the layout of the slide before.
+- **Independent AI review (D-16).** A different model (Claude Sonnet 5.5) reviewed the questions and, separately, the lesson and task. Evidence: `content/held_out/reviews/powerpoint_fundamentals/` and `content/reviews/powerpoint-open-day-slides-v1/`.
+- **Mechanical checks.** The same as for Word.
+- **In the app.** Published with the real ingestion steps into a separate local database on 2026-12-04 and opened as a guest in a browser. The course page, lesson, table, rubric and questions display correctly. A diagnostic with planned answers (5 of 8 right) scored each concept on its own: slide layouts 0%, slide titles 100%, outline 67%. With its subject set by hand there, the course is listed under Computing & Information Technology in the Library. Not tried signed in.
+- **Demand.** `data/research/opportunities/powerpoint-fundamentals.yaml`: Microsoft PowerPoint was listed in 1,618,650 of 46,885,153 US job postings in 2025 (O*NET OnLine), more than Word. Only 35% of the priority weight is known, so the score is not usable for ranking.
+
+### Not tested
+
+- PowerPoint for Mac and PowerPoint for the web. Microsoft's guide to views does not describe an Outline View for the web, so the lesson sends web learners to the Accessibility Checker for titles and says where looking at the slides is the only check it gives.
+- A real screen reader. The lesson gives keyboard routes for the required steps in PowerPoint for Windows and a non-visual check through the Selection pane there. On a Mac and on the web it says that some checks need the learner to see the slide.
+- Any learner. No one has used the lesson yet.
+
 ## Phase 3 exit criteria
 
 | Criterion | Where it stands |
 |---|---|
-| A new software title can be added through seed, config and content changes with **zero changes to the shared learning engine** | **Shown for a content-only title.** The Word slice touches `content/`, `data/` and `docs/`, plus one line in a test's list of manifests. No file under `lib/`, `supabase/` or the ingestion tools changed. **Not shown for a title with a checked file:** the workbook check is wired to one exercise (the attempt table's `exercise_id` constraint, the function and the lesson card all name `excel-budget-total-v1`), so a second checked exercise needs engine work |
-| No duplicate skill nodes because an equivalent skill appears in another product | **Not yet exercised.** Word's concepts are new and product-neutral. The test is a second product reusing an existing concept, for example a Google Sheets lesson recording evidence on `spreadsheet-range-summation` with a different software context |
-| Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word makes no verified claim. Readiness for both titles is meant to come from held-out checks whose reviews are recorded per item, and a learner could not take those checks until each course had a third concept (see "The fix"). From `WORD-PILOT-3` and `EXCEL-PILOT-8` each check is evidence on the one concept it tests |
+| A new software title can be added through seed, config and content changes with **zero changes to the shared learning engine** | **Shown for a content-only title.** The Word slice touches `content/`, `data/` and `docs/`, plus one line in a test's list of manifests. No file under `lib/`, `supabase/` or the ingestion tools changed. PowerPoint was added the same way, apart from the one-row subject migration that every new course needs. **Not shown for a title with a checked file:** the workbook check is wired to one exercise (the attempt table's `exercise_id` constraint, the function and the lesson card all name `excel-budget-total-v1`), so a second checked exercise needs engine work |
+| No duplicate skill nodes because an equivalent skill appears in another product | **Not yet exercised.** Word's and PowerPoint's concepts are new and product-neutral. The test is a second product reusing an existing concept, for example a Google Sheets lesson recording evidence on `spreadsheet-range-summation` with a different software context |
+| Every competency claim can be traced to accepted evidence and an identified assessment method | **Holds today.** The only verified claims are Excel workbook-check rows, each carrying the activity, its version, the source kind, the software context and the file's fingerprint. Word and PowerPoint make no verified claim. Readiness for both titles is meant to come from held-out checks whose reviews are recorded per item, and a learner could not take those checks until each course had a third concept (see "The fix"). From `WORD-PILOT-3` and `EXCEL-PILOT-8` each check is evidence on the one concept it tests |
 
 ## What comes next
 
 0. ~~Make the readiness checks reachable for Word and Excel.~~ Done and live (2026-12-03). Prealgebra has the same gap and belongs to the open-textbook work. Each check now names the concept it tests (see "The second fix"). The two CLEP courses were given the same fix afterwards ([HELD_OUT_CHECKS_DESIGN.md](../content_intelligence/HELD_OUT_CHECKS_DESIGN.md)).
-1. **PowerPoint**, content only, same pattern as Word, with at least three concepts, at least six single-choice checks, a named concept on every check and at least two servable checks per concept. The verifier refuses less.
+1. **PowerPoint:** written and reviewed (slice 2 above). Publish it, then give it its subject (`computer-sciences`).
 2. **Google Sheets**, reusing the two spreadsheet concepts. With the workbook check it needs engine work first: more than one exercise per attempt, the software context taken from the exercise, and fixtures exported by real Google Sheets. Producing those fixtures needs a Google account, which is the owner's to provide.
 3. A `.docx` check for Word only if learners use the Word lesson.
 
