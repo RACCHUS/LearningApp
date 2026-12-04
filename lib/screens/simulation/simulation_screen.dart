@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/simulation_activity.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/services/simulation/simulation_session.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/literacy/currency_atm_widget.dart';
@@ -35,6 +36,7 @@ class _SimulationScreenState extends State<SimulationScreen> {
   SimulationSession? _session;
   GoRouter? _router;
   bool _narrationStopped = false;
+  void Function(String outcome)? _recordEnding;
 
   @override
   void initState() {
@@ -49,7 +51,26 @@ class _SimulationScreenState extends State<SimulationScreen> {
       _session = SimulationSession(
         activity: activity,
         enabled: widget.previewEnabled,
+        onEvent: _observe,
       )..start();
+    }
+  }
+
+  /// What is recorded of a run: that it started, and how it ended.
+  void _observe(SimulationEvent event) {
+    final outcome = switch (event.type) {
+      SimulationEventType.launched => null,
+      SimulationEventType.completed => 'completed',
+      SimulationEventType.terminated => 'left',
+      SimulationEventType.failed => 'failed',
+    };
+    if (outcome != null) return _recordEnding?.call(outcome);
+    try {
+      _recordEnding = ProviderScope.containerOf(context, listen: false)
+          .read(productTelemetryProvider)
+          .simulationStarted(_activity!.id);
+    } catch (_) {
+      // No ProviderScope (isolated widget tests): nothing is recorded.
     }
   }
 
@@ -159,6 +180,7 @@ class _SimulationScreenState extends State<SimulationScreen> {
                           SimulationActivityRegistry.excelBudget.id)
                         ExcelUploadCard(
                           exerciseId: activity.id,
+                          onChecked: session.complete,
                         )
                       else
                         CurrencyAtmWidget(

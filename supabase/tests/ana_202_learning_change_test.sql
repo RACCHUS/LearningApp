@@ -8,7 +8,7 @@ SET LOCAL search_path = public, extensions;
 SELECT plan(39);
 
 SELECT is((SELECT approved_policy_version FROM analytics.product_release_gate WHERE id = 1),
-  'basic-2026-12-04', 'The notice that names first answers is the approved one');
+  'basic-2026-12-05', 'The notice that names first answers is the approved one');
 
 -- CI is clean; a long-lived local database may not be.
 DELETE FROM analytics.product_consents;

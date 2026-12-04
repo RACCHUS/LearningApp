@@ -12,6 +12,9 @@ class ExcelUploadCard extends StatefulWidget {
   final Duration initialDuration;
   /// Reserved for a future trusted receipt path; never invoked by this preview.
   final VoidCallback? onComplete;
+
+  /// The practice workbook was checked, whatever the result. Activity only.
+  final VoidCallback? onChecked;
   final VoidCallback? onFileSelect;
   /// Test/prototype injection, not proof of an approved live upload service.
   final Future<SoftwareLearningResult> Function(
@@ -27,6 +30,7 @@ class ExcelUploadCard extends StatefulWidget {
     this.attemptId,
     this.initialDuration = const Duration(minutes: 45),
     this.onComplete,
+    this.onChecked,
     this.onFileSelect,
     this.onUpload,
   });
@@ -207,6 +211,7 @@ class ExcelUploadCardState extends State<ExcelUploadCard> {
         _result = evaluation;
         _status = SoftwareLearningStatus.completed;
       });
+      widget.onChecked?.call();
 
       // Callback presence and client result fields cannot establish trust.
       // Completion stays disabled until the shared server receipt gate exists.

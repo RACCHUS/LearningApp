@@ -146,6 +146,9 @@ void main() {
       valueOf('Answered a question we scored'),
       'Withheld (fewer than 5 people)',
     );
+    expect(valueOf('Started'), '43 times by 30 people');
+    expect(valueOf('Left before the end'), '5 times by 5 people');
+    expect(valueOf('Share of started simulations finished'), '14.0%');
     // Shown, opened, and where they come from; not the withheld total.
     expect(find.text('Issuer or board'), findsNWidgets(3));
     expect(find.textContaining('Activation and retention'), findsOneWidget);

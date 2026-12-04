@@ -178,6 +178,26 @@ class ProductTelemetry {
     if (!recorded) _linksShown.remove(key);
   }
 
+  /// `simulation_started`. Returns what records how it ended: `completed`,
+  /// `left` or `failed`, once. An ending is recorded only when its start was,
+  /// for the same account, so a guest's run never reaches a later account.
+  void Function(String outcome) simulationStarted(String simulationId) {
+    final user = _currentUserId();
+    final started = _record(ProductEventKind.simulationStarted, {
+      'simulation_id': simulationId,
+    });
+    var ended = false;
+    return (outcome) async {
+      if (ended) return;
+      ended = true;
+      if (!await started || _currentUserId() != user) return;
+      await _record(ProductEventKind.simulationEnded, {
+        'simulation_id': simulationId,
+        'outcome': outcome,
+      });
+    };
+  }
+
   void _scheduleFlush() {
     _flushTimer?.cancel();
     _flushTimer = Timer(_flushDelay, () async {

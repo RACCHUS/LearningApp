@@ -111,11 +111,12 @@ void main() {
     await show(tester, _PrivacyStub(ready));
     expect(find.textContaining(outsideStudyCountsNotice), findsOneWidget);
     expect(find.text(searchesLinksAndFailuresNotice), findsOneWidget);
-    // The owner's approved words, 2026-12-03.
+    // The owner's approved words, 2026-12-05.
     expect(searchesLinksAndFailuresNotice,
         'We also record whether a search found anything, which official links '
-        'we show you and which you open, the type of goal you choose and when '
-        'something fails. In groups of five or more people, we count how many '
+        'we show you and which you open, which simulations you start and '
+        'whether you finish, leave or hit a fault, the type of goal you choose '
+        'and when something fails. In groups of five or more people, we count how many '
         'come back to study after opening a link. We never record the words '
         'you search for.');
     // The owner's approved words, 2026-12-03. The server keeps first answers
@@ -129,6 +130,11 @@ void main() {
         'it until you opt out or delete your account. In groups of five or '
         'more people, we also count how many study or answer a question in '
         'the week after choosing their first goal.');
+    expect(find.text(lessonComparisonsNotice), findsOneWidget);
+    expect(lessonComparisonsNotice,
+        'We may show you one of two reviewed versions of a lesson, picked at '
+        'random, and compare how each group does. We only show results for '
+        'groups of 20 or more people.');
     expect(find.textContaining('your answers'), findsNothing);
     expect(outsideStudyCountsNotice,
         contains('never record the names or links'));
@@ -149,6 +155,10 @@ void main() {
     expect(
         find.descendant(of: find.byType(AlertDialog),
             matching: find.textContaining(firstAnswersNotice)),
+        findsOneWidget);
+    expect(
+        find.descendant(of: find.byType(AlertDialog),
+            matching: find.textContaining(lessonComparisonsNotice)),
         findsOneWidget);
     expect(find.textContaining('your answers'), findsNothing);
     await tester.tap(find.text('Cancel'));

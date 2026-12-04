@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/simulation_activity.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
 
 /// The reports beside the Overview on `/admin/analytics` (ANA-108, ANA-204,
@@ -208,6 +209,11 @@ const _linkKinds = {
   'exam_reference': 'Exam references',
 };
 
+final _simulations = {
+  for (final id in SimulationActivityRegistry.activities.keys)
+    id: simulationActivityTitle(id),
+};
+
 /// `16 listings, checked 2026-10-01 to 2026-11-02`.
 String _linkSource(OfficialLinkSource s) {
   if (s.listings == 0) return 'None';
@@ -317,6 +323,36 @@ class UsageReportView extends StatelessWidget {
             ],
           ),
           _afterLinks(r.linkJourney!.later),
+          AnalyticsSection(
+            title: 'Simulations',
+            about: 'Started, and how they ended. Closing the tab leaves no '
+                'ending. Finishing one is not evidence of learning.',
+            children: [
+              ..._breakdown(
+                r.simulations!.started,
+                'Started',
+                'time',
+                'times',
+                _simulations,
+              ),
+              ..._breakdown(r.simulations!.ended, 'Ended', 'time', 'times', const {
+                'completed': 'Finished',
+                'left': 'Left before the end',
+                'failed': 'Did not load or stopped working',
+              }),
+              ..._breakdown(
+                r.simulations!.completed,
+                'Finished, by simulation',
+                'time',
+                'times',
+                _simulations,
+              ),
+              AnalyticsFigure(
+                'Share of started simulations finished',
+                _shareText(r.simulations!.completedShare, 'Needs 20 people'),
+              ),
+            ],
+          ),
         ],
         AnalyticsSection(
           title: 'Where official links come from',

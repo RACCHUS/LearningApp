@@ -63,6 +63,25 @@ void main() {
       );
     });
 
+    test('simulations: started, how they ended and which were finished', () {
+      final r = UsageReport.fromJson(answer('usage_full')).simulations!;
+      expect(r.started.total.count, 43);
+      expect({for (final p in r.ended.parts!) p.key: p.count.count}, {
+        'completed': 6,
+        'left': 5,
+        'failed': 0,
+      });
+      expect(r.completed.total.people, 6);
+      expect(r.completedShare, 0.14);
+      final part = UsageReport.fromJson(answer('usage_part_withheld'));
+      expect(part.simulations!.completed.parts, isNull);
+      expect(part.simulations!.completedShare, isNull);
+      expect(
+        () => UsageReport.fromJson(answer('usage_full')..remove('simulations')),
+        throwsFormatException,
+      );
+    });
+
     test('a withheld part leaves the total and hides every part', () {
       final r = UsageReport.fromJson(answer('usage_part_withheld'));
       expect(r.searches!.total.count, 12);

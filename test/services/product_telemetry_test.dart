@@ -101,6 +101,87 @@ void main() {
     });
   }
 
+  group('simulations', () {
+    test('a start and one ending', () async {
+      final t = make();
+      final ended = t.simulationStarted('networking-basics');
+      ended('completed');
+      ended('left');
+      await settle();
+      expect(sink.sent.map((e) => e.kind.wireName), [
+        'simulation_started',
+        'simulation_ended',
+      ]);
+      expect(sink.sent.last.dimensions, {
+        'simulation_id': 'networking-basics',
+        'outcome': 'completed',
+      });
+    });
+
+    test('a guest run never reaches the account they then sign in to', () async {
+      var user = 'guest-1';
+      var guest = true;
+      sink = _Sink();
+      final t = ProductTelemetry(
+        enabled: () => true,
+        currentUserId: () => user,
+        isGuest: () => guest,
+        fetchPrivacy: () async => status(),
+        outbox: (p) => ProductEventOutbox(
+          sender: sink,
+          getPrivacy: p,
+          currentUserId: () => user,
+          now: () => _now,
+        ),
+        now: () => _now,
+        flushDelay: Duration.zero,
+      );
+      // Linking a guest keeps the same id, so both cases must hold.
+      final linked = t.simulationStarted('networking-basics');
+      final switched = t.simulationStarted('atm-withdrawal');
+      await settle();
+      guest = false;
+      linked('completed');
+      await settle();
+      user = 'u-2';
+      switched('left');
+      await settle();
+      expect(sink.sent, isEmpty);
+    });
+
+    test('a run belongs to the account that started it', () async {
+      var user = 'u-1';
+      sink = _Sink();
+      final t = ProductTelemetry(
+        enabled: () => true,
+        currentUserId: () => user,
+        isGuest: () => false,
+        fetchPrivacy: () async => status(),
+        outbox: (p) => ProductEventOutbox(
+          sender: sink,
+          getPrivacy: p,
+          currentUserId: () => user,
+          now: () => _now,
+        ),
+        now: () => _now,
+        flushDelay: Duration.zero,
+      );
+      final ended = t.simulationStarted('networking-basics');
+      await settle();
+      user = 'u-2';
+      ended('completed');
+      await settle();
+      expect(sink.sent.map((e) => e.kind), [ProductEventKind.simulationStarted]);
+    });
+
+    test('an unknown simulation is not recorded', () async {
+      final t = make();
+      t.simulationStarted('typed by someone')('left');
+      await settle();
+      expect(sink.sent, isEmpty);
+    });
+  });
+
   test('the server privacy check is cached, not repeated per event', () async {
     final t = make();
     for (var i = 0; i < 5; i++) {
@@ -324,7 +405,10 @@ void main() {
     ) async {
       await pump(tester, status(consented: false));
       expect(find.byKey(const Key('analytics_opt_in_card')), findsOneWidget);
-      expect(find.textContaining(firstAnswersNotice), findsOneWidget);
+      expect(
+        find.textContaining('your first answer to each question we score'),
+        findsOneWidget,
+      );
       expect(find.textContaining('your answers'), findsNothing);
     });
 

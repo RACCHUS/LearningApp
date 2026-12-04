@@ -758,6 +758,90 @@
     "status": "measured"
    }
   },
+  "simulations": {
+   "completed": {
+    "parts": [
+     {
+      "count": 6,
+      "key": "networking-basics",
+      "people": 6,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "atm-withdrawal",
+      "people": 0,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "excel-budget-total-v1",
+      "people": 0,
+      "status": "measured"
+     }
+    ],
+    "total": {
+     "count": 6,
+     "people": 6,
+     "status": "measured"
+    }
+   },
+   "completed_share": 0.14,
+   "ended": {
+    "parts": [
+     {
+      "count": 6,
+      "key": "completed",
+      "people": 6,
+      "status": "measured"
+     },
+     {
+      "count": 5,
+      "key": "left",
+      "people": 5,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "failed",
+      "people": 0,
+      "status": "measured"
+     }
+    ],
+    "total": {
+     "count": 11,
+     "people": 6,
+     "status": "measured"
+    }
+   },
+   "started": {
+    "parts": [
+     {
+      "count": 43,
+      "key": "networking-basics",
+      "people": 30,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "atm-withdrawal",
+      "people": 0,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "excel-budget-total-v1",
+      "people": 0,
+      "status": "measured"
+     }
+    ],
+    "total": {
+     "count": 43,
+     "people": 30,
+     "status": "measured"
+    }
+   }
+  },
   "status": "measured",
   "window_days": 7,
   "window_start": "2026-11-25T23:36:48.653482+00:00"
@@ -876,6 +960,71 @@
     "count": 12,
     "people": 7,
     "status": "measured"
+   }
+  },
+  "simulations": {
+   "completed": {
+    "parts": null,
+    "total": {
+     "count": 9,
+     "people": 6,
+     "status": "measured"
+    }
+   },
+   "completed_share": null,
+   "ended": {
+    "parts": [
+     {
+      "count": 9,
+      "key": "completed",
+      "people": 6,
+      "status": "measured"
+     },
+     {
+      "count": 5,
+      "key": "left",
+      "people": 5,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "failed",
+      "people": 0,
+      "status": "measured"
+     }
+    ],
+    "total": {
+     "count": 14,
+     "people": 6,
+     "status": "measured"
+    }
+   },
+   "started": {
+    "parts": [
+     {
+      "count": 13,
+      "key": "networking-basics",
+      "people": 8,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "atm-withdrawal",
+      "people": 0,
+      "status": "measured"
+     },
+     {
+      "count": 0,
+      "key": "excel-budget-total-v1",
+      "people": 0,
+      "status": "measured"
+     }
+    ],
+    "total": {
+     "count": 13,
+     "people": 8,
+     "status": "measured"
+    }
    }
   },
   "status": "measured",

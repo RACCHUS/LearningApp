@@ -73,13 +73,15 @@ class _AnalyticsOptInCardState extends ConsumerState<AnalyticsOptInCard> {
             ),
             const SizedBox(height: 4),
             const Text(
-              'If you opt in, we record which main screens you open and '
-              'which lessons you start, linked to your account. '
-              '$searchesLinksAndFailuresNotice $firstAnswersNotice We never '
-              'record what you type, AI replies or lesson content, or the '
-              'names or links of what you study outside '
-              'LearningApp. You can withdraw at any time, which deletes '
-              'what was recorded.',
+              'If you opt in, we record how you use LearningApp, linked to your '
+              'account: the main screens, lessons, official links and '
+              'simulations you open, whether your searches find anything, the '
+              'type of goal you choose, when something fails, and your first '
+              'answer to each question we score. We may also compare two '
+              'versions of a lesson. We never record what you type, AI replies, '
+              'lesson content, or the names or links of what you study outside '
+              'LearningApp. You can withdraw at any time, which deletes what '
+              'was recorded.',
             ),
             Wrap(
               spacing: 8,

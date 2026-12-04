@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_pwa/models/simulation_activity.dart';
 import 'package:learning_pwa/services/analytics/feature_failures.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_privacy_service.dart';
 import 'package:learning_pwa/services/analytics/product_event.dart';
@@ -63,6 +64,18 @@ void main() {
       ProductEvent
           .allowedValues[ProductEventKind.featureErrorObserved]!['feature'],
     );
+  });
+
+  test('every simulation in the app can be recorded, and no other', () {
+    for (final kind in [
+      ProductEventKind.simulationStarted,
+      ProductEventKind.simulationEnded,
+    ]) {
+      expect(
+        ProductEvent.allowedValues[kind]!['simulation_id'],
+        SimulationActivityRegistry.activities.keys.toSet(),
+      );
+    }
   });
 
   test('a typed word or a missing key is refused before it is stored', () {
