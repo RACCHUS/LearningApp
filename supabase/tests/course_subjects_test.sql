@@ -1,6 +1,7 @@
 -- ============================================================================
 -- Test Suite: course_subjects_test.sql
--- Migration:  20261211020000_course_subjects.sql
+-- Migrations: 20261211020000_course_subjects.sql
+--             20261211030000_powerpoint_course_subject.sql
 --   The published courses have a subject, so the Library's subject pages list
 --   them. The courses themselves are ingested, not seeded, so a fresh database
 --   holds none of them: the subjects they need are what can be checked here.
@@ -18,7 +19,8 @@ select is(
     where slug in (
             'clep-college-algebra', 'open-openstax-college-algebra-1e',
             'open-openstax-prealgebra-1e', 'clep-introductory-psychology',
-            'software-excel-fundamentals', 'software-word-fundamentals')
+            'software-excel-fundamentals', 'software-word-fundamentals',
+            'software-powerpoint-fundamentals')
       and created_by is null
       and field_id is null),
   0,
@@ -53,7 +55,8 @@ select is(
     where t.slug in (
             'clep-college-algebra', 'open-openstax-college-algebra-1e',
             'open-openstax-prealgebra-1e', 'clep-introductory-psychology',
-            'software-excel-fundamentals', 'software-word-fundamentals')),
+            'software-excel-fundamentals', 'software-word-fundamentals',
+            'software-powerpoint-fundamentals')),
   0,
   'the courses do not feed the career pathways sheet');
 
