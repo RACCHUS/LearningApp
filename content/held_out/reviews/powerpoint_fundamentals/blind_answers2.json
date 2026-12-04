@@ -1,0 +1,14 @@
+[
+{"id":"pp-ho-1-1-g","answer":0,"concept":"presentation-slide-titles","confidence":0.95,"doubt":"none"},
+{"id":"pp-ho-1-1-l","answer":0,"concept":"presentation-outline","confidence":0.95,"doubt":"none"},
+{"id":"pp-pr-1-1-i","answer":0,"concept":"presentation-outline","confidence":0.95,"doubt":"none"},
+{"id":"pp-ho-1-1-k","answer":2,"concept":"presentation-outline","confidence":0.8,"doubt":"assumes subtitle shows in outline, photo does not"},
+{"id":"pp-ho-1-1-i","answer":3,"concept":"presentation-slide-layouts","confidence":0.9,"doubt":"none"},
+{"id":"pp-pr-1-1-j","answer":2,"concept":"presentation-outline","confidence":0.95,"doubt":"none"},
+{"id":"pp-ho-1-1-j","answer":1,"concept":"presentation-outline","confidence":0.95,"doubt":"none"},
+{"id":"pp-pr-1-1-g","answer":2,"concept":"presentation-slide-titles","confidence":0.85,"doubt":"option 1 partly arguable"},
+{"id":"pp-pr-1-1-a","answer":1,"concept":"presentation-slide-layouts","confidence":0.95,"doubt":"none"},
+{"id":"pp-ho-1-1-f","answer":1,"concept":"presentation-slide-titles","confidence":0.75,"doubt":"concept could be layouts; option 3 conceivable if drawing is a picture, but then outline wouldn't show title"},
+{"id":"pp-pr-1-1-h","answer":3,"concept":"presentation-slide-titles","confidence":0.8,"doubt":"empty title placeholder equals no title text"},
+{"id":"pp-ho-1-1-b","answer":3,"concept":"presentation-slide-layouts","confidence":0.9,"doubt":"none"}
+]

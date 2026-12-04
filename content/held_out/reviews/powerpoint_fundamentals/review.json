@@ -1,0 +1,369 @@
+{
+ "reviewer_model": "claude-sonnet-5-5",
+ "reviewed_on": "2026-12-04",
+ "sources_fetched": [],
+ "blind_matches_key": 22,
+ "blind_mismatches": [],
+ "concept_matches": 21,
+ "concept_mismatches": [
+  {
+   "id": "pp-ho-1-1-i",
+   "mine": "presentation-slide-layouts",
+   "author": "presentation-outline",
+   "who_is_right": "author (arguable)",
+   "why": "The wrong-answer cause is not knowing the outline lists only placeholder text; the layouts concept (hand-drawn box has no role) is a close second."
+  }
+ ],
+ "items": [
+  {
+   "id": "pp-pr-1-1-a",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass.",
+   "suggestion": "Correct option is the longest; lengthen the distractors a little."
+  },
+  {
+   "id": "pp-pr-1-1-b",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-pr-1-1-c",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-pr-1-1-d",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-pr-1-1-e",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-pr-1-1-f",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-pr-1-1-g",
+   "set": "practice",
+   "verdict": "changes_required",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "fail",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Three distractors are silly (a screen reader reading only titles, slowing the show, louder voice) and the correct option is much the longest, so it can be guessed.",
+   "suggestion": "Use plausible wrong reasons, e.g. titles are read aloud in a different language, titles make the file smaller, titles are the only slides it can open; keep lengths similar."
+  },
+  {
+   "id": "pp-pr-1-1-h",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass.",
+   "suggestion": "Option 'not saved yet' is weak; use a more plausible distractor."
+  },
+  {
+   "id": "pp-pr-1-1-i",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-pr-1-1-j",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-ho-1-1-a",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-ho-1-1-b",
+   "set": "held_out",
+   "verdict": "changes_required",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "fail",
+    "explanation": "pass"
+   },
+   "reason": "Same idea and situation as the lesson's 'Reset undoes layout accidents' bullet and its optional reset task (drag the content box out of place, choose Reset, words stay).",
+   "suggestion": "Change the situation, e.g. a title placeholder was resized and recoloured, or ask which of several fixes restores the layout position without losing a custom typed title."
+  },
+  {
+   "id": "pp-ho-1-1-c",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-ho-1-1-d",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass.",
+   "suggestion": "The Click to add title wording matches the lesson's Placeholder term example; fine but easy."
+  },
+  {
+   "id": "pp-ho-1-1-e",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-ho-1-1-f",
+   "set": "held_out",
+   "verdict": "changes_required",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "fail",
+    "explanation": "pass"
+   },
+   "reason": "Near-copy of the lesson's 'A title doesn't have to be in view' bullet: photo needs the whole slide, drag the title placeholder outside the slide edge.",
+   "suggestion": "Vary the situation (e.g. a full-slide chart or video, or ask what the slide's title is after the placeholder was moved off the slide)."
+  },
+  {
+   "id": "pp-ho-1-1-g",
+   "set": "held_out",
+   "verdict": "changes_required",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "fail",
+    "explanation": "pass"
+   },
+   "reason": "Same idea and situation as the lesson bullet 'A copied slide has a copied title. After you duplicate a slide, change the title.'",
+   "suggestion": "Make the learner apply it differently, e.g. show Outline View with two identical titles after duplicating and ask what to fix, or a duplicate used for a different topic."
+  },
+  {
+   "id": "pp-ho-1-1-h",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-ho-1-1-i",
+   "set": "held_out",
+   "verdict": "changes_required",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "fail",
+    "explanation": "pass"
+   },
+   "reason": "Same idea and situation as practice pp-pr-1-1-d (drawn text box missing from outline) and the lesson flashcard on text not in the outline.",
+   "suggestion": "Use a different scenario, e.g. text pasted as a picture, or a shape with text, or ask what to do to make the text appear in the outline."
+  },
+  {
+   "id": "pp-ho-1-1-j",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass.",
+   "suggestion": "Options 2 and 3 are weak distractors."
+  },
+  {
+   "id": "pp-ho-1-1-k",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  },
+  {
+   "id": "pp-ho-1-1-l",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "All seven checks pass."
+  }
+ ],
+ "facts_resting_on_own_knowledge": [
+  "Layout button is on the Home tab",
+  "Changing layout moves existing content into the first content placeholder, leaving the other empty",
+  "Reset restores placeholder position, size and formatting and keeps text",
+  "Duplicated slide keeps its title",
+  "Outline View lists placeholder text only, not drawn text boxes, and subtitle appears indented under the title",
+  "Outline View is a desktop feature and is absent in PowerPoint for the web (lesson says so too); questions naming Outline View do not say desktop (non-blocking: add 'in PowerPoint on a computer')",
+  "A title placeholder moved off the slide is still the title and is not shown in slide show",
+  "Screen readers can navigate by slide title",
+  "No Microsoft page was successfully fetched (one guessed URL returned 404)"
+ ]
+}

@@ -310,6 +310,7 @@ void main() {
       const expected = {
         'content/excel_fundamentals.yaml': 'course',
         'content/word_fundamentals.yaml': 'course',
+        'content/powerpoint_fundamentals.yaml': 'course',
         'content/open_openstax_college_algebra_1e.yaml': 'course',
         'content/open_openstax_prealgebra_1e.yaml': 'course',
         'content/adult_literacy_foundations.yaml': 'course',

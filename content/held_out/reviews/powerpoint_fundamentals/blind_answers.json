@@ -1,0 +1,156 @@
+[
+ {
+  "id": "pp-pr-1-1-f",
+  "answer": 0,
+  "concept": "presentation-slide-titles",
+  "confidence": 0.9,
+  "doubt": ""
+ },
+ {
+  "id": "pp-ho-1-1-h",
+  "answer": 3,
+  "concept": "presentation-slide-titles",
+  "confidence": 0.85,
+  "doubt": ""
+ },
+ {
+  "id": "pp-ho-1-1-k",
+  "answer": 2,
+  "concept": "presentation-outline",
+  "confidence": 0.8,
+  "doubt": "assumes subtitle listed in outline"
+ },
+ {
+  "id": "pp-ho-1-1-f",
+  "answer": 1,
+  "concept": "presentation-slide-titles",
+  "confidence": 0.8,
+  "doubt": "off-slide placeholder trick"
+ },
+ {
+  "id": "pp-pr-1-1-h",
+  "answer": 3,
+  "concept": "presentation-slide-titles",
+  "confidence": 0.85,
+  "doubt": ""
+ },
+ {
+  "id": "pp-ho-1-1-e",
+  "answer": 2,
+  "concept": "presentation-slide-titles",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "pp-ho-1-1-l",
+  "answer": 0,
+  "concept": "presentation-outline",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "pp-ho-1-1-j",
+  "answer": 1,
+  "concept": "presentation-outline",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "pp-pr-1-1-g",
+  "answer": 2,
+  "concept": "presentation-slide-titles",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "pp-ho-1-1-i",
+  "answer": 3,
+  "concept": "presentation-slide-layouts",
+  "confidence": 0.85,
+  "doubt": "text box not in outline"
+ },
+ {
+  "id": "pp-ho-1-1-d",
+  "answer": 2,
+  "concept": "presentation-slide-layouts",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "pp-ho-1-1-g",
+  "answer": 0,
+  "concept": "presentation-slide-titles",
+  "confidence": 0.9,
+  "doubt": ""
+ },
+ {
+  "id": "pp-pr-1-1-i",
+  "answer": 0,
+  "concept": "presentation-outline",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "pp-pr-1-1-a",
+  "answer": 1,
+  "concept": "presentation-slide-layouts",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "pp-pr-1-1-j",
+  "answer": 2,
+  "concept": "presentation-outline",
+  "confidence": 0.9,
+  "doubt": ""
+ },
+ {
+  "id": "pp-ho-1-1-b",
+  "answer": 3,
+  "concept": "presentation-slide-layouts",
+  "confidence": 0.9,
+  "doubt": ""
+ },
+ {
+  "id": "pp-pr-1-1-d",
+  "answer": 3,
+  "concept": "presentation-slide-layouts",
+  "confidence": 0.9,
+  "doubt": ""
+ },
+ {
+  "id": "pp-pr-1-1-c",
+  "answer": 2,
+  "concept": "presentation-slide-layouts",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "pp-pr-1-1-b",
+  "answer": 0,
+  "concept": "presentation-slide-layouts",
+  "confidence": 0.9,
+  "doubt": "Layout button on Home"
+ },
+ {
+  "id": "pp-ho-1-1-c",
+  "answer": 0,
+  "concept": "presentation-slide-layouts",
+  "confidence": 0.85,
+  "doubt": "content goes to first placeholder"
+ },
+ {
+  "id": "pp-pr-1-1-e",
+  "answer": 1,
+  "concept": "presentation-slide-titles",
+  "confidence": 0.85,
+  "doubt": ""
+ },
+ {
+  "id": "pp-ho-1-1-a",
+  "answer": 1,
+  "concept": "presentation-slide-layouts",
+  "confidence": 0.9,
+  "doubt": ""
+ }
+]

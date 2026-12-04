@@ -1,0 +1,25 @@
+{
+"reviewer_model":"claude-sonnet-5-5",
+"reviewed_on":"2026-12-04",
+"sources_fetched":[],
+"blind_matches_key":3,
+"blind_mismatches":[],
+"concept_matches":3,
+"concept_mismatches":[],
+"items":[
+{"id":"pp-pr-1-1-j","set":"practice","verdict":"approved",
+ "checks":{"correct":true,"single_best":true,"distractors":true,"clear":true,"aligned":true,"independent":true,"explanation":true},
+ "reason":"Outline View lists each slide's title and main text (placeholder text). Pictures, speaker notes and layout name are not listed. Options are similar in length and plausible beginner confusions. Practice item, so independence is not required; it restates the lesson's Outline View definition, which is expected for a beginner recall item. Explanation is correct."},
+{"id":"pp-ho-1-1-f","set":"held_out","verdict":"approved",
+ "checks":{"correct":true,"single_best":true,"distractors":true,"clear":true,"aligned":true,"independent":true,"explanation":true},
+ "reason":"Slides 1 and 2 share a title (one change fixes the pair); slide 3 has no title in the placeholder (second change); slide 4 already has a title in its placeholder, size irrelevant. Answer 2 is unique. Distractors 1, 3 and 4 map to counting only the duplicate, counting slide 4 (size trap) or all slides. Depends on three taught facts combined in a counting task, a new situation. Caveat: the slide 3 sub-case ('Opening hours' in a drawn box, empty title placeholder) is close to practice pp-pr-1-1-e, but the question as a whole (smallest number of changes across four mixed slides) is not the same idea and situation, so I count it as applying taught facts to a different situation."},
+{"id":"pp-ho-1-1-i","set":"held_out","verdict":"approved",
+ "checks":{"correct":true,"single_best":true,"distractors":true,"clear":true,"aligned":true,"independent":true,"explanation":true},
+ "reason":"True in desktop PowerPoint: the outline shows only placeholder text, so titles and bullets are present and text in drawn shapes is missing. Only option 3 is correct; the other three claim loss of text that is in placeholders. The distractors are a little blunt (a learner who understands placeholders can discard them quickly) but they are not guessable from length or wording. The flow-chart scenario is new relative to practice d, the flashcard and the lesson's text-box check, so the idea is applied, not copied. Explanation correct and useful."}
+],
+"facts_resting_on_own_knowledge":[
+"Outline View lists only text in placeholders (titles and main text), not text in drawn shapes or text boxes, and not speaker notes, pictures or layout names.",
+"PowerPoint's accessibility checker flags missing and duplicate slide titles; a title is the text in the title placeholder regardless of font size.",
+"Moving a slide in the slide order changes its position in the outline."
+]
+}

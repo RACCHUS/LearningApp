@@ -1,0 +1,5 @@
+[
+{"id":"pp-ho-1-1-i","answer":3,"concept":"presentation-outline","confidence":0.85,"doubt":"Concept could be layouts (drawn shapes have no role) but the question asks what the outline lists."},
+{"id":"pp-pr-1-1-j","answer":2,"concept":"presentation-outline","confidence":0.9,"doubt":"none"},
+{"id":"pp-ho-1-1-f","answer":1,"concept":"presentation-slide-titles","confidence":0.85,"doubt":"Slides 1 and 2 share a title (change one); slide 3 needs a real title placeholder; slide 4 already has one."}
+]

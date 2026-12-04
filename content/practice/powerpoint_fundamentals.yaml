@@ -1,0 +1,294 @@
+# Original practice questions for Microsoft PowerPoint Fundamentals.
+#
+# Ingestion plan v1.2 §8.6 / D-14: at least 10 practice questions per
+# objective. These are ORIGINAL items written for LearningApp (not copied from
+# the source); the cited pages are alignment references only. They are lesson
+# practice: never reuse one as a held-out check (content/held_out/).
+#
+# Status: AI-drafted (Claude Opus 5.5); all items approved 2026-12-04 by an
+# independent AI review (Claude Sonnet 5.5), evidence in
+# content/held_out/reviews/powerpoint_fundamentals/.
+# Approved items are copied into the hand-authored manifest's questions (the
+# verifier checks they match). Only items whose `review` is approved by an
+# INDEPENDENT reviewer (D-16) are used.
+#
+# PowerPoint has no answer oracle, so every item carries a conceptual verify
+# block (`conceptual: true` with the author's key_rationale): the verifier
+# checks structure and the independent reviewer checks the content. The author
+# also checked the behaviour in desktop PowerPoint 16 where a rationale says so.
+target_slug: software-powerpoint-fundamentals
+manifest: content/powerpoint_fundamentals.yaml
+min_practice_per_objective: 10
+author_ref: ai-drafted-by-claude
+ai_drafted: true
+items:
+- id: pp-pr-1-1-a
+  objective: PRESENTATION-1.1
+  citation: Microsoft Support - Apply a slide layout (reference only; original item)
+  interaction_type: single_choice
+  prompt: What does a slide's layout decide?
+  response_spec:
+    options:
+    - How long the slide stays on the screen in a show
+    - Which placeholders the slide has and where they sit
+    - Which slide comes after it in the presentation
+    - Which people can open the slide and change it
+  scoring_spec:
+    correct_index: 1
+  explanation: A layout is an arrangement of placeholders, such as a title box above a content box. Timing, slide order and permissions are set elsewhere.
+  difficulty: beginner
+  cognitive_level: recall
+  verify:
+    conceptual: true
+    key_rationale: A slide layout is a predefined arrangement of placeholders; timing, order and permissions are not part of it.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1, conceptual items (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson and other items; two Microsoft Support pages read, other facts from the reviewer''s knowledge; PowerPoint not run by the reviewer. Rights: original item, Microsoft Support as reference only. Evidence: content/held_out/reviews/powerpoint_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: pp-pr-1-1-b
+  objective: PRESENTATION-1.1
+  citation: Microsoft Support - Apply a slide layout (reference only; original item)
+  interaction_type: single_choice
+  prompt: A slide already exists and you want to give it a different layout. On which tab of the ribbon is the Layout button?
+  response_spec:
+    options:
+    - Home
+    - Insert
+    - Transitions
+    - View
+  scoring_spec:
+    correct_index: 0
+  explanation: The Layout button is on the Home tab, next to New Slide and Reset. The View tab has Outline View, which shows the presentation's text but does not change a layout.
+  difficulty: beginner
+  cognitive_level: recall
+  verify:
+    conceptual: true
+    key_rationale: Microsoft's steps are Home > Layout (checked in desktop PowerPoint 16); the other tabs hold other tools.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1, conceptual items (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson and other items; facts rest on the reviewer''s knowledge (no Microsoft page read); PowerPoint not run by the reviewer. Rights: original item, Microsoft Support as reference only. Evidence: content/held_out/reviews/powerpoint_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: pp-pr-1-1-c
+  objective: PRESENTATION-1.1
+  citation: Microsoft Support - Apply a slide layout (reference only; original item)
+  interaction_type: single_choice
+  prompt: One slide needs a title with two short lists side by side underneath. Which built-in layout fits?
+  response_spec:
+    options:
+    - Title Slide
+    - Title Only
+    - Two Content
+    - Section Header
+  scoring_spec:
+    correct_index: 2
+  explanation: Two Content has a title box and two content boxes next to each other. Title Only has no box for a list, and Title Slide and Section Header are for opening a presentation or a part of it.
+  difficulty: beginner
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Of the four, only Two Content has a title placeholder and two side-by-side content placeholders.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1, conceptual items (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson and other items; facts rest on the reviewer''s knowledge (no Microsoft page read); PowerPoint not run by the reviewer. Rights: original item, Microsoft Support as reference only. Evidence: content/held_out/reviews/powerpoint_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: pp-pr-1-1-d
+  objective: PRESENTATION-1.1
+  citation: Microsoft Support - Create and print a presentation in Outline view (reference only; original item)
+  interaction_type: single_choice
+  prompt: You draw a text box on a slide and type a sentence in it. How does it differ from a sentence typed in the content placeholder?
+  response_spec:
+    options:
+    - It shows in the slide show but is left out when the slide is printed
+    - It can't be given a different font or size
+    - It becomes the slide's title if the title is empty
+    - It's on the slide, but Outline View doesn't list it
+  scoring_spec:
+    correct_index: 3
+  explanation: 'The outline is made from the text in placeholders, so a drawn text box is left out of it. The box is still part of the slide: it can be formatted, shown and printed, and it doesn''t turn into the title by itself.'
+  difficulty: intermediate
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: Outline View lists title and main-text placeholders only (checked in desktop PowerPoint 16); a text box prints, can be formatted and never becomes the title on its own.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1, conceptual items (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson and other items; facts rest on the reviewer''s knowledge (no Microsoft page read); PowerPoint not run by the reviewer. Rights: original item, Microsoft Support as reference only. Evidence: content/held_out/reviews/powerpoint_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: pp-pr-1-1-e
+  objective: PRESENTATION-1.1
+  citation: Microsoft Support - Title a slide (reference only; original item)
+  interaction_type: single_choice
+  prompt: On one slide the words "Opening hours" are in a drawn text box at the top, in large bold type, and the title placeholder has been left empty. What is the slide's title, as far as PowerPoint is concerned?
+  response_spec:
+    options:
+    - Opening hours, because it's at the top of the slide
+    - It has none, because the title placeholder is empty
+    - Opening hours, because it's the largest text
+    - The first line of the slide's main text
+  scoring_spec:
+    correct_index: 1
+  explanation: PowerPoint takes the title from the title placeholder, not from how text looks or where it sits. Typing Opening hours in the title placeholder and deleting the text box fixes it.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The title is the content of the title placeholder; position, size and main text do not stand in for it (checked in desktop PowerPoint 16).
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1, conceptual items (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson and other items; facts rest on the reviewer''s knowledge (no Microsoft page read); PowerPoint not run by the reviewer. Rights: original item, Microsoft Support as reference only. Evidence: content/held_out/reviews/powerpoint_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: pp-pr-1-1-f
+  objective: PRESENTATION-1.1
+  citation: Microsoft Support - Make your PowerPoint presentations accessible to people with disabilities (reference only; original item)
+  interaction_type: single_choice
+  prompt: Three slides in a row all have the title "Results". What is the best improvement?
+  response_spec:
+    options:
+    - Say in each title which results the slide shows
+    - Remove the title from the second and third slides
+    - Make the three titles larger and bold
+    - Put the three slides at the end of the presentation
+  scoring_spec:
+    correct_index: 0
+  explanation: When titles differ, people can tell the slides apart in a list of titles and go straight to the one they want. Removing titles makes that harder, and size and position don't help.
+  difficulty: beginner
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Microsoft's guidance is a unique, descriptive title on every slide; removing, enlarging or moving does not make the titles distinguishable.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1, conceptual items (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson and other items; facts rest on the reviewer''s knowledge (no Microsoft page read); PowerPoint not run by the reviewer. Rights: original item, Microsoft Support as reference only. Evidence: content/held_out/reviews/powerpoint_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: pp-pr-1-1-g
+  objective: PRESENTATION-1.1
+  citation: Microsoft Support - Make your PowerPoint presentations accessible to people with disabilities (reference only; original item)
+  interaction_type: single_choice
+  prompt: Why do slide titles matter to someone who uses a screen reader?
+  response_spec:
+    options:
+    - The title is the only text on a slide that can be read aloud
+    - A slide that has no title is skipped when it is read aloud
+    - The titles let them find a slide and go straight to it
+    - The titles decide the order in which the slides are read
+  scoring_spec:
+    correct_index: 2
+  explanation: Someone who can't see the slides can go through the titles and pick the slide they want. The other text is read aloud too, with or without a title, and the order comes from the order of the slides.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: Microsoft says screen reader users rely on slide titles to know which slide is which and to navigate; other text is also read, untitled slides are not skipped and titles do not set the order.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1, conceptual items (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson and other items; two Microsoft Support pages read, other facts from the reviewer''s knowledge; PowerPoint not run by the reviewer. Rights: original item, Microsoft Support as reference only. Evidence: content/held_out/reviews/powerpoint_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: pp-pr-1-1-h
+  objective: PRESENTATION-1.1
+  citation: Microsoft Support - Title a slide (reference only; original item)
+  interaction_type: single_choice
+  prompt: In Outline View in desktop PowerPoint, there is nothing written to the right of slide number 3. What does that tell you?
+  response_spec:
+    options:
+    - Slide 3 is hidden in the slide show
+    - Slide 3 has pictures but no bullet points
+    - Slide 3 uses a larger font than the others
+    - Slide 3 has no title
+  scoring_spec:
+    correct_index: 3
+  explanation: Each slide's title appears beside its number, so an empty space there means the slide has no title. Click there and type to add one.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: Microsoft states that a slide without a title has no text to the right of its number; hiding, a lack of bullet points and font size do not cause this.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1, conceptual items (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson and other items; two Microsoft Support pages read, other facts from the reviewer''s knowledge; PowerPoint not run by the reviewer. Rights: original item, Microsoft Support as reference only. Evidence: content/held_out/reviews/powerpoint_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: pp-pr-1-1-i
+  objective: PRESENTATION-1.1
+  citation: Microsoft Support - Title a slide (reference only; original item)
+  interaction_type: single_choice
+  prompt: In Outline View in desktop PowerPoint, you correct a spelling mistake in a slide's title. What happens on the slide itself?
+  response_spec:
+    options:
+    - The title there is corrected too
+    - Nothing changes until you copy the title across
+    - A second title is added below the first
+    - The slide moves to the start of the presentation
+  scoring_spec:
+    correct_index: 0
+  explanation: The outline and the slide show the same text, so a change in one is a change in the other.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: 'Microsoft states that text typed in the outline appears on the slide as you enter it: it is the same text, not a copy.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1, conceptual items (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson and other items; two Microsoft Support pages read, other facts from the reviewer''s knowledge; PowerPoint not run by the reviewer. Rights: original item, Microsoft Support as reference only. Evidence: content/held_out/reviews/powerpoint_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: pp-pr-1-1-j
+  objective: PRESENTATION-1.1
+  citation: Microsoft Support - Create and print a presentation in Outline view (reference only; original item)
+  interaction_type: single_choice
+  prompt: What does Outline View in desktop PowerPoint list for each slide?
+  response_spec:
+    options:
+    - Its pictures and charts, without any text
+    - The speaker notes written for it
+    - Its title and its main text
+    - The name of its layout
+  scoring_spec:
+    correct_index: 2
+  explanation: Outline View shows the titles and the main text in slide order and leaves out pictures and other graphics. Speaker notes are shown in other places, such as the Notes pane.
+  difficulty: beginner
+  cognitive_level: recall
+  verify:
+    conceptual: true
+    key_rationale: Microsoft describes Outline View as the titles and main text from each slide; pictures, notes and layout names are not listed.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1, conceptual items (pass 3); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson and other items; facts rest on the reviewer''s knowledge (no Microsoft page read); PowerPoint not run by the reviewer. Rights: original item, Microsoft Support as reference only. Evidence: content/held_out/reviews/powerpoint_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved

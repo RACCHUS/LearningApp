@@ -1,0 +1,367 @@
+# PowerPoint pilot curriculum. Software learning plan Phase 3, second slice
+# (2026-12-04): a third software title, added like Word with content and
+# research files only (docs/product/SOFTWARE_LEARNING_PHASE3.md).
+# Study material with 10 practice questions (all reviewed in
+# content/practice/powerpoint_fundamentals.yaml), flashcards and a self-checked
+# hands-on task (performance_task block, ingestion plan §8.8; review in
+# content/reviews/powerpoint-open-day-slides-v1/). Its independent held-out
+# checks are in content/held_out/powerpoint_fundamentals.yaml (D-14).
+# Nothing is uploaded or machine-checked: the hands-on task is self-checked
+# against a published rubric and awards nothing.
+# No PowerPoint application is recreated inside LearningApp.
+source_release:
+  id: "microsoft-powerpoint-support-2026-12"
+  publisher: "Microsoft Support"
+  title: "Title a slide, Apply a slide layout and Create and print a presentation in Outline view"
+  version: "online-reference-2026-12"
+  source_url: "https://support.microsoft.com/en-us/powerpoint/title-a-slide"
+  retrieved_at: "2026-12-04T00:00:00Z"
+  license: "Proprietary documentation — reference link only"
+  license_name: "Microsoft Support"
+  rights_note: "Lessons are independently authored; no Microsoft screenshots, trademarks as branding, or manuals are redistributed."
+  metadata:
+    use: "reference"  # declared operation (ingestion plan v1.2 §6; slice 5)
+    checksum_status: "unverified_remote_document"
+    checksum_verification_note: "Online help pages; no archived artifact is pinned (ingestion plan D-6, 2026-11-24)."
+target:
+  slug: "software-powerpoint-fundamentals"
+  title: "Microsoft PowerPoint Fundamentals"
+  target_type: "course"
+  version_code: "POWERPOINT-PILOT-1"
+  version_title: "Slide Titles, Layouts and the Outline"
+  version_description: "Guided practice in the real Microsoft PowerPoint application: one lesson on slide layouts, slide titles and the outline. Not a software replica or a professional credential."
+  # Plan v2.6 §7.1: software documentation changes, so review every 9 months (V2).
+  volatility_class: "V2"
+domains:
+  - code: "PRESENTATION-1"
+    title: "Presentation Structure"
+    description: "Give a presentation a structure that software and readers can use."
+    weight: 1.0
+    sort_order: 1
+    importance: "core"
+    source_release_id: "microsoft-powerpoint-support-2026-12"
+    citation: "Microsoft Support — Title a slide; Apply a slide layout; Create and print a presentation in Outline view"
+    objectives:
+      - code: "PRESENTATION-1.1"
+        title: "Structure slides with layouts and titles"
+        description: "Choose a layout for each slide, give every slide its own title, and confirm the structure in Outline View."
+        importance: "core"
+        sort_order: 1
+        source_release_id: "microsoft-powerpoint-support-2026-12"
+        citation: "Microsoft Support — Title a slide; Apply a slide layout; Create and print a presentation in Outline view"
+        concepts:
+          - slug: "presentation-slide-layouts"
+            name: "Slide Layouts and Placeholders"
+            emoji: "🧩"
+            short_definition: "Ready-made arrangements of boxes that record which text on a slide is the title and which is the main text."
+            description: "A layout puts placeholders on a slide. Text typed in a placeholder is recorded as a title or as main text, and the layout can rearrange it. A text box drawn by hand has no such role. Presentation software in general works this way, not only PowerPoint."
+            source_release_id: "microsoft-powerpoint-support-2026-12"
+            citation: "Microsoft Support — Apply a slide layout"
+            prerequisites: []
+          - slug: "presentation-slide-titles"
+            name: "Slide Titles"
+            emoji: "🏷️"
+            short_definition: "A title on every slide, different from the others, that says what the slide is about."
+            description: "The title is the text in a slide's title placeholder, whatever its size or position. When every slide has its own title, people can tell the slides apart and go straight to one of them."
+            source_release_id: "microsoft-powerpoint-support-2026-12"
+            citation: "Microsoft Support — Title a slide; Make your PowerPoint presentations accessible to people with disabilities"
+            prerequisites: ["presentation-slide-layouts"]
+          - slug: "presentation-outline"
+            name: "Presentation Outline"
+            emoji: "🧾"
+            short_definition: "The titles and main text of all the slides as one list, in slide order."
+            description: "Because placeholders record what each piece of text is, software can list the titles and main text of a whole presentation. The list is useful for checking the structure, reading the text through and correcting it."
+            source_release_id: "microsoft-powerpoint-support-2026-12"
+            citation: "Microsoft Support — Create and print a presentation in Outline view"
+            prerequisites: ["presentation-slide-layouts"]
+        flashcards:
+          - front: "What is a placeholder on a slide?"
+            back: "A box supplied by the slide's layout for a title, main text, a picture or other content. PowerPoint records what kind of box it is."
+            concept_slugs: ["presentation-slide-layouts"]
+            citation: "Microsoft Support — Apply a slide layout"
+          - front: "How do you change the layout of a slide that already exists?"
+            back: "Select the slide, then on the Home tab choose Layout (called Slide Layout in some versions) and pick another one. The text you have typed is kept."
+            concept_slugs: ["presentation-slide-layouts"]
+            citation: "Microsoft Support — Apply a slide layout"
+          - front: "What makes some words on a slide its title?"
+            back: "Being in the title placeholder. Large or bold words in a text box are not the title."
+            concept_slugs: ["presentation-slide-titles"]
+            citation: "Microsoft Support — Title a slide"
+          - front: "Why should no two slides have the same title?"
+            back: "People use titles to tell slides apart and to go to the one they want. Someone using a screen reader depends on them."
+            concept_slugs: ["presentation-slide-titles"]
+            citation: "Microsoft Support — Make your PowerPoint presentations accessible to people with disabilities"
+          - front: "How do you open the outline of a presentation in PowerPoint for Windows?"
+            back: "On the View tab, choose Outline View (called Outline in some versions)."
+            concept_slugs: ["presentation-outline"]
+            citation: "Microsoft Support — Create and print a presentation in Outline view"
+          - front: "Some text is on a slide but not in the outline. What is the usual reason?"
+            back: "It was typed in a text box or a shape, not in one of the layout's placeholders."
+            concept_slugs: ["presentation-outline"]
+            citation: "Microsoft Support — Create and print a presentation in Outline view"
+        lessons:
+          - title: "Slide Titles and Layouts in PowerPoint"
+            description: "Use the real PowerPoint application to build a four-slide plan with fitting layouts and clear titles, then check it in Outline View."
+            emoji: "📽️"
+            tags: ["presentation", "powerpoint", "guided-practice", "slide-titles", "software-learning", "ai-generated"]
+            source_release_id: "microsoft-powerpoint-support-2026-12"
+            citation: "Microsoft Support — Title a slide; Apply a slide layout; Create and print a presentation in Outline view"
+            concept_slugs:
+              - "presentation-slide-layouts"
+              - "presentation-slide-titles"
+              - "presentation-outline"
+            blocks:
+              - sort_order: 1
+                block_type: "markdown"
+                content:
+                  text: "A slide in PowerPoint is more than an empty page to draw on. Each slide has a layout, which puts placeholders on it: boxes ready for a title, a list, a picture or other content. When you type in a placeholder, PowerPoint records what the words are, either this slide's title or part of its main text. It uses that record to show an outline of the whole presentation and to name slides when you link to them, and people who use a screen reader rely on the titles to know which slide is which. Words in a text box that you draw yourself can look the same, but they have no such record. Follow these instructions while working in the real Microsoft PowerPoint application. No simulation or connected account is required."
+              - sort_order: 2
+                block_type: "markdown"
+                content:
+                  text: |
+                    Open a new blank presentation in PowerPoint and make these four slides. The event is made up, so don't use real workplace information.
+
+                    | Slide | Layout | Title | Other text |
+                    |---|---|---|---|
+                    | 1 | Title Slide | Community Garden Open Day | Subtitle: Plan for volunteers |
+                    | 2 | Title and Content | What visitors will see | Three bullet points: Raised vegetable beds; A seed swap table; A planting corner for children |
+                    | 3 | Two Content | Jobs before the day | Left box: Friday: water the beds. Right box: Saturday: set out the tables |
+                    | 4 | Title and Content | How to sign up | Two bullet points: Add your name to the list in the shed; Bring gloves if you have them |
+
+                    A blank presentation normally starts with one slide in the Title Slide layout. Click in each box and type. To add the next slide, choose **New Slide** on the **Home** tab. After a Title Slide, the new slide gets Title and Content. After any other slide it normally gets the same layout as the slide before it, so you need to change slide 3 to Two Content, and slide 4 back to Title and Content. To give a slide a different layout, select it, choose **Layout** on the **Home** tab and pick the layout by name. Some versions call the button **Slide Layout**. Press Enter after a bullet point to start the next one.
+
+                    You can also use the keyboard. In PowerPoint for Windows, Ctrl+M adds a slide, Ctrl+Enter moves to the next placeholder on the slide, and Alt+H followed by L opens the list of layouts, where you can use the arrow keys and Enter. Pressing Ctrl+Enter in the last placeholder of a slide adds another slide, so if you get one you don't need, delete it. In PowerPoint for Mac, Command+Shift+N adds a slide; these instructions give no Mac shortcuts for the other two steps, so use the ribbon for those.
+
+                    Save the presentation as Open-day.pptx. PowerPoint for the web saves as you work; to name the file there, select its name at the top of the window.
+              - sort_order: 3
+                block_type: "markdown"
+                content:
+                  text: |
+                    Now look at the structure you have made. In PowerPoint for Windows, go to the **View** tab and choose **Outline View**, or press Ctrl+Shift+Tab. In PowerPoint for Mac, choose Outline View on the View tab or press Command+4. Some versions call the button **Outline**. Each slide's title is next to its number, with the main text underneath. In PowerPoint for Windows, small numbers 1 and 2 beside the lines of slide 3 show which of its two boxes each line is in. You can type in the outline, and the slide changes as you do.
+
+                    Microsoft's guide to PowerPoint for the web doesn't describe an Outline View. There, choose **Check Accessibility** on the **Review** tab: it reports slides that have no title and titles that are used twice. These instructions give no way to list the rest of the text there, so look at the slides for that part.
+
+                    Four things are worth knowing:
+
+                    - **Changing a layout keeps your text.** The words move into the new layout's boxes.
+                    - **Reset undoes layout accidents.** In desktop PowerPoint, if you drag a placeholder out of place or change its formatting by mistake, choose **Reset** on the **Home** tab. The box goes back to where the layout puts it, and your words stay.
+                    - **A copied slide has a copied title.** After you duplicate a slide, change the title so that the two can be told apart.
+                    - **A title doesn't have to be in view.** If a picture needs the whole slide, you can drag the title placeholder outside the slide's edge. The audience won't see it in the slide show, but the slide still has its title.
+              - sort_order: 4
+                block_type: "callout"
+                content:
+                  type: "info"
+                  title: "Accessibility and privacy"
+                  body: "Clear slide titles are one of the main things that make a presentation usable with a screen reader: someone using one can go through the titles and open the slide they want. The practice text is made up; do not substitute real workplace presentations. Nothing you make in PowerPoint is sent to LearningApp."
+              - sort_order: 5
+                block_type: "practice_prompt"
+                content:
+                  prompt: "Open the real PowerPoint application and build the Community Garden Open Day presentation. How would you check, without looking at the slides one by one, that each slide has its own title and that its text is in placeholders?"
+                  answer: "Open Outline View from the View tab. Next to the numbers 1 to 4 you should read Community Garden Open Day, What visitors will see, Jobs before the day and How to sign up, all different. Under each title is that slide's other text. If a number has no words beside it, the slide has no title yet: click there and type one. If some text is on a slide but not in the outline, it is in a text box and not in a placeholder: type it in the placeholder and delete the text box. In PowerPoint for the web, use Check Accessibility on the Review tab to find missing and repeated titles."
+              - sort_order: 6
+                block_type: "performance_task"
+                content:
+                  task_id: "powerpoint-open-day-slides-v1"
+                  title: "Hands-on task: build the Open Day presentation"
+                  verification: "self_check"
+                  brief: "Build the Community Garden Open Day presentation from this lesson in the real PowerPoint application, save it, and check your own work against the rubric below. The questions in this lesson test what you know; this task lets you practise doing it."
+                  deliverable: "A presentation saved as **Open-day.pptx** with four slides in the layouts **Title Slide**, **Title and Content**, **Two Content** and **Title and Content**, each with its own title, and all of its text in placeholders."
+                  criteria:
+                    - id: "slides"
+                      text: "The presentation has the four slides from the lesson, in the same order, with the same words, and no others."
+                      how_to_check: "Compare your presentation with the lesson's table, slide by slide."
+                    - id: "titles"
+                      text: "Every slide has a title, and no two titles are the same."
+                      how_to_check: "In Outline View there are words next to each of the numbers 1 to 4, and all four are different. In PowerPoint for the web, choose Review > Check Accessibility: it reports no missing or repeated slide titles."
+                    - id: "main-text"
+                      text: "The subtitle, the bullet points and the text of both boxes on slide 3 are in placeholders."
+                      how_to_check: "In Outline View, all of that text is listed under the right titles. In PowerPoint for the web, look at the slides: if you never added a text box yourself (Insert > Text Box), every box you typed in came with the layout. These instructions give no check on the web that doesn't need you to see the slide."
+                    - id: "two-content"
+                      text: "Slide 3 uses the Two Content layout, with the Friday job on the left and the Saturday job on the right."
+                      how_to_check: "Look at slide 3: under the title there are two boxes side by side. Without looking, in PowerPoint for Windows go to slide 3 and press Alt+F10 to open the Selection pane. It lists what is on the current slide, here a title and two content placeholders, with a number after each name. On a Mac and in PowerPoint for the web, these instructions give no check that doesn't need you to see the slide."
+                    - id: "other-layouts"
+                      text: "Slide 1 uses Title Slide, and slides 2 and 4 use Title and Content."
+                      how_to_check: "Look at the boxes: slide 1 has a title box with a subtitle box under it, and slides 2 and 4 each have a title box at the top with one wide box under it. Without looking, in PowerPoint for Windows the Selection pane (Alt+F10) lists a title and a subtitle for slide 1, and a title and one content placeholder for slides 2 and 4. On a Mac and on the web, the only check given here is to look."
+                    - id: "edit-in-outline"
+                      text: "Optional, desktop PowerPoint only: a change in the outline changes the slide."
+                      how_to_check: "Skip this check in PowerPoint for the web. In Outline View, change How to sign up to How to take part. The title on slide 4 changes as you type. Change it back."
+                    - id: "text-box"
+                      text: "Optional, desktop PowerPoint only: text in a drawn text box is left out of the outline."
+                      how_to_check: "Skip this check in PowerPoint for the web. On the Insert tab choose Text Box, draw one on slide 4 and type Parking is on Mill Lane. Open Outline View: the sentence is not listed. Then delete the text box. Drawing it needs a mouse, trackpad or touch screen; these instructions give no keyboard-only route."
+                    - id: "reset"
+                      text: "Optional, desktop PowerPoint only: Reset puts a moved placeholder back and keeps its words."
+                      how_to_check: "Skip this check in PowerPoint for the web. Drag the content box on slide 2 to another place, then choose Reset on the Home tab. The box returns, with its three bullet points. Dragging needs a mouse, trackpad or touch screen; these instructions give no keyboard-only route."
+                    - id: "saved"
+                      text: "The presentation is saved as Open-day.pptx and reopens with its titles in place."
+                      how_to_check: "In desktop PowerPoint, File > Save As shows the name Open-day and the type PowerPoint Presentation (*.pptx). PowerPoint for the web saves as you work, so check the name at the top of the window. Then close the presentation, open it again and check the four titles once more."
+                  exemplar: |
+                    A finished presentation shows this in Outline View:
+
+                    - **1 Community Garden Open Day**
+                      - Plan for volunteers
+                    - **2 What visitors will see**
+                      - Raised vegetable beds
+                      - A seed swap table
+                      - A planting corner for children
+                    - **3 Jobs before the day**
+                      - Friday: water the beds
+                      - Saturday: set out the tables
+                    - **4 How to sign up**
+                      - Add your name to the list in the shed
+                      - Bring gloves if you have them
+
+                    The layouts, in order, are Title Slide, Title and Content, Two Content and Title and Content.
+                  body: |
+                    **Hands-on task: build the Open Day presentation.** Build the Community Garden Open Day presentation from this lesson in the real PowerPoint application and save it as Open-day.pptx: four slides in the layouts Title Slide, Title and Content, Two Content and Title and Content, each with its own title, and all of its text in placeholders.
+
+                    Check your work:
+
+                    1. The presentation has the four slides from the lesson, in the same order, with the same words, and no others.
+                    2. In Outline View (View tab) there are words next to each of the numbers 1 to 4, and all four titles are different. In PowerPoint for the web, use Review > Check Accessibility to look for missing or repeated titles.
+                    3. The subtitle, the bullet points and the text of both boxes on slide 3 are listed in Outline View under the right titles. In PowerPoint for the web, look at the slides: if you never added a text box yourself (Insert > Text Box), every box you typed in came with the layout.
+                    4. Slide 3 uses Two Content: under the title there are two boxes side by side, Friday on the left and Saturday on the right. Without looking, in PowerPoint for Windows go to slide 3 and press Alt+F10: the Selection pane lists a title and two content placeholders.
+                    5. Slide 1 uses Title Slide (a title box with a subtitle box under it), and slides 2 and 4 use Title and Content (a title box with one wide box under it). In PowerPoint for Windows the Selection pane lists the same boxes by name. On a Mac and on the web, the only check given for steps 4 and 5 is to look at the slides.
+                    6. Optional, desktop PowerPoint only: changing How to sign up to How to take part in Outline View changes the title on slide 4. Change it back.
+                    7. Optional, desktop PowerPoint only: a text box drawn on slide 4 (Insert tab, Text Box) is not listed in Outline View. Delete it afterwards. Drawing it needs a mouse, trackpad or touch screen.
+                    8. Optional, desktop PowerPoint only: after you drag the content box on slide 2 to another place, Reset on the Home tab puts it back with its three bullet points. Dragging needs a mouse, trackpad or touch screen.
+                    9. The file is saved as Open-day.pptx, and after closing and reopening it the four titles are still there.
+
+                    Self-checked against a published rubric. It isn't independently verified, so it doesn't count toward readiness or award skills.
+            terms:
+              - term: "Layout"
+                definition: "A ready-made arrangement of boxes for a slide."
+                example: "Two Content has a title box and two content boxes side by side."
+              - term: "Placeholder"
+                definition: "A box that a layout puts on a slide for a title, text, a picture or other content."
+                example: "On a new slide, the box that says Click to add title is the title placeholder."
+              - term: "Outline View"
+                definition: "A view that lists the titles and main text of all the slides in order."
+                example: "For the Open Day presentation it starts with 1 Community Garden Open Day and, under it, Plan for volunteers."
+            concepts:
+              - concept_text: "Text typed in a placeholder is recorded as a slide's title or as its main text. Text in a box drawn by hand is only something that sits on the slide."
+                example_text: "Plan for volunteers is in slide 1's subtitle placeholder, so the outline lists it. A sentence in a drawn text box on the same slide would not be listed."
+                key_points:
+                  - "Layouts and placeholders work in a similar way in other presentation software."
+                  - "Every slide needs a title that tells it apart from the others."
+                  - "The outline is a quick way to check titles and text across a whole presentation."
+            questions:
+              - id: "pp-pr-1-1-a"
+                question_text: "What does a slide's layout decide?"
+                options:
+                  - "How long the slide stays on the screen in a show"
+                  - "Which placeholders the slide has and where they sit"
+                  - "Which slide comes after it in the presentation"
+                  - "Which people can open the slide and change it"
+                correct_answer: 1
+                type: "mcq"
+                explanation: "A layout is an arrangement of placeholders, such as a title box above a content box. Timing, slide order and permissions are set elsewhere."
+                concept_slugs: ["presentation-slide-layouts"]
+                citation: "Microsoft Support - Apply a slide layout (reference only; original item)"
+              - id: "pp-pr-1-1-b"
+                question_text: "A slide already exists and you want to give it a different layout. On which tab of the ribbon is the Layout button?"
+                options:
+                  - "Home"
+                  - "Insert"
+                  - "Transitions"
+                  - "View"
+                correct_answer: 0
+                type: "mcq"
+                explanation: "The Layout button is on the Home tab, next to New Slide and Reset. The View tab has Outline View, which shows the presentation's text but does not change a layout."
+                concept_slugs: ["presentation-slide-layouts"]
+                citation: "Microsoft Support - Apply a slide layout (reference only; original item)"
+              - id: "pp-pr-1-1-c"
+                question_text: "One slide needs a title with two short lists side by side underneath. Which built-in layout fits?"
+                options:
+                  - "Title Slide"
+                  - "Title Only"
+                  - "Two Content"
+                  - "Section Header"
+                correct_answer: 2
+                type: "mcq"
+                explanation: "Two Content has a title box and two content boxes next to each other. Title Only has no box for a list, and Title Slide and Section Header are for opening a presentation or a part of it."
+                concept_slugs: ["presentation-slide-layouts"]
+                citation: "Microsoft Support - Apply a slide layout (reference only; original item)"
+              - id: "pp-pr-1-1-d"
+                question_text: "You draw a text box on a slide and type a sentence in it. How does it differ from a sentence typed in the content placeholder?"
+                options:
+                  - "It shows in the slide show but is left out when the slide is printed"
+                  - "It can't be given a different font or size"
+                  - "It becomes the slide's title if the title is empty"
+                  - "It's on the slide, but Outline View doesn't list it"
+                correct_answer: 3
+                type: "mcq"
+                explanation: "The outline is made from the text in placeholders, so a drawn text box is left out of it. The box is still part of the slide: it can be formatted, shown and printed, and it doesn't turn into the title by itself."
+                concept_slugs: ["presentation-slide-layouts", "presentation-outline"]
+                citation: "Microsoft Support - Create and print a presentation in Outline view (reference only; original item)"
+              - id: "pp-pr-1-1-e"
+                question_text: "On one slide the words \"Opening hours\" are in a drawn text box at the top, in large bold type, and the title placeholder has been left empty. What is the slide's title, as far as PowerPoint is concerned?"
+                options:
+                  - "Opening hours, because it's at the top of the slide"
+                  - "It has none, because the title placeholder is empty"
+                  - "Opening hours, because it's the largest text"
+                  - "The first line of the slide's main text"
+                correct_answer: 1
+                type: "mcq"
+                explanation: "PowerPoint takes the title from the title placeholder, not from how text looks or where it sits. Typing Opening hours in the title placeholder and deleting the text box fixes it."
+                concept_slugs: ["presentation-slide-titles"]
+                citation: "Microsoft Support - Title a slide (reference only; original item)"
+              - id: "pp-pr-1-1-f"
+                question_text: "Three slides in a row all have the title \"Results\". What is the best improvement?"
+                options:
+                  - "Say in each title which results the slide shows"
+                  - "Remove the title from the second and third slides"
+                  - "Make the three titles larger and bold"
+                  - "Put the three slides at the end of the presentation"
+                correct_answer: 0
+                type: "mcq"
+                explanation: "When titles differ, people can tell the slides apart in a list of titles and go straight to the one they want. Removing titles makes that harder, and size and position don't help."
+                concept_slugs: ["presentation-slide-titles"]
+                citation: "Microsoft Support - Make your PowerPoint presentations accessible to people with disabilities (reference only; original item)"
+              - id: "pp-pr-1-1-g"
+                question_text: "Why do slide titles matter to someone who uses a screen reader?"
+                options:
+                  - "The title is the only text on a slide that can be read aloud"
+                  - "A slide that has no title is skipped when it is read aloud"
+                  - "The titles let them find a slide and go straight to it"
+                  - "The titles decide the order in which the slides are read"
+                correct_answer: 2
+                type: "mcq"
+                explanation: "Someone who can't see the slides can go through the titles and pick the slide they want. The other text is read aloud too, with or without a title, and the order comes from the order of the slides."
+                concept_slugs: ["presentation-slide-titles"]
+                citation: "Microsoft Support - Make your PowerPoint presentations accessible to people with disabilities (reference only; original item)"
+              - id: "pp-pr-1-1-h"
+                question_text: "In Outline View in desktop PowerPoint, there is nothing written to the right of slide number 3. What does that tell you?"
+                options:
+                  - "Slide 3 is hidden in the slide show"
+                  - "Slide 3 has pictures but no bullet points"
+                  - "Slide 3 uses a larger font than the others"
+                  - "Slide 3 has no title"
+                correct_answer: 3
+                type: "mcq"
+                explanation: "Each slide's title appears beside its number, so an empty space there means the slide has no title. Click there and type to add one."
+                concept_slugs: ["presentation-slide-titles", "presentation-outline"]
+                citation: "Microsoft Support - Title a slide (reference only; original item)"
+              - id: "pp-pr-1-1-i"
+                question_text: "In Outline View in desktop PowerPoint, you correct a spelling mistake in a slide's title. What happens on the slide itself?"
+                options:
+                  - "The title there is corrected too"
+                  - "Nothing changes until you copy the title across"
+                  - "A second title is added below the first"
+                  - "The slide moves to the start of the presentation"
+                correct_answer: 0
+                type: "mcq"
+                explanation: "The outline and the slide show the same text, so a change in one is a change in the other."
+                concept_slugs: ["presentation-outline"]
+                citation: "Microsoft Support - Title a slide (reference only; original item)"
+              - id: "pp-pr-1-1-j"
+                question_text: "What does Outline View in desktop PowerPoint list for each slide?"
+                options:
+                  - "Its pictures and charts, without any text"
+                  - "The speaker notes written for it"
+                  - "Its title and its main text"
+                  - "The name of its layout"
+                correct_answer: 2
+                type: "mcq"
+                explanation: "Outline View shows the titles and the main text in slide order and leaves out pictures and other graphics. Speaker notes are shown in other places, such as the Notes pane."
+                concept_slugs: ["presentation-outline"]
+                citation: "Microsoft Support - Create and print a presentation in Outline view (reference only; original item)"

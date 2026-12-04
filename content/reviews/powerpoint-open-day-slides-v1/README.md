@@ -1,0 +1,13 @@
+# Independent AI review: PowerPoint lesson and task `powerpoint-open-day-slides-v1` (2026-12-04)
+
+Reviewer: Claude Sonnet 5.5 (`claude-sonnet-5-5`), a separate model from the author (Claude Opus 5.5), run as independent subagents under decision D-16. No person reviewed the lesson. Checklist: PowerPoint facts, consistency, clarity, honesty (no verification, credit or affiliation implied), completeness of the rubric, accessibility and originality. Scope: the lesson's blocks, flashcards, terms and concepts in `content/powerpoint_fundamentals.yaml`. The questions were reviewed separately (`content/held_out/reviews/powerpoint_fundamentals/`).
+
+- `review.json`: first pass, changes required. Completeness and accessibility failed: learners on a Mac or on the web had no stated way to confirm the Two Content slide, Reset was not marked as desktop only, the web's "Slide Layout" label was missing, and two statements (the current layout is highlighted in the list; small numbers 1 and 2 in the outline) were on no page it read. The highlight claim was removed. The numbers were seen by the author in Outline View and are now described for Windows only.
+- `review2.json`: second pass by a fresh reviewer, changes required. A flashcard lacked the second label, and the lesson did not say how to tell a layout's box from a drawn one. From its suggestions, the lesson now says which layout New Slide gives (slide 4 starts as Two Content and has to be changed back).
+- `review3.json`: the same reviewer after those changes. Approved. Its one optional wording note was not applied.
+
+What the reviewers could not confirm from Microsoft's pages: how a file is named in PowerPoint for the web, the exact label of the Layout button there, and Reset on a Mac. The second reviewer also listed Ctrl+Shift+Tab and Command+4 for Outline View; the first reviewer and the author read both on Microsoft's keyboard shortcuts page.
+
+What the author checked in desktop PowerPoint 16 for Windows, by automation, on the lesson's own four slides: what the outline lists and leaves out, the numbers beside the two boxes of a Two Content slide (seen in a picture of Outline View), the names of the boxes on each slide, that changing a layout keeps the text, that Reset restores a box's place and text size and keeps its words, that a title moved off the slide still counts as the title, that a duplicated slide has the same title, and the layout New Slide gives. The menus were not opened and the shortcuts were not pressed.
+
+Nobody has tried the lesson in PowerPoint for Mac, in PowerPoint for the web or with a screen reader.
