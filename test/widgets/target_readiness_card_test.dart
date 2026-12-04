@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_pwa/models/assessment_engine/calibrated_readiness.dart';
 import 'package:learning_pwa/models/readiness_coverage.dart';
 import 'package:learning_pwa/models/user_concept_state.dart';
 import 'package:learning_pwa/providers/target_readiness_provider.dart';
@@ -45,6 +46,35 @@ void main() {
     expect(find.text('4 Well Established'), findsOneWidget);
     expect(find.text('4 Well Retained'), findsOneWidget);
     expect(find.text('2 Not Assessed'), findsOneWidget);
+  });
+
+  testWidgets('a perfect first diagnostic shows Developing, not Needs Reinforcement', (tester) async {
+    // What get_target_readiness_v2 returns after 8 of 8 right on four concepts.
+    final readiness = CalibratedReadiness.fromJson({
+      'target_version_id': 'v1',
+      'readiness_score': 0.55,
+      'readiness_band': 'developing',
+      'total_core_concepts': 4,
+      'assessed_concepts_count': 4,
+      'average_retrievability': 0,
+      'retrieval_bands': {'well_retained': 3, 'developing': 1, 'needs_reinforcement': 0},
+    }).toTargetReadiness();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          targetReadinessProvider('v1').overrideWith((ref) => Future.value(readiness)),
+        ],
+        child: const MaterialApp(
+          home: Scaffold(body: TargetReadinessCard(targetVersionId: 'v1')),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Developing'), findsOneWidget);
+    expect(find.text('Needs Reinforcement'), findsNothing);
+    expect(find.text('0 Needs Reinforcement'), findsOneWidget);
+    expect(find.text('Strong Coverage'), findsNothing);
   });
 
   group('Readiness coverage gate (ingestion plan D-14)', () {
