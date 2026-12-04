@@ -1,0 +1,531 @@
+# Held-out check items for Google Sheets Fundamentals (references, totals, recalculation, version history).
+#
+# Ingestion plan v1.2 §8.6 / D-14: independent check items, none shared with
+# lesson practice. ORIGINAL items written for LearningApp; Google Docs Editors Help
+# (reference only) is cited only as an alignment reference.
+#
+# Status: AI-drafted (Claude Opus 5.5); all items approved 2026-12-04 by an
+# independent AI review (Claude Sonnet 5.5), evidence in
+# content/held_out/reviews/google_sheets_fundamentals/.
+# An item counts toward readiness only after an INDEPENDENT review approves it
+# (decision D-16): a different model, or a fresh session, working through AI
+# review checklist v1.
+#
+# Answers that are calculations carry a computed `verify` block. The others
+# carry a conceptual one (`conceptual: true` with the author's key_rationale):
+# the verifier checks structure, independence from the lesson and answer
+# spread, and the independent reviewer checks the content. Nobody ran Google
+# Sheets for these items. See docs/content_intelligence/HELD_OUT_CHECKS_DESIGN.md.
+# Each item names the one concept it tests, four items to each.
+target_slug: software-google-sheets-fundamentals
+source_release_id: google-docs-editors-help-2026-12
+manifest: content/google_sheets_fundamentals.yaml
+min_items_per_objective: 16
+author_ref: ai-drafted-by-claude
+ai_drafted: true
+objective_concepts:
+  SHEETS-1.1:
+  - document-version-history
+  - spreadsheet-cell-reference
+  - spreadsheet-formula-recalculation
+  - spreadsheet-range-summation
+items:
+- id: gs-ho-1-1-a
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-cell-reference
+  interaction_type: single_choice
+  prompt: A choir keeps its fees in a spreadsheet. Row 1 has the months, from January in B1 to December in M1, and each singer has a row of their own. Which cell holds the March fee of the singer in row 6?
+  response_spec:
+    options:
+    - C6
+    - D6
+    - F4
+    - E6
+  scoring_spec:
+    correct_index: 1
+  explanation: January is in column B, February in C and March in D, so March and row 6 meet in D6. C6 is February, and F4 is the sixth column and the fourth row.
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Google Docs Editors Help: Add formulas and functions to a spreadsheet (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: B = January, C = February, D = March; column D and row 6 give D6.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-b
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-cell-reference
+  interaction_type: single_choice
+  prompt: The mistake is in C7, but you correct the cell in the third row and the seventh column instead. Which cell have you changed?
+  response_spec:
+    options:
+    - C3
+    - G3
+    - C7
+    - G7
+  scoring_spec:
+    correct_index: 1
+  explanation: 'The seventh column is G and the row is 3, so you changed G3. C7 is the other way round: the third column and the seventh row.'
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Google Docs Editors Help: Add formulas and functions to a spreadsheet (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: 'Seventh column = G, third row = 3: G3. C7 has the two numbers exchanged.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; one Google help page read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-c
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-cell-reference
+  interaction_type: single_choice
+  prompt: A table starts in A1 and fills eleven columns and twenty rows, with no gaps. What is the address of its last cell, at the bottom right?
+  response_spec:
+    options:
+    - T11
+    - J20
+    - K19
+    - K20
+  scoring_spec:
+    correct_index: 3
+  explanation: The eleventh letter is K and the last row is 20, so the last cell is K20. J is the tenth column, and T11 is the twentieth column and the eleventh row.
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Google Docs Editors Help: Add formulas and functions to a spreadsheet (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: 'A to K are eleven columns and 1 to 20 are twenty rows: K20.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; one Google help page read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-d
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-cell-reference
+  interaction_type: single_choice
+  prompt: Which two cells are in the same column?
+  response_spec:
+    options:
+    - B3 and C3
+    - A1 and B2
+    - C2 and C9
+    - D4 and E5
+  scoring_spec:
+    correct_index: 2
+  explanation: The letter gives the column, so C2 and C9 are both in column C. B3 and C3 share a row, and the other pairs share neither.
+  difficulty: beginner
+  cognitive_level: comprehension
+  citation: 'Google Docs Editors Help: Add formulas and functions to a spreadsheet (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Only C2 and C9 have the same column letter.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-e
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-range-summation
+  interaction_type: single_choice
+  prompt: F2, F3, F4, F5 and F6 hold 3, 8, 5, 4 and 10. What does =SUM(F2:F6)-F4 show?
+  response_spec:
+    options:
+    - '30'
+    - '8'
+    - '25'
+    - '35'
+  scoring_spec:
+    correct_index: 2
+  explanation: The sum of all five cells is 30. Taking away F4, which is 5, leaves 25. 30 forgets to take F4 away, 35 adds it a second time, and 8 uses only the two ends of the range.
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Google Docs Editors Help: SUM (alignment only; original item)'
+  verify:
+    expression: 3 + 8 + 5 + 4 + 10 - 5
+    options:
+    - '30'
+    - '8'
+    - '25'
+    - '35'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-f
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-range-summation
+  interaction_type: single_choice
+  prompt: A museum writes its daily visitors in column E, from Monday in E2 to Sunday in E8. Which formula gives the visitors of Saturday and Sunday together?
+  response_spec:
+    options:
+    - =SUM(E2:E8)
+    - =SUM(E7:E8)
+    - =SUM(E6:E7)
+    - =SUM(E8)
+  scoring_spec:
+    correct_index: 1
+  explanation: Monday is in E2, so Saturday is in E7 and Sunday in E8. E6:E7 is Friday and Saturday, E2:E8 is the whole week, and E8 is Sunday alone.
+  difficulty: beginner
+  cognitive_level: application
+  citation: 'Google Docs Editors Help: SUM (alignment only; original item)'
+  verify:
+    spreadsheet:
+      cells:
+        E2: 10
+        E3: 12
+        E4: 9
+        E5: 14
+        E6: 20
+        E7: 35
+        E8: 31
+      target: 66
+      formulas:
+      - =SUM(E2:E8)
+      - =SUM(E7:E8)
+      - =SUM(E6:E7)
+      - =SUM(E8)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-g
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-range-summation
+  interaction_type: single_choice
+  prompt: The amounts are in G2 to G9. In G10, someone writes =SUM(G2:G10). What is wrong with the formula?
+  response_spec:
+    options:
+    - Its range includes the cell it's written in
+    - Its range leaves out the last amount, in G9
+    - Its range starts one row too early
+    - Its range adds only G2 and G10
+  scoring_spec:
+    correct_index: 0
+  explanation: 'The total is in G10, so a range that ends at G10 asks the cell to add itself. The range should stop at the last amount: =SUM(G2:G9). G2 is the right start, and the colon takes in every cell in between, G9 too.'
+  difficulty: advanced
+  cognitive_level: analysis
+  citation: 'Google Docs Editors Help: Add formulas and functions to a spreadsheet (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: G10 lies inside G2:G10, so the formula refers to itself; G9 is included, G2 is the first amount and a colon takes in every cell between.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; one Google help page read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-h
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-range-summation
+  interaction_type: single_choice
+  prompt: Two teams' hours are in B2 to B5 and in D2 to D5. Column C, between them, holds hourly rates. Which formula gives the hours of both teams together?
+  response_spec:
+    options:
+    - =SUM(B2:D5)
+    - =SUM(B2,D5)
+    - =SUM(B2:B5)
+    - =SUM(B2:B5,D2:D5)
+  scoring_spec:
+    correct_index: 3
+  explanation: Each team needs its own range, with a comma between the two. =SUM(B2:D5) also adds the rates in column C, =SUM(B2,D5) adds only two cells, and =SUM(B2:B5) is one team.
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Google Docs Editors Help: SUM (alignment only; original item)'
+  verify:
+    spreadsheet:
+      cells:
+        B2: 4
+        B3: 6
+        B4: 5
+        B5: 3
+        C2: 10
+        C3: 10
+        C4: 12
+        C5: 12
+        D2: 7
+        D3: 2
+        D4: 8
+        D5: 4
+      target: 39
+      formulas:
+      - =SUM(B2:D5)
+      - =SUM(B2,D5)
+      - =SUM(B2:B5)
+      - =SUM(B2:B5,D2:D5)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-i
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
+  interaction_type: single_choice
+  prompt: J1 holds =H1+H2 and J2 holds =H2+H3. H1, H2 and H3 hold different numbers. You type a larger number in H2. Which results change?
+  response_spec:
+    options:
+    - J1 only
+    - J2 only
+    - J1 and J2
+    - No result at all
+  scoring_spec:
+    correct_index: 2
+  explanation: H2 is in both formulas, so both are worked out again. Changing H1 would affect only J1, and changing H3 only J2.
+  difficulty: intermediate
+  cognitive_level: analysis
+  citation: 'Google Docs Editors Help: Add formulas and functions to a spreadsheet (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: H2 is an input of both formulas, so both results rise.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-j
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
+  interaction_type: single_choice
+  prompt: Two clubs have the same list of amounts, and both sheets show a total of 82. In the first sheet the total is a formula that adds the amounts. In the second it was typed. Both clubs now raise one amount by 6. What do the totals show?
+  response_spec:
+    options:
+    - 88 in both sheets
+    - 88 in the first sheet and 82 in the second
+    - 82 in the first sheet and 88 in the second
+    - 82 in both sheets
+  scoring_spec:
+    correct_index: 1
+  explanation: 'The formula is worked out again: 82 + 6 = 88. The typed number has no link to the amounts, so it stays 82.'
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Google Docs Editors Help: Add formulas and functions to a spreadsheet (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Formula total 82 + 6 = 88; a typed 82 does not change.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-k
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
+  interaction_type: single_choice
+  prompt: You correct one of the amounts that a formula adds and press Enter. What else do you have to do to get the right total?
+  response_spec:
+    options:
+    - Type the formula again
+    - Click the cell that holds the total
+    - Close the spreadsheet and open it again
+    - Nothing
+  scoring_spec:
+    correct_index: 3
+  explanation: A formula is worked out again whenever a cell it uses changes, so the total is right as soon as the corrected amount is entered.
+  difficulty: beginner
+  cognitive_level: comprehension
+  citation: 'Google Docs Editors Help: Add formulas and functions to a spreadsheet (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Recalculation is automatic when an input changes; none of the other steps is needed.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; one Google help page read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-l
+  objective: SHEETS-1.1
+  concepts:
+  - spreadsheet-formula-recalculation
+  interaction_type: single_choice
+  prompt: A cell holds the typed number 250, the total of ten amounts. What would make the cell follow the amounts from now on?
+  response_spec:
+    options:
+    - A formula there that adds the ten amounts
+    - 'An equals sign in front of the number: =250'
+    - The same number in a larger, bold type
+    - The word Total in the cell next to it
+  scoring_spec:
+    correct_index: 0
+  explanation: The cell has to refer to the amounts. =250 does begin with an equals sign, but it refers to no cell, so it always shows 250. Bold type and a label change only how the sheet looks or reads.
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Google Docs Editors Help: Add formulas and functions to a spreadsheet (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Only references to the amounts make the result depend on them; =250 is a constant.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-m
+  objective: SHEETS-1.1
+  concepts:
+  - document-version-history
+  interaction_type: single_choice
+  prompt: Last week someone deleted a price table from a shared spreadsheet. Since then, other people have added fifty rows that have to stay. What is the best way to get the table back?
+  response_spec:
+    options:
+    - Restore last week's version and leave it at that
+    - Undo your own changes one by one until the table is back again
+    - Make a copy of last week's version and take the table from it
+    - Give the spreadsheet the name it had last week
+  scoring_spec:
+    correct_index: 2
+  explanation: A copy of the old version is a separate file, so the fifty new rows stay where they are. Restoring would take the whole spreadsheet back to last week, without those rows. Undoing your own changes or changing the file's name does not bring the table back.
+  difficulty: advanced
+  cognitive_level: analysis
+  citation: 'Google Docs Editors Help: Find what''s changed in a file (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Restoring replaces the whole current state, losing the fifty rows; a copy of the earlier version leaves the current file alone.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; one Google help page read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-n
+  objective: SHEETS-1.1
+  concepts:
+  - document-version-history
+  interaction_type: single_choice
+  prompt: When would it make most sense to name the current version of a budget spreadsheet?
+  response_spec:
+    options:
+    - When the figures have been approved and changes are about to start
+    - When you want to read the figures and change nothing
+    - When one colleague should not be able to open the spreadsheet
+    - When the spreadsheet is going to be used for another project
+  scoring_spec:
+    correct_index: 0
+  explanation: A name marks a state that you may want to come back to, such as the approved figures. If nothing is going to change, there is nothing to come back from. A name does not decide who can open the file, and a new project needs a file of its own.
+  difficulty: beginner
+  cognitive_level: application
+  citation: 'Google Docs Editors Help: Find what''s changed in a file (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Naming marks a state worth returning to; reading changes nothing, and a name does not restrict access or create a file.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; one Google help page read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-o
+  objective: SHEETS-1.1
+  concepts:
+  - document-version-history
+  interaction_type: single_choice
+  prompt: Which of these jobs calls for the version history, because undo can't do it?
+  response_spec:
+    options:
+    - Taking back a word you typed a moment ago
+    - Correcting a spelling mistake in a heading
+    - Bringing back a formula you deleted just now
+    - Bringing back figures a colleague replaced last month
+  scoring_spec:
+    correct_index: 3
+  explanation: Undo takes back what you have just done yourself. Figures that someone else replaced a month ago are in an earlier version of the file. A spelling mistake only needs typing over.
+  difficulty: intermediate
+  cognitive_level: application
+  citation: 'Google Docs Editors Help: Find what''s changed in a file (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: Undo covers one's own recent actions; another person's change of last month can only be recovered from an earlier version.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; one Google help page read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-ho-1-1-p
+  objective: SHEETS-1.1
+  concepts:
+  - document-version-history
+  interaction_type: single_choice
+  prompt: At 9:00 a spreadsheet's version was named "Start". At 10:00 someone entered wrong prices, and at 11:00 someone corrected a name in another column. At noon you restore "Start". What do you get?
+  response_spec:
+    options:
+    - The old prices, with the corrected name
+    - The old prices, with the name as it was before
+    - The wrong prices, with the corrected name
+    - The wrong prices, with the name as it was before
+  scoring_spec:
+    correct_index: 1
+  explanation: Restoring takes the whole spreadsheet back to 9:00, not just the part that went wrong. The wrong prices are gone, and so is the correction to the name, which has to be made again.
+  difficulty: intermediate
+  cognitive_level: analysis
+  citation: 'Google Docs Editors Help: Find what''s changed in a file (alignment only; original item)'
+  verify:
+    conceptual: true
+    key_rationale: The 9:00 state precedes both edits, so both are undone in the restored file.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved

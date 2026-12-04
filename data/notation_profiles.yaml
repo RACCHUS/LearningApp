@@ -18,6 +18,7 @@ manifests:
   excel_fundamentals.yaml: {<<: *en_us, math_markup: plain, excel_function_case: upper}
   word_fundamentals.yaml: {<<: *en_us, math_markup: plain}
   powerpoint_fundamentals.yaml: {<<: *en_us, math_markup: plain}
+  google_sheets_fundamentals.yaml: {<<: *en_us, math_markup: plain, excel_function_case: upper}
   security_plus_sy0_701.yaml: {<<: *en_us, math_markup: latex}
   bs_computer_science.yaml: {<<: *en_us, math_markup: plain}
   software_engineer_career.yaml: {<<: *en_us, math_markup: plain}

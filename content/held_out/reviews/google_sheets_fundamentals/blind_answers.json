@@ -1,0 +1,198 @@
+[
+ {
+  "id": "gs-pr-1-1-j",
+  "answer": 0,
+  "concept": "document-version-history",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "gs-pr-1-1-f",
+  "answer": 0,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.9,
+  "doubt": "tests that = is needed; no concept fits exactly"
+ },
+ {
+  "id": "gs-ho-1-1-k",
+  "answer": 3,
+  "concept": "spreadsheet-formula-recalculation",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "gs-pr-1-1-i",
+  "answer": 3,
+  "concept": "document-version-history",
+  "confidence": 0.9,
+  "doubt": ""
+ },
+ {
+  "id": "gs-pr-1-1-h",
+  "answer": 1,
+  "concept": "spreadsheet-formula-recalculation",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "gs-ho-1-1-o",
+  "answer": 3,
+  "concept": "document-version-history",
+  "confidence": 0.8,
+  "doubt": "viewers cannot see version history - from my knowledge"
+ },
+ {
+  "id": "gs-ho-1-1-c",
+  "answer": 3,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.95,
+  "doubt": "tests range notation, not summing"
+ },
+ {
+  "id": "gs-ho-1-1-h",
+  "answer": 3,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "gs-ho-1-1-p",
+  "answer": 1,
+  "concept": "document-version-history",
+  "confidence": 0.85,
+  "doubt": "assumes restore returns whole file to that state"
+ },
+ {
+  "id": "gs-ho-1-1-m",
+  "answer": 2,
+  "concept": "document-version-history",
+  "confidence": 0.8,
+  "doubt": "restore would lose the 50 rows; copy-of-version is the safe route"
+ },
+ {
+  "id": "gs-ho-1-1-b",
+  "answer": 0,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.95,
+  "doubt": "could be cell-reference"
+ },
+ {
+  "id": "gs-ho-1-1-n",
+  "answer": 0,
+  "concept": "document-version-history",
+  "confidence": 0.8,
+  "doubt": ""
+ },
+ {
+  "id": "gs-ho-1-1-d",
+  "answer": 2,
+  "concept": "spreadsheet-cell-reference",
+  "confidence": 0.97,
+  "doubt": ""
+ },
+ {
+  "id": "gs-ho-1-1-j",
+  "answer": 1,
+  "concept": "spreadsheet-formula-recalculation",
+  "confidence": 0.97,
+  "doubt": ""
+ },
+ {
+  "id": "gs-pr-1-1-a",
+  "answer": 1,
+  "concept": "spreadsheet-cell-reference",
+  "confidence": 0.97,
+  "doubt": ""
+ },
+ {
+  "id": "gs-pr-1-1-g",
+  "answer": 2,
+  "concept": "spreadsheet-formula-recalculation",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "gs-ho-1-1-e",
+  "answer": 2,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.97,
+  "doubt": ""
+ },
+ {
+  "id": "gs-ho-1-1-l",
+  "answer": 0,
+  "concept": "spreadsheet-formula-recalculation",
+  "confidence": 0.9,
+  "doubt": ""
+ },
+ {
+  "id": "gs-ho-1-1-g",
+  "answer": 0,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.85,
+  "doubt": "circular reference; could be recalculation"
+ },
+ {
+  "id": "gs-pr-1-1-l",
+  "answer": 1,
+  "concept": "document-version-history",
+  "confidence": 0.7,
+  "doubt": "Last edit link is text, not an icon; also File > Version history; wording 'icon' is doubtful"
+ },
+ {
+  "id": "gs-pr-1-1-d",
+  "answer": 1,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.97,
+  "doubt": ""
+ },
+ {
+  "id": "gs-ho-1-1-f",
+  "answer": 1,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.97,
+  "doubt": ""
+ },
+ {
+  "id": "gs-pr-1-1-c",
+  "answer": 0,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "gs-pr-1-1-b",
+  "answer": 2,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.9,
+  "doubt": "could be cell-reference"
+ },
+ {
+  "id": "gs-ho-1-1-i",
+  "answer": 2,
+  "concept": "spreadsheet-formula-recalculation",
+  "confidence": 0.97,
+  "doubt": ""
+ },
+ {
+  "id": "gs-ho-1-1-a",
+  "answer": 1,
+  "concept": "spreadsheet-cell-reference",
+  "confidence": 0.95,
+  "doubt": ""
+ },
+ {
+  "id": "gs-pr-1-1-e",
+  "answer": 3,
+  "concept": "spreadsheet-range-summation",
+  "confidence": 0.85,
+  "doubt": "could be recalculation or cell-reference"
+ },
+ {
+  "id": "gs-pr-1-1-k",
+  "answer": 2,
+  "concept": "document-version-history",
+  "confidence": 0.9,
+  "doubt": ""
+ }
+]

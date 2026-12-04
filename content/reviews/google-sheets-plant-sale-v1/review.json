@@ -1,0 +1,79 @@
+{
+  "item": "google-sheets-plant-sale-v1",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewed_on": "2026-12-04",
+  "sources_fetched": [
+    "https://support.google.com/docs/answer/190843",
+    "https://support.google.com/docs/answer/46977",
+    "https://support.google.com/docs/answer/3093669",
+    "https://support.google.com/docs/answer/66032",
+    "https://support.google.com/docs/answer/49114",
+    "https://support.google.com/docs/answer/1218656",
+    "https://support.google.com/docs/answer/181110",
+    "https://support.google.com/docs/answer/1632199",
+    "https://support.google.com/docs/answer/6000292"
+  ],
+  "checks": {
+    "sheets_facts": "pass",
+    "consistency": "pass",
+    "clarity": "fail",
+    "honesty": "pass",
+    "completeness": "pass",
+    "accessibility": "fail",
+    "originality": "pass"
+  },
+  "unconfirmed_facts": [
+    "Naming the newest/current version and then editing leaves a separate named version to restore. 190843 says only 'choose a previous version, More > Name this version' and that named versions are not merged. I believe it is true (the named snapshot stays fixed while new edits create newer versions) but it was not tested, and no fetched page says the top 'current' entry can be named.",
+    "Pressing Enter on a selected cell shows the formula for editing, and Esc leaves it unchanged. 1632199 confirms 'To edit a cell, press Enter' (screen reader page); 46977 does not mention Enter. I know this to be true in Sheets (Enter/F2 enter edit mode, Esc cancels). Hazard not in lesson: while a cell is in edit mode, clicking another cell inserts a reference into the formula.",
+    "'Go back to the spreadsheet' from the version panel: no page describes how (back arrow at top left or X on the panel). I believe both exist but did not confirm.",
+    "The version history panel and the 'More' menu are usable with a screen reader or keyboard alone: not covered by any fetched page (1632199 does not mention version history). Unknown.",
+    "Keyboard route to rename the spreadsheet and the sheet tab: not covered (49114 and 1218656 describe click and double-click only). Unknown.",
+    "Make a copy opens a dialog asking for name, location and 'Share it with the same people' then OK (190843 confirms the dialog); the lesson omits it. How a learner deletes the copy is not described anywhere.",
+    "SUM leaves out a cell that holds words: 3093669 does not say how text is handled. I know it is true (SUM ignores text).",
+    "The worked numbers (60, 145, 150, 151) and the 'twelve cells' in B2:C7 are arithmetic, not from Google. Checked: 12+15+9+8+10+6=60, 24+30+18+40+15+18=145, 145+5=150, 145+6=151. All correct.",
+    "'If it's a work or school account, the organization may be able to see it': general knowledge, not on a fetched page; I believe it is true.",
+    "Typing in a table: Sheets column autocomplete could interfere. None of these six plant names starts like another in column A, so it does no harm here. Not source-confirmed."
+  ],
+  "required_changes": [
+    {
+      "id": "R1",
+      "check": "clarity",
+      "problem": "Block 3 step 3 says only 'Go back to the spreadsheet.' In Sheets the version history is a view that replaces the editing grid, and a beginner is left to guess how to leave it. The next step (click C8 and type) fails if they are still looking at a version.",
+      "replacement": "Step 3: \"Leave the version history: click the back arrow at the top left, or the X at the top of the panel. You should see the spreadsheet with its cells ready to edit again.\" (Verify the exact control in the live app before publishing; if it differs, name the real one.)"
+    },
+    {
+      "id": "R2",
+      "check": "clarity",
+      "problem": "Beginners are told to type the table 'starting in cell A1' but not how to move between cells. With a mouse they may click for every cell; with a keyboard they may guess. Pressing Enter or clicking away is also how they might leave a cell with a formula half-typed.",
+      "replacement": "Add after the table: \"Click A1 and type Plant. Press Tab to move one cell right, and Enter at the end of a row to go to the start of the next row.\""
+    },
+    {
+      "id": "R3",
+      "check": "clarity",
+      "problem": "The 'formulas' check, and the Enter-to-read-the-formula step in block 2, do not warn that a cell in edit mode turns a click on another cell into a reference. A learner who presses Enter on B8, then clicks C8, changes B8's formula.",
+      "replacement": "After each 'press Enter ... Esc' instruction add: \"Press Esc before you click another cell, or the click is added to the formula.\" In the 'formulas' how_to_check: \"Click B8 and press Enter: you see the formula, not 60. Press Esc. Then click C8 and press Enter: you see the formula, not 145. Press Esc.\""
+    },
+    {
+      "id": "R4",
+      "check": "accessibility",
+      "problem": "The accessibility callout covers screen reader support and the shortcut list, and the checks give non-visual routes for the highlight and the Sum box. But the two actions that matter most (the version history panel with Name this version, Restore and Make a copy, and renaming the spreadsheet and sheet tab) have no stated keyboard or screen reader route, and the lesson does not say so. No fetched page confirms they work without a mouse.",
+      "replacement": "Add to the callout: \"The version history is the hardest part to use without a mouse. Google's help pages do not describe a keyboard or screen reader route for the version list, its More menu, or for renaming the spreadsheet and the sheet tab, and this lesson has not tested one. If you cannot do these steps, you can still do the formula steps and the checks 'layout' to 'follows-data'; skip 'named-version', 'restored' and 'copy', and say which you skipped.\" (If a route is confirmed in the live app, e.g. File menu with Alt+F > Version history, give it instead.)"
+    },
+    {
+      "id": "R5",
+      "check": "accessibility",
+      "problem": "The self-check rubric has no stated way to finish without the version panel, so a keyboard-only or screen reader user cannot complete the criteria 'named-version', 'restored' and 'copy' or be told that skipping them is acceptable.",
+      "replacement": "Add to the task deliverable or the body: \"If you cannot reach the version history with your tools, mark 'named-version', 'restored' and 'copy' as not done; the task is then partly done, not failed.\""
+    }
+  ],
+  "optional_suggestions": [
+    "Block 3 step 2 says 'Next to the newest version'. The newest entry in the panel is labelled Current version; say so: 'Next to the top entry, Current version, choose More...'. Also consider offering File > Version history > Name current version as the route (known to exist, not on a fetched page).",
+    "'More' is an icon (three dots) with a tooltip. Say 'the More (three dots) menu'.",
+    "Make a copy: mention that Sheets asks for a name and a location and offers 'Share it with the same people'; leave that box unticked and click OK. Say how to delete the copy (it is in Google Drive; right-click it there and choose Remove, or Move to trash).",
+    "Add a short note that restoring in Sheets clears the cell-by-cell edit history for earlier changes (190843), which supports the 'make a copy to keep newer work' advice.",
+    "Add one sentence that the lesson is not made by or connected with Google.",
+    "The task takes several steps in a row after naming; consider telling the learner not to edit anything between 'Change C5 back to 40' and naming the version, so the named state is the checked one.",
+    "The 'numbers' check works only if the learner's cells are right-aligned numbers; mention that numbers left-aligned in a cell usually mean typed text."
+  ],
+  "verdict": "changes_required"
+}

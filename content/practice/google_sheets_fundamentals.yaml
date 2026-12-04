@@ -1,0 +1,374 @@
+# Original practice questions for Google Sheets Fundamentals.
+#
+# Ingestion plan v1.2 §8.6 / D-14: at least 10 practice questions per
+# objective. These are ORIGINAL items written for LearningApp (not copied from
+# the source); the cited pages are alignment references only. They are lesson
+# practice: never reuse one as a held-out check (content/held_out/).
+#
+# Status: AI-drafted (Claude Opus 5.5); all items approved 2026-12-04 by an
+# independent AI review (Claude Sonnet 5.5), evidence in
+# content/held_out/reviews/google_sheets_fundamentals/.
+# Approved items are copied into the hand-authored manifest's questions (the
+# verifier checks they match). Only items whose `review` is approved by an
+# INDEPENDENT reviewer (D-16) are used.
+#
+# Answers that are calculations carry a computed `verify` block. The others
+# carry a conceptual one (`conceptual: true` with the author's key_rationale):
+# the verifier checks structure and the independent reviewer checks the
+# content. Nobody ran Google Sheets for these items.
+target_slug: software-google-sheets-fundamentals
+manifest: content/google_sheets_fundamentals.yaml
+min_practice_per_objective: 12
+author_ref: ai-drafted-by-claude
+ai_drafted: true
+items:
+- id: gs-pr-1-1-a
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)
+  interaction_type: single_choice
+  prompt: In the Plant Sale sheet, the takings for lavender are in the third column and the fifth row. What is the address of that cell?
+  response_spec:
+    options:
+    - E3
+    - C5
+    - 5C
+    - C3
+  scoring_spec:
+    correct_index: 1
+  explanation: 'The third column is C and the row is 5, so the address is C5: the letter comes first. E3 swaps the two, and is the fifth column and the third row.'
+  difficulty: beginner
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Third column = C, fifth row = 5; the address is the column letter followed by the row number.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-b
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)
+  interaction_type: single_choice
+  prompt: How many cells are in the range B2:C7, which holds the pots and the takings of all six plants?
+  response_spec:
+    options:
+    - '2'
+    - '6'
+    - '12'
+    - '14'
+  scoring_spec:
+    correct_index: 2
+  explanation: 'The range covers two columns, B and C, and six rows, 2 to 7: 2 × 6 = 12. Rows 2 to 7 are six rows because both 2 and 7 count.'
+  difficulty: beginner
+  cognitive_level: application
+  verify:
+    expression: 2*(7 - 2 + 1)
+    options:
+    - '2'
+    - '6'
+    - '12'
+    - '14'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 2); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; one Google help page read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-c
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - SUM (reference only; original item)
+  interaction_type: single_choice
+  prompt: In the Plant Sale sheet, tomato, basil, mint and chilli are in rows 2, 3, 4 and 7. Which formula adds the takings in column C for just those four plants?
+  response_spec:
+    options:
+    - =SUM(C2:C4,C7)
+    - =SUM(C2:C7)
+    - =SUM(C2,C4,C7)
+    - =SUM(C2:C4)
+  scoring_spec:
+    correct_index: 0
+  explanation: 'C2:C4 covers rows 2, 3 and 4, and the comma adds one more cell, C7: 24 + 30 + 18 + 18 = 90. =SUM(C2:C7) adds all six plants, =SUM(C2,C4,C7) leaves out basil and =SUM(C2:C4) leaves out chilli.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    spreadsheet:
+      cells:
+        B2: 12
+        B3: 15
+        B4: 9
+        B5: 8
+        B6: 10
+        B7: 6
+        C2: 24
+        C3: 30
+        C4: 18
+        C5: 40
+        C6: 15
+        C7: 18
+      target: 90
+      formulas:
+      - =SUM(C2:C4,C7)
+      - =SUM(C2:C7)
+      - =SUM(C2,C4,C7)
+      - =SUM(C2:C4)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-d
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - SUM (reference only; original item)
+  interaction_type: single_choice
+  prompt: The takings in C2 to C7 should be 24, 30, 18, 40, 15 and 18, but someone typed the words "about 40" in C5. What does =SUM(C2:C7) show?
+  response_spec:
+    options:
+    - '145'
+    - '105'
+    - '40'
+    - '185'
+  scoring_spec:
+    correct_index: 1
+  explanation: 'Words are not a number, so SUM leaves that cell out: 24 + 30 + 18 + 15 + 18 = 105. Type 40 on its own in C5 and the total is 145.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    expression: 24 + 30 + 18 + 15 + 18
+    options:
+    - '145'
+    - '105'
+    - '40'
+    - '185'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-e
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)
+  interaction_type: single_choice
+  prompt: You click B8, which holds =SUM(B2:B7), and the cells B2 to B7 are highlighted in a colour. What does the highlight tell you?
+  response_spec:
+    options:
+    - Those cells contain mistakes
+    - Those cells were changed most recently
+    - Those cells can no longer be edited
+    - Those cells are the ones the formula uses
+  scoring_spec:
+    correct_index: 3
+  explanation: Google Sheets highlights the cells that a formula uses, so you can see at once whether the range starts and ends in the right place. The highlight says nothing about mistakes, recent changes or permission to edit.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: Google's help says the cells a formula uses are highlighted, also when a cell with a finished formula is clicked.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-f
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)
+  interaction_type: single_choice
+  prompt: Someone types SUM(C2:C7) in C8, without an equals sign in front. What does C8 show?
+  response_spec:
+    options:
+    - The words SUM(C2:C7)
+    - The total of the six amounts
+    - The number 0
+    - The first amount, from C2
+  scoring_spec:
+    correct_index: 0
+  explanation: A formula has to begin with =. Without it, Google Sheets treats what you typed as ordinary text and shows it as it is.
+  difficulty: beginner
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Google's steps start a formula with =; an entry without it is text.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-g
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)
+  interaction_type: single_choice
+  prompt: In the Plant Sale sheet, B8 adds the pots in B2 to B7 and C8 adds the takings in C2 to C7. You change one of the takings, C5, from 40 to 45. What happens to the two totals?
+  response_spec:
+    options:
+    - Both totals go up by 5
+    - Both totals stay as they were
+    - C8 goes up by 5 and B8 stays the same
+    - B8 goes up by 5 and C8 stays the same
+  scoring_spec:
+    correct_index: 2
+  explanation: C5 is one of the cells that C8 adds, so C8 goes from 145 to 150. B8 uses only cells in column B, and none of those changed.
+  difficulty: beginner
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: C5 is in C8's range and not in B8's, so only C8 is worked out to a new value (145 to 150).
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-h
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)
+  interaction_type: single_choice
+  prompt: C8 holds =SUM(C2:C7) and shows 145. Someone types the number 145 over the formula. When does the sheet first show a wrong total?
+  response_spec:
+    options:
+    - As soon as they press Enter
+    - When one of the six amounts is changed
+    - When another cell is clicked
+    - When the sheet is renamed
+  scoring_spec:
+    correct_index: 1
+  explanation: At first the typed 145 is correct, so nothing looks wrong. It is no longer connected to the amounts, so it stays 145 when one of them changes, and then it is wrong.
+  difficulty: intermediate
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: A typed number equals the true total until an input changes; clicking, pressing Enter and renaming do not change the inputs.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-i
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - Find what's changed in a file (reference only; original item)
+  interaction_type: single_choice
+  prompt: In version history you give a version the name "Checked totals". What does that do?
+  response_spec:
+    options:
+    - It stops other people from changing the totals
+    - It makes a second file called Checked totals
+    - It changes the name at the top of the spreadsheet
+    - It labels that version so you can find it again
+  scoring_spec:
+    correct_index: 3
+  explanation: A name is a label in the list of versions. The spreadsheet keeps its own name, nobody is locked out, and no second file is made.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: 'Google''s help: versions can be named to keep track of them; naming does not lock, copy or rename the file.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-j
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - Find what's changed in a file (reference only; original item)
+  interaction_type: single_choice
+  prompt: In version history you click an earlier version, and it appears on the screen. What has happened to your spreadsheet?
+  response_spec:
+    options:
+    - 'Nothing yet: you are only looking at the version'
+    - It has gone back to the earlier version
+    - The later versions have been deleted
+    - A copy of the earlier version has been made
+  scoring_spec:
+    correct_index: 0
+  explanation: Clicking a version only shows it to you. The spreadsheet goes back to it when you click Restore this version and then Restore.
+  difficulty: intermediate
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: Google's steps separate choosing a version from restoring it; a copy needs its own command.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-k
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - Create, name and save a file (reference only; original item)
+  interaction_type: single_choice
+  prompt: Google Sheets saves your changes by itself while you are online. What does that mean for a mistake you make?
+  response_spec:
+    options:
+    - It isn't saved until you close the spreadsheet
+    - It's corrected the next time you open the spreadsheet
+    - It's saved too, so you need undo or an earlier version
+    - It can't be put right once it has been saved
+  scoring_spec:
+    correct_index: 2
+  explanation: Every change is saved, whether it was a good idea or not. Undo takes back something you have just done, and version history takes you back to an earlier state of the spreadsheet.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: 'Google''s help: changes save automatically when online; undo and restoring an earlier version are the ways back.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved
+- id: gs-pr-1-1-l
+  objective: SHEETS-1.1
+  citation: Google Docs Editors Help - Find what's changed in a file (reference only; original item)
+  interaction_type: single_choice
+  prompt: You are using Google Sheets on a computer. How do you open the version history?
+  response_spec:
+    options:
+    - Double-click the sheet's tab at the bottom
+    - Click the Last edit icon at the top right
+    - Click Sum at the bottom right
+    - Click the spreadsheet's name at the top
+  scoring_spec:
+    correct_index: 1
+  explanation: The Last edit icon at the top right opens the list of versions. Double-clicking a tab or clicking the name lets you change a name, and Sum at the bottom right shows quick calculations.
+  difficulty: beginner
+  cognitive_level: recall
+  verify:
+    conceptual: true
+    key_rationale: 'Google''s help: at the top right, click the Last edit (version history) icon.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (pass 1); separate model from the author; answered blind, from a copy with no keys, before reading the keyed copy; checked key, distractors, concept, fairness and independence from the lesson, other items and the Excel course; three Google help pages read, other facts from the reviewer''s knowledge; Google Sheets not run. Rights: original item, Google help as reference only. Evidence: content/held_out/reviews/google_sheets_fundamentals/'
+    reviewed_on: '2026-12-04'
+    review_status: approved
+    rights_review_status: approved

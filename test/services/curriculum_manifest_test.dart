@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
@@ -311,6 +312,7 @@ void main() {
         'content/excel_fundamentals.yaml': 'course',
         'content/word_fundamentals.yaml': 'course',
         'content/powerpoint_fundamentals.yaml': 'course',
+        'content/google_sheets_fundamentals.yaml': 'course',
         'content/open_openstax_college_algebra_1e.yaml': 'course',
         'content/open_openstax_prealgebra_1e.yaml': 'course',
         'content/adult_literacy_foundations.yaml': 'course',
@@ -334,6 +336,57 @@ void main() {
         final type = (loadManifest(file)['target'] as Map)['target_type'];
         expect(manifestTargetTypes, contains(type), reason: file);
         if (expected.containsKey(file)) expect(type, expected[file], reason: file);
+      }
+    });
+  });
+
+  group('Concepts shared by two courses (software learning plan, Phase 3)', () {
+    Map<String, Map<String, dynamic>> conceptsOf(String path) => {
+          for (final domain in loadManifest(path)['domains'] as List)
+            for (final objective in (domain as Map)['objectives'] as List)
+              for (final concept in ((objective as Map)['concepts'] as List? ?? const []))
+                (concept as Map)['slug'] as String: concept.cast<String, dynamic>(),
+        };
+
+    test('Google Sheets reuses the Excel spreadsheet concepts and adds one of its own', () {
+      final excel = conceptsOf('content/excel_fundamentals.yaml');
+      final sheets = conceptsOf('content/google_sheets_fundamentals.yaml');
+      expect(sheets.keys.toSet().intersection(excel.keys.toSet()), excel.keys.toSet());
+      expect(sheets.keys.toSet().difference(excel.keys.toSet()), {'document-version-history'});
+    });
+
+    test('the Google Sheets lesson is not offered help written for Excel', () {
+      final bridges = Directory('content/bridges')
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.bridge.json'))
+          .map((f) => jsonDecode(f.readAsStringSync()) as Map<String, dynamic>)
+          .where((b) => (b['title'] as String).contains('Excel'))
+          .expand((b) => (b['applies_to_tags'] as List).cast<String>())
+          .toSet();
+      expect(bridges, isNotEmpty);
+      final domain = (loadManifest('content/google_sheets_fundamentals.yaml')['domains'] as List).first as Map;
+      final objective = (domain['objectives'] as List).first as Map;
+      final lesson = (objective['lessons'] as List).first as Map;
+      expect((lesson['tags'] as List).toSet().intersection(bridges), isEmpty);
+    });
+
+    test('a concept in two manifests is written the same way in both', () {
+      // Ingestion finds a concept by its slug and keeps the stored definition,
+      // so a different one in a second manifest would never reach learners.
+      final manifests = Directory('content')
+          .listSync()
+          .whereType<File>()
+          .map((f) => f.path.replaceAll(r'\', '/'))
+          .where((p) => p.endsWith('.yaml'));
+      final seen = <String, (String, Map<String, dynamic>)>{};
+      for (final path in manifests) {
+        conceptsOf(path).forEach((slug, concept) {
+          final first = seen.putIfAbsent(slug, () => (path, concept));
+          for (final field in ['name', 'emoji', 'short_definition', 'description', 'prerequisites']) {
+            expect(concept[field], first.$2[field], reason: '$slug: $field differs between ${first.$1} and $path');
+          }
+        });
       }
     });
   });
