@@ -4,8 +4,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/screens/governance/product_analytics_overview_screen.dart';
+import 'package:learning_pwa/services/analytics/lesson_comparisons.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_overview_service.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
+import 'package:learning_pwa/widgets/analytics/lesson_comparisons_view.dart';
 import 'package:learning_pwa/widgets/analytics/product_analytics_report_views.dart';
 
 /// Answers captured from the real functions.
@@ -25,6 +27,14 @@ final _steps =
     jsonDecode(
           File(
             'test/fixtures/analytics/mkt_104_first_steps.json',
+          ).readAsStringSync(),
+        )
+        as Map<String, dynamic>;
+
+final _comparisons =
+    jsonDecode(
+          File(
+            'test/fixtures/analytics/ana_205_comparisons.json',
           ).readAsStringSync(),
         )
         as Map<String, dynamic>;
@@ -87,10 +97,32 @@ class _Service extends ProductAnalyticsOverviewService {
       OperationsReport.fromJson(_give('operations', days));
 }
 
+class _Comparisons extends LessonComparisonService {
+  int reads = 0;
+  final stopped = <String>[];
+
+  @override
+  Future<LessonComparisons> fetch() async {
+    reads++;
+    return LessonComparisons.fromJson(_comparisons[stopped.isEmpty ? 'waiting' : 'too_few']);
+  }
+
+  @override
+  Future<void> stop(String id) async => stopped.add(id);
+}
+
 void main() {
+  late _Comparisons comparisons;
+
   Future<void> open(WidgetTester tester, _Service service, [String? tab]) async {
+    comparisons = _Comparisons();
     await tester.pumpWidget(
-      MaterialApp(home: ProductAnalyticsOverviewScreen(service: service)),
+      MaterialApp(
+        home: ProductAnalyticsOverviewScreen(
+          service: service,
+          comparisons: comparisons,
+        ),
+      ),
     );
     await tester.pumpAndSettle();
     if (tab != null) {
@@ -398,6 +430,20 @@ void main() {
     expect(valueOf('Searches'), '27 searches by 21 people');
   });
 
+  testWidgets('a stopped comparison is read again', (tester) async {
+    await open(tester, _Service(), 'Comparisons');
+    expect(comparisons.reads, 1);
+    await tester.ensureVisible(find.text('Stop'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Stop'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Stop'));
+    await tester.pumpAndSettle();
+    expect(comparisons.stopped, hasLength(1));
+    expect(comparisons.reads, 2);
+    expect(find.text('Never shown: under 20 people in a group'), findsOneWidget);
+  });
+
   testWidgets('the period applies to every report', (tester) async {
     final service = _Service();
     await open(tester, service, 'Usage & discovery');
@@ -423,6 +469,7 @@ void main() {
       'Usage & discovery': UsageReportView,
       'First steps': FirstStepsReportView,
       'Learning & content': LearningReportView,
+      'Comparisons': LessonComparisonsView,
       'Gaps': GapReportView,
       'Operations & data quality': OperationsReportView,
     };

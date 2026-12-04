@@ -9,6 +9,7 @@ void main() {
   var pageCalls = 0;
   Object? sentVersion;
   Object? answers;
+  Object? versions;
 
   ProductAnalyticsPrivacyService fake({
     bool eligible = true,
@@ -62,6 +63,7 @@ void main() {
             }
           }
           if (name == 'export_my_scored_answers') return answers;
+          if (name == 'export_my_lesson_versions') return versions;
           throw StateError('Unexpected RPC: $name');
         });
 
@@ -69,6 +71,9 @@ void main() {
     user = 'synthetic-user';
     consent = false;
     pageCalls = 0;
+    versions = [
+      {'lesson_id': 'l1', 'version': 'other'},
+    ];
     answers = [
       {'question_id': 'q1', 'score': 1, 'option_chosen': '2'},
     ];
@@ -141,6 +146,14 @@ void main() {
     expect(pageCalls, 2);
     expect(json['format'], 'learningapp-product-analytics-export');
     expect((json['first_answers'] as List).single['question_id'], 'q1');
+    expect((json['lesson_versions'] as List).single['version'], 'other');
+    expect(json['schema_version'], 3);
+  });
+
+  test('an export without the lesson versions is refused, not half given',
+      () async {
+    versions = null;
+    await expectLater(fake().exportJson(), throwsStateError);
   });
 
   test('an export without the first answers is refused, not half given',

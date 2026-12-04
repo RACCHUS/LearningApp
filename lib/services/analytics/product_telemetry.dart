@@ -107,6 +107,9 @@ class ProductTelemetry {
     _cachedAt = null;
   }
 
+  /// Whether this person is taking part in analytics now.
+  Future<bool> mayCollect() => _mayCollect();
+
   Future<bool> _mayCollect() async {
     if (!await _enabled()) return false;
     final user = _currentUserId();

@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:learning_pwa/services/analytics/lesson_comparisons.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_overview_service.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
+import 'package:learning_pwa/widgets/analytics/lesson_comparisons_view.dart';
 import 'package:learning_pwa/widgets/analytics/product_analytics_report_views.dart';
 
-/// Product analytics for administrators: six reports over one period. Every
+/// Product analytics for administrators: six reports over one period, and the lesson comparisons. Every
 /// number comes from a protected, aggregated server RPC; there is no feed of
 /// what a person did.
 class ProductAnalyticsOverviewScreen extends StatefulWidget {
   final ProductAnalyticsOverviewService? service;
+  final LessonComparisonService? comparisons;
 
-  const ProductAnalyticsOverviewScreen({super.key, this.service});
+  const ProductAnalyticsOverviewScreen({
+    super.key,
+    this.service,
+    this.comparisons,
+  });
 
   @override
   State<ProductAnalyticsOverviewScreen> createState() =>
@@ -19,6 +26,7 @@ class ProductAnalyticsOverviewScreen extends StatefulWidget {
 class _ProductAnalyticsOverviewScreenState
     extends State<ProductAnalyticsOverviewScreen> {
   late final ProductAnalyticsOverviewService _service;
+  late final LessonComparisonService _comparisons;
   bool _checkingAccess = true;
   bool _isAdmin = false;
   int _days = 7;
@@ -30,6 +38,7 @@ class _ProductAnalyticsOverviewScreenState
   void initState() {
     super.initState();
     _service = widget.service ?? ProductAnalyticsOverviewService();
+    _comparisons = widget.comparisons ?? LessonComparisonService();
     _checkAccess();
   }
 
@@ -61,7 +70,7 @@ class _ProductAnalyticsOverviewScreenState
       );
     }
     return DefaultTabController(
-      length: 6,
+      length: 7,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Product Analytics'),
@@ -79,6 +88,7 @@ class _ProductAnalyticsOverviewScreenState
               Tab(text: 'Usage & discovery'),
               Tab(text: 'First steps'),
               Tab(text: 'Learning & content'),
+              Tab(text: 'Comparisons'),
               Tab(text: 'Gaps'),
               Tab(text: 'Operations & data quality'),
             ],
@@ -98,6 +108,14 @@ class _ProductAnalyticsOverviewScreenState
             _tab(
               (days) => _service.fetchLearning(days: days),
               LearningReportView.new,
+            ),
+            _tab(
+              (_) => _comparisons.fetch(),
+              (data) => LessonComparisonsView(
+                data,
+                service: _comparisons,
+                onChanged: () => setState(() => _read++),
+              ),
             ),
             _tab((days) => _service.fetchGaps(days: days), GapReportView.new),
             _tab(

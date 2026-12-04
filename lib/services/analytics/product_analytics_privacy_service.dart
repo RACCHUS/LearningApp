@@ -230,12 +230,18 @@ class ProductAnalyticsPrivacyService {
     if (answers is! List) {
       throw StateError('Scored answers export is unavailable.');
     }
+    final versions = await _rpc('export_my_lesson_versions', null);
+    _sameUser(user);
+    if (versions is! List) {
+      throw StateError('Lesson versions export is unavailable.');
+    }
     return const JsonEncoder.withIndent('  ').convert({
       'format': 'learningapp-product-analytics-export',
-      'schema_version': 2,
+      'schema_version': 3,
       'exported_at': DateTime.now().toUtc().toIso8601String(),
       'events': events,
       'first_answers': answers,
+      'lesson_versions': versions,
     });
   }
 }
