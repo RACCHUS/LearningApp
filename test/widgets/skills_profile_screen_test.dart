@@ -1,14 +1,21 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/skill.dart';
 import 'package:learning_pwa/providers/skill_stats_provider.dart';
 import 'package:learning_pwa/screens/skills/skills_profile_screen.dart';
+import 'package:learning_pwa/services/skill_assessment_service.dart';
 
 class _FakeUserSkillStatsNotifier extends StateNotifier<AsyncValue<List<UserSkillStats>>>
     implements UserSkillStatsNotifier {
   _FakeUserSkillStatsNotifier(List<UserSkillStats> stats)
       : super(AsyncValue.data(stats));
+
+  @override
+  bool get signedIn => true;
 
   @override
   Future<void> refresh() async {}
@@ -23,7 +30,125 @@ class _FakeUserSkillStatsNotifier extends StateNotifier<AsyncValue<List<UserSkil
   List<UserSkillStats> getNeedsPractice({int limit = 5}) => [];
 }
 
+/// Answers like the real service: refuses without a user.
+class _FakeService implements SkillAssessmentService {
+  String? userId;
+  int calls = 0;
+  Completer<void>? hold;
+
+  @override
+  Future<List<UserSkillStats>> getUserSkillStats() async {
+    calls++;
+    final user = userId;
+    if (user == null) throw Exception('User must be authenticated');
+    await hold?.future;
+    final now = DateTime(2026);
+    return [
+      UserSkillStats(
+        id: 'stat-$user',
+        userId: user,
+        skillId: 'skill-$user',
+        level: 80,
+        isVerified: true,
+        createdAt: now,
+        updatedAt: now,
+        skill: Skill(
+          id: 'skill-$user',
+          name: 'Skill of $user',
+          slug: 'skill-$user',
+          createdAt: now,
+        ),
+      ),
+    ];
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+final _testUser = StateProvider<String?>((ref) => null);
+
 void main() {
+  group('SkillsProfileScreen and signing in', () {
+    late _FakeService service;
+
+    Future<ProviderContainer> pump(WidgetTester tester) async {
+      service = _FakeService();
+      final container = ProviderContainer(overrides: [
+        skillAssessmentServiceProvider.overrideWithValue(service),
+        skillStatsUserIdProvider.overrideWith((ref) => ref.watch(_testUser)),
+        skillsProvider.overrideWith((ref) async => []),
+      ]);
+      addTearDown(container.dispose);
+      final router = GoRouter(
+        initialLocation: '/skills',
+        routes: [
+          GoRoute(path: '/skills', builder: (_, __) => const SkillsProfileScreen()),
+          GoRoute(path: '/login', builder: (_, __) => const Scaffold(body: Text('LOGIN'))),
+        ],
+      );
+      await tester.pumpWidget(UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(routerConfig: router),
+      ));
+      await tester.pumpAndSettle();
+      return container;
+    }
+
+    void signIn(ProviderContainer container, String? user) {
+      service.userId = user;
+      container.read(_testUser.notifier).state = user;
+    }
+
+    testWidgets('signed out it asks to log in and shows no error', (tester) async {
+      await pump(tester);
+
+      expect(find.textContaining('Error'), findsNothing);
+      expect(find.textContaining('authenticated'), findsNothing);
+      expect(find.text('Log in to see your skills'), findsOneWidget);
+      expect(service.calls, 0);
+
+      await tester.tap(find.byKey(const Key('skills-log-in')));
+      await tester.pumpAndSettle();
+      expect(find.text('LOGIN'), findsOneWidget);
+    });
+
+    testWidgets('signing in, switching account and signing out show the right results', (tester) async {
+      final container = await pump(tester);
+
+      signIn(container, 'a');
+      await tester.pumpAndSettle();
+      expect(find.text('Skill of a'), findsOneWidget);
+      expect(find.text('Log in to see your skills'), findsNothing);
+
+      signIn(container, 'b');
+      await tester.pumpAndSettle();
+      expect(find.text('Skill of b'), findsOneWidget);
+      expect(find.text('Skill of a'), findsNothing);
+
+      signIn(container, null);
+      await tester.pumpAndSettle();
+      expect(find.text('Skill of b'), findsNothing);
+      expect(find.text('Log in to see your skills'), findsOneWidget);
+    });
+
+    testWidgets('results that arrive after signing out are dropped', (tester) async {
+      final container = await pump(tester);
+
+      final hold = service.hold = Completer<void>();
+      signIn(container, 'a');
+      await tester.pump();
+      signIn(container, null);
+      await tester.pump();
+      hold.complete();
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Skill of a'), findsNothing);
+      expect(container.read(userSkillStatsProvider).value, isEmpty);
+    });
+  });
+
   group('SkillsProfileScreen & SkillsSummaryCard verification isolation', () {
     testWidgets('excludes unverified/practice skills from verified average level calculation', (tester) async {
       final now = DateTime.now();
@@ -63,6 +188,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            skillStatsUserIdProvider.overrideWithValue('user-1'),
             userSkillStatsProvider.overrideWith((ref) => _FakeUserSkillStatsNotifier(stats)),
             skillsProvider.overrideWith((ref) async => []),
           ],
@@ -119,6 +245,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            skillStatsUserIdProvider.overrideWithValue('user-1'),
             userSkillStatsProvider.overrideWith((ref) => _FakeUserSkillStatsNotifier(stats)),
             skillsProvider.overrideWith((ref) async => []),
           ],

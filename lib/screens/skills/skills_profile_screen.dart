@@ -10,6 +10,7 @@ class SkillsProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final signedIn = ref.watch(skillStatsUserIdProvider) != null;
     final userStatsAsync = ref.watch(userSkillStatsProvider);
     final allSkillsAsync = ref.watch(skillsProvider);
 
@@ -28,17 +29,63 @@ class SkillsProfileScreen extends ConsumerWidget {
         body: TabBarView(
           children: [
             // My Skills tab
-            userStatsAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('Error: $e')),
-              data: (stats) => _MySkillsTab(stats: stats),
-            ),
+            if (!signedIn)
+              const _SignedOutTab()
+            else
+              userStatsAsync.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (e, _) => Center(child: Text('Error: $e')),
+                data: (stats) => _MySkillsTab(stats: stats),
+              ),
 
             // All Skills tab
             allSkillsAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (e, _) => Center(child: Text('Error: $e')),
               data: (skills) => _AllSkillsTab(skills: skills),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SignedOutTab extends StatelessWidget {
+  const _SignedOutTab();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            Icon(
+              Icons.psychology_outlined,
+              size: 64,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Log in to see your skills',
+              style: theme.textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Your skill results are saved to your account.',
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              key: const Key('skills-log-in'),
+              onPressed: () => context.push('/login'),
+              icon: const Icon(Icons.login),
+              label: const Text('Log in'),
             ),
           ],
         ),

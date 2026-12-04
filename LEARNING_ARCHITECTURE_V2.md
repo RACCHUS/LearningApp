@@ -1164,7 +1164,7 @@ To protect the calmness guarantee of `UI_ARCHITECTURE_LOCKED.md` while providing
 │  │  · ~12 min                         │  │
 │  │                                    │  │
 │  │  ┌──────────┐                      │  │
-│  │  │ Continue │   Exam outline →     │  │   ← ONE primary, ONE secondary
+│  │  │ Continue │   Outline →          │  │   ← ONE primary, ONE secondary
 │  │  └──────────┘                      │  │
 │  └────────────────────────────────────┘  │
 │                                          │
@@ -1176,7 +1176,7 @@ To protect the calmness guarantee of `UI_ARCHITECTURE_LOCKED.md` while providing
 └──────────────────────────────────────────┘
 ```
 
-1. **`Exam outline →` is the gateway for direct choice:**
+1. **`Outline →` is the gateway for direct choice** (not "Exam outline": a target can also be a course, a career or a program)**:**
    - 1 tap reaches the full curriculum tree (`TargetOutlineScreen`).
    - Every topic, module, or lesson is immediately selectable (Direct Access Rule satisfied in $\le$ 2 taps).
 2. **Contextual Search lives outside Learn:**

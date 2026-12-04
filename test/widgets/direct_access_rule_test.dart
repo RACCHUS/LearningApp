@@ -86,6 +86,11 @@ void main() {
           path: '/course/:courseId/outline',
           builder: (context, s) => stub('OUTLINE'),
         ),
+        GoRoute(
+          path: '/target/:targetId/outline',
+          builder: (context, s) =>
+              stub('TARGET OUTLINE ${s.pathParameters['targetId']}'),
+        ),
         GoRoute(path: '/lesson/:id', builder: (context, s) => stub('LESSON')),
         GoRoute(path: '/review', builder: (context, s) => stub('REVIEW')),
         GoRoute(
@@ -148,6 +153,39 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('OUTLINE'), findsOneWidget);
+  });
+
+  testWidgets('a goal that is not an exam is not offered an "Exam outline"',
+      (tester) async {
+    final visited = <String>[];
+    await tester.pumpWidget(harness(
+      contexts: [
+        LearningContext(
+          id: 't',
+          userId: 'u1',
+          label: 'Google Sheets Fundamentals',
+          rootType: ContextRootType.target,
+          rootId: 'target-t',
+          lastActiveAt: DateTime(2026, 1, 1),
+        ),
+      ],
+      action: StartActivity(activity: lesson),
+      visited: visited,
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Exam'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('learn-secondary-action')),
+        matching: find.text('Outline →'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byKey(const Key('learn-secondary-action')));
+    await tester.pumpAndSettle();
+    expect(find.text('TARGET OUTLINE target-t'), findsOneWidget);
   });
 
   testWidgets('SHIP GATE: <=2 actions from Learn reaches Library search',
