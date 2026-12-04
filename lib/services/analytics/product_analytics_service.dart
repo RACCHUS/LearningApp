@@ -3,14 +3,15 @@ import 'package:uuid/uuid.dart';
 
 /// No vendor SDK, background polling or network I/O by default.
 abstract class ProductEventSink {
-  Future<void> send(ProductEvent event);
+  /// Completes only when every one of [events] was accepted.
+  Future<void> send(List<ProductEvent> events);
 }
 
 class NoopProductEventSink implements ProductEventSink {
   const NoopProductEventSink();
 
   @override
-  Future<void> send(ProductEvent event) async {}
+  Future<void> send(List<ProductEvent> events) async {}
 }
 
 /// Client-side gates are a *defense in depth*, not authorization. A future
@@ -50,7 +51,7 @@ class ProductAnalyticsService {
         occurredAt: occurredAt ?? DateTime.now(),
         dimensions: dimensions,
       );
-      await _sink.send(event);
+      await _sink.send([event]);
     } catch (_) {
       // Telemetry must never block a lesson, throw into app UI or claim
       // delivery when the sink/network does not acknowledge a write.

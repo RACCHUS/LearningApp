@@ -95,6 +95,9 @@ class ProductTelemetry {
     return status;
   }
 
+  /// The server's answer about this account, asked at most once in ten minutes.
+  Future<ProductAnalyticsPrivacyStatus> privacyStatus() => _privacy();
+
   /// Forget the cached status. Call it whenever the learner may have changed
   /// their choice, so the next event asks the server again.
   void invalidate() {
@@ -133,6 +136,9 @@ class ProductTelemetry {
       final user = _currentUserId();
       final choices = _choices;
       if (!await _mayCollect()) return false;
+      // Let the screen that was opened paint first. Reading and writing the
+      // device's storage takes a while on a slow phone (ANA-402).
+      await Future<void>.delayed(Duration.zero);
       // What happened before another account signed in, or before this one
       // changed its choice, is not theirs to record.
       if (_currentUserId() != user || _choices != choices) return false;

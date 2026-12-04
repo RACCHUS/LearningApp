@@ -11,7 +11,7 @@ final analyticsOptInStatusProvider =
     FutureProvider.autoDispose<ProductAnalyticsPrivacyStatus?>((ref) async {
       if (!ref.watch(productAnalyticsEnabledProvider)) return null;
       try {
-        return await ref.watch(productAnalyticsPrivacyServiceProvider).status();
+        return await ref.watch(productTelemetryProvider).privacyStatus();
       } catch (_) {
         return null;
       }

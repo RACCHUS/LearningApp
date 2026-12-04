@@ -351,6 +351,8 @@ void main() {
     expect(valueOf('Privacy notice'), 'Approved (pgtap-ana108-v1)');
     expect(valueOf('Events older than 90 days'), 'None');
     expect(valueOf('Last daily clean-up'), '2026-12-02 05:20 UTC');
+    expect(valueOf('Result'), 'All passed');
+    expect(valueOf('Study time matches its records'), 'Yes');
     expect(valueOf('Accepted'), '62');
     expect(valueOf('Library search'), '5 failures by 5 people');
     expect(valueOf('Server problem'), '5 failures by 5 people');
@@ -360,6 +362,7 @@ void main() {
   testWidgets('operations says when the clean-up has not run', (tester) async {
     await open(tester, _Service(suffix: 'empty'), 'Operations & data quality');
     expect(valueOf('Last daily clean-up'), 'Has not run yet');
+    expect(valueOf('Result'), 'Have not run yet');
   });
 
   testWidgets('a small group shows no count anywhere', (tester) async {

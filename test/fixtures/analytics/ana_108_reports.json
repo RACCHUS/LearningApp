@@ -246,6 +246,11 @@
    "notice_version": "pgtap-ana108-v1",
    "switch_on": true
   },
+  "daily_checks": {
+   "checks": [],
+   "last_run_at": null,
+   "status": "not_running"
+  },
   "daily_totals": {
    "days_stored": 7,
    "last_refreshed_at": "2026-12-01T22:25:58.300829+00:00",
@@ -303,6 +308,44 @@
    "notice_approved_at": "2026-12-02T23:36:48.653482+00:00",
    "notice_version": "pgtap-ana108-v1",
    "switch_on": true
+  },
+  "daily_checks": {
+   "checks": [
+    {
+     "key": "clean_up_ran",
+     "ok": true
+    },
+    {
+     "key": "events_arriving",
+     "ok": true
+    },
+    {
+     "key": "nothing_too_old",
+     "ok": true
+    },
+    {
+     "key": "only_opted_in",
+     "ok": true
+    },
+    {
+     "key": "room_left",
+     "ok": true
+    },
+    {
+     "key": "study_time_matches",
+     "ok": true
+    },
+    {
+     "key": "totals_match",
+     "ok": true
+    },
+    {
+     "key": "totals_possible",
+     "ok": true
+    }
+   ],
+   "last_run_at": "2026-12-02T23:36:48.653482+00:00",
+   "status": "ok"
   },
   "daily_totals": {
    "days_stored": 7,
@@ -447,6 +490,44 @@
    "notice_approved_at": "2026-12-02T23:36:48.653482+00:00",
    "notice_version": "pgtap-ana108-v1",
    "switch_on": true
+  },
+  "daily_checks": {
+   "checks": [
+    {
+     "key": "clean_up_ran",
+     "ok": true
+    },
+    {
+     "key": "events_arriving",
+     "ok": true
+    },
+    {
+     "key": "nothing_too_old",
+     "ok": true
+    },
+    {
+     "key": "only_opted_in",
+     "ok": true
+    },
+    {
+     "key": "room_left",
+     "ok": true
+    },
+    {
+     "key": "study_time_matches",
+     "ok": true
+    },
+    {
+     "key": "totals_match",
+     "ok": true
+    },
+    {
+     "key": "totals_possible",
+     "ok": true
+    }
+   ],
+   "last_run_at": "2026-12-02T23:36:48.653482+00:00",
+   "status": "ok"
   },
   "daily_totals": {
    "days_stored": 7,

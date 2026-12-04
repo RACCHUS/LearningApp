@@ -74,6 +74,7 @@ Our content today. These figures are not about people and do not depend on the p
 | Failures people met | `feature_error_observed` by feature and by cause |
 | Events older than 90 days | Product or prompt-quality events. Present means the clean-up has not run |
 | Last daily clean-up | When `analytics.run_retention()` last finished. A failed run is not counted. Two days without one shows as stopped |
+| Daily checks | What the checks of every morning found ([ANA-403](ANA_403_DAILY_CHECKS.md)) |
 | Managed AI requests | `private.ai_managed_daily`: a server meter with no person in it. Requests, not a cost |
 
 ## Not measured, and why

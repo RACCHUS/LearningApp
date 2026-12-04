@@ -5,12 +5,12 @@ import 'package:learning_pwa/services/analytics/product_analytics_service.dart';
 class _CaptureSink implements ProductEventSink {
   final events = <ProductEvent>[];
   @override
-  Future<void> send(ProductEvent event) async => events.add(event);
+  Future<void> send(List<ProductEvent> sent) async => events.addAll(sent);
 }
 
 class _UnavailableSink implements ProductEventSink {
   @override
-  Future<void> send(ProductEvent event) async {
+  Future<void> send(List<ProductEvent> events) async {
     throw StateError('analytics network unavailable');
   }
 }

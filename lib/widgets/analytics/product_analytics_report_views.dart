@@ -806,6 +806,25 @@ class AnalyticsAccountsSection extends StatelessWidget {
   );
 }
 
+const _dailyChecks = {
+  'clean_up_ran': 'The 90-day clean-up ran',
+  'nothing_too_old': 'Nothing is kept for longer than 90 days',
+  'only_opted_in': 'Only people who opted in are recorded',
+  'totals_match': 'Stored daily totals include every event',
+  'totals_possible': 'Stored daily totals are possible',
+  'study_time_matches': 'Study time matches its records',
+  'events_arriving': 'Events are arriving',
+  'room_left': 'The database has room left',
+};
+
+/// `All passed`, or what is wrong.
+String _checksSummary(DailyChecks c) => switch (c.status) {
+  'ok' => 'All passed',
+  'problem' => 'Something is wrong. See below',
+  _ when c.lastRunAt == null => 'Have not run yet',
+  _ => 'They have stopped running',
+};
+
 class OperationsReportView extends StatelessWidget {
   const OperationsReportView(this.report, {super.key});
 
@@ -848,6 +867,22 @@ class OperationsReportView extends StatelessWidget {
                 final at => analyticsTime(at),
               },
             ),
+          ],
+        ),
+        AnalyticsSection(
+          title: 'Daily checks',
+          about: 'Run every morning. GitHub emails the owner when one fails or '
+              'when they stop.',
+          children: [
+            AnalyticsFigure('Result', _checksSummary(r.dailyChecks)),
+            if (r.dailyChecks.lastRunAt case final at?)
+              AnalyticsFigure('Last run', analyticsTime(at)),
+            for (final c in r.dailyChecks.checks)
+              AnalyticsFigure(
+                _dailyChecks[c.key] ?? c.key,
+                c.ok ? 'Yes' : 'No: needs looking into',
+                indent: true,
+              ),
           ],
         ),
         AnalyticsAccountsSection(r.accounts),
@@ -894,7 +929,7 @@ class OperationsReportView extends StatelessWidget {
         AnalyticsSection(
           title: 'Daily totals',
           about: 'Kept after the events behind them are deleted. They refresh '
-              'when the Overview is opened.',
+              'every morning and when the Overview is opened.',
           children: [
             AnalyticsFigure('Days stored', '${r.daysStored}'),
             AnalyticsFigure(
