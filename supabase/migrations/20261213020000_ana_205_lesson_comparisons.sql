@@ -43,10 +43,8 @@ CREATE TABLE private.lesson_comparisons (
   people_per_group integer NOT NULL CHECK (people_per_group BETWEEN 20 AND 5000),
   created_at timestamptz NOT NULL DEFAULT now(),
   started_at timestamptz,
-  started_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   ends_at timestamptz,
   stopped_at timestamptz,
-  stopped_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   CHECK ((started_at IS NULL) = (ends_at IS NULL)),
   CHECK (ends_at <= started_at + interval '180 days'),
   CHECK (stopped_at IS NULL OR started_at IS NOT NULL)
@@ -399,7 +397,7 @@ REVOKE ALL ON FUNCTION analytics.lesson_comparison_result(uuid, timestamptz)
   FROM PUBLIC, anon, authenticated, service_role;
 
 CREATE FUNCTION private.require_administrator()
-RETURNS uuid
+RETURNS void
 LANGUAGE plpgsql
 STABLE
 SET search_path = ''
@@ -412,7 +410,6 @@ BEGIN
                      WHERE u.id = v_user AND u.is_anonymous IS FALSE) THEN
     RAISE EXCEPTION 'Administrator authorization required' USING ERRCODE = '42501';
   END IF;
-  RETURN v_user;
 END;
 $$;
 REVOKE ALL ON FUNCTION private.require_administrator()
@@ -460,9 +457,9 @@ SECURITY DEFINER
 SET search_path = ''
 AS $$
 DECLARE
-  v_user uuid := private.require_administrator();
   v_comparison private.lesson_comparisons;
 BEGIN
+  PERFORM private.require_administrator();
   IF p_days IS NULL OR p_days NOT BETWEEN 7 AND 180 THEN
     RAISE EXCEPTION 'A comparison runs for 7 to 180 days' USING ERRCODE = '22023';
   END IF;
@@ -483,7 +480,7 @@ BEGIN
     RAISE EXCEPTION 'Another comparison of this lesson is running' USING ERRCODE = '22023';
   END IF;
   UPDATE private.lesson_comparisons
-     SET started_at = now(), started_by = v_user, ends_at = now() + make_interval(days => p_days)
+     SET started_at = now(), ends_at = now() + make_interval(days => p_days)
    WHERE id = p_id;
 END;
 $$;
@@ -497,10 +494,9 @@ VOLATILE
 SECURITY DEFINER
 SET search_path = ''
 AS $$
-DECLARE
-  v_user uuid := private.require_administrator();
 BEGIN
-  UPDATE private.lesson_comparisons SET stopped_at = now(), stopped_by = v_user
+  PERFORM private.require_administrator();
+  UPDATE private.lesson_comparisons SET stopped_at = now()
    WHERE id = p_id AND started_at IS NOT NULL AND stopped_at IS NULL;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'This comparison is not running' USING ERRCODE = '22023';

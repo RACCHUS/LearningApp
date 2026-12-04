@@ -76,7 +76,7 @@ CREATE TEMP TABLE staff_only AS SELECT ARRAY[
   'decide_check_disputes', 'decide_refresh_proposal', 'dismiss_catalog_duplicate',
   'get_catalog_duplicate_candidates', 'get_companion_outcome_report', 'get_content_review_evidence',
   'get_content_version_decisions', 'get_coverage_fill_list', 'get_curriculum_freshness',
-  'get_generated_lesson_feedback_overview', 'get_item_analytics', 'get_learner_signal_report',
+  'get_generated_lesson_feedback_overview', 'get_item_analytics', 'get_learner_signal_report', 'get_lesson_comparisons',
   'get_product_analytics_daily', 'get_product_analytics_overview', 'get_prompt_pack_signals',
   'get_prompt_quality_overview', 'get_system_usage_telemetry', 'get_version_comparison',
   'get_version_decision_candidates', 'list_resource_nominations', 'open_learner_signal_reviews',
@@ -84,7 +84,7 @@ CREATE TEMP TABLE staff_only AS SELECT ARRAY[
   'record_prompt_golden_run', 'resolve_curriculum_refresh_item', 'review_community_answer',
   'review_community_question', 'review_lesson_contribution', 'review_resource_nomination',
   'review_wanted_need', 'seed_pilot_community_faqs', 'set_wanted_need_status',
-  'takedown_lesson_contribution', 'verify_educator_credential', 'wanted_priority_list'
+  'start_lesson_comparison', 'stop_lesson_comparison', 'takedown_lesson_contribution', 'verify_educator_credential', 'wanted_priority_list'
 ] AS names;
 GRANT SELECT ON staff_only TO authenticated;
 
@@ -111,7 +111,7 @@ SELECT is(
       AND p.prosrc !~* ('auth\.(uid|role|jwt)\(\)|\mis_admin\(\)|\mis_moderator\(\)'
         || '|can_read_item_statistics\(\)|learner_resources_writer\(\)|exm03_portability_owner\(\)'
         || '|target_version_content_readable\(|\mis_target_visible\(|\mis_target_version_visible\('
-        || '|\mis_lesson_visible\(')),
+        || '|\mis_lesson_visible\(|private\.require_administrator\(\)')),
   ARRAY['exm03_has_protected_binding', 'get_assessment_questions_for_taking',
         'get_learner_summary', 'get_site_feature_snapshot', 'get_support_link',
         'lesson_replacement', 'list_published_contributions', 'quarantined_check_items',
