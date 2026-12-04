@@ -1,0 +1,493 @@
+{
+ "reviewer_model": "claude-sonnet-5-5",
+ "reviewed_on": "2026-12-04",
+ "sources_fetched": [
+  "https://support.google.com/docs/answer/190843",
+  "https://support.google.com/docs/answer/46977",
+  "https://support.google.com/docs/answer/3093669"
+ ],
+ "blind_matches_key": 28,
+ "blind_mismatches": [],
+ "concept_matches": 25,
+ "concept_mismatches": [
+  {
+   "id": "gs-pr-1-1-b",
+   "mine": "spreadsheet-range-summation",
+   "author": "spreadsheet-cell-reference",
+   "who_is_right": "both defensible",
+   "why": "B2:C7 uses addresses too; practice items may carry two concepts."
+  },
+  {
+   "id": "gs-ho-1-1-b",
+   "mine": "spreadsheet-range-summation",
+   "author": "spreadsheet-cell-reference",
+   "who_is_right": "reviewer",
+   "why": "Range-notation items sit with the lesson's range content; retag."
+  },
+  {
+   "id": "gs-ho-1-1-c",
+   "mine": "spreadsheet-range-summation",
+   "author": "spreadsheet-cell-reference",
+   "who_is_right": "reviewer",
+   "why": "Range-notation items sit with the lesson's range content; retag."
+  }
+ ],
+ "facts_resting_on_own_knowledge": [
+  "SUM ignores text in a range (SUM page silent)",
+  "A formula must begin with = (46977 only implies it)",
+  "Circular reference when a range includes its own cell",
+  "Restoring returns the whole file to that state, losing later edits",
+  "Formulas recalculate on change",
+  "Ctrl+Alt+Shift+H shortcut (190843 does not mention it)"
+ ],
+ "items": [
+  {
+   "id": "gs-pr-1-1-a",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-b",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options. Practice item tagged cell-reference only; it is range notation, so add spreadsheet-range-summation (non-blocking).",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-c",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-d",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options. Key 105 right (SUM ignores text; own knowledge, Google's SUM page is silent).",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-e",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-f",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options. Key right. Tests the equals sign, which has no exact concept; range-summation is acceptable.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-g",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-h",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-i",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-j",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-k",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-pr-1-1-l",
+   "set": "practice",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options. Key confirmed on Google's version history page: Last edit link at top right. Non-blocking: say 'Last edit link' rather than 'icon'.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-a",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options. Same skill as xl-ho-1-1-m in a different situation; accepted.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-b",
+   "set": "held_out",
+   "verdict": "changes_required",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "fail",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "The item tests reading range notation (A4:D4). That is the lesson's range content (range expression, Range term), not cell-address reading; a blind reviewer tagged it range-summation. Scored as cell-reference it would credit the wrong concept.",
+   "suggestion": "Retag concepts to spreadsheet-range-summation (range-summation then has 6 items, cell-reference keeps ho-a and ho-d), or swap in a cell-address item."
+  },
+  {
+   "id": "gs-ho-1-1-c",
+   "set": "held_out",
+   "verdict": "changes_required",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "fail",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Tests choosing a range that covers a block (B2:D5). That is range notation, the range-summation concept; no cell address is read or built. A blind reviewer tagged it range-summation.",
+   "suggestion": "Retag to spreadsheet-range-summation, or swap in a cell-address item."
+  },
+  {
+   "id": "gs-ho-1-1-d",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-e",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-f",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-g",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options. Key right (circular reference). Non-blocking: options 2 and 3 are weak distractors.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-h",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-i",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-j",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options. Same idea as xl-ho-1-1-l (formula vs typed number) but a different situation; accepted.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-k",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options. Option 3 is the only 'Nothing' option and the longest; non-blocking.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-l",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-m",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options. Mirrors the lesson's keep-newer-work advice but as a new application; accepted.",
+   "suggestion": ""
+  },
+  {
+   "id": "gs-ho-1-1-n",
+   "set": "held_out",
+   "verdict": "changes_required",
+   "checks": {
+    "correct": "pass",
+    "single_best": "fail",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Option 1 (a formula shows a wrong total and has to be corrected) can be defended: the lesson's own practice answer says to name the current version before repairing a total so you can go back.",
+   "suggestion": "Replace option 1 with a case where naming clearly does not help, e.g. 'When you want to change the colour of a heading', or reword it so the current version is plainly not worth keeping."
+  },
+  {
+   "id": "gs-ho-1-1-o",
+   "set": "held_out",
+   "verdict": "changes_required",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "fail",
+    "explanation": "pass"
+   },
+   "reason": "The prompt restates the lesson bullet 'someone who can only view a spreadsheet can't see its version history'; remembering that sentence gives the answer with no reasoning.",
+   "suggestion": "Turn it into an application case that does not echo the bullet, or replace it with an item on another lesson skill."
+  },
+  {
+   "id": "gs-ho-1-1-p",
+   "set": "held_out",
+   "verdict": "approved",
+   "checks": {
+    "correct": "pass",
+    "single_best": "pass",
+    "distractors": "pass",
+    "clear": "pass",
+    "aligned": "pass",
+    "independent": "pass",
+    "explanation": "pass"
+   },
+   "reason": "Key verified by hand; one defensible answer; plausible distractors; explanation covers the key and main wrong options.",
+   "suggestion": ""
+  }
+ ]
+}

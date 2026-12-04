@@ -1,0 +1,70 @@
+# Opportunity brief (ingestion plan v1.2 §4.2). Aggregate public data only.
+# Unknown is null, not zero. Validate: python tool/verify_research.py
+id: google-sheets-fundamentals
+title: Google Sheets fundamentals (fourth software title)
+target_slug: software-google-sheets-fundamentals
+lane: strategic
+intended_learner: Adults who keep lists and totals in a shared Google spreadsheet and have not been taught how to check or recover them
+locale: en-US
+outcome: Writing totals that follow the data and restoring a named version in the real Google Sheets, shown by a
+  self-checked hands-on task and held-out checks
+demand_status: measured_limited
+observations:
+- evidence_class: labor
+  metric: US job postings that list Google Sheets
+  state: observed
+  value: 53396
+  unit: job postings
+  period: 2025-01 to 2025-12
+  geography: United States
+  publisher: O*NET OnLine Hot Technologies (Lightcast job postings data)
+  source_locator: https://www.onetonline.org/search/hot_tech/
+  directness: direct
+  checked_on: '2026-12-04'
+  note: Out of 46,885,153 postings. The same table has Microsoft Excel with 3,211,598 and Microsoft PowerPoint with 1,618,650.
+    Postings that ask for spreadsheets in general, or for Google's office tools as a group, are not counted here.
+factors:
+  demand:
+    score: 1
+    evidence:
+    - Google Sheets was listed in 53,396 of 46,885,153 US job postings in 2025 (0.1%), about one for every 60 that list
+      Excel (O*NET OnLine, Lightcast data)
+    rated_by: 'ai-drafted-by-claude (method: plan v1.2 §4.3 anchors from the cited observation, against Excel, rated 5, and
+      PowerPoint, rated 4, from the same cohort)'
+  underserved_need:
+    score: null
+    evidence: []
+    rated_by: null
+  outcome_value:
+    score: null
+    evidence: []
+    rated_by: null
+  cross_goal_reuse:
+    score: null
+    evidence: []
+    rated_by: null
+  source_feasibility:
+    score: 2
+    evidence:
+    - 'data/content_sources.json: google-docs-editors-help is approved for link and reference only; lessons are original'
+    rated_by: 'ai-drafted-by-claude (method: registry status and allowed uses)'
+  improvement_potential:
+    score: null
+    evidence: []
+    rated_by: null
+gates:
+  permitted_operation: true
+  source_trust: true
+  outcome_defined: true
+  safety_ok: true
+  capacity_ok: true
+  validation_feasible: true
+effort:
+  size: S
+  reason: One original lesson, twelve practice questions, sixteen held-out checks and a self-checked task; no engine change
+  operator_minutes: null
+recommendation: create
+notes: Software learning plan Phase 3, third slice. Built because the plan names Google Sheets after PowerPoint, the owner
+  asked for it, and it is the first course to reuse another course's concepts. It was not chosen on demand, which is low in
+  job postings, or on its priority score, which is not usable (35% of the weight is known). Validation is a self-checked
+  rubric and held-out checks; no file is uploaded or machine-checked, so the task awards nothing.

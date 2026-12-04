@@ -1,0 +1,48 @@
+{
+  "item": "google-sheets-plant-sale-v1",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewed_on": "2026-12-04",
+  "sources_fetched": [
+    "https://support.google.com/docs/answer/190843",
+    "https://support.google.com/docs/answer/46977",
+    "https://support.google.com/docs/answer/3093669",
+    "https://support.google.com/docs/answer/66032",
+    "https://support.google.com/docs/answer/49114",
+    "https://support.google.com/docs/answer/1218656",
+    "https://support.google.com/docs/answer/181110",
+    "https://support.google.com/docs/answer/1632199"
+  ],
+  "checks": {
+    "sheets_facts": "pass",
+    "consistency": "pass",
+    "clarity": "pass",
+    "honesty": "pass",
+    "completeness": "pass",
+    "accessibility": "pass",
+    "originality": "pass"
+  },
+  "earlier_changes": [
+    {"id": "N1", "resolved": true, "note": "Block 2 now says the button has a plus sign and may be called Blank spreadsheet, Create or New. That fits 49114 (Create, plus icon) and covers the Drive label. Sound, in different words from the suggestion."},
+    {"id": "N2", "resolved": true, "note": "Block 3 restore step 1 now says 'If rows are missing, choose Show unmodified rows at the bottom right.' The re-read of 190843 says: 'By default, Google Sheets hides unmodified rows to make it easier to find changes within a sheet' and 'To display all rows, at the bottom right, click Show unmodified rows.' The lesson matches. The page does not say when the control appears, only that it is an optional step while viewing an earlier version, so the lesson's placing of it after choosing the version is unconfirmed but harmless, since it says 'if rows are missing'."},
+    {"id": "N3", "resolved": true, "note": "The 'names' how_to_check and body step 1 now say to leave the check out if you can't rename with your tools (partly done, not failed). The callout now says the renaming steps use clicks (49114, 1218656 support this) and that a learner who can't do those steps leaves out the matching checks. Also added: block 1 now says the help steps are written for a computer, and the callout says Ctrl+/ lists common shortcuts. Nothing new is wrong or unclear."}
+  ],
+  "unconfirmed_facts": [
+    "Naming the top (newest) entry of the version list with More > Name this version, then editing, leaves a fixed named version. 190843 only describes naming a previous version. I know this works in Sheets; not tested.",
+    "Where and when 'Show unmodified rows' appears: 190843 puts it at the bottom right as an optional step while viewing an earlier version; it does not say whether it is visible before or after you choose a version.",
+    "Esc leaves a cell in edit mode unchanged, and a click on another cell while editing a formula adds a reference: no fetched page says it; I know both are true. Enter to edit a cell is confirmed by 1632199.",
+    "SUM leaves out a cell that holds words: 3093669 does not say. I know it is true.",
+    "Numbers sit at the right of a cell and words at the left by default: no page says it; I know it is true unless alignment was changed.",
+    "Whether a screen reader or the keyboard alone can use the version list, the More menu, the Last edit control, or rename the spreadsheet or tab: not covered by any page. Unknown; the lesson says so.",
+    "Deleting the copy in Google Drive, and a work or school organization being able to see the file: not on a fetched page; I believe both are true.",
+    "'Restore this version, then Restore', 'Make a copy', 'Only show named versions', 15 named versions, merging, edit permission and the Back control at top left are confirmed by 190843. The formula-colour highlight and = are confirmed by 46977; the Sum box by 66032; the shortcuts by 181110 and 1632199.",
+    "Arithmetic (60, 145, 150, 151, twelve cells in B2:C7) is not from Google; I checked it and it is correct."
+  ],
+  "required_changes": [],
+  "optional_suggestions": [
+    "Block 3 restore step 1: 'look for Show unmodified rows at the bottom right' would match the help page more safely than 'choose'.",
+    "Block 3 step 2 could say 'the top entry' (it may be labelled Current version).",
+    "Mention that the Make a copy dialog asks for a name and a place, and that it offers sharing with the same people.",
+    "Say how to delete the copy in Google Drive, or note that it is untested."
+  ],
+  "verdict": "approved"
+}

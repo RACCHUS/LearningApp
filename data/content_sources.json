@@ -196,6 +196,23 @@
       "notes": "Document permission covers informational, non-commercial use without modification only; write our own text."
     },
     {
+      "id": "google-docs-editors-help",
+      "publisher": "Google",
+      "title": "Google Docs Editors Help",
+      "url_prefixes": ["https://support.google.com/docs/"],
+      "license": "proprietary",
+      "license_evidence": {
+        "url": "https://policies.google.com/terms?hl=en-US",
+        "checked_at": "2026-12-04",
+        "statement": "we retain any intellectual property rights that we have in our content"
+      },
+      "allowed_uses": ["link", "reference"],
+      "attribution": "{title}, Google Docs Editors Help, {section_url}.",
+      "status": "approved",
+      "decided_by": "same link and reference use as microsoft-support, for the Google Sheets course the owner asked for on 2026-12-04",
+      "notes": "No open licence was seen on the help pages read. Write our own text; copy no help text or screenshots."
+    },
+    {
       "id": "college-board-clep",
       "publisher": "College Board",
       "title": "CLEP exam descriptions and guides",
