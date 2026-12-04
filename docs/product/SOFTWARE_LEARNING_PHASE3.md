@@ -307,7 +307,7 @@ Nothing is uploaded and no Google account is connected. LearningApp does not see
 
 ### Found on the way
 
-After a first diagnostic with every answer correct, the course page's overall label says "Needs Reinforcement", although no concept is in that group. It is the same for Excel and is not caused by this course: the overall score gives a concept full weight only after five answers, and anything under 0.60 gets that label. Not changed here.
+After a first diagnostic with every answer correct, the course page's overall label says "Needs Reinforcement", although no concept is in that group. It is the same for Excel and is not caused by this course: the overall score gives a concept full weight only after five answers, and anything under 0.60 gets that label. Not changed here. **Fixed separately on 2026-12-04, not in production yet:** with migration `20261212010000_readiness_little_evidence.sql` a low score means "Needs Reinforcement" only when the answers given average under 60%. Otherwise the label is "Developing".
 
 ## Phase 3 exit criteria
 
