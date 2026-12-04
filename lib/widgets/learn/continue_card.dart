@@ -271,7 +271,8 @@ class _ContinueView {
                 activity.courseId == 'foundational-literacy'))) {
       return 'Literacy Hub';
     }
-    if (context?.rootType == ContextRootType.target) return 'Exam outline →';
+    // A target can be an exam, a course, a career or a program.
+    if (context?.rootType == ContextRootType.target) return 'Outline →';
     if (activity is StudySetActivity) return 'Browse set';
     if (activity is LessonActivity && activity.courseId == null) {
       return 'Choose lesson';

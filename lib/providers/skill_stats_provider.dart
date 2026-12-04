@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/skill.dart';
 import '../models/assessment.dart';
 import '../services/skill_assessment_service.dart';
+import 'auth_provider.dart';
 export 'assessment_provider.dart';
 
 /// Service provider
@@ -43,17 +44,26 @@ final skillBySlugProvider =
 // USER SKILL STATS
 // ============================================================================
 
-/// User's stats for all skills
+/// The signed-in user, or null when signed out. Skill results belong to a user,
+/// so the providers below load again when this changes.
+final skillStatsUserIdProvider = Provider<String?>((ref) {
+  final auth = ref.watch(authProvider);
+  return auth is AuthSuccess ? auth.user.id : null;
+});
+
+/// User's stats for all skills (empty when signed out)
 final userSkillStatsProvider =
     StateNotifierProvider<UserSkillStatsNotifier, AsyncValue<List<UserSkillStats>>>(
         (ref) {
   final service = ref.read(skillAssessmentServiceProvider);
-  return UserSkillStatsNotifier(service);
+  final signedIn = ref.watch(skillStatsUserIdProvider) != null;
+  return UserSkillStatsNotifier(service, signedIn: signedIn);
 });
 
 /// User's stats for a specific skill
 final userSkillStatProvider =
     FutureProvider.family<UserSkillStats?, String>((ref, skillId) async {
+  ref.watch(skillStatsUserIdProvider);
   final service = ref.read(skillAssessmentServiceProvider);
   return service.getUserSkillStat(skillId);
 });
@@ -61,18 +71,25 @@ final userSkillStatProvider =
 class UserSkillStatsNotifier
     extends StateNotifier<AsyncValue<List<UserSkillStats>>> {
   final SkillAssessmentService _service;
+  final bool signedIn;
 
-  UserSkillStatsNotifier(this._service) : super(const AsyncValue.loading()) {
+  UserSkillStatsNotifier(this._service, {required this.signedIn})
+      : super(const AsyncValue.loading()) {
     _load();
   }
 
   Future<void> _load() async {
+    if (!signedIn) {
+      state = const AsyncValue.data([]);
+      return;
+    }
     try {
       state = const AsyncValue.loading();
       final stats = await _service.getUserSkillStats();
-      state = AsyncValue.data(stats);
+      // The user may have changed while this was loading.
+      if (mounted) state = AsyncValue.data(stats);
     } catch (e, st) {
-      state = AsyncValue.error(e, st);
+      if (mounted) state = AsyncValue.error(e, st);
     }
   }
 
