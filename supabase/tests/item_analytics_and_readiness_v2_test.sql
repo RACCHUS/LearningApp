@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(31);
+select plan(44);
 
 -- 1. Create synthetic test users in auth.users and public.users
 insert into auth.users (id, email) values
@@ -274,5 +274,108 @@ select ok(
   (get_target_readiness_v2('cc222222-0000-4000-8000-000000000001'::uuid, now())->>'average_retrievability')::numeric,
   'Retrievability is lower at a 30-day future exam date reflecting memory decay (FSRS calibration)'
 );
+
+-- 13. TEST: little evidence is not weak knowledge (20261212010000).
+-- A course with four core concepts, as in a first diagnostic of eight answers.
+reset role;
+select set_config('request.jwt.claims', '', true);
+insert into public.learning_targets (id, title, slug, target_type, status, is_public) values
+ ('cc111111-0000-4000-8000-000000000002', 'Little Evidence Course', 'test-target-little-evidence', 'course', 'published', true);
+insert into public.target_versions (id, target_id, version_code, status) values
+ ('cc222222-0000-4000-8000-000000000002', 'cc111111-0000-4000-8000-000000000002', 'v1.0.0', 'published');
+insert into public.curriculum_nodes (id, target_version_id, title, node_type, sort_order) values
+ ('cc333333-0000-4000-8000-000000000002', 'cc222222-0000-4000-8000-000000000002', 'Node', 'unit', 1);
+insert into public.knowledge_concepts (id, name, slug, description)
+select ('cc555555-0000-4000-8000-00000000000' || g)::uuid, 'Little ' || g, 'little-evidence-' || g, 'Concept'
+from generate_series(1, 4) g;
+insert into public.curriculum_node_concepts (curriculum_node_id, concept_id, relevance, weight)
+select 'cc333333-0000-4000-8000-000000000002', ('cc555555-0000-4000-8000-00000000000' || g)::uuid, 'core', 1.0
+from generate_series(1, 4) g;
+
+-- Replaces the learner's answers: right and given answers per concept. A
+-- concept with no given answers has no row, as for a real learner.
+create function pg_temp.set_answers(p_right numeric[], p_given integer[]) returns void
+language sql as $$
+  delete from public.user_concept_state where user_id = 'aa111111-0000-4000-8000-000000000002';
+  insert into public.user_concept_state (user_id, concept_id, evidence_count, weighted_correct, weighted_total)
+  select 'aa111111-0000-4000-8000-000000000002', ('cc555555-0000-4000-8000-00000000000' || g)::uuid,
+         p_given[g], p_right[g], p_given[g]
+  from generate_series(1, 4) g where p_given[g] > 0;
+$$;
+create function pg_temp.readiness() returns jsonb language sql as $$
+  select public.get_target_readiness_v2('cc222222-0000-4000-8000-000000000002'::uuid);
+$$;
+select set_config('request.jwt.claims', '{"sub":"aa111111-0000-4000-8000-000000000002","role":"authenticated"}', true);
+
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'notYetAssessed', 'No answers: not yet assessed');
+
+reset role;
+select pg_temp.set_answers('{3,3,3,2}', '{3,3,3,2}');
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'developing',
+  'Few answers, all right: developing, not needs reinforcement');
+select is((pg_temp.readiness()->>'readiness_score')::numeric, 0.55::numeric,
+  'The score still counts few answers as little evidence');
+select is((pg_temp.readiness()->'retrieval_bands'->>'needs_reinforcement')::integer, 0,
+  'No concept is in the needs-reinforcement group');
+
+reset role;
+select pg_temp.set_answers('{1,1,0,0}', '{1,1,0,0}');
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'developing',
+  'Concepts not asked about yet are not counted as wrong');
+
+reset role;
+select pg_temp.set_answers('{2,2,1,1}', '{2,2,2,2}');
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'developing', 'Few answers, 6 of 8 right: developing');
+
+reset role;
+select pg_temp.set_answers('{2,1,1,0}', '{2,2,2,2}');
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'needsReinforcement', 'Few answers, 4 of 8 right: needs reinforcement');
+
+reset role;
+select pg_temp.set_answers('{0,0,0,0}', '{2,2,2,2}');
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'needsReinforcement', 'All answers wrong: needs reinforcement');
+
+reset role;
+select pg_temp.set_answers('{4,3,5,2}', '{10,10,10,10}');
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'needsReinforcement',
+  'Many answers, most wrong: needs reinforcement');
+
+reset role;
+select pg_temp.set_answers('{5,5,5,5}', '{5,5,5,5}');
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'strongCoverage', 'Enough right answers: strong coverage');
+
+reset role;
+select pg_temp.set_answers('{4,4,4,4}', '{4,4,4,4}');
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'developing',
+  'Four right answers per concept are still too few for strong coverage');
+
+-- Forgetting is not little evidence: a low review forecast still counts.
+reset role;
+select pg_temp.set_answers('{5,5,5,5}', '{5,5,5,5}');
+insert into public.review_items (user_id, content_id, content_type, lesson_id, title, stability, difficulty, last_reviewed_at)
+select 'aa111111-0000-4000-8000-000000000002', 'cc555555-0000-4000-8000-00000000000' || g, 'concept', 'l1', 'Card',
+       1.0, 5.0, now() - interval '200 days'
+from generate_series(1, 4) g;
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'needsReinforcement',
+  'Once well known but long forgotten: needs reinforcement');
+
+-- A concept with a fresh review card and no answers is not scored as wrong.
+reset role;
+select pg_temp.set_answers('{0,0,0,0}', '{0,0,0,0}');
+update public.review_items set stability = 10.0, last_reviewed_at = now() - interval '2 days'
+ where user_id = 'aa111111-0000-4000-8000-000000000002';
+set local role authenticated;
+select is(pg_temp.readiness()->>'readiness_band', 'developing',
+  'A good review forecast with no answers yet: developing');
 
 rollback;

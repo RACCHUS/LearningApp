@@ -139,4 +139,74 @@ void main() {
       expect(readiness.score, closeTo(0.25, 0.01));
     });
   });
+
+  // Same cases as supabase/tests/item_analytics_and_readiness_v2_test.sql,
+  // which tests the server's version of this rule.
+  group('TargetReadiness.evaluate: little evidence is not weak knowledge', () {
+    TargetReadiness evaluate(List<(double right, int given)> answers) {
+      final states = <String, UserConceptState>{};
+      for (final (i, (right, given)) in answers.indexed) {
+        if (given == 0) continue;
+        final computed = UserConceptState.computeBandAndConfidence(
+          accuracy: right / given,
+          evidenceCount: given,
+        );
+        states['c$i'] = UserConceptState(
+          userId: 'u1',
+          conceptId: 'c$i',
+          retrievalBand: computed.band,
+          confidence: computed.confidence,
+          evidenceCount: given,
+          weightedCorrect: right,
+          weightedTotal: given.toDouble(),
+          updatedAt: DateTime(2026),
+        );
+      }
+      return TargetReadiness.evaluate(
+        targetVersionId: 'v1',
+        coreConcepts: [
+          for (var i = 0; i < answers.length; i++) (conceptId: 'c$i', weight: 1.0),
+        ],
+        userConceptStates: states,
+      );
+    }
+
+    test('no answers: not yet assessed', () {
+      expect(evaluate([(0, 0), (0, 0)]).band, TargetReadinessBand.notYetAssessed);
+    });
+
+    test('few answers, all right: developing', () {
+      final readiness = evaluate([(2, 2), (2, 2), (2, 2), (2, 2)]);
+      expect(readiness.band, TargetReadinessBand.developing);
+      expect(readiness.bandDistribution[RetrievalBand.needsReinforcement], 0);
+    });
+
+    test('concepts not asked about yet are not counted as wrong', () {
+      final readiness = evaluate([(1, 1), (1, 1), (0, 0), (0, 0)]);
+      expect(readiness.band, TargetReadinessBand.developing);
+      expect(readiness.score, closeTo(0.30, 0.001), reason: 'the score is not raised');
+    });
+
+    test('mixed: 6 of 8 right is developing, 4 of 8 needs reinforcement', () {
+      expect(evaluate([(2, 2), (2, 2), (1, 2), (1, 2)]).band, TargetReadinessBand.developing);
+      expect(evaluate([(2, 2), (1, 2), (1, 2), (0, 2)]).band,
+          TargetReadinessBand.needsReinforcement);
+    });
+
+    test('wrong answers need reinforcement, whether few or many', () {
+      expect(evaluate([(0, 2), (0, 2), (0, 2), (0, 2)]).band,
+          TargetReadinessBand.needsReinforcement);
+      expect(evaluate([(4, 10), (3, 10), (5, 10), (2, 10)]).band,
+          TargetReadinessBand.needsReinforcement);
+    });
+
+    test('exactly 60% right on three concepts is developing', () {
+      expect(evaluate([(3, 5), (3, 5), (3, 5)]).band, TargetReadinessBand.developing);
+    });
+
+    test('enough right answers: strong coverage, one or two each: never', () {
+      expect(evaluate([(5, 5), (5, 5), (5, 5), (5, 5)]).band, TargetReadinessBand.strongCoverage);
+      expect(evaluate([(1, 1), (2, 2), (1, 1), (2, 2)]).band, TargetReadinessBand.developing);
+    });
+  });
 }

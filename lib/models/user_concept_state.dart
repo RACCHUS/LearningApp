@@ -224,7 +224,12 @@ class TargetReadiness {
     required this.bandDistribution,
   });
 
-  /// Evaluates readiness for core concepts per the formula in spec §9
+  /// Evaluates readiness for core concepts per the formula in spec §9.
+  ///
+  /// A low score means [TargetReadinessBand.needsReinforcement] only when the
+  /// assessed concepts' own accuracy averages under 0.60. Few answers, or
+  /// concepts not asked about yet, also lower the score but are not weak
+  /// knowledge. Same rule as `get_target_readiness_v2` (20261212010000).
   factory TargetReadiness.evaluate({
     required String targetVersionId,
     required List<({String conceptId, double weight})> coreConcepts,
@@ -243,6 +248,8 @@ class TargetReadiness {
 
     double totalWeight = 0.0;
     double weightedReadinessSum = 0.0;
+    double assessedWeight = 0.0;
+    double weightedAccuracySum = 0.0;
     int assessedCount = 0;
     final distribution = {for (final b in RetrievalBand.values) b: 0};
 
@@ -257,6 +264,8 @@ class TargetReadiness {
       double conceptReadiness = 0.0;
       if (state != null && state.evidenceCount > 0) {
         assessedCount++;
+        assessedWeight += w;
+        weightedAccuracySum += state.accuracy * w;
         switch (band) {
           case RetrievalBand.wellEstablished:
             conceptReadiness = 1.0;
@@ -280,12 +289,17 @@ class TargetReadiness {
 
     final double score = totalWeight > 0 ? (weightedReadinessSum / totalWeight).clamp(0.0, 1.0) : 0.0;
 
+    // The tolerance keeps an exact 60% from landing just under the limit when
+    // the sum is rounded.
+    final bool answersHoldingUp =
+        assessedWeight > 0 && weightedAccuracySum / assessedWeight >= 0.60 - 1e-9;
+
     final TargetReadinessBand readinessBand;
     if (assessedCount == 0) {
       readinessBand = TargetReadinessBand.notYetAssessed;
     } else if (score >= 0.85) {
       readinessBand = TargetReadinessBand.strongCoverage;
-    } else if (score >= 0.60) {
+    } else if (score >= 0.60 || answersHoldingUp) {
       readinessBand = TargetReadinessBand.developing;
     } else {
       readinessBand = TargetReadinessBand.needsReinforcement;

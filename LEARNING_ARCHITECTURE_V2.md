@@ -1140,6 +1140,8 @@ Reported exclusively via qualitative bands:
 - **Needs reinforcement**
 - **Not yet assessed**
 
+Few answers, or core concepts not asked about yet, lower the score and keep a learner out of *Strong coverage*, but they are not weak knowledge: *Needs reinforcement* also requires that the assessed concepts average under 60% (accuracy, or the review forecast where there is one). Otherwise a low score is reported as *Developing*.
+
 Structural completion (e.g. *Course 100% complete*) and Knowledge Readiness (e.g. *Bands: mostly developing*) remain strictly distinct and are never merged into a single blended percentage.
 
 ---
