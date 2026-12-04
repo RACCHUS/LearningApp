@@ -2,7 +2,7 @@
 
 **Started:** 2026-12-02, after Phase 2 went live ([EXCEL_WORKBOOK_CHECK.md](EXCEL_WORKBOOK_CHECK.md)).
 **Plan:** [SOFTWARE_LEARNING_PLAN.md](../../SOFTWARE_LEARNING_PLAN.md) §12, Phase 3 (controlled course expansion).
-**Status:** first slice (Word) published to production on 2026-12-03 (UTC). A second version of the Word and Excel courses adds a third concept so learners can take the readiness checks. The second slice (PowerPoint) was published on 2026-12-04. The third slice (Google Sheets) was published on 2026-12-04; its subject migration is not in production yet. Phase 3 is **not** complete: one of its three exit criteria is only partly shown.
+**Status:** first slice (Word) published to production on 2026-12-03 (UTC). A second version of the Word and Excel courses adds a third concept so learners can take the readiness checks. The second slice (PowerPoint) was published on 2026-12-04. The third slice (Google Sheets) was published on 2026-12-04. Phase 3 is **not** complete: one of its three exit criteria is only partly shown.
 
 **Who decided what.** The owner said "Proceed with plan" on 2026-12-02. Every choice below was made by the AI developer (Claude) under the owner's delegation of plan decisions (2026-11-24) and has had no human review.
 
@@ -312,7 +312,7 @@ Checked in production before and after (read-only queries): target `software-goo
 
 Checked on the live site as a guest, in headless Chromium at desktop width: the Library lists the course, its page offers the diagnostic ("16 eligible items across 4 core concepts") and the lesson opens. A diagnostic taken to the end with both version history questions wrong on purpose scored that concept 0% and the other three 100%. "Close report" returned to the course page. There were no console errors. Not tried signed in or on a phone, so adding up a learner's Excel and Google Sheets results was seen on the local database only.
 
-**Subject:** migration `20261212020000_google_sheets_course_subject.sql` gives the course `computer-sciences`. Not in production yet. Until then the Library's "Computing & Information Technology" page does not list the course. Tested on a separate local database with all 223 migrations: the course gets the subject, no other course changes, a subject that is already set is kept, and the migration stops with an error if the subject does not exist.
+**Subject:** migration `20261212020000_google_sheets_course_subject.sql` (RACCHUS/LearningApp#531) gives the course `computer-sciences`. Guarded deploy from `8b2866a8` on 2026-12-04 on the owner's "Check and deploy", deployment id `2026-12-04T18:36:46.734821Z`, two migrations applied (this one and `20261212010000`, see "Found on the way"), production 223/223 with exact parity. On the live site, as a guest, the Library's "Computing & Information Technology" page lists Google Sheets beside Excel, PowerPoint, Word and Programming Fundamentals, and a search for "google sheets" finds the course and its lesson. No published catalog target is without a subject. No web release was needed. Tested before that on a separate local database with all 223 migrations: the course gets the subject, no other course changes, a subject that is already set is kept, and the migration stops with an error if the subject does not exist.
 
 ### Not tested
 
@@ -322,7 +322,7 @@ Checked on the live site as a guest, in headless Chromium at desktop width: the 
 
 ### Found on the way
 
-After a first diagnostic with every answer correct, the course page's overall label says "Needs Reinforcement", although no concept is in that group. It is the same for Excel and is not caused by this course: the overall score gives a concept full weight only after five answers, and anything under 0.60 gets that label. Not changed here. **Fixed separately on 2026-12-04, not in production yet:** with migration `20261212010000_readiness_little_evidence.sql` a low score means "Needs Reinforcement" only when the answers given average under 60%. Otherwise the label is "Developing".
+After a first diagnostic with every answer correct, the course page's overall label said "Needs Reinforcement", although no concept was in that group. It was the same for Excel and not caused by this course: the overall score gives a concept full weight only after five answers, and anything under 0.60 got that label. **Fixed separately (RACCHUS/LearningApp#530) and in production since 2026-12-04:** with migration `20261212010000_readiness_little_evidence.sql` a low score means "Needs Reinforcement" only when the answers given average under 60%. Otherwise the label is "Developing". In production the function was read back and its grants are unchanged; the new label was seen on a local database only, not with a real account. The app's own calculation for exam parts follows the same rule from the next web release.
 
 ## Phase 3 exit criteria
 
@@ -336,7 +336,7 @@ After a first diagnostic with every answer correct, the course page's overall la
 
 0. ~~Make the readiness checks reachable for Word and Excel.~~ Done and live (2026-12-03). Prealgebra has the same gap and belongs to the open-textbook work. Each check now names the concept it tests (see "The second fix"). The two CLEP courses were given the same fix afterwards ([HELD_OUT_CHECKS_DESIGN.md](../content_intelligence/HELD_OUT_CHECKS_DESIGN.md)).
 1. **PowerPoint:** done (slice 2 above).
-2. **Google Sheets:** published (slice 3 above). Next: deploy its subject migration. A checked file for Google Sheets would still need engine work (more than one exercise per attempt, the software context taken from the exercise) and fixtures exported by real Google Sheets, so a Google account, which is the owner's to provide.
+2. **Google Sheets:** done (slice 3 above). A checked file for Google Sheets would still need engine work (more than one exercise per attempt, the software context taken from the exercise) and fixtures exported by real Google Sheets, so a Google account, which is the owner's to provide.
 3. A `.docx` check for Word only if learners use the Word lesson.
 
 None of these is promised by a date.
