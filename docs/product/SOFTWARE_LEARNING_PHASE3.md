@@ -262,7 +262,7 @@ Checked in production afterwards (read-only queries): target `software-powerpoin
 
 Checked on the live site as a guest, in one desktop browser: the course page offers the diagnostic ("12 eligible items across 3 core concepts") and the lesson opens. A diagnostic taken to the end with planned answers (4 of 8 right) scored each concept as answered: slide titles 0%, outline 50%, slide layouts 100%. There were no console errors. Not tried signed in or on a phone.
 
-**Subject:** migration `20261211030000_powerpoint_course_subject.sql` gives the course `computer-sciences`, so that the Library lists it under "Computing & Information Technology". Until that migration is deployed, the course and its lesson are found by searching the whole Library (seen live as a guest), but no subject page lists the course.
+**Subject:** migration `20261211030000_powerpoint_course_subject.sql` (RACCHUS/LearningApp#527) gives the course `computer-sciences`. Guarded deploy from `c3df5341` on 2026-12-04 on the owner's "Check and deploy", deployment id `2026-12-04T16:32:26.042425Z`, one migration applied, production 221/221 with exact parity. On the live site, as a guest, the Library's "Computing & Information Technology" page lists PowerPoint beside Excel, Word and Programming Fundamentals. No published catalog target is without a subject. No web release was needed.
 
 ## Phase 3 exit criteria
 
@@ -275,7 +275,7 @@ Checked on the live site as a guest, in one desktop browser: the course page off
 ## What comes next
 
 0. ~~Make the readiness checks reachable for Word and Excel.~~ Done and live (2026-12-03). Prealgebra has the same gap and belongs to the open-textbook work. Each check now names the concept it tests (see "The second fix"). The two CLEP courses were given the same fix afterwards ([HELD_OUT_CHECKS_DESIGN.md](../content_intelligence/HELD_OUT_CHECKS_DESIGN.md)).
-1. **PowerPoint:** published (slice 2 above). Its subject migration goes out through the guarded deployment.
+1. **PowerPoint:** done (slice 2 above).
 2. **Google Sheets**, reusing the two spreadsheet concepts. With the workbook check it needs engine work first: more than one exercise per attempt, the software context taken from the exercise, and fixtures exported by real Google Sheets. Producing those fixtures needs a Google account, which is the owner's to provide.
 3. A `.docx` check for Word only if learners use the Word lesson.
 
