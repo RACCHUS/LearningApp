@@ -1,0 +1,10 @@
+[
+{"id":"gs-ho-1-1-n","answer":0,"concept":"document-version-history","confidence":0.85,"doubt":"Option 3 (another project) could be argued as a copy case but naming a version fits approved state best."},
+{"id":"gs-ho-1-1-o","answer":3,"concept":"document-version-history","confidence":0.9,"doubt":"Undo history is session-limited; month-old changes need version history."},
+{"id":"gs-ho-1-1-c","answer":3,"concept":"spreadsheet-cell-reference","confidence":0.97,"doubt":"none"},
+{"id":"gs-ho-1-1-k","answer":3,"concept":"spreadsheet-formula-recalculation","confidence":0.95,"doubt":"none"},
+{"id":"gs-pr-1-1-b","answer":2,"concept":"spreadsheet-range-summation","confidence":0.9,"doubt":"2 columns x 6 rows=12; concept could be cell-reference too."},
+{"id":"gs-ho-1-1-g","answer":0,"concept":"spreadsheet-range-summation","confidence":0.95,"doubt":"circular reference"},
+{"id":"gs-ho-1-1-b","answer":1,"concept":"spreadsheet-cell-reference","confidence":0.95,"doubt":"row 3, column G"},
+{"id":"gs-ho-1-1-m","answer":2,"concept":"document-version-history","confidence":0.8,"doubt":"Option 0 loses 50 rows; option 2 copy and take table; option 3 rename does nothing."}
+]

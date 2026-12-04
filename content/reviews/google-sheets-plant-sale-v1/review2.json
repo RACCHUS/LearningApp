@@ -1,0 +1,74 @@
+{
+  "item": "google-sheets-plant-sale-v1",
+  "reviewer_model": "claude-sonnet-5-5",
+  "reviewed_on": "2026-12-04",
+  "sources_fetched": [
+    "https://support.google.com/docs/answer/190843",
+    "https://support.google.com/docs/answer/46977",
+    "https://support.google.com/docs/answer/3093669",
+    "https://support.google.com/docs/answer/66032",
+    "https://support.google.com/docs/answer/49114",
+    "https://support.google.com/docs/answer/1218656",
+    "https://support.google.com/docs/answer/181110",
+    "https://support.google.com/docs/answer/1632199"
+  ],
+  "checks": {
+    "sheets_facts": "pass",
+    "consistency": "pass",
+    "clarity": "fail",
+    "honesty": "pass",
+    "completeness": "pass",
+    "accessibility": "fail",
+    "originality": "pass"
+  },
+  "earlier_changes": [
+    {"id": "R1", "resolved": true, "note": "Block 3 now says to leave the version history with the back arrow at the top left, with a fallback (close the tab and reopen). 190843 confirms a Back control at the top left."},
+    {"id": "R2", "resolved": true, "note": "Block 2 now says to start in A1 and use Tab and Enter to move between cells."},
+    {"id": "R3", "resolved": true, "note": "Esc-before-clicking-another-cell warning is in block 2, and the 'formulas' how_to_check and body step 4 say Press Esc."},
+    {"id": "R4", "resolved": true, "note": "The callout now says no keyboard or screen reader route was found in the help pages for the version list, its menus or naming the spreadsheet, and that nobody tested one. It gives the confirmed shortcuts. It does not say which criteria to skip for naming (see new change N3)."},
+    {"id": "R5", "resolved": true, "note": "The 'named-version' how_to_check and body step 7 say that without the version history the task is partly done, not failed, and that the check and the two after it are left out. That covers the version criteria; the 'names' criterion is not covered (N3)."}
+  ],
+  "unconfirmed_facts": [
+    "Naming the top (newest or current) entry of the version list with More > Name this version, then editing, leaves a fixed named version to restore. 190843 only describes naming 'a previous version' and says nothing of a Current version entry. I know this works in Sheets (the named snapshot stays fixed), but I did not test it.",
+    "Pressing Esc leaves a cell in edit mode unchanged, and clicking another cell while editing a formula inserts a reference. No fetched page says either; I know both to be true. Enter to edit a cell is confirmed by 1632199.",
+    "SUM leaves out a cell that holds words: 3093669 does not say how text is handled. I know it to be true.",
+    "Numbers sit at the right of a cell and words at the left by default: no fetched page says it. I know it is true unless alignment was changed.",
+    "A new spreadsheet is started with a button named New at sheets.google.com: not confirmed. 49114 says the Create button with a plus icon on the Sheets home screen. 'New' is the label in Google Drive. See N1.",
+    "'Google's help says to use a computer for the version history' (block 1): 190843 opens its steps with 'On your computer' but does not say that a computer is required. Mild overstatement; see optional suggestions.",
+    "The Ctrl+/ shortcut list shows 'all' the shortcuts: 181110 calls it the common shortcuts. Not confirmed that it is all.",
+    "Whether a screen reader or keyboard alone can use the version list, the More menu, the Last edit control, or rename the spreadsheet or sheet tab: no fetched page covers it. Unknown. (181110 as fetched also lists 'Rename sheet: Alt+1', which I could not corroborate and do not rely on. 1218656 mentions only double-click.)",
+    "Whether a viewer can delete the copy from Google Drive: not on any fetched page; I believe it is true.",
+    "'If it's a work or school account, the organization may be able to see it': not on a fetched page; I believe it is true.",
+    "Arithmetic (60, 145, 150, 151, twelve cells in B2:C7) is not from Google. I checked it and it is correct.",
+    "Confirmed by pages: formula starts with =, colon range and comma list in SUM (3093669, 46977); formula cells highlighted in colour (46977); Sum: total at the bottom right and Alt+Shift+Q to reach it (66032, 1632199, 181110); rename spreadsheet by clicking its name, then Enter (49114); sheet tab by double-click (1218656); Last edit control, Name this version, Restore this version then Restore, Make a copy, 15 named versions per spreadsheet, naming helps avoid merging, Only show named versions, edit permission needed, Back at the top left (190843); version history Ctrl+Alt+Shift+H and Mac equivalent, sheet menu Alt+Shift+S, screen reader Ctrl+Alt+Z, Undo (181110)."
+  ],
+  "required_changes": [
+    {
+      "id": "N1",
+      "check": "clarity",
+      "problem": "Block 2 says to start a new spreadsheet with 'New'. 49114 describes the Create button with a plus icon on the Sheets home screen, so a beginner at sheets.google.com may not find a button called New.",
+      "replacement": "Go to sheets.google.com and start a blank spreadsheet: click Blank spreadsheet (the plus icon), or the Create or New button if you see one of those instead. It is called Untitled spreadsheet."
+    },
+    {
+      "id": "N2",
+      "check": "clarity",
+      "problem": "In block 3, the learner is told that when viewing Checked totals, 'C8 shows 145 and C2 shows 24'. 190843 says that in Sheets the version view hides unmodified rows by default, so rows 2 and 8 may not be on screen and the learner may think they have the wrong version.",
+      "replacement": "Open the version history again and choose Checked totals. You are only looking at it at this point. If rows are missing, click Show unmodified rows at the bottom right. C8 shows 145 and C2 shows 24."
+    },
+    {
+      "id": "N3",
+      "check": "accessibility",
+      "problem": "The callout says that a learner who can't do the naming, history or menu steps should leave them out, and the rubric says what to skip for the version history. But the 'names' criterion (spreadsheet and sheet tab names) has no skip, though the callout says no tested keyboard or screen reader route exists for naming. Such a learner would be marked as failing.",
+      "replacement": "Add to the 'names' how_to_check: 'If you can't rename the spreadsheet or the tab with your tools, leave out this check: the task is then partly done, not failed.' And in body step 1: 'Read the name at the top of the window and the tab at the bottom; leave this out if you couldn't rename them with your tools.' In the callout, replace 'If you can't do those steps with your tools, do the rest and leave them out.' with 'If you can't do those steps with your tools, do the rest and leave out the matching checks in the task: the task is then partly done, not failed.'"
+    }
+  ],
+  "optional_suggestions": [
+    "Block 1: change 'Google's help says to use a computer for the version history' to 'Google's help steps for the version history are written for a computer', which is what 190843 shows.",
+    "Callout: say 'Ctrl+/ lists the common keyboard shortcuts', and say what Alt+Shift+S is for, or drop it: as written it opens the tab menu with no use named, and 1218656 shows no rename item in it.",
+    "Version history: the top entry may be labelled Current version; say 'the top entry'. Also mention that the Make a copy dialog asks for a name and place and offers sharing with the same people; leave sharing unticked.",
+    "Mention that after the restore, Sheets clears the cell-by-cell edit history for changes before the restore (190843); it supports the make-a-copy advice.",
+    "Add 'Only show named versions' to body step 7 to match the rubric.",
+    "Say how to delete the copy (in Google Drive) or note that it was not tested."
+  ],
+  "verdict": "changes_required"
+}

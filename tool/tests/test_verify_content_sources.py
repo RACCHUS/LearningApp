@@ -233,7 +233,8 @@ class DeclaredUseTests(unittest.TestCase):
                          "content/clep_introductory_psychology.yaml",
                          "content/excel_fundamentals.yaml",
                          "content/word_fundamentals.yaml",
-                         "content/powerpoint_fundamentals.yaml"):
+                         "content/powerpoint_fundamentals.yaml",
+                         "content/google_sheets_fundamentals.yaml"):
             self.assertEqual(v.publish_check(root, manifest), [], manifest)
 
 

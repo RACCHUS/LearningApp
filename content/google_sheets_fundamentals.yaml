@@ -1,0 +1,416 @@
+# Google Sheets pilot curriculum. Software learning plan Phase 3, third slice
+# (2026-12-04): a fourth software title, and the first to reuse concepts of
+# another one (docs/product/SOFTWARE_LEARNING_PHASE3.md).
+# Study material with 12 practice questions (all reviewed in
+# content/practice/google_sheets_fundamentals.yaml), flashcards and a
+# self-checked hands-on task (performance_task block, ingestion plan §8.8;
+# review in content/reviews/google-sheets-plant-sale-v1/). Its independent
+# held-out checks are in content/held_out/google_sheets_fundamentals.yaml (D-14).
+# Nothing is uploaded or machine-checked: the hands-on task is self-checked
+# against a published rubric and awards nothing.
+# No Google Sheets application is recreated inside LearningApp.
+source_release:
+  id: "google-docs-editors-help-2026-12"
+  publisher: "Google"
+  title: "Google Docs Editors Help: Add formulas and functions, SUM and Find what's changed in a file"
+  version: "online-reference-2026-12"
+  source_url: "https://support.google.com/docs/answer/190843"
+  retrieved_at: "2026-12-04T00:00:00Z"
+  license: "Proprietary documentation — reference link only"
+  license_name: "Google Docs Editors Help"
+  rights_note: "Lessons are independently authored; no Google screenshots, trademarks as branding, or help text are redistributed."
+  metadata:
+    use: "reference"  # declared operation (ingestion plan v1.2 §6; slice 5)
+    checksum_status: "unverified_remote_document"
+    checksum_verification_note: "Online help pages; no archived artifact is pinned (ingestion plan D-6, 2026-11-24)."
+target:
+  slug: "software-google-sheets-fundamentals"
+  title: "Google Sheets Fundamentals"
+  target_type: "course"
+  version_code: "SHEETS-PILOT-1"
+  version_title: "Totals That Follow the Data, and Version History"
+  version_description: "Guided practice in the real Google Sheets: one lesson on cell references, adding up ranges, totals that follow the data and going back to an earlier version. The first three topics are the same as in Microsoft Excel Fundamentals. Not a software replica or a professional credential."
+  # Plan v2.6 §7.1: software documentation changes, so review every 9 months (V2).
+  volatility_class: "V2"
+domains:
+  - code: "SHEETS-1"
+    title: "Reliable Totals in a Shared Spreadsheet"
+    description: "Add up columns with formulas and go back to an earlier version when something goes wrong."
+    weight: 1.0
+    sort_order: 1
+    importance: "core"
+    source_release_id: "google-docs-editors-help-2026-12"
+    citation: "Google Docs Editors Help — Add formulas and functions to a spreadsheet; SUM; Find what's changed in a file"
+    objectives:
+      - code: "SHEETS-1.1"
+        title: "Keep a total right and get back to a checked version"
+        description: "Write totals that follow the data, check which cells they use, and name and restore a version of the spreadsheet."
+        importance: "core"
+        sort_order: 1
+        source_release_id: "google-docs-editors-help-2026-12"
+        citation: "Google Docs Editors Help — Add formulas and functions to a spreadsheet; SUM; Find what's changed in a file"
+        concepts:
+          # The first three are the concepts of content/excel_fundamentals.yaml,
+          # word for word: the same knowledge, so one record for both courses.
+          - slug: "spreadsheet-cell-reference"
+            name: "Spreadsheet Cell References"
+            emoji: "📍"
+            short_definition: "A coordinate that identifies a cell by its column and row."
+            description: "Cell addresses such as C2 refer to values in a spreadsheet independently of the application used."
+            source_release_id: "google-docs-editors-help-2026-12"
+            citation: "Google Docs Editors Help — Add formulas and functions to a spreadsheet"
+            prerequisites: []
+          - slug: "spreadsheet-range-summation"
+            name: "Spreadsheet Range Summation"
+            emoji: "➕"
+            short_definition: "Adding the numeric values across a specified cell range."
+            description: "A range expression identifies contiguous cells; a sum formula combines their numeric values."
+            source_release_id: "google-docs-editors-help-2026-12"
+            citation: "Google Docs Editors Help — SUM"
+            prerequisites: ["spreadsheet-cell-reference"]
+          - slug: "spreadsheet-formula-recalculation"
+            name: "Spreadsheet Formula Recalculation"
+            emoji: "🔄"
+            short_definition: "A formula's result updates when a cell it refers to changes."
+            description: "A formula stores a calculation, not its answer. When a cell it refers to changes, the spreadsheet works the result out again; a typed number stays as it was."
+            source_release_id: "google-docs-editors-help-2026-12"
+            citation: "Google Docs Editors Help — Add formulas and functions to a spreadsheet"
+            prerequisites: ["spreadsheet-cell-reference"]
+          - slug: "document-version-history"
+            name: "Version History"
+            emoji: "🕘"
+            short_definition: "A list of earlier states of a file that you can look at, name and go back to."
+            description: "Software that saves your work as you go also saves your mistakes. A version history keeps earlier states of the whole file, so you can look at one, give it a name or restore it. Other online office software has one too, not only Google Sheets."
+            source_release_id: "google-docs-editors-help-2026-12"
+            citation: "Google Docs Editors Help — Find what's changed in a file"
+            prerequisites: []
+        flashcards:
+          - front: "What does =SUM(C2:C4,C7) add?"
+            back: "Every cell from C2 to C4, and C7 as well. A colon makes a range, and a comma adds another cell or range."
+            concept_slugs: ["spreadsheet-range-summation"]
+            citation: "Google Docs Editors Help — SUM"
+          - front: "You type a formula in Google Sheets and see the words of the formula, not a number. What is missing?"
+            back: "The equals sign. A formula has to begin with =."
+            concept_slugs: ["spreadsheet-range-summation"]
+            citation: "Google Docs Editors Help — Add formulas and functions to a spreadsheet"
+          - front: "How can you see which cells a formula uses in Google Sheets?"
+            back: "Click the cell that holds the formula. The cells it uses are highlighted in colour."
+            concept_slugs: ["spreadsheet-cell-reference", "spreadsheet-range-summation"]
+            citation: "Google Docs Editors Help — Add formulas and functions to a spreadsheet"
+          - front: "A total was typed over its formula with the same number. Why is that a problem if it looks right?"
+            back: "It has no link to the amounts any more, so it stays the same when one of them changes."
+            concept_slugs: ["spreadsheet-formula-recalculation"]
+            citation: "Google Docs Editors Help — Add formulas and functions to a spreadsheet"
+          - front: "How do you open the version history in Google Sheets on a computer?"
+            back: "Click the Last edit icon at the top right, or press Ctrl+Alt+Shift+H (on a Mac, Command+Option+Shift+H)."
+            concept_slugs: ["document-version-history"]
+            citation: "Google Docs Editors Help — Find what's changed in a file; Keyboard shortcuts for Google Sheets"
+          - front: "What does restoring an earlier version change?"
+            back: "The whole spreadsheet goes back to that state, not just the part that went wrong. To keep newer work, make a copy of the old version and take what you need from it."
+            concept_slugs: ["document-version-history"]
+            citation: "Google Docs Editors Help — Find what's changed in a file"
+        lessons:
+          - title: "Reliable Totals in Google Sheets"
+            description: "Use the real Google Sheets to add up a plant sale, see why a typed total goes wrong, and bring back a checked version."
+            emoji: "🪴"
+            # Not tagged "spreadsheet": that tag attaches the short help lesson
+            # "Showing percentages in Excel" (content/bridges/), which is about Excel.
+            tags: ["formulas", "google-sheets", "guided-practice", "version-history", "software-learning", "ai-generated"]
+            source_release_id: "google-docs-editors-help-2026-12"
+            citation: "Google Docs Editors Help — Add formulas and functions to a spreadsheet; SUM; Find what's changed in a file"
+            concept_slugs:
+              - "spreadsheet-cell-reference"
+              - "spreadsheet-range-summation"
+              - "spreadsheet-formula-recalculation"
+              - "document-version-history"
+            blocks:
+              - sort_order: 1
+                block_type: "markdown"
+                content:
+                  text: "Google Sheets is a spreadsheet you use in a web browser. Cells, ranges and SUM work much as they do in other spreadsheets: the column letter and the row number name a cell, a colon makes a range, and a formula begins with =. Two things make a difference in daily use. Google Sheets saves your changes by itself while you are online, so a mistake is saved as well. And it keeps a version history, so you can go back to the spreadsheet as it was before the mistake. Follow these instructions while working in the real Google Sheets, on a computer: the steps for the version history in Google's help are written for one. You need a Google account of your own. Nothing is connected to LearningApp."
+              - sort_order: 2
+                block_type: "markdown"
+                content:
+                  text: |
+                    Go to sheets.google.com and start a blank spreadsheet. The button has a plus sign, and may be called Blank spreadsheet, Create or New. Your new spreadsheet is called Untitled spreadsheet. Click that name at the top, type **Plant sale practice** and press Enter. Then double-click the tab at the bottom of the window, type **Sale** and press Enter. Type in this table, starting in cell A1. The sale is made up, so don't use real records. Press Tab to go one cell to the right, and Enter at the end of a row to go to the start of the next one.
+
+                    | Plant | Pots | Takings |
+                    |---|---|---|
+                    | Tomato | 12 | 24 |
+                    | Basil | 15 | 30 |
+                    | Mint | 9 | 18 |
+                    | Lavender | 8 | 40 |
+                    | Sunflower | 10 | 15 |
+                    | Chilli | 6 | 18 |
+
+                    The headings are in row 1, so the plants are in rows 2 to 7. Type only numbers in columns B and C. SUM leaves out a cell that holds words, such as "about 40".
+
+                    Type the label **Total** in A8. In B8, type =SUM(B2:B7) and press Enter. Google Sheets may suggest a formula while you type; you can accept it if it is the one you want, or go on typing. In C8, type =SUM(C2:C7). The totals are 60 pots and 145 in takings.
+
+                    Check which cells a total uses: click C8. The cells in the formula are highlighted in colour, and the highlight should start at C2 and end at C7. Without seeing the colours, press Enter on C8 to read the formula itself, then Esc to leave it as it was. Always press Esc before you click another cell. Otherwise Google Sheets may add that cell to the formula.
+
+                    Now change C5 from 40 to 45. C8 shows 150, because C5 is one of the cells it adds. B8 still shows 60. Change C5 back to 40.
+              - sort_order: 3
+                block_type: "markdown"
+                content:
+                  text: |
+                    The totals are right, so name this version now, before you change anything else.
+
+                    1. Open the version history: click the **Last edit** icon at the top right, or press Ctrl+Alt+Shift+H (on a Mac, Command+Option+Shift+H). The versions are listed in a panel on the right.
+                    2. Next to the newest version, at the top of the list, choose **More** (three dots), then **Name this version**. Type **Checked totals** and press Enter.
+                    3. Leave the version history with the back arrow at the top left. If you can't find it, close the browser tab and open the spreadsheet again from sheets.google.com.
+
+                    Next, make a mistake on purpose. Click C8, type 145 over the formula and press Enter. The sheet looks exactly as before. Now change C2 from 24 to 30. The takings have gone up by 6, but C8 still says 145, because a typed number has no link to the cells above it.
+
+                    Bring the checked version back:
+
+                    1. Open the version history again and choose **Checked totals**. You are only looking at it at this point. If rows are missing, choose **Show unmodified rows** at the bottom right. C8 shows 145 and C2 shows 24.
+                    2. Click **Restore this version**, then **Restore**.
+                    3. Click C8. It holds =SUM(C2:C7) again.
+
+                    Four things are worth knowing:
+
+                    - **Restoring takes the whole spreadsheet back.** Good changes made after that version go too. If you need to keep them, choose **More** next to the old version, then **Make a copy**. Google Sheets makes a separate spreadsheet, and you can take what you need from it.
+                    - **Names keep versions apart.** Google may combine versions from time to time, and says that naming them helps prevent it. A spreadsheet can have up to 15 named versions.
+                    - **You need permission to edit.** Someone who can only view a spreadsheet can't see its version history.
+                    - **Undo is quicker for something you have just done.** Press Ctrl+Z (on a Mac, Command+Z).
+              - sort_order: 4
+                block_type: "callout"
+                content:
+                  type: "info"
+                  title: "Accessibility and privacy"
+                  body: "To use Google Sheets with a screen reader, turn on its screen reader support with Ctrl+Alt+Z (on a Mac, Command+Option+Z). Ctrl+/ (Command+/) lists common keyboard shortcuts. The help pages used for this lesson give a shortcut for opening the version history, but no keyboard or screen reader route through its list and menus, and the steps for renaming a spreadsheet and its tab use clicks. Nobody has tested another way for this lesson. If you can't do those steps with your tools, do the rest and leave out the matching checks in the task: the task is then partly done, not failed. The practice data is made up; do not substitute real records. The spreadsheet is stored in your own Google account, and nothing you make there is sent to LearningApp. If it's a work or school account, the organization may be able to see it. LearningApp is not connected with Google."
+              - sort_order: 5
+                block_type: "practice_prompt"
+                content:
+                  prompt: "A friend shares a spreadsheet with you, with a total at the bottom of a column of amounts. The total is right today. How would you find out whether it will still be right next week, after some of the amounts have changed?"
+                  answer: "Click the total, or press Enter on it to read what it holds. If it holds only a number, it was typed and won't change. If it holds a formula such as =SUM(C2:C7), check that the range starts at the first amount and ends at the last. As a test, change one amount and see whether the total changes by the same number, then undo the change with Ctrl+Z (on a Mac, Command+Z). If you need to repair the total and you can edit the file, name the current version first, so that you can go back."
+              - sort_order: 6
+                block_type: "performance_task"
+                content:
+                  task_id: "google-sheets-plant-sale-v1"
+                  title: "Hands-on task: total a plant sale and bring back a checked version"
+                  verification: "self_check"
+                  brief: "Build the Plant sale practice spreadsheet from this lesson in the real Google Sheets, name a version, spoil a total on purpose and restore the version. Then check your own work against the rubric below. The questions in this lesson test what you know; this task lets you practise doing it."
+                  deliverable: "A spreadsheet named **Plant sale practice** with a sheet named **Sale**: the headings in row 1, the six plants in rows 2 to 7, the label **Total** in A8, SUM formulas in B8 and C8, and a version named **Checked totals** that you have restored."
+                  criteria:
+                    - id: "names"
+                      text: "The spreadsheet is named Plant sale practice and its sheet is named Sale."
+                      how_to_check: "Read the name at the top of the window and the tab at the bottom. If you can't rename them with your tools, leave out this check: the task is then partly done, not failed."
+                    - id: "layout"
+                      text: "A1, B1 and C1 hold Plant, Pots and Takings, the six plants are in rows 2 to 7 in the lesson's order, and A8 says Total."
+                      how_to_check: "Compare each row with the lesson's table."
+                    - id: "numbers"
+                      text: "The pots and the takings are numbers, not words."
+                      how_to_check: "Select C2 to C7: at the bottom right, Google Sheets shows Sum: 145. Select B2 to B7: it shows Sum: 60. On the keyboard, Alt+Shift+Q (on a Mac, Option+Shift+Q) moves to that box. If a sum is too small, one of the cells holds words or something else that isn't a plain number (words usually sit at the left of a cell, numbers at the right): type it again."
+                    - id: "formulas"
+                      text: "B8 holds =SUM(B2:B7) and C8 holds =SUM(C2:C7). Neither is a typed number."
+                      how_to_check: "Click B8 and press Enter: you see the formula, not 60. Press Esc. Then click C8 and press Enter: you see the formula, not 145. Press Esc."
+                    - id: "range"
+                      text: "Each total uses the six amounts above it, once each."
+                      how_to_check: "Click B8, then C8. The highlighted cells go from row 2 to row 7 in the same column. Without seeing the colours, read the range in the formula: it starts at row 2 and ends at row 7."
+                    - id: "follows-data"
+                      text: "The total follows the data."
+                      how_to_check: "Change C5 from 40 to 45: C8 shows 150 and B8 still shows 60. Change C5 back: C8 shows 145."
+                    - id: "named-version"
+                      text: "The version history has a version named Checked totals."
+                      how_to_check: "Open the version history (the Last edit icon at the top right, or Ctrl+Alt+Shift+H; on a Mac, Command+Option+Shift+H). If the list is long, turn on Only show named versions. If you can't use the version history with your tools, leave out this check and the two after it: the task is then partly done, not failed."
+                    - id: "restored"
+                      text: "After you typed 145 over the formula in C8, changed C2 to 30 and restored Checked totals, both are as they were."
+                      how_to_check: "C2 shows 24, and clicking C8 and pressing Enter shows =SUM(C2:C7). Press Esc. If C8 holds only 145, the version was named after the mistake: type the formula again, name the version and repeat the exercise."
+                    - id: "copy"
+                      text: "Optional: you can get something out of an old version without restoring it."
+                      how_to_check: "In the version history, choose More next to Checked totals, then Make a copy. The copy is a separate spreadsheet, and Plant sale practice doesn't change. If you don't need the copy, you can delete it in Google Drive."
+                  exemplar: |
+                    A finished Sale sheet looks like this (row 8 shows the formula each cell holds and the value it displays):
+
+                    | | A | B | C |
+                    |---|---|---|---|
+                    | **1** | Plant | Pots | Takings |
+                    | **2** | Tomato | 12 | 24 |
+                    | **3** | Basil | 15 | 30 |
+                    | **4** | Mint | 9 | 18 |
+                    | **5** | Lavender | 8 | 40 |
+                    | **6** | Sunflower | 10 | 15 |
+                    | **7** | Chilli | 6 | 18 |
+                    | **8** | Total | =SUM(B2:B7), showing 60 | =SUM(C2:C7), showing 145 |
+
+                    With C5 changed to 45, C8 shows **150**. With 145 typed over the formula and C2 changed to 30, C8 still shows **145**, although the six takings add up to 151. After restoring **Checked totals**, C2 is 24 and C8 is a formula again.
+                  body: |
+                    **Hands-on task: total a plant sale and bring back a checked version.** Build the Plant sale practice spreadsheet from this lesson in the real Google Sheets: a sheet named Sale with the headings in row 1, the six plants in rows 2 to 7, Total in A8, =SUM(B2:B7) in B8 and =SUM(C2:C7) in C8. Name the version Checked totals. Then type 145 over the formula in C8, change C2 to 30, and restore Checked totals.
+
+                    Check your work:
+
+                    1. The spreadsheet is named Plant sale practice and its sheet is named Sale. Leave this out if you can't rename them with your tools.
+                    2. A1, B1 and C1 hold Plant, Pots and Takings, the plants are in rows 2 to 7 in the lesson's order, and A8 says Total.
+                    3. Selecting C2 to C7 shows Sum: 145 at the bottom right, and selecting B2 to B7 shows Sum: 60, so the cells hold numbers.
+                    4. Clicking B8 and pressing Enter shows =SUM(B2:B7), and clicking C8 and pressing Enter shows =SUM(C2:C7). Press Esc each time before you click another cell.
+                    5. The cells highlighted for each total go from row 2 to row 7 in the same column, and the formula names the same rows.
+                    6. Changing C5 from 40 to 45 makes C8 show 150 and leaves B8 at 60; changing it back makes C8 show 145.
+                    7. The version history has a version named Checked totals. Only show named versions makes a long list shorter. If you can't use the version history with your tools, leave out steps 7 to 9: the task is then partly done, not failed.
+                    8. After the restore, C2 shows 24 and C8 holds =SUM(C2:C7) again.
+                    9. Optional: More, then Make a copy, next to Checked totals makes a separate spreadsheet and leaves Plant sale practice as it is.
+
+                    Self-checked against a published rubric. It isn't independently verified, so it doesn't count toward readiness or award skills.
+            terms:
+              - term: "Range"
+                definition: "A block of cells named by its first and last cell, with a colon between them."
+                example: "B2:C7 is the pots and takings of all six plants, twelve cells."
+              - term: "Version history"
+                definition: "The list of earlier states of a file."
+                example: "The version named Checked totals shows the plant sale before the mistake in C8."
+              - term: "Restore"
+                definition: "Make an earlier version the current one again."
+                example: "Restoring Checked totals brings back the formula in C8 and the 24 in C2."
+            concepts:
+              - concept_text: "A total is only as good as its link to the data, and a saved file is only as safe as your way back to a good version."
+                example_text: "A typed 145 looks the same as =SUM(C2:C7) until one of the takings changes. If you named a version while the totals were right, you can return to it."
+                key_points:
+                  - "Cell addresses, ranges and SUM work much the same in other spreadsheets."
+                  - "Name a version when the spreadsheet is in a state you may want back."
+                  - "Restoring changes the whole spreadsheet; a copy of an old version leaves it alone."
+            questions:
+              - id: "gs-pr-1-1-a"
+                question_text: "In the Plant Sale sheet, the takings for lavender are in the third column and the fifth row. What is the address of that cell?"
+                options:
+                  - "E3"
+                  - "C5"
+                  - "5C"
+                  - "C3"
+                correct_answer: 1
+                type: "mcq"
+                explanation: "The third column is C and the row is 5, so the address is C5: the letter comes first. E3 swaps the two, and is the fifth column and the third row."
+                concept_slugs: ["spreadsheet-cell-reference"]
+                citation: "Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)"
+              - id: "gs-pr-1-1-b"
+                question_text: "How many cells are in the range B2:C7, which holds the pots and the takings of all six plants?"
+                options:
+                  - "2"
+                  - "6"
+                  - "12"
+                  - "14"
+                correct_answer: 2
+                type: "mcq"
+                explanation: "The range covers two columns, B and C, and six rows, 2 to 7: 2 × 6 = 12. Rows 2 to 7 are six rows because both 2 and 7 count."
+                concept_slugs: ["spreadsheet-cell-reference", "spreadsheet-range-summation"]
+                citation: "Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)"
+              - id: "gs-pr-1-1-c"
+                question_text: "In the Plant Sale sheet, tomato, basil, mint and chilli are in rows 2, 3, 4 and 7. Which formula adds the takings in column C for just those four plants?"
+                options:
+                  - "=SUM(C2:C4,C7)"
+                  - "=SUM(C2:C7)"
+                  - "=SUM(C2,C4,C7)"
+                  - "=SUM(C2:C4)"
+                correct_answer: 0
+                type: "mcq"
+                explanation: "C2:C4 covers rows 2, 3 and 4, and the comma adds one more cell, C7: 24 + 30 + 18 + 18 = 90. =SUM(C2:C7) adds all six plants, =SUM(C2,C4,C7) leaves out basil and =SUM(C2:C4) leaves out chilli."
+                concept_slugs: ["spreadsheet-range-summation"]
+                citation: "Google Docs Editors Help - SUM (reference only; original item)"
+              - id: "gs-pr-1-1-d"
+                question_text: "The takings in C2 to C7 should be 24, 30, 18, 40, 15 and 18, but someone typed the words \"about 40\" in C5. What does =SUM(C2:C7) show?"
+                options:
+                  - "145"
+                  - "105"
+                  - "40"
+                  - "185"
+                correct_answer: 1
+                type: "mcq"
+                explanation: "Words are not a number, so SUM leaves that cell out: 24 + 30 + 18 + 15 + 18 = 105. Type 40 on its own in C5 and the total is 145."
+                concept_slugs: ["spreadsheet-range-summation"]
+                citation: "Google Docs Editors Help - SUM (reference only; original item)"
+              - id: "gs-pr-1-1-e"
+                question_text: "You click B8, which holds =SUM(B2:B7), and the cells B2 to B7 are highlighted in a colour. What does the highlight tell you?"
+                options:
+                  - "Those cells contain mistakes"
+                  - "Those cells were changed most recently"
+                  - "Those cells can no longer be edited"
+                  - "Those cells are the ones the formula uses"
+                correct_answer: 3
+                type: "mcq"
+                explanation: "Google Sheets highlights the cells that a formula uses, so you can see at once whether the range starts and ends in the right place. The highlight says nothing about mistakes, recent changes or permission to edit."
+                concept_slugs: ["spreadsheet-range-summation"]
+                citation: "Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)"
+              - id: "gs-pr-1-1-f"
+                question_text: "Someone types SUM(C2:C7) in C8, without an equals sign in front. What does C8 show?"
+                options:
+                  - "The words SUM(C2:C7)"
+                  - "The total of the six amounts"
+                  - "The number 0"
+                  - "The first amount, from C2"
+                correct_answer: 0
+                type: "mcq"
+                explanation: "A formula has to begin with =. Without it, Google Sheets treats what you typed as ordinary text and shows it as it is."
+                concept_slugs: ["spreadsheet-range-summation"]
+                citation: "Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)"
+              - id: "gs-pr-1-1-g"
+                question_text: "In the Plant Sale sheet, B8 adds the pots in B2 to B7 and C8 adds the takings in C2 to C7. You change one of the takings, C5, from 40 to 45. What happens to the two totals?"
+                options:
+                  - "Both totals go up by 5"
+                  - "Both totals stay as they were"
+                  - "C8 goes up by 5 and B8 stays the same"
+                  - "B8 goes up by 5 and C8 stays the same"
+                correct_answer: 2
+                type: "mcq"
+                explanation: "C5 is one of the cells that C8 adds, so C8 goes from 145 to 150. B8 uses only cells in column B, and none of those changed."
+                concept_slugs: ["spreadsheet-formula-recalculation"]
+                citation: "Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)"
+              - id: "gs-pr-1-1-h"
+                question_text: "C8 holds =SUM(C2:C7) and shows 145. Someone types the number 145 over the formula. When does the sheet first show a wrong total?"
+                options:
+                  - "As soon as they press Enter"
+                  - "When one of the six amounts is changed"
+                  - "When another cell is clicked"
+                  - "When the sheet is renamed"
+                correct_answer: 1
+                type: "mcq"
+                explanation: "At first the typed 145 is correct, so nothing looks wrong. It is no longer connected to the amounts, so it stays 145 when one of them changes, and then it is wrong."
+                concept_slugs: ["spreadsheet-formula-recalculation"]
+                citation: "Google Docs Editors Help - Add formulas and functions to a spreadsheet (reference only; original item)"
+              - id: "gs-pr-1-1-i"
+                question_text: "In version history you give a version the name \"Checked totals\". What does that do?"
+                options:
+                  - "It stops other people from changing the totals"
+                  - "It makes a second file called Checked totals"
+                  - "It changes the name at the top of the spreadsheet"
+                  - "It labels that version so you can find it again"
+                correct_answer: 3
+                type: "mcq"
+                explanation: "A name is a label in the list of versions. The spreadsheet keeps its own name, nobody is locked out, and no second file is made."
+                concept_slugs: ["document-version-history"]
+                citation: "Google Docs Editors Help - Find what's changed in a file (reference only; original item)"
+              - id: "gs-pr-1-1-j"
+                question_text: "In version history you click an earlier version, and it appears on the screen. What has happened to your spreadsheet?"
+                options:
+                  - "Nothing yet: you are only looking at the version"
+                  - "It has gone back to the earlier version"
+                  - "The later versions have been deleted"
+                  - "A copy of the earlier version has been made"
+                correct_answer: 0
+                type: "mcq"
+                explanation: "Clicking a version only shows it to you. The spreadsheet goes back to it when you click Restore this version and then Restore."
+                concept_slugs: ["document-version-history"]
+                citation: "Google Docs Editors Help - Find what's changed in a file (reference only; original item)"
+              - id: "gs-pr-1-1-k"
+                question_text: "Google Sheets saves your changes by itself while you are online. What does that mean for a mistake you make?"
+                options:
+                  - "It isn't saved until you close the spreadsheet"
+                  - "It's corrected the next time you open the spreadsheet"
+                  - "It's saved too, so you need undo or an earlier version"
+                  - "It can't be put right once it has been saved"
+                correct_answer: 2
+                type: "mcq"
+                explanation: "Every change is saved, whether it was a good idea or not. Undo takes back something you have just done, and version history takes you back to an earlier state of the spreadsheet."
+                concept_slugs: ["document-version-history"]
+                citation: "Google Docs Editors Help - Create, name and save a file (reference only; original item)"
+              - id: "gs-pr-1-1-l"
+                question_text: "You are using Google Sheets on a computer. How do you open the version history?"
+                options:
+                  - "Double-click the sheet's tab at the bottom"
+                  - "Click the Last edit icon at the top right"
+                  - "Click Sum at the bottom right"
+                  - "Click the spreadsheet's name at the top"
+                correct_answer: 1
+                type: "mcq"
+                explanation: "The Last edit icon at the top right opens the list of versions. Double-clicking a tab or clicking the name lets you change a name, and Sum at the bottom right shows quick calculations."
+                concept_slugs: ["document-version-history"]
+                citation: "Google Docs Editors Help - Find what's changed in a file (reference only; original item)"
