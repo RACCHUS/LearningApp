@@ -11,8 +11,6 @@ void main() {
       expect(config.primaryColorHex, equals('#0288D1'));
       expect(config.secondaryColorHex, equals('#00897B'));
       expect(config.primaryColorValue, equals(0xFF0288D1));
-      expect(config.features.enableByokAi, isTrue);
-      expect(config.features.enableAdultLiteracy, isTrue);
     });
 
     test('serializes and deserializes custom white-label branding from JSON cleanly', () {
@@ -28,12 +26,8 @@ void main() {
         'dark_secondary_color_hex': '#81C784',
         'terms_of_service_url': 'https://civics.example.org/terms',
         'privacy_policy_url': 'https://civics.example.org/privacy',
-        'features': {
-          'enable_byok_ai': false,
-          'enable_hands_free': true,
-          'enable_adult_literacy': true,
-          'custom_civic_quiz': true,
-        },
+        // Older brand files carry this block. It never had an effect.
+        'features': {'enable_byok_ai': true},
       };
 
       final config = BrandConfigCore.fromJson(customJson);
@@ -45,18 +39,12 @@ void main() {
       expect(config.darkPrimaryColorValue, equals(0xFF64B5F6));
       expect(config.darkSecondaryColorValue, equals(0xFF81C784));
 
-      // Features
-      expect(config.features.enableByokAi, isFalse);
-      expect(config.features.enableHandsFree, isTrue);
-      expect(config.features.isEnabled('custom_civic_quiz'), isTrue);
-      expect(config.features.isEnabled('non_existent_flag'), isFalse);
-
       // Roundtrip
       final encoded = config.toJson();
       final roundtripped = BrandConfigCore.fromJson(encoded);
       expect(roundtripped.appName, equals(config.appName));
       expect(roundtripped.primaryColorHex, equals(config.primaryColorHex));
-      expect(roundtripped.features.enableByokAi, isFalse);
+      expect(encoded, isNot(contains('features')));
     });
 
     test('parseJsonString handles invalid or malformed JSON with graceful fallback', () {

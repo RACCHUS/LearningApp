@@ -32,6 +32,7 @@ IconData helpIconForTopic(HelpTopic topic) => switch (topic.id) {
       'life-skills-pictures' => Icons.health_and_safety_outlined,
       'find-learning' => Icons.search_rounded,
       'learning-paths' => Icons.route_rounded,
+      'experimental-label' => Icons.science_outlined,
       'study-timer-breaks' => Icons.timer_outlined,
       'focus-mode' => Icons.center_focus_strong_rounded,
       'study-batch-size' => Icons.view_carousel_rounded,
@@ -197,6 +198,22 @@ HelpVisualGuide helpVisualGuideFor(HelpTopic topic) {
             icon: Icons.history_outlined,
             label: 'Come back later',
             spokenInstruction: 'You can return and keep your progress.',
+          ),
+        ],
+      );
+    case 'experimental-label':
+      return const HelpVisualGuide(
+        icon: Icons.science_outlined,
+        steps: [
+          HelpVisualStep(
+            icon: Icons.science_outlined,
+            label: 'Still being checked',
+            spokenInstruction: 'Experimental means you can use this, but we are still checking how well it works.',
+          ),
+          HelpVisualStep(
+            icon: Icons.touch_app_outlined,
+            label: 'You choose',
+            spokenInstruction: 'It is optional. You can keep learning without it.',
           ),
         ],
       );

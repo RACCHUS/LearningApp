@@ -95,7 +95,9 @@ channel.
    ~~~
 
    Add `--site-verification TOKEN` to put a Search Console verification tag on
-   the homepage.
+   the homepage. TOKEN is the tag's `content` value only. Once the site is
+   verified, pass the same token in every later release, or Google drops the
+   verification.
 4. **Deploy to a preview channel and check it.**
 
    ~~~sh
@@ -116,7 +118,8 @@ channel.
 6. **Search engines.** In Google Search Console, add the site, verify it with
    the HTML tag method (rebuild with `--site-verification`), and submit
    `https://learningapp-guides.web.app/sitemap.xml`. This step needs the
-   owner's Google account.
+   owner's Google account. **Not done yet** (put off on 2026-12-04). Choose the
+   "URL prefix" property type: "Domain" needs a domain we own.
 
 Switching the site off, and rolling back, are in
 `public_site/EMERGENCY_ROLLBACK_RUNBOOK.md`.

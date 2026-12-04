@@ -30,6 +30,10 @@ void main() {
     expect(firstTitle('mock exam'), 'Mock exams');
   });
 
+  test('the label learners see on new features is explained', () {
+    expect(firstTitle('Experimental'), 'What "Experimental" means');
+  });
+
   test('search is case and punctuation insensitive', () {
     expect(firstTitle('POMODORO!'), 'Study timer & breaks');
   });

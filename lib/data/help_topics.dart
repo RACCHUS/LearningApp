@@ -77,6 +77,15 @@ const helpTopics = <HelpTopic>[
     actionRoute: '/library',
   ),
   HelpTopic(
+    id: 'experimental-label',
+    category: HelpCategory.gettingStarted,
+    title: 'What "Experimental" means',
+    summary: 'A feature you can use that we are still checking.',
+    body:
+        'Experimental means the feature works, but we have not finished checking how well it works or how much it helps people learn. It may change. Anything marked Experimental is optional. We remove the label when the checks are done.',
+    keywords: ['experimental', 'beta', 'label', 'trial', 'unfinished', 'fast', 'quick overview'],
+  ),
+  HelpTopic(
     id: 'study-timer-breaks',
     category: HelpCategory.studying,
     title: 'Study timer & breaks',

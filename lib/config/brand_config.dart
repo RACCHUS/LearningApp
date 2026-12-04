@@ -1,22 +1,55 @@
 import 'package:flutter/material.dart';
 import 'package:learning_core/learning_core.dart';
 
-/// Flutter application wrapper for [BrandConfigCore], supporting
-/// `--dart-define=BRAND_CONFIG=...` build injection and theme color conversions.
+/// Flutter application wrapper for [BrandConfigCore] and its theme colors.
+///
+/// A build can pass a brand file with `--dart-define-from-file=brand.json`, or
+/// the same JSON in one value with `--dart-define=BRAND_CONFIG=...`.
 class BrandConfig {
   static const String _defineJson = String.fromEnvironment('BRAND_CONFIG');
   static const String _defineAppName = String.fromEnvironment('APP_NAME');
 
+  /// `--dart-define-from-file` turns each key of the file into its own define.
+  static const Map<String, String> _defineFileValues = {
+    'app_name': String.fromEnvironment('app_name'),
+    'tagline': String.fromEnvironment('tagline'),
+    'organization_name': String.fromEnvironment('organization_name'),
+    'organization_url': String.fromEnvironment('organization_url'),
+    'support_email': String.fromEnvironment('support_email'),
+    'primary_color_hex': String.fromEnvironment('primary_color_hex'),
+    'secondary_color_hex': String.fromEnvironment('secondary_color_hex'),
+    'dark_primary_color_hex': String.fromEnvironment('dark_primary_color_hex'),
+    'dark_secondary_color_hex':
+        String.fromEnvironment('dark_secondary_color_hex'),
+    'terms_of_service_url': String.fromEnvironment('terms_of_service_url'),
+    'privacy_policy_url': String.fromEnvironment('privacy_policy_url'),
+  };
+
   static BrandConfigCore _instance = _loadInitialConfig();
 
-  static BrandConfigCore _loadInitialConfig() {
-    if (_defineJson.isNotEmpty) {
-      return BrandConfigCore.parseJsonString(_defineJson);
+  static BrandConfigCore _loadInitialConfig() => resolve(
+        brandJson: _defineJson,
+        fileValues: _defineFileValues,
+        appName: _defineAppName,
+      );
+
+  /// Builds the configuration from build-time values. An empty value counts as
+  /// not given. `BRAND_CONFIG` wins over a brand file, and the file's
+  /// `app_name` wins over `APP_NAME`.
+  @visibleForTesting
+  static BrandConfigCore resolve({
+    String brandJson = '',
+    Map<String, String> fileValues = const {},
+    String appName = '',
+  }) {
+    if (brandJson.isNotEmpty) {
+      return BrandConfigCore.parseJsonString(brandJson);
     }
-    if (_defineAppName.isNotEmpty) {
-      return BrandConfigCore(appName: _defineAppName);
-    }
-    return BrandConfigCore.vanilla();
+    return BrandConfigCore.fromJson({
+      if (appName.isNotEmpty) 'app_name': appName,
+      for (final entry in fileValues.entries)
+        if (entry.value.isNotEmpty) entry.key: entry.value,
+    });
   }
 
   /// The active brand configuration for the application.
@@ -43,6 +76,5 @@ class BrandConfig {
   static String get supportEmail => _instance.supportEmail;
   static String get termsUrl => _instance.termsOfServiceUrl;
   static String get privacyUrl => _instance.privacyPolicyUrl;
-  static FeatureFlagsCore get features => _instance.features;
 }
 
