@@ -2,7 +2,7 @@
 
 **Started:** 2026-12-02, after Phase 2 went live ([EXCEL_WORKBOOK_CHECK.md](EXCEL_WORKBOOK_CHECK.md)).
 **Plan:** [SOFTWARE_LEARNING_PLAN.md](../../SOFTWARE_LEARNING_PLAN.md) §12, Phase 3 (controlled course expansion).
-**Status:** first slice (Word) published to production on 2026-12-03 (UTC). A second version of the Word and Excel courses adds a third concept so learners can take the readiness checks. The second slice (PowerPoint) is written and reviewed, not yet published. Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
+**Status:** first slice (Word) published to production on 2026-12-03 (UTC). A second version of the Word and Excel courses adds a third concept so learners can take the readiness checks. The second slice (PowerPoint) was published on 2026-12-04. Phase 3 is **not** complete: two of its three exit criteria are only partly shown.
 
 **Who decided what.** The owner said "Proceed with plan" on 2026-12-02. Every choice below was made by the AI developer (Claude) under the owner's delegation of plan decisions (2026-11-24) and has had no human review.
 
@@ -212,7 +212,7 @@ A guest still sees the red "could not be saved" line described above.
 
 ## Slice 2: Microsoft PowerPoint Fundamentals (`POWERPOINT-PILOT-1`)
 
-Started 2026-12-04 on the owner's "Yes, PowerPoint". Not published yet.
+Started 2026-12-04 on the owner's "Yes, PowerPoint" and published the same day.
 
 ### What a learner gets
 
@@ -249,6 +249,21 @@ Nothing is uploaded. LearningApp does not see the presentation.
 - A real screen reader. The lesson gives keyboard routes for the required steps in PowerPoint for Windows and a non-visual check through the Selection pane there. On a Mac and on the web it says that some checks need the learner to see the slide.
 - Any learner. No one has used the lesson yet.
 
+### Published (2026-12-04)
+
+Merged in RACCHUS/LearningApp#526 (`98466ef6`) and published through the controlled curriculum ingestion workflow from main, with the held-out file. The owner said "Check and publish" in chat; the AI developer approved the production gate for both runs.
+
+| Step | Run | Result |
+|---|---|---|
+| Dry run | 47371200355 | Passed, no writes |
+| Publish | 47371452412 | Passed: draft, held-out checks, review-ready, published |
+
+Checked in production afterwards (read-only queries): target `software-powerpoint-fundamentals` and version `POWERPOINT-PILOT-1` are published; one lesson (`2d35d1fc-8b55-46ad-a4d3-cfa6e1ae3f6e`) with six blocks, ten questions and three concepts; twelve held-out checks, four on each concept.
+
+Checked on the live site as a guest, in one desktop browser: the course page offers the diagnostic ("12 eligible items across 3 core concepts") and the lesson opens. A diagnostic taken to the end with planned answers (4 of 8 right) scored each concept as answered: slide titles 0%, outline 50%, slide layouts 100%. There were no console errors. Not tried signed in or on a phone.
+
+**Subject:** migration `20261211030000_powerpoint_course_subject.sql` gives the course `computer-sciences`, so that the Library lists it under "Computing & Information Technology". Until that migration is deployed, the course and its lesson are found by searching the whole Library (seen live as a guest), but no subject page lists the course.
+
 ## Phase 3 exit criteria
 
 | Criterion | Where it stands |
@@ -260,7 +275,7 @@ Nothing is uploaded. LearningApp does not see the presentation.
 ## What comes next
 
 0. ~~Make the readiness checks reachable for Word and Excel.~~ Done and live (2026-12-03). Prealgebra has the same gap and belongs to the open-textbook work. Each check now names the concept it tests (see "The second fix"). The two CLEP courses were given the same fix afterwards ([HELD_OUT_CHECKS_DESIGN.md](../content_intelligence/HELD_OUT_CHECKS_DESIGN.md)).
-1. **PowerPoint:** written and reviewed (slice 2 above). Publish it, then give it its subject (`computer-sciences`).
+1. **PowerPoint:** published (slice 2 above). Its subject migration goes out through the guarded deployment.
 2. **Google Sheets**, reusing the two spreadsheet concepts. With the workbook check it needs engine work first: more than one exercise per attempt, the software context taken from the exercise, and fixtures exported by real Google Sheets. Producing those fixtures needs a Google account, which is the owner's to provide.
 3. A `.docx` check for Word only if learners use the Word lesson.
 
