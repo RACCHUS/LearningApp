@@ -113,6 +113,7 @@ void main() {
     await tester.tap(find.byType(SwitchListTile).first);
     await tester.pumpAndSettle();
     expect(find.text('Confirm change'), findsOneWidget);
+    expect(find.byKey(const Key('feature-verified-evidence')), findsNothing);
     await tester.enterText(
       find.byKey(const Key('feature-change-reason')),
       'Emergency shutdown after smoke test',
@@ -126,5 +127,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Previous controlled emergency drill'),
         findsWidgets);
+  });
+
+  testWidgets('Marking a feature verified says what the reason must record',
+      (tester) async {
+    tester.view.physicalSize = const Size(1200, 1800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+    final fake = _FakeFeatureService();
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(home: FeatureControlCenterScreen(service: fake)),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(DropdownButton<String>).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Verified').last);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('feature-verified-evidence')), findsOneWidget);
+    expect(fake.writes, 0);
   });
 }

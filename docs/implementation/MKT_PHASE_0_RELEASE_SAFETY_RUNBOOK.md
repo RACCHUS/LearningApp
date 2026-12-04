@@ -34,7 +34,22 @@ An additive migration `supabase/migrations/20261110220000_marketing_feature_cont
 
 **Bootstrap is intentionally dark.** `SITE_FEATURE_RPC_READY` defaults to `false`, so ordinary learners make zero calls to the not-yet-deployed RPC. Apply the migration only through `dart run tool/guarded_supabase_deploy.dart` after full owner-approved preflight and backup review; do not apply it because this PR is merged. After deployment, test admin RPC authorization, direct bypass, concurrent edits and default Fast/Overview parity. Then enable `SITE_FEATURE_RPC_READY=true` in a separately reviewed web build. Subsequent ready-feature switches take effect without deployment.
 
-The registry is a source-of-truth **only for the surfaces actually wired to it**. Existing simulations, community, legacy `FeatureFlagsCore`, advertising and MCP remain outside generic controls until feature-specific backend enforcement is complete and tested. Never describe an unwired flag as an operational kill switch.
+The registry is a source-of-truth **only for the surfaces actually wired to it**. A row marked **Planned; not yet connected** has no enforcement behind it. Never describe an unwired flag as an operational kill switch.
+
+## Old brand-file switches removed (FLAG-013, 2026-12-04)
+
+`FeatureFlagsCore` held eight switches a brand file could set. No code read them, so each did nothing whatever its value. They are gone; **no feature was removed or changed**. An older brand file with a `features` block still loads.
+
+| Old switch | The feature today | Controlled by |
+|---|---|---|
+| `enable_byok_ai` | Off for everyone | Build latch, then `ai.byok` |
+| `enable_community_qa` | Built; its switch is off | `learning.community_qa` |
+| `enable_hands_free` | In use | No switch; a learner's own setting |
+| `enable_offline_sync` | Saving progress on the device and syncing later is part of the app | No switch |
+| `enable_adult_literacy` | In use | No switch |
+| `enable_performance_assessments` | Parked (`docs/product/PARKED_FEATURES.md`); hands-on tasks use a lesson block | No switch |
+| `enable_taxonomy_explorer` | In use (`/taxonomy`) | No switch |
+| `enable_qti_export` | Parked with the LMS exports | No switch |
 
 ## Additional BYOK key-hardening changes (still unavailable)
 

@@ -86,6 +86,16 @@ class _FeatureControlCenterScreenState
             children: [
               Text('Availability: ${enabled ? "On" : "Off"}'),
               Text('Verification: ${maturity == "verified" ? "Verified" : "Experimental"}'),
+              if (maturity == 'verified' && feature.maturity != 'verified')
+                const Padding(
+                  key: Key('feature-verified-evidence'),
+                  padding: EdgeInsets.only(top: 8),
+                  child: Text(
+                    'Learners will no longer see the Experimental label. '
+                    'In the reason, write what was checked, what was not, '
+                    'who or what checked it, and where the evidence is.',
+                  ),
+                ),
               const SizedBox(height: 12),
               TextField(
                 key: const Key('feature-change-reason'),

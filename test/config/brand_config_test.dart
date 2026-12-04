@@ -13,6 +13,37 @@ void main() {
     BrandConfig.reset();
   });
 
+  group('BrandConfig build-time values', () {
+    test('a brand file passed with --dart-define-from-file is used', () {
+      final brand = BrandConfig.resolve(
+        fileValues: {
+          'app_name': 'CivicsMaster',
+          'organization_name': 'Citizenship Literacy Institute',
+          'primary_color_hex': '#1E88E5',
+          'tagline': '',
+        },
+        appName: 'Ignored',
+      );
+
+      expect(brand.appName, 'CivicsMaster');
+      expect(brand.organizationName, 'Citizenship Literacy Institute');
+      expect(brand.primaryColorValue, 0xFF1E88E5);
+      expect(brand.tagline, const BrandConfigCore().tagline);
+    });
+
+    test('BRAND_CONFIG wins over a file, and APP_NAME works alone', () {
+      expect(
+        BrandConfig.resolve(
+          brandJson: '{"app_name":"FromJson"}',
+          fileValues: {'app_name': 'FromFile'},
+        ).appName,
+        'FromJson',
+      );
+      expect(BrandConfig.resolve(appName: 'Solo').appName, 'Solo');
+      expect(BrandConfig.resolve().appName, 'LearningApp');
+    });
+  });
+
   group('BrandConfig Flutter integration', () {
     testWidgets('defaults to vanilla branding and standard theme colors', (tester) async {
       expect(BrandConfig.appName, equals('LearningApp'));

@@ -59,7 +59,7 @@ All services will initialize, mount the initial schemas, apply all 86 migrations
 
 ## 🎨 White-Labeling & Fork Branding (`brand.json`)
 
-LearningApp decouples its core learning engine from application branding. You can customize the name, tagline, theme colors, and enabled feature flags without touching source code.
+LearningApp decouples its core learning engine from application branding. You can customize the name, tagline, and theme colors without touching source code.
 
 Create a `brand.json` configuration file:
 ```json
@@ -74,17 +74,7 @@ Create a `brand.json` configuration file:
   "dark_primary_color_hex": "#64B5F6",
   "dark_secondary_color_hex": "#81C784",
   "terms_of_service_url": "https://civicsmaster.org/terms",
-  "privacy_policy_url": "https://civicsmaster.org/privacy",
-  "features": {
-    "enable_byok_ai": false,
-    "enable_hands_free": true,
-    "enable_offline_sync": true,
-    "enable_adult_literacy": true,
-    "enable_performance_assessments": true,
-    "enable_taxonomy_explorer": true,
-    "enable_qti_export": true,
-    "enable_community_qa": true
-  }
+  "privacy_policy_url": "https://civicsmaster.org/privacy"
 }
 ```
 
@@ -97,6 +87,10 @@ flutter build web --release \
   --dart-define=SUPABASE_ANON_KEY=your-production-anon-key \
   --dart-define-from-file=brand.json
 ```
+
+### Turning Features On or Off
+
+The brand file does not control features. An administrator switches them at `/admin/features`, and the server enforces the choice. The app reads those switches only when it is built with `--dart-define=SITE_FEATURE_RPC_READY=true`. Older brand files may contain a `features` block: nothing ever read it, and it can be removed.
 
 ---
 

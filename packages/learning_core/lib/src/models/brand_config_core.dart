@@ -1,106 +1,10 @@
 import 'dart:convert';
 
-/// Feature flag toggles configurable per deployment / institution fork.
-class FeatureFlagsCore {
-  final bool enableByokAi;
-  final bool enableHandsFree;
-  final bool enableOfflineSync;
-  final bool enableAdultLiteracy;
-  final bool enablePerformanceAssessments;
-  final bool enableTaxonomyExplorer;
-  final bool enableQtiExport;
-  final bool enableCommunityQa;
-  final Map<String, bool> customFlags;
-
-  const FeatureFlagsCore({
-    this.enableByokAi = true,
-    this.enableHandsFree = true,
-    this.enableOfflineSync = true,
-    this.enableAdultLiteracy = true,
-    this.enablePerformanceAssessments = true,
-    this.enableTaxonomyExplorer = true,
-    this.enableQtiExport = true,
-    this.enableCommunityQa = true,
-    this.customFlags = const {},
-  });
-
-  factory FeatureFlagsCore.fromJson(Map<String, dynamic>? json) {
-    if (json == null) return const FeatureFlagsCore();
-    final custom = <String, bool>{};
-    json.forEach((key, value) {
-      if (!{
-        'enable_byok_ai',
-        'enable_hands_free',
-        'enable_offline_sync',
-        'enable_adult_literacy',
-        'enable_performance_assessments',
-        'enable_taxonomy_explorer',
-        'enable_qti_export',
-        'enable_community_qa',
-      }.contains(key) && value is bool) {
-        custom[key] = value;
-      }
-    });
-
-    return FeatureFlagsCore(
-      enableByokAi: json['enable_byok_ai'] as bool? ?? true,
-      enableHandsFree: json['enable_hands_free'] as bool? ?? true,
-      enableOfflineSync: json['enable_offline_sync'] as bool? ?? true,
-      enableAdultLiteracy: json['enable_adult_literacy'] as bool? ?? true,
-      enablePerformanceAssessments:
-          json['enable_performance_assessments'] as bool? ?? true,
-      enableTaxonomyExplorer: json['enable_taxonomy_explorer'] as bool? ?? true,
-      enableQtiExport: json['enable_qti_export'] as bool? ?? true,
-      enableCommunityQa: json['enable_community_qa'] as bool? ?? true,
-      customFlags: custom,
-    );
-  }
-
-  Map<String, dynamic> toJson() => {
-        'enable_byok_ai': enableByokAi,
-        'enable_hands_free': enableHandsFree,
-        'enable_offline_sync': enableOfflineSync,
-        'enable_adult_literacy': enableAdultLiteracy,
-        'enable_performance_assessments': enablePerformanceAssessments,
-        'enable_taxonomy_explorer': enableTaxonomyExplorer,
-        'enable_qti_export': enableQtiExport,
-        'enable_community_qa': enableCommunityQa,
-        ...customFlags,
-      };
-
-  bool isEnabled(String flagName) {
-    switch (flagName) {
-      case 'byok_ai':
-      case 'enable_byok_ai':
-        return enableByokAi;
-      case 'hands_free':
-      case 'enable_hands_free':
-        return enableHandsFree;
-      case 'offline_sync':
-      case 'enable_offline_sync':
-        return enableOfflineSync;
-      case 'adult_literacy':
-      case 'enable_adult_literacy':
-        return enableAdultLiteracy;
-      case 'performance_assessments':
-      case 'enable_performance_assessments':
-        return enablePerformanceAssessments;
-      case 'taxonomy_explorer':
-      case 'enable_taxonomy_explorer':
-        return enableTaxonomyExplorer;
-      case 'qti_export':
-      case 'enable_qti_export':
-        return enableQtiExport;
-      case 'community_qa':
-      case 'enable_community_qa':
-        return enableCommunityQa;
-      default:
-        return customFlags[flagName] ?? false;
-    }
-  }
-}
-
 /// Brand specification and theme metadata for white-label forks.
+///
+/// Features are not switched here. An administrator switches them at
+/// `/admin/features`, and the server enforces it. A `features` block in an
+/// older brand file is ignored, as it always was.
 class BrandConfigCore {
   final String appName;
   final String tagline;
@@ -113,7 +17,6 @@ class BrandConfigCore {
   final String darkSecondaryColorHex;
   final String termsOfServiceUrl;
   final String privacyPolicyUrl;
-  final FeatureFlagsCore features;
 
   const BrandConfigCore({
     this.appName = 'LearningApp',
@@ -127,7 +30,6 @@ class BrandConfigCore {
     this.darkSecondaryColorHex = '#80CBC4',
     this.termsOfServiceUrl = '/terms',
     this.privacyPolicyUrl = '/privacy',
-    this.features = const FeatureFlagsCore(),
   });
 
   /// Factory creating default vanilla configuration.
@@ -152,9 +54,6 @@ class BrandConfigCore {
           json['dark_secondary_color_hex'] as String? ?? '#80CBC4',
       termsOfServiceUrl: json['terms_of_service_url'] as String? ?? '/terms',
       privacyPolicyUrl: json['privacy_policy_url'] as String? ?? '/privacy',
-      features: json['features'] is Map<String, dynamic>
-          ? FeatureFlagsCore.fromJson(json['features'] as Map<String, dynamic>)
-          : const FeatureFlagsCore(),
     );
   }
 
@@ -183,7 +82,6 @@ class BrandConfigCore {
         'dark_secondary_color_hex': darkSecondaryColorHex,
         'terms_of_service_url': termsOfServiceUrl,
         'privacy_policy_url': privacyPolicyUrl,
-        'features': features.toJson(),
       };
 
   /// Parses an ARGB integer from a hex color string (e.g. #0288D1 -> 0xFF0288D1).
