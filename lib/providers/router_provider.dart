@@ -91,6 +91,7 @@ import 'package:learning_pwa/screens/simulation/simulation_screen.dart'
     deferred as simulation_screen;
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/models/simulation_activity.dart';
+import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/widgets/app_shell.dart';
 import 'package:learning_pwa/widgets/site_feature_refresh_observer.dart';
 import 'package:learning_pwa/widgets/deferred_loader_widget.dart';
@@ -105,9 +106,17 @@ Widget buildSimulationRoute({
   required String simulationId,
   required String version,
   LibraryLoader? loader,
+  VoidCallback? onLoadFailed,
 }) {
   return DeferredLoaderWidget(
-    loader: loader ?? simulation_screen.loadLibrary,
+    loader: () async {
+      try {
+        await (loader ?? simulation_screen.loadLibrary)();
+      } catch (_) {
+        onLoadFailed?.call();
+        rethrow;
+      }
+    },
     // Keyed so switching between simulations on this route rebuilds the
     // screen and ends the previous session instead of reusing stale state.
     builder: () => simulation_screen.SimulationScreen(
@@ -364,10 +373,24 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/simulation/:simulationId/:version',
         name: 'simulation',
-        builder: (context, state) => buildSimulationRoute(
-          simulationId: state.pathParameters['simulationId']!,
-          version: state.pathParameters['version']!,
-        ),
+        builder: (context, state) {
+          final id = state.pathParameters['simulationId']!;
+          final version = state.pathParameters['version']!;
+          return buildSimulationRoute(
+            simulationId: id,
+            version: version,
+            onLoadFailed: () {
+              if (isSimulationPreviewAllowed(
+                    requested: simulationPreviewEnabled,
+                  ) &&
+                  SimulationActivityRegistry.supports(id, version)) {
+                ref.read(productTelemetryProvider).simulationStarted(id)(
+                  'failed',
+                );
+              }
+            },
+          );
+        },
       ),
 
       GoRoute(

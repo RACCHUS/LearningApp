@@ -4,9 +4,12 @@ import 'package:learning_pwa/models/unified_lesson.dart';
 import 'package:learning_pwa/services/lesson/content_loading_service.dart';
 import 'package:learning_pwa/providers/available_lessons_provider.dart';
 import 'package:learning_pwa/providers/lesson_provider.dart';
+import 'package:learning_pwa/providers/lesson_version_provider.dart';
 
 final contentLoadingServiceProvider = Provider<ContentLoadingService>((ref) {
-  return ContentLoadingService();
+  return ContentLoadingService(
+    otherVersion: ref.watch(otherLessonVersionProvider),
+  );
 });
 
 final unifiedLessonProvider =

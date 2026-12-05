@@ -1,0 +1,223 @@
+{
+  "not_started": {
+    "as_of": "2026-12-04T23:43:04.082344+00:00",
+    "switch_on": true,
+    "comparisons": [
+      {
+        "id": "f220fd8c-0d3b-4ab2-89df-7d048b55b4a6",
+        "report": {
+          "opened": {
+            "count": 0,
+            "people": 0,
+            "status": "measured"
+          },
+          "result": null,
+          "status": "not_started",
+          "uneven": false,
+          "answered": {
+            "count": 0,
+            "people": 0,
+            "status": "measured"
+          },
+          "other_clearly_worse": false
+        },
+        "ends_at": null,
+        "question": "Does the example help more when it comes first?",
+        "lesson_id": "a2050000-0000-4000-8000-0000000000a1",
+        "questions": 2,
+        "difference": "The worked example comes before the explanation",
+        "started_at": null,
+        "stopped_at": null,
+        "answer_days": 14,
+        "reviewed_by": "pgtap reviewer",
+        "lesson_title": "ANA-205 lesson",
+        "lesson_changed": false,
+        "people_per_group": 25
+      }
+    ]
+  },
+  "waiting": {
+    "as_of": "2026-12-04T23:43:04.082344+00:00",
+    "switch_on": true,
+    "comparisons": [
+      {
+        "id": "f220fd8c-0d3b-4ab2-89df-7d048b55b4a6",
+        "report": {
+          "opened": {
+            "count": 48,
+            "people": 48,
+            "status": "measured"
+          },
+          "result": null,
+          "status": "waiting",
+          "uneven": false,
+          "answered": {
+            "count": 48,
+            "people": 48,
+            "status": "measured"
+          },
+          "other_clearly_worse": false
+        },
+        "ends_at": "2027-02-02T23:43:04.082344+00:00",
+        "question": "Does the example help more when it comes first?",
+        "lesson_id": "a2050000-0000-4000-8000-0000000000a1",
+        "questions": 2,
+        "difference": "The worked example comes before the explanation",
+        "started_at": "2026-10-05T23:43:04.082344+00:00",
+        "stopped_at": null,
+        "answer_days": 14,
+        "reviewed_by": "pgtap reviewer",
+        "lesson_title": "ANA-205 lesson",
+        "lesson_changed": false,
+        "people_per_group": 25
+      }
+    ]
+  },
+  "complete": {
+    "as_of": "2026-12-04T23:43:04.082344+00:00",
+    "switch_on": true,
+    "comparisons": [
+      {
+        "id": "f220fd8c-0d3b-4ab2-89df-7d048b55b4a6",
+        "report": {
+          "opened": {
+            "count": 50,
+            "people": 50,
+            "status": "measured"
+          },
+          "result": {
+            "low": -0.002,
+            "high": 0.562,
+            "change": 0.28,
+            "groups": {
+              "other": {
+                "score": 0.76,
+                "people": 25,
+                "answered_share": 1.0,
+                "finished_share": 0.0
+              },
+              "published": {
+                "score": 0.48,
+                "people": 25,
+                "answered_share": 1.0,
+                "finished_share": 0.0
+              }
+            }
+          },
+          "status": "complete",
+          "uneven": false,
+          "answered": {
+            "count": 50,
+            "people": 50,
+            "status": "measured"
+          },
+          "other_clearly_worse": false
+        },
+        "ends_at": "2027-02-02T23:43:04.082344+00:00",
+        "question": "Does the example help more when it comes first?",
+        "lesson_id": "a2050000-0000-4000-8000-0000000000a1",
+        "questions": 2,
+        "difference": "The worked example comes before the explanation",
+        "started_at": "2026-10-05T23:43:04.082344+00:00",
+        "stopped_at": null,
+        "answer_days": 14,
+        "reviewed_by": "pgtap reviewer",
+        "lesson_title": "ANA-205 lesson",
+        "lesson_changed": false,
+        "people_per_group": 25
+      }
+    ]
+  },
+  "fewer": {
+    "as_of": "2026-12-04T23:43:04.082344+00:00",
+    "switch_on": true,
+    "comparisons": [
+      {
+        "id": "f220fd8c-0d3b-4ab2-89df-7d048b55b4a6",
+        "report": {
+          "opened": {
+            "count": 48,
+            "people": 48,
+            "status": "measured"
+          },
+          "result": {
+            "low": -0.04,
+            "high": 0.54,
+            "change": 0.25,
+            "groups": {
+              "other": {
+                "score": 0.75,
+                "people": 24,
+                "answered_share": 1.0,
+                "finished_share": 0.0
+              },
+              "published": {
+                "score": 0.5,
+                "people": 24,
+                "answered_share": 1.0,
+                "finished_share": 0.0
+              }
+            }
+          },
+          "status": "fewer_than_planned",
+          "uneven": false,
+          "answered": {
+            "count": 48,
+            "people": 48,
+            "status": "measured"
+          },
+          "other_clearly_worse": false
+        },
+        "ends_at": "2027-02-02T23:43:04.082344+00:00",
+        "question": "Does the example help more when it comes first?",
+        "lesson_id": "a2050000-0000-4000-8000-0000000000a1",
+        "questions": 2,
+        "difference": "The worked example comes before the explanation",
+        "started_at": "2026-10-05T23:43:04.082344+00:00",
+        "stopped_at": "2026-11-20T23:43:04.082344+00:00",
+        "answer_days": 14,
+        "reviewed_by": "pgtap reviewer",
+        "lesson_title": "ANA-205 lesson",
+        "lesson_changed": false,
+        "people_per_group": 25
+      }
+    ]
+  },
+  "too_few": {
+    "as_of": "2026-12-04T23:43:04.082344+00:00",
+    "switch_on": true,
+    "comparisons": [
+      {
+        "id": "f220fd8c-0d3b-4ab2-89df-7d048b55b4a6",
+        "report": {
+          "opened": {
+            "count": 38,
+            "people": 38,
+            "status": "measured"
+          },
+          "result": null,
+          "status": "too_few",
+          "uneven": false,
+          "answered": {
+            "count": 38,
+            "people": 38,
+            "status": "measured"
+          },
+          "other_clearly_worse": false
+        },
+        "ends_at": "2027-02-02T23:43:04.082344+00:00",
+        "question": "Does the example help more when it comes first?",
+        "lesson_id": "a2050000-0000-4000-8000-0000000000a1",
+        "questions": 2,
+        "difference": "The worked example comes before the explanation",
+        "started_at": "2026-10-05T23:43:04.082344+00:00",
+        "stopped_at": "2026-11-20T23:43:04.082344+00:00",
+        "answer_days": 14,
+        "reviewed_by": "pgtap reviewer",
+        "lesson_title": "ANA-205 lesson",
+        "lesson_changed": false,
+        "people_per_group": 25
+      }
+    ]
+  }
+}

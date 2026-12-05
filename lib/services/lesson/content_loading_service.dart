@@ -28,8 +28,14 @@ import 'package:learning_pwa/models/concept.dart';
 class ContentLoadingService {
   final SupabaseClient _supabase;
 
-  ContentLoadingService({SupabaseClient? supabase})
-      : _supabase = supabase ?? Supabase.instance.client;
+  /// The other version of a lesson, for someone in a comparison (ANA-205).
+  final Future<List<LessonBlock>?> Function(String lessonId)? _otherVersion;
+
+  ContentLoadingService({
+    SupabaseClient? supabase,
+    Future<List<LessonBlock>?> Function(String lessonId)? otherVersion,
+  })  : _supabase = supabase ?? Supabase.instance.client,
+        _otherVersion = otherVersion;
 
   /// Loads the complete, unified lesson document graph for a given lessonId
   Future<UnifiedLesson> loadUnifiedLesson(String lessonId) async {
@@ -58,12 +64,16 @@ class ContentLoadingService {
 
     // These three content branches are independent once the lesson row is known.
     // Fetch them concurrently to reduce lesson-open latency on high-latency networks.
-    final contentResults = await Future.wait<Object>([
+    final contentResults = await Future.wait<Object?>([
       _loadLessonBlocks(lessonId),
       _loadAssessmentItems(lessonId),
       _loadLessonConcepts(lessonId),
+      ?_otherVersion?.call(lessonId),
     ]);
-    final blocks = contentResults[0] as List<LessonBlock>;
+    final published = contentResults[0] as List<LessonBlock>;
+    final other = contentResults.elementAtOrNull(3) as List<LessonBlock>?;
+    // Without its published text the lesson is not the one that was compared.
+    final blocks = published.isEmpty ? published : other ?? published;
     final assessmentItems = contentResults[1] as List<AssessmentItem>;
     final concepts = contentResults[2] as List<KnowledgeConcept>;
 

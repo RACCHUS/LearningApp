@@ -12,6 +12,8 @@ enum ProductEventKind {
   externalResourceClicked,
   lessonEngaged,
   featureErrorObserved,
+  simulationStarted,
+  simulationEnded,
 }
 
 extension ProductEventKindWire on ProductEventKind {
@@ -26,6 +28,8 @@ extension ProductEventKindWire on ProductEventKind {
           'external_resource_clicked',
         ProductEventKind.lessonEngaged => 'lesson_engaged',
         ProductEventKind.featureErrorObserved => 'feature_error_observed',
+        ProductEventKind.simulationStarted => 'simulation_started',
+        ProductEventKind.simulationEnded => 'simulation_ended',
       };
 }
 
@@ -40,6 +44,10 @@ class ProductEvent {
     'provider_category': {
       'issuer', 'regulator', 'preparation', 'exam_reference',
     },
+  };
+
+  static const Set<String> _simulations = {
+    'networking-basics', 'atm-withdrawal', 'excel-budget-total-v1',
   };
 
   /// A value that is an id of something in the app, not one of a fixed list.
@@ -76,6 +84,11 @@ class ProductEvent {
         'library_search', 'library_catalog', 'goal', 'lesson', 'progress',
       },
     },
+    ProductEventKind.simulationStarted: {'simulation_id': _simulations},
+    ProductEventKind.simulationEnded: {
+      'simulation_id': _simulations,
+      'outcome': {'completed', 'left', 'failed'},
+    },
   };
 
   /// Events the server refuses unless every key is present.
@@ -84,6 +97,8 @@ class ProductEvent {
     ProductEventKind.externalResourceShown,
     ProductEventKind.externalResourceClicked,
     ProductEventKind.featureErrorObserved,
+    ProductEventKind.simulationStarted,
+    ProductEventKind.simulationEnded,
   };
 
   /// Resource IDs must be catalog identifiers, not URLs or titles.

@@ -4,8 +4,9 @@
 /// `20261208010000_ana_204_gap_report.sql`,
 /// `20261210010000_ana_201_official_link_journey.sql`,
 /// `20261210020000_mkt_104_first_steps.sql`,
-/// `20261211010000_ana_202_learning_change.sql` and
-/// `20261212030000_ana_403_daily_checks.sql`.
+/// `20261211010000_ana_202_learning_change.sql`,
+/// `20261212030000_ana_403_daily_checks.sql` and
+/// `20261213010000_ana_203_simulations.sql`.
 ///
 /// Parsing is strict on purpose: a malformed answer must show as unavailable,
 /// never as a zero or a half-filled report.
@@ -206,6 +207,38 @@ class OfficialLinkJourney {
   final AfterOfficialLinks? later;
 }
 
+/// Simulations started and how they ended (ANA-203). Activity, never a score.
+class SimulationRuns {
+  const SimulationRuns({
+    required this.started,
+    required this.ended,
+    required this.completed,
+    required this.completedShare,
+  });
+
+  factory SimulationRuns.fromJson(Object? json) {
+    final map = _map(json, 'simulations');
+    return SimulationRuns(
+      started: AnalyticsBreakdown.fromJson(map['started']),
+      ended: AnalyticsBreakdown.fromJson(map['ended']),
+      completed: AnalyticsBreakdown.fromJson(map['completed']),
+      completedShare: _share(map['completed_share']),
+    );
+  }
+
+  /// By simulation.
+  final AnalyticsBreakdown started;
+
+  /// By how they ended. A closed tab records no ending.
+  final AnalyticsBreakdown ended;
+
+  /// The completed ones, by simulation.
+  final AnalyticsBreakdown completed;
+
+  /// Null under 20 people.
+  final double? completedShare;
+}
+
 /// Where people go, and what searching and opening lead to.
 class UsageReport {
   const UsageReport({
@@ -221,6 +254,7 @@ class UsageReport {
     this.gapLessonsOpened,
     this.officialLinks,
     this.linkJourney,
+    this.simulations,
   });
 
   factory UsageReport.fromJson(Map<String, dynamic> json) {
@@ -231,7 +265,8 @@ class UsageReport {
     if (status != 'measured') {
       if (json['active_people'] != null ||
           json['searches'] != null ||
-          json['link_journey'] != null) {
+          json['link_journey'] != null ||
+          json['simulations'] != null) {
         _bad('withheld report with figures');
       }
       return UsageReport(
@@ -254,6 +289,7 @@ class UsageReport {
       gapLessonsOpened: AnalyticsCount.fromJson(json['gap_lessons_opened']),
       officialLinks: AnalyticsBreakdown.fromJson(json['official_links']),
       linkJourney: OfficialLinkJourney.fromJson(json['link_journey']),
+      simulations: SimulationRuns.fromJson(json['simulations']),
     );
   }
 
@@ -270,6 +306,7 @@ class UsageReport {
   final AnalyticsCount? gapLessonsOpened;
   final AnalyticsBreakdown? officialLinks;
   final OfficialLinkJourney? linkJourney;
+  final SimulationRuns? simulations;
 
   /// Shown even when nobody is counted: it is about our own catalog.
   final List<OfficialLinkSource> linkSources;

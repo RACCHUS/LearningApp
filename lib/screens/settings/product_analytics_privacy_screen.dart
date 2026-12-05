@@ -193,6 +193,7 @@ class _ProductAnalyticsPrivacyScreenState
           'saving your learning progress.\n\n'
           '$firstAnswersNotice\n\n'
           '$searchesLinksAndFailuresNotice\n\n'
+          '$lessonComparisonsNotice\n\n'
           '$outsideStudyCountsNotice',
         ),
         actions: [
@@ -299,6 +300,8 @@ class _ProductAnalyticsPrivacyScreenState
                     const Text(firstAnswersNotice),
                     const SizedBox(height: 12),
                     const Text(searchesLinksAndFailuresNotice),
+                    const SizedBox(height: 12),
+                    const Text(lessonComparisonsNotice),
                     const SizedBox(height: 12),
                     const Text(outsideStudyCountsNotice),
                     const SizedBox(height: 12),

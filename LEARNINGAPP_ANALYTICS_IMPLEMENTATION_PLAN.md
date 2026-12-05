@@ -5,7 +5,7 @@
 **Repository:** [RACCHUS/LearningApp](https://github.com/RACCHUS/LearningApp)  
 **Audited default-branch commit:** [`0970a76bd2af09014011e6a8010728acdfedb9c3`](https://github.com/RACCHUS/LearningApp/commit/0970a76bd2af09014011e6a8010728acdfedb9c3) (confirmed as `main` on November 9)  
 **Database:** Connected Supabase project **Learning App**; read-only schema and migration inspection performed November 9, 2026  
-**Status:** **Implementation plan v3 — in progress.** Phase 0 and Phase 1 are done (two owner settings remain in ANA-010); Phase 2 is nearly done (ANA-203 and ANA-205 remain); Phase 4 (scale) is done; Phase 3 (revenue) waits for a payment provider. See [Implementation status](#implementation-status-2026-12-01).  
+**Status:** **Implementation plan v3 — in progress.** Phase 0 and Phase 1 are done (two owner settings remain in ANA-010); Phase 2 is done; Phase 4 (scale) is done; Phase 3 (revenue) waits for a payment provider. See [Implementation status](#implementation-status-2026-12-01).  
 **Evidence basis:** Repository `main` at `0970a76`; connected project read-only count/constraint/policy queries and official documentation checks on November 9, 2026.  
 **Decision stance:** Correctness and privacy first; reuse existing infrastructure; no mandatory paid analytics vendor.
 
@@ -39,7 +39,8 @@ Checked against `main` and the production migration ledger (read-only) on 2026-1
 | ANA-108 | Done | [`docs/analytics/ANA_108_ADMIN_SURFACES.md`](docs/analytics/ANA_108_ADMIN_SURFACES.md): Overview (#212) plus Usage & discovery, Learning & content, and Operations & data quality (`20261205010000`). Every count rests on five people or is zero; unknown reads "Not measured" with the reason |
 | ANA-201 | Done | [`docs/analytics/ANA_201_OFFICIAL_LINK_JOURNEY.md`](docs/analytics/ANA_201_OFFICIAL_LINK_JOURNEY.md): official links shown, opened, and what the person did in LearningApp in the next 7 days, with where the links come from and when they were checked (`20261210010000`). One new event; the notice changed to cover it. Outside study people add themselves stays in the companion outcome report (`docs/analytics/COMPANION_OUTCOME_REPORT.md`) |
 | ANA-202 | Done | [`docs/analytics/ANA_202_LEARNING_CHANGE.md`](docs/analytics/ANA_202_LEARNING_CHANGE.md): scores before and after an objective's lessons, and 7 to 60 days later, from first answers to different questions of the same kind (`20261211010000`). The notice now names first answers, and the export includes them. A repeated diagnostic now asks new questions; before, it asked the same eight, so there could be no second score. Matched on difficulty, thinking level and type. Not on rubrics: learners mark lesson rubrics themselves, and nothing the server scores with a rubric has a comparable before and after |
-| ANA-203, 205 | Open | |
+| ANA-203 | Done | [`docs/analytics/ANA_203_SIMULATIONS.md`](docs/analytics/ANA_203_SIMULATIONS.md): which simulations are started, and whether people finish, leave or hit a fault (`20261213010000`). No score or choice is sent, and nothing that decides mastery reads these events. Nothing arrives until simulations are switched on |
+| ANA-205 | Done | [`docs/analytics/ANA_205_LESSON_COMPARISONS.md`](docs/analytics/ANA_205_LESSON_COMPARISONS.md): someone who opted in may get one of two reviewed versions of a lesson, picked at random; only first answers count, and no score is shown before the planned number of people or the end (`20261213020000`). The first comparison is written and not started (`20261213030000`). The switch `learning.lesson_comparisons` is off |
 | ANA-204 | Done | [`docs/analytics/ANA_204_GAP_REPORT.md`](docs/analytics/ANA_204_GAP_REPORT.md): goals without a curriculum, objectives missing a part, requests, and searches that found nothing, by place (`20261208010000`). No new data and no typed words. The moderators' fill list now uses the coverage matrix's rules |
 | ANA-301–304 | Not started | No payment provider; conditional on monetization |
 | ANA-403 | Done | [`docs/analytics/ANA_403_DAILY_CHECKS.md`](docs/analytics/ANA_403_DAILY_CHECKS.md): eight checks every morning in the database, and an email from GitHub when one fails or they stop (`20261212030000`) |
@@ -483,9 +484,9 @@ All items should be independently testable GitHub issues/PRs. **Do not merge ana
 
 - [x] **ANA-201 [P2/M]** Link source/versioned resource impressions→opens→external referrals→optional in-app follow-up.
 - [x] **ANA-202 [P2/M]** Add learning-effectiveness metrics from validated comparable pre/post, delayed retention, evidence-tier and rubric matching; explicitly exclude engagement-only proxies.
-- [ ] **ANA-203 [P2/M]** Instrument simulations host lifecycle (T0–T3) using existing trust boundaries; prevent client-supplied grading/mastery changes.
+- [x] **ANA-203 [P2/M]** Instrument simulations host lifecycle (T0–T3) using existing trust boundaries; prevent client-supplied grading/mastery changes.
 - [x] **ANA-204 [P2/S]** Build search-gap and content-gap reports with safe categorical data instead of unnecessary raw text.
-- [ ] **ANA-205 [P2/M]** Design ethical experiments/content comparisons with assignment, exposure, guardrails, small-sample caution and privacy review.
+- [x] **ANA-205 [P2/M]** Design ethical experiments/content comparisons with assignment, exposure, guardrails, small-sample caution and privacy review.
 
 **Phase 2 exit:** resource attribution claims have labeled evidence levels; no unsupported third-party usage claims; quality comparisons show denominator, provenance and version.
 

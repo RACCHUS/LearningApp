@@ -1,15 +1,18 @@
 import '../../models/simulation_activity.dart';
 
 /// An ephemeral lifecycle only; it does not persist or submit learning evidence.
+/// [onEvent] hears the same completion-only events the session keeps.
 class SimulationSession {
   final SimulationActivityConfig activity;
   final bool _enabled;
+  final void Function(SimulationEvent event)? onEvent;
   final List<SimulationEvent> _events = [];
   SimulationLifecycleState _state = SimulationLifecycleState.notStarted;
 
   SimulationSession({
     required this.activity,
     bool enabled = simulationPreviewEnabled,
+    this.onEvent,
   }) : _enabled = isSimulationPreviewAllowed(requested: enabled);
 
   SimulationLifecycleState get state => _state;
@@ -27,7 +30,7 @@ class SimulationSession {
     }
     _requireState(SimulationLifecycleState.notStarted, 'start');
     _state = SimulationLifecycleState.running;
-    _events.add(const SimulationEvent.launched());
+    _emit(const SimulationEvent.launched());
   }
 
   void pause() {
@@ -49,7 +52,7 @@ class SimulationSession {
     if (_isLateTerminalEvent()) return false;
     _requireState(SimulationLifecycleState.running, 'complete');
     _state = SimulationLifecycleState.completed;
-    _events.add(const SimulationEvent.completed());
+    _emit(const SimulationEvent.completed());
     return true;
   }
 
@@ -57,7 +60,7 @@ class SimulationSession {
     if (_isLateTerminalEvent()) return false;
     _requireActive('terminate');
     _state = SimulationLifecycleState.terminated;
-    _events.add(SimulationEvent.terminated(reason));
+    _emit(SimulationEvent.terminated(reason));
     return true;
   }
 
@@ -65,13 +68,18 @@ class SimulationSession {
     if (_isLateTerminalEvent()) return false;
     _requireActive('fail');
     _state = SimulationLifecycleState.failed;
-    _events.add(SimulationEvent.failed(category));
+    _emit(SimulationEvent.failed(category));
     return true;
   }
 
   void dispose() {
     _events.clear();
     _state = SimulationLifecycleState.disposed;
+  }
+
+  void _emit(SimulationEvent event) {
+    _events.add(event);
+    onEvent?.call(event);
   }
 
   bool _isLateTerminalEvent() {

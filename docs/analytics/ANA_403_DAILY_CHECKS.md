@@ -22,7 +22,7 @@ Each one found its own fault, and no other check did, in the tests.
 |---|---|---|
 | `clean_up_ran` | No finished clean-up in the last 26 hours | Read `cron.job_run_details` for `purge-expired-analytics` |
 | `nothing_too_old` | Events or check results older than 91 days | Same. The privacy notice promises 90 days, so do this first |
-| `only_opted_in` | Events or first answers of a guest, an account that is not eligible, or someone who opted out or agreed to an older notice | Turn the `analytics.product_events` switch off, find how they got in, then delete them. This is a privacy fault |
+| `only_opted_in` | Events, first answers or a lesson version ([ANA-205](ANA_205_LESSON_COMPARISONS.md)) of a guest, an account that is not eligible, or someone who opted out or agreed to an older notice | Turn the `analytics.product_events` switch off, find how they got in, then delete them. This is a privacy fault |
 | `totals_match` | A stored day with fewer events than there are, or no stored day | `SELECT analytics.refresh_product_daily_rollup(from, to)`, then find out why |
 | `totals_possible` | A stored day with more people than events, parts that do not make the total, or more than 24 hours of study for each person | A fault in the daily totals. Do not trust the Overview until it is found |
 | `study_time_matches` | Study time or completion that differs from the records it is made of, in rows changed in the last two days. Worked out a second time, without the app's function | A fault in `private.record_learner_progress_core()`. It concerns every learner's progress, not only analytics |

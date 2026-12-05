@@ -1,4 +1,4 @@
-# Product event dictionary (ANA-101, ANA-106, ANA-201)
+# Product event dictionary (ANA-101, ANA-106, ANA-201, ANA-203)
 
 **Status:** Live code. Nothing is collected today, because no account has been made eligible ([ANA-007](ANA_007_ELIGIBILITY_AND_ERASURE.md)). This page is the contract for every optional product event in [the analytics plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md).
 
@@ -26,11 +26,14 @@ Every value comes from the fixed list shown, except the resource ids. The server
 | `external_resource_shown` | `resource_id`; `provider_category`: `issuer`, `regulator`, `preparation`, `exam_reference` | An official link from our reviewed catalog was on the screen for a second. Once per link per app run |
 | `external_resource_clicked` | `resource_id`; `provider_category`: `issuer`, `regulator`, `preparation`, `exam_reference` | An official link from our reviewed catalog opened |
 | `feature_error_observed` | `error_category`: `offline`, `timeout`, `denied`, `not_found`, `server`, `unknown`; `feature`: `library_search`, `library_catalog`, `goal`, `lesson`, `progress` | Something did not load. Once per pair per app run |
+| `simulation_started` | `simulation_id`: a simulation of `SimulationActivityRegistry` | A simulation opened |
+| `simulation_ended` | `simulation_id`; `outcome`: `completed`, `left`, `failed` | It was finished, closed before the end, or did not load. At most one for each start |
 
 Details that matter when reading the numbers:
 
 - **Searches.** The words are compared in memory and never sent. A search is skipped when any source was still loading or failed, because an incomplete count would read as "found nothing". Searches on other screens are not counted.
 - **Official links.** `resource_id` is `<source_namespace>:<source_key>` in `catalog_verified_destinations`, or the id of the exam reference revision. The server checks that the row exists. Links people add, outside-study resources and videos do not go through `openOfficialLink`, so they are never recorded. A click is not evidence of learning. What counts as shown, and the figures made from both events: [ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md).
+- **Simulations.** No choice, score or typed value has a place in these events, and nothing that decides mastery reads them ([ANA-203](ANA_203_SIMULATIONS.md)).
 - **Failures.** The category comes from the error's type and status code. Its message is never read.
 
 ## Not sent, because the server already knows
@@ -55,6 +58,7 @@ To change the notice, get the owner's approval for the words, then in one PR cha
 | `basic-2026-12-02` | "We also record whether a search found anything, which official links you open, the type of goal you choose and when something fails. We never record the words you search for." |
 | `basic-2026-12-03` | "We also record whether a search found anything, which official links we show you and which you open, the type of goal you choose and when something fails. In groups of five or more people, we count how many come back to study after opening a link. We never record the words you search for." |
 | `basic-2026-12-04` | Adds: "When we score a question, we also keep your first answer to it: whether it was right and, for multiple choice, which option you picked. We use this to find faulty questions and, in groups of five or more people, to see whether scores go up after studying. We keep it until you opt out or delete your account. In groups of five or more people, we also count how many study or answer a question in the week after choosing their first goal." "Never your answers" is gone: it was wrong ([ANA-202](ANA_202_LEARNING_CHANGE.md#first-answers-what-is-kept)) |
+| `basic-2026-12-05` | Adds to the second sentence of `basic-2026-12-03`: "which simulations you start and whether you finish, leave or hit a fault," after the official links. And: "We may show you one of two reviewed versions of a lesson, picked at random, and compare how each group does. We only show results for groups of 20 or more people." ([ANA-203](ANA_203_SIMULATIONS.md), ANA-205) |
 
 ## Adding an event or value
 
@@ -69,4 +73,4 @@ To change the notice, get the owner's approval for the words, then in one PR cha
 
 ## Tests
 
-`test/services/product_event_contract_test.dart`, `library_search_observer_test.dart`, `feature_failures_test.dart`, `product_telemetry_test.dart`, `test/widgets/official_link_test.dart`, `supabase/tests/ana_106_high_value_events_test.sql` and `ana_201_official_link_journey_test.sql`.
+`test/services/product_event_contract_test.dart`, `library_search_observer_test.dart`, `feature_failures_test.dart`, `product_telemetry_test.dart`, `test/widgets/official_link_test.dart`, `test/widgets/simulation/simulation_telemetry_test.dart`, `supabase/tests/ana_106_high_value_events_test.sql`, `ana_201_official_link_journey_test.sql` and `ana_203_simulations_test.sql`.
