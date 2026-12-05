@@ -1,6 +1,6 @@
 # ANA-205 — Comparing two versions of a lesson
 
-**Status:** Built 2026-12-04 (migrations `20261213020000`, `20261213030000`), behind the switch `learning.lesson_comparisons`, which is off. Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §7, ANA-205.
+**Status:** Built 2026-12-04 (migrations `20261213020000`, `20261213030000`). The switch `learning.lesson_comparisons` is on since 2026-12-05 (`20261213040000`). No comparison has been started, so every lesson opens as published. Plan: [analytics implementation plan](../../LEARNINGAPP_ANALYTICS_IMPLEMENTATION_PLAN.md) §7, ANA-205.
 
 Does another version of a lesson teach better? [ANA-202](ANA_202_LEARNING_CHANGE.md) cannot say what caused a change, because people choose what they study. Here chance decides who gets which version, so a difference between the groups comes from the version.
 
@@ -75,4 +75,4 @@ An open-textbook lesson gets a new id with every new version of its goal. Write 
 
 ## Tests
 
-`supabase/tests/ana_205_lesson_comparisons_test.sql` (69 assertions), `test/services/analytics/lesson_comparisons_test.dart`, `test/widgets/analytics/lesson_comparisons_view_test.dart`, `test/services/lesson/lesson_version_test.dart`.
+`supabase/tests/ana_205_lesson_comparisons_test.sql` (72 assertions), `test/services/analytics/lesson_comparisons_test.dart`, `test/widgets/analytics/lesson_comparisons_view_test.dart`, `test/services/lesson/lesson_version_test.dart`.
