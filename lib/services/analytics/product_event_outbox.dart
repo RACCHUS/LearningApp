@@ -16,6 +16,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class ProductEventOutbox {
   static const int maxQueuedEvents = 100;
   static const int maxEventBytes = 2048;
+
+  /// The most `record_product_events` takes in one call.
+  static const int maxBatch = 25;
   static const Duration expiry = Duration(days: 7);
   static const String _prefix = 'learningapp.product_events.v1.';
 
@@ -73,7 +76,7 @@ class ProductEventOutbox {
   Future<SharedPreferences> _reload() async {
     final prefs = await _preferences();
     // The default cached API must refresh before enumerating this account's
-    // events. A multi-tab device still requires release-level integration tests.
+    // events. Once for each action: it reads everything stored on the device. A multi-tab device still requires release-level integration tests.
     await prefs.reload();
     return prefs;
   }
@@ -175,12 +178,10 @@ class ProductEventOutbox {
     }
     final prefs = await _reload();
     _sameUser(user);
-    final rows = await _load(prefs, user);
-    await _purgeExpired(prefs, rows);
-    final afterExpiry = await _load(await _reload(), user);
+    await _purgeExpired(prefs, await _load(prefs, user));
     await _discardStaleConsent(
-        prefs, afterExpiry, user, privacy.changedAt);
-    final after = await _load(await _reload(), user);
+        prefs, await _load(prefs, user), user, privacy.changedAt);
+    final after = await _load(prefs, user);
     final key = _eventKey(user, event.eventId);
     final existing = after.where((e) => e.key == key);
     if (existing.isNotEmpty) {
@@ -227,27 +228,37 @@ class ProductEventOutbox {
         acknowledged: 0, remaining: 0, expired: expired,
         discardedConsent: discarded, blocked: true);
     }
-    final deliverable = await _load(await _reload(), user);
+    final deliverable = await _load(prefs, user);
 
     var acked = 0;
-    for (final item in deliverable) {
+    var size = maxBatch;
+    while (acked < deliverable.length) {
+      final batch = deliverable.skip(acked).take(size).toList();
       _sameUser(user);
       // A capped network wait avoids holding the queue lock indefinitely.
       // A timed-out RPC may still have succeeded; retry uses the same ID.
       try {
-        await _sender.send(item.event)
+        await _sender.send([for (final item in batch) item.event])
             .timeout(const Duration(seconds: 10));
-      } catch (_) {
+      } catch (e) {
+        // The server takes all of a batch or none. If it answered no, try
+        // fewer, so that one refused event holds back only those after it.
+        if (batch.length > 1 && (e is PostgrestException || e is StateError)) {
+          size = batch.length ~/ 2;
+          continue;
+        }
         return OutboxFlushResult(
           acknowledged: acked, remaining: deliverable.length-acked,
           expired: expired, discardedConsent: discarded,
           blocked: false, deliveryFailed: true);
       }
       _sameUser(user);
-      if (!await prefs.remove(item.key)) {
-        throw StateError('Acknowledged event could not be removed locally.');
+      for (final item in batch) {
+        if (!await prefs.remove(item.key)) {
+          throw StateError('Acknowledged event could not be removed locally.');
+        }
+        acked++;
       }
-      acked++;
     }
     return OutboxFlushResult(
       acknowledged: acked, remaining: 0, expired: expired,

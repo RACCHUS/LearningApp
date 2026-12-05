@@ -1,0 +1,55 @@
+# Fails, and so emails the owner, when a daily analytics check found a problem
+# or when the checks stopped running (ANA-403).
+#
+# The checks themselves run in the database at 05:40 UTC. This only asks for the
+# result: the names of the checks and whether each passed. This repository is
+# public, so nothing more than that may be printed here.
+# What each check means: docs/analytics/ANA_403_DAILY_CHECKS.md
+name: Analytics daily check
+
+on:
+  schedule:
+    - cron: '50 7 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: learningapp-analytics-daily-check
+  cancel-in-progress: false
+
+jobs:
+  status:
+    if: ${{ github.repository == 'RACCHUS/LearningApp' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask for the result of the daily checks
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ "${SUPABASE_URL%/}" != "https://xzvkdwebtbxlrxagtzlv.supabase.co" ]]; then
+            echo "::error::SUPABASE_URL is absent or points at the wrong project."
+            exit 2
+          fi
+          if [[ -z "${SUPABASE_SERVICE_ROLE_KEY}" ]]; then
+            echo "::error::SUPABASE_SERVICE_ROLE_KEY secret is not configured."
+            exit 2
+          fi
+          answer=$(curl -sS --fail --retry 3 --max-time 60 -X POST \
+            "${SUPABASE_URL%/}/rest/v1/rpc/get_analytics_check_status" \
+            -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+            -H 'Content-Type: application/json' -d '{}')
+          status=$(jq -r '.status' <<< "$answer")
+          {
+            echo "Status: $status. Last run: $(jq -r '.last_run_at // "never"' <<< "$answer")"
+            jq -r '.checks[] | "- \(.key): \(if .ok then "passed" else "FAILED" end)"' <<< "$answer"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          case "$status" in
+            ok) ;;
+            problem) echo "::error::A daily analytics check failed. See docs/analytics/ANA_403_DAILY_CHECKS.md"; exit 1 ;;
+            *) echo "::error::The daily analytics checks are not running."; exit 1 ;;
+          esac

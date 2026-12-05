@@ -173,6 +173,25 @@ void main() {
       expect(r.cleanUpLate, isFalse);
     });
 
+    test('daily checks: passed, failed and never run', () {
+      final json = answer('operations_full');
+      final r = OperationsReport.fromJson(json).dailyChecks;
+      expect(r.status, 'ok');
+      expect(r.checks, hasLength(8));
+      final never = OperationsReport.fromJson(answer('operations_empty'));
+      expect(never.dailyChecks.status, 'not_running');
+      expect(never.dailyChecks.lastRunAt, isNull);
+
+      // A failed check can never read as "all passed".
+      final checks = json['daily_checks'] as Map;
+      (checks['checks'] as List).first['ok'] = false;
+      expect(() => OperationsReport.fromJson(json), throwsFormatException);
+      checks['status'] = 'problem';
+      expect(OperationsReport.fromJson(json).dailyChecks.checks.first.ok, isFalse);
+      json.remove('daily_checks');
+      expect(() => OperationsReport.fromJson(json), throwsFormatException);
+    });
+
     test('a clean-up that stopped is late; one that never ran is not', () {
       final json = answer('operations_full');
       (json['retention'] as Map)['last_run_at'] = '2026-11-30T05:20:00+00:00';

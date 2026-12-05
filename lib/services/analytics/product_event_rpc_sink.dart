@@ -22,25 +22,25 @@ class AckedProductEventSink implements ProductEventSink {
   }
 
   @override
-  Future<void> send(ProductEvent event) async {
-    final raw = await _ingest([event.toJson()]);
+  Future<void> send(List<ProductEvent> events) async {
+    final raw = await _ingest([for (final e in events) e.toJson()]);
     if (raw is! Map) {
       throw StateError('Product events RPC omitted response envelope');
     }
     final result = Map<String, dynamic>.from(raw);
     final acknowledgements = result['results'];
     if (result['status'] != 'success' ||
-        result['processed_count'] != 1 ||
+        result['processed_count'] != events.length ||
         acknowledgements is! List ||
-        acknowledgements.length != 1 ||
-        acknowledgements.single is! Map) {
-      throw StateError('Product events RPC did not acknowledge the event');
+        acknowledgements.length != events.length) {
+      throw StateError('Product events RPC did not acknowledge the events');
     }
-    final ack = Map<String, dynamic>.from(acknowledgements.single as Map);
-    if (ack['event_id'] != event.eventId ||
-        (ack['status'] != 'accepted' &&
-            ack['status'] != 'duplicate_noop')) {
-      throw StateError('Product event rejected or replay payload changed');
+    for (final (i, ack) in acknowledgements.indexed) {
+      if (ack is! Map ||
+          ack['event_id'] != events[i].eventId ||
+          (ack['status'] != 'accepted' && ack['status'] != 'duplicate_noop')) {
+        throw StateError('Product event rejected or replay payload changed');
+      }
     }
   }
 }

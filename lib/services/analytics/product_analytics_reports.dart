@@ -3,8 +3,9 @@
 /// `20261205010000_ana_108_admin_analytics_surfaces.sql`,
 /// `20261208010000_ana_204_gap_report.sql`,
 /// `20261210010000_ana_201_official_link_journey.sql`,
-/// `20261210020000_mkt_104_first_steps.sql` and
-/// `20261211010000_ana_202_learning_change.sql`.
+/// `20261210020000_mkt_104_first_steps.sql`,
+/// `20261211010000_ana_202_learning_change.sql` and
+/// `20261212030000_ana_403_daily_checks.sql`.
 ///
 /// Parsing is strict on purpose: a malformed answer must show as unavailable,
 /// never as a zero or a half-filled report.
@@ -720,6 +721,45 @@ class AnalyticsAccounts {
   final AnalyticsCount optedIn;
 }
 
+/// What the checks that run every morning found (ANA-403).
+class DailyChecks {
+  const DailyChecks({
+    required this.status,
+    required this.lastRunAt,
+    required this.checks,
+  });
+
+  factory DailyChecks.fromJson(Object? json) {
+    final map = _map(json, 'daily_checks');
+    final checks = map['checks'];
+    final lastRunAt = _timeOrNull(map['last_run_at'], 'last checks');
+    if (checks is! List || checks.isEmpty != (lastRunAt == null)) {
+      _bad('daily checks');
+    }
+    final parsed = checks.map((c) {
+      final check = _map(c, 'check');
+      final key = check['key'];
+      if (key is! String) _bad('check');
+      return (key: key, ok: _bool(check['ok'], 'check result'));
+    }).toList();
+    final status = map['status'];
+    if (!const {'ok', 'problem', 'not_running'}.contains(status) ||
+        (status == 'ok' && parsed.any((c) => !c.ok))) {
+      _bad('daily checks status');
+    }
+    return DailyChecks(
+      status: status! as String,
+      lastRunAt: lastRunAt,
+      checks: parsed,
+    );
+  }
+
+  /// `ok`, `problem`, or `not_running`: never run, or not since yesterday.
+  final String status;
+  final DateTime? lastRunAt;
+  final List<({String key, bool ok})> checks;
+}
+
 /// Whether the other reports can be trusted.
 class OperationsReport {
   const OperationsReport({
@@ -741,6 +781,7 @@ class OperationsReport {
     required this.keepDays,
     required this.cleanUpOverdue,
     required this.lastCleanUpAt,
+    required this.dailyChecks,
     required this.managedAiOn,
     required this.managedAiRequests,
     required this.managedAiDailyLimit,
@@ -786,6 +827,7 @@ class OperationsReport {
       keepDays: _int(retention['keep_days'], 'keep_days'),
       cleanUpOverdue: _bool(retention['overdue'], 'overdue'),
       lastCleanUpAt: _timeOrNull(retention['last_run_at'], 'last clean-up'),
+      dailyChecks: DailyChecks.fromJson(json['daily_checks']),
       managedAiOn: _bool(ai['switch_on'], 'managed AI switch'),
       managedAiRequests: _int(ai['requests'], 'managed AI requests'),
       managedAiDailyLimit: limit == null ? null : _int(limit, 'daily limit'),
@@ -819,6 +861,7 @@ class OperationsReport {
   bool get cleanUpLate =>
       lastCleanUpAt != null &&
       asOf.difference(lastCleanUpAt!) > const Duration(days: 2);
+  final DailyChecks dailyChecks;
   final bool managedAiOn;
   final int managedAiRequests;
   final int? managedAiDailyLimit;
