@@ -3,7 +3,18 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(69);
+SELECT plan(72);
+
+-- The switch was turned on by 20261213040000, and that alone starts nothing ------
+SELECT ok((SELECT enabled AND release_ready FROM private.site_feature_controls
+            WHERE feature_key = 'learning.lesson_comparisons'), 'The switch is on');
+SELECT is((SELECT count(*) FROM private.site_feature_change_audit AS a
+             JOIN private.site_feature_controls AS c USING (feature_key)
+            WHERE a.feature_key = 'learning.lesson_comparisons' AND a.new_revision = c.revision
+              AND a.reason LIKE '%migration 20261213040000%'), 1::bigint,
+  'Turning it on was recorded once');
+SELECT is((SELECT count(*) FROM private.lesson_comparisons WHERE started_at IS NOT NULL), 0::bigint,
+  'No comparison was started by a migration');
 
 -- CI is clean; a long-lived local database may not be.
 DELETE FROM analytics.product_consents;
@@ -115,6 +126,7 @@ CREATE TEMP TABLE x AS SELECT id FROM private.lesson_comparisons WHERE slug = 'a
 GRANT SELECT ON x TO authenticated;
 
 -- Nobody gets a version before both switches are on and it has started -----------
+UPDATE private.site_feature_controls SET enabled = false WHERE feature_key = 'learning.lesson_comparisons';
 SELECT is(pg_temp.open(101), NULL, 'Nothing is given out while the switch is off');
 UPDATE private.site_feature_controls SET enabled = true, release_ready = true
  WHERE feature_key IN ('learning.lesson_comparisons', 'analytics.product_events');
