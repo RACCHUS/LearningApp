@@ -43,12 +43,11 @@ class LearnZeroState extends StatelessWidget {
       "Practice by answering from memory, see what's sticking, "
       'and review before you forget.';
 
-  /// Shown to guests only. Guest progress reaches an account only if the
-  /// learner says yes at sign-in (`GuestAdoptionPrompt`), so this must not
-  /// promise that logging in keeps it.
+  /// Shown to guests only. Guest progress reaches an account when the
+  /// learner logs in and says yes (`GuestAdoptionPrompt`), so this says they
+  /// *can* keep it, not that logging in keeps it by itself.
   static const String guestNote =
-      'No account needed. Without one, your progress is saved on this '
-      'device only.';
+      'No account needed. If you log in later, you can keep what you did.';
 
   @override
   Widget build(BuildContext context) {
