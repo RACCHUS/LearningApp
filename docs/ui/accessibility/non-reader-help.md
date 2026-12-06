@@ -1,5 +1,7 @@
 # Non-reader Help implementation and remaining validation
 
+*Moved on 2026-12-06 from `docs/product/NON_READER_HELP_IMPLEMENTATION_20261110.md`; older documents may still cite that path.*
+
 **Branch:** `feat/non-reader-visual-audio-help`  
 **Base:** `806f688914a8b92a4a22f05f8efdb54f1ee4f065` (PR #223)  
 **Scope:** Local Help experience only. No migrations, paid services, new permissions, or production deployment.

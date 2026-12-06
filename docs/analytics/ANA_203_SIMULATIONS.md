@@ -21,7 +21,7 @@ Closing the browser tab records no ending, so more are started than ended. That 
 
 The simulation tells the app's `SimulationSession` only that it ended. The server accepts a simulation from a fixed list and one of three outcomes, and refuses any other key. There is no way to send a score, a choice or a typed value.
 
-Nothing that decides mastery, readiness or a review date reads `analytics.product_events`. That holds for every tier (T0 to T3) of the [simulation framework](../design/SIMULATION_VIRTUAL_LEARNING_FRAMEWORK.md): a scored simulation would need its own server-checked path, which does not exist.
+Nothing that decides mastery, readiness or a review date reads `analytics.product_events`. That holds for every tier (T0 to T3) of the [simulation framework](../product/simulation/SIMULATION_VIRTUAL_LEARNING_FRAMEWORK.md): a scored simulation would need its own server-checked path, which does not exist.
 
 ## The figures
 
@@ -40,7 +40,7 @@ Add it to `SimulationActivityRegistry`, `ProductEvent` and, in a new migration, 
 
 ## Before simulations are switched on
 
-They are off in the released app. `ENABLE_SIMULATION_PREVIEW` is a build flag, and the `learning.simulations` switch is not connected to it. The open items are in [the Phase 0 note](../design/SIMULATION_PHASE_0_DESIGN.md). The Excel practice opened as a simulation still works on samples, not on the person's own file; the [workbook check](../product/EXCEL_WORKBOOK_CHECK.md) in the Excel lesson is separate, and is live.
+They are off in the released app. `ENABLE_SIMULATION_PREVIEW` is a build flag, and the `learning.simulations` switch is not connected to it. The open items are in [the Phase 0 note](../product/simulation/SIMULATION_PHASE_0_DESIGN.md). The Excel practice opened as a simulation still works on samples, not on the person's own file; the [workbook check](../product/EXCEL_WORKBOOK_CHECK.md) in the Excel lesson is separate, and is live.
 
 ## Tests
 

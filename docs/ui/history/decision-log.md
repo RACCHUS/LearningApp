@@ -153,7 +153,7 @@ Raised directly by the product owner after using the implemented first-run flow.
 | **F1** | **The separate first-run wizard asks for commitment before the learner has received value.** Daily-goal setup, feature marketing, and sample-content import happen before the learner reaches the actual product. | **Delete the onboarding gate.** Fresh launch goes directly to Learn. When there is no active learning context, `LearnZeroState` is the onboarding experience: one primary action to find something to learn and one secondary action to create their own. No timer, daily goal, reminders, streaks, sample import, or questionnaire is required before learning. |
 | **F2** | **Optional capabilities still need durable discoverability after onboarding is removed.** Settings alone is too indirect for a learner asking "how do I use the timer?" or "what does retention mean?" | **Searchable Help utility.** A visible `?` Help action appears in Learn, Library, and Progress app bars immediately before account actions. It opens a local/offline searchable Help surface. Help is utility chrome, not a fourth destination, and may never carry a badge or attention treatment. |
 
-The implementation-ready interaction and content contract lives in `docs/design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md`.
+The implementation-ready interaction and content contract lives in `docs/ui/specs/first-run-zero-state-help.md`.
 
 ### 1.9 Amendment in v1.6 (Direct User Evidence)
 

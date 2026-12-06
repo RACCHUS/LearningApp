@@ -118,7 +118,7 @@ Detailed in [`06_MEASUREMENT_AND_SCHEDULING.md`](docs/learning_science/06_MEASUR
 
 | Document | Scope |
 |---|---|
-| **[`docs/learning_science/README.md`](docs/learning_science/README.md)** | Research governance, `docs/history/ARCHITECTURE_REVIEW.md` supersession note, and reconciliation with legacy `LEARNING_UI_RESEARCH.md` |
+| **[`docs/learning_science/README.md`](docs/learning_science/README.md)** | Research governance, `docs/history/ARCHITECTURE_REVIEW.md` supersession note, and reconciliation with legacy `docs/ui/background/learning-ui-research.md` |
 | **[`01_EVIDENCE_REGISTER.md`](docs/learning_science/01_EVIDENCE_REGISTER.md)** | Research and technical evidence register (`ER-01`–`ER-10`) with full authors, DOIs/URLs, subgroup samples, 95% CIs, heterogeneity ($I^2$), explicit nonsignificant/negative moderator findings & power cautions (`ER-01`), Grade C simulation details (`ER-09a`, `ER-09b`), and technical references |
 | **[`02_LEARNING_TASK_TAXONOMY.md`](docs/learning_science/02_LEARNING_TASK_TAXONOMY.md)** | Canonical `LearningTaskProfile`, `ContentComplexityProfile` (with adult reading demand guardrail), `InstructionalPolicy`, and `AssessmentPolicy` |
 | **[`03_INSTRUCTIONAL_STRATEGIES.md`](docs/learning_science/03_INSTRUCTIONAL_STRATEGIES.md)** | Strategy selection rules, moderators (including `ER-01` nonsignificant/negative moderator bounds & conservative implementation hypothesis), Phase 0 `FIX-1` per-attempt shuffling contract + exact legacy file/voice paths (verified on `main` at `a23cebb`), and separate Phase 1 `presented_option_ids` event-ledger handoff (`ARCH-1`) |

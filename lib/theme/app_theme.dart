@@ -17,7 +17,7 @@ class AppTheme {
   static const Color _darkTertiary = Color(0xFFFFB74D);           // Warm accent
   static const Color _darkCardBorder = Color(0xFF2A2D38);         // Decorative card borders
   // Control boundaries (inputs, outlined buttons) need 3:1 on every dark
-  // surface (WCAG 1.4.11); see docs/design/CONTRAST_AUDIT.md.
+  // surface (WCAG 1.4.11); see docs/ui/accessibility/contrast-audit.md.
   static const Color _darkOutline = Color(0xFF7A7E8C);
   
   /// Primary is used for button labels, links and white-on-primary fills.
