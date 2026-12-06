@@ -1,7 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/screens/governance/product_analytics_overview_screen.dart';
+import 'package:learning_pwa/services/analytics/analytics_eligibility.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_overview_service.dart';
+
+class _EligibilityStub extends AnalyticsEligibilityService {
+  int reads = 0;
+
+  @override
+  Future<AnalyticsEligibilitySummary> summary() async {
+    reads++;
+    return const AnalyticsEligibilitySummary(
+      registered: 4,
+      eligible: 2,
+      optedIn: 1,
+    );
+  }
+}
 
 class _OverviewStub extends ProductAnalyticsOverviewService {
   final bool allowed;
@@ -141,5 +156,27 @@ void main() {
     await render(tester, _DailyStub(fail: true));
     expect(find.text('20'), findsOneWidget);
     expect(find.textContaining('Daily series unavailable'), findsOneWidget);
+  });
+
+  testWidgets('the Who can opt in tab reads the counts from the server', (
+    tester,
+  ) async {
+    final eligibility = _EligibilityStub();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ProductAnalyticsOverviewScreen(
+          service: _OverviewStub(allowed: true, status: 'measured'),
+          eligibility: eligibility,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Who can opt in').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Who can opt in').first);
+    await tester.pumpAndSettle();
+    expect(eligibility.reads, 1);
+    expect(find.text('Can opt in'), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
   });
 }

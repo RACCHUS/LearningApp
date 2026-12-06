@@ -18,13 +18,13 @@ Optional analytics means product events, prompt-quality sharing, and every repor
 
 Rules for marking an account eligible:
 
-1. Only the owner marks an account, and only on the server. The app has no screen or RPC for it.
+1. Only the owner marks an account, and only on the server: **Admin → Product Analytics → Who can opt in** (since 2026-12-05). It calls `set_product_analytics_eligibility`, which checks on every call that the caller is a signed-in administrator, takes one registered account by email, never a guest, and refuses to allow anyone unless the administrator confirms the person is an adult. Each change is logged in `private.product_analytics_eligibility_changes` by account ID, never by email. Taking it back fires the trigger below.
 2. The person must have told the owner they are 18 or older and that the account is their own. Never infer age from an email address, a goal, study activity or anything the person can edit.
 3. When in doubt, the answer is no. Nothing in the app depends on being eligible.
 4. A guest who registers starts as not reviewed.
 5. Including minors or school accounts would need its own privacy review, including parental or institutional consent, before any account is marked.
 
-As of 2026-12-02 no account is eligible, no consent exists, and no product event has been stored.
+As of 2026-12-05 no account is eligible, no consent exists, and no product event has been stored.
 
 ### The server check uses trusted data
 

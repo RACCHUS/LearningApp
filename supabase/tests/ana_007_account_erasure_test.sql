@@ -301,7 +301,8 @@ SELECT is_empty($$
        'community_review_audit.reviewer_id', 'external_resource_nominations.reviewed_by',
        'private.site_feature_controls.updated_by', 'private.site_feature_change_audit.actor_id',
        'private.content_review_evidence.recorded_by', 'private.prompt_golden_runs.recorded_by',
-       'private.content_version_decisions.decided_by', 'private.catalog_duplicate_dismissals.dismissed_by')$$,
+       'private.content_version_decisions.decided_by', 'private.catalog_duplicate_dismissals.dismissed_by',
+       'private.product_analytics_eligibility_changes.changed_by')$$,
   'Every foreign key that keeps a row after its person is deleted has been reviewed');
 SELECT is_empty($$
   SELECT c.table_schema || '.' || c.table_name || '.' || c.column_name
