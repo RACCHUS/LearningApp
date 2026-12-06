@@ -39,11 +39,13 @@ class LearningTargetService {
       final userId = _supabase.auth.currentUser?.id;
       // Request only fields consumed by LearningTarget.fromJson; avoid transferring
       // unused columns for every Library search result.
-      var query = _supabase.from('learning_targets').select(
-        'id,target_type,field_id,title,slug,description,provider_name,'
-        'institution_name,jurisdiction,image_url,emoji,is_public,is_official,'
-        'review_status,status,created_by,created_at,updated_at',
-      );
+      var query = _supabase
+          .from('learning_targets')
+          .select(
+            'id,target_type,field_id,title,slug,description,provider_name,'
+            'institution_name,jurisdiction,image_url,emoji,is_public,is_official,'
+            'review_status,status,created_by,created_at,updated_at',
+          );
       if (userId != null) {
         query = query.or('status.eq.published,created_by.eq.$userId');
       } else {
@@ -66,11 +68,39 @@ class LearningTargetService {
       }
 
       final response = await query.order('title', ascending: true).limit(limit);
-      return (response as List).map((json) => LearningTarget.fromJson(json)).toList();
+      return (response as List)
+          .map((json) => LearningTarget.fromJson(json))
+          .toList();
     } catch (e) {
       debugPrint('❌ Error fetching learning targets: $e');
       onListFailed?.call(e, search: search);
       return [];
+    }
+  }
+
+  /// Published goals with the given ids, ordered by title (at most 200).
+  ///
+  /// Returns an empty list when they could not be read.
+  Future<List<LearningTarget>> getTargetsByIds(Iterable<String> ids) async {
+    final wanted = ids.take(200).toList();
+    if (wanted.isEmpty) return const [];
+    try {
+      final response = await _supabase
+          .from('learning_targets')
+          .select(
+            'id,target_type,field_id,title,slug,description,provider_name,'
+            'institution_name,jurisdiction,image_url,emoji,is_public,is_official,'
+            'review_status,status,created_by,created_at,updated_at',
+          )
+          .inFilter('id', wanted)
+          .eq('status', 'published')
+          .order('title', ascending: true);
+      return (response as List)
+          .map((json) => LearningTarget.fromJson(json))
+          .toList();
+    } catch (e) {
+      debugPrint('Could not read goals by id: $e');
+      return const [];
     }
   }
 
@@ -90,7 +120,9 @@ class LearningTargetService {
         for (final link in links)
           _supabase
               .from('target_versions')
-              .select('target_id,curriculum_nodes!inner($link!inner(curriculum_node_id))')
+              .select(
+                'target_id,curriculum_nodes!inner($link!inner(curriculum_node_id))',
+              )
               .eq('status', 'published'),
       ]);
       return {
@@ -213,7 +245,9 @@ class LearningTargetService {
   }
 
   /// Get all curriculum nodes for a target version, in outline order
-  Future<List<CurriculumNode>> getCurriculumNodes(String targetVersionId) async {
+  Future<List<CurriculumNode>> getCurriculumNodes(
+    String targetVersionId,
+  ) async {
     try {
       final res = await _supabase
           .from('curriculum_nodes')
@@ -236,7 +270,9 @@ class LearningTargetService {
   }
 
   /// Get lessons attached to a curriculum node
-  Future<List<CurriculumNodeLesson>> getNodeLessons(String curriculumNodeId) async {
+  Future<List<CurriculumNodeLesson>> getNodeLessons(
+    String curriculumNodeId,
+  ) async {
     try {
       final res = await _supabase
           .from('curriculum_node_lessons')
@@ -244,7 +280,9 @@ class LearningTargetService {
           .eq('curriculum_node_id', curriculumNodeId)
           .order('sort_order', ascending: true);
 
-      return (res as List).map((json) => CurriculumNodeLesson.fromJson(json)).toList();
+      return (res as List)
+          .map((json) => CurriculumNodeLesson.fromJson(json))
+          .toList();
     } catch (e) {
       debugPrint('❌ Error fetching node lessons: $e');
       return [];
@@ -276,7 +314,9 @@ class LearningTargetService {
           .select('*')
           .or('from_concept_id.eq.$conceptId,to_concept_id.eq.$conceptId');
 
-      return (res as List).map((json) => ConceptRelation.fromJson(json)).toList();
+      return (res as List)
+          .map((json) => ConceptRelation.fromJson(json))
+          .toList();
     } catch (e) {
       debugPrint('❌ Error fetching concept relations for $conceptId: $e');
       return [];
@@ -284,30 +324,41 @@ class LearningTargetService {
   }
 
   /// Get candidate lessons teaching a concept
-  Future<List<Map<String, dynamic>>> getTeachingLessonsForConcept(String conceptId) async {
+  Future<List<Map<String, dynamic>>> getTeachingLessonsForConcept(
+    String conceptId,
+  ) async {
     try {
       final res = await _supabase
           .from('lesson_concepts')
-          .select('role, weight, sort_order, lessons(id, title, description, category)')
+          .select(
+            'role, weight, sort_order, lessons(id, title, description, category)',
+          )
           .eq('concept_id', conceptId)
           .order('sort_order', ascending: true);
 
       return (res as List).cast<Map<String, dynamic>>();
     } catch (e) {
-      debugPrint('❌ Error fetching teaching lessons for concept $conceptId: $e');
+      debugPrint(
+        '❌ Error fetching teaching lessons for concept $conceptId: $e',
+      );
       return [];
     }
   }
 
   /// Search concepts by name
-  Future<List<KnowledgeConcept>> searchConcepts({String? query, int limit = 20}) async {
+  Future<List<KnowledgeConcept>> searchConcepts({
+    String? query,
+    int limit = 20,
+  }) async {
     try {
       var q = _supabase.from('knowledge_concepts').select('*');
       if (query != null && query.trim().isNotEmpty) {
         q = q.ilike('name', '%${query.trim()}%');
       }
       final res = await q.order('name', ascending: true).limit(limit);
-      return (res as List).map((json) => KnowledgeConcept.fromJson(json)).toList();
+      return (res as List)
+          .map((json) => KnowledgeConcept.fromJson(json))
+          .toList();
     } catch (e) {
       debugPrint('❌ Error searching concepts: $e');
       onListFailed?.call(e, search: query);
@@ -330,7 +381,8 @@ class LearningTargetService {
     String? emoji,
   }) async {
     try {
-      final slug = '${title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-|-$'), '')}-${DateTime.now().millisecondsSinceEpoch % 10000}';
+      final slug =
+          '${title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-|-$'), '')}-${DateTime.now().millisecondsSinceEpoch % 10000}';
       final userId = _supabase.auth.currentUser?.id;
 
       final res = await _supabase
@@ -441,10 +493,7 @@ class LearningTargetService {
   /// Delete a curriculum node
   Future<bool> deleteCurriculumNode(String nodeId) async {
     try {
-      await _supabase
-          .from('curriculum_nodes')
-          .delete()
-          .eq('id', nodeId);
+      await _supabase.from('curriculum_nodes').delete().eq('id', nodeId);
       return true;
     } catch (e) {
       debugPrint('❌ Error deleting curriculum node: $e');
@@ -560,7 +609,9 @@ class LearningTargetService {
           .select('*')
           .eq('is_active', true)
           .order('sort_order', ascending: true);
-      return (res as List).map((json) => CatalogCluster.fromJson(json)).toList();
+      return (res as List)
+          .map((json) => CatalogCluster.fromJson(json))
+          .toList();
     } catch (e) {
       debugPrint('❌ Error fetching catalog clusters: $e');
       return [];
@@ -590,14 +641,19 @@ class LearningTargetService {
   }
 
   /// Get canonical fields (all or by parentId)
-  Future<List<CanonicalField>> getFields({String? parentId, int limit = 100}) async {
+  Future<List<CanonicalField>> getFields({
+    String? parentId,
+    int limit = 100,
+  }) async {
     try {
       var query = _supabase.from('fields').select('*').eq('is_active', true);
       if (parentId != null) {
         query = query.eq('parent_id', parentId);
       }
       final res = await query.order('sort_order', ascending: true).limit(limit);
-      return (res as List).map((json) => CanonicalField.fromJson(json)).toList();
+      return (res as List)
+          .map((json) => CanonicalField.fromJson(json))
+          .toList();
     } catch (e) {
       debugPrint('❌ Error fetching fields: $e');
       return [];
@@ -640,7 +696,8 @@ class LearningTargetService {
         }
       } catch (_) {}
 
-      return targetsMap.values.toList()..sort((a, b) => a.title.compareTo(b.title));
+      return targetsMap.values.toList()
+        ..sort((a, b) => a.title.compareTo(b.title));
     } catch (e) {
       debugPrint('❌ Error fetching targets for cluster: $e');
       return [];

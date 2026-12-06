@@ -9,6 +9,7 @@ Part of the [UI architecture baseline](README.md). Covers §3 of the former `UI_
 │  Mobile: bottom NavigationBar (3)                           │
 │  Desktop/tablet ≥900dp: collapsible NavigationRail (3),     │
 │  extended ≥1200dp when expanded; rail search → Library      │
+│  expanded rail header: menu toggle + app name               │
 │                                                             │
 │   ●  Learn        ○  Library        ○  Progress             │
 └─────────────────────────────────────────────────────────────┘

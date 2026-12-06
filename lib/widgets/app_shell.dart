@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/l10n/app_localizations.dart';
 import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
@@ -22,9 +23,24 @@ class _AppShellState extends State<AppShell> {
   List<_Destination> _destinations(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return [
-      _Destination(l10n?.navLearn ?? 'Learn', Icons.school_outlined, Icons.school, '/learn'),
-      _Destination(l10n?.navLibrary ?? 'Library', Icons.grid_view_outlined, Icons.grid_view, '/library'),
-      _Destination(l10n?.navProgress ?? 'Progress', Icons.insights_outlined, Icons.insights, '/progress'),
+      _Destination(
+        l10n?.navLearn ?? 'Learn',
+        Icons.school_outlined,
+        Icons.school,
+        '/learn',
+      ),
+      _Destination(
+        l10n?.navLibrary ?? 'Library',
+        Icons.grid_view_outlined,
+        Icons.grid_view,
+        '/library',
+      ),
+      _Destination(
+        l10n?.navProgress ?? 'Progress',
+        Icons.insights_outlined,
+        Icons.insights,
+        '/progress',
+      ),
     ];
   }
 
@@ -41,8 +57,7 @@ class _AppShellState extends State<AppShell> {
 
   int _indexFor(BuildContext context) {
     final location = GoRouterState.of(context).uri.path;
-    final index =
-        _routes.indexWhere((r) => location.startsWith(r));
+    final index = _routes.indexWhere((r) => location.startsWith(r));
     return index < 0 ? 0 : index;
   }
 
@@ -76,12 +91,30 @@ class _AppShellState extends State<AppShell> {
         children: [
           Align(
             alignment: expanded ? Alignment.centerLeft : Alignment.center,
-            child: IconButton(
-              key: const Key('sidebar-toggle'),
-              tooltip: expanded ? 'Collapse sidebar' : 'Expand sidebar',
-              icon: Icon(expanded ? Icons.menu_open : Icons.menu),
-              onPressed: () =>
-                  setState(() => _expandedOverride = !expanded),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  key: const Key('sidebar-toggle'),
+                  tooltip: expanded ? 'Collapse sidebar' : 'Expand sidebar',
+                  icon: Icon(expanded ? Icons.menu_open : Icons.menu),
+                  onPressed: () =>
+                      setState(() => _expandedOverride = !expanded),
+                ),
+                // The app's name, so it appears somewhere on every page.
+                if (expanded)
+                  SizedBox(
+                    width: 168,
+                    child: Text(
+                      BrandConfig.appName,
+                      key: const Key('sidebar-app-name'),
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
           if (expanded)

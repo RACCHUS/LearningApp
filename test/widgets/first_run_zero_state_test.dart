@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
+import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/next_action_provider.dart';
 import 'package:learning_pwa/providers/router_provider.dart';
 import 'package:learning_pwa/services/next_action_engine.dart';
@@ -28,6 +29,8 @@ void main() {
             (ref) async => const ChooseSomething(),
           ),
           activeDueCountProvider.overrideWith((ref) async => 0),
+          // The zero state's example goals read the catalog.
+          goalsWithContentProvider.overrideWith((ref) async => const []),
         ],
       );
 

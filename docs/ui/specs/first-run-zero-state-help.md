@@ -90,15 +90,21 @@ The existing `LearnZeroState` is the foundation. This is an evolution, not a new
 
 ### Standard zero state
 
-See the layout in [`../learn.md`](../learn.md) §5.1A (v1.8). Summary: a title and one line, two equal-size choices (**I know what I want**, filled; **Help me figure it out**, tonal), two text links (**Create your own →**, **How learning works here →**), then the reading card.
+See the layout in [`../learn.md`](../learn.md) §5.1A (v1.8). Summary: on narrow screens the app name, then a title, a value line and an offer line, two equal-size choices (**I know what I want**, filled; **Help me figure it out**, tonal), up to four example goals as small buttons, two text links (**Create your own →**, **How learning works here →**), the reading card, then a guest note for guests. On phones the reading card comes straight after the main choices and the offer line gives way to the examples (learn.md §5.1A).
 
 ### Copy
 
 **Title:**  
 `What do you want to learn?`
 
+**Value line:**  
+`Practice by answering from memory, see what's sticking, and review before you forget.`
+
 **Body:**  
 `Exams, certifications, courses and careers. Pick one, or let us help you find it.`
+
+**Examples:**  
+`For example:` and up to four goal titles as small buttons (one exam, certification, course and career) → the goal's page
 
 **Primary CTA:**  
 `I know what I want` → `/library`
@@ -109,6 +115,9 @@ See the layout in [`../learn.md`](../learn.md) §5.1A (v1.8). Summary: a title a
 **Links:**  
 `Create your own →` → `CreateTargetDialog.show(context)`  
 `How learning works here →` → Help, opened at the "How learning works here" topic
+
+**Guest note (guests only):**  
+`No account needed. Without one, your progress is saved on this device only.`
 
 **Reading card:**  
 Title `Learn to read and write`; line `No reading needed. Listen, tap, look.`; filled `Start with pictures`; secondary `Hear how to start`.

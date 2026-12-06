@@ -10,19 +10,23 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 
 #### A. Zero state (no contexts) — also the first-run experience (F1)
 
-*(Revised in v1.8, 2026-12-06 — see [history/decision-log.md](history/decision-log.md) entries I1 and I5. Built in `lib/widgets/learn/zero_state.dart`, `lib/screens/learn/figure_it_out_screen.dart` and `lib/widgets/literacy/pre_reader_entry_banner.dart`.)*
+*(Revised in v1.8, 2026-12-06 — see [history/decision-log.md](history/decision-log.md) entries I1, I5 and I7. Built in `lib/widgets/learn/zero_state.dart`, `lib/screens/learn/figure_it_out_screen.dart` and `lib/widgets/literacy/pre_reader_entry_banner.dart`.)*
 
 ```
 ┌──────────────────────────────────────────────────┐
 │  Learn                             [?] [Account] │
 ├──────────────────────────────────────────────────┤
-│                                                  │
+│              (app name — phones only)            │
 │              What do you want to learn?          │
+│  Practice by answering from memory, see what's   │
+│     sticking, and review before you forget.      │
 │  Exams, certifications, courses and careers.     │
 │     Pick one, or let us help you find it.        │
 │                                                  │
 │  [ I know what I want ]  ( Help me figure it out )│
 │        filled                  tonal             │
+│                   For example:                   │
+│  (CLEP College Algebra) (…) (Excel …) (…)        │  ← small buttons
 │                                                  │
 │   Create your own →    How learning works here → │
 │                                                  │
@@ -32,10 +36,21 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 │  │  [ Start with pictures ]                   │  │
 │  │  ( 🔊 Hear how to start )                  │  │
 │  └────────────────────────────────────────────┘  │
+│  No account needed. Without one, your progress   │  ← guests only
+│         is saved on this device only.            │
 └──────────────────────────────────────────────────┘
 ```
 
-The subtitle names what the app offers, so a first-time visitor knows what "something" means. On tablets and desktops (≥600dp) the whole block sits a little above the middle of the visible area instead of at the top with an empty screen below; phones keep it at the top.
+In five seconds a first-time visitor should know what is different here, what is on offer, and whether they need an account:
+
+- **Value line** (body large): how learning works here, in one line. Every part must be true for every goal; don't promise a short check, because not every goal has one.
+- **Offer line**: names what the app offers, so "something" means something. On phones (<600dp) it gives way to the examples when there are any: they say the same thing in less room.
+- **For example:** up to four real goals as small outlined buttons (not `ActionChip`, which Flutter web announces as a checkbox), one each for an exam, a certification, a course and a career. They come from trusted goals that have something to study, first by title (`lib/widgets/learn/example_goals.dart`). They are examples to pick, not recommendations: no ranking or personalisation. A button opens the goal's page, and nothing starts until the learner chooses there. The row is hidden while loading, on error, or when there are none.
+- **Guest note** (guests only, a footer under the reading card so it never pushes the card down): "No account needed. Without one, your progress is saved on this device only." It must not promise that logging in keeps guest progress: guest progress is kept under a device-only id and isn't copied to an account at sign-in.
+- **App name**: in the expanded side rail; on screens without the rail (<900dp), as a small line above the title.
+- **Phones (<600dp): the reading card comes straight after the two main choices**, then the examples and links. People who can't read can't read "scroll down", so **Start with pictures** must be on screen without scrolling; the Playwright walk checks it ends above the bottom bar at 375×812 and 375×667. Wider screens keep the order shown above.
+
+ On tablets and desktops (≥600dp) the whole block sits a little above the middle of the visible area instead of at the top with an empty screen below; phones keep it at the top.
 
 This **is onboarding**. There is no welcome screen, setup wizard, daily-goal picker, feature tour, reminder prompt or sample-content import before it.
 
@@ -107,7 +122,7 @@ That is the entire viewport. Anything not in that diagram does not appear on Lea
 
 A `studySet` or `lesson` root renders one line of metadata instead of `Path · Module · Lesson n of m`, because there is no hierarchy to report — not because anything is missing. The secondary action adapts to the activity kind; there is still exactly one primary and one secondary.
 
-**Explicitly absent from Learn, permanently:** XP today, XP this week, XP-to-next-level, level meter, rank/Bronze, daily-minutes ring, streak counter, mastery charts, search field, category/language filter chips, Create button, course catalog, subject cards, empty-state review card, "on track" verdicts, greeting.
+**Explicitly absent from Learn, permanently:** XP today, XP this week, XP-to-next-level, level meter, rank/Bronze, daily-minutes ring, streak counter, mastery charts, search field, category/language filter chips, Create button, course catalog, subject cards (the zero state's up to four example goals are not a catalog: they are fixed examples, §5.1A), empty-state review card, "on track" verdicts, greeting.
 
 #### C. Context switcher
 
