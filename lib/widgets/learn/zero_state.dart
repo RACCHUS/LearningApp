@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/config/brand_config.dart';
+import 'package:learning_pwa/providers/auth_provider.dart';
+import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_center_sheet.dart';
+import 'package:learning_pwa/widgets/learn/example_goals.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_entry_banner.dart';
 import 'package:learning_pwa/widgets/targets/create_target_dialog.dart';
 
@@ -10,8 +15,10 @@ import 'package:learning_pwa/widgets/targets/create_target_dialog.dart';
 ///
 /// "What do you want to learn?" with two equal choices: **I know what I
 /// want** (the one filled button, → Library) and **Help me figure it out**
-/// (tonal, → an optional guided start). Two quiet links follow, then the
-/// reading path card. There is no wizard or tour before this.
+/// (tonal, → an optional guided start). Above them, one line says how
+/// learning works here; below them, a few real goals as examples, two quiet
+/// links and, for guests, where progress is kept. Then the reading path
+/// card. There is no wizard or tour before this.
 ///
 /// [minHeight] is the height of the space Learn gives it on tablets and
 /// desktops; the content sits a little above the middle of that space
@@ -30,12 +37,28 @@ class LearnZeroState extends StatelessWidget {
   /// Help topic the "How learning works here" link opens.
   static const String howLearningWorksTopicId = 'how-learning-works';
 
+  /// What makes learning here different, in one line. Every part is true for
+  /// every goal (a short check is not: not every goal has one).
+  static const String valueLine =
+      "Practice by answering from memory, see what's sticking, "
+      'and review before you forget.';
+
+  /// Shown to guests only. Guest progress is kept under a device-only id and
+  /// is not copied to an account at sign-in, so this must not promise that.
+  static const String guestNote =
+      'No account needed. Without one, your progress is saved on this '
+      'device only.';
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    // Phones are short on height, and the reading card must stay above the
+    // fold for people who can't read (they can't read "scroll down").
+    final phone =
+        MediaQuery.sizeOf(context).width < DesignTokens.breakpointMobile;
 
-    Widget heading(String title, String body) => Column(
+    Widget heading(String title, String body, {String? lead}) => Column(
       children: [
         Text(
           title,
@@ -45,13 +68,21 @@ class LearnZeroState extends StatelessWidget {
           ),
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: DesignTokens.space2),
-        Text(
-          body,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: colorScheme.onSurfaceVariant,
+        if (lead != null) ...[
+          const SizedBox(height: DesignTokens.space2),
+          Text(
+            lead,
+            key: const Key('zero-value-line'),
+            style:
+                (phone ? theme.textTheme.bodyMedium : theme.textTheme.bodyLarge)
+                    ?.copyWith(color: colorScheme.onSurface),
+            textAlign: TextAlign.center,
           ),
-          textAlign: TextAlign.center,
+        ],
+        _OfferLine(
+          body,
+          // On phones the example goals say the same thing, in less room.
+          hideWhenExamples: phone && lead != null,
         ),
       ],
     );
@@ -63,7 +94,10 @@ class LearnZeroState extends StatelessWidget {
       child: const Text('How learning works here →'),
     );
 
+    // The ways in (title and main choices), then the extras (examples and
+    // links).
     final List<Widget> children;
+    final List<Widget> extras;
     if (catalogEmpty) {
       // Nothing to browse or suggest, so Create leads (C2) and "Help me
       // figure it out" is hidden.
@@ -79,6 +113,8 @@ class LearnZeroState extends StatelessWidget {
           icon: const Icon(Icons.add),
           label: const Text('Create a goal'),
         ),
+      ];
+      extras = [
         const SizedBox(height: DesignTokens.space2),
         Wrap(
           alignment: WrapAlignment.center,
@@ -98,6 +134,7 @@ class LearnZeroState extends StatelessWidget {
           'What do you want to learn?',
           'Exams, certifications, courses and careers. '
               'Pick one, or let us help you find it.',
+          lead: valueLine,
         ),
         const SizedBox(height: DesignTokens.space5),
         _MainChoices(
@@ -116,6 +153,9 @@ class LearnZeroState extends StatelessWidget {
             style: _mainChoiceStyle,
           ),
         ),
+      ];
+      extras = [
+        const ExampleGoals(),
         const SizedBox(height: DesignTokens.space2),
         Wrap(
           alignment: WrapAlignment.center,
@@ -138,9 +178,9 @@ class LearnZeroState extends StatelessWidget {
       child: Align(
         alignment: const Alignment(0, -0.25),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
+          padding: EdgeInsets.symmetric(
             horizontal: DesignTokens.space4,
-            vertical: DesignTokens.space6,
+            vertical: phone ? DesignTokens.space3 : DesignTokens.space6,
           ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
@@ -148,11 +188,39 @@ class LearnZeroState extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // Without the side rail (narrow screens) nothing else on
+                // the page names the app.
+                if (MediaQuery.sizeOf(context).width <
+                    DesignTokens.breakpointTablet) ...[
+                  Text(
+                    BrandConfig.appName,
+                    key: const Key('zero-app-name'),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: colorScheme.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: DesignTokens.space2),
+                ],
                 ...children,
-                const SizedBox(height: DesignTokens.space6),
                 // The reading path is its own path, with its own look; no
                 // divider label (people who can't read can't read a label).
-                const PreReaderEntryBanner(),
+                // On phones it comes straight after the main choices, so it
+                // is on screen without scrolling (people who can't read can't
+                // read "scroll down"); the extras follow it.
+                if (phone) ...[
+                  const SizedBox(height: DesignTokens.space5),
+                  const PreReaderEntryBanner(),
+                  const SizedBox(height: DesignTokens.space3),
+                  ...extras,
+                ] else ...[
+                  ...extras,
+                  const SizedBox(height: DesignTokens.space6),
+                  const PreReaderEntryBanner(),
+                ],
+                // A footer, so it never pushes the reading card down.
+                const _GuestNote(),
               ],
             ),
           ),
@@ -196,6 +264,63 @@ class _MainChoices extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// Where a guest's progress is kept ([LearnZeroState.guestNote]). Hidden once
+/// signed in to a real account.
+class _GuestNote extends ConsumerWidget {
+  const _GuestNote();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final auth = ref.watch(authProvider);
+    if (auth is AuthSuccess && !auth.user.isAnonymous) {
+      return const SizedBox.shrink();
+    }
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: DesignTokens.space4),
+      child: Text(
+        LearnZeroState.guestNote,
+        key: const Key('zero-guest-note'),
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+}
+
+/// The line under the title that names what's on offer. With
+/// [hideWhenExamples], it gives way to the example goals when there are any.
+class _OfferLine extends ConsumerWidget {
+  final String text;
+  final bool hideWhenExamples;
+
+  const _OfferLine(this.text, {required this.hideWhenExamples});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (hideWhenExamples) {
+      final goals = ref.watch(goalsWithContentProvider).valueOrNull;
+      if (goals != null && pickExampleGoals(goals).isNotEmpty) {
+        return const SizedBox.shrink();
+      }
+    }
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: DesignTokens.space2),
+      child: Text(
+        text,
+        key: const Key('zero-offer-line'),
+        style: theme.textTheme.bodyMedium?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+        textAlign: TextAlign.center,
+      ),
     );
   }
 }

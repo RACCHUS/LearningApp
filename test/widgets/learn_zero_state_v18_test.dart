@@ -2,13 +2,61 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/models/learning_target.dart';
+import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/learn/zero_state.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_entry_banner.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show User;
+
+class _Auth extends StateNotifier<AuthState> implements AuthNotifier {
+  _Auth(super.state);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+AuthState _signedIn() => AuthSuccess(
+  User(
+    id: 'u1',
+    email: 'learner@example.invalid',
+    isAnonymous: false,
+    appMetadata: const {},
+    userMetadata: const {},
+    aud: 'authenticated',
+    createdAt: '2026-12-01T00:00:00Z',
+  ),
+);
+
+LearningTarget _goal(
+  String id,
+  String title, {
+  TargetType type = TargetType.standardizedExam,
+  bool official = true,
+  bool public = true,
+}) => LearningTarget(
+  id: id,
+  targetType: type,
+  title: title,
+  slug: id,
+  isOfficial: official,
+  isPublic: public,
+  createdAt: DateTime(2026, 12, 6),
+  updatedAt: DateTime(2026, 12, 6),
+);
+
+/// Guest with no example goals unless a test says otherwise.
+List<Override> _base({
+  AuthState? auth,
+  List<LearningTarget> examples = const [],
+}) => [
+  authProvider.overrideWith((ref) => _Auth(auth ?? AuthInitial())),
+  goalsWithContentProvider.overrideWith((ref) async => examples),
+];
 
 /// Learn zero state v1.8 (docs/ui/learn.md §5.1A) and the optional
 /// "Help me figure it out" guided start.
@@ -48,14 +96,20 @@ void main() {
     WidgetTester tester,
     GoRouter r, {
     List<Override> overrides = const [],
+    AuthState? auth,
+    List<LearningTarget> examples = const [],
+    Size size = const Size(1000, 1400),
   }) async {
-    tester.view.physicalSize = const Size(1000, 1400);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     addTearDown(r.dispose);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: overrides,
+        overrides: [
+          ..._base(auth: auth, examples: examples),
+          ...overrides,
+        ],
         child: MaterialApp.router(routerConfig: r),
       ),
     );
@@ -145,13 +199,14 @@ void main() {
     testWidgets('minHeight lifts the block off the top; 0 keeps it there', (
       tester,
     ) async {
-      tester.view.physicalSize = const Size(1200, 1000);
+      tester.view.physicalSize = const Size(1200, 1600);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
 
       Future<double> headingTop(double minHeight) async {
         await tester.pumpWidget(
           ProviderScope(
+            overrides: _base(),
             child: MaterialApp(
               home: Scaffold(
                 body: SingleChildScrollView(
@@ -166,15 +221,144 @@ void main() {
       }
 
       final top = await headingTop(0);
-      final centred = await headingTop(1000);
+      final centred = await headingTop(1600);
       expect(top, lessThan(80));
       expect(centred, greaterThan(top + 100));
       // Above the middle, not below it.
       final blockHeight = tester
           .getSize(find.byKey(const Key('learn-zero-state')))
           .height;
-      expect(blockHeight, 1000);
-      expect(centred, lessThan(500));
+      expect(blockHeight, 1600);
+      expect(centred, lessThan(800));
+    });
+
+    testWidgets('one line says how learning works here', (tester) async {
+      await pump(tester, router());
+      expect(find.text(LearnZeroState.valueLine), findsOneWidget);
+      // Never promise a check every goal doesn't have.
+      expect(LearnZeroState.valueLine.toLowerCase(), isNot(contains('check')));
+    });
+
+    testWidgets('guests see where progress is kept', (tester) async {
+      await pump(tester, router());
+      expect(find.text(LearnZeroState.guestNote), findsOneWidget);
+      // Guest progress is not copied to an account at sign-in.
+      expect(
+        LearnZeroState.guestNote.toLowerCase(),
+        isNot(contains('everywhere')),
+      );
+    });
+
+    testWidgets('signed-in learners do not see the guest note', (tester) async {
+      await pump(tester, router(), auth: _signedIn());
+      expect(find.byKey(const Key('zero-guest-note')), findsNothing);
+    });
+
+    testWidgets('examples: one trusted goal per kind, opening its page', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        router(),
+        examples: [
+          _goal('sat', 'SAT'),
+          _goal('clep-algebra', 'CLEP College Algebra'),
+          _goal('excel', 'Excel Fundamentals', type: TargetType.course),
+          _goal(
+            'aws',
+            'AWS Cloud Practitioner',
+            type: TargetType.certification,
+          ),
+          _goal('nurse', 'Registered Nurse', type: TargetType.career),
+          _goal('mine', 'A my-own exam', official: false, public: false),
+        ],
+      );
+      expect(find.text('For example:'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey<String> &&
+              (w.key! as ValueKey<String>).value.startsWith('zero-example-') &&
+              w.key != const Key('zero-example-goals'),
+        ),
+        findsNWidgets(4),
+      );
+      // First exam by title; the private goal and the second exam are not
+      // shown.
+      expect(find.text('CLEP College Algebra'), findsOneWidget);
+      expect(find.text('SAT'), findsNothing);
+      expect(find.text('A my-own exam'), findsNothing);
+
+      await tester.tap(find.byKey(const Key('zero-example-excel')));
+      await tester.pumpAndSettle();
+      expect(find.text('Target excel'), findsOneWidget);
+    });
+
+    testWidgets('no examples row when there are none', (tester) async {
+      await pump(tester, router());
+      expect(find.byKey(const Key('zero-example-goals')), findsNothing);
+      expect(find.text('For example:'), findsNothing);
+    });
+
+    testWidgets(
+      'phones: card after the choices; examples replace the offer line',
+      (tester) async {
+        await pump(
+          tester,
+          router(),
+          size: const Size(375, 732),
+          examples: [
+            _goal('clep-algebra', 'CLEP College Algebra'),
+            _goal(
+              'excel',
+              'Microsoft Excel Fundamentals',
+              type: TargetType.course,
+            ),
+          ],
+        );
+        expect(find.byKey(const Key('zero-offer-line')), findsNothing);
+        expect(find.byKey(const Key('zero-example-goals')), findsOneWidget);
+        // The reading card comes straight after the main choices on phones,
+        // before the examples and links.
+        final card = tester.getRect(
+          find.byKey(const Key('pre-reader-entry-card')),
+        );
+        final choices = tester.getRect(
+          find.byKey(const Key('zero-figure-it-out-btn')),
+        );
+        final examples = tester.getRect(
+          find.byKey(const Key('zero-example-goals')),
+        );
+        expect(card.top, greaterThan(choices.bottom));
+        expect(examples.top, greaterThan(card.bottom));
+        // Above-the-fold is checked in a real browser (Playwright walk):
+        // the test font is far wider than the app's, so heights differ.
+      },
+    );
+
+    testWidgets('phones without examples keep the offer line', (tester) async {
+      await pump(tester, router(), size: const Size(375, 732));
+      expect(find.byKey(const Key('zero-offer-line')), findsOneWidget);
+    });
+
+    testWidgets('the guest note comes after the reading card', (tester) async {
+      await pump(tester, router());
+      final card = tester.getRect(
+        find.byKey(const Key('pre-reader-entry-card')),
+      );
+      final note = tester.getRect(find.byKey(const Key('zero-guest-note')));
+      expect(note.top, greaterThan(card.bottom));
+    });
+
+    testWidgets('names the app on narrow screens only (the rail names it)', (
+      tester,
+    ) async {
+      await pump(tester, router(), size: const Size(400, 900));
+      expect(find.byKey(const Key('zero-app-name')), findsOneWidget);
+      expect(find.text(BrandConfig.appName), findsOneWidget);
+
+      await pump(tester, router(), size: const Size(1000, 1400));
+      expect(find.byKey(const Key('zero-app-name')), findsNothing);
     });
 
     testWidgets('"Help me figure it out" opens the guided start', (
