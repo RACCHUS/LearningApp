@@ -10,6 +10,7 @@
 | Usage & discovery | `get_product_analytics_usage` | Main screens opened, search outcomes, lessons and official links opened, and what came after a link ([ANA-201](ANA_201_OFFICIAL_LINK_JOURNEY.md)) |
 | Learning & content | `get_product_analytics_learning` | Scored answers, scores before and after the lessons ([ANA-202](ANA_202_LEARNING_CHANGE.md)), people's own marks and plain activity, kept apart; then what our own curriculum holds |
 | Operations & data quality | `get_product_analytics_operations` | Whether collecting is on and approved, late events, failures, stored days, overdue clean-up, managed AI requests |
+| Who can opt in | `get_product_analytics_eligibility_summary`, `set_product_analytics_eligibility` | Registered accounts, how many may opt in and how many have; marks one confirmed adult as able to opt in, or takes it back ([ANA-007](ANA_007_ELIGIBILITY_AND_ERASURE.md)). Not a report: the period does not apply |
 
 ## Rules for every figure
 

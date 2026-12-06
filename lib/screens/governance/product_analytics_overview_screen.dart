@@ -1,21 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:learning_pwa/services/analytics/analytics_eligibility.dart';
 import 'package:learning_pwa/services/analytics/lesson_comparisons.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_overview_service.dart';
 import 'package:learning_pwa/services/analytics/product_analytics_reports.dart';
+import 'package:learning_pwa/widgets/analytics/analytics_eligibility_view.dart';
 import 'package:learning_pwa/widgets/analytics/lesson_comparisons_view.dart';
 import 'package:learning_pwa/widgets/analytics/product_analytics_report_views.dart';
 
-/// Product analytics for administrators: six reports over one period, and the lesson comparisons. Every
-/// number comes from a protected, aggregated server RPC; there is no feed of
+/// Product analytics for administrators: six reports over one period, the
+/// lesson comparisons, and who may opt in. Every number comes from a protected, aggregated server RPC; there is no feed of
 /// what a person did.
 class ProductAnalyticsOverviewScreen extends StatefulWidget {
   final ProductAnalyticsOverviewService? service;
   final LessonComparisonService? comparisons;
+  final AnalyticsEligibilityService? eligibility;
 
   const ProductAnalyticsOverviewScreen({
     super.key,
     this.service,
     this.comparisons,
+    this.eligibility,
   });
 
   @override
@@ -27,6 +31,7 @@ class _ProductAnalyticsOverviewScreenState
     extends State<ProductAnalyticsOverviewScreen> {
   late final ProductAnalyticsOverviewService _service;
   late final LessonComparisonService _comparisons;
+  late final AnalyticsEligibilityService _eligibility;
   bool _checkingAccess = true;
   bool _isAdmin = false;
   int _days = 7;
@@ -39,6 +44,7 @@ class _ProductAnalyticsOverviewScreenState
     super.initState();
     _service = widget.service ?? ProductAnalyticsOverviewService();
     _comparisons = widget.comparisons ?? LessonComparisonService();
+    _eligibility = widget.eligibility ?? AnalyticsEligibilityService();
     _checkAccess();
   }
 
@@ -70,7 +76,7 @@ class _ProductAnalyticsOverviewScreenState
       );
     }
     return DefaultTabController(
-      length: 7,
+      length: 8,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Product Analytics'),
@@ -91,6 +97,7 @@ class _ProductAnalyticsOverviewScreenState
               Tab(text: 'Comparisons'),
               Tab(text: 'Gaps'),
               Tab(text: 'Operations & data quality'),
+              Tab(text: 'Who can opt in'),
             ],
           ),
         ),
@@ -121,6 +128,14 @@ class _ProductAnalyticsOverviewScreenState
             _tab(
               (days) => _service.fetchOperations(days: days),
               OperationsReportView.new,
+            ),
+            _tab(
+              (_) => _eligibility.summary(),
+              (data) => AnalyticsEligibilityView(
+                data,
+                service: _eligibility,
+                onChanged: () => setState(() => _read++),
+              ),
             ),
           ],
         ),

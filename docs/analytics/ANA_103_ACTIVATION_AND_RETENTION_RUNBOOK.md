@@ -88,6 +88,8 @@ select cron.schedule('purge-expired-analytics', '20 5 * * *', 'SELECT analytics.
 
 ## Owner action 4: eligibility provisioning and release activation
 
+**Since 2026-12-05 this is Admin → Product Analytics → Who can opt in** (`set_product_analytics_eligibility`, migration `20261213060000`): one registered account at a time, by email, only with the administrator's confirmation that the person is an adult, logged by account ID. See [ANA-007](ANA_007_ELIGIBILITY_AND_ERASURE.md). The rest of this section is the original requirement it meets.
+
 After written policy approval and guarded deployment, use a protected **server-side** Auth administration workflow to set `auth.users.raw_app_meta_data.product_analytics_eligible=true` **only** for independently reviewed, explicitly eligible permanent accounts. Do not use a Flutter/admin browser secret, unreviewed bulk update, mutable user metadata, guessed age, or automatic guest upgrade. Reclassification to guest/ineligible causes the ANA-103 trigger to revoke consent and delete prior raw events.
 
 Activate capture only in a **separate reviewed PR and privileged operator change** that:
