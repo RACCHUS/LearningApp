@@ -26,7 +26,23 @@
 
 Background, not needed for most tasks: [deferred.md](deferred.md), [evidence-confidence.md](evidence-confidence.md), and `history/` ([decision-log.md](history/decision-log.md): why each rule exists and every amendment A1–H3; [migration-map.md](history/migration-map.md) and [implementation-phases.md](history/implementation-phases.md): the P0–P5 rebuild).
 
-Related specs that stay where they are: [`../design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md`](../design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md), [`../design/COLOR_SYSTEM_GUIDELINES.md`](../design/COLOR_SYSTEM_GUIDELINES.md), [`../design/CONTRAST_AUDIT.md`](../design/CONTRAST_AUDIT.md).
+## Related UI docs outside this folder
+
+These docs stay where they are and are not part of the baseline above. Open one only when the task is in its area.
+
+| If the task touches… | Read | What it is |
+|---|---|---|
+| First run, zero state, Help search | [`../design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md`](../design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md) | Approved UX spec |
+| Colours, semantic status colours, design tokens | [`../design/COLOR_SYSTEM_GUIDELINES.md`](../design/COLOR_SYSTEM_GUIDELINES.md) | Short rules |
+| Text and control contrast, light and dark themes | [`../design/CONTRAST_AUDIT.md`](../design/CONTRAST_AUDIT.md) | Audit; `test/theme/contrast_audit_test.dart` enforces it |
+| Tap targets, screen-reader labels, 200% text, phone width | [`../design/LEARNING_SUPPORT_ACCESSIBILITY_REVIEW.md`](../design/LEARNING_SUPPORT_ACCESSIBILITY_REVIEW.md) | Review of the learning-support screens, with the repeatable test method |
+| A new study feature (breaks, feedback, review prompts) and the research behind it | [`../design/LEARNING_UI_RESEARCH.md`](../design/LEARNING_UI_RESEARCH.md) | Research summary with suggestions, not rules |
+| How each kind of task (reading, maths, software, …) is presented and checked | [`../learning_science/04_TASK_SPECIFIC_DELIVERY.md`](../learning_science/04_TASK_SPECIFIC_DELIVERY.md) | Delivery spec per task domain |
+| Retrieval bands, scheduling (FSRS-6) | [`../learning_science/06_MEASUREMENT_AND_SCHEDULING.md`](../learning_science/06_MEASUREMENT_AND_SCHEDULING.md) | Spec; see drift item 3 below |
+| Learners who can't yet read, picture and spoken navigation | [`../product/PRE_READER_UX_AUDIT_20261110.md`](../product/PRE_READER_UX_AUDIT_20261110.md) | Usability audit and fixes, 2026-11-10 |
+| Literacy hub, life milestones, life domains screens | [`../product/LITERACY_ACCESSIBILITY_PLAN.md`](../product/LITERACY_ACCESSIBILITY_PLAN.md) | Plan and build tracker (large; read the section you need) |
+| Simulations | [`../design/SIMULATION_PHASE_0_DESIGN.md`](../design/SIMULATION_PHASE_0_DESIGN.md), then [`../design/SIMULATION_VIRTUAL_LEARNING_FRAMEWORK.md`](../design/SIMULATION_VIRTUAL_LEARNING_FRAMEWORK.md) only if needed | Design note (experimental preview); the framework is a discussion draft |
+| Export or delete practice history card | [`../exm/EXM_03_COMBINED_PRACTICE_PORTABILITY_UI.md`](../exm/EXM_03_COMBINED_PRACTICE_PORTABILITY_UI.md) | Engineering note for one card |
 
 ## Old section number → file
 
