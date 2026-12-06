@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 /// for colour-blind learners. See docs/ui/visual/colors.md#reading-path.
 ///
 /// Contrast (WCAG 2.x), checked in test/theme/reading_path_colors_test.dart:
-/// light: text 14.3:1, muted 8.5:1, button label 10.2:1, border vs page 4.8:1;
+/// light: text 14.3:1, muted 8.5:1, button label 5.7:1, border vs page 4.8:1;
 /// dark: text 13.1:1, muted 9.9:1, button label 8.9:1, border vs page 8.4:1.
 @immutable
 class ReadingPathColors extends ThemeExtension<ReadingPathColors> {
@@ -28,13 +28,16 @@ class ReadingPathColors extends ThemeExtension<ReadingPathColors> {
     required this.onButton,
   });
 
-  /// Cream paper with dark brown ink and a brown Start button.
+  /// Cream paper with dark brown ink and a mid-brown Start button. The
+  /// Start button stands out from the card no more than the app's main
+  /// button does from the page (4.7:1 vs 4.8:1); a darker brown (8.5:1)
+  /// drew the eye first (decision log §1.11, I6).
   static const ReadingPathColors light = ReadingPathColors(
     card: Color(0xFFF3E9D2),
     border: Color(0xFF8A6A3A),
     text: Color(0xFF1F1A12),
     mutedText: Color(0xFF4A3F2E),
-    button: Color(0xFF5B3A12),
+    button: Color(0xFF82603A),
     onButton: Colors.white,
   );
 
