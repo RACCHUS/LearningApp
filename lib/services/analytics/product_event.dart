@@ -1,3 +1,5 @@
+import 'package:learning_pwa/services/analytics/analytics_notice.dart';
+
 /// Product analytics dimensions are explicitly allowlisted and categorical.
  ///
  /// This contract carries **no user id**, raw search text, message content,
@@ -14,6 +16,25 @@ enum ProductEventKind {
   featureErrorObserved,
   simulationStarted,
   simulationEnded,
+}
+
+/// The kind of information each event is, as the notice names it. A new
+/// event must pick one here; if none fits, the notice needs new words and a
+/// new version (see analytics_notice.dart).
+extension ProductEventKindNotice on ProductEventKind {
+  AnalyticsDataKind get dataKind => switch (this) {
+        ProductEventKind.appSessionStarted ||
+        ProductEventKind.surfaceViewed ||
+        ProductEventKind.resourceSearchSubmitted ||
+        ProductEventKind.resourceOpened ||
+        ProductEventKind.externalResourceShown ||
+        ProductEventKind.externalResourceClicked ||
+        ProductEventKind.lessonEngaged ||
+        ProductEventKind.simulationStarted ||
+        ProductEventKind.simulationEnded =>
+          AnalyticsDataKind.use,
+        ProductEventKind.featureErrorObserved => AnalyticsDataKind.failures,
+      };
 }
 
 extension ProductEventKindWire on ProductEventKind {

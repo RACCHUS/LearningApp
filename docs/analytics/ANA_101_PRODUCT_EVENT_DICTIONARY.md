@@ -48,9 +48,14 @@ Reports on these must still count opted-in accounts only. `goal_selected` was in
 
 ## The notice
 
-The app shows the notice in the opt-in dialog, on **Settings → Privacy → Product analytics** and, shortened, on the Learn card. Its version is `productAnalyticsNoticeVersion` in `lib/services/analytics/product_analytics_privacy_service.dart`, and the server's is `analytics.product_release_gate.approved_policy_version`. When they differ, the app neither offers the opt-in nor records, and the server refuses to opt anyone in.
+The app shows the notice in the opt-in dialog, on **Settings → Privacy → Product analytics** and, shortened, on the Learn card. Its words and version are in `lib/services/analytics/analytics_notice.dart`; the server's version is `analytics.product_release_gate.approved_policy_version`. When they differ, the app neither offers the opt-in nor records, and the server refuses consent, so a learner with an old cached app cannot opt in until it updates.
 
-To change the notice, get the owner's approval for the words, then in one PR change the text, `docs/legal/PRIVACY_POLICY.md` §2.4, the app's version and the server's version in a new migration. The version change withdraws every earlier opt-in and deletes the events collected under it. Deploy the database and the web app together.
+**Since `kinds-2026-12-05` the notice names kinds of information, not events:** what you use, when something fails, first answers to scored questions, and group comparisons. It tells learners that new details within these kinds may be recorded without asking again, and that a new kind needs a new opt-in. Each event names its kind in `ProductEventKindNotice.dataKind` (`lib/services/analytics/product_event.dart`), so a new event cannot compile without one.
+
+**Changing the notice is expensive.** A new version withdraws every opt-in and deletes every event collected under the old one (`analytics.invalidate_old_product_policy()`). Before 2026-12-05 the notice listed events, and its version changed five times in ten days. So:
+
+- A new event, value or report that fits a kind: no notice change, no new version.
+- Something that fits no kind: get the owner's approval for the words, and save such changes up so learners are asked again rarely, never in the middle of a pilot without telling testers first. Then in one PR change `analytics_notice.dart` (words and version), the approved words in `test/services/analytics_notice_test.dart`, `docs/legal/PRIVACY_POLICY.md` §2.4 and the server's version in a new migration. Deploy the database and the web app together.
 
 | Version | Change |
 |---|---|
@@ -59,11 +64,12 @@ To change the notice, get the owner's approval for the words, then in one PR cha
 | `basic-2026-12-03` | "We also record whether a search found anything, which official links we show you and which you open, the type of goal you choose and when something fails. In groups of five or more people, we count how many come back to study after opening a link. We never record the words you search for." |
 | `basic-2026-12-04` | Adds: "When we score a question, we also keep your first answer to it: whether it was right and, for multiple choice, which option you picked. We use this to find faulty questions and, in groups of five or more people, to see whether scores go up after studying. We keep it until you opt out or delete your account. In groups of five or more people, we also count how many study or answer a question in the week after choosing their first goal." "Never your answers" is gone: it was wrong ([ANA-202](ANA_202_LEARNING_CHANGE.md#first-answers-what-is-kept)) |
 | `basic-2026-12-05` | Adds to the second sentence of `basic-2026-12-03`: "which simulations you start and whether you finish, leave or hit a fault," after the official links. And: "We may show you one of two reviewed versions of a lesson, picked at random, and compare how each group does. We only show results for groups of 20 or more people." ([ANA-203](ANA_203_SIMULATIONS.md), ANA-205) |
+| `kinds-2026-12-05` | Rewritten as four kinds of information (what you use, when something fails, first answers, group comparisons), what is never recorded, how long it is kept, and that a new kind needs a new opt-in. Nothing new is collected. |
 
 ## Adding an event or value
 
 1. Ask whether the server already knows it.
-2. Check that the notice covers it.
+2. Pick its kind in `ProductEventKindNotice.dataKind`. If none fits, the notice needs new words and a new version (see above).
 3. Add it to `ProductEvent.allowedValues` **and** to `analytics.product_event_value_allowed` in a new migration. `test/services/product_event_contract_test.dart` fails until they match. Deploy the database first: the app keeps an event the server refuses and stops sending until it expires after 7 days.
 
 ## Separate streams

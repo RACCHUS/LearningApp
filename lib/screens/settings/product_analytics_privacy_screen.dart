@@ -8,15 +8,8 @@ import 'package:learning_pwa/services/analytics/product_analytics_privacy_servic
 import 'package:learning_pwa/services/analytics/product_event_outbox.dart';
 import 'package:learning_pwa/services/analytics/product_event_rpc_sink.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:learning_pwa/widgets/analytics/product_analytics_notice.dart';
 import 'package:learning_pwa/widgets/analytics/prompt_quality_privacy_section.dart';
-
-/// Part of the notice approved as [productAnalyticsNoticeVersion]. Changing it
-/// means approving a new version.
-const outsideStudyCountsNotice =
-    'If you opt in, we may also count, in groups of five or more people '
-    'only, whether learners use the outside-study companion and whether they '
-    'take a LearningApp check after marking something studied. We never '
-    'record the names or links of what you study outside LearningApp.';
 
 /// The optional analytics notice and controls. Nothing is recorded until the
 /// server says this account is eligible, opted in and released, and that the
@@ -184,17 +177,8 @@ class _ProductAnalyticsPrivacyScreenState
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Optional product analytics'),
-        content: const Text(
-          'If you opt in, LearningApp records which main screens you open, '
-          'when the app starts and which lesson you open, linked to your '
-          'account. It never records anything you type, AI replies, lesson '
-          'content, search text or payment data. You can withdraw at any '
-          'time, which deletes what was recorded. This is separate from '
-          'saving your learning progress.\n\n'
-          '$firstAnswersNotice\n\n'
-          '$searchesLinksAndFailuresNotice\n\n'
-          '$lessonComparisonsNotice\n\n'
-          '$outsideStudyCountsNotice',
+        content: const SingleChildScrollView(
+          child: ProductAnalyticsNotice(),
         ),
         actions: [
           TextButton(
@@ -282,28 +266,7 @@ class _ProductAnalyticsPrivacyScreenState
               : ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    const Text(
-                      'Product analytics is optional and off by default. '
-                      'Your learning progress, scores and study time are '
-                      'saved whether or not you opt in.',
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'If you opt in, it records which main screens you open '
-                      '(Learn, Library, Progress), when the app starts, and '
-                      'which lesson you open, linked to your account. It '
-                      'never records anything you type, AI replies, lesson '
-                      'content, search text or payment information. '
-                      'Withdrawing deletes what was recorded.',
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(firstAnswersNotice),
-                    const SizedBox(height: 12),
-                    const Text(searchesLinksAndFailuresNotice),
-                    const SizedBox(height: 12),
-                    const Text(lessonComparisonsNotice),
-                    const SizedBox(height: 12),
-                    const Text(outsideStudyCountsNotice),
+                    const ProductAnalyticsNotice(),
                     const SizedBox(height: 12),
                     if (_error case final error?)
                       Card(
