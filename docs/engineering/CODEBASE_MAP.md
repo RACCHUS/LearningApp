@@ -17,8 +17,8 @@ Three destinations (Learn, Library, Progress). Routes live in the router; the bu
 - Owner: `lib/widgets/app_shell.dart` — NavigationRail (≥900dp) and NavigationBar destinations.
 <!-- map-ref path="lib/providers/router_provider.dart" role="owner" -->
 - Routes: `lib/providers/router_provider.dart` — GoRouter; `ShellRoute` wraps pages in `AppShell`. Not the place for destination UI.
-<!-- map-ref path="UI_ARCHITECTURE_LOCKED.md" role="policy" lines="231-231" -->
-- Rule: no badge/dot/count on a top-level destination; counts inside Library/Progress are fine (`UI_ARCHITECTURE_LOCKED.md` B3, lines 108, 231, 875).
+<!-- map-ref path="docs/ui/navigation.md" role="policy" lines="28-28" -->
+- Rule: no badge/dot/count on a top-level destination; counts inside Library/Progress are fine (`docs/ui/navigation.md` §3, B3).
 <!-- map-ref path="test/widgets/direct_access_rule_test.dart" role="test" -->
 - Tests: `test/widgets/direct_access_rule_test.dart` (ship gates incl. "no nav destination shows a badge"), `test/widgets/app_shell_sidebar_test.dart`.
 
@@ -125,7 +125,7 @@ Learner feature (switch `learning.excel_workbook_check`): a workbook is checked 
 
 ## XP and achievements {#xp}
 
-Gate `learning.xp_achievements` (default OFF). Shown only in Progress §4 and session summaries (`UI_ARCHITECTURE_LOCKED.md` §9).
+Gate `learning.xp_achievements` (default OFF). Shown only in Progress §4 and session summaries (`docs/ui/gamification.md` §9).
 
 <!-- map-ref path="supabase/migrations/20261115000000_learning_xp_achievements.sql" role="contract" -->
 - Contract: `claim_activity_xp` (server fixes amounts and limits) and `private.evaluate_user_achievements` in that migration.

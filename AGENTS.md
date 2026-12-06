@@ -65,12 +65,12 @@ When tasked with debugging UI issues, testing new web features, or verifying res
 
 - Start with the relevant section of [docs/engineering/CODEBASE_MAP.md](docs/engineering/CODEBASE_MAP.md): owner, contract and tests per feature. Read that section, not the whole map.
 - Read bounded line ranges of large files. Do not preload root master plans, `supabase/migrations/`, `content/`, `data/`, generated code or `docs/history/`.
-- Exceptions: open them when the task is in that domain (UI rules: `UI_ARCHITECTURE_LOCKED.md`; schema, RLS, grading or flag gates: the relevant migrations; curriculum: `content/`). A default exclusion is never a ban.
+- Exceptions: open them when the task is in that domain (UI rules: `docs/ui/README.md`, then only the topic file the task needs; schema, RLS, grading or flag gates: the relevant migrations; curriculum: `content/`). A default exclusion is never a ban.
 - If you move or rename a map owner, update the map section in the same PR.
 
 ## 📋 Core Architectural Rules for Agents
 
-- **Navigation Baseline**: Three primary destinations: **Learn**, **Library**, and **Progress**. See [UI_ARCHITECTURE_LOCKED.md](UI_ARCHITECTURE_LOCKED.md).
+- **Navigation Baseline**: Three primary destinations: **Learn**, **Library**, and **Progress**. See [docs/ui/navigation.md](docs/ui/navigation.md); the index of UI rules is [docs/ui/README.md](docs/ui/README.md).
 - **Desktop/Tablet ($\ge$900dp)**: Collapsible `NavigationRail` with integrated Library search.
 - **Chrome Requirement**: The searchable **Help** (`?`) control must always remain accessible in the top-right chrome.
 - **Database Migrations**: Files in `supabase/migrations/` are **append-only**. Never rewrite or edit previously merged migrations.

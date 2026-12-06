@@ -1,0 +1,41 @@
+# UI architecture — Acceptance checklist
+
+Part of the [UI architecture baseline](README.md). Covers §12 of the former `UI_ARCHITECTURE_LOCKED.md` (v1.7). Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
+
+## 12. Acceptance checklist
+
+Ship gate. Every box must be checked.
+
+- [ ] Learn renders **≤ 5 interactive elements** in the default active state.
+- [ ] Learn shows **exactly one** filled/primary button.
+- [ ] `dueCount == 0` ⇒ no review section, no divider, no placeholder in the widget tree.
+- [ ] No XP / level / streak / rank / daily-ring widget exists anywhere on Learn or in its app bar.
+- [ ] No search field or filter chip exists on Learn (rail search is shell chrome and must open Library).
+- [ ] Desktop/tablet rail is collapsible; rail search opens Library with the query (G1).
+- [ ] Learn, Library, and Progress app bars show Help immediately before account/settings/login (G2).
+- [ ] Library defaults to trusted catalog; source labels and My goals remain available (G3).
+- [ ] Create Goal suggestions never prevent custom type, title, organization, or purpose text (G3).
+- [ ] No Create button exists on Learn.
+- [ ] Context switcher renders as plain text when `contexts.length <= 1`.
+- [ ] **No top-level navigation destination control displays a badge, dot, count, animation, or attention indicator** (B3). Informational counts inside Library/Progress are permitted.
+- [ ] `direct_access_rule_test.dart` passes all three cases.
+- [ ] Retrieval strength is never rendered as a percentage anywhere in the app.
+- [ ] No band label uses "mastered", "secure", "knows", or "learned" (A2).
+- [ ] Structural completion is never labelled "mastery", "known", or "learned".
+- [ ] **Review is never the primary action while an unfinished or unstarted lesson remains in the active context** (A1). Unit-tested across all six §5.2 cases.
+- [ ] Review prompt emphasis is identical at `dueCount = 6` and `dueCount = 300`.
+- [ ] **Under every preset, zero motivation mechanics render on Learn, in the app bar, or mid-lesson** (A4).
+- [ ] Streaks and daily goals are off until explicitly enabled.
+- [ ] All motivation mechanics off ⇒ no gamification pixels remain.
+- [ ] A learner with a bare StudySet and no course can reach Learn and get a valid primary action (B2).
+- [ ] A `lesson`-rooted context resolves to a valid primary action without a synthetic parent course (B1).
+- [ ] `ContextComplete` is unreachable for a `studySet`-rooted context (B2).
+- [ ] **A context with all material complete and reviews perpetually due still surfaces the forward-progress offer** (C1).
+- [ ] **No engine state is reachable-but-terminal** — every `NextAction` offers a forward action that is not a repeat of itself (§1.6).
+- [ ] Zero state never routes to an empty screen; emphasis swaps when the catalog is empty (C2).
+- [ ] Switcher ordering: pinned (`sortOrder >= 0`) ascending, then `lastActiveAt` desc (B4).
+- [ ] No user-facing string derives from `DifficultyCategory.mastered` (B5).
+- [ ] A learner with 12 contexts sees ≤5 switcher rows plus "Browse all learning".
+- [ ] Zero state offers exactly two options.
+- [ ] No copy contains "overdue", "don't lose", or "expires".
+- [ ] No exclamation mark appears outside a genuine milestone with celebrations enabled (A6, §9.2).

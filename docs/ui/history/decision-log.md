@@ -1,0 +1,176 @@
+# UI architecture — Decision log: reviews, amendments and corrections v1.0–v1.7
+
+Part of the [UI architecture baseline](../README.md). Covers Header changelog, §1 of the former `UI_ARCHITECTURE_LOCKED.md` (v1.7). Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
+
+# UI Architecture — LOCKED BASELINE
+
+**Status:** Locked. **Version 1.6** — implementation baseline. **Architecture frozen; P0 may begin.**
+**Supersedes:** the IA sections of `LEARNING_UI_PLAN.md` and `LEARNING_UI_RESEARCH.md`. Those documents remain valid for *study-mechanics* sprints (emoji, focus mode, batch size, recall-before-reveal); this document overrides them wherever they disagree about navigation, screen composition, or what appears on the home screen.
+**Change control:** see [§14](../change-control.md).
+**v1.1 changelog:** six amendments — recommendation policy de-escalated, retrieval bands renamed and re-scoped, Progress question broadened, gamification defaults split into presets, change control widened to four grounds, exclamation-mark rule scoped to urgency framing. See §1.4.
+**v1.2 changelog:** five corrections — four internal contradictions resolved (lesson-rooted contexts, content-neutral Next-Action engine, nav-badge wording, context ordering) plus a verified correction to §6 after reading the actual algorithm. See §1.5.
+**v1.3 changelog:** two corrections — the `ReviewOnly` dead end (a real defect, mirror of B2) and unspecified empty-catalog behaviour in the zero state. See §1.6. Plus five spec-hygiene fixes at freeze: §1.6.1.
+**v1.4 changelog:** one user-evidence amendment — replace opaque three-dot overflow with state-aware account actions (avatar when signed in; Log in + Settings when signed out/guest), with locked local-only device preferences. See §1.7.
+**v1.5 changelog:** first-run simplification under direct user evidence — remove the separate onboarding wizard, make Learn's zero state the onboarding experience, and add persistent searchable Help as quiet utility chrome. See §1.8 and §5.8.
+**v1.6 changelog:** collapsible searchable desktop rail, required Help placement beside account actions, goal-creation suggestions with custom input preserved, and trusted-catalog provenance filters. See §1.9, §3, §5.4, and §5.8.
+**v1.7 changelog:** Library subtraction under user evidence — one Create chooser, Create from the empty-search state, a single Source control instead of four chips, and banners folded into existing chips/lists. See §1.10 and §5.4.
+
+## 1. Where I agree and disagree
+
+You asked me to say where I agree, disagree, and what the evidence actually supports. Doing that first, because the rest of the document is downstream of it.
+
+### 1.1 Agree — and the evidence is solid
+
+| Your position | My assessment | Evidence quality |
+|---|---|---|
+| "Co-regulated learning" is the wrong label | **Agree, strongly.** In the Hadwin/Järvelä/Winne tradition, *co-regulation* is an interpersonal transitional process — another agent temporarily shares regulation and then fades. *Socially shared regulation* is the group case. Neither describes a solo learner with a scheduling engine. Some recent HCI work does stretch "co-regulation" to human–AI pairs, but it is contested and not settled. Do not build the product's public justification on it. | High confidence on the definitional point |
+| Correct label is **guided self-regulated learning with adaptive scaffolding** | **Agree.** This is defensible, boring, and accurate. Use it in the spec; use plain English in the product. | High |
+| Gemini overstated "learners require a high locus of control" | **Agree.** The learner-control literature (Karich, Burns & Maki 2014 meta-analysis and related reviews) finds small effects, generally larger on motivation/satisfaction than on learning; effects vary by *what* is controlled (pacing and content-order control fare better than control over instructional method). Also relevant: the **expertise-reversal effect** (Kalyuga) — scaffolding that helps novices actively hurts more advanced learners. So the design principle is not "give control," it is **"give agency plus structure, and fade the structure as evidence accumulates."** | High for direction, medium for magnitude |
+| Goal must **not** be mandatory | **Agree, and this is the single most important correction in your message.** A mandatory Goal→Path→Course→Module→Lesson chain is a data-model decision masquerading as a UX decision, and it breaks "I'm taking BIO 101" and "I imported 40 flashcards" on day one. §4 solves this with an optional hierarchy plus a `LearningContext` pointer. | N/A — product judgment, and correct |
+| Rename "Goal Switcher" → **Learning Context Switcher** | **Agree.** This is the mechanism that resolves clutter-vs-agency. It is also the only new persistent chrome I will accept on Learn. | N/A |
+| Progressive disclosure over Gemini's always-visible lesson rows | **Agree, with one mitigation** — see §1.2(c). Progressive disclosure is a 30-year-old, well-validated application-design guideline (Nielsen): show the few important options, defer the rest, and make the path to the deferred set obvious and well-labelled. | High |
+| Split **structural progress** from **knowledge state** | **Agree, emphatically.** "100% complete / 55% retained" is not a contradiction and the UI must never launder one into the other. This is §6. | High |
+| Library is **not** "manual override" | **Agree.** Choosing your own content is a first-class behaviour. Naming it "override" would encode a paternalism we do not actually want. | N/A |
+| "Two-Tap Override Guarantee" is a heuristic, not a law | **Agree.** Keep it, label it honestly, and make it *testable* — I've turned it into an automated test in §7.3 rather than a slogan. | N/A |
+| Retrieval practice, spacing, immediate feedback, one objective per lesson | **Agree.** Practice testing and distributed practice are the two highest-utility techniques in Dunlosky et al. (2013); the testing effect (Roediger & Karpicke) and spacing effect (Cepeda et al.) are among the most replicated findings in learning science. This part of the ChatGPT list is the best-supported part. | Very high |
+| Gamification stays but one layer down; no punitive FOMO | **Agree.** Meta-analytic evidence (e.g. Sailer & Homner 2020) shows small positive effects, highly moderated by design. Meanwhile Deci, Koestner & Ryan (1999) shows performance-contingent extrinsic rewards can undermine intrinsic motivation. A learner who is already intrinsically motivated is exactly the population where XP pressure is most likely to be counterproductive — hence **off-able** (§9). | Medium-high |
+
+### 1.2 Disagree, or would change before locking
+
+**(a) "Progress" as a permanent top-level tab is in mild tension with the whole thesis.**
+The design's core claim is that metric-inspection is a distraction from learning. Giving metrics a permanent, always-visible tab invites exactly the checking behaviour we're removing from Learn.
+**I am not overruling you** — a hidden Progress page is undiscoverable and people legitimately want it. **The compromise I am locking:** Progress stays as the third destination, but **the Progress tab may never display a badge, dot, count, or animation.** Nothing may pull the user into Progress. It is a room you walk into, never one you are summoned to. Same rule for Library.
+
+**(b) The Learning Context switcher should not always render as a switcher.**
+For a user with exactly one context — which is *most users for their first weeks* — a dropdown with one item is pure noise and implies the user has failed to add more.
+**Locked rule:** `contexts.length <= 1` → render the context name as **plain, non-interactive title text**. `>= 2` → render as the switcher control. The switcher earns its place by being needed.
+
+**(c) Collapse `Choose lesson` + `View course` into ONE secondary action.**
+Your Continue card has one primary and *two* secondary actions. That is three decisions on the screen whose entire purpose is to reduce decisions, and the two secondaries overlap conceptually — "choose a lesson" and "view the course" are the same destination with different framing.
+**Locked:** primary **Continue**, single secondary **Course outline**. The outline screen shows the module/lesson list *and* the course metadata, with any lesson directly tappable. One target, no ambiguity, and the Direct Access Rule is still satisfied in two actions.
+
+**(d) Gemini's always-visible lesson rows had one real virtue we should not lose.**
+Seeing `Lesson 6 ✓ / Lesson 7 ▶ / Lesson 8 ○` gives *sense of place* — a cheap, durable motivator ("I am 7 of 12 through this"). Pure progressive disclosure discards it.
+**Mitigation, locked:** a single muted line of path orientation directly under the lesson title — `Flutter Path · State Management · Lesson 7 of 12`. One line of text, no rows, no widgets, no controls. It buys back the orientation at ~2% of the pixel cost.
+
+**(e) Cut `Progress: On track`.**
+"On track" implies a schedule and a deadline the app does not have. It is false precision dressed as reassurance, and it is the exact failure mode you correctly rejected in "87.3% mastery."
+**Locked:** the Learn screen shows either a factual, actionable line (`4 concepts need reinforcement` — tappable, goes to a review) or **nothing at all**. No verdicts about the learner's trajectory.
+
+**(f) Cut the `Good morning` greeting.**
+Apply your own Rule 20: does it help the learner choose or perform the next action? No. It occupies the highest-value pixels on the screen. Warmth is delivered by the app being fast and by not nagging, not by a salutation.
+**Locked:** no greeting. The first thing below the app bar is the primary action.
+
+**(g) Both proposals under-specify the zero state, which is where learning apps actually fail.**
+A first-run user has no context, no history, no recommendation, and every "Continue"-shaped design collapses into an empty box. §5.1.A specifies it explicitly and treats it as a first-class screen, not an edge case.
+
+**(h) Do not ship a "Why?" explainer in v1.**
+It is a good idea (rule 15) but it requires the recommendation engine to have real, trustworthy reasons. Shipping "Recommended because it's next in the course" behind a **Why?** button teaches users the explanations are worthless. **Locked:** the one-line rationale ships as static text only when a *non-trivial* reason exists (see §5.2 rationale table); the expandable **Why?** is deferred until the engine has multi-factor reasoning worth reading.
+
+### 1.3 What I'm explicitly declaring "heuristic, not science"
+
+Say these internally, never in marketing: the Direct Access Rule, "one primary CTA per state," the three-destination split, the precedence ordering in §5.2, and **every numeric cutoff in §6.1**. They are reasonable engineering judgments. They are not research findings, and no study produced those exact numbers.
+
+### 1.4 Amendments accepted in v1.1
+
+Six corrections were raised against v1.0. **All six are accepted**, and each fixed a real defect rather than a matter of taste. Recorded here so the reasoning survives.
+
+| # | Amendment | Why it was right |
+|---|---|---|
+| **A1** | **Reviews no longer supersede the learner's current lesson.** The `dueCount >= 20` / `oldestDueAge > 7 days` promotion is deleted. | The sharpest catch. v1.0 wrote a paternalism ban in §8 and then violated it in §5.2: a learner who deliberately switches to Calculus II to study integration was answered with a Review button. "Not trapped" is not the same as "not countermanded" — spending the loudest affordance on contradicting an intent the user expressed two seconds ago is exactly the failure §8 forbids. The `20` and `7` were invented, not measured. |
+| **A2** | **Retrieval bands renamed and re-scoped.** `needsWork/developing/strong/secure` → `needsReinforcement/developing/wellRetained/wellEstablished`; the model is explicitly labelled *retrieval-history classification, not validated mastery*, and its cutoffs are listed as heuristics in the appendix. | Correct and slightly embarrassing: v1.0 spent a section attacking "87.3% mastery" as false precision, then called someone's knowledge **secure** on the strength of an SM-2 scheduling counter. Repetition level records *when we plan to ask again*, not evidence of durable understanding. Bands were the right idea; the labels overclaimed. |
+| **A3** | **Progress answers "How am I progressing?"** not "What do I actually know?" | The old question was narrower than the screen it described — Progress also holds completion, activity and XP. Knowledge stays section 1; the question now matches the contents. |
+| **A4** | **Gamification defaults split into Minimal / Standard presets**, with streaks and daily goals opt-in. | v1.0 argued that extrinsic mechanics carry mixed evidence and may backfire for intrinsically motivated learners, then defaulted all five to on. Genuine internal inconsistency. See §9.1 for the resolution, and for why a default is still not a contradiction. |
+| **A5** | **Change control widened from one ground to four:** user evidence, implementation evidence, accessibility/safety, or demonstrated factual error. | v1.0's rule would have required a real user to be harmed before we could fix an accessibility violation, an impossible data-model assumption, or a misread citation. The intent — stop argument-driven churn — is preserved; the loophole against obvious defects is closed. A2 is itself proof the "factual error" ground is necessary: it corrected a locked section with zero users. |
+| **A6** | **Exclamation marks banned in urgency/debt/loss framing only**, not globally. | `"6 OVERDUE!!!"` is the harm. `"Course complete!"` after a finished certification is not. v1.0 wrote a lint rule where it meant a tone rule. |
+
+One v1.0 rule flagged as worth protecting from future drift, now restated explicitly in §7.2: **wider displays get more whitespace, not more widgets.** Desktop layouts habitually fill space because the pixels exist; that habit would dismantle this design.
+
+### 1.5 Corrections in v1.2
+
+Four **internal contradictions** — places where two parts of v1.1 could not both be true — plus one correction forced by reading the code. None are new design opinions. All accepted.
+
+| # | Contradiction | Resolution |
+|---|---|---|
+| **B1** | §4.2 omitted `lesson` from `ContextRootType`, but §5.4 promised "any item can be turned into a Learning Context." Library lists individual lessons. | **`lesson` added to the enum** (§4.2). Manufacturing a synthetic course so that a standalone lesson has a legal parent is precisely the fake-hierarchy problem §4 exists to prevent. **Concepts remain excluded** — they are measurement atoms, not destinations. |
+| **B2** | §4.1 and the §12 ship gate both guarantee a bare StudySet works, but every `NextAction` in §5.2 was lesson-shaped. A new 40-card set has no lesson, no next lesson, and no due reviews — it would have fallen through to `ContextComplete` on first open. | **Engine made content-neutral** (§5.2): `ResumeActivity` / `StartActivity` carry a `LearningActivity` payload that names its own kind. `ResumePointer` restructured to match. This was the most serious defect — a ship-gate item that could not pass. |
+| **B3** | §3 said "no destination may show a badge, dot, or count," while §5.4 renders `Courses 7 · Lessons 48 · Study sets 12` inside Library. | **Wording corrected** to scope the ban to *top-level navigation destination controls*. The rule was always about nagging chrome, never about informational counts on a screen the user deliberately opened. §12 uses the same wording. |
+| **B4** | `LearningContext.sortOrder` ("manual override") vs §5.1C "ordered by `lastActiveAt` desc." Undefined behaviour after a user pins Spanish. | **Explicit composite rule** (§5.1C): pinned contexts (`sortOrder >= 0`) first, ascending; the rest by `lastActiveAt` desc. `sortOrder` is kept — Settings already promises course priority ordering, so deliberate priority will be needed. |
+
+**B5 — correction under the implementation-evidence ground (§14).** v1.1 §6 claimed retrieval strength draws on "SM-2 repetition level, ease, recency, retrieval accuracy, hint independence," and called P4 a pure display layer. I read the code. Both halves were wrong, and in opposite directions:
+
+- `computeMastery()` in `lib/providers/lesson_progress_provider.dart` uses **`repetitionLevel` alone** — `min(level, 6) / 6`, averaged. Ease, recency and accuracy are never consulted.
+- `ReviewableItem` (`lib/models/spaced_repetition.dart`) **does** persist `easeFactor`, `lastReviewedAt`, `totalReviews` and `correctReviews` (with an `accuracy` getter). So three of the five inputs are available but unused — cheap to add.
+- **Hint independence is not collected anywhere in the codebase.** Every `hint` match in `lib/` is a `hintText` on a `TextField`. It was aspirational, and is now removed from §6 rather than described as an input.
+- **Second defect GPT's review did not catch:** §6.1's confidence tiers require retrievals "across ≥2 sessions" / "≥3 sessions," but `ReviewableItem` stores only a single `lastReviewedAt` timestamp. There is no review log and no session grouping, so **session count is not computable from the current schema.** The tiers are restated in terms of data that exists.
+- Also noted for P4: `DifficultyCategory.mastered` exists in `spaced_repetition.dart` and violates the A2 language ban. It must not reach the UI.
+
+This is exactly what the implementation-evidence ground was added for in A5, used once, on its second day.
+
+### 1.6 Corrections in v1.3
+
+A third review raised two "areas to monitor." One is a real defect and is fixed; the other was aimed at the wrong target but exposed a genuine gap next to it.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **C1** | **The `ReviewOnly` dead end.** A learner who finishes a course keeps hitting case 5 (`ReviewOnly`) and never reaches case 6 (`ContextComplete`), so the "what's next" offer stays hidden. | **Accepted — a real defect, and structurally the same bug as B2.** Worse than the review stated: in a spaced-repetition system `dueCount > 0` is the *steady state*, not a transient one. Reviews regenerate forever, so for a completed course case 6 is not merely delayed — it is **effectively unreachable**, and the exit from a finished context would never appear at all. Fixed by decoupling the forward-progress offer from `dueCount` (§5.2). |
+| **C2** | **Zero-state friction** — the two-option first run leans entirely on Library discoverability, and a sparse catalog would feel like a dead end. | **Partly accepted.** The two-option zero state is correct and stays (§1.2g). But the review found the edge of a real gap: v1.2 never specified what `Browse courses` does when the catalog is **empty**. That is an unhandled dead end, not a friction concern. Fixed in §5.1A. |
+
+**The general principle both C1 and B2 are instances of, now stated once so it stops recurring:**
+
+> **No screen state may be reachable-but-terminal.** Every state the engine can produce must offer at least one forward action that is not "do the same thing again." A state that is technically correct but from which the learner cannot progress is a defect, whether it arises from a missing enum case (B2), a precedence order that starves a branch (C1), or an empty data set (C2).
+
+The review also stated that P0 and P1 "require zero visual changes until fully wired." That is true of P0 only; P1 deletes `HomeScreen` and replaces the entire home surface. See §11 for the corrected framing of which phase carries the real risk.
+
+#### 1.6.1 Freeze cleanup
+
+Five items found in a final read-through. Three were editorial drift; two were real decisions that had been left implicit.
+
+| # | Item | Fix |
+|---|---|---|
+| **D1** | Header still read v1.2 while the document carried a v1.3 changelog | Header corrected |
+| **D2** | Appendix still cited the "2–3 sessions" confidence cutoffs that B5 had already removed as uncomputable | Appendix row restated in the terms §6.1 actually uses |
+| **D3** | §6's summary table said the v1 source is "`repetitionLevel` only," which describes `computeMastery()` but not the displayed `RetrievalState` — whose confidence draws on four fields | Row split into **Band** and **Confidence**. `computeMastery()` remains single-input; the table now describes the rendered state |
+| **D4** | `goal` was a runtime `ContextRootType` while §4.3 defers the Goal entity and P1 requires a test per `rootType` — an untestable enum case | **`goal` removed from the enum.** Goal stays in the conceptual hierarchy (§4.1) and returns as a root type when the entity exists. Shipping infrastructure for a model that does not exist is the kind of speculative generality §2 rejects |
+| **D5** | `ResumePointer.activityId` could hold a `reviewBatchId`, but no `ReviewBatch` was ever defined | **Review sessions are not resumable in v1.** `ActivityKind` narrowed to `ResumableKind { lesson, studySet }`. Justified on semantics, not convenience — see §4.2 |
+
+**With these applied the architecture was frozen.** Further change requires one of the four §14 grounds. "A different design is also defensible" is not one of them.
+
+### 1.7 Amendment in v1.4 (User Evidence)
+
+Raised directly from learner testing and discoverability friction. Accepted under the **User evidence** ground (§14).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **E1** | **Opaque overflow (`⋯`) hides login status & settings discoverability.** The three-dot menu required tapping blindly just to see whether the user was authenticated. Furthermore, signed-out users lacked a visible route to log in, and settings access was tied up in an ambiguous menu. | **State-aware `AccountActions`** (§3, §5.1): Replaces `⋯` across Learn, Library, and Progress.<br>• **Signed in (non-anonymous):** Displays the account avatar/initial with tooltip; tapping opens Profile and Settings.<br>• **Signed out / guest:** Directly renders a clear "Log in" button and a separate "Settings" icon button.<br>• **Settings persistence:** Locked as **device-local only** (`SharedPreferences` / browser `localStorage`). Preferences (theme, daily goal, notifications, batch size) remain independent per device/browser and must not be overwritten by remote profile synchronization. |
+
+### 1.8 Amendment in v1.5 (Direct User Evidence)
+
+Raised directly by the product owner after using the implemented first-run flow. Accepted under the **User evidence** ground (§14).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **F1** | **The separate first-run wizard asks for commitment before the learner has received value.** Daily-goal setup, feature marketing, and sample-content import happen before the learner reaches the actual product. | **Delete the onboarding gate.** Fresh launch goes directly to Learn. When there is no active learning context, `LearnZeroState` is the onboarding experience: one primary action to find something to learn and one secondary action to create their own. No timer, daily goal, reminders, streaks, sample import, or questionnaire is required before learning. |
+| **F2** | **Optional capabilities still need durable discoverability after onboarding is removed.** Settings alone is too indirect for a learner asking "how do I use the timer?" or "what does retention mean?" | **Searchable Help utility.** A visible `?` Help action appears in Learn, Library, and Progress app bars immediately before account actions. It opens a local/offline searchable Help surface. Help is utility chrome, not a fourth destination, and may never carry a badge or attention treatment. |
+
+The implementation-ready interaction and content contract lives in `docs/design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md`.
+
+### 1.9 Amendment in v1.6 (Direct User Evidence)
+
+Raised by the product owner against the shipped Learn home, Create Goal flow, and Library catalog. Accepted under the **User evidence** ground (§14).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **G1** | **Desktop/tablet home needs a collapsible, searchable sidebar.** The learning rail at ≥900dp was not specified as collapsible, and search lived only inside Library. | **Collapsible `NavigationRail`** on desktop/tablet (§3, §7.2). A rail search field routes to Library with the entered query. Phone layouts keep the bottom `NavigationBar` and do not gain a rail. |
+| **G2** | **Help disappeared from the top-right account row.** Learners expect `?` immediately before Settings and Log in on Learn, Library, and Progress. | **Required `HelpAction` then `AccountActions`** in those app bars (§5.1, §5.8). Help is not optional chrome and must remain when the context switcher is present. |
+| **G3** | **Create your own goal needed database suggestions without blocking custom input, plus a way to hide nonsense user content while still promoting useful community goals later.** | **Four-section Create Goal form** with catalog (and SOC/CIP) suggestions, always-editable fields, trusted-catalog default in Library, source labels, and database-enforced provenance (§5.4). Owners may request review; they cannot self-approve or forge official flags. |
+
+### 1.10 Amendment in v1.7 (Direct User Evidence)
+
+Raised from learner feedback and verified in code ([`docs/history/LEARNER_EXPERIENCE_IMPROVEMENT_PLAN_V2.md`](../../history/LEARNER_EXPERIENCE_IMPROVEMENT_PLAN_V2.md) §3.1, A1, A2, A8). Accepted under the **User evidence** ground (§14). Destination-level IA is unchanged.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **H1** | **Create appeared four or more times in Library under three names** (Create Goal ×2+, Create Lesson, a bottom Create row), and the main row sat below nearly everything else. | **One Create button** near the top of Library opens a single "What would you like to make?" chooser (goal, study set, lesson, import). All other Library Create buttons are removed (A1). |
+| **H2** | **An empty search was a dead end.** | The empty-search state offers **Create "query"**, which opens the same chooser and carries the query into the goal title (A2). |
+| **H3** | **Three filter rows and two banners came before content.** | The four source chips collapse into one **Source** control (default Trusted catalog). The taxonomy banner moves to the More list; the Life Milestones banner appears only under its own chip. The hard-coded domain count is replaced by the real count (A8). |
