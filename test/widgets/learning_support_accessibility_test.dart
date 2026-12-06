@@ -1,7 +1,7 @@
 // Accessibility review for P3.3 (master plan v2.6): the learning-support
 // surfaces must meet Flutter's tap-target, labelling and contrast
 // guidelines in light and dark themes, and must not overflow at 200% text.
-// Findings and fixes: docs/accessibility/LEARNING_SUPPORT_ACCESSIBILITY_REVIEW.md
+// Findings and fixes: docs/ui/accessibility/learning-support-review.md
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

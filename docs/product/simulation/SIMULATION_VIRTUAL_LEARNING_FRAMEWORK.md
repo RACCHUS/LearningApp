@@ -1,5 +1,7 @@
 # LearningApp Simulation & Virtual Learning Framework
 
+*Moved on 2026-12-06 from `docs/design/SIMULATION_VIRTUAL_LEARNING_FRAMEWORK.md`; older documents may still cite that path.*
+
 **Architecture and Product Proposal, v0.11 (draft for review)**
 
 Status: discussion draft, not an approved technical specification. Date: November 7, 2026. Supersedes v0.1 through v0.10 of the same date. Repository basis: `RACCHUS/LearningApp` `main` at commit `baa26c0`, read-only review of documents and key source files. No build or test run was performed.

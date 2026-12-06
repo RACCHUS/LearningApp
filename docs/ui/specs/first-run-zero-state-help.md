@@ -1,5 +1,7 @@
 # First-Run Zero State + Searchable Help — Implementation-Ready UX Spec
 
+*Moved on 2026-12-06 from `docs/design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md`; older documents may still cite that path.*
+
 **Status:** Approved design direction; ready for implementation  
 **Applies to:** Learn, Library, Progress, router, Settings/help discovery  
 **Decision:** The Learn zero state *is* onboarding. There is no separate first-run wizard.

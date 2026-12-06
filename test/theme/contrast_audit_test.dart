@@ -225,7 +225,7 @@ void main() {
         ..write(stateSeparation(e.key, e.value));
     }
     // Run with --plain-name 'theme tokens' to regenerate the tables in
-    // docs/design/CONTRAST_AUDIT.md.
+    // docs/ui/accessibility/contrast-audit.md.
     // ignore: avoid_print
     print(report);
     expect(failures, isEmpty);

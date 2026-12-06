@@ -1,5 +1,7 @@
 # Simulation framework: Phase 0 design note
 
+*Moved on 2026-12-06 from `docs/design/SIMULATION_PHASE_0_DESIGN.md`; older documents may still cite that path.*
+
 - **Status:** The gated preview and accessibility improvements were merged
   in PRs #187, #189, and #199. The owner subsequently authorized an **experimental,
   explicitly opted-in release preview**. The default build remains disabled;
@@ -20,10 +22,10 @@ availability, certify accessibility, or authorize publishing unfinished lessons.
 
 | Area | Initial conclusion |
 | --- | --- |
-| Existing simulator | Start with the existing [currency and ATM widget](../../lib/widgets/literacy/currency_atm_widget.dart). It already has a discrete withdrawal-completion action and is mounted in [life domains](../../lib/screens/literacy/life_domains_screen.dart). A completion callback can be added without changing its existing callers. It does not need a new engine or navigation destination. |
+| Existing simulator | Start with the existing [currency and ATM widget](../../../lib/widgets/literacy/currency_atm_widget.dart). It already has a discrete withdrawal-completion action and is mounted in [life domains](../../../lib/screens/literacy/life_domains_screen.dart). A completion callback can be added without changing its existing callers. It does not need a new engine or navigation destination. |
 | Completion telemetry | Use **memory only**, for every learner, in the first prototype. Do not send simulation events through `record_events`, the outbox, analytics, or a new RPC. Authenticated server persistence remains a separate, reviewed change. |
 | Activity contract | Start with immutable activity identity and capabilities, a small lifecycle, and typed completion-only events. No score, learner identity, credentials, raw input, or arbitrary event metadata is part of this prototype. |
-| Lesson integration | The opt-in native slice now adds a `simulation` lesson block and a deferred full-screen route, with Help, explicit exit, Escape, load-failure return, and lesson-content fallback. Launch remains disabled by default and requires a registered ID/version. Enablement still requires owner approval and a reviewed amendment to [the locked UI baseline](../../UI_ARCHITECTURE_LOCKED.md). |
+| Lesson integration | The opt-in native slice now adds a `simulation` lesson block and a deferred full-screen route, with Help, explicit exit, Escape, load-failure return, and lesson-content fallback. Launch remains disabled by default and requires a registered ID/version. Enablement still requires owner approval and a reviewed amendment to [the locked UI baseline](../../../UI_ARCHITECTURE_LOCKED.md). |
 | Evidence architecture | The current client writers and the `arch_04` server projection are not equivalent. A real authenticated database check and a user-facing regression investigation remain open; simulation evidence must not depend on either path. |
 | Attempt handling | The prototype has an ephemeral local session, **not** a server attempt. Any future persisted attempt must be server-issued, version-pinned, owner-bound, and idempotent. |
 | Native networking PoC | A native networking practice now presents the router topology, structured diagnosis/repair/reason choices, hints, narration, and explanatory review without a score. Targeted keyboard, contrast, and automated accessibility checks have been performed; human screen-reader and complete WCAG 2.2 AA review remain outstanding. |
@@ -32,7 +34,7 @@ availability, certify accessibility, or authorize publishing unfinished lessons.
 
 ### Existing writers and readers
 
-1. [SpacedRepetitionService](../../lib/services/spaced_repetition_service.dart)
+1. [SpacedRepetitionService](../../../lib/services/spaced_repetition_service.dart)
    records a `review` event and separately invokes
    `ConceptEvidenceService.recordEvidence` without awaiting it. That service
    resolves item-to-concept mappings and weights, then upserts
@@ -40,39 +42,39 @@ availability, certify accessibility, or authorize publishing unfinished lessons.
    report a failed concept update to the learner. The review event constructed
    here has no `concept_id` in its top-level fields or metadata, so the
    `arch_04` concept projection does not itself resolve its mapped concepts.
-2. [DiagnosticAssessmentService](../../lib/services/assessment/diagnostic_assessment_service.dart)
+2. [DiagnosticAssessmentService](../../../lib/services/assessment/diagnostic_assessment_service.dart)
    calls `recordAssessmentItemEvidence`, which also performs direct
    concept-state upserts. The method catches failures and returns `false`; the
-   [diagnostic report](../../lib/screens/assessment/diagnostic_report_screen.dart)
+   [diagnostic report](../../../lib/screens/assessment/diagnostic_report_screen.dart)
    displays a warning when evidence was not persisted.
-3. [TargetReadinessService](../../lib/services/target_readiness_service.dart),
-   its provider, and the [Progress screen](../../lib/screens/progress/progress_screen.dart)
+3. [TargetReadinessService](../../../lib/services/target_readiness_service.dart),
+   its provider, and the [Progress screen](../../../lib/screens/progress/progress_screen.dart)
    read concept state; they are not additional direct upsert callers. Readiness
    can prefer `get_target_readiness_v2`, while the Progress retention summary
    uses stored retrieval bands.
 
-The [client evidence service](../../lib/services/concept_evidence_service.dart)
+The [client evidence service](../../../lib/services/concept_evidence_service.dart)
 computes per-mapping weighted totals, retrieval bands, and confidence before
 its upsert. The
-[`arch_04` migration](../../supabase/migrations/20261107050000_arch_04_learning_events_strict_rules.sql)
+[`arch_04` migration](../../../supabase/migrations/20261107050000_arch_04_learning_events_strict_rules.sql)
 revokes authenticated `INSERT`, `UPDATE`, and `DELETE` on
 `user_concept_state`. Its `record_events` projection updates counts and
 weighted totals only when the submitted payload includes a concept ID; it
 increments the total by `1.0`, accepts the client score and concept ID, and
 does not calculate the old service's per-concept weights, retrieval band, or
 confidence. The
-[`get_target_readiness_v2` implementation](../../supabase/migrations/20261106000000_arch_02_item_analytics_and_readiness_v2.sql)
+[`get_target_readiness_v2` implementation](../../../supabase/migrations/20261106000000_arch_02_item_analytics_and_readiness_v2.sql)
 uses weighted accuracy and count for its score but also reports distributions
 from the stored retrieval bands. A stale band can therefore affect the band
 distribution and Progress display even when some weighted totals change.
 
 **Verification limit:** the permission failure is expected from the SQL
 privilege revocation, and the existing
-[pgTAP suite](../../supabase/tests/learning_events_strict_rules_test.sql)
+[pgTAP suite](../../../supabase/tests/learning_events_strict_rules_test.sql)
 contains authenticated-role denial tests, but neither a live database nor the
 real Flutter-to-database flow was exercised in this workspace. Docker's engine
 was unavailable. The existing
-[diagnostic service test](../../test/services/assessment/diagnostic_assessment_service_test.dart)
+[diagnostic service test](../../../test/services/assessment/diagnostic_assessment_service_test.dart)
 uses a fake Supabase client and does not prove actual role permissions.
 Whether deployed learners have experienced a regression remains unverified.
 
@@ -83,8 +85,8 @@ or scheduling, the server must compute the evidence value, validate the
 activity-to-concept mapping, and update the existing authoritative projection.
 `arch_04`'s idempotency and server-side write boundary alone do not satisfy
 those requirements. The existing
-[measurement roadmap](../learning_science/06_MEASUREMENT_AND_SCHEDULING.md)
-and [platform plan](../product/PLATFORM_VISION_AND_EXECUTION_PLAN.md) should govern
+[measurement roadmap](../../learning_science/06_MEASUREMENT_AND_SCHEDULING.md)
+and [platform plan](../PLATFORM_VISION_AND_EXECUTION_PLAN.md) should govern
 that work; do not create a second simulation-specific mastery system.
 
 ## Local prototype contract
@@ -125,9 +127,9 @@ it must tell learners not to enter a real PIN. No server attempt ID is invented
 for this local session.
 
 The existing canonical taxonomy must remain authoritative. The
-[learning-science taxonomy](../learning_science/02_LEARNING_TASK_TAXONOMY.md)
+[learning-science taxonomy](../../learning_science/02_LEARNING_TASK_TAXONOMY.md)
 defines facets, operations, channels, reference policy, and assessment policy.
-The existing [Dart `LearningTaskProfile`](../../packages/learning_core/lib/src/models/learning_task_profile.dart)
+The existing [Dart `LearningTaskProfile`](../../../packages/learning_core/lib/src/models/learning_task_profile.dart)
 has a different, smaller track-and-timing shape. Reconcile those existing
 representations before adding simulation metadata; do not assume they are
 already interchangeable or create a competing taxonomy in this prototype.
@@ -142,14 +144,14 @@ anonymous practice. In particular:
 - An anonymous Supabase guest can have a non-null `currentUser` and is
   identified by `user.isAnonymous`; a non-null user ID alone is **not**
   sufficient to permit authenticated telemetry. See
-  [AuthNotifier](../../lib/providers/auth_provider.dart).
+  [AuthNotifier](../../../lib/providers/auth_provider.dart).
 - Guest identity linking can preserve the same user ID. Never attach an
   anonymous simulation session or its local progress to a later account.
   Sessions are ephemeral by default and discarded on disposal.
 - Existing error reporting currently contains example integrations and local
   logging rather than an active Sentry/Crashlytics integration, but an
   end-to-end audit is still required before the simulation route is enabled.
-- The [outbox](../../lib/services/offline/learning_event_outbox.dart) supports
+- The [outbox](../../../lib/services/offline/learning_event_outbox.dart) supports
   both anonymous and account-scoped queues and can flush account queues. It is
   therefore not an acceptable anonymous-simulation boundary merely because it
   is local first.
@@ -195,9 +197,9 @@ for a bounded period and must not use the anonymous outbox.
 
 ## Lesson, fallback, navigation, and accessibility
 
-[`LessonBlockType.fromString`](../../lib/models/lesson_block.dart) turns an
+[`LessonBlockType.fromString`](../../../lib/models/lesson_block.dart) turns an
 unknown type into `markdown`; the
-[markdown renderer](../../lib/widgets/lesson/blocks/markdown_block_widget.dart)
+[markdown renderer](../../../lib/widgets/lesson/blocks/markdown_block_widget.dart)
 then reads `body`, `text`, or `markdown`, or renders nothing if all are absent.
 Accordingly, each `simulation` block must include non-empty `body` content;
 the migration enforces this so older clients always render the fallback. The
@@ -207,10 +209,10 @@ run against a simulation lesson. A non-simulation alternative must let the
 learner demonstrate the same objective, not merely describe the activity.
 
 The database block-type CHECK is extended by the append-only
-[`simulation lesson-block migration`](../../supabase/migrations/20261107100000_simulation_lesson_blocks.sql).
+[`simulation lesson-block migration`](../../../supabase/migrations/20261107100000_simulation_lesson_blocks.sql).
 The consolidated self-host bundle was regenerated from migrations with
 `dart run tool/self_host_bootstrap.dart --generate-bundle deploy/self-host/init-scripts/01-full-schema.sql`
-([self-host documentation](../SELF_HOSTING.md)). Neither the migration nor any
+([self-host documentation](../../SELF_HOSTING.md)). Neither the migration nor any
 production database has been applied or changed; production deployment remains
 subject to the repository's guarded migration workflow.
 
@@ -287,7 +289,7 @@ cannot establish causal effectiveness.
   `20261107100000_simulation_lesson_blocks`. The bundle was not deployed at
   that stage. The migration also requires the backward-compatible `body`
   fallback.
-- [The pgTAP suite](../../supabase/tests/simulation_lesson_blocks_test.sql)
+- [The pgTAP suite](../../../supabase/tests/simulation_lesson_blocks_test.sql)
   now inserts real rows. It accepts a simulation block with a body; rejects a
   missing, empty, or whitespace-only body and an unknown block type
   (`23514`); and accepts all eight existing block types without a simulation

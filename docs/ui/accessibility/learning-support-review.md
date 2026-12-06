@@ -1,5 +1,7 @@
 # Accessibility review: learning support (P3.3)
 
+*Moved on 2026-12-06 from `docs/design/LEARNING_SUPPORT_ACCESSIBILITY_REVIEW.md`; older documents may still cite that path.*
+
 Master plan v2.6 P3.3 asks for "UI parity, affordance tests and accessibility review" of the contextual help: the **Learning help** action, the choice sheet, Bridges with their checks, outside resources (companions) with the depth control, and the coverage chips and Need cards on Target Detail. This is that review, dated 2026-11-22.
 
 ## Method
@@ -13,7 +15,7 @@ Automated, repeatable checks in `test/widgets/learning_support_accessibility_tes
 - Every bundled Bridge opened at **200% text size** on a phone, which fails on any layout overflow.
 - The theme colours are the real app colours. Only the web fonts are left out in tests (`AppTheme.useWebFonts = false`), because they cannot be downloaded there; font family does not change contrast.
 
-These sit next to the existing checks: the colour-token audit (`test/theme/contrast_audit_test.dart`, `docs/design/CONTRAST_AUDIT.md`), the help flow tests (`test/widgets/learning_support_flow_test.dart`, `test/widgets/study_surface_help_test.dart`) and the companion flow tests (`test/widgets/external_companion_flow_test.dart`).
+These sit next to the existing checks: the colour-token audit (`test/theme/contrast_audit_test.dart`, `docs/ui/accessibility/contrast-audit.md`), the help flow tests (`test/widgets/learning_support_flow_test.dart`, `test/widgets/study_surface_help_test.dart`) and the companion flow tests (`test/widgets/external_companion_flow_test.dart`).
 
 ## Findings
 

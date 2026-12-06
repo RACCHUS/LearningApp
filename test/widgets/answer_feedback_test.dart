@@ -13,7 +13,7 @@ import 'package:learning_pwa/widgets/true_false_selector.dart';
 
 // Correct/incorrect must be visible without color: success and danger are
 // nearly indistinguishable in grayscale and for red-green CVD
-// (docs/design/CONTRAST_AUDIT.md).
+// (docs/ui/accessibility/contrast-audit.md).
 void main() {
   late Directory hiveDir;
   setUpAll(() {

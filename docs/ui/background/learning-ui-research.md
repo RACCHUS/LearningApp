@@ -1,5 +1,7 @@
 # Evidence-Based Learning UI Patterns
 
+*Moved on 2026-12-06 from `docs/design/LEARNING_UI_RESEARCH.md`; older documents may still cite that path.*
+
 Research synthesis for LearningApp UI features backed by cognitive science.
 
 ---

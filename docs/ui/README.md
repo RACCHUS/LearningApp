@@ -26,7 +26,31 @@
 
 Background, not needed for most tasks: [deferred.md](deferred.md), [evidence-confidence.md](evidence-confidence.md), and `history/` ([decision-log.md](history/decision-log.md): why each rule exists and every amendment A1–H3; [migration-map.md](history/migration-map.md) and [implementation-phases.md](history/implementation-phases.md): the P0–P5 rebuild).
 
-Related specs that stay where they are: [`../design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md`](../design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md), [`../design/COLOR_SYSTEM_GUIDELINES.md`](../design/COLOR_SYSTEM_GUIDELINES.md), [`../design/CONTRAST_AUDIT.md`](../design/CONTRAST_AUDIT.md).
+## Specs, visual rules and accessibility
+
+These files sit in subfolders here. They are not part of the v1.7 baseline text above.
+
+| If the task touches… | Read | What it is |
+|---|---|---|
+| First run, zero state, Help search | [specs/first-run-zero-state-help.md](specs/first-run-zero-state-help.md) | Approved UX spec |
+| Colours, semantic status colours, design tokens | [visual/colors.md](visual/colors.md) | Short rules |
+| Text and control contrast, light and dark themes | [accessibility/contrast-audit.md](accessibility/contrast-audit.md) | Audit; `test/theme/contrast_audit_test.dart` enforces it |
+| Tap targets, screen-reader labels, 200% text, phone width | [accessibility/learning-support-review.md](accessibility/learning-support-review.md) | Review of the learning-support screens, with the repeatable test method |
+| Learners who can't yet read, picture and spoken navigation | [accessibility/pre-reader-audit.md](accessibility/pre-reader-audit.md) | Usability audit and fixes, 2026-11-10 |
+| Help for learners who can't yet read (pictures, audio) | [accessibility/non-reader-help.md](accessibility/non-reader-help.md) | Build note and what still needs checking, 2026-11-10 |
+| A new study feature (breaks, feedback, review prompts) and the research behind it | [background/learning-ui-research.md](background/learning-ui-research.md) | Research summary with suggestions, not rules; [`../learning_science/README.md`](../learning_science/README.md) §2.2 corrects some claims |
+
+## Related docs in other folders
+
+These belong to other areas but shape what a screen shows. Open one only when the task is in its area.
+
+| If the task touches… | Read | What it is |
+|---|---|---|
+| How each kind of task (reading, maths, software, …) is presented and checked | [`../learning_science/04_TASK_SPECIFIC_DELIVERY.md`](../learning_science/04_TASK_SPECIFIC_DELIVERY.md) | Delivery spec per task domain |
+| Retrieval bands, scheduling (FSRS-6) | [`../learning_science/06_MEASUREMENT_AND_SCHEDULING.md`](../learning_science/06_MEASUREMENT_AND_SCHEDULING.md) | Spec; see drift item 3 below |
+| Literacy hub, life milestones, life domains screens | [`../product/LITERACY_ACCESSIBILITY_PLAN.md`](../product/LITERACY_ACCESSIBILITY_PLAN.md) | Plan and build tracker (large; read the section you need) |
+| Simulations | [`../product/simulation/SIMULATION_PHASE_0_DESIGN.md`](../product/simulation/SIMULATION_PHASE_0_DESIGN.md), then [`SIMULATION_VIRTUAL_LEARNING_FRAMEWORK.md`](../product/simulation/SIMULATION_VIRTUAL_LEARNING_FRAMEWORK.md) only if needed | Design note (experimental preview); the framework is a discussion draft |
+| Export or delete practice history card | [`../exm/EXM_03_COMBINED_PRACTICE_PORTABILITY_UI.md`](../exm/EXM_03_COMBINED_PRACTICE_PORTABILITY_UI.md) | Engineering note for one card |
 
 ## Old section number → file
 
@@ -65,4 +89,4 @@ Found on 2026-12-06 by checking the baseline against `main` (`6d0ff92`). The spl
 5. **Stale P0 risk.** history/implementation-phases.md describes an async `hasCompletedOnboarding()` redirect that no longer exists in `lib/`. It's history, so it's harmless, but it shouldn't be read as current.
 6. **Dead reference.** §4.3 cites `/memories/repo/flutter_app_patterns.md`, which is not in the repository.
 7. **The information architecture covers a fraction of the app.** §3 and §5.4 place about 10 routes. `router_provider.dart` has 77. Companion, diagnostic, Overview/Fast mode, literacy, words, simulation, software practice, community, moderation and admin have no stated home in Learn, Library or Progress.
-8. **No visual-design layer.** The baseline fixes structure and copy but not color roles, section or track color coding, or the dark-theme button style. (In dark mode, every `FilledButton` is grey `_darkSurfaceContainerHigh`, which conflicts with §7.1 "Filled button, accent colour".) Color rules live separately in `../design/`.
+8. **No visual-design layer.** The baseline fixes structure and copy but not color roles, section or track color coding, or the dark-theme button style. (In dark mode, every `FilledButton` is grey `_darkSurfaceContainerHigh`, which conflicts with §7.1 "Filled button, accent colour".) Color rules live in [visual/colors.md](visual/colors.md).

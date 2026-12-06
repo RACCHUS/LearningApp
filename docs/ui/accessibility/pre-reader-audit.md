@@ -1,5 +1,7 @@
 # Non-reader / spoken-learning usability audit — 2026-11-10
 
+*Moved on 2026-12-06 from `docs/product/PRE_READER_UX_AUDIT_20261110.md`; older documents may still cite that path.*
+
 Scope: current Flutter Learn home, pre-reader entry/setup, literacy hub,
 picture directory, practical life skills, milestones, and shared speech
 navigation. This is a source-level review with regression tests; it is **not**

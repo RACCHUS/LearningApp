@@ -16,4 +16,4 @@ Help is a **searchable utility surface**, not a destination and not onboarding.
 - Help never mutates learner state merely by opening or searching.
 - Help never displays badges, urgency, unread counts, or proactive attention cues.
 
-The concrete topic model, initial query mappings, responsive behavior and acceptance tests are locked in `docs/design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md`.
+The concrete topic model, initial query mappings, responsive behavior and acceptance tests are locked in `docs/ui/specs/first-run-zero-state-help.md`.

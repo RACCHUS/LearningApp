@@ -2,7 +2,7 @@
 
 **Status:** Proposal for owner, privacy, and security review; NOT approved or deployed.  
 **Scope:** Excel-only guided external-app practice, private XLSX submission, deterministic provisional feedback.  
-**References:** [Software Learning Plan](../../SOFTWARE_LEARNING_PLAN.md), [Phase 0 Audit](SOFTWARE_LEARNING_PHASE0_AUDIT_2026-11-07.md), [Simulation Phase 0](../design/SIMULATION_PHASE_0_DESIGN.md), [Measurement and Scheduling](../learning_science/06_MEASUREMENT_AND_SCHEDULING.md).
+**References:** [Software Learning Plan](../../SOFTWARE_LEARNING_PLAN.md), [Phase 0 Audit](SOFTWARE_LEARNING_PHASE0_AUDIT_2026-11-07.md), [Simulation Phase 0](simulation/SIMULATION_PHASE_0_DESIGN.md), [Measurement and Scheduling](../learning_science/06_MEASUREMENT_AND_SCHEDULING.md).
 
 > **2026-12-02: superseded for the learner feature.** The workbook check that
 > learners will use does not store files. It is described, with its approvals

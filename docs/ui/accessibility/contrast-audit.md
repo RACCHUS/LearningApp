@@ -1,8 +1,10 @@
 # Color Contrast and Readability Audit
 
+*Moved on 2026-12-06 from `docs/design/CONTRAST_AUDIT.md`; older documents may still cite that path.*
+
 Created: 2026-11-06. Implements the "audit before redesign" steps of §5.5 in
-[`docs/history/LEARNER_EXPERIENCE_IMPROVEMENT_PLAN_V2.md`](../history/LEARNER_EXPERIENCE_IMPROVEMENT_PLAN_V2.md). Follow
-`COLOR_SYSTEM_GUIDELINES.md` for migrations.
+[`docs/history/LEARNER_EXPERIENCE_IMPROVEMENT_PLAN_V2.md`](../../history/LEARNER_EXPERIENCE_IMPROVEMENT_PLAN_V2.md). Follow
+[`../visual/colors.md`](../visual/colors.md) for migrations.
 
 ## Method
 
@@ -194,7 +196,7 @@ Files with the most `Colors.green` / `Colors.red` use: `in_context_qa_sheet.dart
    `TrueFalseSelector`, MCQ/true-false feedback text) and #165
    (`ShortAnswerField`), not in this PR.
 2. Then migrate `assessment_result_screen.dart` and the files listed above in
-   small PRs, following `COLOR_SYSTEM_GUIDELINES.md`.
+   small PRs, following [`../visual/colors.md`](../visual/colors.md).
 Items 3 and 4 are tracked in #167. They are not done and must not be treated
 as passed.
 
