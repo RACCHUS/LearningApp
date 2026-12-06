@@ -7,6 +7,7 @@ import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/models/lesson_progress.dart';
 import 'package:learning_pwa/models/local_lesson.dart';
 import 'package:learning_pwa/services/account/account_deletion_service.dart';
+import 'package:learning_pwa/services/account/guest_progress_adoption.dart';
 import 'package:learning_pwa/services/account/local_account_data.dart';
 import 'package:learning_pwa/services/content_generation/manual_job_store.dart';
 import 'package:learning_pwa/services/content_generation/model_capability_store.dart';
@@ -201,6 +202,7 @@ void main() {
       expect(prefixes, contains(ManualJobStore.keyPrefix));
       expect(prefixes, contains(ModelCapabilityStore.keyPrefix));
       expect(prefixes, contains(SupportSessionStore.keyPrefix));
+      expect(prefixes, contains(GuestProgressAdoption.declinedKeyPrefix));
       expect(prefixes, contains(LearningEventOutbox.storageKeyForUser('')));
     });
 

@@ -43,8 +43,9 @@ class LearnZeroState extends StatelessWidget {
       "Practice by answering from memory, see what's sticking, "
       'and review before you forget.';
 
-  /// Shown to guests only. Guest progress is kept under a device-only id and
-  /// is not copied to an account at sign-in, so this must not promise that.
+  /// Shown to guests only. Guest progress reaches an account only if the
+  /// learner says yes at sign-in (`GuestAdoptionPrompt`), so this must not
+  /// promise that logging in keeps it.
   static const String guestNote =
       'No account needed. Without one, your progress is saved on this '
       'device only.';

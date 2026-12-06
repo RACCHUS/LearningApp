@@ -101,6 +101,9 @@ class HiveService {
   /// Where the learner stopped, one entry per context.
   Box<ResumePointer> get resumePointerBox => _resumePointerBox;
 
+  /// Lesson completions and measured study time, per owner.
+  Box<UserProgress> get progressBox => _progressBoxInstance;
+
   /// Offline cache of resolved scopes for active contexts (§7.4).
   Box<ResolvedScope> get resolvedScopeBox => _resolvedScopeBox;
 

@@ -93,6 +93,7 @@ import 'package:learning_pwa/screens/simulation/simulation_screen.dart'
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/models/simulation_activity.dart';
 import 'package:learning_pwa/providers/product_telemetry_provider.dart';
+import 'package:learning_pwa/widgets/account/guest_adoption_prompt.dart';
 import 'package:learning_pwa/widgets/app_shell.dart';
 import 'package:learning_pwa/widgets/site_feature_refresh_observer.dart';
 import 'package:learning_pwa/widgets/deferred_loader_widget.dart';
@@ -159,7 +160,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Persistent three-destination shell: Learn | Library | Progress.
       ShellRoute(
         builder: (context, state, child) =>
-            SiteFeatureRefreshObserver(child: AppShell(child: child)),
+            SiteFeatureRefreshObserver(
+          child: GuestAdoptionPrompt(child: AppShell(child: child)),
+        ),
         routes: [
           GoRoute(
             path: '/learn',

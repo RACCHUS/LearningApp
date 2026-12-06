@@ -46,7 +46,7 @@ In five seconds a first-time visitor should know what is different here, what is
 - **Value line** (body large): how learning works here, in one line. Every part must be true for every goal; don't promise a short check, because not every goal has one.
 - **Offer line**: names what the app offers, so "something" means something. On phones (<600dp) it gives way to the examples when there are any: they say the same thing in less room.
 - **For example:** up to four real goals as small outlined buttons (not `ActionChip`, which Flutter web announces as a checkbox), one each for an exam, a certification, a course and a career. They come from trusted goals that have something to study, first by title (`lib/widgets/learn/example_goals.dart`). They are examples to pick, not recommendations: no ranking or personalisation. A button opens the goal's page, and nothing starts until the learner chooses there. The row is hidden while loading, on error, or when there are none.
-- **Guest note** (guests only, a footer under the reading card so it never pushes the card down): "No account needed. Without one, your progress is saved on this device only." It must not promise that logging in keeps guest progress: guest progress is kept under a device-only id and isn't copied to an account at sign-in.
+- **Guest note** (guests only, a footer under the reading card so it never pushes the card down): "No account needed. Without one, your progress is saved on this device only." It promises no more than that: a guest's progress reaches an account only if the learner says yes when they log in (§5.1D), so the note must not say logging in keeps it.
 - **App name**: in the expanded side rail; on screens without the rail (<900dp), as a small line above the title.
 - **Phones (<600dp): the reading card comes straight after the two main choices**, then the examples and links. People who can't read can't read "scroll down", so **Start with pictures** must be on screen without scrolling; the Playwright walk checks it ends above the bottom bar at 375×812 and 375×667. Wider screens keep the order shown above.
 
@@ -143,6 +143,25 @@ Your learning
 - **Max 5 rows**; overflow folds into "Browse all learning". Pinned contexts occupy those rows first.
 - Selecting a context switches Learn instantly and persists `defaultContextId`.
 - Archived contexts never appear here.
+
+#### D. Keeping guest progress at sign-in
+
+A guest's goals, places and lesson records are saved on the device under a "no account" id, and syncing only uploads what the signed-in account owns. So when a real account (not an anonymous guest session) logs in on a device with guest work, the app asks once:
+
+```
+Keep what you did as a guest?
+Before you logged in, you started CLEP College Algebra on this
+device as a guest. Add it to your account to pick up where you
+left off.
+                                   [No thanks]  [Keep it]
+```
+
+- It names up to two goals, then "and N more". With only lesson records and no goals, it says the learner studied on this device as a guest.
+- It is asked only after this device has the account's own goals, so nothing is merged against an account it hasn't seen; offline, it waits for a later sign-in or launch.
+- **Keep it** makes the guest work the account's own (`lib/services/account/guest_progress_adoption.dart`), and the usual syncs upload it. A goal the account already has keeps the account's settings; it takes the guest's place only if the guest was there more recently, and its last-active time only moves forward. Another account's records are never touched.
+- **No thanks** changes nothing: the work stays the guest's on this device. The same work isn't asked about again for that account; new guest work is.
+- Tapping outside doesn't decide. No analytics event is recorded for the choice.
+- An anonymous guest session that links Google keeps its id, so it is not asked.
 
 ### 5.3 Course outline (the single secondary destination)
 
