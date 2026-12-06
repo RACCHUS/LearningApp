@@ -10,7 +10,7 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 
 #### A. Zero state (no contexts) — also the first-run experience (F1)
 
-*(Revised in v1.8, 2026-12-06 — see [history/decision-log.md](history/decision-log.md) entry I1. Built in `lib/widgets/learn/zero_state.dart`, `lib/screens/learn/figure_it_out_screen.dart` and `lib/widgets/literacy/pre_reader_entry_banner.dart`.)*
+*(Revised in v1.8, 2026-12-06 — see [history/decision-log.md](history/decision-log.md) entries I1 and I5. Built in `lib/widgets/learn/zero_state.dart`, `lib/screens/learn/figure_it_out_screen.dart` and `lib/widgets/literacy/pre_reader_entry_banner.dart`.)*
 
 ```
 ┌──────────────────────────────────────────────────┐
@@ -18,7 +18,8 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 ├──────────────────────────────────────────────────┤
 │                                                  │
 │              What do you want to learn?          │
-│   Pick something, or let us help you find it.    │
+│  Exams, certifications, courses and careers.     │
+│     Pick one, or let us help you find it.        │
 │                                                  │
 │  [ I know what I want ]  ( Help me figure it out )│
 │        filled                  tonal             │
@@ -34,6 +35,8 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 └──────────────────────────────────────────────────┘
 ```
 
+The subtitle names what the app offers, so a first-time visitor knows what "something" means. On tablets and desktops (≥600dp) the whole block sits a little above the middle of the visible area instead of at the top with an empty screen below; phones keep it at the top.
+
 This **is onboarding**. There is no welcome screen, setup wizard, daily-goal picker, feature tour, reminder prompt or sample-content import before it.
 
 - **I know what I want** (the one filled button) → Library.
@@ -44,7 +47,7 @@ This **is onboarding**. There is no welcome screen, setup wizard, daily-goal pic
 - **How learning works here →** (text link) → opens Help at a short explainer: how practice, review and the honest knowledge check work. It is a Help topic, not a tour, and never opens by itself.
 - **Reading card** → the path for people learning to read and write (adults first, kids too). It is part of the zero state, not an add-on. Its look is in [visual/colors.md](visual/colors.md#reading-path) and [visual/text.md](visual/text.md):
   - Title "Learn to read and write" in sentence case. No divider label: people who can't read can't read a label, and adults with low literacy avoid words like "accessible track".
-  - **Start with pictures** is the card's filled button; **Hear how to start** is secondary. The spoken steps tell people to tap the picture button, so it must be the loudest thing in the card.
+  - **Start with pictures** is the card's filled button; **Hear how to start** is secondary. The spoken steps tell people to tap the picture button, so it must be the loudest thing in the card — but not louder than the main choices above: it is no taller than they are (52dp) and, in the dark theme, no brighter.
   - Icon: an open book or a pencil and page, not a child's ABC block.
 - `[?]` opens searchable Help (§5.8). Required on zero-state and active Learn.
 - `[Account]` renders `AccountActions` — avatar with Profile/Settings menu when signed in; "Log in" + Settings icon when signed out/guest. Help sits immediately to its left.

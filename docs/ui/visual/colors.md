@@ -42,10 +42,11 @@ The reading card on Learn (§5.1A) is a separate path and should look like one, 
 | Card border | `#8A6A3A` (4.8:1 vs page) | `#C9A66B` (8.4:1 vs page) |
 | Text | `#1F1A12` (14.3:1) | `#F3E9D2` (13.1:1) |
 | Secondary text | `#4A3F2E` (8.5:1) | `#D9CBB0` (9.9:1) |
-| Start button | `#5B3A12`, white label (10.2:1) | `#F3E9D2`, `#1F1A12` label (14.3:1) |
+| Start button | `#5B3A12`, white label (10.2:1) | `#CFB78C` muted tan, `#1F1A12` label (8.9:1) |
 
 - It stays distinct in grayscale and for colour-blind learners, and it suggests reading.
-- Dark mode doesn't reuse the cream card: at 15.4:1 against the dark page it would glare. The cream Start button carries the brightness instead.
+- Dark mode doesn't reuse the cream card: at 15.4:1 against the dark page it would glare.
+- The dark Start button is a muted tan about as bright as the app's main button (relative luminance 0.49 vs 0.47). A bright cream one drew the eye before the main choices did ([decision log](../history/decision-log.md) I5).
 - Still to do: check both themes in the running app with a colour-vision simulator (open item 3 in [`../accessibility/contrast-audit.md`](../accessibility/contrast-audit.md)).
 - Read them with `ReadingPathColors.of(context)`, never as hard-coded `Color(...)` in a widget.
 

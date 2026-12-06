@@ -12,10 +12,20 @@ import 'package:learning_pwa/widgets/targets/create_target_dialog.dart';
 /// want** (the one filled button, → Library) and **Help me figure it out**
 /// (tonal, → an optional guided start). Two quiet links follow, then the
 /// reading path card. There is no wizard or tour before this.
+///
+/// [minHeight] is the height of the space Learn gives it on tablets and
+/// desktops; the content sits a little above the middle of that space
+/// instead of hugging the top with an empty screen below. Phones pass 0 and
+/// keep it at the top.
 class LearnZeroState extends StatelessWidget {
   final bool catalogEmpty;
+  final double minHeight;
 
-  const LearnZeroState({super.key, this.catalogEmpty = false});
+  const LearnZeroState({
+    super.key,
+    this.catalogEmpty = false,
+    this.minHeight = 0,
+  });
 
   /// Help topic the "How learning works here" link opens.
   static const String howLearningWorksTopicId = 'how-learning-works';
@@ -26,25 +36,25 @@ class LearnZeroState extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     Widget heading(String title, String body) => Column(
-          children: [
-            Text(
-              title,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: colorScheme.onSurface,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: DesignTokens.space2),
-            Text(
-              body,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        );
+      children: [
+        Text(
+          title,
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: colorScheme.onSurface,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: DesignTokens.space2),
+        Text(
+          body,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: colorScheme.onSurfaceVariant,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
 
     final howItWorksLink = TextButton(
       key: const Key('zero-how-learning-works-link'),
@@ -86,7 +96,8 @@ class LearnZeroState extends StatelessWidget {
       children = [
         heading(
           'What do you want to learn?',
-          'Pick something, or let us help you find it.',
+          'Exams, certifications, courses and careers. '
+              'Pick one, or let us help you find it.',
         ),
         const SizedBox(height: DesignTokens.space5),
         _MainChoices(
@@ -120,24 +131,30 @@ class LearnZeroState extends StatelessWidget {
       ];
     }
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: DesignTokens.space4,
-          vertical: DesignTokens.space6,
-        ),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ...children,
-              const SizedBox(height: DesignTokens.space6),
-              // The reading path is its own path, with its own look; no
-              // divider label (people who can't read can't read a label).
-              const PreReaderEntryBanner(),
-            ],
+    return ConstrainedBox(
+      key: const Key('learn-zero-state'),
+      constraints: BoxConstraints(minHeight: minHeight),
+      // Slightly above centre reads as centred; exact centre looks low.
+      child: Align(
+        alignment: const Alignment(0, -0.25),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: DesignTokens.space4,
+            vertical: DesignTokens.space6,
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ...children,
+                const SizedBox(height: DesignTokens.space6),
+                // The reading path is its own path, with its own look; no
+                // divider label (people who can't read can't read a label).
+                const PreReaderEntryBanner(),
+              ],
+            ),
           ),
         ),
       ),
