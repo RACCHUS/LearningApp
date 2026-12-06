@@ -104,7 +104,7 @@ def test_registered_learner_import_reload_and_readback():
                 _enter_flutter_text(page, "Local test email", email)
                 _enter_flutter_text(page, "Local test password", password)
                 page.get_by_role("button", name="Sign in to local test account").click()
-                expect(page.get_by_role("button", name="Help")).to_be_visible(timeout=45_000)
+                expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible(timeout=45_000)
                 page.wait_for_function("location.hash === '#/learn'")
 
                 # Actual widget interaction, production LessonImportService and PostgREST.

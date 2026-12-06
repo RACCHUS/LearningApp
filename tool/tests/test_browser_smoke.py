@@ -96,7 +96,7 @@ def open_app(page: Page, route: str = "/learn", *, reload: bool = False) -> None
     page.goto(f"{BASE_URL.rstrip('/')}/#{route}")
     if reload:
         page.reload()  # a hash-only goto keeps the running app; force a cold start
-    page.get_by_role("button", name="Help").wait_for(timeout=APP_READY_TIMEOUT_MS)
+    page.get_by_role("button", name="Help", exact=True).wait_for(timeout=APP_READY_TIMEOUT_MS)
 
 
 def expect_route(page: Page, route: str) -> None:
@@ -124,7 +124,7 @@ def test_guest_navigation_and_explicit_pre_reader_routing(page: Page):
         rail(page, label).click()
         expect_route(page, route)
         expect(rail(page, label)).to_have_attribute("aria-current", "true")
-        expect(page.get_by_role("button", name="Help")).to_be_visible()
+        expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
 
     # Explicit pre-reader entry: a path must be chosen before starting.
     page.get_by_role("button", name=re.compile("Start with pictures", re.IGNORECASE)).click()
