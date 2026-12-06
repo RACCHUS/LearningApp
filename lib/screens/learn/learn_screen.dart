@@ -42,43 +42,65 @@ class LearnScreen extends ConsumerWidget {
         title: ContextSwitcher(state: contextsState),
         actions: const [AccountActions(), HelpAction()],
       ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          await ref.read(learningContextsProvider.notifier).load();
-          ref.invalidate(nextActionProvider);
-          ref.invalidate(activeFastPlanProvider);
-          ref.invalidate(resolvedActionPresentationProvider);
-        },
-        child: ListView(
-          children: [
-            const PwaAudioUnlockBanner(),
-            LearnColumn(
-              child: action.when(
-                loading: () => const _LearnLoading(),
-                error: (e, _) => _LearnError(
-                  onRetry: () => ref.invalidate(nextActionProvider),
-                ),
-                data: (next) => _LearnBody(
-                  action: next,
-                  secondaryFastAction: presentation?.secondaryFastAction,
-                  secondaryFastRationale: presentation?.secondaryFastRationale,
-                  showReviewPrompt: engine.showSecondaryReviewPrompt(
-                    next,
-                    ref.watch(activeDueCountProvider).valueOrNull ?? 0,
+      // The viewport height lets the zero state centre itself on tablets and
+      // desktops (docs/ui/learn.md §5.1A).
+      body: LayoutBuilder(
+        builder: (context, viewport) => RefreshIndicator(
+          onRefresh: () async {
+            await ref.read(learningContextsProvider.notifier).load();
+            ref.invalidate(nextActionProvider);
+            ref.invalidate(activeFastPlanProvider);
+            ref.invalidate(resolvedActionPresentationProvider);
+          },
+          child: ListView(
+            children: [
+              const PwaAudioUnlockBanner(),
+              LearnColumn(
+                child: action.when(
+                  loading: () => const _LearnLoading(),
+                  error: (e, _) => _LearnError(
+                    onRetry: () => ref.invalidate(nextActionProvider),
                   ),
-                  dueCount: ref.watch(activeDueCountProvider).valueOrNull ?? 0,
+                  data: (next) => _LearnBody(
+                    action: next,
+                    zeroStateMinHeight: _zeroStateMinHeight(context, viewport),
+                    secondaryFastAction: presentation?.secondaryFastAction,
+                    secondaryFastRationale:
+                        presentation?.secondaryFastRationale,
+                    showReviewPrompt: engine.showSecondaryReviewPrompt(
+                      next,
+                      ref.watch(activeDueCountProvider).valueOrNull ?? 0,
+                    ),
+                    dueCount:
+                        ref.watch(activeDueCountProvider).valueOrNull ?? 0,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  /// Phones keep the zero state at the top; wider screens give it the
+  /// visible height minus [LearnColumn]'s vertical padding.
+  static double _zeroStateMinHeight(
+    BuildContext context,
+    BoxConstraints viewport,
+  ) {
+    if (MediaQuery.sizeOf(context).width < DesignTokens.breakpointMobile ||
+        !viewport.hasBoundedHeight) {
+      return 0;
+    }
+    final height = viewport.maxHeight - 2 * DesignTokens.space5;
+    return height > 0 ? height : 0;
   }
 }
 
 class _LearnBody extends StatelessWidget {
   final NextAction action;
+  final double zeroStateMinHeight;
   final StartActivity? secondaryFastAction;
   final String? secondaryFastRationale;
   final bool showReviewPrompt;
@@ -86,6 +108,7 @@ class _LearnBody extends StatelessWidget {
 
   const _LearnBody({
     required this.action,
+    this.zeroStateMinHeight = 0,
     this.secondaryFastAction,
     this.secondaryFastRationale,
     required this.showReviewPrompt,
@@ -97,6 +120,7 @@ class _LearnBody extends StatelessWidget {
     if (action is ChooseSomething) {
       return LearnZeroState(
         catalogEmpty: (action as ChooseSomething).catalogEmpty,
+        minHeight: zeroStateMinHeight,
       );
     }
 
@@ -153,13 +177,16 @@ class _LearnError extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Could not work out what to do next.',
-              style: theme.textTheme.titleMedium),
+          Text(
+            'Could not work out what to do next.',
+            style: theme.textTheme.titleMedium,
+          ),
           const SizedBox(height: DesignTokens.space2),
           Text(
             'Your learning is safe. This is usually a connection problem.',
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: DesignTokens.space4),
           Align(

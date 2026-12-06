@@ -98,7 +98,7 @@ See the layout in [`../learn.md`](../learn.md) §5.1A (v1.8). Summary: a title a
 `What do you want to learn?`
 
 **Body:**  
-`Pick something, or let us help you find it.`
+`Exams, certifications, courses and careers. Pick one, or let us help you find it.`
 
 **Primary CTA:**  
 `I know what I want` → `/library`

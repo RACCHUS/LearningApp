@@ -67,8 +67,9 @@ class PreReaderEntryBanner extends ConsumerWidget {
       foregroundColor: colors.onButton,
     );
 
-    final startLabel =
-        profile.enabled ? 'Continue with pictures' : 'Start with pictures';
+    final startLabel = profile.enabled
+        ? 'Continue with pictures'
+        : 'Start with pictures';
 
     if (compact) {
       return Container(
@@ -193,16 +194,17 @@ class PreReaderEntryBanner extends ConsumerWidget {
           ),
           const SizedBox(height: DesignTokens.space3),
           // The spoken steps say "tap the big Start with pictures button",
-          // so it is the loudest control in the card.
+          // so it is the loudest control in the card, but no taller than the
+          // main choices above it (52): the card must not outshout them.
           FilledButton.icon(
             key: const Key('pre-reader-open-button'),
             onPressed: openTrack,
-            icon: const Icon(Icons.touch_app_rounded, size: 28),
+            icon: const Icon(Icons.touch_app_rounded, size: 24),
             label: Text(startLabel),
             style: startStyle.copyWith(
-              minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
+              minimumSize: const WidgetStatePropertyAll(Size.fromHeight(52)),
               textStyle: const WidgetStatePropertyAll(
-                TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
             ),
           ),
@@ -210,14 +212,14 @@ class PreReaderEntryBanner extends ConsumerWidget {
           OutlinedButton.icon(
             key: const Key('pre-reader-listen-button'),
             onPressed: listen,
-            icon: const Icon(Icons.volume_up_rounded, size: 28),
+            icon: const Icon(Icons.volume_up_rounded, size: 24),
             label: const Text('Hear how to start'),
             style: OutlinedButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
+              minimumSize: const Size.fromHeight(48),
               foregroundColor: colors.text,
               side: BorderSide(color: colors.border, width: 1.5),
               textStyle: const TextStyle(
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
             ),

@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 ///
 /// Contrast (WCAG 2.x), checked in test/theme/reading_path_colors_test.dart:
 /// light: text 14.3:1, muted 8.5:1, button label 10.2:1, border vs page 4.8:1;
-/// dark: text 13.1:1, muted 9.9:1, button label 14.3:1, border vs page 8.4:1.
+/// dark: text 13.1:1, muted 9.9:1, button label 8.9:1, border vs page 8.4:1.
 @immutable
 class ReadingPathColors extends ThemeExtension<ReadingPathColors> {
   final Color card;
@@ -39,13 +39,15 @@ class ReadingPathColors extends ThemeExtension<ReadingPathColors> {
   );
 
   /// A cream card would glare on the dark page (15.4:1), so dark mode uses
-  /// deep warm brown with cream text and a cream Start button.
+  /// deep warm brown with cream text. The Start button is a muted tan, about
+  /// as bright as the app's main button: a bright cream one drew the eye
+  /// before the main choices did (decision log §1.11, I5).
   static const ReadingPathColors dark = ReadingPathColors(
     card: Color(0xFF2A2118),
     border: Color(0xFFC9A66B),
     text: Color(0xFFF3E9D2),
     mutedText: Color(0xFFD9CBB0),
-    button: Color(0xFFF3E9D2),
+    button: Color(0xFFCFB78C),
     onButton: Color(0xFF1F1A12),
   );
 
