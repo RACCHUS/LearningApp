@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:learning_pwa/services/account/guest_progress_adoption.dart';
 import 'package:learning_pwa/services/fast_preference_store.dart';
 import 'package:learning_pwa/services/hive_service.dart';
 import 'package:learning_pwa/utils/account_owner.dart';
@@ -38,6 +39,7 @@ class LocalAccountData {
     'learning_support_anchor_stack_v1:',
     'learning.backfill.v1.',
     'device_local_avatar_v2_',
+    GuestProgressAdoption.declinedKeyPrefix,
   ];
 
   Future<void> clear(String userId) async {

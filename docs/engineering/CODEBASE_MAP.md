@@ -170,11 +170,11 @@ Gate `learning.reinforcement_suggestions` (OFF, read-only): the §5.5 list in Re
 <!-- map-ref path="lib/screens/library/library_screen.dart" role="owner" lines="350-351" -->
 - Library inserts the grid when `preReaderProvider.enabled` (`library_screen.dart` 107, 350-351).
 <!-- map-ref path="lib/widgets/literacy/pre_reader_picture_grid_widget.dart" role="owner" -->
-- Grid: `lib/widgets/literacy/pre_reader_picture_grid_widget.dart`: 8 tiles routing to `/milestones?…`, `/domains?…` and `/literacy` (query parsing in `router_provider.dart`). Narration is tap-only and calls `preReaderAudioServiceProvider` directly with the default track.
+- Grid: `lib/widgets/literacy/pre_reader_picture_grid_widget.dart`: 8 tiles routing to `/milestones?…`, `/domains?…` and `/literacy` (query parsing in `router_provider.dart`). Narration is tap-only (`preReaderAudioServiceProvider`, default track).
 <!-- map-ref path="lib/providers/pre_reader_provider.dart" role="owner" -->
 - State: `lib/providers/pre_reader_provider.dart` (`autoSpeakScreens` persisted, defaults to true in `lib/models/pre_reader_profile.dart`); playback `lib/services/pre_reader_audio_service.dart`.
 <!-- map-ref path="lib/screens/literacy/life_milestones_screen.dart" role="owner" lines="40-61" -->
-- Auto-speak is consumed by the routed screens (`life_milestones_screen.dart`, `life_domains_screen.dart` 40-60, `foundational_literacy_screen.dart`), not by the grid.
+- Auto-speak is read by the routed screens (`life_milestones_screen.dart`, `life_domains_screen.dart` 40-60, `foundational_literacy_screen.dart`).
 <!-- map-ref path="test/widgets/pre_reader_literacy_test.dart" role="test" -->
 - Tests: `test/widgets/phase_5_pwa_ux_test.dart` (grid tiles and speakers), `test/widgets/pre_reader_literacy_test.dart` (auto-speak toggle), `test/services/pre_reader_audio_service_test.dart`.
 
@@ -195,9 +195,9 @@ Gate `learning.reinforcement_suggestions` (OFF, read-only): the §5.5 list in Re
 ## Auth {#auth}
 
 <!-- map-ref path="lib/providers/auth_provider.dart" role="owner" -->
-- Owner: `lib/providers/auth_provider.dart` (`AuthNotifier`).
-<!-- map-ref path="test/providers/auth_notifier_test.dart" role="test" -->
-- Tests: `test/providers/auth_notifier_test.dart`, `test/auth_provider_test.dart`. RLS changes need independent review.
+- Owner: that file; tests `test/providers/auth_notifier_test.dart`, `test/auth_provider_test.dart`. RLS changes need independent review.
+<!-- map-ref path="test/services/guest_progress_adoption_test.dart" role="test" -->
+- Guest work at sign-in (`learn.md` §5.1D): `GuestProgressAdoption` and prompt; tests: that, `test/widgets/account/`.
 - Delete my account (`account.self_service_deletion`, ON): `account_deletion_service.dart`, `local_account_data.dart`; RPC in migration `20261203020000`.
 
 ## Product analytics and privacy {#analytics}

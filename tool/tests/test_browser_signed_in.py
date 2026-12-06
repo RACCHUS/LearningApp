@@ -232,3 +232,115 @@ def test_registered_learner_import_reload_and_readback():
                     cleanup_errors.append(type(exc).__name__)
             if cleanup_errors and not failed:
                 raise AssertionError(f"local synthetic-user cleanup failed: {cleanup_errors}")
+
+
+def _sign_in(page, email: str, password: str) -> None:
+    page.goto(BASE_URL.rstrip("/") + "/#/login")
+    expect(page.get_by_role("textbox", name="Local test email")).to_be_visible(timeout=45_000)
+    _enter_flutter_text(page, "Local test email", email)
+    _enter_flutter_text(page, "Local test password", password)
+    page.get_by_role("button", name="Sign in to local test account").click()
+
+
+def test_guest_goal_is_kept_after_logging_in():
+    """Guest starts a goal → logs in → says "Keep it" → the goal is still on
+    Learn, a learning_contexts row lands for the account, and a fresh browser
+    signed in to the same account sees it (docs/ui/learn.md §5.1D)."""
+    _require_local_configuration()
+    email = f"browser-guest-{uuid4()}@example.test"
+    password = f"BrowserIT-{uuid4()}!"
+    learner_id = None
+    page = None
+    errors = []
+    failed = False
+
+    targets = _admin(
+        "/rest/v1/learning_targets?is_public=eq.true&select=id,title&order=title&limit=1",
+        "GET",
+    )
+    assert targets, "the local stack has no public goal to start"
+    target_id, target_title = targets[0]["id"], targets[0]["title"]
+
+    try:
+        user = _admin("/auth/v1/admin/users", "POST", {
+            "email": email, "password": password, "email_confirm": True,
+        })
+        learner_id = user["id"]
+        _admin("/rest/v1/users", "POST", {"id": learner_id, "email": email})
+
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            context = browser.new_context(viewport={"width": 1280, "height": 800})
+            page = context.new_page()
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            try:
+                # 1. As a guest (no session), start the goal.
+                page.goto(BASE_URL.rstrip("/") + f"/#/target/{target_id}")
+                start = page.get_by_role(
+                    "button", name=re.compile(r"Start Learning|Track this goal")
+                )
+                expect(start).to_be_visible(timeout=45_000)
+                start.click()
+                page.wait_for_function("location.hash === '#/learn'")
+                expect(page.get_by_text(target_title).first).to_be_visible(timeout=30_000)
+
+                # 2. Log in: the app asks before keeping anything.
+                _sign_in(page, email, password)
+                expect(page.get_by_text("Keep what you did as a guest?")).to_be_visible(
+                    timeout=45_000
+                )
+                expect(page.get_by_text(re.compile(re.escape(target_title))).first).to_be_visible()
+                with page.expect_response(
+                    lambda response: response.request.method == "POST"
+                    and "/rest/v1/learning_contexts" in response.url
+                    and 200 <= response.status < 300,
+                    timeout=30_000,
+                ):
+                    page.get_by_role("button", name="Keep it", exact=True).click()
+
+                # 3. The goal is still on Learn, now the account's.
+                page.wait_for_function("location.hash === '#/learn'")
+                expect(page.get_by_text(target_title).first).to_be_visible(timeout=30_000)
+                rows = _admin(
+                    f"/rest/v1/learning_contexts?user_id=eq.{learner_id}"
+                    f"&root_id=eq.{target_id}&select=id,label,root_type",
+                    "GET",
+                )
+                assert len(rows) == 1, f"expected one learning_contexts row, got {rows}"
+                assert rows[0]["label"] == target_title
+                assert rows[0]["root_type"] == "target"
+
+                # 4. A fresh browser for the same account has it too, and has
+                # no guest work to ask about.
+                other = browser.new_context(viewport={"width": 1280, "height": 800})
+                other_page = other.new_page()
+                other_page.on("pageerror", lambda error: errors.append(str(error)))
+                _sign_in(other_page, email, password)
+                other_page.wait_for_function("location.hash === '#/learn'")
+                expect(other_page.get_by_text(target_title).first).to_be_visible(timeout=45_000)
+                expect(other_page.get_by_text("Keep what you did as a guest?")).to_have_count(0)
+                other.close()
+                assert not errors, f"uncaught page errors: {errors}"
+            except BaseException:
+                failed = True
+                ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
+                if page is not None:
+                    page.screenshot(path=str(ARTIFACT_DIR / "guest-adoption.png"), full_page=True)
+                raise
+            finally:
+                context.close()
+                browser.close()
+    finally:
+        if learner_id:
+            cleanup_errors = []
+            for path, method in [
+                (f"/rest/v1/learning_contexts?user_id=eq.{learner_id}", "DELETE"),
+                (f"/rest/v1/users?id=eq.{learner_id}", "DELETE"),
+                (f"/auth/v1/admin/users/{learner_id}", "DELETE"),
+            ]:
+                try:
+                    _admin(path, method)
+                except Exception as exc:
+                    cleanup_errors.append(type(exc).__name__)
+            if cleanup_errors and not failed:
+                raise AssertionError(f"local synthetic-user cleanup failed: {cleanup_errors}")
