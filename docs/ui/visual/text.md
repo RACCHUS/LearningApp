@@ -1,0 +1,13 @@
+# Text style
+
+Part of the [UI architecture baseline](../README.md). Added in v1.8 (2026-12-06), entry I1 in [`../history/decision-log.md`](../history/decision-log.md).
+
+Many learners are new or weak readers. These rules keep words easy to recognise.
+
+- **Sentence case for every label, button and heading.** Write "Learn to read and write", not "Learn To Read And Write" or "LEARN TO READ AND WRITE".
+- **No all-caps text**, including small section labels, button text and badges. Capitals hide the shape of a word, which new readers rely on. Flutter doesn't capitalise button text by itself, so don't type labels in capitals or call `toUpperCase()`.
+- **No jargon labels for learner groups.** Don't call a path "accessible", "remedial" or "low literacy". Name what it does ("Learn to read and write").
+- **Plain words for buttons**: say what happens ("Start with pictures"), not what the feature is called.
+- Copy rules for urgency, exclamation marks and mastery words are in [`../next-action-engine.md`](../next-action-engine.md), [`../gamification.md`](../gamification.md) §9.2 and [`../measurement.md`](../measurement.md).
+
+**Known places to fix:** the zero-state divider label "ACCESSIBLE LEARNING TRACK" and the reading card's "HEAR HOW TO START" button (`lib/widgets/learn/zero_state.dart`, `lib/widgets/literacy/pre_reader_entry_banner.dart`).

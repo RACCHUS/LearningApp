@@ -1,7 +1,7 @@
 # UI architecture baseline
 
-**Status:** current baseline, content of v1.7. The product owner approves it; changes go through [change-control.md](change-control.md) and are recorded in [history/decision-log.md](history/decision-log.md).
-**Split on 2026-12-06** from the single root file `UI_ARCHITECTURE_LOCKED.md` (about 79 KB), so an agent reads only the part a task needs. The text of every rule is unchanged. Section numbers are unchanged too, so references in code and other docs such as "`UI_ARCHITECTURE_LOCKED.md` §5.2" still find the same text through the table below.
+**Status:** current design, v1.8 (2026-12-06). These files describe how the UI works today and why. They are not locked: change a rule and the code together when there's a real concern or improvement, and log why ([change-control.md](change-control.md), [history/decision-log.md](history/decision-log.md)). A rule here is never a reason to refuse something the owner asks for.
+**Split on 2026-12-06** from the single root file `UI_ARCHITECTURE_LOCKED.md` (about 79 KB; the name is historical), so an agent reads only the part a task needs. Section numbers are unchanged, so references in code and other docs such as "`UI_ARCHITECTURE_LOCKED.md` §5.2" still find the same text through the table below. Some sections are marked **Planned — not built yet**; until then the app still does the older thing, which the same section describes.
 
 ## Read only what the task needs
 
@@ -33,7 +33,8 @@ These files sit in subfolders here. They are not part of the v1.7 baseline text 
 | If the task touches… | Read | What it is |
 |---|---|---|
 | First run, zero state, Help search | [specs/first-run-zero-state-help.md](specs/first-run-zero-state-help.md) | Approved UX spec |
-| Colours, semantic status colours, design tokens | [visual/colors.md](visual/colors.md) | Short rules |
+| Colours: buttons, status colours, section colours, the reading path | [visual/colors.md](visual/colors.md) | Rules, plus one known bug |
+| Words on screen: sentence case, no all-caps, no jargon labels | [visual/text.md](visual/text.md) | Rules |
 | Text and control contrast, light and dark themes | [accessibility/contrast-audit.md](accessibility/contrast-audit.md) | Audit; `test/theme/contrast_audit_test.dart` enforces it |
 | Tap targets, screen-reader labels, 200% text, phone width | [accessibility/learning-support-review.md](accessibility/learning-support-review.md) | Review of the learning-support screens, with the repeatable test method |
 | Learners who can't yet read, picture and spoken navigation | [accessibility/pre-reader-audit.md](accessibility/pre-reader-audit.md) | Usability audit and fixes, 2026-11-10 |
@@ -78,15 +79,10 @@ These belong to other areas but shape what a screen shows. Open one only when th
 | §14 | [change-control.md](change-control.md) |
 | Appendix | [evidence-confidence.md](evidence-confidence.md) |
 
-## Known drift: open, not yet decided
+## Known drift: where the docs and the app still differ
 
-Found on 2026-12-06 by checking the baseline against `main` (`6d0ff92`). The split did **not** change any rule to fix these. Each needs an owner decision: amend the baseline to match the app, or change the app to match the baseline.
+First found on 2026-12-06 by checking the docs against `main` (`6d0ff92`); updated for v1.8 the same day. Items 1, 2, 4, 5, 6 and 8 were settled in the docs in v1.8 (see [history/decision-log.md](history/decision-log.md) I1, I3 and I4). What's left:
 
-1. **Active Learn shows more than §5.1B allows.** `learn_screen.dart` renders `LearningApproachSelector` (TEL-04, Standard/Fast) and `PreReaderEntryBanner`. §5.1B says anything not in its diagram does not appear on Learn. No amendment covers either.
-2. **The zero state has three choices, not two.** `zero_state.dart` adds the reading-track card under the two options in §5.1A, against the checklist item "Zero state offers exactly two options". `first_run_zero_state_test.dart` doesn't check the count.
-3. **§6 describes SM-2; scheduling now runs FSRS-6.** `spaced_repetition_service.dart` rates with FSRS, and `docs/learning_science/06_MEASUREMENT_AND_SCHEDULING.md` specifies FSRS-6. §6 and `retrieval_state.dart` still classify bands by SM-2 `repetitionLevel`. Check whether that field still carries meaning under FSRS, then reconcile §6 with doc 06.
-4. **Motivation question.** §5.7 and §9.1 call it a single *onboarding* question, but F1 removed onboarding. The code asks it at `/settings/motivation`.
-5. **Stale P0 risk.** history/implementation-phases.md describes an async `hasCompletedOnboarding()` redirect that no longer exists in `lib/`. It's history, so it's harmless, but it shouldn't be read as current.
-6. **Dead reference.** §4.3 cites `/memories/repo/flutter_app_patterns.md`, which is not in the repository.
-7. **The information architecture covers a fraction of the app.** §3 and §5.4 place about 10 routes. `router_provider.dart` has 77. Companion, diagnostic, Overview/Fast mode, literacy, words, simulation, software practice, community, moderation and admin have no stated home in Learn, Library or Progress.
-8. **No visual-design layer.** The baseline fixes structure and copy but not color roles, section or track color coding, or the dark-theme button style. (In dark mode, every `FilledButton` is grey `_darkSurfaceContainerHigh`, which conflicts with §7.1 "Filled button, accent colour".) Color rules live in [visual/colors.md](visual/colors.md).
+1. **§6 describes SM-2; scheduling now runs FSRS-6.** `spaced_repetition_service.dart` rates with FSRS, and `docs/learning_science/06_MEASUREMENT_AND_SCHEDULING.md` specifies FSRS-6. §6 and `retrieval_state.dart` still classify bands by SM-2 `repetitionLevel`. Check whether that field still carries meaning under FSRS, then rewrite §6 to match doc 06.
+2. **The information architecture covers a fraction of the app.** §3 and §5.4 place about 10 routes. `router_provider.dart` has 77. Companion, diagnostic, Overview/Fast mode, literacy, words, simulation, software practice, community, moderation and admin have no stated home in Learn, Library or Progress.
+3. **v1.8 is written but not built.** The Learn zero state (§5.1A), the compact reading row on active Learn (§5.1B), the "How learning works here" Help topic, the reading card's look, the all-caps labels and the dark-theme filled buttons ([visual/colors.md](visual/colors.md#buttons)) all still show the older design in the app.

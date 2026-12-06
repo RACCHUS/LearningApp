@@ -1,8 +1,8 @@
 # UI architecture — Next-Action engine
 
-Part of the [UI architecture baseline](README.md). Covers §5.2 of the former `UI_ARCHITECTURE_LOCKED.md` (v1.7). Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
+Part of the [UI architecture baseline](README.md). Covers §5.2 of the former `UI_ARCHITECTURE_LOCKED.md`. Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
 
-### 5.2 The Next-Action engine (locked precedence)
+### 5.2 The Next-Action engine (precedence)
 
 `Learn` renders whatever this returns. Evaluate top-down; first match wins.
 
@@ -35,7 +35,7 @@ class ContextComplete   extends NextAction {}                              // no
 | 5 | No activity remains **and** `dueCount > 0` | `ReviewOnly` — "Review 23 concepts · ~9 min" **+ the §5.2.1 offer as secondary** | "You've finished the material here." |
 | 6 | No activity remains, nothing due | `ContextComplete` — the §5.2.1 offer as primary | "You've finished this course." |
 
-#### 5.2.1 The context-exhausted offer (C1 — locked)
+#### 5.2.1 The context-exhausted offer (C1)
 
 > **The forward-progress offer is a function of context exhaustion, never of `dueCount`.**
 
@@ -53,7 +53,7 @@ Why this is not cosmetic: reviews regenerate indefinitely, so `dueCount > 0` is 
 
 **Study sets never complete.** Practice material is repeatable by nature, so a `studySet` context yields a valid `StartActivity` indefinitely and case 6 is unreachable for it. That is what makes the §12 bare-study-set guarantee actually pass — in v1.1 it could not.
 
-**The review-supersession rule (amended A1 — locked):**
+**The review-supersession rule (amended A1):**
 
 > **Reviews are strongly surfaced. They do not replace the learner's forward progress.** Review becomes the primary action only when there is no activity to continue (case 5), or when the learner has explicitly opted into a review-first policy. There is no backlog size at which the app overrides an intent the learner just expressed.
 
@@ -63,4 +63,4 @@ The general form, and the reason the thresholds are gone: **the learner's most r
 
 *(Deferred to §13: a `reviewEmphasis` preference — balanced / prioritise reviews / prioritise new material. That is the correct mechanism for review-first behaviour: a learner policy, not a system threshold.)*
 
-**Copy rules (locked):** `"6 ready"`, never `"6 overdue!"`. No red. No urgency, debt, or loss framing. No "don't lose your streak". No countdowns. No expiring rewards. (Exclamation marks are governed by §9.2, not banned outright.)
+**Copy rules:** `"6 ready"`, never `"6 overdue!"`. No red. No urgency, debt, or loss framing. No "don't lose your streak". No countdowns. No expiring rewards. (Exclamation marks are governed by §9.2, not banned outright.)

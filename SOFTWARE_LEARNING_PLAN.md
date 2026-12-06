@@ -366,7 +366,7 @@ Review the current main branch and relevant PRs, focusing on:
 
 - [ ] A dated audit cites concrete files, schema objects, and PR/commit references.
 - [ ] A keep/extend/build decision exists for each proposed component.
-- [ ] Any conflict with the locked UI architecture is resolved via approved amendment or scope change.
+- [ ] Any conflict with the UI design in `docs/ui/` is resolved by updating those docs in the same change (see `docs/ui/change-control.md`) or by changing scope.
 - [ ] Existing skill keys and evidence contracts are documented; one shared target evidence shape is proposed.
 - [ ] `record_events` status and the exact trusted-evidence release dependency are recorded.
 - [ ] Safe isolated file-parsing approach, costs, limits, and storage/retention proposal are reviewed.
@@ -484,7 +484,7 @@ The implementing agent/team must:
 
 1. **Audit first.** Read current repository state, relevant docs, schemas, CI workflows, and PRs. This document is a proposed target, not proof that those components already exist.
 2. Produce a **gap analysis**, architecture decisions, issue dependencies, and measurable tests before coding.
-3. Respect the existing locked UI, multi-goal model, learner-choice policy, and skill/evidence architecture.
+3. Respect the current UI design in `docs/ui/`, the multi-goal model, learner-choice policy, and skill/evidence architecture.
 4. Build **Excel only** as the first end-to-end demonstration, including its deterministic checker and safe file lifecycle.
 5. Block trusted higher-level skill claims until the `record_events` corrective dependency and evidence threat tests pass.
 6. Keep upload handling server-isolated, network-restricted, resource-limited, and privacy-conscious.

@@ -357,7 +357,7 @@ A simulator **must fail closed** to a lower label or prevent launch if:
 
 ---
 
-## 8. Learner experience: fit the locked UI
+## 8. Learner experience: fit the current UI
 
 **Library:** Exam-aware published destinations show what is available, the trusted source and a concise “Exam preparation” entry. Never treat unreviewed user-created goals as official.
 

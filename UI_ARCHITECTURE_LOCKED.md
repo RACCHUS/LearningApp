@@ -1,6 +1,8 @@
 # UI Architecture — moved to `docs/ui/`
 
-The UI architecture baseline (v1.7) now lives in **[docs/ui/README.md](docs/ui/README.md)** as one small file per topic, so agents read only the part a task needs. No rule changed in the move, and section numbers are unchanged.
+The UI architecture (now v1.8) lives in **[docs/ui/README.md](docs/ui/README.md)** as one small file per topic, so agents read only the part a task needs. Section numbers are unchanged.
+
+**The name is historical. The UI is not locked:** it changes whenever a real concern or improvement turns up ([docs/ui/change-control.md](docs/ui/change-control.md)).
 
 This file stays because code comments, tests and append-only migrations cite "`UI_ARCHITECTURE_LOCKED.md` §n". Use this table to find the section:
 
