@@ -14,7 +14,7 @@ The current app has three primary destinations:
 
 **No forced onboarding:** a new visitor lands directly on Learn (the home destination). When no learning context exists, the zero state offers **Find something to learn** and **Create your own**. The app does not require timer, goal, reminder, or streak setup on first launch. A searchable, locally available **Help** (`?`) control sits at the **top right** of Learn, Library, and Progress, immediately before Settings and Log in (or the signed-in account avatar). Legacy `/onboarding` links redirect to `/learn`.
 
-The interaction baseline is [UI_ARCHITECTURE_LOCKED.md](UI_ARCHITECTURE_LOCKED.md) (v1.6); see also the [zero-state and searchable Help specification](docs/design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md).
+The interaction baseline is [docs/ui/](docs/ui/README.md) (v1.7, one file per topic); see also the [zero-state and searchable Help specification](docs/design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md).
 
 ## Implemented capabilities
 
@@ -171,7 +171,7 @@ PRs targeting the protected `main` branch run automated Flutter analysis, tests,
 ## Key documentation
 
 - [Agent & MCP Guidelines](AGENTS.md): Model Context Protocol servers (Chrome DevTools, Playwright) and architectural rules for AI agents and automated testing.
-- [UI Architecture — Locked Baseline](UI_ARCHITECTURE_LOCKED.md): three-destination navigation, collapsible searchable rail, Help chrome, catalog filters, zero states, direct access, and progress UX.
+- [UI Architecture Baseline](docs/ui/README.md): three-destination navigation, collapsible searchable rail, Help chrome, catalog filters, zero states, direct access, and progress UX.
 - [Learning Architecture v2](LEARNING_ARCHITECTURE_V2.md): learning contexts, target versions, global knowledge, assessment evidence, and curriculum ingestion.
 - [Canonical Taxonomy Architecture](CANONICAL_TAXONOMY_ARCHITECTURE.md): education and occupation classification ingestion and mapping.
 - [First-Run Zero State and Help](docs/design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md): no-wizard first visit and searchable help behavior.
