@@ -7,7 +7,7 @@ const helpTopics = <HelpTopic>[
     title: 'Start with pictures',
     summary: 'Begin learning with pictures and spoken instructions.',
     body:
-        'On Learn home, tap Start with Pictures. Next choose Adult or Kids. Then tap Start. Use the separate speaker button to hear these steps without opening the path.',
+        'On Learn home, tap Start with pictures. Next choose Adult or Kids. Then tap Start. Use the separate speaker button to hear these steps without opening the path.',
     keywords: ['picture help', 'cannot read', 'spoken learning', 'literacy', 'start', 'adult', 'kids'],
     actionLabel: 'Open Learn Home',
     actionRoute: '/learn',
@@ -18,7 +18,7 @@ const helpTopics = <HelpTopic>[
     title: 'Choose Adult or Kids',
     summary: 'Choose the picture-based track that suits the learner.',
     body:
-        'First open Start with Pictures from Learn home. In the next screen, tap Adult or Kids. After choosing, tap Start. You can change the track later.',
+        'First open Start with pictures from Learn home. In the next screen, tap Adult or Kids. After choosing, tap Start. You can change the track later.',
     keywords: ['adult', 'youth', 'kids', 'track', 'choose', 'pictures'],
     actionLabel: 'Open Learn Home',
     actionRoute: '/learn',
@@ -38,7 +38,7 @@ const helpTopics = <HelpTopic>[
     title: 'Letters and pictures',
     summary: 'Hear letter sounds, choose matching pictures, and practice writing.',
     body:
-        'From Start with Pictures, choose your track and enter the literacy hub. Choose Letters. Tap the speaker to hear a sound, then select the matching picture. Finger tracing is a separate activity you can choose.',
+        'From Start with pictures, choose your track and enter the literacy hub. Choose Letters. Tap the speaker to hear a sound, then select the matching picture. Finger tracing is a separate activity you can choose.',
     keywords: ['letters', 'phonics', 'alphabet', 'sounds', 'writing', 'tracing', 'literacy'],
     actionLabel: 'Open Learn Home',
     actionRoute: '/learn',
@@ -53,6 +53,23 @@ const helpTopics = <HelpTopic>[
     keywords: ['picture lessons', 'life topics', 'money', 'safety', 'road signs', 'health', 'everyday'],
     actionLabel: 'Open Learn Home',
     actionRoute: '/learn',
+  ),
+  // Linked from the Learn zero state (docs/ui/learn.md §5.1A). It replaces
+  // the feature tour that F1 removed and never opens by itself.
+  HelpTopic(
+    id: 'how-learning-works',
+    category: HelpCategory.gettingStarted,
+    title: 'How learning works here',
+    summary: 'Choose a goal, learn a little at a time, review, and see honestly what you know.',
+    body:
+        '1. Choose what to learn. Pick an exam, certification, course or subject in Library. If you are not sure, tap Help me figure it out on Learn.\n\n'
+        '2. Do the next step. Learn always shows one next step: a lesson to read or practice questions to answer. You can also open any lesson yourself; nothing is locked just to slow you down.\n\n'
+        '3. Try to answer from memory. Practice questions check what you can recall, not just what looks familiar. Trying first is harder, and it is what makes learning stick. You see feedback straight after.\n\n'
+        '4. Review a little, often. The app schedules short reviews for things you are likely to start forgetting. Learn shows how many are ready. Reviews are never marked overdue.\n\n'
+        '5. See what you really know. Progress shows two separate things: how much material you have worked through, and how well you remember it. Finishing a course does not count as knowing it. Where a goal has a short check, it shows which topics still need work.',
+    keywords: ['how it works', 'tutorial', 'new', 'getting started', 'how to learn', 'tour', 'guide', 'explain'],
+    actionLabel: 'Open Library',
+    actionRoute: '/library',
   ),
   HelpTopic(
     id: 'find-learning',

@@ -30,6 +30,7 @@ IconData helpIconForTopic(HelpTopic topic) => switch (topic.id) {
       'hear-pause-replay' => Icons.volume_up_rounded,
       'letters-and-pictures' => Icons.abc_rounded,
       'life-skills-pictures' => Icons.health_and_safety_outlined,
+      'how-learning-works' => Icons.school_outlined,
       'find-learning' => Icons.search_rounded,
       'learning-paths' => Icons.route_rounded,
       'experimental-label' => Icons.science_outlined,
@@ -60,8 +61,8 @@ HelpVisualGuide helpVisualGuideFor(HelpTopic topic) {
         steps: [
           HelpVisualStep(
             icon: Icons.image_outlined,
-            label: 'Tap Start with Pictures',
-            spokenInstruction: 'First, on Learn home, tap the large Start with Pictures button.',
+            label: 'Tap Start with pictures',
+            spokenInstruction: 'First, on Learn home, tap the large Start with pictures button.',
           ),
           HelpVisualStep(
             icon: Icons.people_outline_rounded,
@@ -82,7 +83,7 @@ HelpVisualGuide helpVisualGuideFor(HelpTopic topic) {
           HelpVisualStep(
             icon: Icons.image_outlined,
             label: 'Open picture learning',
-            spokenInstruction: 'First tap Start with Pictures on the Learn home screen.',
+            spokenInstruction: 'First tap Start with pictures on the Learn home screen.',
           ),
           HelpVisualStep(
             icon: Icons.people_outline_rounded,
@@ -156,6 +157,37 @@ HelpVisualGuide helpVisualGuideFor(HelpTopic topic) {
             icon: Icons.volume_up_rounded,
             label: 'Listen and practice',
             spokenInstruction: 'Tap the speaker to hear guidance. Use Home to return when you are done.',
+          ),
+        ],
+      );
+    case 'how-learning-works':
+      return const HelpVisualGuide(
+        icon: Icons.school_outlined,
+        steps: [
+          HelpVisualStep(
+            icon: Icons.flag_outlined,
+            label: 'Choose a goal',
+            spokenInstruction: 'First, choose what you want to learn.',
+          ),
+          HelpVisualStep(
+            icon: Icons.play_circle_outline,
+            label: 'Do the next step',
+            spokenInstruction: 'Next, do the one step that Learn shows you.',
+          ),
+          HelpVisualStep(
+            icon: Icons.psychology_alt_outlined,
+            label: 'Answer from memory',
+            spokenInstruction: 'Try to answer from memory before you see the answer.',
+          ),
+          HelpVisualStep(
+            icon: Icons.replay_rounded,
+            label: 'Review a little',
+            spokenInstruction: 'Come back for short reviews so you do not forget.',
+          ),
+          HelpVisualStep(
+            icon: Icons.insights_outlined,
+            label: 'See what you know',
+            spokenInstruction: 'Open Progress to see what you have done and what you remember.',
           ),
         ],
       );

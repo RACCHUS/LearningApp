@@ -1,6 +1,6 @@
 # UI architecture — Summary and philosophy
 
-Part of the [UI architecture baseline](README.md). Covers §0, §2 of the former `UI_ARCHITECTURE_LOCKED.md` (v1.7). Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
+Part of the [UI architecture baseline](README.md). Covers §0, §2 of the former `UI_ARCHITECTURE_LOCKED.md`. Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
 
 ## 0. Executive summary
 
@@ -13,9 +13,9 @@ One switcher: **Learning Context**.
 Two measurements, never merged: **structural completion** and **retrieval strength**.
 One rule that overrides feature requests: **Direct Access Rule** (§7.3).
 
-## 2. Locked philosophy
+## 2. Philosophy
 
-Five statements. Everything below is derived from these. If a future feature contradicts one, the feature is wrong.
+Five statements. Everything below is derived from these. If a feature contradicts one, change the feature or revisit the principle on purpose ([change-control.md](change-control.md)); don't let it slip in quietly.
 
 1. **The learner sets intent and destination. The system reduces friction in sequencing and execution.**
 2. **Complex intelligence, simple experience.** The system may model 50 variables and show 3.

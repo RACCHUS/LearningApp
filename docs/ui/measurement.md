@@ -1,6 +1,6 @@
 # UI architecture — Two measurements: completion and retrieval strength
 
-Part of the [UI architecture baseline](README.md). Covers §6 of the former `UI_ARCHITECTURE_LOCKED.md` (v1.7). Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
+Part of the [UI architecture baseline](README.md). Covers §6 of the former `UI_ARCHITECTURE_LOCKED.md`. Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
 
 ## 6. Two measurements, never merged
 
@@ -61,7 +61,7 @@ v1.1 described §6 as a pure display layer over an algorithm that already weighe
 | `accuracy` (`correctReviews / totalReviews`) | Persisted with a getter, **not used** |
 | Hint independence | **Not collected anywhere.** No hint instrumentation exists; every `hint` in `lib/` is a `hintText` on a `TextField` |
 
-Consequences, locked:
+Consequences:
 
 - **P4 ships bands over the existing single-input algorithm.** Display-layer only, as originally scoped. Honest, and shippable now.
 - Ease, recency and accuracy are **available but unused** — folding them in is a small, well-scoped follow-up, not a research project. Deferred to §13 as a weighted model.

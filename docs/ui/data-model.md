@@ -1,8 +1,8 @@
 # UI architecture — Data model: optional hierarchy, LearningContext, ResumePointer
 
-Part of the [UI architecture baseline](README.md). Covers §4 of the former `UI_ARCHITECTURE_LOCKED.md` (v1.7). Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
+Part of the [UI architecture baseline](README.md). Covers §4 of the former `UI_ARCHITECTURE_LOCKED.md`. Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
 
-## 4. Locked data model — hierarchical but optional
+## 4. Data model — hierarchical but optional
 
 ### 4.1 The hierarchy
 
@@ -69,9 +69,9 @@ class ResumePointer {         // one per context
 
 The breadcrumb fields exist **only** to render the orientation line in §5.1B. They are never required, and nothing in the engine may branch on their presence — that was the coupling that made a bare study set unrepresentable in v1.1.
 
-**Review sessions are not resumable in v1 (D5 — locked).** Exiting a review rebuilds the batch from current due state on re-entry. This is not merely the simpler option: a review batch is a *query over items that are due right now*, and answering items mutates that set. Persisting a batch would replay items that have since left the due window and pin a stale index over a shifting list — so rebuilding is the semantically correct behaviour, not a shortcut. Answered items are already durably recorded on `ReviewableItem`, so no work is lost. A persisted `ReviewSession` is deferred to §13.
+**Review sessions are not resumable in v1 (D5).** Exiting a review rebuilds the batch from current due state on re-entry. This is not merely the simpler option: a review batch is a *query over items that are due right now*, and answering items mutates that set. Persisting a batch would replay items that have since left the due window and pin a stale index over a shifting list — so rebuilding is the semantically correct behaviour, not a shortcut. Answered items are already durably recorded on `ReviewableItem`, so no work is lost. A persisted `ReviewSession` is deferred to §13.
 
-**Consequences (all locked):**
+**Consequences:**
 - The context switcher lists `LearningContext` rows. It does not care that one is a career path and another is a bare study set.
 - "Add something" in the switcher creates a `LearningContext` around whatever the user picked or created in Library.
 - Archiving a context removes it from the switcher without deleting content. This is how a user with 12 subjects avoids a 12-item dropdown.
@@ -79,7 +79,7 @@ The breadcrumb fields exist **only** to render the orientation line in §5.1B. T
 
 ### 4.3 Mapping onto what already exists
 
-| Locked concept | Existing code | Work required |
+| Concept | Existing code | Work required |
 |---|---|---|
 | Goal | *(none)* | Conceptual layer only in v1 — **not** a `ContextRootType` (D4). Optional grouping over `CareerPath`. A nullable `goalId` on path is enough; no Goal model, no Goal UI, no Goal context root until there is a real entity to point at. |
 | Path | `CareerPath` — `lib/models/career_path.dart` | Rename in UI copy only ("Path"). No schema change. |
@@ -91,4 +91,4 @@ The breadcrumb fields exist **only** to render the orientation line in §5.1B. T
 | **LearningContext** | **does not exist** | **New model + Hive adapter + Supabase table + provider.** This is the main new build. |
 | **ResumePointer** | partially covered by `lessonLastStudiedProvider` and the continue-hero logic | **New**, per-context. |
 
-Hive type IDs: use **10** for `LearningContext`, **11** for `ResumePointer`. (Verified free per `/memories/repo/flutter_app_patterns.md`; ids 7 and 10–19 are unused. Update `lib/core/hive_type_ids.dart` in the same commit.)
+Hive type IDs: use **10** for `LearningContext`, **11** for `ResumePointer`. (Ids 7 and 10–19 were unused when this was written; check `lib/core/hive_type_ids.dart`, which is the source of truth, and update it in the same commit.)

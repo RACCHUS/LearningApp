@@ -1,6 +1,6 @@
 # UI architecture — Interaction laws and the Direct Access Rule
 
-Part of the [UI architecture baseline](README.md). Covers §7 of the former `UI_ARCHITECTURE_LOCKED.md` (v1.7). Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
+Part of the [UI architecture baseline](README.md). Covers §7 of the former `UI_ARCHITECTURE_LOCKED.md`. Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
 
 ## 7. Interaction laws
 
@@ -21,7 +21,7 @@ Part of the [UI architecture baseline](README.md). Covers §7 of the former `UI_
 
 A wider window gets **more whitespace, not more widgets.** Library is the only destination that adds columns with width. This rule exists because desktop layouts habitually fill space simply because the pixels are there — doing that here would reassemble the dashboard this architecture removed.
 
-### 7.3 The Direct Access Rule (locked, and tested)
+### 7.3 The Direct Access Rule (tested)
 
 > **No recommendation may trap the learner.** From Learn, in **≤ 2 deliberate actions**, the learner must be able to reach (a) a different active learning context, (b) any other available lesson in the current course, or (c) unrestricted browse/search.
 

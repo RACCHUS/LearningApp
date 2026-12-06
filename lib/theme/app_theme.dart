@@ -7,6 +7,7 @@ import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/theme/contrast.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/theme/semantic_colors.dart';
+import 'package:learning_pwa/theme/reading_path_colors.dart';
 
 class AppTheme {
   // ============== DARK THEME COLORS ==============
@@ -47,6 +48,7 @@ class AppTheme {
       colorScheme: colorScheme,
       extensions: const <ThemeExtension<dynamic>>[
         SemanticColors.light,
+        ReadingPathColors.light,
       ],
       textTheme: _buildTextTheme(ThemeData.light().textTheme),
       appBarTheme: const AppBarTheme(
@@ -140,6 +142,7 @@ class AppTheme {
       colorScheme: colorScheme,
       extensions: const <ThemeExtension<dynamic>>[
         SemanticColors.dark,
+        ReadingPathColors.dark,
       ],
       scaffoldBackgroundColor: _darkSurface,
       textTheme: _buildTextTheme(ThemeData.dark().textTheme),
@@ -172,10 +175,13 @@ class AppTheme {
           ),
         ),
       ),
+      // No colours here on purpose: this theme also styles FilledButton.tonal.
+      // Material's defaults give filled buttons primary/onPrimary (the accent,
+      // as docs/ui/visual/colors.md requires) and tonal buttons
+      // secondaryContainer/onSecondaryContainer. A grey override here made
+      // the main button on Learn look disabled.
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: _darkSurfaceContainerHigh,
-          foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(
             horizontal: DesignTokens.space5,
             vertical: DesignTokens.space3,

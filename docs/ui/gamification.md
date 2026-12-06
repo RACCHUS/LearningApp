@@ -1,6 +1,6 @@
 # UI architecture — Gamification policy
 
-Part of the [UI architecture baseline](README.md). Covers §9 of the former `UI_ARCHITECTURE_LOCKED.md` (v1.7). Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
+Part of the [UI architecture baseline](README.md). Covers §9 of the former `UI_ARCHITECTURE_LOCKED.md`. Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
 
 ## 9. Gamification policy
 
@@ -10,9 +10,9 @@ Part of the [UI architecture baseline](README.md). Covers §9 of the former `UI_
 - **Never** may a motivation metric be positioned so as to imply knowledge. 5,000 XP does not mean you know more than someone with 3,000.
 - Time goals are a habit tool, not the definition of success. Someone who learns efficiently in 8 minutes has not failed a 15-minute ring — so the ring does not exist on Learn.
 
-### 9.1 Defaults (amended A4 — locked)
+### 9.1 Defaults (amended A4)
 
-One question at onboarding. Not five toggles.
+One question, not five toggles. It lives in Settings → Motivation (`/settings/motivation`) and Help links to it. Since F1 removed onboarding it is never asked up front; Standard applies until the learner changes it.
 
 ```
 Would you like motivational features?
@@ -35,7 +35,7 @@ Skipping the question yields **Standard**. Per-mechanic toggles remain in Settin
 
 Streaks and daily goals are the exception because they are the two mechanics that manufacture **debt** — something you can lose by not showing up. Debt framing must be opted into, never assigned.
 
-### 9.2 Exclamation marks (amended A6 — locked)
+### 9.2 Exclamation marks (amended A6)
 
 The rule is about **tone**, not punctuation.
 

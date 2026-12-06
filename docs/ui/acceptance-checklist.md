@@ -1,13 +1,13 @@
 # UI architecture — Acceptance checklist
 
-Part of the [UI architecture baseline](README.md). Covers §12 of the former `UI_ARCHITECTURE_LOCKED.md` (v1.7). Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
+Part of the [UI architecture baseline](README.md). Covers §12 of the former `UI_ARCHITECTURE_LOCKED.md`. Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
 
 ## 12. Acceptance checklist
 
 Ship gate. Every box must be checked.
 
 - [ ] Learn renders **≤ 5 interactive elements** in the default active state.
-- [ ] Learn shows **exactly one** filled/primary button.
+- [ ] Learn shows **exactly one** filled/primary button outside the reading card. On the zero state the reading card's **Start with pictures** is its own filled button, in the card's own colours; on active Learn the compact card's button is outlined (v1.8, I1).
 - [ ] `dueCount == 0` ⇒ no review section, no divider, no placeholder in the widget tree.
 - [ ] No XP / level / streak / rank / daily-ring widget exists anywhere on Learn or in its app bar.
 - [ ] No search field or filter chip exists on Learn (rail search is shell chrome and must open Library).
@@ -36,6 +36,8 @@ Ship gate. Every box must be checked.
 - [ ] Switcher ordering: pinned (`sortOrder >= 0`) ascending, then `lastActiveAt` desc (B4).
 - [ ] No user-facing string derives from `DifficultyCategory.mastered` (B5).
 - [ ] A learner with 12 contexts sees ≤5 switcher rows plus "Browse all learning".
-- [ ] Zero state offers exactly two options.
+- [ ] Zero state offers two main choices (**I know what I want**, **Help me figure it out**) of equal size, two text links (**Create your own**, **How learning works here**) and the reading card, and nothing else (v1.8, I1). With an empty catalog: **Create a goal** leads and **Help me figure it out** is hidden.
+- [ ] **Help me figure it out** never blocks the other choices and can be left at any step; the learner always picks the result.
+- [ ] No all-caps labels anywhere a new reader might look ([visual/text.md](visual/text.md)).
 - [ ] No copy contains "overdue", "don't lose", or "expires".
 - [ ] No exclamation mark appears outside a genuine milestone with celebrations enabled (A6, §9.2).

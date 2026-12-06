@@ -1,6 +1,6 @@
 # UI architecture — Deliberately deferred
 
-Part of the [UI architecture baseline](README.md). Covers §13 of the former `UI_ARCHITECTURE_LOCKED.md` (v1.7). Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
+Part of the [UI architecture baseline](README.md). Covers §13 of the former `UI_ARCHITECTURE_LOCKED.md`. Section numbers are unchanged, so existing references such as "§5.2" still point to the same text.
 
 ## 13. Deliberately deferred
 

@@ -107,8 +107,6 @@ class _LearnBody extends StatelessWidget {
         const SizedBox(height: DesignTokens.space3),
         ContinueCard(action: action),
         const OutsideStepCard(),
-        const SizedBox(height: DesignTokens.space5),
-        const PreReaderEntryBanner(),
         if (secondaryFastAction != null) ...[
           const SizedBox(height: DesignTokens.space4),
           SecondaryFastRecommendationCard(
@@ -122,6 +120,10 @@ class _LearnBody extends StatelessWidget {
           const SizedBox(height: DesignTokens.space5),
           ReviewPrompt(dueCount: dueCount),
         ],
+        // One compact row, last, so the reading path stays findable after a
+        // learner has started something else (docs/ui/learn.md §5.1B).
+        const SizedBox(height: DesignTokens.space6),
+        const PreReaderEntryBanner(compact: true),
       ],
     );
   }

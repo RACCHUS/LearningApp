@@ -2,7 +2,7 @@
 
 *Moved on 2026-12-06 from `docs/design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md`; older documents may still cite that path.*
 
-**Status:** Approved design direction; ready for implementation  
+**Status:** Built. The v1.8 zero state (2026-12-06) is described in [`../learn.md`](../learn.md) §5.1A.  
 **Applies to:** Learn, Library, Progress, router, Settings/help discovery  
 **Decision:** The Learn zero state *is* onboarding. There is no separate first-run wizard.
 
@@ -26,7 +26,7 @@ The app must **not** require a first-run sequence for:
 
 Those capabilities remain available later through **contextual discovery**, **Settings**, and a new **searchable Help** surface.
 
-### Locked first-run principle
+### First-run principle
 
 > **Choose something to learn, then start. Configure the system only when the learner asks or when the feature becomes relevant.**
 
@@ -65,10 +65,16 @@ No LearningContext?
   ↓
 LearnZeroState
   ↓
-Find something to learn ─────────→ Library
+I know what I want ──────────────→ Library
+            OR
+Help me figure it out ───────────→ /figure-it-out (optional, v1.8)
             OR
 Create your own ─────────────────→ CreateTargetDialog
+            OR
+Learn to read and write ─────────→ /literacy (reading card)
 ```
+
+*v1.8 (2026-12-06): the zero state gained "Help me figure it out", a "How learning works here" Help link and a redesigned reading card. The current design is in [`../learn.md`](../learn.md) §5.1A; where this spec and §5.1A differ, §5.1A wins.*
 
 No persisted `hasCompletedOnboarding` flag is required for routing.
 
@@ -84,24 +90,7 @@ The existing `LearnZeroState` is the foundation. This is an evolution, not a new
 
 ### Standard zero state
 
-```
-┌──────────────────────────────────────────┐
-│ Learn                         [?] [Acct] │
-├──────────────────────────────────────────┤
-│                                          │
-│              ◉ compass                   │
-│                                          │
-│       What do you want to learn?         │
-│                                          │
-│  Find an exam, certification, course,    │
-│  or subject and start from there.        │
-│                                          │
-│        [ Find something to learn ]       │
-│                                          │
-│             Create your own →            │
-│                                          │
-└──────────────────────────────────────────┘
-```
+See the layout in [`../learn.md`](../learn.md) §5.1A (v1.8). Summary: a title and one line, two equal-size choices (**I know what I want**, filled; **Help me figure it out**, tonal), two text links (**Create your own →**, **How learning works here →**), then the reading card.
 
 ### Copy
 
@@ -109,15 +98,22 @@ The existing `LearnZeroState` is the foundation. This is an evolution, not a new
 `What do you want to learn?`
 
 **Body:**  
-`Find an exam, certification, course, or subject and start from there.`
+`Pick something, or let us help you find it.`
 
 **Primary CTA:**  
-`Find something to learn` → `/library`
+`I know what I want` → `/library`
 
-**Secondary CTA:**  
-`Create your own →` → `CreateTargetDialog.show(context)`
+**Second choice:**  
+`Help me figure it out` → `/figure-it-out` (optional guided start; hidden when the catalog is empty)
 
-The CTA language deliberately describes the learner's task instead of exposing the app's information architecture. "Explore learning" is acceptable internally but the implementation should prefer "Find something to learn."
+**Links:**  
+`Create your own →` → `CreateTargetDialog.show(context)`  
+`How learning works here →` → Help, opened at the "How learning works here" topic
+
+**Reading card:**  
+Title `Learn to read and write`; line `No reading needed. Listen, tap, look.`; filled `Start with pictures`; secondary `Hear how to start`.
+
+The CTA language describes the learner's task instead of exposing the app's information architecture.
 
 ### Empty catalog variant
 
@@ -144,7 +140,7 @@ The first-run surface must not contain:
 - daily-goal picker,
 - reminder permission prompt,
 - streak/XP controls,
-- personalization questionnaire,
+- a required personalization questionnaire (the optional **Help me figure it out** is fine: it is one choice among several and can be left at any step),
 - sample lesson import,
 - forced sign-in,
 - or a "Skip" button.
