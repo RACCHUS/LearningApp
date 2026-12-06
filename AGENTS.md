@@ -84,6 +84,7 @@ When tasked with debugging UI issues, testing new web features, or verifying res
   - **AI Agent Deployment Restrictions**: AI development agents (Antigravity, Copilot, Codex) must **never** apply production migration SQL through alternate tools, direct SQL execution, or bypass paths, and must never generate new timestamps for existing files.
   - **No Automatic or Silent Repair**: Never run `supabase migration repair` to force a preflight/postflight check to pass or mask a version discrepancy. Any version mismatch requires halting deployment and obtaining owner review with an evidence-backed decision plan.
 - **Client Secrets**: Never place service-role keys or sensitive server credentials into `.env` or client bundles.
+- **Analytics Notice**: The optional analytics notice names kinds of information (`lib/services/analytics/analytics_notice.dart`). A new event, value or report picks one of those kinds and leaves the notice and its version alone. Changing the version withdraws every opt-in and deletes every collected event, so do it only for something that fits no kind, with the owner's approval of the words, and batch such changes. See `docs/analytics/ANA_101_PRODUCT_EVENT_DICTIONARY.md`.
 
 ---
 

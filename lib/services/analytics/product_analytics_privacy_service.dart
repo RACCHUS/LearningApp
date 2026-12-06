@@ -1,39 +1,9 @@
 import 'dart:convert';
 
+import 'package:learning_pwa/services/analytics/analytics_notice.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Version of the notice this build shows (the opt-in dialog, the Learn card
-/// and the Product analytics privacy screen). Change it together with that
-/// text and with `analytics.product_release_gate.approved_policy_version`.
-/// When the two differ, the app neither offers the opt-in nor records.
-const String productAnalyticsNoticeVersion = 'basic-2026-12-05';
-
-/// Part of that notice, in the owner's approved words (2026-12-05).
-const String searchesLinksAndFailuresNotice =
-    'We also record whether a search found anything, which official links we '
-    'show you and which you open, which simulations you start and whether you '
-    'finish, leave or hit a fault, the type of goal you choose and when '
-    'something fails. In groups of five or more people, we count how many come '
-    'back to study after opening a link. We never record the words you search '
-    'for.';
-
-/// Part of that notice, in the owner's approved words (2026-12-03). It covers
-/// `private.item_response_log` and the first-steps report (MKT-104).
-const String firstAnswersNotice =
-    'When we score a question, we also keep your first answer to it: whether '
-    'it was right and, for multiple choice, which option you picked. We use '
-    'this to find faulty questions and, in groups of five or more people, to '
-    'see whether scores go up after studying. We keep it until you opt out or '
-    'delete your account. In groups of five or more people, we also count how '
-    'many study or answer a question in the week after choosing their first '
-    'goal.';
-
-/// Part of that notice, in the owner's approved words (2026-12-05). It covers
-/// lesson comparisons (ANA-205).
-const String lessonComparisonsNotice =
-    'We may show you one of two reviewed versions of a lesson, picked at '
-    'random, and compare how each group does. We only show results for groups '
-    'of 20 or more people.';
+export 'package:learning_pwa/services/analytics/analytics_notice.dart';
 
 /// Trusted server state, never a browser authorization claim.
 class ProductAnalyticsPrivacyStatus {
