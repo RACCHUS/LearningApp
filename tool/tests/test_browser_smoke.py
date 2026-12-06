@@ -159,6 +159,36 @@ def test_guest_goal_save_fails_closed(page: Page):
     expect(page.get_by_text("Create Learning Goal")).to_be_visible()
 
 
+def test_guest_figure_it_out_keeps_every_letter_and_filters_library(page: Page):
+    """The optional guided start on Learn (docs/ui/learn.md §5.1A).
+
+    Its goal search once lost every other letter on Flutter web (the field
+    shared a semantics node with the headings), and the screen once had no
+    Help control. Widget tests can't see either; a real browser can.
+    """
+    open_app(page)
+    page.get_by_role("button", name="Help me figure it out", exact=True).click()
+    expect(announced(page, re.compile("Where are you starting from"))).to_be_visible()
+    expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
+
+    page.get_by_role("button", name=re.compile(r"^I know my goal")).click()
+    page.wait_for_function("document.activeElement && document.activeElement.tagName === 'INPUT'")
+    typed = []
+    for letter in "algebra":
+        page.keyboard.type(letter)
+        page.wait_for_timeout(150)
+        typed.append(page.evaluate("document.activeElement.value"))
+    assert typed[-1] == "algebra", f"letters lost while typing: {typed}"
+
+    # Back to the first question, then the "not sure" branch opens Library
+    # filtered by the answer. Nothing is written for a guest.
+    page.get_by_role("button", name="Back").first.click()
+    expect(announced(page, re.compile("Where are you starting from"))).to_be_visible()
+    page.get_by_role("button", name=re.compile(r"^I don't know what I want yet")).click()
+    page.get_by_role("button", name=re.compile(r"^Pass an exam")).click()
+    page.wait_for_function("location.hash === '#/library?type=exam'")
+
+
 GATED_ROUTES = [
     ("/admin/features", "Administrator access required"),
     ("/admin/analytics", "administrative permission required"),

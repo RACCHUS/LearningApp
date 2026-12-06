@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
+import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/learn/zero_state.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_entry_banner.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -183,6 +184,8 @@ void main() {
       await tester.tap(find.byKey(const Key('zero-figure-it-out-btn')));
       await tester.pumpAndSettle();
       expect(find.text('Where are you starting from?'), findsOneWidget);
+      // Help stays in the top-right chrome here too (AGENTS.md).
+      expect(find.byType(HelpAction), findsOneWidget);
     });
 
     testWidgets('"How learning works here" opens Help at that topic', (

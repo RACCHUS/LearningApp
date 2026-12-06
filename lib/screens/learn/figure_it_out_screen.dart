@@ -5,6 +5,7 @@ import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_track_picker_dialog.dart';
 
 /// "Help me figure it out" from the Learn zero state (docs/ui/learn.md §5.1A).
@@ -55,15 +56,15 @@ class _FigureItOutScreenState extends ConsumerState<FigureItOutScreen> {
   Widget build(BuildContext context) {
     final Widget body = switch (_branch) {
       null => _StartChoices(
-          onUnsure: () => setState(() => _branch = _Branch.unsure),
-          onKnowGoal: () => setState(() => _branch = _Branch.knowGoal),
-        ),
+        onUnsure: () => setState(() => _branch = _Branch.unsure),
+        onKnowGoal: () => setState(() => _branch = _Branch.knowGoal),
+      ),
       _Branch.unsure => const _UnsureQuestion(),
       _Branch.knowGoal => _GoalFinder(
-          controller: _searchController,
-          query: _query,
-          onQueryChanged: (value) => setState(() => _query = value.trim()),
-        ),
+        controller: _searchController,
+        query: _query,
+        onQueryChanged: (value) => setState(() => _query = value.trim()),
+      ),
     };
 
     return PopScope(
@@ -78,6 +79,8 @@ class _FigureItOutScreenState extends ConsumerState<FigureItOutScreen> {
             onPressed: _back,
           ),
           title: const Text('Help me figure it out'),
+          // Help stays in the top-right chrome on every screen.
+          actions: const [HelpAction()],
         ),
         body: SafeArea(
           child: Align(
@@ -110,15 +113,17 @@ class _StartChoices extends StatelessWidget {
       children: [
         Text(
           'Where are you starting from?',
-          style: theme.textTheme.headlineSmall
-              ?.copyWith(fontWeight: FontWeight.w600),
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         const SizedBox(height: DesignTokens.space2),
         Text(
           'Pick the one that fits. You can go back at any time, and nothing '
           'starts until you choose something.',
-          style: theme.textTheme.bodyMedium
-              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
         const SizedBox(height: DesignTokens.space5),
         _ChoiceCard(
@@ -171,15 +176,17 @@ class _UnsureQuestion extends ConsumerWidget {
       children: [
         Text(
           'What would help you most?',
-          style: theme.textTheme.headlineSmall
-              ?.copyWith(fontWeight: FontWeight.w600),
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         const SizedBox(height: DesignTokens.space2),
         Text(
           "You'll see matching options in Library. Nothing starts until you "
           'pick one.',
-          style: theme.textTheme.bodyMedium
-              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
         const SizedBox(height: DesignTokens.space4),
         _ChoiceCard(
@@ -250,36 +257,57 @@ class _GoalFinder extends ConsumerWidget {
     final theme = Theme.of(context);
     final searching = query.length >= 2;
 
+    // Heading, field and results each get a fixed semantics container, so
+    // typing and results appearing never restructure the field's node. When
+    // they shared one, Flutter web replaced or re-parented the browser input
+    // while the learner typed and letters were lost (found by the Playwright
+    // walk, 2026-12-06).
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          'Which goal?',
-          style: theme.textTheme.headlineSmall
-              ?.copyWith(fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: DesignTokens.space2),
-        Text(
-          "Open your goal. If it has a short check, you'll find "
-          "'Take Diagnostic' on its page, and the results show which topics "
-          'need work. Not every goal has a check yet.',
-          style: theme.textTheme.bodyMedium
-              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        Semantics(
+          container: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Which goal?',
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: DesignTokens.space2),
+              Text(
+                "Open your goal. If it has a short check, you'll find "
+                "'Take Diagnostic' on its page, and the results show which topics "
+                'need work. Not every goal has a check yet.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: DesignTokens.space4),
-        TextField(
-          key: const Key('figure-goal-search'),
-          controller: controller,
-          autofocus: true,
-          textInputAction: TextInputAction.search,
-          onChanged: onQueryChanged,
-          decoration: const InputDecoration(
-            labelText: 'Search for your exam, certification or course',
-            prefixIcon: Icon(Icons.search_rounded),
+        Semantics(
+          container: true,
+          child: TextField(
+            key: const Key('figure-goal-search'),
+            controller: controller,
+            autofocus: true,
+            textInputAction: TextInputAction.search,
+            onChanged: onQueryChanged,
+            decoration: const InputDecoration(
+              labelText: 'Search for your exam, certification or course',
+              prefixIcon: Icon(Icons.search_rounded),
+            ),
           ),
         ),
         const SizedBox(height: DesignTokens.space3),
-        if (searching) _GoalResults(query: query),
+        Semantics(
+          container: true,
+          child: searching ? _GoalResults(query: query) : const SizedBox(),
+        ),
       ],
     );
   }
@@ -387,8 +415,9 @@ class _ChoiceCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: theme.textTheme.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w600),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
