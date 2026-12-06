@@ -75,6 +75,7 @@ When tasked with debugging UI issues, testing new web features, or verifying res
 - **Chrome Requirement**: The searchable **Help** (`?`) control must always remain accessible in the top-right chrome.
 - **Database Migrations**: Files in `supabase/migrations/` are **append-only**. Never rewrite or edit previously merged migrations.
   - **Migration Version Invariant**: Every production migration must retain the exact 14-digit version in its committed filename (e.g. `20261012000006`). Never generate or record alternate timestamp aliases.
+  - **Choosing a New Migration's Version**: use the later of the current UTC time and the newest file in `supabase/migrations/` (fetch `origin/main` first), plus one step in the last six digits (e.g. after `20261213040000` comes `20261213050000`). The version only has to sort last: it is not the date the work was done, and since 2026-12 several files are dated ahead of the calendar. Never take today's date alone. CI refuses a new migration that is not newer than every migration on `main`. If two open PRs pick the same or out-of-order versions, the one merged second renames its own unmerged file before merging.
   - **Guarded Deployment Path**: Production migrations must be deployed exclusively through the guarded workflow:
     ```bash
     dart run tool/guarded_supabase_deploy.dart
