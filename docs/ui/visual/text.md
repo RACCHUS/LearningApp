@@ -10,4 +10,4 @@ Many learners are new or weak readers. These rules keep words easy to recognise.
 - **Plain words for buttons**: say what happens ("Start with pictures"), not what the feature is called.
 - Copy rules for urgency, exclamation marks and mastery words are in [`../next-action-engine.md`](../next-action-engine.md), [`../gamification.md`](../gamification.md) §9.2 and [`../measurement.md`](../measurement.md).
 
-**Known places to fix:** the zero-state divider label "ACCESSIBLE LEARNING TRACK" and the reading card's "HEAR HOW TO START" button (`lib/widgets/learn/zero_state.dart`, `lib/widgets/literacy/pre_reader_entry_banner.dart`).
+`test/widgets/learn_zero_state_v18_test.dart` fails if any word of four or more letters on the Learn zero state is in capitals, or if "accessible" appears there. v1.8 removed the old "ACCESSIBLE LEARNING TRACK" label and "HEAR HOW TO START" button.

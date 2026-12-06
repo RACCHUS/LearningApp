@@ -127,7 +127,7 @@ def test_guest_navigation_and_explicit_pre_reader_routing(page: Page):
         expect(page.get_by_role("button", name="Help")).to_be_visible()
 
     # Explicit pre-reader entry: a path must be chosen before starting.
-    page.get_by_role("button", name=re.compile("Start with Pictures")).click()
+    page.get_by_role("button", name=re.compile("Start with pictures", re.IGNORECASE)).click()
     start = page.get_by_role("button", name=re.compile("Start Learning"))
     expect(start).to_have_attribute("aria-disabled", "true")
     expect(page.get_by_role("button", name="Pause spoken guidance")).to_be_attached()
@@ -141,7 +141,7 @@ def test_guest_navigation_and_explicit_pre_reader_routing(page: Page):
     open_app(page, "/learn", reload=True)
     expect_route(page, "/learn")
     expect(page.get_by_text("Foundational Literacy (Adult)").first).to_be_visible()
-    expect(page.get_by_role("button", name=re.compile("Continue with Pictures"))).to_be_visible()
+    expect(page.get_by_role("button", name=re.compile("Continue with pictures", re.IGNORECASE))).to_be_visible()
     rail(page, "Library").click()
     expect_route(page, "/library")
 

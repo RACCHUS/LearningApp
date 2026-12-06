@@ -10,7 +10,7 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 
 #### A. Zero state (no contexts) — also the first-run experience (F1)
 
-*(Revised in v1.8, 2026-12-06 — see [history/decision-log.md](history/decision-log.md) entry I1. **Planned — not built yet.** Until it is, the app shows the v1.7 layout: one Find button, Create your own, and the reading card below a divider.)*
+*(Revised in v1.8, 2026-12-06 — see [history/decision-log.md](history/decision-log.md) entry I1. Built in `lib/widgets/learn/zero_state.dart`, `lib/screens/learn/figure_it_out_screen.dart` and `lib/widgets/literacy/pre_reader_entry_banner.dart`.)*
 
 ```
 ┌──────────────────────────────────────────────────┐
@@ -28,7 +28,8 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 │  ┌────────────────────────────────────────────┐  │
 │  │ 📖  Learn to read and write                │  │  ← reading card, own look
 │  │     No reading needed. Listen, tap, look.  │  │
-│  │     [ Start with pictures ]   🔊 Listen    │  │
+│  │  [ Start with pictures ]                   │  │
+│  │  ( 🔊 Hear how to start )                  │  │
 │  └────────────────────────────────────────────┘  │
 └──────────────────────────────────────────────────┘
 ```
@@ -36,14 +37,14 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 This **is onboarding**. There is no welcome screen, setup wizard, daily-goal picker, feature tour, reminder prompt or sample-content import before it.
 
 - **I know what I want** (the one filled button) → Library.
-- **Help me figure it out** (tonal, same size) → an optional guided start with two branches. The learner always picks the result; the app never decides for them, and either branch can be left at any step.
-  - *"I don't know what I want yet."* A few short questions about the goal, job or interest, then suggested exams, courses or subjects to choose from.
-  - *"I know the goal, not what I'm missing."* Pick the goal, take its short check (the existing per-goal diagnostic), then see the gaps.
+- **Help me figure it out** (tonal, same size) → `/figure-it-out`, an optional guided start with two branches. The learner always picks the result; the app never decides for them, Back leaves either branch at any step, and nothing is written or started.
+  - *"I don't know what I want yet."* One question, "What would help you most?": pass an exam, earn a certification, prepare for a career, take a course, learn to read and write, or something else. Each answer opens Library filtered to match (`/library?type=…`) or the reading path. More questions can come later if one isn't enough.
+  - *"I know my goal, not what I'm missing."* Search for the goal (trusted catalog, only goals with something to study), open it, and take its short check (the existing per-goal diagnostic, "Take Diagnostic") where it has one.
 - **Create your own →** (text link) → custom target/goal creation.
 - **How learning works here →** (text link) → opens Help at a short explainer: how practice, review and the honest knowledge check work. It is a Help topic, not a tour, and never opens by itself.
 - **Reading card** → the path for people learning to read and write (adults first, kids too). It is part of the zero state, not an add-on. Its look is in [visual/colors.md](visual/colors.md#reading-path) and [visual/text.md](visual/text.md):
   - Title "Learn to read and write" in sentence case. No divider label: people who can't read can't read a label, and adults with low literacy avoid words like "accessible track".
-  - **Start with pictures** is the card's filled button; **Listen** is secondary. The spoken steps tell people to tap the picture button, so it must be the loudest thing in the card.
+  - **Start with pictures** is the card's filled button; **Hear how to start** is secondary. The spoken steps tell people to tap the picture button, so it must be the loudest thing in the card.
   - Icon: an open book or a pencil and page, not a child's ABC block.
 - `[?]` opens searchable Help (§5.8). Required on zero-state and active Learn.
 - `[Account]` renders `AccountActions` — avatar with Profile/Settings menu when signed in; "Log in" + Settings icon when signed out/guest. Help sits immediately to its left.
@@ -85,10 +86,12 @@ This **is onboarding**. There is no welcome screen, setup wizard, daily-goal pic
 └──────────────────────────────────────────┘
 ```
 
-That is the entire viewport. Anything not in that diagram does not appear on Learn, with two exceptions (v1.8, entry I1):
+That is the entire viewport. Anything not in that diagram does not appear on Learn, except these (v1.8, entry I1). The middle two take no space unless they apply:
 
 - **Standard / Fast selector** (`LearningApproachSelector`, TEL-04): one quiet line above the Continue card, only for target contexts that support Fast. It stays because Fast must remain available (see `AGENTS.md`).
-- **Reading entry**: one compact row below the review prompt — book icon, "Learn to read and write", a Start button. People who can't read must always be able to find it, even after they've started something else. *Planned — today the full reading card renders between the Continue card and the review prompt.*
+- **Outside resource step** (`OutsideStepCard`, companion EX-4): under the Continue card, the next part of an outside book or course the learner added to this goal. An offer beside the app's own next step, never instead of it.
+- **Fast recommendation** (`SecondaryFastRecommendationCard`, RESUME-01): when Fast mode would pick a different lesson than the one being resumed.
+- **Reading entry**: a compact card, last on the screen — book icon, "Learn to read and write" and a speaker on one line, a full-width outlined **Start with pictures** (or **Continue with pictures**) button below. It is outlined, not filled, so the Continue card's button stays the most noticeable control. People who can't read must always be able to find it, even after they've started something else.
 
 **The same layout serves non-lesson contexts unchanged** (B2) — only the payload differs, and the orientation line collapses when there are no breadcrumbs:
 

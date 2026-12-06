@@ -101,7 +101,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('pre-reader-entry-card')), findsOneWidget);
-      expect(find.text('Start Here: Learn to Read & Write'), findsOneWidget);
+      expect(find.text('Learn to read and write'), findsOneWidget);
       expect(find.byKey(const Key('pre-reader-listen-button')), findsOneWidget);
       expect(find.byKey(const Key('pre-reader-open-button')), findsOneWidget);
     });

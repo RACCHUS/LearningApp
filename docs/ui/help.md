@@ -12,7 +12,7 @@ Help is a **searchable utility surface**, not a destination and not onboarding.
 - The first control is `Search help`.
 - v1 search is deterministic and local over typed help topics (title, aliases/keywords, summary, body). No AI or network dependency is required.
 - Initial categories: Getting started; Studying; Practice & exams; Progress; Goals & motivation; Creating content; Account & settings.
-- **How learning works here** (v1.8, I1) is a Getting started topic: a 2-minute read on practice, review and the honest knowledge check. The zero state links straight to it. It replaces the feature tour that F1 removed, and it never opens by itself.
+- **How learning works here** (`how-learning-works`, v1.8, I1) is a Getting started topic: five short steps on choosing, practising, reviewing and seeing what you know. The zero state opens Help straight at it (`showHelpCenter(context, initialTopicId: ...)`). It replaces the feature tour that F1 removed, and it never opens by itself.
 - Topics may expose direct actions such as `Open Library`, `Open Settings`, `Open Motivation settings`, or `Open Progress`.
 - Help never mutates learner state merely by opening or searching.
 - Help never displays badges, urgency, unread counts, or proactive attention cues.

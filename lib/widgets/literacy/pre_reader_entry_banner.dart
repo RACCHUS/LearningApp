@@ -3,18 +3,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/theme/reading_path_colors.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_track_picker_dialog.dart';
 
-/// A visual, voice-first choice on Learn. Only the explicit Start button
-/// navigates; tapping surrounding homepage content must never open this path.
+/// The "Learn to read and write" path on Learn (docs/ui/learn.md §5.1A).
+///
+/// It has its own paper look ([ReadingPathColors]) because it is a separate
+/// path, not more of the same app. Words are in sentence case and avoid
+/// labels like "accessible" (docs/ui/visual/text.md).
+///
+/// Only the explicit Start button navigates; tapping the card background or
+/// the listen button must never open this path.
+///
+/// [compact] is the smaller version shown on active Learn under the review
+/// prompt (§5.1B), so the path stays findable after a learner has started
+/// something else.
 class PreReaderEntryBanner extends ConsumerWidget {
-  const PreReaderEntryBanner({super.key});
+  final bool compact;
+
+  const PreReaderEntryBanner({super.key, this.compact = false});
 
   static const String entryInstructions =
       'Want to learn with pictures and spoken instructions? '
-      'First tap the big A B C and picture button in this box. '
+      'First tap the big Start with pictures button in this box. '
       'Next choose Adult or Kids. Then press the Start button. '
-      'You can use the speaker to hear these steps again.';
+      'You can tap the speaker to hear these steps again.';
 
   static const String continueInstructions =
       'You have already chosen your learning path. '
@@ -24,7 +37,7 @@ class PreReaderEntryBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final colors = ReadingPathColors.of(context);
     final profile = ref.watch(preReaderProvider);
 
     void openTrack() {
@@ -35,35 +48,116 @@ class PreReaderEntryBanner extends ConsumerWidget {
       }
     }
 
+    void listen() => ref
+        .read(preReaderProvider.notifier)
+        .speak(profile.enabled ? continueInstructions : entryInstructions);
+
+    final title = profile.enabled
+        ? 'Keep reading and writing'
+        : 'Learn to read and write';
+
+    final decoration = BoxDecoration(
+      color: colors.card,
+      borderRadius: BorderRadius.circular(DesignTokens.radiusXl),
+      border: Border.all(color: colors.border, width: 2),
+    );
+
+    final startStyle = FilledButton.styleFrom(
+      backgroundColor: colors.button,
+      foregroundColor: colors.onButton,
+    );
+
+    final startLabel =
+        profile.enabled ? 'Continue with pictures' : 'Start with pictures';
+
+    if (compact) {
+      return Container(
+        key: const Key('pre-reader-entry-card'),
+        decoration: decoration,
+        padding: const EdgeInsets.fromLTRB(
+          DesignTokens.space3,
+          DesignTokens.space1,
+          DesignTokens.space2,
+          DesignTokens.space3,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.menu_book_rounded,
+                  size: 28,
+                  color: colors.text,
+                  semanticLabel: 'Book',
+                ),
+                const SizedBox(width: DesignTokens.space3),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colors.text,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  key: const Key('pre-reader-listen-button'),
+                  tooltip: 'Hear how to start',
+                  onPressed: listen,
+                  color: colors.text,
+                  icon: const Icon(Icons.volume_up_rounded),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: DesignTokens.space1),
+              // Outlined here, not filled: on active Learn the Continue card's
+              // button must stay the most noticeable control (§7.1).
+              child: OutlinedButton.icon(
+                key: const Key('pre-reader-open-button'),
+                onPressed: openTrack,
+                icon: const Icon(Icons.touch_app_rounded),
+                label: Text(startLabel),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                  foregroundColor: colors.text,
+                  side: BorderSide(color: colors.border, width: 1.5),
+                  textStyle: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Container(
       key: const Key('pre-reader-entry-card'),
-      decoration: BoxDecoration(
-        color: colors.primaryContainer.withValues(alpha: 0.45),
-        borderRadius: BorderRadius.circular(DesignTokens.radiusXl),
-        border: Border.all(color: colors.primary, width: 2.5),
-      ),
+      decoration: decoration,
       padding: const EdgeInsets.all(DesignTokens.space4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Distinctive, large visual anchors rather than a small ear icon.
           Row(
             children: [
               Container(
-                width: 78,
-                height: 78,
+                width: 64,
+                height: 64,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: colors.primary,
-                  borderRadius: BorderRadius.circular(18),
+                  color: colors.button,
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 // Material icons, not emoji: emoji make Flutter web download
                 // ~430 KB of Noto fallback fonts on the very first screen.
+                // An open book suits adults and kids; an ABC block reads as
+                // a children's app.
                 child: Icon(
-                  Icons.abc_rounded,
-                  size: 60,
-                  color: colors.onPrimary,
-                  semanticLabel: 'A B C',
+                  Icons.menu_book_rounded,
+                  size: 40,
+                  color: colors.onButton,
+                  semanticLabel: 'Book',
                 ),
               ),
               const SizedBox(width: DesignTokens.space3),
@@ -72,19 +166,17 @@ class PreReaderEntryBanner extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      profile.enabled
-                          ? 'Continue Reading & Writing'
-                          : 'Start Here: Learn to Read & Write',
+                      title,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
-                        color: colors.onSurface,
+                        color: colors.text,
                       ),
                     ),
                     const SizedBox(height: 4),
                     _PictureCues(
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: colors.onSurface,
+                        fontWeight: FontWeight.w600,
+                        color: colors.mutedText,
                       ),
                     ),
                   ],
@@ -96,54 +188,37 @@ class PreReaderEntryBanner extends ConsumerWidget {
           Text(
             profile.enabled
                 ? 'Use pictures and sound to keep learning.'
-                : 'No reading needed. Hear the steps, then choose Adult or Kids.',
-            style: theme.textTheme.bodyMedium,
+                : 'No reading needed. Listen, tap, look.',
+            style: theme.textTheme.bodyMedium?.copyWith(color: colors.text),
           ),
           const SizedBox(height: DesignTokens.space3),
-          // Separate hit targets. Neither listening nor the background opens
-          // the track; only this visible picture-and-action button does.
+          // The spoken steps say "tap the big Start with pictures button",
+          // so it is the loudest control in the card.
           FilledButton.icon(
             key: const Key('pre-reader-open-button'),
             onPressed: openTrack,
-            icon: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.abc_rounded, size: 30),
-                SizedBox(width: 2),
-                Icon(Icons.touch_app_rounded, size: 26),
-              ],
-            ),
-            label: Text(
-              profile.enabled
-                  ? 'Continue with Pictures'
-                  : 'Start with Pictures',
-            ),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(64),
-              textStyle: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
+            icon: const Icon(Icons.touch_app_rounded, size: 28),
+            label: Text(startLabel),
+            style: startStyle.copyWith(
+              minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
+              textStyle: const WidgetStatePropertyAll(
+                TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
               ),
             ),
           ),
           const SizedBox(height: DesignTokens.space2),
           OutlinedButton.icon(
             key: const Key('pre-reader-listen-button'),
-            onPressed: () => ref
-                .read(preReaderProvider.notifier)
-                .speak(
-                  profile.enabled ? continueInstructions : entryInstructions,
-                ),
-            icon: const Icon(Icons.volume_up_rounded, size: 34),
-            label: const Text('HEAR HOW TO START'),
+            onPressed: listen,
+            icon: const Icon(Icons.volume_up_rounded, size: 28),
+            label: const Text('Hear how to start'),
             style: OutlinedButton.styleFrom(
-              minimumSize: const Size.fromHeight(60),
-              foregroundColor: colors.onSurface,
-              backgroundColor: colors.surface,
-              side: BorderSide(color: colors.primary, width: 2),
+              minimumSize: const Size.fromHeight(52),
+              foregroundColor: colors.text,
+              side: BorderSide(color: colors.border, width: 1.5),
               textStyle: const TextStyle(
                 fontSize: 16,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),

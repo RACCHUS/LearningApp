@@ -21,7 +21,7 @@ Keep UI color usage consistent, accessible, and easy to maintain.
 ## Buttons
 
 - A filled button uses the theme's accent colour (`colorScheme.primary`) with `onPrimary` text, **in both themes** (§7.1). It must be the most noticeable control on the screen.
-- **Known bug, not fixed yet:** the dark theme sets every `FilledButton` to `_darkSurfaceContainerHigh` (`#232530`, `lib/theme/app_theme.dart`), so the main button on Learn looks like a disabled chip. Fix it in the theme, not per screen, and re-run `test/theme/contrast_audit_test.dart`.
+- The theme sets no colours on `filledButtonTheme`, because that theme also styles `FilledButton.tonal`. Until v1.8 the dark theme forced every filled button to grey `#232530`, so the main button on Learn looked disabled. `test/theme/reading_path_colors_test.dart` checks filled = `primary` and tonal ≠ `primary` in both themes.
 - Tonal buttons (`FilledButton.tonal`) are for a second choice of equal size, such as **Help me figure it out** on the zero state.
 
 ## Colour for sections and tracks
@@ -34,17 +34,20 @@ No section or track has its own colour yet. When one gets one:
 
 ### Reading path
 
-The reading card on Learn (§5.1A) is a separate path and should look like one, not like more of the same cyan app. *Proposed in v1.8, not built yet.*
+The reading card on Learn (§5.1A) is a separate path and should look like one, not like more of the same cyan app. Built in v1.8 as the `ReadingPathColors` theme extension (`lib/theme/reading_path_colors.dart`); `test/theme/reading_path_colors_test.dart` checks every pair below.
 
-| Role | Light theme | Contrast |
+| Role | Light theme | Dark theme |
 |---|---|---|
-| Card background ("paper") | `#F3E9D2` | — |
-| Text on the card | `#1F1A12` | 14.3:1 |
-| Start button | `#5B3A12` with white text | 10.2:1 |
+| Card background | `#F3E9D2` cream paper | `#2A2118` deep warm brown |
+| Card border | `#8A6A3A` (4.8:1 vs page) | `#C9A66B` (8.4:1 vs page) |
+| Text | `#1F1A12` (14.3:1) | `#F3E9D2` (13.1:1) |
+| Secondary text | `#4A3F2E` (8.5:1) | `#D9CBB0` (9.9:1) |
+| Start button | `#5B3A12`, white label (10.2:1) | `#F3E9D2`, `#1F1A12` label (14.3:1) |
 
 - It stays distinct in grayscale and for colour-blind learners, and it suggests reading.
-- **Dark theme: decide when building.** The same cream card is 15.4:1 against the dark background and may glare. Check it in the running app, including with a colour-vision simulator (open item 3 in [`../accessibility/contrast-audit.md`](../accessibility/contrast-audit.md)). A deep warm-brown card with a cream border and cream text is the fallback.
-- Put the new colours in `SemanticColors` or a theme extension, not as hard-coded `Color(...)` in the widget.
+- Dark mode doesn't reuse the cream card: at 15.4:1 against the dark page it would glare. The cream Start button carries the brightness instead.
+- Still to do: check both themes in the running app with a colour-vision simulator (open item 3 in [`../accessibility/contrast-audit.md`](../accessibility/contrast-audit.md)).
+- Read them with `ReadingPathColors.of(context)`, never as hard-coded `Color(...)` in a widget.
 
 ## Allowed Exceptions
 - One-off decorative illustrations or celebratory effects where semantic meaning is not implied.

@@ -11,7 +11,10 @@ import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_topic_view.dart';
 import 'package:learning_pwa/widgets/help/help_visual_directory.dart';
 
-Future<void> showHelpCenter(BuildContext context) {
+/// Opens Help. [initialTopicId] opens a topic straight away (for example
+/// the zero state's "How learning works here" link); Back returns to the
+/// Help home.
+Future<void> showHelpCenter(BuildContext context, {String? initialTopicId}) {
   final width = MediaQuery.sizeOf(context).width;
 
   if (width < DesignTokens.breakpointTablet) {
@@ -22,7 +25,7 @@ Future<void> showHelpCenter(BuildContext context) {
       showDragHandle: true,
       builder: (sheetContext) => SizedBox(
         height: MediaQuery.sizeOf(sheetContext).height * 0.9,
-        child: const HelpCenterSheet(),
+        child: HelpCenterSheet(initialTopicId: initialTopicId),
       ),
     );
   }
@@ -35,9 +38,9 @@ Future<void> showHelpCenter(BuildContext context) {
           maxWidth: 560,
           maxHeight: MediaQuery.sizeOf(dialogContext).height * 0.82,
         ),
-        child: const SizedBox(
+        child: SizedBox(
           width: 560,
-          child: HelpCenterSheet(),
+          child: HelpCenterSheet(initialTopicId: initialTopicId),
         ),
       ),
     ),
@@ -45,7 +48,9 @@ Future<void> showHelpCenter(BuildContext context) {
 }
 
 class HelpCenterSheet extends ConsumerStatefulWidget {
-  const HelpCenterSheet({super.key});
+  final String? initialTopicId;
+
+  const HelpCenterSheet({super.key, this.initialTopicId});
 
   @override
   ConsumerState<HelpCenterSheet> createState() => _HelpCenterSheetState();
@@ -63,6 +68,12 @@ class _HelpCenterSheetState extends ConsumerState<HelpCenterSheet> {
   @override
   void initState() {
     super.initState();
+    final initialId = widget.initialTopicId;
+    if (initialId != null) {
+      for (final topic in helpTopics) {
+        if (topic.id == initialId) _selectedTopic = topic;
+      }
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       try {

@@ -1,0 +1,413 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/providers/learning_target_provider.dart';
+import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/screens/library/catalog_source.dart';
+import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/widgets/literacy/pre_reader_track_picker_dialog.dart';
+
+/// "Help me figure it out" from the Learn zero state (docs/ui/learn.md §5.1A).
+///
+/// Optional and never blocking: every step can be left with Back, and the
+/// learner always picks the result. Nothing is written or started here.
+///
+/// Two branches:
+/// - "I don't know what I want yet": one question, then Library filtered to
+///   matching options (or the reading path).
+/// - "I know my goal, not what I'm missing": find the goal, then open it to
+///   take its short check (DiagnosticLaunchBanner) where it has one.
+class FigureItOutScreen extends ConsumerStatefulWidget {
+  const FigureItOutScreen({super.key});
+
+  @override
+  ConsumerState<FigureItOutScreen> createState() => _FigureItOutScreenState();
+}
+
+enum _Branch { unsure, knowGoal }
+
+class _FigureItOutScreenState extends ConsumerState<FigureItOutScreen> {
+  _Branch? _branch;
+  final _searchController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _back() {
+    if (_branch != null) {
+      setState(() {
+        _branch = null;
+        _query = '';
+        _searchController.clear();
+      });
+    } else if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/learn');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget body = switch (_branch) {
+      null => _StartChoices(
+          onUnsure: () => setState(() => _branch = _Branch.unsure),
+          onKnowGoal: () => setState(() => _branch = _Branch.knowGoal),
+        ),
+      _Branch.unsure => const _UnsureQuestion(),
+      _Branch.knowGoal => _GoalFinder(
+          controller: _searchController,
+          query: _query,
+          onQueryChanged: (value) => setState(() => _query = value.trim()),
+        ),
+    };
+
+    return PopScope(
+      canPop: _branch == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _back();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: BackButton(
+            key: const Key('figure-back-button'),
+            onPressed: _back,
+          ),
+          title: const Text('Help me figure it out'),
+        ),
+        body: SafeArea(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: ListView(
+                padding: const EdgeInsets.all(DesignTokens.space4),
+                children: [body],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StartChoices extends StatelessWidget {
+  final VoidCallback onUnsure;
+  final VoidCallback onKnowGoal;
+
+  const _StartChoices({required this.onUnsure, required this.onKnowGoal});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Where are you starting from?',
+          style: theme.textTheme.headlineSmall
+              ?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: DesignTokens.space2),
+        Text(
+          'Pick the one that fits. You can go back at any time, and nothing '
+          'starts until you choose something.',
+          style: theme.textTheme.bodyMedium
+              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
+        const SizedBox(height: DesignTokens.space5),
+        _ChoiceCard(
+          key: const Key('figure-unsure-choice'),
+          icon: Icons.explore_outlined,
+          title: "I don't know what I want yet",
+          subtitle: 'Answer one question and see options to choose from.',
+          onTap: onUnsure,
+        ),
+        const SizedBox(height: DesignTokens.space3),
+        _ChoiceCard(
+          key: const Key('figure-know-goal-choice'),
+          icon: Icons.track_changes_rounded,
+          title: "I know my goal, not what I'm missing",
+          subtitle: 'Find your goal and take its short check, if it has one.',
+          onTap: onKnowGoal,
+        ),
+        const SizedBox(height: DesignTokens.space5),
+        Center(
+          child: TextButton(
+            key: const Key('figure-browse-all-link'),
+            onPressed: () => context.go('/library'),
+            child: const Text('Skip this and browse everything →'),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The options map onto Library's existing category filters (`?type=`), so
+/// every suggestion is something the Library can actually list.
+class _UnsureQuestion extends ConsumerWidget {
+  const _UnsureQuestion();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+
+    void openReadingPath() {
+      if (ref.read(preReaderProvider).enabled) {
+        context.go('/literacy');
+      } else {
+        PreReaderTrackPickerDialog.show(context);
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'What would help you most?',
+          style: theme.textTheme.headlineSmall
+              ?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: DesignTokens.space2),
+        Text(
+          "You'll see matching options in Library. Nothing starts until you "
+          'pick one.',
+          style: theme.textTheme.bodyMedium
+              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
+        const SizedBox(height: DesignTokens.space4),
+        _ChoiceCard(
+          key: const Key('figure-option-exam'),
+          icon: Icons.edit_note_rounded,
+          title: 'Pass an exam',
+          subtitle: 'For example, exams that earn college credit.',
+          onTap: () => context.go('/library?type=exam'),
+        ),
+        const SizedBox(height: DesignTokens.space2),
+        _ChoiceCard(
+          key: const Key('figure-option-certification'),
+          icon: Icons.workspace_premium_outlined,
+          title: 'Earn a certification for work',
+          subtitle: 'Credentials you can show an employer.',
+          onTap: () => context.go('/library?type=certification'),
+        ),
+        const SizedBox(height: DesignTokens.space2),
+        _ChoiceCard(
+          key: const Key('figure-option-career'),
+          icon: Icons.work_outline_rounded,
+          title: 'Prepare for a job or career',
+          subtitle: 'What a role needs you to know.',
+          onTap: () => context.go('/library?type=career'),
+        ),
+        const SizedBox(height: DesignTokens.space2),
+        _ChoiceCard(
+          key: const Key('figure-option-course'),
+          icon: Icons.menu_book_outlined,
+          title: 'Take a course',
+          subtitle: 'Structured courses, from the basics up.',
+          onTap: () => context.go('/library?type=course'),
+        ),
+        const SizedBox(height: DesignTokens.space2),
+        _ChoiceCard(
+          key: const Key('figure-option-reading'),
+          icon: Icons.menu_book_rounded,
+          title: 'Learn to read and write',
+          subtitle: 'No reading needed. Listen, tap, look.',
+          onTap: openReadingPath,
+        ),
+        const SizedBox(height: DesignTokens.space2),
+        _ChoiceCard(
+          key: const Key('figure-option-browse'),
+          icon: Icons.search_rounded,
+          title: 'Something else',
+          subtitle: 'Browse or search everything.',
+          onTap: () => context.go('/library'),
+        ),
+      ],
+    );
+  }
+}
+
+class _GoalFinder extends ConsumerWidget {
+  final TextEditingController controller;
+  final String query;
+  final ValueChanged<String> onQueryChanged;
+
+  const _GoalFinder({
+    required this.controller,
+    required this.query,
+    required this.onQueryChanged,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final searching = query.length >= 2;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Which goal?',
+          style: theme.textTheme.headlineSmall
+              ?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: DesignTokens.space2),
+        Text(
+          "Open your goal. If it has a short check, you'll find "
+          "'Take Diagnostic' on its page, and the results show which topics "
+          'need work. Not every goal has a check yet.',
+          style: theme.textTheme.bodyMedium
+              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
+        const SizedBox(height: DesignTokens.space4),
+        TextField(
+          key: const Key('figure-goal-search'),
+          controller: controller,
+          autofocus: true,
+          textInputAction: TextInputAction.search,
+          onChanged: onQueryChanged,
+          decoration: const InputDecoration(
+            labelText: 'Search for your exam, certification or course',
+            prefixIcon: Icon(Icons.search_rounded),
+          ),
+        ),
+        const SizedBox(height: DesignTokens.space3),
+        if (searching) _GoalResults(query: query),
+      ],
+    );
+  }
+}
+
+class _GoalResults extends ConsumerWidget {
+  final String query;
+
+  const _GoalResults({required this.query});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final targetsAsync = ref.watch(
+      targetsListProvider((type: null, types: null, search: query)),
+    );
+    final withContent = ref.watch(targetIdsWithContentProvider).valueOrNull;
+
+    return targetsAsync.when(
+      loading: () => const Padding(
+        padding: EdgeInsets.all(DesignTokens.space4),
+        child: Center(child: CircularProgressIndicator()),
+      ),
+      error: (_, __) => Text(
+        "Couldn't search right now. Try again, or browse Library.",
+        style: theme.textTheme.bodyMedium,
+      ),
+      data: (targets) {
+        // Same trusted default as Library, and only goals with something to
+        // study when that could be checked.
+        final shown = targets
+            .where((t) => CatalogSource.trusted.shows(t, userId: null))
+            .where((t) => withContent == null || withContent.contains(t.id))
+            .take(8)
+            .toList();
+        if (shown.isEmpty) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'No goals match "$query". Try other words, or browse Library.',
+                style: theme.textTheme.bodyMedium,
+              ),
+              TextButton(
+                key: const Key('figure-goal-browse-link'),
+                onPressed: () => context.go(
+                  '/library?search=${Uri.encodeQueryComponent(query)}',
+                ),
+                child: const Text('Search Library →'),
+              ),
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final target in shown)
+              Card(
+                key: Key('figure-goal-result-${target.id}'),
+                child: ListTile(
+                  title: Text(target.title),
+                  subtitle: Text(target.targetType.displayName),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/target/${target.id}'),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ChoiceCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  const _ChoiceCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(DesignTokens.space4),
+          child: Row(
+            children: [
+              Icon(icon, size: 28, color: theme.colorScheme.primary),
+              const SizedBox(width: DesignTokens.space3),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -79,6 +79,7 @@ import 'package:learning_pwa/screens/overview/overview_tour_screen.dart';
 import 'package:learning_pwa/models/learning_strategy.dart';
 import 'package:learning_pwa/screens/concepts/concept_detail_screen.dart';
 import 'package:learning_pwa/screens/learn/start_learning_screen.dart';
+import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
 import 'package:learning_pwa/screens/review_screen.dart';
 import 'package:learning_pwa/screens/taxonomy/taxonomy_explorer_screen.dart'
     deferred as taxonomy_explorer;
@@ -265,6 +266,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'concept-detail',
         builder: (context, state) =>
             ConceptDetailScreen(conceptId: state.pathParameters['conceptId']!),
+      ),
+      // Optional guided start from the Learn zero state (docs/ui/learn.md
+      // §5.1A). Reads the catalog only; it never writes or starts anything.
+      GoRoute(
+        path: '/figure-it-out',
+        name: 'figure-it-out',
+        builder: (context, state) => const FigureItOutScreen(),
       ),
       GoRoute(
         path: '/start-learning',

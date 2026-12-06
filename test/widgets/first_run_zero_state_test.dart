@@ -46,8 +46,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('What do you want to learn?'), findsOneWidget);
-    expect(find.text('Find something to learn'), findsOneWidget);
+    expect(find.text('I know what I want'), findsOneWidget);
+    expect(find.text('Help me figure it out'), findsOneWidget);
     expect(find.text('Create your own →'), findsOneWidget);
+    expect(find.text('How learning works here →'), findsOneWidget);
+    expect(find.text('Learn to read and write'), findsOneWidget);
     expect(find.text('Set Your Daily Goal'), findsNothing);
 
     final prefs = await SharedPreferences.getInstance();

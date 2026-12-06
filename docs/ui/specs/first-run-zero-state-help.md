@@ -2,7 +2,7 @@
 
 *Moved on 2026-12-06 from `docs/design/FIRST_RUN_ZERO_STATE_HELP_SPEC.md`; older documents may still cite that path.*
 
-**Status:** Built for the v1.7 zero state and Help. The v1.8 zero-state changes are planned; see [`../learn.md`](../learn.md) §5.1A.  
+**Status:** Built. The v1.8 zero state (2026-12-06) is described in [`../learn.md`](../learn.md) §5.1A.  
 **Applies to:** Learn, Library, Progress, router, Settings/help discovery  
 **Decision:** The Learn zero state *is* onboarding. There is no separate first-run wizard.
 
@@ -67,7 +67,7 @@ LearnZeroState
   ↓
 I know what I want ──────────────→ Library
             OR
-Help me figure it out ───────────→ guided start (optional; planned, v1.8)
+Help me figure it out ───────────→ /figure-it-out (optional, v1.8)
             OR
 Create your own ─────────────────→ CreateTargetDialog
             OR
@@ -104,14 +104,14 @@ See the layout in [`../learn.md`](../learn.md) §5.1A (v1.8). Summary: a title a
 `I know what I want` → `/library`
 
 **Second choice:**  
-`Help me figure it out` → guided start (planned). Until it is built, the zero state keeps the v1.7 primary `Find something to learn` → `/library` and shows no second choice.
+`Help me figure it out` → `/figure-it-out` (optional guided start; hidden when the catalog is empty)
 
 **Links:**  
 `Create your own →` → `CreateTargetDialog.show(context)`  
 `How learning works here →` → Help, opened at the "How learning works here" topic
 
 **Reading card:**  
-Title `Learn to read and write`; line `No reading needed. Listen, tap, look.`; filled `Start with pictures`; secondary `Listen`.
+Title `Learn to read and write`; line `No reading needed. Listen, tap, look.`; filled `Start with pictures`; secondary `Hear how to start`.
 
 The CTA language describes the learner's task instead of exposing the app's information architecture.
 
