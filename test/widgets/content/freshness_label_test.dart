@@ -16,6 +16,20 @@ class _FakeService extends ContentFreshnessService {
     calls++;
     return {for (final k in keys) if (rows[k] != null) k: rows[k]!};
   }
+
+  final reports = <String>[];
+  FreshnessReportOutcome outcome = FreshnessReportOutcome.sent;
+
+  @override
+  Future<FreshnessReportOutcome> report(
+    FreshnessReportTarget target,
+    FreshnessReportReason reason, {
+    String? note,
+    String? link,
+  }) async {
+    reports.add('${target.kind}/${target.key}:${reason.wireName}:$note:$link');
+    return outcome;
+  }
 }
 
 FreshnessCheck _check({
@@ -211,6 +225,99 @@ void main() {
       find.text('Checked 6 Dec 2026 by an AI assistant against Rule 61G5-32.001, F.A.C. (Continuing Education).'),
       findsOneWidget,
     );
+  });
+
+  group('This looks out of date (FR-5)', () {
+    Future<_FakeService> openDetails(
+      WidgetTester tester, {
+      bool reportsOn = true,
+      bool canAddNote = false,
+      Widget label = const SeedFaqFreshnessLabel(seedKey: 'seed-faq-013'),
+      Map<String, ContentFreshness> rows = const {},
+    }) async {
+      tester.view.physicalSize = const Size(1000, 2200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      final service = _FakeService(rows);
+      await tester.pumpWidget(_host(label, overrides: [
+        contentFreshnessLabelsEnabledProvider.overrideWithValue(true),
+        contentFreshnessReportsEnabledProvider.overrideWithValue(reportsOn),
+        freshnessReportCanAddNoteProvider.overrideWithValue(canAddNote),
+        freshnessTodayProvider.overrideWithValue(DateTime(2026, 12, 8)),
+        contentFreshnessServiceProvider.overrideWithValue(service),
+      ]));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('freshness-label')));
+      await tester.pumpAndSettle();
+      return service;
+    }
+
+    testWidgets('with its switch off there is no report button', (tester) async {
+      await openDetails(tester, reportsOn: false);
+      expect(find.byKey(const Key('freshness-details')), findsOneWidget);
+      expect(find.byKey(const Key('freshness-report')), findsNothing);
+    });
+
+    testWidgets('a guest sends a reason only, and the details close with a thank-you', (tester) async {
+      final service = await openDetails(tester);
+      await tester.tap(find.byKey(const Key('freshness-report')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('freshness-report-note')), findsNothing);
+      expect(find.byKey(const Key('freshness-report-guest-note')), findsOneWidget);
+      final send = find.byKey(const Key('freshness-report-send'));
+      expect(tester.widget<FilledButton>(send).onPressed, isNull, reason: 'a reason is needed');
+      await tester.tap(find.byKey(const Key('freshness-report-reason-source_differs')));
+      await tester.pumpAndSettle();
+      await tester.tap(send);
+      await tester.pumpAndSettle();
+      expect(service.reports, ['seed_faq/seed-faq-013:source_differs:null:null']);
+      expect(find.byKey(const Key('freshness-details')), findsNothing);
+      expect(find.text('Thanks. It is on the list to be checked.'), findsOneWidget);
+    });
+
+    testWidgets('a signed-in learner can add a note and an https link', (tester) async {
+      final service = await openDetails(
+        tester,
+        canAddNote: true,
+        label: const ContentFreshnessLabel(kind: FreshnessItemKind.officialLink, itemKey: 'fl/board'),
+        rows: {'fl/board': ContentFreshness(status: FreshnessStatus.current, lastCheck: _check())},
+      );
+      await tester.tap(find.byKey(const Key('freshness-report')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('freshness-report-reason-link_broken')));
+      await tester.enterText(find.byKey(const Key('freshness-report-note')), '  The page moved.  ');
+      await tester.enterText(find.byKey(const Key('freshness-report-link')), 'http://example.org/new');
+      await tester.pumpAndSettle();
+      expect(find.text('Use a link that starts with https://'), findsOneWidget);
+      expect(tester.widget<FilledButton>(find.byKey(const Key('freshness-report-send'))).onPressed, isNull);
+      await tester.enterText(find.byKey(const Key('freshness-report-link')), 'https://example.org/new');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('freshness-report-send')));
+      await tester.pumpAndSettle();
+      expect(service.reports, ['official_link/fl/board:link_broken:The page moved.:https://example.org/new']);
+    });
+
+    testWidgets('too many reports in a day get a plain answer', (tester) async {
+      final service = await openDetails(tester);
+      service.outcome = FreshnessReportOutcome.rateLimited;
+      await tester.tap(find.byKey(const Key('freshness-report')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('freshness-report-reason-other')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('freshness-report-send')));
+      await tester.pumpAndSettle();
+      expect(find.text('You have sent a lot of reports today. Please try again tomorrow.'), findsOneWidget);
+    });
+
+    testWidgets('cancelling sends nothing', (tester) async {
+      final service = await openDetails(tester);
+      await tester.tap(find.byKey(const Key('freshness-report')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Not now'));
+      await tester.pumpAndSettle();
+      expect(service.reports, isEmpty);
+      expect(find.byKey(const Key('freshness-details')), findsOneWidget);
+    });
   });
 
   testWidgets('without a ProviderScope the label shows nothing instead of failing', (tester) async {
