@@ -98,7 +98,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 
 
 class LatchedSwitchTest(unittest.TestCase):
-    CREATED = "20261213130000_child_profiles.sql"
+    CREATED = "20261213150000_child_profiles.sql"
 
     def test_repository_migrations_respect_the_latch(self):
         migrations = Path(__file__).resolve().parents[2] / "supabase" / "migrations"

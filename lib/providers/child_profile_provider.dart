@@ -36,9 +36,15 @@ final familyDeviceProvider = Provider<FamilyDevice>((ref) {
   return device;
 });
 
+/// Bumped when this device starts or opens a child's profile. The guest
+/// sign-in begins before the profile is claimed, so the status must be asked
+/// again once the claim is done.
+final childStatusRevisionProvider = StateProvider<int>((ref) => 0);
+
 /// Whether this session is a child's profile. Only guest sign-ins can be;
 /// registered accounts are never asked about it.
 final myChildStatusProvider = FutureProvider<MyChildStatus>((ref) async {
+  ref.watch(childStatusRevisionProvider);
   final auth = ref.watch(authProvider);
   if (auth is! AuthSuccess || !auth.user.isAnonymous) {
     return MyChildStatus.notChild;
@@ -75,5 +81,6 @@ final childProfilesOverviewProvider =
 /// Children whose sign-in this device keeps.
 final storedChildrenProvider = FutureProvider<List<StoredChild>>((ref) async {
   ref.watch(authProvider);
+  ref.watch(childStatusRevisionProvider);
   return ref.read(familyDeviceProvider).storedChildren();
 });

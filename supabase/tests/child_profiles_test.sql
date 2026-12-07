@@ -1,4 +1,4 @@
--- Children's profiles, Manager mode Phase 5 (20261213130000): every way round
+-- Children's profiles, Manager mode Phase 5 (20261213150000): every way round
 -- the server checks. The legal-review latch, the switch, who may create and
 -- claim a profile, parent-only reads, the child's locked guest status, what a
 -- child cannot write, the AI provider, Manager mode and analytics, deletion,

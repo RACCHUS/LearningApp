@@ -30,7 +30,7 @@ SAFE_ON = {"tel.fast", "tel.overview"}
 LATCHED = {
     "people.child_profiles": {
         "evidence_table": "child_profile_legal_reviews",
-        "created_in": "20261213130000_child_profiles.sql",
+        "created_in": "20261213150000_child_profiles.sql",
     },
 }
 # Tolerates `dart format` wrapping a long declaration after `=`.

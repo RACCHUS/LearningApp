@@ -155,8 +155,10 @@ Future<void> startChildOnThisDevice(
   final messenger = ScaffoldMessenger.of(context);
   final router = ref.read(routerProvider);
   final device = ref.read(familyDeviceProvider);
+  final revision = ref.read(childStatusRevisionProvider.notifier);
   try {
     await device.startProfile(code: code, name: name);
+    revision.state++;
     router.go('/learn');
   } catch (e) {
     router.go('/login');
@@ -192,7 +194,7 @@ class _ChildRow extends ConsumerWidget {
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.child_care_outlined),
       title: Text(p.displayName),
-      subtitle: Text('${p.ageYears} · $where${p.started ? ' · $studied' : ''}'),
+      subtitle: Text('Age ${p.ageYears} · $where${p.started ? ' · $studied' : ''}'),
       trailing: PopupMenuButton<String>(
         key: ValueKey('child-profile-menu-${p.id}'),
         tooltip: 'Options for ${p.displayName}',
@@ -220,7 +222,9 @@ class _ChildRow extends ConsumerWidget {
           await context.push('/progress/people/child/${p.id}');
         case 'open':
           final router = ref.read(routerProvider);
+          final revision = ref.read(childStatusRevisionProvider.notifier);
           await ref.read(familyDeviceProvider).openProfile(p.childId!);
+          revision.state++;
           router.go('/learn');
         case 'setup':
           final code = await ref.read(childProfileServiceProvider).renewCode(p.id);
@@ -339,6 +343,7 @@ class _AddChildDialogState extends ConsumerState<AddChildDialog> {
               decoration: const InputDecoration(labelText: 'First name or nickname'),
             ),
             Text('Month and year of birth', style: theme.textTheme.bodySmall),
+            const SizedBox(height: DesignTokens.space2),
             Wrap(
               spacing: DesignTokens.space3,
               children: [
