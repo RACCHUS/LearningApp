@@ -13,13 +13,28 @@ import 'package:learning_pwa/widgets/people/people_forms.dart';
 /// `/progress/people/org/:id` (`people.organisations`): an organisation's
 /// staff and teams. Never anyone's progress: helpers see that in People, for
 /// the teams they help in. Every action is checked again on the server.
-class OrganisationScreen extends ConsumerWidget {
+class OrganisationScreen extends ConsumerStatefulWidget {
   const OrganisationScreen({super.key, required this.organisationId});
 
   final String organisationId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<OrganisationScreen> createState() => _OrganisationScreenState();
+}
+
+class _OrganisationScreenState extends ConsumerState<OrganisationScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Staff join and teams change elsewhere: always show the current list.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(myOrganisationsProvider);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final organisationId = widget.organisationId;
     final enabled = ref.watch(peopleOrganisationsEnabledProvider);
     final orgs = ref.watch(myOrganisationsProvider);
     Organisation? org;
@@ -29,7 +44,14 @@ class OrganisationScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(org?.name ?? 'Organisation'),
-        actions: const [HelpAction()],
+        actions: [
+          IconButton(
+            tooltip: 'Refresh',
+            icon: const Icon(Icons.refresh),
+            onPressed: () => ref.invalidate(myOrganisationsProvider),
+          ),
+          const HelpAction(),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(DesignTokens.space4),
@@ -187,25 +209,29 @@ class _OrgBody extends ConsumerWidget {
                           },
                           child: const Text('Courses'),
                         ),
-                      if (org.iOwn)
-                        PopupMenuButton<OrgStaff>(
-                          tooltip: 'Add a helper',
-                          onSelected: (s) => _run(
-                            context,
-                            ref,
-                            () => service.addStaffToTeam(t.id, s.userId),
-                          ),
-                          itemBuilder: (_) => [
+                      if (org.iOwn &&
+                          org.staff.any(
+                            (s) => !t.helpers.any((h) => h.userId == s.userId),
+                          ))
+                        MenuAnchor(
+                          menuChildren: [
                             for (final s in org.staff)
                               if (!t.helpers.any((h) => h.userId == s.userId))
-                                PopupMenuItem(
-                                  value: s,
+                                MenuItemButton(
+                                  onPressed: () => _run(
+                                    context,
+                                    ref,
+                                    () =>
+                                        service.addStaffToTeam(t.id, s.userId),
+                                  ),
                                   child: Text(s.displayName),
                                 ),
                           ],
-                          child: const Padding(
-                            padding: EdgeInsets.all(DesignTokens.space2),
-                            child: Text('Add a helper'),
+                          builder: (context, menu, _) => TextButton(
+                            key: ValueKey('people-org-add-helper-${t.id}'),
+                            onPressed: () =>
+                                menu.isOpen ? menu.close() : menu.open(),
+                            child: const Text('Add a helper'),
                           ),
                         ),
                       if (org.iOwn)

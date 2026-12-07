@@ -667,6 +667,37 @@ void main() {
       expect(server.paramsOf('get_manager_learner_summary'), isEmpty);
     });
 
+    testWidgets('an owner adds a staff member to a team as a helper', (
+      tester,
+    ) async {
+      await _tall(tester);
+      final server = FakePeopleServer({
+        ..._answers(),
+        'add_organisation_member_to_group': (_) => null,
+      });
+      await tester.pumpWidget(
+        peopleApp(
+          peopleOverrides(server, organisations: true),
+          const OrganisationScreen(organisationId: _org),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('people-org-add-helper-$_team')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(MenuItemButton, 'Mum'));
+      await tester.pumpAndSettle();
+      expect(server.paramsOf('add_organisation_member_to_group'), [
+        {'p_group': _team, 'p_member': _mum},
+      ]);
+      // Opening the screen asks for the current list again.
+      expect(
+        server.paramsOf('get_my_organisations').length,
+        greaterThanOrEqualTo(2),
+      );
+    });
+
     testWidgets('deleting it needs the name typed', (tester) async {
       await _tall(tester);
       final server = FakePeopleServer({
