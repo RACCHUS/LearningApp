@@ -123,7 +123,7 @@ Each: full local CI (every `jobs.verify` step, `flutter test`, pgTAP on a throwa
 | **MM-R0** | This plan |
 | **MM-R1** | Everything else in one batch: the migration (§2–§6) with its pgTAP file; switch key in Dart and the registry seed; service, models, provider; the learner, manager, People and moderation queue screens with widget tests; `CODEBASE_MAP.md` People section, `docs/ui/progress.md`, ANA-007 erasure doc, the doc's Part 3 status; the new wording listed for the owner |
 
-**Migration version:** the AGENTS.md rule at build time (after `20261213110000` on today's `main` that is `20261213120000`). Phases 5, 6 and 8 run in parallel and may take the same version; whichever merges second renames its own unmerged file.
+**Migration version:** the AGENTS.md rule at build time (`20261213130000`: `20261213120000` went to freshness FR-5, #564, while this was built). Phases 5, 6 and 8 run in parallel and may take the same version; whichever merges second renames its own unmerged file.
 
 **Overlap with Phase 8:** study partners also need report and block (doc §2.5). Phase 8 should reuse `private.people_blocks` and the queue; if it also extends `moderation_reports_target_type_check`, the second to merge must carry the other's values in its list (the constraint is replaced whole). Recorded in the shared notes for the parallel sessions.
 

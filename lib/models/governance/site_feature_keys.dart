@@ -63,6 +63,7 @@ abstract final class SiteFeatureKeys {
   static const String contentResourceNominations =
       'content.resource_nominations';
   static const String contentFreshnessLabels = 'content.freshness_labels';
+  static const String contentFreshnessReports = 'content.freshness_reports';
   static const String accountSelfServiceDeletion =
       'account.self_service_deletion';
   static const String peopleManagerMode = 'people.manager_mode';
@@ -118,6 +119,7 @@ abstract final class SiteFeatureKeys {
     contentResourceRecommendations,
     contentResourceNominations,
     contentFreshnessLabels,
+    contentFreshnessReports,
     accountSelfServiceDeletion,
     learningLessonComparisons,
     peopleManagerMode,

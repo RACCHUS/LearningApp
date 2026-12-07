@@ -1,4 +1,4 @@
--- Manager mode, Phase 4 (20261213120000): replies, report and block, every way
+-- Manager mode, Phase 4 (20261213130000): replies, report and block, every way
 -- round the server checks. The switches, signed-out callers and guests, who may
 -- reply and who reads a reply, the parent rule for teenagers, report into the
 -- moderation queue and what the moderator sees, block both ways (and that it

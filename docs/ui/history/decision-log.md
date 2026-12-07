@@ -205,4 +205,19 @@ Content freshness labels, FR-3 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.
 | # | Finding | Resolution |
 |---|---|---|
 | **K1** | **The owner decided (2026-12-06) that facts carry dates learners can see, that overdue facts stay visible with a note, and that the label always says who checked it (AI, person, automatic).** The first real check of the regulated FAQ answers (#557) found 22 of 24 wrong, which shows why learners need to see when and how a fact was checked. | New rule file [`../visual/freshness-labels.md`](../visual/freshness-labels.md): one shared quiet line, only on fact-bearing items, `info`/`warning` with icons (never red) for overdue and could-not-confirm, honest checker wording, calendar dates shown as stored, a details sheet that ends with "a check is not a guarantee". |
+
+### 1.14 Changes in v1.11 (2026-12-07)
+
+"This looks out of date" reports, FR-5 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md`](../../product/CONTENT_FRESHNESS_FOR_LEARNERS.md), built behind `content.freshness_reports` (default off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **K2** | **Guests may report an out-of-date fact (owner decision 3, 2026-12-06, delegated): reasons only, no free text, a daily limit.** Learners are often the first to see that an exam page or a menu changed. | [`../visual/freshness-labels.md`](../visual/freshness-labels.md) gains the report button at the end of the details sheet and its dialog: four reasons; a note and an https link for signed-in learners only; the sheet closes and a snackbar thanks them. |
+
+### 1.15 Changes in v1.12 (2026-12-07)
+
+Replies to notes with report and block, Manager mode Phase 4 ([`LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md)), built behind `people.note_replies` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
 | **J2** | **Short replies to notes, with report and block (Manager mode Phase 4, owner decision 6, 2026-12-06: "short learner replies later, once moderation is ready").** The app's moderation queue already runs, so replies reuse it. | §5.5 People: a learner can answer a note (up to three short replies, never chat); anyone can report or block from a note, suggestion or reply they received; "New reply" shows only on that person's line inside People, never as a badge. Hidden while `people.note_replies` is off. |

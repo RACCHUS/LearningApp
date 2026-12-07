@@ -165,11 +165,18 @@ class _CurriculumFreshnessScreenState extends State<CurriculumFreshnessScreen> {
         ? ' · ${item['report_count']} reports'
         : '';
     final result = item['last_result'] == 'could_not_confirm' ? ' · Last check: could not confirm' : '';
+    final latest = [
+      for (final r in (item['reports'] as List? ?? const []))
+        if (r is Map) _reportLine(Map<String, dynamic>.from(r)),
+    ];
     return Card(
       key: Key('freshness_item_$id'),
       child: ListTile(
         title: Text('$reason: $label'),
-        subtitle: Text('${item['detail'] ?? ''}$reports$result'),
+        subtitle: Text([
+          '${item['detail'] ?? ''}$reports$result',
+          ...latest,
+        ].join('\n')),
         trailing: Wrap(
           spacing: 4,
           children: [
@@ -212,6 +219,23 @@ class _CurriculumFreshnessScreenState extends State<CurriculumFreshnessScreen> {
                 '${v['source_pin'] != null ? ' · source ${v['source_pin']}' : ''}',
       ),
     );
+  }
+
+  /// One learner report: who sent it (kind only, never who), why, and a
+  /// signed-in learner's note and link.
+  static String _reportLine(Map<String, dynamic> r) {
+    const who = {'visitor': 'Visitor', 'guest': 'Guest', 'signed_in': 'Signed-in learner'};
+    const why = {
+      'source_differs': 'official source differs',
+      'link_broken': 'link does not work',
+      'screen_changed': 'screen or menu changed',
+      'other': 'something else',
+    };
+    final day = '${r['created_at'] ?? ''}';
+    return '• ${day.length >= 10 ? day.substring(0, 10) : day} ${who[r['reporter_kind']] ?? 'Someone'}: '
+        '${why[r['reason']] ?? r['reason']}'
+        '${r['note'] != null ? ' "${r['note']}"' : ''}'
+        '${r['link'] != null ? ' <${r['link']}>' : ''}';
   }
 
   Widget _checkedTile(Map<String, dynamic> c) {
