@@ -230,3 +230,11 @@ Help when stuck, Phase 6 of [`docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md
 | # | Finding | Resolution |
 |---|---|---|
 | **K3** | **A struggling learner had no help on a question short of the answer, and a learner back from a break faced the whole pile of reviews and "Review backlog needs attention."** Step-by-step help is among the best-supported ways to learn (VanLehn 2011); missing days does not harm a habit (Lally et al. 2010), but a large backlog is a common reason to quit spaced review (practitioner experience, weak). | §5.6 gains a clarification: **Show a hint** under lesson practice questions, from reviewed Bridge blocks, never the answer, never on checks, diagnostics or practice exams; an answer after a hint is never a first try. §5.2 gains §5.2.2: after a week away and with more than 10 due, review offers at most 10 at a time for a week, with a plain welcome back; precedence is unchanged. Two checklist lines. |
+
+### 1.17 Changes in v1.14 (2026-12-07)
+
+Reporting back to whoever reported, FR-6 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md`](../../product/CONTENT_FRESHNESS_FOR_LEARNERS.md), behind `content.freshness_reports` (on since 2026-12-07).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **K4** | **People who said a fact looked out of date never heard what happened** (plan Part 4 step 6). Without an answer, reporting feels like shouting into a void, and nobody reports twice. | [`../visual/freshness-labels.md`](../visual/freshness-labels.md) gains "Hearing back": six plain answers with when and who; one snackbar on the next app open on the reporting device, Settings → Things you reported, and a line in the item's details sheet; no badge, nothing on Learn. Visitors with no account hear back through report ids kept in their browser. [`../settings.md`](../settings.md) lists the new entry. |

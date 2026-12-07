@@ -7,6 +7,8 @@ import 'package:learning_pwa/models/settings_model.dart';
 import 'package:learning_pwa/providers/daily_plan_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:learning_pwa/providers/content_freshness_provider.dart';
+import 'package:learning_pwa/widgets/content/freshness_report_back.dart';
 import 'package:learning_pwa/providers/theme_provider.dart';
 import 'package:learning_pwa/screens/settings/audio_settings_screen.dart';
 import 'package:learning_pwa/widgets/error_retry_view.dart';
@@ -295,6 +297,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               trailing: const Icon(Icons.arrow_forward_ios),
               onTap: () => context.push('/settings/motivation'),
             ),
+
+            // FR-6: what happened to facts this learner said looked out of date.
+            if (ref.watch(contentFreshnessReportsEnabledProvider))
+              ListTile(
+                key: const Key('settings-content-reports'),
+                leading: const Icon(Icons.flag_outlined),
+                title: const Text('Things you reported'),
+                subtitle: const Text('What happened to facts you said looked out of date'),
+                trailing: const Icon(Icons.arrow_forward_ios),
+                onTap: () => context.push(freshnessReportsRoute),
+              ),
 
             ListTile(
               leading: const Icon(Icons.shield_outlined, color: Colors.blue),
