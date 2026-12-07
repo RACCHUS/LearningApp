@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 156 test files, 3943 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 156 test files, 3945 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -23,7 +23,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Assessment, grading & simulation | 21 | 551 | 5 | 13 | 212 | 71 | 5 |
 | Excel / software-learning uploads & storage | 5 | 0 + 5 no_plan | 1 | 4 | 46 | 32 | 3 |
 | Community, educators & moderation | 6 | 299 | 3 | 4 | 100 | 4 | 0 |
-| Content, lessons & import | 18 | 379 | 10 | 11 | 110 | 24 | 2 |
+| Content, lessons & import | 18 | 381 | 10 | 11 | 110 | 24 | 2 |
 | Catalog, taxonomy & versioning | 16 | 331 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 2 | 180 | 2 | 0 | 82 | 10 | 2 |
@@ -102,7 +102,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `lesson_contribution_reports_test.sql` | Community, educators & moderation | 9 | authenticated | 1 | 4 | 1 | 0 |
 | `moderation_security_test.sql` | Community, educators & moderation | 37 | authenticated | 8 | 15 | 0 | 0 |
 | `content_checks_test.sql` | Content, lessons & import | 34 | anon | 0 | 14 | 5 | 0 |
-| `content_freshness_reports_test.sql` | Content, lessons & import | 32 | anon, authenticated | 2 | 13 | 2 | 0 |
+| `content_freshness_reports_test.sql` | Content, lessons & import | 34 | anon, authenticated | 2 | 13 | 2 | 0 |
 | `content_hardening_test.sql` | Content, lessons & import | 27 | anon, authenticated | 6 | 10 | 0 | 0 |
 | `content_one_person_team_test.sql` | Content, lessons & import | 10 | authenticated | 2 | 2 | 0 | 0 |
 | `content_primitives_v2.sql` | Content, lessons & import | 16 | anon, service_role | 0 | 0 | 0 | 0 |

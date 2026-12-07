@@ -2,7 +2,18 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(32);
+select plan(34);
+
+-- Both switches were turned on by 20261213180000.
+select ok((select bool_and(enabled and release_ready) and count(*) = 2 from private.site_feature_controls
+            where feature_key in ('content.freshness_labels', 'content.freshness_reports')),
+  'both freshness switches are on');
+select is((select count(*) from private.site_feature_change_audit as a
+             join private.site_feature_controls as c using (feature_key)
+            where a.feature_key in ('content.freshness_labels', 'content.freshness_reports')
+              and a.new_revision = c.revision
+              and a.reason like '%migration 20261213180000%'), 2::bigint,
+  'turning them on was recorded once each');
 
 insert into auth.users (id, email, is_anonymous) values
   ('ce000000-0000-4000-8000-000000000001', 'fr5-owner@example.invalid', false),
@@ -42,7 +53,8 @@ create function pg_temp.item(p_key text) returns private.curriculum_refresh_item
    where item_key = p_key and reason = 'learner_report' and status = 'open'
 $$;
 
--- Off by default.
+-- Switch off.
+update private.site_feature_controls set enabled = false where feature_key = 'content.freshness_reports';
 select pg_temp.as_visitor();
 set local role anon;
 select throws_ok($$ select public.report_content_out_of_date('seed_faq', 'seed-faq-013', 'source_differs') $$,

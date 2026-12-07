@@ -81,7 +81,8 @@ select is((select status from private.curriculum_refresh_items
 select throws_ok($$ update private.content_checks set result = 'changed' $$, '42501', null, 'checks cannot be edited');
 select throws_ok($$ delete from private.content_checks $$, '42501', null, 'checks cannot be deleted');
 
--- Reading: off by default.
+-- Reading: switch off.
+update private.site_feature_controls set enabled = false where feature_key = 'content.freshness_labels';
 select is(public.get_content_freshness('target_version', array['cc000000-0000-4000-8000-000000000011']),
   '[]'::jsonb, 'with the switch off the read returns nothing');
 
