@@ -7,7 +7,18 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(89);
+SELECT plan(91);
+
+-- Both switches were turned on by 20261213100000 -------------------------------
+SELECT ok((SELECT bool_and(enabled AND release_ready) AND count(*) = 2 FROM private.site_feature_controls
+            WHERE feature_key IN ('people.manager_mode', 'people.assignments_in_learn')),
+  'Both switches are on');
+SELECT is((SELECT count(*) FROM private.site_feature_change_audit AS a
+             JOIN private.site_feature_controls AS c USING (feature_key)
+            WHERE a.feature_key IN ('people.manager_mode', 'people.assignments_in_learn')
+              AND a.new_revision = c.revision
+              AND a.reason LIKE '%migration 20261213100000%'), 2::bigint,
+  'Turning them on was recorded once each');
 
 -- 1 Ann (adult, Tia's parent) · 2 Ben (adult friend) · 3 Tia (15) · 4 guest
 -- 5 Nia (adult outsider) · 6 Cal (adult, removed later) · 7 Kit (10)
@@ -55,6 +66,7 @@ CREATE FUNCTION pg_temp.id(k text) RETURNS text LANGUAGE sql AS $$ SELECT v FROM
 GRANT EXECUTE ON FUNCTION pg_temp.id(text) TO authenticated, anon;
 
 -- Switch off -----------------------------------------------------------------
+UPDATE private.site_feature_controls SET enabled = false WHERE feature_key = 'people.manager_mode';
 SET LOCAL ROLE authenticated;
 SELECT pg_temp.act_as(1);
 SELECT throws_ok($$ SELECT public.state_my_birth_month(1980, 5) $$, '42501', 'feature_disabled',

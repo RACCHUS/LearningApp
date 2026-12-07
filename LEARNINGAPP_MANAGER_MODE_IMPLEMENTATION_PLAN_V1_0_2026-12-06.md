@@ -2,7 +2,7 @@
 
 ## Implementation Plan — v1.0 (2026-12-06)
 
-**Status:** accepted under the owner's standing delegation ("all your calls"). Phase 1 closes with this plan; Phase 2 is being built. Every switch stays **OFF** in production until the owner says yes in chat.
+**Status:** accepted under the owner's standing delegation ("all your calls"). Phase 1 closes with this plan. Phase 2 is built: server #555, app #556, both in production. Both switches are **ON** in production since 2026-12-07 (owner: "Yes, after release"; migration `20261213100000`).
 **Baseline:** `origin/main` at `1ff3bc33`, 231 migrations, newest `20261213060000`.
 **Source:** [docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md](docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md) (the brainstorm; its Part 4 holds the owner's twelve decisions of 2026-12-06). This plan changes none of them. It turns Phase 2 of that document into tables, server functions, tests, screens and pull requests, and fixes the shape Phase 3 (groups and organisations) will build on.
 **Binding constraints, unchanged:** one owner, AI builds and reviews, zero spend; append-only migrations through the guarded deploy path; default-OFF switches with real server gates (AGENTS.md FLAG-010); three navigation destinations, nothing new on Learn except through its single next action; no badges on destinations; honest progress words (no "mastery", no "on track").
@@ -131,8 +131,8 @@ One file per slice, every fixture synthetic and rolled back, in the style of `an
 
 | Key | Controls | Server gate | Default |
 |---|---|---|---|
-| `people.manager_mode` | Every function in §4 and the People section | `private.manager_require_caller()` in every function | **OFF** |
-| `people.assignments_in_learn` | Whether assignments appear in Learn's next action | UI gate; reads come from `get_my_assignments`, itself behind `people.manager_mode` | **OFF** |
+| `people.manager_mode` | Every function in §4 and the People section | `private.manager_require_caller()` in every function | **ON** since 2026-12-07 (`20261213100000`) |
+| `people.assignments_in_learn` | Whether assignments appear in Learn's next action | UI gate; reads come from `get_my_assignments`, itself behind `people.manager_mode` | **ON** since 2026-12-07 (`20261213100000`) |
 
 Classification for both: owner = the owner; dependencies = accounts, the switch table, the progress tables above; safe OFF fallback = People hidden, Learn unchanged, all data kept untouched; privacy = shares one person's progress summary with people they chose, no analytics, nothing public; cost = database rows only, no email, no push, no AI; release evidence = the pgTAP files, widget tests, and a local walk with two accounts and a guest (§11).
 
