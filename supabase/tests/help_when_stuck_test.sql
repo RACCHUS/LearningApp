@@ -5,7 +5,17 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(20);
+select plan(22);
+
+-- 0. Turned on by 20261213190000; set back to the seeded state for the checks below.
+select is((select count(*)::int from private.site_feature_controls
+            where feature_key in ('learning.hints', 'learning.return_catch_up') and enabled and release_ready), 2,
+  'Turned on in production by migration 20261213190000');
+select is((select count(*)::int from private.site_feature_change_audit
+            where feature_key in ('learning.hints', 'learning.return_catch_up') and reason like '%migration 20261213190000%'), 2,
+  'Turning them on was recorded once each');
+update private.site_feature_controls set enabled = false, release_ready = false
+ where feature_key in ('learning.hints', 'learning.return_catch_up');
 
 -- 1. Switches --------------------------------------------------------------------
 select is((select enabled or release_ready from private.site_feature_controls

@@ -18,7 +18,10 @@ enum ModerationTargetType {
   // reads the reported copy through get_reported_people_message.
   managerNote('manager_note', 'People Note'),
   managerAssignment('manager_assignment', 'People Suggestion'),
-  managerNoteReply('manager_note_reply', 'People Reply');
+  managerNoteReply('manager_note_reply', 'People Reply'),
+  // A study partner (people.study_partners): the moderator reads who was
+  // reported through get_reported_study_partner.
+  studyPartner('study_partner', 'Study Partner');
 
   const ModerationTargetType(this.dbValue, this.displayName);
   final String dbValue;

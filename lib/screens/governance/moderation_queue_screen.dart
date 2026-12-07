@@ -571,6 +571,15 @@ class _ModerationQueueScreenState extends State<ModerationQueueScreen> {
                   ),
                   const SizedBox(width: 8),
                 ],
+                if (report.targetType == ModerationTargetType.studyPartner) ...[
+                  OutlinedButton.icon(
+                    key: ValueKey('read-study-partner-${report.id}'),
+                    onPressed: () => _showReportedStudyPartner(report),
+                    icon: const Icon(Icons.visibility_outlined, size: 18),
+                    label: const Text('See who was reported'),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 if (!report.status.isTerminal)
                   FilledButton.icon(
                     onPressed: () => _showActionDialog(report),
@@ -620,7 +629,22 @@ class _ModerationQueueScreenState extends State<ModerationQueueScreen> {
       case ModerationTargetType.managerAssignment:
       case ModerationTargetType.managerNoteReply:
         return Icons.forum_outlined;
+      case ModerationTargetType.studyPartner:
+        return Icons.people_outline;
     }
+  }
+
+  /// A study partner report: who was reported, on which course, and the bar
+  /// (administrators only; the server refuses anyone else).
+  Future<void> _showReportedStudyPartner(ModerationReport report) async {
+    await showDialog<void>(
+      context: context,
+      builder: (context) => _ReportedStudyPartnerDialog(
+        load: () => _service.fetchReportedStudyPartner(report.id),
+        setBarred: (userId, barred) =>
+            _service.setStudyPartnerBar(userId, barred: barred),
+      ),
+    );
   }
 
   /// A Manager mode message is private: show the copy kept for this report.
@@ -843,6 +867,111 @@ class _ModerationQueueScreenState extends State<ModerationQueueScreen> {
                     },
                   ),
                 ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ReportedStudyPartnerDialog extends StatefulWidget {
+  const _ReportedStudyPartnerDialog({
+    required this.load,
+    required this.setBarred,
+  });
+
+  final Future<Map<String, dynamic>> Function() load;
+  final Future<void> Function(String userId, bool barred) setBarred;
+
+  @override
+  State<_ReportedStudyPartnerDialog> createState() =>
+      _ReportedStudyPartnerDialogState();
+}
+
+class _ReportedStudyPartnerDialogState
+    extends State<_ReportedStudyPartnerDialog> {
+  late Future<Map<String, dynamic>> _future = widget.load();
+  bool _busy = false;
+  String? _error;
+
+  Future<void> _toggle(String userId, bool barred) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await widget.setBarred(userId, barred);
+      setState(() => _future = widget.load());
+    } catch (_) {
+      setState(() => _error = 'Only an administrator can change this.');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final small = Theme.of(context).textTheme.bodySmall;
+    return AlertDialog(
+      title: const Text('Reported study partner'),
+      content: FutureBuilder<Map<String, dynamic>>(
+        future: _future,
+        builder: (context, snap) {
+          if (snap.hasError) return const Text('Could not load the report.');
+          final m = snap.data;
+          if (m == null) {
+            return const SizedBox(
+              height: 48,
+              child: Center(child: CircularProgressIndicator()),
+            );
+          }
+          if (m['available'] != true) {
+            return const Text(
+              'No longer available: the report was resolved or the account '
+              'was deleted.',
+            );
+          }
+          final userId = m['reported_id'] as String? ?? '';
+          final barred = m['barred'] == true;
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('First name: ${m['reported_name'] ?? ''}',
+                  key: const ValueKey('reported-study-partner-name')),
+              Text('Course: ${m['course_title'] ?? ''}'),
+              Text(
+                m['started_at'] == null
+                    ? 'Suggested ${m['proposed_at'] ?? ''}, not yet partners'
+                    : 'Partners since ${m['started_at']}',
+                style: small,
+              ),
+              Text('Cheers they sent: ${m['cheers_from_reported'] ?? 0}',
+                  style: small),
+              SelectableText('Account: $userId', style: small),
+              const SizedBox(height: 8),
+              Text(barred
+                  ? 'Barred from study partners.'
+                  : 'Not barred from study partners.'),
+              if (_error != null)
+                Semantics(liveRegion: true, child: Text(_error!)),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                key: const ValueKey('study-partner-bar-toggle'),
+                onPressed: _busy || userId.isEmpty
+                    ? null
+                    : () => _toggle(userId, !barred),
+                child: Text(barred
+                    ? 'Lift the bar'
+                    : 'Bar from study partners'),
+              ),
+            ],
+          );
+        },
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Close'),
         ),
       ],
     );

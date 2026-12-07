@@ -2,7 +2,7 @@
 
 ## Implementation Plan — v1.0 (2026-12-07)
 
-**Status:** accepted under the owner's standing delegation ("all your calls"). Plan #561; built in MM-R1. Build behind a new switch, `people.note_replies`, **OFF** in production until the owner says yes to the wording and to switching it on.
+**Status:** accepted under the owner's standing delegation ("all your calls"). Plan #561; built in MM-R1. Build behind a new switch, `people.note_replies`, **OFF** in production until the owner says yes to the wording and to switching it on. **ON since 2026-12-07** (owner: "Approve all four"; migration `20261213190000`).
 **Baseline:** `origin/main` at `5f394897`, newest migration `20261213110000`.
 **Source:** [docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md](docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md) Part 3 (Phase 4: "short learner replies to a manager's note, with report and block", before it starts: "moderation queue running") and Part 4 decision 6 ("short learner replies later, once moderation is ready"). Builds on the Phase 2 plan, [LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md](LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md), whose rules all stand.
 **Binding constraints, unchanged:** one owner, AI builds and reviews, zero spend; append-only migrations through the guarded deploy; default-OFF switch with real server gates (AGENTS.md FLAG-010); no badges; no push or email; the learner never sees the word "manager".

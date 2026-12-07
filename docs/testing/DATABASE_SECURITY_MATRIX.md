@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 155 test files, 3813 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 156 test files, 3951 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -23,12 +23,12 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Assessment, grading & simulation | 21 | 551 | 5 | 13 | 212 | 71 | 5 |
 | Excel / software-learning uploads & storage | 5 | 0 + 5 no_plan | 1 | 4 | 46 | 32 | 3 |
 | Community, educators & moderation | 6 | 299 | 3 | 4 | 100 | 4 | 0 |
-| Content, lessons & import | 18 | 379 | 10 | 11 | 110 | 24 | 2 |
+| Content, lessons & import | 18 | 381 | 10 | 11 | 110 | 24 | 2 |
 | Catalog, taxonomy & versioning | 16 | 331 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
-| People & Manager mode | 2 | 180 | 2 | 0 | 82 | 10 | 2 |
+| People & Manager mode | 2 | 182 | 2 | 0 | 82 | 10 | 2 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 70 | 1665 | 22 | 38 | 449 | 124 | 7 |
+| Other | 71 | 1799 | 23 | 38 | 488 | 136 | 8 |
 
 ## Files with no security signal
 
@@ -102,7 +102,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `lesson_contribution_reports_test.sql` | Community, educators & moderation | 9 | authenticated | 1 | 4 | 1 | 0 |
 | `moderation_security_test.sql` | Community, educators & moderation | 37 | authenticated | 8 | 15 | 0 | 0 |
 | `content_checks_test.sql` | Content, lessons & import | 34 | anon | 0 | 14 | 5 | 0 |
-| `content_freshness_reports_test.sql` | Content, lessons & import | 32 | anon, authenticated | 2 | 13 | 2 | 0 |
+| `content_freshness_reports_test.sql` | Content, lessons & import | 34 | anon, authenticated | 2 | 13 | 2 | 0 |
 | `content_hardening_test.sql` | Content, lessons & import | 27 | anon, authenticated | 6 | 10 | 0 | 0 |
 | `content_one_person_team_test.sql` | Content, lessons & import | 10 | authenticated | 2 | 2 | 0 | 0 |
 | `content_primitives_v2.sql` | Content, lessons & import | 16 | anon, service_role | 0 | 0 | 0 | 0 |
@@ -137,7 +137,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `versioned_api_schema_and_scope_resolver_test.sql` | Catalog, taxonomy & versioning | 20 | anon, authenticated | 2 | 2 | 0 | 0 |
 | `cost_observability_test.sql` | Feature controls & cost | 39 | anon, authenticated | 5 | 14 | 0 | 0 |
 | `marketing_feature_control_foundation_test.sql` | Feature controls & cost | 15 | anon, authenticated | 1 | 4 | 0 | 0 |
-| `manager_mode_replies_test.sql` | People & Manager mode | 89 | anon, authenticated | 1 | 37 | 5 | 1 |
+| `manager_mode_replies_test.sql` | People & Manager mode | 91 | anon, authenticated | 1 | 37 | 5 | 1 |
 | `manager_mode_test.sql` | People & Manager mode | 91 | anon, authenticated | 1 | 45 | 5 | 1 |
 | `schema_drift_backfill_test.sql` | Schema integrity | 8 | — | 0 | 0 | 0 | 0 |
 | `ai_managed_free_tier_test.sql` | Other | 29 | anon, authenticated | 3 | 6 | 0 | 0 |
@@ -180,7 +180,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `generated_lesson_feedback_test.sql` | Other | 13 | authenticated | 4 | 6 | 1 | 0 |
 | `held_out_ai_review_test.sql` | Other | 9 | authenticated | 1 | 2 | 0 | 0 |
 | `held_out_item_reviews_test.sql` | Other | 21 | authenticated | 1 | 11 | 5 | 0 |
-| `help_when_stuck_test.sql` | Other | 20 | anon, authenticated | 2 | 3 | 3 | 0 |
+| `help_when_stuck_test.sql` | Other | 22 | anon, authenticated | 2 | 3 | 3 | 0 |
 | `learner_external_resources_test.sql` | Other | 30 | authenticated | 4 | 17 | 5 | 2 |
 | `learner_progress_version_carry_test.sql` | Other | 16 | authenticated | 1 | 4 | 3 | 0 |
 | `learner_resource_section_progress_test.sql` | Other | 20 | authenticated | 4 | 10 | 2 | 0 |
@@ -206,6 +206,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `rescue_candidate_search_test.sql` | Other | 9 | anon, authenticated | 2 | 0 | 0 | 0 |
 | `resource_recommendations_activation_test.sql` | Other | 5 | — | 0 | 0 | 0 | 0 |
 | `seed_faq_official_checks_test.sql` | Other | 8 | — | 0 | 0 | 0 | 0 |
+| `study_partners_test.sql` | Other | 132 | anon, authenticated | 1 | 39 | 12 | 1 |
 | `study_reminders_web_push_test.sql` | Other | 37 | anon, authenticated, service_role | 5 | 15 | 0 | 0 |
 | `support_ledger_test.sql` | Other | 40 | anon, authenticated | 2 | 13 | 0 | 0 |
 | `version_decision_evidence_test.sql` | Other | 10 | authenticated | 2 | 3 | 0 | 0 |

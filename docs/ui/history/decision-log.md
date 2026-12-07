@@ -221,6 +221,7 @@ Replies to notes with report and block, Manager mode Phase 4 ([`LEARNINGAPP_MANA
 | # | Finding | Resolution |
 |---|---|---|
 | **J2** | **Short replies to notes, with report and block (Manager mode Phase 4, owner decision 6, 2026-12-06: "short learner replies later, once moderation is ready").** The app's moderation queue already runs, so replies reuse it. | §5.5 People: a learner can answer a note (up to three short replies, never chat); anyone can report or block from a note, suggestion or reply they received; "New reply" shows only on that person's line inside People, never as a badge. Hidden while `people.note_replies` is off. |
+| **L1** | **The owner asked (2026-12-07) to start Manager mode Phase 8, study partners for adults who don't know each other** (doc §2.5, decision 8: adults only, opt-in per course, no private messages, report and block from the first day). | People gains a Study partners section near its end, hidden while `people.study_partners` is off and for anyone not a stated adult; Report and Block on every suggestion and partnership (Phase 4's queue and blocks). Nothing on Learn, no badge. The README version is bumped when the switch goes on. Plan: `LEARNINGAPP_MANAGER_MODE_STUDY_PARTNERS_PLAN_V1_0_2026-12-07.md`. |
 
 ### 1.16 Changes in v1.13 (2026-12-07)
 
@@ -229,3 +230,11 @@ Help when stuck, Phase 6 of [`docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md
 | # | Finding | Resolution |
 |---|---|---|
 | **K3** | **A struggling learner had no help on a question short of the answer, and a learner back from a break faced the whole pile of reviews and "Review backlog needs attention."** Step-by-step help is among the best-supported ways to learn (VanLehn 2011); missing days does not harm a habit (Lally et al. 2010), but a large backlog is a common reason to quit spaced review (practitioner experience, weak). | §5.6 gains a clarification: **Show a hint** under lesson practice questions, from reviewed Bridge blocks, never the answer, never on checks, diagnostics or practice exams; an answer after a hint is never a first try. §5.2 gains §5.2.2: after a week away and with more than 10 due, review offers at most 10 at a time for a week, with a plain welcome back; precedence is unchanged. Two checklist lines. |
+
+### 1.17 Changes in v1.14 (2026-12-07)
+
+Four switches go on (migration `20261213190000`, owner: "Approve all four", 2026-12-07). No rule changes: the screens are the ones J2, L1 and K3 describe.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J3** | **The owner approved the wording of #567, #566 and #569 and asked for the four switches to go on.** The live web release carries all three, and the independent AI review of every hint pairing (D-16) is recorded in `content/hints/reviews/2026-12-07/`. | `people.note_replies` (J2), `people.study_partners` (L1), `learning.hints` and `learning.return_catch_up` (K3) are on, still labelled Experimental. Turning any off in the admin UI hides it again and deletes nothing. |
