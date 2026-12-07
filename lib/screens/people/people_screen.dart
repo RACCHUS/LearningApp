@@ -6,6 +6,7 @@ import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/providers/display_name_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
+import 'package:learning_pwa/providers/study_partners_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/people/child_profiles_card.dart';
@@ -14,6 +15,7 @@ import 'package:learning_pwa/widgets/people/group_tools.dart';
 import 'package:learning_pwa/widgets/people/organisations_card.dart';
 import 'package:learning_pwa/widgets/people/people_forms.dart';
 import 'package:learning_pwa/widgets/people/reply_widgets.dart';
+import 'package:learning_pwa/widgets/people/study_partners_section.dart';
 
 /// Progress › People (owner decision 11). The manager's side is called
 /// Manager mode; the learner's side names the person ("Shared with Mum").
@@ -37,6 +39,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
       ref.invalidate(learnSuggestionsProvider);
       ref.invalidate(groupDetailsProvider);
       ref.invalidate(myOrganisationsProvider);
+      ref.invalidate(studyPartnersProvider);
     });
   }
 
@@ -58,6 +61,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
               ref.invalidate(myAssignmentsProvider);
               ref.invalidate(groupDetailsProvider);
               ref.invalidate(myOrganisationsProvider);
+              ref.invalidate(studyPartnersProvider);
             },
           ),
           const HelpAction(),
@@ -227,6 +231,7 @@ class _PeopleBody extends ConsumerWidget {
         for (final g in overview.groups)
           _GroupCard(group: g, isAdult: overview.age == AgeBand.adult),
         if (overview.age == AgeBand.adult) const OrganisationsCard(),
+        if (overview.age == AgeBand.adult) const StudyPartnersSection(),
         if (replies) ...[
           const SizedBox(height: DesignTokens.space4),
           const BlockedPeopleCard(),
