@@ -246,3 +246,11 @@ Reporting back to whoever reported, FR-6 of [`docs/product/CONTENT_FRESHNESS_FOR
 | # | Finding | Resolution |
 |---|---|---|
 | **K4** | **People who said a fact looked out of date never heard what happened** (plan Part 4 step 6). Without an answer, reporting feels like shouting into a void, and nobody reports twice. | [`../visual/freshness-labels.md`](../visual/freshness-labels.md) gains "Hearing back": six plain answers with when and who; one snackbar on the next app open on the reporting device, Settings → Things you reported, and a line in the item's details sheet; no badge, nothing on Learn. Visitors with no account hear back through report ids kept in their browser. [`../settings.md`](../settings.md) lists the new entry. |
+
+### 1.19 Changes in v1.16 (2026-12-07)
+
+Groups and organisations, Manager mode Phase 3 ([`LEARNINGAPP_MANAGER_MODE_PHASE_3_GROUPS_ORGS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_MANAGER_MODE_PHASE_3_GROUPS_ORGS_PLAN_V1_0_2026-12-07.md)), built behind `people.group_tools` and `people.organisations` (both off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J4** | **Families, friends and small workplaces asked to help a whole group at once and to run more than one group (product doc Part 3 row 3, §2.6, §2.7).** A workplace must never use what people share for grading, hiring or discipline, and joining must stay each adult's own choice. | §5.5 People gains group tools (suggest to everyone, the group view in name order, co-owners and helpers, a parent's one-step approval for the people there now, delete group) and organisations (staff, teams with a course list, workplace limits shown at joining and to helpers). Limits are enforced on the server whatever the switches say. |

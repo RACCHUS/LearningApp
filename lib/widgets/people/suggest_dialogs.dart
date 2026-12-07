@@ -17,12 +17,31 @@ class SuggestDialog extends ConsumerStatefulWidget {
     required this.learnerId,
     required this.learnerName,
     this.sharedItems = const [],
-  });
+  })  : toEveryone = false,
+        onlyItems = null;
+
+  /// One suggestion to everyone in the group whose progress the helper can
+  /// see (`people.group_tools`). In a team, [onlyItems] are its courses.
+  const SuggestDialog.toEveryone({
+    super.key,
+    required this.groupId,
+    required String groupName,
+    this.onlyItems,
+  })  : learnerId = '',
+        learnerName = groupName,
+        sharedItems = const [],
+        toEveryone = true;
 
   final String groupId;
   final String learnerId;
+
+  /// The person's name, or the group's name when [toEveryone].
   final String learnerName;
   final List<PeopleItem> sharedItems;
+  final bool toEveryone;
+
+  /// When set, the only choices (a team's courses).
+  final List<PeopleItem>? onlyItems;
 
   @override
   ConsumerState<SuggestDialog> createState() => _SuggestDialogState();
@@ -42,6 +61,8 @@ class _SuggestDialogState extends ConsumerState<SuggestDialog> {
   }
 
   List<PeopleItem> _choices() {
+    final only = widget.onlyItems;
+    if (only != null) return only;
     final mine = shareableItems(ref.read(learningContextsProvider).contexts);
     final all = <PeopleItem>[];
     for (final i in [...widget.sharedItems, ...mine]) {
@@ -71,14 +92,30 @@ class _SuggestDialogState extends ConsumerState<SuggestDialog> {
       _busy = true;
       _error = null;
     });
+    final note = _note.text.trim().isEmpty ? null : _note.text.trim();
     try {
-      await ref.read(peopleServiceProvider).createAssignment(
-            groupId: widget.groupId,
-            learnerId: widget.learnerId,
-            item: item,
-            note: _note.text.trim().isEmpty ? null : _note.text.trim(),
-            dueOn: _due,
-          );
+      if (widget.toEveryone) {
+        final count = await ref.read(peopleServiceProvider).suggestToGroup(
+              groupId: widget.groupId,
+              item: item,
+              note: note,
+              dueOn: _due,
+            );
+        if (mounted) {
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+              content: Text(count == 1
+                  ? 'Suggested to 1 person'
+                  : 'Suggested to $count people')));
+        }
+      } else {
+        await ref.read(peopleServiceProvider).createAssignment(
+              groupId: widget.groupId,
+              learnerId: widget.learnerId,
+              item: item,
+              note: note,
+              dueOn: _due,
+            );
+      }
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
@@ -96,12 +133,19 @@ class _SuggestDialogState extends ConsumerState<SuggestDialog> {
   Widget build(BuildContext context) {
     final choices = _choices();
     return AlertDialog(
-      title: Text('Suggest something to ${widget.learnerName}'),
+      title: Text(widget.toEveryone
+          ? 'Suggest something to everyone in ${widget.learnerName}'
+          : 'Suggest something to ${widget.learnerName}'),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (widget.toEveryone) ...[
+              const Text(
+                  'Everyone here whose progress you can see gets it as a suggestion from you.'),
+              const SizedBox(height: DesignTokens.space2),
+            ],
             if (choices.isEmpty)
               const Text(
                   'Start the goal or course yourself first, then suggest it here.')

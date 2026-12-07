@@ -46,6 +46,7 @@ import 'package:learning_pwa/screens/words/word_learning_screen.dart';
 import 'package:learning_pwa/screens/words/word_transfer_screen.dart';
 import 'package:learning_pwa/screens/people/child_profile_summary_screen.dart';
 import 'package:learning_pwa/screens/people/join_group_screen.dart';
+import 'package:learning_pwa/screens/people/organisation_screen.dart';
 import 'package:learning_pwa/screens/people/people_screen.dart';
 import 'package:learning_pwa/screens/people/person_summary_screen.dart';
 import 'package:learning_pwa/screens/progress/progress_screen.dart';
@@ -213,6 +214,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'people-child',
         builder: (context, state) => ChildProfileSummaryScreen(
           profileId: state.pathParameters['profileId']!,
+        ),
+      ),
+      // Organisations (people.organisations): staff and teams, and a staff
+      // invitation. Before the person route, which would match them too.
+      GoRoute(
+        path: '/progress/people/org-join',
+        name: 'people-org-join',
+        builder: (context, state) =>
+            JoinOrganisationScreen(code: state.uri.queryParameters['code']),
+      ),
+      GoRoute(
+        path: '/progress/people/org/:organisationId',
+        name: 'people-org',
+        builder: (context, state) => OrganisationScreen(
+          organisationId: state.pathParameters['organisationId']!,
         ),
       ),
       GoRoute(

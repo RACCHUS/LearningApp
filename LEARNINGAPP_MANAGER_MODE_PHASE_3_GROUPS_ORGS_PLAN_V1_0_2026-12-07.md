@@ -2,7 +2,7 @@
 
 ## Implementation Plan — v1.0 (2026-12-07)
 
-**Status:** accepted under the owner's standing delegation ("all your calls"); the owner asked on 2026-12-07 to proceed with Phases 3 and 7. Built in MM-G1 behind two new switches, `people.group_tools` and `people.organisations`, both **OFF** in production until the owner says yes to the wording and to switching each on.
+**Status:** accepted under the owner's standing delegation ("all your calls"); the owner asked on 2026-12-07 to proceed with Phases 3 and 7. MM-G0 #570 merged. MM-G1 built behind two new switches, `people.group_tools` and `people.organisations`, both **OFF** in production until the owner says yes to the wording and to switching each on.
 **Baseline:** `origin/main` at `13989c67`, newest migration `20261213160000`; Phase 8 (#569) holds `20261213170000`.
 **Source:** [docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md](docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md) Part 3 row 3 ("group assignments; co-managers; study groups where everyone shares; organisations holding groups; per-course sharing; workplace limits"), §2.2 items 5 and "what a manager cannot do", §2.6 and §2.7. Builds on the Phase 2 plan, [LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md](LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md); all of its rules stand, as do Phase 4's blocks and Phase 5's child profiles.
 **Binding constraints, unchanged:** one owner, AI builds and reviews, zero spend; append-only migrations through the guarded deploy; default-OFF switches with real server gates (AGENTS.md FLAG-010); three destinations, nothing new on Learn, no badges; the learner never sees the word "manager"; summaries only, never answers live.
@@ -110,7 +110,7 @@ Groups cannot be moved into or out of an organisation: limits apply from the day
 
 - **Joining needs the adult's yes; an adult can always leave** (Phase 2 `leave_manager_group`, unchanged; no organisation function can add a learner). Staff are added only by accepting an invitation.
 - **Managers see only what helps learning.** In an organisation's groups: the summary (activity, suggestions, concepts they keep missing) for the courses the team covers that the person chose; never the questions behind a concept, never other groups or courses, never which other groups the person is in. The organisation's owners see the team list and staff, never anyone's progress unless they help in that team.
-- **Not for grading, hiring or discipline.** The app cannot enforce this, so it shows only what helps learning (above), the owner agrees to it when creating the organisation (`limits_agreed_at`), the per-person screen in an organisation's group repeats it to helpers, and the terms gain a short paragraph (owner's yes needed, listed in MM-G1).
+- **Not for grading, hiring or discipline.** The app cannot enforce this, so it shows only what helps learning (above), the owner agrees to it when creating the organisation (`limits_agreed_at`), the per-person screen in an organisation's group repeats it to helpers, and a short terms paragraph is drafted in the MM-G1 pull request, to be added to `docs/legal/TERMS_OF_SERVICE.md` only with the owner's yes.
 - **The group view** lists people in name order with where each suggestion stands. No totals, scores, rankings or comparisons.
 - **Analytics:** no new events; the notice is untouched.
 - **Cost:** database rows only. No email, push, AI or paid service; invitations are links the person shares themselves.
@@ -167,7 +167,7 @@ Each: full local CI (every `jobs.verify` step, `flutter test`, pgTAP on a throwa
 | **MM-G0** | This plan |
 | **MM-G1** | Everything else in one batch: the migration (§2, §3, §6) with its pgTAP file; switch keys in Dart and the registry seed; models, service, providers; the People, join, organisation and staff-join screens with widget tests; `CODEBASE_MAP.md` People section, `docs/ui/progress.md` and the decision log, ANA-007 erasure doc, the doc's Part 3 status, the terms paragraph; the new wording listed for the owner |
 
-**Migration version:** the AGENTS.md rule at build time, at least `20261213180000` (Phase 8 holds `20261213170000`). Phase 7 builds on this model in a parallel session and will take a later version.
+**Migration version:** `20261213210000`, by the AGENTS.md rule at build time (Phase 8 holds `20261213170000`, #572 `20261213180000`, #573 `20261213190000`, #575 `20261213200000`). Phase 7 builds on this model in a parallel session and will take a later version.
 
 ## 11. Owner decisions still open
 

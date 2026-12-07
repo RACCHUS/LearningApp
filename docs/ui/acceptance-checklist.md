@@ -29,6 +29,7 @@ Ship gate. Every box must be checked.
 - [ ] **A suggestion from People is never the primary action for an adult**, and at most one suggestion line shows on Learn; a parent's suggestion leads only for their under-18 child, after a half-done activity (v1.9, J1). Unit-tested in `next_action_engine_test.dart`.
 - [ ] The learner's side of People never shows the word "manager" (v1.9, J1).
 - [ ] A reply to a note never badges Progress or Learn: "New reply" shows only on that person's line inside People (v1.12, J2).
+- [ ] In an organisation's team, the join screen offers only the team's courses (never "Everything") and says it isn't for grading, hiring or discipline; helpers there see no questions behind a topic (v1.16, J4). Tested in `test/screens/people/people_groups_orgs_test.dart` and `manager_mode_groups_orgs_test.sql`.
 - [ ] **Under every preset, zero motivation mechanics render on Learn, in the app bar, or mid-lesson** (A4).
 - [ ] Streaks and daily goals are off until explicitly enabled.
 - [ ] All motivation mechanics off ⇒ no gamification pixels remain.

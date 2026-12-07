@@ -103,6 +103,10 @@ String statusText(PeopleAssignment a) => switch (a.status) {
       _ => 'Not started',
     };
 
+String _missedText(int n) => n == 1
+    ? 'Missed once in the last 30 days'
+    : 'Missed $n times in the last 30 days';
+
 class PersonSummaryBody extends ConsumerWidget {
   const PersonSummaryBody({
     super.key,
@@ -123,9 +127,20 @@ class PersonSummaryBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final s = summary;
+    // In a team of an organisation, the questions behind a topic stay hidden
+    // (the server returns none either) and the figures say what they are for.
+    final team = ref.watch(groupDetailsProvider).valueOrNull?[groupId]?.isTeam ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (team) ...[
+          Text(
+            'These figures are to help ${s.displayName} learn, not for grading, '
+            'hiring or discipline.',
+            key: const ValueKey('person-team-purpose'),
+          ),
+          const SizedBox(height: DesignTokens.space2),
+        ],
         Text(
           s.everything
               ? '${s.displayName} shares everything with you here.'
@@ -209,19 +224,27 @@ class PersonSummaryBody extends ConsumerWidget {
               children: [
                 Text('Keeps missing', style: theme.textTheme.titleMedium),
                 const SizedBox(height: DesignTokens.space1),
-                Text(
-                  'Tap a topic to see the questions behind it, to help with them together.',
-                  style: theme.textTheme.bodySmall,
-                ),
+                if (!team)
+                  Text(
+                    'Tap a topic to see the questions behind it, to help with them together.',
+                    style: theme.textTheme.bodySmall,
+                  ),
                 const SizedBox(height: DesignTokens.space2),
                 if (s.missedConcepts.isEmpty)
                   const Text('Nothing stands out right now.'),
                 for (final c in s.missedConcepts)
-                  _MissedConceptTile(
-                    concept: c,
-                    groupId: groupId,
-                    learnerId: learnerId,
-                  ),
+                  team
+                      ? ListTile(
+                          key: ValueKey('person-concept-${c.conceptId}'),
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(c.name),
+                          subtitle: Text(_missedText(c.missedLast30Days)),
+                        )
+                      : _MissedConceptTile(
+                          concept: c,
+                          groupId: groupId,
+                          learnerId: learnerId,
+                        ),
               ],
             ),
           ),
@@ -263,9 +286,7 @@ class _MissedConceptTileState extends ConsumerState<_MissedConceptTile> {
       key: ValueKey('person-concept-${c.conceptId}'),
       tilePadding: EdgeInsets.zero,
       title: Text(c.name),
-      subtitle: Text(c.missedLast30Days == 1
-          ? 'Missed once in the last 30 days'
-          : 'Missed ${c.missedLast30Days} times in the last 30 days'),
+      subtitle: Text(_missedText(c.missedLast30Days)),
       onExpansionChanged: (open) {
         if (open && _questions == null) {
           final questions = ref
