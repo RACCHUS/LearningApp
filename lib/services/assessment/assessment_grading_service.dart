@@ -82,13 +82,18 @@ class AssessmentGradingService {
   }
 
   /// Reveals scoring for one answered item, throwing if it cannot be graded.
+  ///
+  /// [hinted] marks an answer given after opening a practice hint (Phase 6).
+  /// Grading is identical; the server only leaves such an answer, and any
+  /// later one to the same question, out of the first-answer log.
   Future<AssessmentItem> revealForResponse(
     AssessmentItem item,
-    dynamic response,
-  ) async {
+    dynamic response, {
+    bool hinted = false,
+  }) async {
     if (item.hasLocalScoringSpec) return item;
     final results = await _grade([
-      {'item_id': item.id, 'response': response},
+      {'item_id': item.id, 'response': response, if (hinted) 'hinted': true},
     ]);
     final result = results[item.id];
     if (result == null) {

@@ -2,7 +2,7 @@
 
 Read **one section**, not the whole file. Each section gives the owner, the contract that must not break, and the tests to run. Line numbers were verified at `06221ed`; if they have drifted, search for the named symbol and fix the section.
 
-**How to use:** find the feature; open the owner at the listed lines. Read the contract before editing; run the listed tests plus `flutter analyze`. Large root plans, `supabase/migrations/`, `content/`, `data/` and generated files are **not** default reading unless a section points to them or the task is in that domain. Moving or renaming an owner? Update its section in the same PR.
+**How to use:** open the owner at the listed lines; read the contract before editing; run the listed tests and `flutter analyze`. Root plans, `supabase/migrations/`, `content/`, `data/` and generated files are not default reading unless a section or the task points there. Moved an owner? Update its section in the same PR.
 
 ## Navigation shell and destinations {#nav}
 
@@ -117,30 +117,27 @@ Learner feature (switch `learning.excel_workbook_check`): a workbook is checked 
 - Policy: `AGENTS.md` FLAG-010/016 (BYOK hard-off latch; TEL Fast stays Experimental).
 <!-- map-ref path="lib/models/governance/site_feature_keys.dart" role="owner" -->
 - Keys: `lib/models/governance/site_feature_keys.dart`; client check `isSiteFeatureEnabled` in `lib/providers/site_feature_provider.dart`.
-- **Server gate is SQL**: each gated RPC calls `if not private.site_feature_enabled('<key>')`. Grep `site_feature_enabled('<key>')` in `supabase/migrations/` for a feature's enforcement points. Helper: `20261110220000_marketing_feature_control_foundation.sql`. `lib/services/governance/site_feature_service.dart` only fetches snapshots.
+- **Server gate is SQL**: gated RPCs call `private.site_feature_enabled('<key>')`; grep it in `supabase/migrations/` for enforcement points (helper `20261110220000_*`). `site_feature_service.dart` only fetches snapshots.
 <!-- map-ref path="supabase/functions/mcp-public/protocol.ts" role="owner" -->
 - MCP (OFF): public `mcp_public_call` (`20261203010000`, `mcp-public/`, `MKT_105_*.md`); signed-in `mcp_personal_call`, guard `api_guard`, app `outside_assistant*` (`mcp-personal/`, `MKT_205_*.md`); pgTAP `*mcp*_test.sql`
 - Off: support `docs/implementation/MKT_103_VOLUNTARY_SUPPORT.md`; ad spend `MKT_302_PAID_ACQUISITION.md`. Emergency OFF, drill: `docs/deployment/FEATURE_SWITCH_RUNBOOK.md`.
 <!-- map-ref path="tool/tests/test_verify_feature_registry.py" role="test" -->
-- Tests: `tool/tests/test_verify_feature_registry.py` (`python3 tool/verify_feature_registry.py`); the per-feature refused-while-OFF pgTAP is in `supabase/tests/<feature>_test.sql` (e.g. `content_refresh_proposals_test.sql`).
+- Tests: `tool/tests/test_verify_feature_registry.py`; per-feature refused-while-OFF pgTAP in `supabase/tests/<feature>_test.sql`.
 
 ## XP and achievements {#xp}
 
-Gate `learning.xp_achievements` (default OFF). Shown only in Progress §4 and session summaries (`docs/ui/gamification.md` §9).
-
+Gate `learning.xp_achievements`. Shown only in Progress §4 and session summaries (`docs/ui/gamification.md` §9).
 <!-- map-ref path="supabase/migrations/20261115000000_learning_xp_achievements.sql" role="contract" -->
 - Contract: `claim_activity_xp` (server fixes amounts and limits) and `private.evaluate_user_achievements` in that migration.
 <!-- map-ref path="lib/services/xp_service.dart" role="owner" -->
-- Owner: `xp_service.dart`; gate + `ActivityXpRecorder` in `xp_achievements_provider.dart`; `models/achievement.dart` mirrors the SQL CHECK.
-- UI: `motivation_xp_rows.dart`; claims fire from `ReviewSessionNotifier` and `LessonScreen._onLessonComplete`.
+- Owner: `xp_service.dart`; gate + `ActivityXpRecorder` in `xp_achievements_provider.dart`; `models/achievement.dart` mirrors the SQL CHECK. UI `motivation_xp_rows.dart`; claims from `ReviewSessionNotifier`, `LessonScreen._onLessonComplete`.
 <!-- map-ref path="supabase/tests/learning_xp_achievements_test.sql" role="test" -->
 - Tests: that pgTAP file, `test/services/xp_service_test.dart`, `test/widgets/progress/`.
 - Trap: `record_xp_award` is service-role only; browsers must never call it.
 
 ## Study reminders (web push) {#reminders}
 
-Gate `learning.study_reminders` (default OFF). Owner setup: `docs/deployment/STUDY_REMINDERS_WEB_PUSH.md`.
-
+Gate `learning.study_reminders`. Owner setup: `docs/deployment/STUDY_REMINDERS_WEB_PUSH.md`.
 <!-- map-ref path="supabase/migrations/20261115010000_study_reminders_web_push.sql" role="contract" -->
 - Contract: gated save/register RPCs and service-role `claim_due_study_reminders` / `record_push_delivery`. Legacy `public.reminders` is unused.
 <!-- map-ref path="lib/screens/settings/study_reminders_screen.dart" role="owner" -->
@@ -154,30 +151,33 @@ Gate `learning.scratchpad` (OFF) plus a Settings opt-in. One blank pad per quest
 <!-- map-ref path="lib/widgets/whiteboard/question_scratchpad.dart" role="owner" -->
 - Owner: that file (in `McqScreen`, `AssessmentItemRenderer`); canvas `whiteboard_widget.dart`; gate in `scratchpad_provider.dart`.
 <!-- map-ref path="test/widgets/whiteboard/question_scratchpad_test.dart" role="test" -->
-- Tests: that file, `settings_scratchpad_switch_test.dart`, `mcq_screen_test.dart`.
-- Trap: keep the canvas's eager pan recognizer, or touch strokes scroll the page.
+- Tests: that file, `settings_scratchpad_switch_test.dart`, `mcq_screen_test.dart`. Trap: keep the canvas's eager pan recognizer, or touch strokes scroll.
 
 ## Progress reinforcement list {#reinforce}
 
-Gate `learning.reinforcement_suggestions` (OFF, read-only): the §5.5 list in Retention.
 <!-- map-ref path="lib/services/progress/reinforcement_suggestion_service.dart" role="owner" -->
-- Owner: that service; UI `widgets/progress/reinforcement_suggestions_list.dart`; gate and hiding in its provider.
+- Gate `learning.reinforcement_suggestions` (read-only): the §5.5 list in Retention. Owner: that service; UI `widgets/progress/reinforcement_suggestions_list.dart`; gate and hiding in its provider.
 <!-- map-ref path="test/widgets/progress/reinforcement_suggestions_list_test.dart" role="test" -->
-- Tests: that file and `reinforcement_suggestion_service_test.dart`.
-- Trap: `/review?concepts=` takes review-item ids, not concept ids. No percentages or "mastery" in its copy (§6.1).
+- Tests: that file and `reinforcement_suggestion_service_test.dart`. Trap: `/review?concepts=` takes review-item ids, not concept ids. No percentages or "mastery" in its copy (§6.1).
+
+## Help when stuck {#stuck}
+<!-- map-ref path="lib/services/learning_support/practice_hint_library.dart" role="owner" -->
+- Hints (`learning.hints`): `content/hints/practice_hints.json` maps prompt SHAs to Bridge blocks, shown only via `RichLessonReader`; hinted answers skip the first-answer log. Catch-up (`learning.return_catch_up`): `return_catch_up_policy.dart`, engine `catchUp`.
+<!-- map-ref path="supabase/tests/help_when_stuck_test.sql" role="test" -->
+- Tests: that, `practice_hint*`, `return_catch_up*`.
 
 ## Pre-reader and literacy {#prereader}
 
 <!-- map-ref path="lib/screens/library/library_screen.dart" role="owner" lines="350-351" -->
 - Library inserts the grid when `preReaderProvider.enabled` (`library_screen.dart` 107, 350-351).
 <!-- map-ref path="lib/widgets/literacy/pre_reader_picture_grid_widget.dart" role="owner" -->
-- Grid: `lib/widgets/literacy/pre_reader_picture_grid_widget.dart`: 8 tiles routing to `/milestones?…`, `/domains?…` and `/literacy` (query parsing in `router_provider.dart`). Narration is tap-only (`preReaderAudioServiceProvider`, default track).
+- Grid: that file: 8 tiles to `/milestones?…`, `/domains?…`, `/literacy` (parsed in `router_provider.dart`). Narration is tap-only (`preReaderAudioServiceProvider`).
 <!-- map-ref path="lib/providers/pre_reader_provider.dart" role="owner" -->
-- State: `lib/providers/pre_reader_provider.dart` (`autoSpeakScreens` persisted, defaults to true in `lib/models/pre_reader_profile.dart`); playback `lib/services/pre_reader_audio_service.dart`.
+- State: that file (`autoSpeakScreens` persisted, default true in `pre_reader_profile.dart`); playback `pre_reader_audio_service.dart`.
 <!-- map-ref path="lib/screens/literacy/life_milestones_screen.dart" role="owner" lines="40-61" -->
 - Auto-speak is read by the routed screens (`life_milestones_screen.dart`, `life_domains_screen.dart` 40-60, `foundational_literacy_screen.dart`).
 <!-- map-ref path="test/widgets/pre_reader_literacy_test.dart" role="test" -->
-- Tests: `test/widgets/phase_5_pwa_ux_test.dart` (grid tiles and speakers), `test/widgets/pre_reader_literacy_test.dart` (auto-speak toggle), `test/services/pre_reader_audio_service_test.dart`.
+- Tests: `phase_5_pwa_ux_test.dart` (tiles, speakers), `pre_reader_literacy_test.dart` (auto-speak), `pre_reader_audio_service_test.dart`.
 
 ## Help {#help}
 

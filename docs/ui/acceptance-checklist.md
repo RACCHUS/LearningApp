@@ -24,6 +24,8 @@ Ship gate. Every box must be checked.
 - [ ] Structural completion is never labelled "mastery", "known", or "learned".
 - [ ] **Review is never the primary action while an unfinished or unstarted lesson remains in the active context** (A1). Unit-tested across all six §5.2 cases.
 - [ ] Review prompt emphasis is identical at `dueCount = 6` and `dueCount = 300`.
+- [ ] **The catch-up after a break never names days away or the size of the pile**, and never uses red, urgency or an exclamation mark (v1.13, K3). With `learning.return_catch_up` off the engine's output is unchanged.
+- [ ] **A practice hint never shows the answer and never appears on a check, diagnostic or practice exam** (v1.13, K3).
 - [ ] **A suggestion from People is never the primary action for an adult**, and at most one suggestion line shows on Learn; a parent's suggestion leads only for their under-18 child, after a half-done activity (v1.9, J1). Unit-tested in `next_action_engine_test.dart`.
 - [ ] The learner's side of People never shows the word "manager" (v1.9, J1).
 - [ ] A reply to a note never badges Progress or Learn: "New reply" shows only on that person's line inside People (v1.12, J2).

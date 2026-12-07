@@ -7,6 +7,7 @@ import 'package:learning_pwa/providers/learning_strategy_provider.dart';
 import 'package:learning_pwa/providers/next_action_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
 import 'package:learning_pwa/services/next_action_engine.dart';
+import 'package:learning_pwa/services/return_catch_up_policy.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/companion/outside_study_widgets.dart';
 import 'package:learning_pwa/widgets/account_actions.dart';
@@ -77,6 +78,7 @@ class LearnScreen extends ConsumerWidget {
                     ),
                     dueCount:
                         ref.watch(activeDueCountProvider).valueOrNull ?? 0,
+                    catchUp: ref.watch(activeCatchUpProvider).valueOrNull,
                     suggestion: engine.suggestionLine(
                       next,
                       ref.watch(learnSuggestionsProvider).valueOrNull ??
@@ -116,6 +118,9 @@ class _LearnBody extends StatelessWidget {
   final bool showReviewPrompt;
   final int dueCount;
 
+  /// The short batch after a break (§5.2.2), or null.
+  final CatchUpPlan? catchUp;
+
   /// Something a person in People suggested, shown as one quiet line.
   final AssignedItem? suggestion;
 
@@ -126,6 +131,7 @@ class _LearnBody extends StatelessWidget {
     this.secondaryFastRationale,
     required this.showReviewPrompt,
     required this.dueCount,
+    this.catchUp,
     this.suggestion,
   });
 
@@ -169,7 +175,7 @@ class _LearnBody extends StatelessWidget {
           const SizedBox(height: DesignTokens.space5),
           const Divider(height: 1),
           const SizedBox(height: DesignTokens.space5),
-          ReviewPrompt(dueCount: dueCount),
+          ReviewPrompt(dueCount: dueCount, catchUp: catchUp),
         ],
         // One compact row, last, so the reading path stays findable after a
         // learner has started something else (docs/ui/learn.md §5.1B).

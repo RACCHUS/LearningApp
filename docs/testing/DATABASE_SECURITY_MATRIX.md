@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 155 test files, 3923 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 156 test files, 3943 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -28,7 +28,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 2 | 180 | 2 | 0 | 82 | 10 | 2 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 70 | 1775 | 22 | 37 | 485 | 133 | 8 |
+| Other | 71 | 1795 | 23 | 38 | 488 | 136 | 8 |
 
 ## Files with no security signal
 
@@ -180,6 +180,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `generated_lesson_feedback_test.sql` | Other | 13 | authenticated | 4 | 6 | 1 | 0 |
 | `held_out_ai_review_test.sql` | Other | 9 | authenticated | 1 | 2 | 0 | 0 |
 | `held_out_item_reviews_test.sql` | Other | 21 | authenticated | 1 | 11 | 5 | 0 |
+| `help_when_stuck_test.sql` | Other | 20 | anon, authenticated | 2 | 3 | 3 | 0 |
 | `learner_external_resources_test.sql` | Other | 30 | authenticated | 4 | 17 | 5 | 2 |
 | `learner_progress_version_carry_test.sql` | Other | 16 | authenticated | 1 | 4 | 3 | 0 |
 | `learner_resource_section_progress_test.sql` | Other | 20 | authenticated | 4 | 10 | 2 | 0 |
