@@ -241,6 +241,14 @@ Four switches go on (migration `20261213190000`, owner: "Approve all four", 2026
 
 ### 1.18 Changes in v1.15 (2026-12-07)
 
+Reporting back to whoever reported, FR-6 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md`](../../product/CONTENT_FRESHNESS_FOR_LEARNERS.md), behind `content.freshness_reports` (on since 2026-12-07).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **K4** | **People who said a fact looked out of date never heard what happened** (plan Part 4 step 6). Without an answer, reporting feels like shouting into a void, and nobody reports twice. | [`../visual/freshness-labels.md`](../visual/freshness-labels.md) gains "Hearing back": six plain answers with when and who; one snackbar on the next app open on the reporting device, Settings → Things you reported, and a line in the item's details sheet; no badge, nothing on Learn. Visitors with no account hear back through report ids kept in their browser. [`../settings.md`](../settings.md) lists the new entry. |
+
+### 1.19 Changes in v1.16 (2026-12-07)
+
 Groups and organisations, Manager mode Phase 3 ([`LEARNINGAPP_MANAGER_MODE_PHASE_3_GROUPS_ORGS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_MANAGER_MODE_PHASE_3_GROUPS_ORGS_PLAN_V1_0_2026-12-07.md)), built behind `people.group_tools` and `people.organisations` (both off).
 
 | # | Finding | Resolution |
