@@ -46,6 +46,7 @@ AREAS: list[tuple[str, tuple[str, ...]]] = [
     ("Catalog, taxonomy & versioning", ("catalog_", "cip_", "taxonomy_", "learning_target", "target_version",
                                          "version_governance", "versioned_api")),
     ("Feature controls & cost", ("marketing_feature", "cost_")),
+    ("People & Manager mode", ("manager_mode",)),
     ("Schema integrity", ("schema_drift",)),
 ]
 OTHER = "Other"

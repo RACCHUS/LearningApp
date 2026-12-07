@@ -1,4 +1,4 @@
--- pgTAP: content checks and the learner freshness read (migration 20261213070000).
+-- pgTAP: content checks and the learner freshness read (migration 20261213080000).
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;

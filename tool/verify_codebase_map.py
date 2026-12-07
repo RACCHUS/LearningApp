@@ -31,8 +31,10 @@ DEFAULT_MAP = "docs/engineering/CODEBASE_MAP.md"
 # map was exactly at its cap, so a new feature area could not be listed.
 # Raised again from 260 / 21 KiB on 2026-12-02 for the public-site section
 # (marketing plan MKT-101), for the same reason.
-MAX_LINES = 270
-MAX_BYTES = 22 * 1024
+# Raised again from 270 / 22 KiB on 2026-12-06 for the People section (Manager
+# mode, MM-1), for the same reason.
+MAX_LINES = 280
+MAX_BYTES = 23 * 1024
 
 REF = re.compile(
     r'^<!-- map-ref path="([^"]+)" role="(owner|contract|test|policy)"'
