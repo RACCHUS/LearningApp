@@ -73,7 +73,7 @@ The general form, and the reason the thresholds are gone: **the learner's most r
 
 *(Deferred to §13: a `reviewEmphasis` preference — balanced / prioritise reviews / prioritise new material. That is the correct mechanism for review-first behaviour: a learner policy, not a system threshold.)*
 
-#### 5.2.2 Coming back after a break (v1.11, K2)
+#### 5.2.2 Coming back after a break (v1.12, K3)
 
 Behind `learning.return_catch_up` (default **OFF**). With the switch off, nothing below applies and Learn is unchanged.
 
