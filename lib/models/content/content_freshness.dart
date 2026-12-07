@@ -18,6 +18,30 @@ enum FreshnessItemKind {
   final String wireName;
 }
 
+/// What a learner can report about a dated item (FR-5, plan Part 5). The
+/// server accepts the same list.
+enum FreshnessReportReason {
+  sourceDiffers('source_differs', 'The official source says something different'),
+  linkBroken('link_broken', "A link doesn't work"),
+  screenChanged('screen_changed', 'The screen or menu looks different now'),
+  other('other', 'Something else');
+
+  const FreshnessReportReason(this.wireName, this.label);
+  final String wireName;
+  final String label;
+}
+
+/// The item a report is about: a server item kind, or `seed_faq` for a
+/// built-in FAQ answer.
+class FreshnessReportTarget {
+  const FreshnessReportTarget(this.kind, this.key);
+
+  final String kind;
+  final String key;
+}
+
+enum FreshnessReportOutcome { sent, alreadySent, rateLimited, failed }
+
 class FreshnessSource {
   const FreshnessSource({required this.title, this.url});
 

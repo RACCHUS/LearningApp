@@ -14,5 +14,6 @@ Anything that states a fact learners may rely on (exam rules, licence steps, reg
 - **The details sheet** shows status, last checked, checked by, how, the sources (opened directly, not through the official-link tracker), source edition, last changed and the next check date, and ends with: a check is not a guarantee; the official source has the final word.
 - **Switch:** everything here is behind `content.freshness_labels` (default off). With it off, or while loading, or when the read fails, nothing is shown: no false "current".
 - **Tap target:** the line is at least 48 dp tall and reads as one button to screen readers.
+- **"This looks out of date"** (v1.11, entry K2): one outlined button at the end of the details sheet, behind `content.freshness_reports` (default off). It opens a short dialog with four reasons: *the official source says something different*, *a link doesn't work*, *the screen or menu looks different now*, *something else*. Guests (with or without a guest account) pick a reason only, and the dialog says so. Signed-in learners may add a note (500 characters) and an https link. After sending, the sheet closes and a snackbar thanks them; repeats and the daily limit get plain answers, never an error code. Nothing about the item changes for anyone until it is checked.
 
 Tests: `test/widgets/content/freshness_label_test.dart`.

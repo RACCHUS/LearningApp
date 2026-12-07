@@ -14,9 +14,12 @@ import 'package:url_launcher/url_launcher.dart';
 /// Overdue and could-not-confirm items keep their content and get a note in
 /// a calm colour, never a red error. Nothing here hides the fact itself.
 class FreshnessLabel extends StatelessWidget {
-  const FreshnessLabel({super.key, required this.freshness});
+  const FreshnessLabel({super.key, required this.freshness, this.reportTarget});
 
   final ContentFreshness freshness;
+
+  /// What "This looks out of date" reports in the details (FR-5), if anything.
+  final FreshnessReportTarget? reportTarget;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,7 @@ class FreshnessLabel extends StatelessWidget {
       child: InkWell(
         key: const Key('freshness-label'),
         borderRadius: BorderRadius.circular(6),
-        onTap: () => showFreshnessDetails(context, freshness),
+        onTap: () => showFreshnessDetails(context, freshness, reportTarget: reportTarget),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: Padding(
@@ -92,7 +95,9 @@ class ContentFreshnessLabel extends StatelessWidget {
     if (!_hasProviderScope(context)) return const SizedBox.shrink();
     return Consumer(builder: (context, ref, _) {
       final freshness = ref.watch(contentFreshnessProvider((kind: kind, key: itemKey))).valueOrNull;
-      return freshness == null ? const SizedBox.shrink() : FreshnessLabel(freshness: freshness);
+      return freshness == null
+          ? const SizedBox.shrink()
+          : FreshnessLabel(freshness: freshness, reportTarget: FreshnessReportTarget(kind.wireName, itemKey));
     });
   }
 }
@@ -108,7 +113,9 @@ class SeedFaqFreshnessLabel extends StatelessWidget {
     if (!_hasProviderScope(context)) return const SizedBox.shrink();
     return Consumer(builder: (context, ref, _) {
       final freshness = ref.watch(seedFaqFreshnessProvider(seedKey));
-      return freshness == null ? const SizedBox.shrink() : FreshnessLabel(freshness: freshness);
+      return freshness == null
+          ? const SizedBox.shrink()
+          : FreshnessLabel(freshness: freshness, reportTarget: FreshnessReportTarget('seed_faq', seedKey));
     });
   }
 }
@@ -175,19 +182,20 @@ Future<void> _open(BuildContext context, Uri url) async {
 }
 
 /// The details sheet: what was checked, how, against what, and when next.
-Future<void> showFreshnessDetails(BuildContext context, ContentFreshness f) {
+Future<void> showFreshnessDetails(BuildContext context, ContentFreshness f, {FreshnessReportTarget? reportTarget}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (context) => _FreshnessDetails(freshness: f),
+    builder: (context) => _FreshnessDetails(freshness: f, reportTarget: reportTarget),
   );
 }
 
 class _FreshnessDetails extends StatelessWidget {
-  const _FreshnessDetails({required this.freshness});
+  const _FreshnessDetails({required this.freshness, this.reportTarget});
 
   final ContentFreshness freshness;
+  final FreshnessReportTarget? reportTarget;
 
   @override
   Widget build(BuildContext context) {
@@ -268,9 +276,175 @@ class _FreshnessDetails extends StatelessWidget {
               'Items past their check-by date stay here so you still have them.',
               style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
+            if (reportTarget != null && _hasProviderScope(context)) _ReportButton(target: reportTarget!),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// "This looks out of date" (FR-5). Shown only while
+/// `content.freshness_reports` is on.
+class _ReportButton extends ConsumerWidget {
+  const _ReportButton({required this.target});
+
+  final FreshnessReportTarget target;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(contentFreshnessReportsEnabledProvider)) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: OutlinedButton.icon(
+        key: const Key('freshness-report'),
+        icon: const Icon(Icons.flag_outlined),
+        label: const Text('This looks out of date'),
+        onPressed: () async {
+          final canAddNote = ref.read(freshnessReportCanAddNoteProvider);
+          final service = ref.read(contentFreshnessServiceProvider);
+          final messenger = ScaffoldMessenger.maybeOf(context);
+          final navigator = Navigator.of(context);
+          final choice = await showFreshnessReportDialog(context, canAddNote: canAddNote);
+          if (choice == null) return;
+          final outcome = await service.report(target, choice.reason, note: choice.note, link: choice.link);
+          // Close the details so the answer is not hidden behind them.
+          if (navigator.mounted && navigator.canPop()) navigator.pop();
+          messenger?.showSnackBar(SnackBar(content: Text(freshnessReportMessage(outcome))));
+        },
+      ),
+    );
+  }
+}
+
+/// What the learner is told after sending a report.
+String freshnessReportMessage(FreshnessReportOutcome outcome) => switch (outcome) {
+      FreshnessReportOutcome.sent => 'Thanks. It is on the list to be checked.',
+      FreshnessReportOutcome.alreadySent => 'Thanks. You already reported this today.',
+      FreshnessReportOutcome.rateLimited => 'You have sent a lot of reports today. Please try again tomorrow.',
+      FreshnessReportOutcome.failed => 'The report could not be sent. Please try again later.',
+    };
+
+/// What the learner chose to send.
+class FreshnessReportChoice {
+  const FreshnessReportChoice(this.reason, {this.note, this.link});
+
+  final FreshnessReportReason reason;
+  final String? note;
+  final String? link;
+}
+
+/// Asks why it looks out of date. Guests pick a reason only; signed-in
+/// learners may add a short note and an https link.
+Future<FreshnessReportChoice?> showFreshnessReportDialog(BuildContext context, {required bool canAddNote}) {
+  return showDialog<FreshnessReportChoice>(
+    context: context,
+    builder: (_) => _FreshnessReportDialog(canAddNote: canAddNote),
+  );
+}
+
+class _FreshnessReportDialog extends StatefulWidget {
+  const _FreshnessReportDialog({required this.canAddNote});
+
+  final bool canAddNote;
+
+  @override
+  State<_FreshnessReportDialog> createState() => _FreshnessReportDialogState();
+}
+
+class _FreshnessReportDialogState extends State<_FreshnessReportDialog> {
+  FreshnessReportReason? _reason;
+  final _note = TextEditingController();
+  final _link = TextEditingController();
+
+  @override
+  void dispose() {
+    _note.dispose();
+    _link.dispose();
+    super.dispose();
+  }
+
+  String? get _linkError {
+    final link = _link.text.trim();
+    if (link.isEmpty) return null;
+    final uri = Uri.tryParse(link);
+    return uri != null && uri.scheme == 'https' && uri.host.isNotEmpty ? null : 'Use a link that starts with https://';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AlertDialog(
+      title: const Text('What looks out of date?'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('It goes on the list of things to check against the official source.'),
+            const SizedBox(height: 8),
+            RadioGroup<FreshnessReportReason>(
+              groupValue: _reason,
+              onChanged: (v) => setState(() => _reason = v),
+              child: Column(
+                children: [
+                  for (final r in FreshnessReportReason.values)
+                    RadioListTile<FreshnessReportReason>(
+                      key: Key('freshness-report-reason-${r.wireName}'),
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                      value: r,
+                      title: Text(r.label),
+                    ),
+                ],
+              ),
+            ),
+            if (widget.canAddNote) ...[
+              TextField(
+                key: const Key('freshness-report-note'),
+                controller: _note,
+                maxLength: 500,
+                maxLines: 3,
+                decoration: const InputDecoration(
+                  labelText: 'What is different? (optional)',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                key: const Key('freshness-report-link'),
+                controller: _link,
+                keyboardType: TextInputType.url,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                  labelText: 'Link to the official source (optional)',
+                  border: const OutlineInputBorder(),
+                  errorText: _linkError,
+                ),
+              ),
+            ] else
+              Text(
+                'Guests send a reason only. Sign in to add a note or a link.',
+                key: const Key('freshness-report-guest-note'),
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Not now')),
+        FilledButton(
+          key: const Key('freshness-report-send'),
+          onPressed: _reason == null || _linkError != null
+              ? null
+              : () => Navigator.of(context).pop(FreshnessReportChoice(
+                    _reason!,
+                    note: widget.canAddNote && _note.text.trim().isNotEmpty ? _note.text.trim() : null,
+                    link: widget.canAddNote && _link.text.trim().isNotEmpty ? _link.text.trim() : null,
+                  )),
+          child: const Text('Send'),
+        ),
+      ],
     );
   }
 }
