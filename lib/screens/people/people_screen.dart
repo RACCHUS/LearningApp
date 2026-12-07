@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/people/people_models.dart';
+import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/providers/display_name_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/people/for_me_section.dart';
 import 'package:learning_pwa/widgets/people/people_forms.dart';
+import 'package:learning_pwa/widgets/people/reply_widgets.dart';
 
 /// Progress › People (owner decision 11). The manager's side is called
 /// Manager mode; the learner's side names the person ("Shared with Mum").
@@ -27,7 +29,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
     // reload it on every visit: someone may have joined, shared or written.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ref.invalidate(peopleOverviewProvider);
+      refreshPeopleMessages(ref);
       ref.invalidate(learnSuggestionsProvider);
     });
   }
@@ -45,7 +47,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
             icon: const Icon(Icons.refresh),
             tooltip: 'Refresh',
             onPressed: () {
-              ref.invalidate(peopleOverviewProvider);
+              refreshPeopleMessages(ref);
               ref.invalidate(myAssignmentsProvider);
             },
           ),
@@ -132,6 +134,12 @@ class _PeopleBody extends ConsumerWidget {
     if (overview.age == AgeBand.unknown) return const AgeQuestionCard();
     final helping = overview.peopleIHelp;
     final sharingGroups = overview.groups.where((g) => g.iLearn).toList();
+    final replies = ref.watch(peopleRepliesEnabledProvider);
+    final unseen = replies
+        ? (ref.watch(unseenRepliesProvider).valueOrNull ?? const <UnseenReplies>[])
+        : const <UnseenReplies>[];
+    bool hasNewReply(String groupId, String userId) => unseen.any(
+        (u) => u.groupId == groupId && u.learnerId == userId && u.count > 0);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -141,7 +149,10 @@ class _PeopleBody extends ConsumerWidget {
           style: theme.textTheme.bodyMedium,
         ),
         const SizedBox(height: DesignTokens.space4),
-        ForMeSection(notes: overview.notes),
+        ForMeSection(
+          notes: overview.notes,
+          isTeen: overview.age == AgeBand.teen,
+        ),
         if (helping.isNotEmpty) ...[
           Text('Manager mode: people you help', style: theme.textTheme.titleMedium),
           const SizedBox(height: DesignTokens.space1),
@@ -158,7 +169,9 @@ class _PeopleBody extends ConsumerWidget {
                     key: ValueKey('people-helping-${p.group.id}-${p.member.userId}'),
                     leading: const Icon(Icons.person_outline),
                     title: Text(p.member.displayName),
-                    subtitle: Text(p.group.name),
+                    subtitle: Text(hasNewReply(p.group.id, p.member.userId)
+                        ? '${p.group.name} · New reply'
+                        : p.group.name),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.push(
                         '/progress/people/${p.group.id}/${p.member.userId}'),
@@ -196,6 +209,10 @@ class _PeopleBody extends ConsumerWidget {
           ),
         for (final g in overview.groups)
           _GroupCard(group: g, isAdult: overview.age == AgeBand.adult),
+        if (replies) ...[
+          const SizedBox(height: DesignTokens.space4),
+          const BlockedPeopleCard(),
+        ],
       ],
     );
   }

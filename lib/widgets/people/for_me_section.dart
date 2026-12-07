@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/widgets/people/people_forms.dart';
+import 'package:learning_pwa/widgets/people/reply_widgets.dart';
 
 /// What people suggested to me, open ones and ones done in the last 30 days.
 final myAssignmentsProvider =
@@ -25,9 +27,13 @@ String _itemRoute(PeopleItem i) => switch (i.kind) {
 /// The learner's side (MM-5): suggestions and notes from the people they
 /// share with, named by those people. Never the word "manager".
 class ForMeSection extends ConsumerStatefulWidget {
-  const ForMeSection({super.key, required this.notes});
+  const ForMeSection({super.key, required this.notes, this.isTeen = false});
 
   final List<PeopleNote> notes;
+
+  /// Under 18: replies tell them their parent or guardian sees them, and
+  /// "Makes me feel unsafe" is offered when reporting.
+  final bool isTeen;
 
   @override
   ConsumerState<ForMeSection> createState() => _ForMeSectionState();
@@ -84,6 +90,10 @@ class _ForMeSectionState extends ConsumerState<ForMeSection> {
     final assignments =
         ref.watch(myAssignmentsProvider).valueOrNull ?? const [];
     final notes = widget.notes;
+    final replies = ref.watch(peopleRepliesEnabledProvider);
+    final threads = replies
+        ? (ref.watch(myNoteThreadsProvider).valueOrNull ?? const {})
+        : const <String, MyNoteThread>{};
     if (assignments.isEmpty && notes.isEmpty) return const SizedBox.shrink();
     final date = MaterialLocalizations.of(context).formatMediumDate;
     return Column(
@@ -110,16 +120,30 @@ class _ForMeSectionState extends ConsumerState<ForMeSection> {
                       if (a.note != null && a.note!.isNotEmpty) a.note!,
                     ].join(' · ')),
                     onTap: () => context.push(_itemRoute(a.item)),
-                    trailing: a.isDone
-                        ? TextButton(
-                            onPressed: () => _setDone(a, false),
-                            child: const Text('Not done'),
-                          )
-                        : TextButton(
-                            key: ValueKey('people-suggestion-done-${a.id}'),
-                            onPressed: () => _setDone(a, true),
-                            child: const Text('Mark done'),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        a.isDone
+                            ? TextButton(
+                                onPressed: () => _setDone(a, false),
+                                child: const Text('Not done'),
+                              )
+                            : TextButton(
+                                key: ValueKey('people-suggestion-done-${a.id}'),
+                                onPressed: () => _setDone(a, true),
+                                child: const Text('Mark done'),
+                              ),
+                        if (replies && a.note != null && a.note!.isNotEmpty)
+                          MessageMenu(
+                            kind: PeopleMessageKind.assignment,
+                            messageId: a.id,
+                            writerName: a.fromName,
+                            canBlock: !a.leads,
+                            offerUnsafe: widget.isTeen,
+                            onChanged: () => ref.invalidate(myAssignmentsProvider),
                           ),
+                      ],
+                    ),
                   ),
               ],
             ),
@@ -133,18 +157,93 @@ class _ForMeSectionState extends ConsumerState<ForMeSection> {
             child: Column(
               children: [
                 for (final n in notes)
-                  ListTile(
-                    title: Text(n.body),
-                    subtitle: Text([
-                      'From ${n.fromName}',
-                      if (n.createdAt != null) date(n.createdAt!.toLocal()),
-                    ].join(' · ')),
+                  _NoteTile(
+                    note: n,
+                    thread: replies ? threads[n.id] : null,
+                    isTeen: widget.isTeen,
+                    date: date,
                   ),
               ],
             ),
           ),
           const SizedBox(height: DesignTokens.space4),
         ],
+      ],
+    );
+  }
+}
+
+/// One note for me: who wrote it and when, my replies under it, and, while
+/// replies are on, Reply and the Report / Block menu.
+class _NoteTile extends ConsumerWidget {
+  const _NoteTile({
+    required this.note,
+    required this.thread,
+    required this.isTeen,
+    required this.date,
+  });
+
+  final PeopleNote note;
+
+  /// Null while replies are off: the note shows as in Phase 2.
+  final MyNoteThread? thread;
+  final bool isTeen;
+  final String Function(DateTime) date;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = thread;
+    final theme = Theme.of(context);
+    return Column(
+      key: ValueKey('people-note-${note.id}'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ListTile(
+          title: Text(note.body),
+          subtitle: Text([
+            'From ${note.fromName}',
+            if (note.createdAt != null) date(note.createdAt!.toLocal()),
+          ].join(' · ')),
+          trailing: t == null
+              ? null
+              : MessageMenu(
+                  kind: PeopleMessageKind.note,
+                  messageId: note.id,
+                  writerName: note.fromName,
+                  canBlock: t.canBlock,
+                  offerUnsafe: isTeen,
+                ),
+        ),
+        if (t != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+                DesignTokens.space4, 0, DesignTokens.space4, DesignTokens.space2),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final r in t.replies)
+                  Text('You replied: ${r.body}',
+                      style: theme.textTheme.bodySmall),
+                if (t.canReply)
+                  TextButton.icon(
+                    key: ValueKey('people-note-reply-${note.id}'),
+                    icon: const Icon(Icons.reply),
+                    label: const Text('Reply'),
+                    onPressed: () async {
+                      final sent = await showDialog<bool>(
+                        context: context,
+                        builder: (_) => ReplyDialog(
+                          noteId: note.id,
+                          toName: note.fromName,
+                          isTeen: isTeen,
+                        ),
+                      );
+                      if (sent == true) ref.invalidate(myNoteThreadsProvider);
+                    },
+                  ),
+              ],
+            ),
+          ),
       ],
     );
   }
