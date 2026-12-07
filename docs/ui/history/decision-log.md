@@ -230,3 +230,11 @@ Help when stuck, Phase 6 of [`docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md
 | # | Finding | Resolution |
 |---|---|---|
 | **K3** | **A struggling learner had no help on a question short of the answer, and a learner back from a break faced the whole pile of reviews and "Review backlog needs attention."** Step-by-step help is among the best-supported ways to learn (VanLehn 2011); missing days does not harm a habit (Lally et al. 2010), but a large backlog is a common reason to quit spaced review (practitioner experience, weak). | §5.6 gains a clarification: **Show a hint** under lesson practice questions, from reviewed Bridge blocks, never the answer, never on checks, diagnostics or practice exams; an answer after a hint is never a first try. §5.2 gains §5.2.2: after a week away and with more than 10 due, review offers at most 10 at a time for a week, with a plain welcome back; precedence is unchanged. Two checklist lines. |
+
+### 1.17 Changes in v1.14 (2026-12-07)
+
+Four switches go on (migration `20261213190000`, owner: "Approve all four", 2026-12-07). No rule changes: the screens are the ones J2, L1 and K3 describe.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J3** | **The owner approved the wording of #567, #566 and #569 and asked for the four switches to go on.** The live web release carries all three, and the independent AI review of every hint pairing (D-16) is recorded in `content/hints/reviews/2026-12-07/`. | `people.note_replies` (J2), `people.study_partners` (L1), `learning.hints` and `learning.return_catch_up` (K3) are on, still labelled Experimental. Turning any off in the admin UI hides it again and deletes nothing. |

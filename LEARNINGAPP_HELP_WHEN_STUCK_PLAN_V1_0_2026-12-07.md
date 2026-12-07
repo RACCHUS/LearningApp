@@ -4,7 +4,7 @@
 
 **Scope:** Phase 6 of `docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md` (Part 3), also listed in `LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md` §12: **hints on practice items** and **a gentle catch-up after a break**. The reasons are in the same doc, Part 1 (1.2 "Where a struggling learner still feels judged", 1.3 "What is missing").
 
-**Owner rules that apply:** engineering calls, merges and guarded deploys are delegated. New learner-facing wording and turning a switch ON in production need the owner's yes in chat. Both new switches stay **OFF** in production. UI rules in `docs/ui/` change with the code (change-control entry when Learn's next action changes).
+**Owner rules that apply:** engineering calls, merges and guarded deploys are delegated. New learner-facing wording and turning a switch ON in production need the owner's yes in chat. Both new switches stayed **OFF** in production until the owner's yes ("Approve all four", 2026-12-07); since then both are **ON** (migration `20261213190000`), after the independent review of the hint map (`content/hints/reviews/2026-12-07/`). UI rules in `docs/ui/` change with the code (change-control entry when Learn's next action changes).
 
 **Not in this phase:** hints written by AI at runtime (paid, and not reviewed); hints on review cards, diagnostics, practice exams, held-out checks or reference drills; any streak, reminder or notification change; the Phase 0 wording fixes in `session_results_screen.dart` and `answer_feedback.dart` (other work owns those files; this phase does not touch them).
 
