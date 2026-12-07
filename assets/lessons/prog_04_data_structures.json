@@ -1,4 +1,11 @@
 {
+  "freshness": {
+    "volatility_class": "V1",
+    "added": "2026-06-30",
+    "last_changed": "2026-06-30",
+    "check_by": "2028-06-30",
+    "checks": []
+  },
   "title": "Data Structures: Lists & Maps",
   "description": "Learn how to store and organize collections of data using lists, maps, and sets.",
   "tags": ["programming", "beginner", "fundamentals", "data-structures"],

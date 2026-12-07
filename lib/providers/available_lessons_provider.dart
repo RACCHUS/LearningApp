@@ -152,7 +152,11 @@ Lesson _parseAssetLesson(String path, Map<String, dynamic> json) {
       .last
       .replaceAll(RegExp(r'\.json$'), '')
       .replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
-  final now = DateTime.utc(2026, 1, 1);
+  // Dates come from the lesson's `freshness` block (when it was added and
+  // last changed); the fixed date is only a fallback for files without one.
+  final freshness = json['freshness'] is Map ? json['freshness'] as Map : const {};
+  final now = _freshnessDay(freshness['added']) ?? DateTime.utc(2026, 1, 1);
+  final lastChanged = _freshnessDay(freshness['last_changed']) ?? now;
   const userId = bundledLessonOwner;
 
   final concepts = (json['concepts'] as List? ?? const [])
@@ -223,10 +227,13 @@ Lesson _parseAssetLesson(String path, Map<String, dynamic> json) {
     emoji: json['emoji']?.toString(),
     tags: tags,
     createdAt: now,
-    updatedAt: now,
+    updatedAt: lastChanged,
     userId: userId,
     terms: terms,
     questions: questions,
     concepts: concepts,
   );
 }
+
+DateTime? _freshnessDay(Object? value) =>
+    value is String ? DateTime.tryParse('${value}T00:00:00Z') : null;

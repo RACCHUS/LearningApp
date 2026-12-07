@@ -1,6 +1,6 @@
 # Content freshness learners can see
 
-**Status:** Plan, 2026-12-06. The owner made four decisions the same day ([Part 1](#part-1-owner-decisions-2026-12-06)). Nothing in this plan is built yet; [Part 3](#part-3-what-already-exists) lists the parts that already exist.
+**Status:** Plan, 2026-12-06. The owner made four decisions the same day ([Part 1](#part-1-owner-decisions-2026-12-06)). FR-1 and FR-2 are built (2026-12-07, [Part 7](#part-7-build-steps)); learners see nothing new until FR-3. [Part 3](#part-3-what-already-exists) lists what existed before.
 **Why:** A learning app is only as trustworthy as its facts. Exam rules, licence requirements, software menus and wage figures change. Learners should be able to see, on anything that states a fact, **when it was last checked, who or what checked it, what it was checked against, and when it is due for a re-check**. When something is overdue they still see it, with a clear note. There has to be a working way to get it updated.
 
 ---
@@ -63,11 +63,11 @@ These reuse the existing classes (`private.target_version_freshness`) and extend
 | Course check-by dates and freshness class; daily `raise_due_curriculum_refresh_items`; source-change reports | `supabase/migrations/20261122010000_curriculum_freshness.sql`, `.github/workflows/curriculum-freshness.yml`, `tool/check_open_source_versions.py` | **No.** The table is private, and raising an item "changes nothing learners see" |
 | Owner review list | `lib/screens/governance/curriculum_freshness_screen.dart` | Admin only |
 | Source fetch date in course manifests | all 12 `content/*.yaml` have `retrieved_at` | No |
-| Check-by date in the manifest file | only 6 of 12 (Excel, Sheets, Word, PowerPoint, both OpenStax books). The other 6 were backfilled in the database only | No |
+| Freshness class in the manifest file | only 6 of 12 (Excel, Sheets, Word, PowerPoint, both OpenStax books). **In production, 20 of 26 published versions had no check-by date at all**, including both CLEP courses and every seeded exam and certification, so the daily job never raised them (found 2026-12-07; fixed by FR-1's backfill) | No |
 | Release fetch date of taxonomy sources | `ProvenanceInspectorSheet` in the lesson reader | **Yes** ("Retrieved: …") |
 | Official issuer/regulator links: `verified_at` | `catalog_verified_destinations` | No. The card says only "Reviewed issuer source" |
 | Exam rule lists: `effectiveFrom`, `sourceCheckedAt`, revision | `lib/models/assessment_engine/exam_reference_manifest.dart` | Revision number only, with no date |
-| Built-in FAQ answers (37, some regulated, such as Florida CNA renewal) | `lib/data/seed_faqs_catalog.dart` | Source text only. All share one placeholder date (2026-10-31); none has a check-by date or is on the review list |
+| Built-in FAQ answers (36, some regulated, such as Florida CNA renewal) | `lib/data/seed_faqs_catalog.dart` | Source text only. All share one placeholder date (2026-10-31); none has a check-by date or is on the review list |
 | Bundled lessons (7) | `assets/lessons/` | No dates at all |
 | Guides site pages | `public_site/content/pages.json` → `review_note()` | **Yes:** who checked, when, and owner approval. No check-by date |
 | Who-checked precedent | `reviewer_kind` `ai`/`human` + `reviewer_model` (`20261124030000_held_out_ai_review.sql`) | n/a |
@@ -100,7 +100,7 @@ A person (the owner or a verified educator) can also check an item. The label th
 
 Extend the existing validators so that a fact-bearing item can't merge without its dates:
 
-- **Course manifests:** `volatility_class` and `review_by` are required in the file, not only in the database. This fixes the 6 manifests that lack them.
+- **Course manifests:** `volatility_class` is required in the file, not only in the database, and V3 also needs `review_by`. This fixes the 6 manifests that lacked them.
 - **FAQ answers:** each needs a source edition, last checked, checked by, check by and class. The shared placeholder date goes.
 - **Bundled lessons:** each needs the same fields in its JSON.
 - **Exam rule lists and links:** already dated in the database. The guard checks that the learner-facing read returns the dates.
@@ -110,8 +110,8 @@ Extend the existing validators so that a fact-bearing item can't merge without i
 
 | Step | What | Size | Status |
 |---|---|---|---|
-| **FR-1** | Data: a content-check record (append-only: item, version, checked at, checker kind/label/model, method, sources, result) and a public read of the latest check and check-by date per published item. Backfill from what exists (`retrieved_at`, `verified_at`, `sourceCheckedAt`, guides-site reviews) | M | Not started |
-| **FR-2** | Fill the gaps in content: dates and classes for the 37 FAQ answers, the 7 bundled lessons and the 6 manifests; then the CI guard (Part 6) | M | Not started |
+| **FR-1** | Data: a content-check record (append-only: item, version, checked at, checker kind/label/model, method, sources, result) and a public read of the latest check and check-by date per published item. Backfill from what exists (`retrieved_at`, `verified_at`, `sourceCheckedAt`, guides-site reviews) | M | **Built** (migration `20261213080000_content_checks.sql`): `record_content_check` (service role), `get_content_freshness` behind `content.freshness_labels` (OFF), backfilled check-by dates for every published version and one check per official link and licence pathway |
+| **FR-2** | Fill the gaps in content: dates and classes for the 37 FAQ answers, the 7 bundled lessons and the 6 manifests; then the CI guard (Part 6) | M | **Built**: 36 FAQ answers and 6 bundled lessons dated (the plan first said 37 and 7: the extra FAQ was a miscount and the 7th lesson file is practice data, not facts); 6 manifests classed, including both CLEP generators; `tool/verify_content_freshness.py` in CI |
 | **FR-3** | Learner labels: one shared widget showing the current/overdue/could-not-confirm states and a details sheet, on goal page, lesson footer, FAQ, official-link card and exam rules card. Update the UI rules in `docs/ui/` in the same PR | M | Not started |
 | **FR-4** | Review list: add the reasons `link_broken` and `learner_report` and the result states; a monthly link check; extend the source check to exam rules | S–M | Not started |
 | **FR-5** | "This looks out of date" for guests and signed-in learners (Part 5) | M | Not started |

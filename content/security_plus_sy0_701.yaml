@@ -28,6 +28,9 @@ target:
   version_code: "SY0-701"
   version_title: "CompTIA Security+ (SY0-701) Official Blueprint Edition"
   version_description: "Comprehensive curriculum aligned with CompTIA SY0-701 exam objectives across all 5 core security domains."
+  # Plan v2.6 §7.1 / content freshness plan: Official certification (V3): CompTIA replaces exam series every few years, so check early.
+  volatility_class: "V3"
+  review_by: "2027-01-31"
 
 stimuli:
   - id: "stim-incident-db-audit"

@@ -1,4 +1,11 @@
 {
+  "freshness": {
+    "volatility_class": "V1",
+    "added": "2026-06-30",
+    "last_changed": "2026-06-30",
+    "check_by": "2028-06-30",
+    "checks": []
+  },
   "title": "Control Flow: Decisions & Loops",
   "description": "Master if/else statements, loops, and how programs make decisions and repeat actions.",
   "tags": ["programming", "beginner", "fundamentals", "control-flow"],

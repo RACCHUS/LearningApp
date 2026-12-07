@@ -1,4 +1,11 @@
 {
+  "freshness": {
+    "volatility_class": "V1",
+    "added": "2026-06-30",
+    "last_changed": "2026-06-30",
+    "check_by": "2028-06-30",
+    "checks": []
+  },
   "id": "a7f3c2e1-9b4d-4e6a-8c12-3f5d7e9a1b20",
   "title": "Recursion",
   "description": "Understand how a function can solve a problem by calling itself. Learn base cases, the call stack, and when recursion beats a loop.",

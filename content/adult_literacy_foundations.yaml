@@ -27,6 +27,8 @@ target:
   version_code: "LIT-2026"
   version_title: "Sublexical Orthographic & Environmental Literacy (LIT-2026)"
   version_description: "Untimed decoding mastery, phonemic awareness, grapheme-phoneme mapping, CVC patterns, and high-stakes survival environmental vocabulary grounded in Tighe et al. (2026) and Haladyna (2002)."
+  # Plan v2.6 §7.1 / content freshness plan: Slow-changing (V1): review every 24 months.
+  volatility_class: "V1"
 
 domains:
   # --------------------------------------------------------------------------

@@ -54,4 +54,16 @@ void main() {
     expect(set.concepts, recursion.concepts);
     expect(set.questions, recursion.questions);
   });
+
+  test('bundled lessons carry the dates in their freshness block', () async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    final lessons = await container.read(assetLessonsProvider.future);
+
+    for (final lesson in lessons) {
+      expect(lesson.createdAt, DateTime.utc(2026, 6, 30), reason: lesson.id);
+      expect(lesson.updatedAt, DateTime.utc(2026, 6, 30), reason: lesson.id);
+    }
+  });
 }

@@ -1,4 +1,11 @@
 {
+  "freshness": {
+    "volatility_class": "V1",
+    "added": "2026-06-30",
+    "last_changed": "2026-06-30",
+    "check_by": "2028-06-30",
+    "checks": []
+  },
   "title": "Variables & Data Types",
   "description": "Learn the building blocks of programming — how to store and work with different kinds of data.",
   "tags": ["programming", "beginner", "fundamentals", "variables"],
