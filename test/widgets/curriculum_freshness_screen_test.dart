@@ -32,7 +32,13 @@ void main() {
              'last_result': 'could_not_confirm'},
             {'id': 'l2', 'item_kind': 'license_pathway', 'item_key': 'p1',
              'label': 'Nursing checklist (revision 2)', 'reason': 'learner_report',
-             'detail': 'The official source says something different', 'report_count': 3},
+             'detail': 'The official source says something different', 'report_count': 3,
+             'reports': [
+               {'reason': 'source_differs', 'note': 'Fees changed in 2027', 'link': 'https://example.org/fees',
+                'reporter_kind': 'signed_in', 'created_at': '2026-12-07T10:00:00Z'},
+               {'reason': 'link_broken', 'note': null, 'link': null,
+                'reporter_kind': 'visitor', 'created_at': '2026-12-06T10:00:00Z'},
+             ]},
           ],
           'checked_items': [
             {'item_kind': 'official_link', 'item_key': 'ns/board',
@@ -47,6 +53,9 @@ void main() {
     expect(find.textContaining('HTTP 404 · Last check: could not confirm'), findsOneWidget);
     expect(find.text('Reported by learners: Nursing checklist (revision 2)'), findsOneWidget);
     expect(find.textContaining('· 3 reports'), findsOneWidget);
+    expect(find.textContaining('• 2026-12-07 Signed-in learner: official source differs "Fees changed in 2027" <https://example.org/fees>'),
+        findsOneWidget);
+    expect(find.textContaining('• 2026-12-06 Visitor: link does not work'), findsOneWidget);
     expect(find.text('Official links, licence steps and exam rules (1)'), findsOneWidget);
     expect(find.text('Official link · check by 2027-04-12'), findsOneWidget);
   });
