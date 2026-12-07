@@ -242,11 +242,11 @@ void main() {
     testWidgets('guests see where progress is kept', (tester) async {
       await pump(tester, router());
       expect(find.text(LearnZeroState.guestNote), findsOneWidget);
-      // Guest progress is not copied to an account at sign-in.
-      expect(
-        LearnZeroState.guestNote.toLowerCase(),
-        isNot(contains('everywhere')),
-      );
+      // Guest progress moves to an account only if the learner says yes
+      // when they log in, so the note offers it ("can keep"), never more.
+      final note = LearnZeroState.guestNote.toLowerCase();
+      expect(note, contains('can keep'));
+      expect(note, isNot(contains('everywhere')));
     });
 
     testWidgets('signed-in learners do not see the guest note', (tester) async {

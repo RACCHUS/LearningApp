@@ -36,8 +36,8 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 │  │  [ Start with pictures ]                   │  │
 │  │  ( 🔊 Hear how to start )                  │  │
 │  └────────────────────────────────────────────┘  │
-│  No account needed. Without one, your progress   │  ← guests only
-│         is saved on this device only.            │
+│   No account needed. If you log in later, you    │  ← guests only
+│              can keep what you did.              │
 └──────────────────────────────────────────────────┘
 ```
 
@@ -46,7 +46,7 @@ In five seconds a first-time visitor should know what is different here, what is
 - **Value line** (body large): how learning works here, in one line. Every part must be true for every goal; don't promise a short check, because not every goal has one.
 - **Offer line**: names what the app offers, so "something" means something. On phones (<600dp) it gives way to the examples when there are any: they say the same thing in less room.
 - **For example:** up to four real goals as small outlined buttons (not `ActionChip`, which Flutter web announces as a checkbox), one each for an exam, a certification, a course and a career. They come from trusted goals that have something to study, first by title (`lib/widgets/learn/example_goals.dart`). They are examples to pick, not recommendations: no ranking or personalisation. A button opens the goal's page, and nothing starts until the learner chooses there. The row is hidden while loading, on error, or when there are none.
-- **Guest note** (guests only, a footer under the reading card so it never pushes the card down): "No account needed. Without one, your progress is saved on this device only." It promises no more than that: a guest's progress reaches an account only if the learner says yes when they log in (§5.1D), so the note must not say logging in keeps it.
+- **Guest note** (guests only, a footer under the reading card so it never pushes the card down): "No account needed. If you log in later, you can keep what you did." It says *can*: a guest's progress reaches an account only if the learner says yes when they log in (§5.1D), so the note must not say logging in keeps it by itself.
 - **App name**: in the expanded side rail; on screens without the rail (<900dp), as a small line above the title.
 - **Phones (<600dp): the reading card comes straight after the two main choices**, then the examples and links. People who can't read can't read "scroll down", so **Start with pictures** must be on screen without scrolling; the Playwright walk checks it ends above the bottom bar at 375×812 and 375×667. Wider screens keep the order shown above.
 
