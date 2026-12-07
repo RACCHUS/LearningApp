@@ -104,11 +104,12 @@ This **is onboarding**. There is no welcome screen, setup wizard, daily-goal pic
 └──────────────────────────────────────────┘
 ```
 
-That is the entire viewport. Anything not in that diagram does not appear on Learn, except these (v1.8, entry I1). The middle two take no space unless they apply:
+That is the entire viewport. Anything not in that diagram does not appear on Learn, except these (v1.8, entry I1; v1.9, J1). The middle ones take no space unless they apply:
 
 - **Standard / Fast selector** (`LearningApproachSelector`, TEL-04): one quiet line above the Continue card, only for target contexts that support Fast. It stays because Fast must remain available (see `AGENTS.md`).
 - **Outside resource step** (`OutsideStepCard`, companion EX-4): under the Continue card, the next part of an outside book or course the learner added to this goal. An offer beside the app's own next step, never instead of it.
 - **Fast recommendation** (`SecondaryFastRecommendationCard`, RESUME-01): when Fast mode would pick a different lesson than the one being resumed.
+- **A suggestion from People** (`SuggestionLine`, v1.9, J1): one quiet line under the Continue card, "Mum suggests: Fractions" with **Open**, only while `people.assignments_in_learn` is on. Never more than one; see §5.2.0.
 - **Reading entry**: a compact card, last on the screen — book icon, "Learn to read and write" and a speaker on one line, a full-width outlined **Start with pictures** (or **Continue with pictures**) button below. It is outlined, not filled, so the Continue card's button stays the most noticeable control. People who can't read must always be able to find it, even after they've started something else.
 
 **The same layout serves non-lesson contexts unchanged** (B2) — only the payload differs, and the orientation line collapses when there are no breadcrumbs:

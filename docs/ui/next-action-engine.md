@@ -20,6 +20,7 @@ class ReviewActivity   extends LearningActivity { final List<String> conceptIds;
 sealed class NextAction {}
 class ChooseSomething   extends NextAction {}                              // zero state
 class ResumeActivity    extends NextAction { LearningActivity a; int i; }  // partially done
+class AssignedActivity  extends NextAction { AssignedItem item; }          // a parent's suggestion (2a)
 class ReinforceConcepts extends NextAction { ReviewActivity a; }           // targeted remediation
 class StartActivity     extends NextAction { LearningActivity a; }         // next available
 class ReviewOnly        extends NextAction { ReviewActivity a; }           // nothing left but reviews
@@ -28,12 +29,21 @@ class ContextComplete   extends NextAction {}                              // no
 
 | # | Condition | Primary action | Rationale line shown |
 |---|---|---|---|
-| 1 | No non-archived contexts | `ChooseSomething` | — |
+| 1 | No non-archived contexts | `ChooseSomething` (or `AssignedActivity` when 2a's suggestion exists) | — |
 | 2 | `ResumePointer` has `0 < itemIndex < itemCount` | `ResumeActivity` | "Picking up where you left off." |
+| 2a | An open suggestion from the learner's parent or guardian while the learner is under 18, for something other than the active context | `AssignedActivity` — **Open** goes to the goal, course or lesson; **Choose something else** goes to Library | "From Mum." |
 | 3 | Last activity's post-check accuracy `< 0.6` on ≥3 concepts | `ReinforceConcepts` | "You missed these last time." |
 | 4 | The context yields a next available activity | `StartActivity` | *(none — trivial reason, stays silent per §1.2h)* |
 | 5 | No activity remains **and** `dueCount > 0` | `ReviewOnly` — "Review 23 concepts · ~9 min" **+ the §5.2.1 offer as secondary** | "You've finished the material here." |
 | 6 | No activity remains, nothing due | `ContextComplete` — the §5.2.1 offer as primary | "You've finished this course." |
+
+#### 5.2.0 Suggestions from People (v1.9, J1)
+
+Behind `people.assignments_in_learn` (default **OFF**). People in a learner's group can suggest a goal, course or lesson (Manager mode). The engine receives the open ones as `List<AssignedItem>`; with the switch off the list is empty and Learn is unchanged.
+
+- **Adults (and anyone whose suggestion is not from their parent):** a suggestion never becomes the primary action. Learn shows **one quiet line** under the Continue card, styled like the review prompt: "Mum suggests: Fractions", the date and note under it, and an outlined **Open**. Only one line: the open suggestion with the nearest date, else the oldest (`NextActionEngine.firstAssignment`). It is left out when it is what the learner is already studying. §8.2 stands: the learner's own choice leads.
+- **Under-18s with a suggestion from their parent or guardian** (the server's `leads`): case 2a. A half-done activity still comes first. If the suggestion is the active context itself, the context simply continues. When the learner has nothing started, the suggestion replaces the zero state's first screen. The learner can still choose something else; the suggestion stays primary until it is marked done or withdrawn. See §8.2's exception.
+- Built in `lib/services/next_action_engine.dart` (`AssignedItem`, `AssignedActivity`, `suggestionLine`), `lib/widgets/learn/suggestion_line.dart` and `learnSuggestionsProvider` (`lib/providers/people_provider.dart`).
 
 #### 5.2.1 The context-exhausted offer (C1)
 

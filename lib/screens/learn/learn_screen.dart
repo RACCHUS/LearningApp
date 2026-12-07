@@ -5,6 +5,7 @@ import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/learning_strategy_provider.dart';
 import 'package:learning_pwa/providers/next_action_provider.dart';
+import 'package:learning_pwa/providers/people_provider.dart';
 import 'package:learning_pwa/services/next_action_engine.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/companion/outside_study_widgets.dart';
@@ -15,6 +16,7 @@ import 'package:learning_pwa/widgets/learn/context_switcher.dart';
 import 'package:learning_pwa/widgets/learn/continue_card.dart';
 import 'package:learning_pwa/widgets/learn/learning_approach_selector.dart';
 import 'package:learning_pwa/widgets/learn/review_prompt.dart';
+import 'package:learning_pwa/widgets/learn/suggestion_line.dart';
 import 'package:learning_pwa/widgets/learn/zero_state.dart';
 import 'package:learning_pwa/widgets/literacy/pwa_audio_unlock_banner.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_entry_banner.dart';
@@ -73,6 +75,12 @@ class LearnScreen extends ConsumerWidget {
                     ),
                     dueCount:
                         ref.watch(activeDueCountProvider).valueOrNull ?? 0,
+                    suggestion: engine.suggestionLine(
+                      next,
+                      ref.watch(learnSuggestionsProvider).valueOrNull ??
+                          const [],
+                      activeContext: contextsState.active,
+                    ),
                   ),
                 ),
               ),
@@ -106,6 +114,9 @@ class _LearnBody extends StatelessWidget {
   final bool showReviewPrompt;
   final int dueCount;
 
+  /// Something a person in People suggested, shown as one quiet line.
+  final AssignedItem? suggestion;
+
   const _LearnBody({
     required this.action,
     this.zeroStateMinHeight = 0,
@@ -113,14 +124,24 @@ class _LearnBody extends StatelessWidget {
     this.secondaryFastRationale,
     required this.showReviewPrompt,
     required this.dueCount,
+    this.suggestion,
   });
 
   @override
   Widget build(BuildContext context) {
     if (action is ChooseSomething) {
-      return LearnZeroState(
+      final zero = LearnZeroState(
         catalogEmpty: (action as ChooseSomething).catalogEmpty,
         minHeight: zeroStateMinHeight,
+      );
+      if (suggestion == null) return zero;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SuggestionLine(item: suggestion!),
+          const SizedBox(height: DesignTokens.space5),
+          zero,
+        ],
       );
     }
 
@@ -130,6 +151,10 @@ class _LearnBody extends StatelessWidget {
         const LearningApproachSelector(),
         const SizedBox(height: DesignTokens.space3),
         ContinueCard(action: action),
+        if (suggestion != null) ...[
+          const SizedBox(height: DesignTokens.space5),
+          SuggestionLine(item: suggestion!),
+        ],
         const OutsideStepCard(),
         if (secondaryFastAction != null) ...[
           const SizedBox(height: DesignTokens.space4),
