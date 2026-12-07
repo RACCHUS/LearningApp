@@ -944,9 +944,9 @@ select is(
 
 -- Full source attribution check across all 18 pilot answers (1 test)
 select is(
-  (select count(*)::integer from public.community_answers a join public.community_questions q on q.id = a.question_id where q.is_seeded = true and q.id <> '00000000-0000-0000-0000-000000000201' and a.is_accepted = true and a.body_markdown like '%Source:%' and a.body_markdown like '%Verified October 2026%' and a.body_markdown like '%Platform-curated%'),
+  (select count(*)::integer from public.community_answers a join public.community_questions q on q.id = a.question_id where q.is_seeded = true and q.id <> '00000000-0000-0000-0000-000000000201' and a.is_accepted = true and a.body_markdown like '%Source:%' and (a.body_markdown like '%Verified October 2026%' or a.body_markdown like '%Checked against the official text on 6 December 2026%') and a.body_markdown like '%Platform-curated%'),
   18,
-  'All 18 accepted pilot answers have full Source attribution, October 2026 verification, and platform disclaimer'
+  'All 18 accepted pilot answers have full Source attribution, a dated check, and platform disclaimer'
 );
 
 -- Upgrade Idempotency from Migration 58 baseline (retitle 4 questions to old titles and rerun seeder) (6 tests)

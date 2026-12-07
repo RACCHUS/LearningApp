@@ -104,5 +104,25 @@ void main() {
         }
       },
     );
+
+    test('question and answer text matches the manifest word for word', () {
+      final json =
+          jsonDecode(
+                File('data/seed_faqs/seed_faqs_manifest.json').readAsStringSync(),
+              )
+              as Map<String, dynamic>;
+      final questions = {for (final q in SeedFaqsCatalog.allQuestions) q.id: q};
+      for (final raw in json['faqs'] as List<dynamic>) {
+        final faq = raw as Map<String, dynamic>;
+        final id = faq['id'] as String;
+        expect(questions[id]!.title, faq['title'], reason: id);
+        expect(questions[id]!.bodyMarkdown, faq['body_markdown'], reason: id);
+        expect(
+          SeedFaqsCatalog.getAnswersForQuestion(id).first.bodyMarkdown,
+          '${faq['answer_markdown']}\n\nSource: ${faq['source_citation']}',
+          reason: id,
+        );
+      }
+    });
   });
 }
