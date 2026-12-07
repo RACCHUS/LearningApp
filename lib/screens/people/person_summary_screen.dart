@@ -5,7 +5,9 @@ import 'package:learning_pwa/providers/people_provider.dart';
 import 'package:learning_pwa/screens/people/people_screen.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
+import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/widgets/people/people_forms.dart';
+import 'package:learning_pwa/widgets/people/reply_widgets.dart';
 import 'package:learning_pwa/widgets/people/suggest_dialogs.dart';
 
 typedef SummaryKey = ({String groupId, String learnerId});
@@ -225,27 +227,11 @@ class PersonSummaryBody extends ConsumerWidget {
           ),
         ),
         if (s.notes.isNotEmpty)
-          Card(
-            key: const ValueKey('person-notes'),
-            child: Padding(
-              padding: const EdgeInsets.all(DesignTokens.space4),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Notes', style: theme.textTheme.titleMedium),
-                  for (final n in s.notes)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
-                      title: Text(n.body),
-                      subtitle: Text([
-                        'from ${n.mine ? 'you' : n.fromName}',
-                        n.seen ? 'seen' : 'not seen yet',
-                      ].join(' · ')),
-                    ),
-                ],
-              ),
-            ),
+          _NotesCard(
+            notes: s.notes,
+            learnerName: s.displayName,
+            groupId: groupId,
+            learnerId: learnerId,
           ),
       ],
     );
@@ -370,6 +356,129 @@ class _SuggestAndNote extends ConsumerWidget {
             )),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Notes left for this person, and, while replies are on, their replies to
+/// mine (a parent also sees their teenager's replies to others). Replies to me
+/// count as seen once shown here.
+class _NotesCard extends ConsumerStatefulWidget {
+  const _NotesCard({
+    required this.notes,
+    required this.learnerName,
+    required this.groupId,
+    required this.learnerId,
+  });
+
+  final List<PeopleNote> notes;
+  final String learnerName;
+  final String groupId;
+  final String learnerId;
+
+  @override
+  ConsumerState<_NotesCard> createState() => _NotesCardState();
+}
+
+class _NotesCardState extends ConsumerState<_NotesCard> {
+  final _markedSeen = <String>{};
+
+  Future<void> _markSeen(List<NoteReply> replies) async {
+    final ids = [
+      for (final r in replies)
+        if (r.toMe && !r.seen && !_markedSeen.contains(r.id)) r.id,
+    ];
+    if (ids.isEmpty) return;
+    _markedSeen.addAll(ids);
+    try {
+      await ref.read(peopleServiceProvider).markRepliesSeen(ids);
+      ref.invalidate(unseenRepliesProvider);
+    } catch (_) {
+      // A courtesy only; the reply is still shown.
+    }
+  }
+
+  /// This person as People knows them: whether they are a teenager, and
+  /// whether one of us is the other's parent (no block then).
+  PeopleMember? _member() {
+    final groups = ref.watch(peopleOverviewProvider).valueOrNull?.groups;
+    for (final g in groups ?? const <PeopleGroup>[]) {
+      if (g.id != widget.groupId) continue;
+      for (final m in g.members) {
+        if (m.userId == widget.learnerId) return m;
+      }
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final repliesOn = ref.watch(peopleRepliesEnabledProvider);
+    final replies = repliesOn
+        ? (ref
+                .watch(repliesForPersonProvider((widget.groupId, widget.learnerId)))
+                .valueOrNull ??
+            const <NoteReply>[])
+        : const <NoteReply>[];
+    if (replies.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _markSeen(replies);
+      });
+    }
+    final member = _member();
+    final canBlock =
+        !(member?.isMyTeen ?? false) && !(member?.isMyGuardian ?? false);
+    final name = widget.learnerName;
+    return Card(
+      key: const ValueKey('person-notes'),
+      child: Padding(
+        padding: const EdgeInsets.all(DesignTokens.space4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Notes', style: theme.textTheme.titleMedium),
+            for (final n in widget.notes) ...[
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                title: Text(n.body),
+                subtitle: Text([
+                  'from ${n.mine ? 'you' : n.fromName}',
+                  n.seen ? 'seen' : 'not seen yet',
+                ].join(' · ')),
+              ),
+              for (final r in replies.where((r) => r.noteId == n.id))
+                Padding(
+                  key: ValueKey('person-reply-${r.id}'),
+                  padding: const EdgeInsets.only(left: DesignTokens.space4),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          r.toMe
+                              ? '$name replied: ${r.body}'
+                              : '$name replied to ${r.toName}: ${r.body}',
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ),
+                      if (r.toMe)
+                        MessageMenu(
+                          kind: PeopleMessageKind.reply,
+                          messageId: r.id,
+                          writerName: name,
+                          canBlock: canBlock,
+                          offerUnsafe: member?.isTeen ?? false,
+                          onChanged: () => ref.invalidate(learnerSummaryProvider(
+                              (groupId: widget.groupId, learnerId: widget.learnerId))),
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          ],
+        ),
       ),
     );
   }
