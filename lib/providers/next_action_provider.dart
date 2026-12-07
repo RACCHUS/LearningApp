@@ -12,6 +12,7 @@ import 'package:learning_pwa/providers/daily_plan_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/learning_strategy_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
+import 'package:learning_pwa/providers/return_catch_up_provider.dart';
 import 'package:learning_pwa/providers/scope_resolver_provider.dart';
 import 'package:learning_pwa/providers/target_readiness_provider.dart';
 import 'package:learning_pwa/services/concept_evidence_service.dart';
@@ -19,6 +20,7 @@ import 'package:learning_pwa/services/course_service.dart';
 import 'package:learning_pwa/services/learning_context_service.dart';
 import 'package:learning_pwa/services/learning_context_migration.dart';
 import 'package:learning_pwa/services/next_action_engine.dart';
+import 'package:learning_pwa/services/return_catch_up_policy.dart';
 import 'package:learning_pwa/services/planning/content_coverage_service.dart';
 import 'package:learning_pwa/services/planning/learning_strategy_planner.dart';
 import 'package:learning_pwa/services/saved_study_set_service.dart';
@@ -598,6 +600,13 @@ class ContextSnapshotResolver {
         .where((i) => _belongsToContext(i, context, resolvedScope))
         .toList();
     final dueIds = scopedDue.map((i) => i.contentId).toList();
+    final now = DateTime.now();
+    final byNeed = [...scopedDue]..sort((a, b) {
+        final r = a
+            .currentRetrievability(asOf: now)
+            .compareTo(b.currentRetrievability(asOf: now));
+        return r != 0 ? r : a.nextReviewDate.compareTo(b.nextReviewDate);
+      });
 
     final totalActivityCount = resolvedScope?.orderedActivities.length ?? 0;
     final officialRequired = resolvedScope?.orderedActivities
@@ -617,6 +626,7 @@ class ContextSnapshotResolver {
       nextActivity: next,
       nextActivityRationale: nextActivityRationale,
       dueConceptIds: dueIds,
+      dueConceptIdsByNeed: byNeed.map((i) => i.contentId).toList(),
       strugglingConceptIds: _struggling(scopedDue),
       forwardOffer: next == null ? ForwardOffer.browse : null,
       totalActivityCount: totalActivityCount,
@@ -833,17 +843,38 @@ final nextActionProvider = FutureProvider<NextAction>((ref) async {
         await ref.watch(contextSnapshotResolverProvider).resolve(active);
     final emphasis = ref.watch(reviewEmphasisProvider);
     final dailyPlan = await ref.watch(dailyPlanProvider.future);
+    // Null unless learning.return_catch_up is on and a return is open.
+    final catchUp = await ref.watch(activeCatchUpProvider.future);
     return engine.resolve(
       contexts: state.contexts,
       active: snapshot,
       reviewEmphasis: emphasis,
       dailyPlan: dailyPlan,
       assignments: assignments,
+      catchUp: catchUp,
     );
   } catch (e, stack) {
     debugPrint('❌ Next action resolution failed: $e\n$stack');
     // Never leave Learn without an action: browsing is always valid.
     return const ContextComplete(offer: ForwardOffer.browse);
+  }
+});
+
+/// The short review batch after a break for the active context (Phase 6,
+/// §5.2.2), or null: switched off, no return open, or few enough due.
+final activeCatchUpProvider = FutureProvider<CatchUpPlan?>((ref) async {
+  if (!await ref.watch(returnCatchUpWindowProvider.future)) return null;
+  final active = ref.watch(activeLearningContextProvider);
+  if (active == null) return null;
+  try {
+    final snapshot =
+        await ref.watch(contextSnapshotResolverProvider).resolve(active);
+    final ids = snapshot.dueConceptIdsByNeed.isNotEmpty
+        ? snapshot.dueConceptIdsByNeed
+        : snapshot.dueConceptIds;
+    return ReturnCatchUpPolicy.plan(ids);
+  } catch (_) {
+    return null;
   }
 });
 

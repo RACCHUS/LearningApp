@@ -1,6 +1,13 @@
 import 'package:learning_pwa/models/daily_plan.dart';
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/services/daily_plan_service.dart';
+import 'package:learning_pwa/services/return_catch_up_policy.dart';
+
+/// The welcome back on a review card while catching up after a break
+/// (`docs/ui/next-action-engine.md` §5.2.2). No days away, no pile size.
+const String kCatchUpRationale =
+    'Welcome back. Start with a short catch-up; the rest can wait for '
+    'another day.';
 
 /// What the learner would actually do next.
 ///
@@ -227,10 +234,16 @@ class StartActivity extends NextAction {
 class ReviewOnly extends NextAction {
   final ReviewActivity activity;
   final ForwardOffer offer;
-  const ReviewOnly({required this.activity, required this.offer});
+  final String? customRationale;
+  const ReviewOnly({
+    required this.activity,
+    required this.offer,
+    this.customRationale,
+  });
 
   @override
-  String get rationale => "You've finished the material here.";
+  String get rationale =>
+      customRationale ?? "You've finished the material here.";
 }
 
 class ContextComplete extends NextAction {
@@ -279,6 +292,10 @@ class ContextSnapshot {
   /// Where to go when the context is exhausted.
   final ForwardOffer? forwardOffer;
 
+  /// [dueConceptIds] again, most likely forgotten first (lowest current
+  /// retrievability). Empty when the caller did not order them.
+  final List<String> dueConceptIdsByNeed;
+
   /// Total learning activities available in this context's scope.
   final int totalActivityCount;
 
@@ -296,6 +313,7 @@ class ContextSnapshot {
     this.nextActivity,
     this.nextActivityRationale,
     this.dueConceptIds = const [],
+    this.dueConceptIdsByNeed = const [],
     this.strugglingConceptIds = const [],
     this.forwardOffer,
     this.totalActivityCount = 0,
@@ -338,6 +356,7 @@ class NextActionEngine {
     ReviewEmphasis reviewEmphasis = ReviewEmphasis.balanced,
     DailyPlan? dailyPlan,
     List<AssignedItem> assignments = const [],
+    CatchUpPlan? catchUp,
   }) {
     final live = contexts.where((c) => !c.isArchived).toList();
     final leading = firstAssignment(assignments.where((a) => a.leads));
@@ -367,8 +386,14 @@ class NextActionEngine {
 
     // 3 — targeted remediation before new material.
     if (active.strugglingConceptIds.length >= kReinforcementThreshold) {
+      // §5.2.2: after a break, no more than one short batch at a time.
+      final struggling = catchUp == null
+          ? active.strugglingConceptIds
+          : active.strugglingConceptIds
+              .take(ReturnCatchUpPolicy.batchSize)
+              .toList();
       return ReinforceConcepts(
-        activity: ReviewActivity(conceptIds: active.strugglingConceptIds),
+        activity: ReviewActivity(conceptIds: struggling),
       );
     }
 
@@ -397,6 +422,14 @@ class NextActionEngine {
                 ? 'Reviews prioritized before new material.'
                 : 'Review backlog needs attention.');
 
+        // §5.2.2: after a break, a short batch and a plain welcome back.
+        if (catchUp != null) {
+          return PrioritizedReview(
+            activity: ReviewActivity(conceptIds: catchUp.conceptIds),
+            forwardActivity: next,
+            customRationale: kCatchUpRationale,
+          );
+        }
         return PrioritizedReview(
           activity: ReviewActivity(conceptIds: active.dueConceptIds),
           forwardActivity: next,
@@ -418,6 +451,13 @@ class NextActionEngine {
     // slot changes. Gating it on dueCount would hide it forever (C1).
     final offer = active.forwardOffer ?? ForwardOffer.browse;
     if (active.dueCount > 0) {
+      if (catchUp != null) {
+        return ReviewOnly(
+          activity: ReviewActivity(conceptIds: catchUp.conceptIds),
+          offer: offer,
+          customRationale: kCatchUpRationale,
+        );
+      }
       return ReviewOnly(
         activity: ReviewActivity(conceptIds: active.dueConceptIds),
         offer: offer,

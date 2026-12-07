@@ -73,4 +73,17 @@ The general form, and the reason the thresholds are gone: **the learner's most r
 
 *(Deferred to §13: a `reviewEmphasis` preference — balanced / prioritise reviews / prioritise new material. That is the correct mechanism for review-first behaviour: a learner policy, not a system threshold.)*
 
+#### 5.2.2 Coming back after a break (v1.11, K2)
+
+Behind `learning.return_catch_up` (default **OFF**). With the switch off, nothing below applies and Learn is unchanged.
+
+After a week or more away (`ReturnCatchUpPolicy`: last review, resume point or context visit on this device at least 7 days ago), when more than 10 reviews are due in the active context, review is offered as **a short catch-up of at most 10**, the ones most likely forgotten first. It stays that way for 7 days after the return; each visit offers the next 10, so the rest really do come back over the following days.
+
+- **Precedence is unchanged.** Only the batch and the words change, in the slots where review already appears: case 4's `PrioritizedReview` and case 6's `ReviewOnly` carry the capped list and the line "Welcome back. Start with a short catch-up; the rest can wait for another day." The secondary review prompt reads "Welcome back. A short catch-up: 10 concepts · ~7 min" and opens only those 10.
+- Reinforcement (case 3) keeps its own line but, after a break, offers at most the first 10 concepts it would have shown.
+- Continue (case 2), a parent's suggestion (2a) and the learner's forward choice (case 4 under *prioritise new*) are untouched, and §5.2.1's offer stays.
+- **Never shown** in the catch-up's words: the number of days away, the size of the pile, "overdue", "missed", streak talk, red, or an exclamation mark.
+- Kept on the device only (`returnStartedAt` per learner); a guest and an account behave the same.
+- Built in `lib/services/return_catch_up_policy.dart`, `lib/providers/return_catch_up_provider.dart`, `NextActionEngine.resolve(catchUp:)` and `ReviewPrompt`.
+
 **Copy rules:** `"6 ready"`, never `"6 overdue!"`. No red. No urgency, debt, or loss framing. No "don't lose your streak". No countdowns. No expiring rewards. (Exclamation marks are governed by §9.2, not banned outright.)

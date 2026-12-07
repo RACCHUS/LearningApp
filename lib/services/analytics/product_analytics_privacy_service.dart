@@ -205,13 +205,21 @@ class ProductAnalyticsPrivacyService {
     if (versions is! List) {
       throw StateError('Lesson versions export is unavailable.');
     }
+    // Questions whose hint was opened before a first answer (Phase 6): the
+    // reason an answer to them is not among the first answers.
+    final hints = await _rpc('export_my_hint_marks', null);
+    _sameUser(user);
+    if (hints is! List) {
+      throw StateError('Hint marks export is unavailable.');
+    }
     return const JsonEncoder.withIndent('  ').convert({
       'format': 'learningapp-product-analytics-export',
-      'schema_version': 3,
+      'schema_version': 4,
       'exported_at': DateTime.now().toUtc().toIso8601String(),
       'events': events,
       'first_answers': answers,
       'lesson_versions': versions,
+      'hints_opened': hints,
     });
   }
 }

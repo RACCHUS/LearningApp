@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:learning_pwa/models/assessment_item.dart';
+import 'package:learning_pwa/models/learning_support/practice_hint.dart';
 import 'package:learning_pwa/services/assessment/assessment_grading_service.dart';
 import 'package:learning_pwa/utils/voice_input_handler.dart';
 import 'package:learning_pwa/widgets/assessment/assessment_answer_views.dart';
+import 'package:learning_pwa/widgets/assessment/practice_hint_panel.dart';
 import 'package:learning_pwa/widgets/assessment/stimulus_viewer.dart';
 import 'package:learning_pwa/widgets/mcq_options.dart';
 import 'package:learning_pwa/widgets/lesson/blocks/markdown_math.dart';
@@ -25,6 +27,14 @@ class AssessmentItemRenderer extends StatefulWidget {
   /// Grades items whose answer keys are hidden from the client.
   final AssessmentGradingService? gradingService;
 
+  /// A hint for lesson practice (Phase 6, `learning.hints`). Only the lesson
+  /// reader passes one; it is ignored in exam mode. An answer given after
+  /// opening it is sent as hinted, so it never counts as a first try.
+  final PracticeHint? hint;
+
+  /// Called once, the first time the learner opens [hint].
+  final VoidCallback? onHintOpened;
+
   const AssessmentItemRenderer({
     super.key,
     required this.item,
@@ -39,6 +49,8 @@ class AssessmentItemRenderer extends StatefulWidget {
     this.avoidOrder,
     this.onPresentationOrderChanged,
     this.gradingService,
+    this.hint,
+    this.onHintOpened,
   });
 
   @override
@@ -105,6 +117,22 @@ class _AssessmentItemRendererState extends State<AssessmentItemRenderer> {
   bool _grading = false;
   String? _gradingError;
 
+  /// 0: hint closed, 1: reminder open, 2: worked example open too. Kept
+  /// across retries of the same item: a hint once seen stays seen.
+  int _hintStep = 0;
+
+  PracticeHint? get _hint => widget.isExamMode ? null : widget.hint;
+
+  void _openNextHintStep() {
+    final hint = _hint;
+    if (hint == null) return;
+    final max = hint.workedExample == null ? 1 : 2;
+    if (_hintStep >= max) return;
+    final first = _hintStep == 0;
+    setState(() => _hintStep++);
+    if (first) widget.onHintOpened?.call();
+  }
+
   AssessmentItem get _item =>
       _revealedItem?.id == widget.item.id ? _revealedItem! : widget.item;
 
@@ -146,6 +174,7 @@ class _AssessmentItemRendererState extends State<AssessmentItemRenderer> {
         oldWidget.initialResponse != widget.initialResponse ||
         oldWidget.presentationSeed != widget.presentationSeed ||
         !_nullableOrdersEqual(oldWidget.avoidOrder, widget.avoidOrder)) {
+      if (oldWidget.item.id != widget.item.id) _hintStep = 0;
       final inStatePreviousOrder =
           (oldWidget.item.id == widget.item.id &&
               oldWidget.presentationSeed != widget.presentationSeed &&
@@ -314,6 +343,7 @@ class _AssessmentItemRendererState extends State<AssessmentItemRenderer> {
       final revealed = await service.revealForResponse(
         item,
         _currentResponse(),
+        hinted: _hintStep > 0,
       );
       if (!mounted || widget.item.id != item.id) return;
       setState(() {
@@ -614,6 +644,16 @@ class _AssessmentItemRendererState extends State<AssessmentItemRenderer> {
                 const SizedBox(height: 18),
                 // Specialized Interactive Response Input
                 _buildInteractionContent(context, isDark),
+                if (_hint case final hint?)
+                  if (_hintStep > 0 || !_submitted) ...[
+                    const SizedBox(height: 12),
+                    PracticeHintPanel(
+                      hint: hint,
+                      step: _hintStep,
+                      canOpen: !_submitted && !_grading,
+                      onNext: _openNextHintStep,
+                    ),
+                  ],
                 const SizedBox(height: 20),
                 // Submit Button
                 if (!widget.isExamMode && !_submitted)

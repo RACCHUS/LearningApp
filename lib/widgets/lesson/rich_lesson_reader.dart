@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:learning_pwa/models/assessment_item.dart';
+import 'package:learning_pwa/models/learning_support/practice_hint.dart';
 import 'package:learning_pwa/models/unified_lesson.dart';
 import 'package:learning_pwa/widgets/lesson/blocks/lesson_block_renderer.dart';
 import 'package:learning_pwa/widgets/mcq_options.dart';
@@ -37,6 +38,14 @@ class RichLessonReader extends StatefulWidget {
   /// Practice only: callers must not record progress or mastery from it.
   final void Function(String itemId, bool correct)? onPracticeAnswered;
 
+  /// Finds a hint for a practice question by its prompt (Phase 6,
+  /// `learning.hints`). Null, the default, means no hints at all.
+  final PracticeHint? Function(String prompt)? hintFor;
+
+  /// Called with the same id as [onPracticeAnswered] the first time a
+  /// question's hint is opened; its answers are then no first tries.
+  final void Function(String itemId)? onHintOpened;
+
   const RichLessonReader({
     super.key,
     required this.unifiedLesson,
@@ -46,6 +55,8 @@ class RichLessonReader extends StatefulWidget {
     this.initialBlockId,
     this.onInitialBlockHandled,
     this.onPracticeAnswered,
+    this.hintFor,
+    this.onHintOpened,
   });
 
   @override
@@ -583,6 +594,12 @@ class _RichLessonReaderState extends State<RichLessonReader> {
                                       );
                                     },
                                     onRetry: () => retryAssessmentItem(item.id),
+                                    hint: widget.hintFor?.call(item.prompt),
+                                    onHintOpened: widget.onHintOpened == null
+                                        ? null
+                                        : () => widget.onHintOpened!(
+                                            'item:${item.id}',
+                                          ),
                                     onAnswerSubmitted:
                                         widget.onPracticeAnswered == null
                                         ? null

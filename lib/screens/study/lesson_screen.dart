@@ -559,6 +559,17 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                                               itemId,
                                               correct,
                                             ),
+                                        // Phase 6: null while learning.hints
+                                        // is off, so no hint is shown.
+                                        hintFor: ref.watch(
+                                          practiceHintLookupProvider,
+                                        ),
+                                        onHintOpened: (itemId) =>
+                                            recordLessonHintOpened(
+                                              ref,
+                                              widget.lessonId,
+                                              itemId,
+                                            ),
                                       ),
                                     ),
                                     loading: () => const Center(child: CircularProgressIndicator()),

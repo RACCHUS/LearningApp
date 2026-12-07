@@ -73,7 +73,8 @@ Built on the existing next-action engine (`lib/services/next_action_engine.dart`
 
 - **Review as the primary action** (case 4 `PrioritizedReview`, case 5 `ReviewOnly`): the `ReviewActivity` holds the capped list, so the card reads "10 concepts · ~4 min", and the rationale is the welcome-back line.
 - **The secondary review prompt** under a lesson: the catch-up line and the capped list (`/review?contextId=…&concepts=…`).
-- Unchanged: Continue (case 2), a parent's suggestion (2a), reinforcement (3), starting the next lesson (the learner's forward choice still leads), and every rule in `docs/ui/next-action-engine.md` §5.2.1 (no red, no urgency, emphasis does not scale with backlog).
+- Reinforcement (case 3) keeps its own line; after a break it offers at most the first 10 concepts it would have shown (found in the browser walk: 12 missed concepts came back as one batch).
+- Unchanged: Continue (case 2), a parent's suggestion (2a), starting the next lesson (the learner's forward choice still leads), and every rule in `docs/ui/next-action-engine.md` §5.2.1 (no red, no urgency, emphasis does not scale with backlog).
 
 **Change control:** `docs/ui/next-action-engine.md` gains §5.2.2 "Coming back after a break"; `docs/ui/history/decision-log.md` gains entry **K2**; `docs/ui/README.md` version bump; acceptance checklist line "catch-up never names days away or a total backlog in red or with urgency".
 

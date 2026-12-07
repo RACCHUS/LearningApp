@@ -418,6 +418,11 @@ jobs:
           "$CI_TEST_PYTHON" tool/verify_practice_items.py
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_verify_practice_items.py' -v
 
+      - name: Check the practice hint map (bundled Bridge blocks only, never on held-out checks)
+        run: |
+          "$CI_TEST_PYTHON" tool/practice_hints.py
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_practice_hints.py' -v
+
       - name: Verify College Algebra mathematical accuracy (pytest + SymPy)
         run: PYTHONPATH=. "$CI_TEST_PYTHON" -m pytest tool/tests/test_clep_algebra_math_accuracy.py -v
 

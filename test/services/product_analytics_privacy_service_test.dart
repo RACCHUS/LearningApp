@@ -9,6 +9,7 @@ void main() {
   var pageCalls = 0;
   Object? sentVersion;
   Object? answers;
+  Object? hints;
   Object? versions;
 
   ProductAnalyticsPrivacyService fake({
@@ -64,6 +65,7 @@ void main() {
           }
           if (name == 'export_my_scored_answers') return answers;
           if (name == 'export_my_lesson_versions') return versions;
+          if (name == 'export_my_hint_marks') return hints;
           throw StateError('Unexpected RPC: $name');
         });
 
@@ -76,6 +78,9 @@ void main() {
     ];
     answers = [
       {'question_id': 'q1', 'score': 1, 'option_chosen': '2'},
+    ];
+    hints = [
+      {'question_id': 'q2', 'hint_opened_at': '2026-12-07T10:00:00Z'},
     ];
   });
 
@@ -147,7 +152,14 @@ void main() {
     expect(json['format'], 'learningapp-product-analytics-export');
     expect((json['first_answers'] as List).single['question_id'], 'q1');
     expect((json['lesson_versions'] as List).single['version'], 'other');
-    expect(json['schema_version'], 3);
+    expect((json['hints_opened'] as List).single['question_id'], 'q2');
+    expect(json['schema_version'], 4);
+  });
+
+  test('an export without the hint marks is refused, not half given',
+      () async {
+    hints = null;
+    await expectLater(fake().exportJson(), throwsStateError);
   });
 
   test('an export without the lesson versions is refused, not half given',
