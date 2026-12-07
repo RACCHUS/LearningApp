@@ -9,7 +9,17 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(130);
+SELECT plan(132);
+
+-- Turned on by 20261213190000; set back to the seeded state for the checks below.
+SELECT is((SELECT count(*)::int FROM private.site_feature_controls
+            WHERE feature_key IN ('people.study_partners') AND enabled AND release_ready), 1,
+  'Turned on in production by migration 20261213190000');
+SELECT is((SELECT count(*)::int FROM private.site_feature_change_audit
+            WHERE feature_key IN ('people.study_partners') AND reason LIKE '%migration 20261213190000%'), 1,
+  'Turning it on was recorded once');
+UPDATE private.site_feature_controls SET enabled = false, release_ready = false
+ WHERE feature_key IN ('people.study_partners');
 
 SELECT ok((SELECT NOT enabled AND NOT release_ready FROM private.site_feature_controls
             WHERE feature_key = 'people.study_partners'),
