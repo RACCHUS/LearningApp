@@ -64,6 +64,8 @@ abstract final class SiteFeatureKeys {
       'content.resource_nominations';
   static const String accountSelfServiceDeletion =
       'account.self_service_deletion';
+  static const String peopleManagerMode = 'people.manager_mode';
+  static const String peopleAssignmentsInLearn = 'people.assignments_in_learn';
 
   static const Set<String> all = {
     telFast,
@@ -115,5 +117,7 @@ abstract final class SiteFeatureKeys {
     contentResourceNominations,
     accountSelfServiceDeletion,
     learningLessonComparisons,
+    peopleManagerMode,
+    peopleAssignmentsInLearn,
   };
 }
