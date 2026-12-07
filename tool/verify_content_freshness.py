@@ -10,6 +10,9 @@ Parts 2 and 6). Checks, with no network:
 * ``data/seed_faqs/seed_faqs_manifest.json``: a ``freshness`` block on every
   built-in FAQ answer.
 * ``assets/lessons/*.json``: a ``freshness`` block on every bundled lesson.
+* The database copy of the seeded FAQs: the newest migration that defines
+  ``public.seed_pilot_community_faqs`` must carry each seeded FAQ's current
+  title and answer, so a corrected answer cannot be left stale in production.
 
 A passed check-by date is not an error: overdue content stays visible to
 learners with a note (owner decision, 2026-12-06), and failing CI on the
@@ -130,6 +133,36 @@ def check_manifest(path: Path) -> list[str]:
     return errors
 
 
+def _sql_literal(value: str) -> str:
+    return "'" + value.replace("'", "''") + "'"
+
+
+def check_seeded_faq_sql(root: Path, faqs: list) -> list[str]:
+    """The newest seed migration must match the manifest for every FAQ it seeds."""
+    latest = None
+    for path in sorted((root / "supabase" / "migrations").glob("*.sql")):
+        if "function public.seed_pilot_community_faqs" in path.read_text(encoding="utf-8"):
+            latest = path
+    if latest is None:
+        return []
+    sql = latest.read_text(encoding="utf-8")
+    errors: list[str] = []
+    for faq in faqs:
+        if _sql_literal(str(faq.get("id"))) not in sql:
+            continue
+        expected = {
+            "title": faq.get("title", ""),
+            "body": faq.get("body_markdown", ""),
+            "answer": f"{faq.get('answer_markdown', '')} Source: {faq.get('source_citation', '')}",
+        }
+        for field, value in expected.items():
+            if _sql_literal(value) not in sql:
+                errors.append(
+                    f"{latest.name}: {faq.get('id')} {field} differs from seed_faqs_manifest.json; "
+                    "add a migration that reseeds it (see 20261213090000_seed_faq_official_checks.sql)")
+    return errors
+
+
 def collect(root: Path = ROOT, today: date | None = None) -> tuple[list[str], list[str]]:
     """Returns (errors, overdue) for every fact-bearing file under ``root``."""
     today = today or date.today()
@@ -152,6 +185,7 @@ def collect(root: Path = ROOT, today: date | None = None) -> tuple[list[str], li
         errs, due = check_block(faq.get("freshness"), where, today)
         errors += errs
         note(where, due)
+    errors += check_seeded_faq_sql(root, faqs)
 
     for path in sorted((root / "assets" / "lessons").glob("*.json")):
         where = f"assets/lessons/{path.name}"

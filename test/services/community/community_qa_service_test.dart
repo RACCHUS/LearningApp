@@ -153,20 +153,22 @@ void main() {
       expect(cosmoAnswers.length, 1);
       final cosmoBody = cosmoAnswers.first.bodyMarkdown;
       expect(cosmoBody, contains('10 hours'));
-      expect(cosmoBody, contains('Rule 61G5-20.002, Florida Administrative Code'));
+      expect(cosmoBody, contains('Rule 61G5-32.001, Florida Administrative Code'));
       expect(cosmoBody, contains('Group 1 expires October 31 of odd-numbered years'));
       expect(cosmoBody, contains('Group 2 expires October 31 of even-numbered years'));
-      expect(cosmoBody, contains('0.5 hour of Occupational Safety and Health Administration (OSHA)'));
-      expect(cosmoBody, contains('0.5 hour of Workers\' Compensation'));
+      expect(cosmoBody, contains('0.5 hour OSHA regulations'));
+      expect(cosmoBody, contains('0.5 hour workers\' compensation'));
+      expect(cosmoBody, contains('2 hours state and federal laws and rules'));
+      expect(cosmoBody, contains('Checked against the official text on 6 December 2026'));
       expect(cosmoBody, contains('Platform-curated educational reference'));
 
       // 2. Florida Electrical Endorsement (seed-faq-016)
       final elecAnswers = await service.fetchAnswersForQuestion('seed-faq-016');
       expect(elecAnswers.length, 1);
       final elecBody = elecAnswers.first.bodyMarkdown;
-      expect(elecBody, contains('Florida does not have reciprocal licensing agreements with any other state'));
-      expect(elecBody, contains('Section 489.511, Florida Statutes'));
-      expect(elecBody, contains('Licensure by Endorsement'));
+      expect(elecBody, contains('certification by endorsement, not reciprocity'));
+      expect(elecBody, contains('Section 489.511(5), Florida Statutes'));
+      expect(elecBody, contains('2-hour course on the Florida Building Code'));
       expect(elecBody, contains('substantially equivalent'));
       expect(elecBody, contains('10 years'));
       expect(elecBody, contains('Platform-curated educational reference'));
@@ -175,7 +177,8 @@ void main() {
       final cgcAnswers = await service.fetchAnswersForQuestion('seed-faq-018');
       expect(cgcAnswers.length, 1);
       final cgcBody = cgcAnswers.first.bodyMarkdown;
-      expect(cgcBody, contains('structures of not less than four stories'));
+      expect(cgcBody, contains('At least 1 year of the experience must be in building structures at least four stories high'));
+      expect(cgcBody, contains('four or more of these areas'));
       expect(cgcBody, contains('Section 489.111, Florida Statutes'));
       expect(cgcBody, contains('Rule 61G4-15.001'));
       expect(cgcBody, contains('Platform-curated educational reference'));

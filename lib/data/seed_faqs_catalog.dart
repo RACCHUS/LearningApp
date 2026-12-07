@@ -12,7 +12,8 @@ class SeedFaqsCatalog {
   /// against what, and when it is due again. Mirrors `freshness` in
   /// `data/seed_faqs/seed_faqs_manifest.json`; `seed_faqs_catalog_test.dart`
   /// keeps the two equal. The October 2026 checks are recorded as the FAQ set
-  /// recorded them: marked verified, with no note of what was compared.
+  /// recorded them: marked verified, with no note of what was compared. The
+  /// regulated answers were checked against the official text on 6 Dec 2026.
   static final Map<String, SeedFaqFreshness> freshness = {
     'seed-faq-001': _research(
         "National Reading Panel & Evidence-Based Reading Research"),
@@ -26,30 +27,54 @@ class SeedFaqsCatalog {
         "National Reading Panel & Evidence-Based Reading Research"),
     'seed-faq-006': _research(
         "National Reading Panel & Evidence-Based Reading Research"),
-    'seed-faq-007': _regulated(
-        "OSHA & NIOSH Safety Standards"),
-    'seed-faq-008': _regulated(
-        "OSHA HazCom Standard (29 CFR 1910.1200)"),
-    'seed-faq-009': _regulated(
-        "OSHA Standard 29 CFR 1910.157 & NFPA Guidelines"),
-    'seed-faq-010': _regulated(
-        "OSHA Standard 29 CFR 1910.147"),
-    'seed-faq-011': _regulated(
-        "OSHA Standard 29 CFR 1910.22"),
-    'seed-faq-012': _regulated(
-        "OSHA Standard 29 CFR 1910.38"),
-    'seed-faq-013': _regulated(
-        "Florida DBPR Board of Cosmetology (Rule 61G5-20.002, F.A.C.; § 477.019, Fla. Stat.)"),
-    'seed-faq-014': _regulated(
-        "Florida Board of Nursing (Rule 64B9-15, F.A.C.; Ch. 464, Fla. Stat.)"),
-    'seed-faq-015': _regulated(
-        "Florida Real Estate Commission (Rule 61J2-3, F.A.C.; Ch. 475, Fla. Stat.)"),
-    'seed-faq-016': _regulated(
-        "Florida DBPR Electrical Contractors' Licensing Board (ECLB; § 489.511, Fla. Stat.)"),
-    'seed-faq-017': _regulated(
-        "Florida Department of Agriculture and Consumer Services (FDACS; Ch. 493, Fla. Stat.)"),
-    'seed-faq-018': _regulated(
-        "Florida DBPR Construction Industry Licensing Board (CILB; § 489.111, Fla. Stat.; Rule 61G4-15.001, F.A.C.)"),
+    'seed-faq-007': _checked(
+        "NIOSH Hierarchy of Controls (CDC/NIOSH)",
+        checkBy: DateTime.utc(2027, 12, 31),
+        changed: false),
+    'seed-faq-008': _checked(
+        "OSHA 29 CFR 1910.1200 Hazard Communication",
+        checkBy: DateTime.utc(2027, 11, 1),
+        changed: true),
+    'seed-faq-009': _checked(
+        "OSHA eTool: Portable Fire Extinguishers - Fire Extinguisher Use",
+        checkBy: DateTime.utc(2027, 12, 31),
+        changed: true),
+    'seed-faq-010': _checked(
+        "OSHA 29 CFR 1910.147 The control of hazardous energy",
+        checkBy: DateTime.utc(2027, 12, 31),
+        changed: true),
+    'seed-faq-011': _checked(
+        "OSHA 29 CFR 1910.22 Walking-working surfaces: general requirements",
+        checkBy: DateTime.utc(2027, 12, 31),
+        changed: true),
+    'seed-faq-012': _checked(
+        "OSHA 29 CFR 1910.38 Emergency action plans",
+        checkBy: DateTime.utc(2027, 12, 31),
+        changed: true),
+    'seed-faq-013': _checked(
+        "Rule 61G5-32.001, F.A.C. (Continuing Education)",
+        checkBy: DateTime.utc(2027, 3, 31),
+        changed: true),
+    'seed-faq-014': _checked(
+        "Rule 64B9-15.011, F.A.C. (In-service training)",
+        checkBy: DateTime.utc(2027, 7, 31),
+        changed: true),
+    'seed-faq-015': _checked(
+        "Section 475.17, Florida Statutes (2026)",
+        checkBy: DateTime.utc(2027, 7, 31),
+        changed: true),
+    'seed-faq-016': _checked(
+        "Section 489.511, Florida Statutes (2026)",
+        checkBy: DateTime.utc(2027, 7, 31),
+        changed: true),
+    'seed-faq-017': _checked(
+        "Section 493.6303, Florida Statutes (2026)",
+        checkBy: DateTime.utc(2027, 7, 31),
+        changed: true),
+    'seed-faq-018': _checked(
+        "Section 489.111, Florida Statutes (2026)",
+        checkBy: DateTime.utc(2027, 7, 31),
+        changed: true),
     'seed-faq-019': _research(
         "Linnea Ehri & National Reading Panel Research"),
     'seed-faq-020': _research(
@@ -62,30 +87,54 @@ class SeedFaqsCatalog {
         "Mark Seidenberg (Language at the Speed of Sight) & NRP"),
     'seed-faq-024': _research(
         "Institute of Education Sciences (IES) Adult Literacy Practice Guide"),
-    'seed-faq-025': _regulated(
-        "OSHA Standard 29 CFR 1910.1030"),
-    'seed-faq-026': _regulated(
-        "OSHA Respiratory Protection Standard 29 CFR 1910.134"),
-    'seed-faq-027': _regulated(
-        "OSHA Confined Space Standard 29 CFR 1910.146"),
-    'seed-faq-028': _regulated(
-        "OSHA 29 CFR 1910.28 & 29 CFR 1926.501"),
-    'seed-faq-029': _regulated(
-        "OSHA National Emphasis Program on Heat Illness (CPL 03-00-024)"),
-    'seed-faq-030': _regulated(
-        "OSHA 29 CFR 1910.1200 Appendix D"),
-    'seed-faq-031': _regulated(
-        "Florida DBPR Home Inspectors Licensing Program (§ 468.8314, Fla. Stat.; Rule 61-30, F.A.C.)"),
-    'seed-faq-032': _regulated(
-        "EPA Section 608 Clean Air Act Guidelines (40 CFR Part 82 Subpart F)"),
-    'seed-faq-033': _regulated(
-        "Florida Regulatory Council of Community Association Managers (Ch. 468, Fla. Stat.; Rule 61-20, F.A.C.)"),
-    'seed-faq-034': _regulated(
-        "Florida Barbers' Board (§ 476.114, Fla. Stat.; Rule 61G3, F.A.C.)"),
-    'seed-faq-035': _regulated(
-        "Florida Real Estate Appraisal Board (FREAB; § 475.611, Fla. Stat.; Rule 61J1-10, F.A.C.)"),
-    'seed-faq-036': _regulated(
-        "Florida DBPR General Licensing Provisions (§ 455.227, Fla. Stat.; § 112.011, Fla. Stat.)"),
+    'seed-faq-025': _checked(
+        "OSHA 29 CFR 1910.1030 Bloodborne pathogens",
+        checkBy: DateTime.utc(2027, 12, 31),
+        changed: true),
+    'seed-faq-026': _checked(
+        "OSHA 29 CFR 1910.134 Respiratory protection",
+        checkBy: DateTime.utc(2027, 12, 31),
+        changed: true),
+    'seed-faq-027': _checked(
+        "OSHA 29 CFR 1910.146 Permit-required confined spaces",
+        checkBy: DateTime.utc(2027, 12, 31),
+        changed: true),
+    'seed-faq-028': _checked(
+        "OSHA Fall Protection",
+        checkBy: DateTime.utc(2027, 12, 31),
+        changed: true),
+    'seed-faq-029': _checked(
+        "OSHA Heat Exposure: Rulemaking",
+        checkBy: DateTime.utc(2027, 3, 31),
+        changed: true),
+    'seed-faq-030': _checked(
+        "OSHA 29 CFR 1910.1200 Hazard Communication",
+        checkBy: DateTime.utc(2027, 11, 1),
+        changed: true),
+    'seed-faq-031': _checked(
+        "Section 468.8313, Florida Statutes (2026)",
+        checkBy: DateTime.utc(2027, 7, 31),
+        changed: true),
+    'seed-faq-032': _checked(
+        "EPA Section 608 Technician Certification Requirements",
+        checkBy: DateTime.utc(2027, 12, 31),
+        changed: false),
+    'seed-faq-033': _checked(
+        "Rule 61E14-1.001, F.A.C. (Prelicensure education)",
+        checkBy: DateTime.utc(2027, 7, 31),
+        changed: true),
+    'seed-faq-034': _checked(
+        "Section 476.114, Florida Statutes (2026)",
+        checkBy: DateTime.utc(2027, 7, 31),
+        changed: true),
+    'seed-faq-035': _checked(
+        "Section 475.617, Florida Statutes (2026)",
+        checkBy: DateTime.utc(2027, 7, 31),
+        changed: true),
+    'seed-faq-036': _checked(
+        "Section 112.011, Florida Statutes (2026)",
+        checkBy: DateTime.utc(2027, 7, 31),
+        changed: true),
   };
 
   static final DateTime _added = DateTime.utc(2026, 11, 6);
@@ -101,16 +150,23 @@ class SeedFaqsCatalog {
         checkedAgainst: source,
       );
 
-  // Regulations and licensing rules (V3). The original check left no record
-  // of what was compared, so these come up for a real check soon.
-  static SeedFaqFreshness _regulated(String source) => SeedFaqFreshness(
+  static final DateTime _checkedOn = DateTime.utc(2026, 12, 6);
+
+  // Regulations and licensing rules (V3), checked against the official text
+  // on 6 Dec 2026. `changed` answers were corrected on that day.
+  static SeedFaqFreshness _checked(
+    String source, {
+    required DateTime checkBy,
+    required bool changed,
+  }) =>
+      SeedFaqFreshness(
         volatilityClass: 'V3',
         added: _added,
-        lastChanged: _added,
-        checkBy: DateTime.utc(2027, 1, 31),
-        checkedAt: DateTime.utc(2026, 10, 31),
+        lastChanged: changed ? _checkedOn : _added,
+        checkBy: checkBy,
+        checkedAt: _checkedOn,
         checkerKind: 'ai',
-        checkerLabel: 'AI assistant',
+        checkerLabel: 'AI assistant (Claude Opus 5.5)',
         checkedAgainst: source,
       );
 
@@ -184,16 +240,16 @@ class SeedFaqsCatalog {
       title: 'What are the five levels of the Hierarchy of Controls in workplace safety?',
       body: 'Under NIOSH and OSHA standards, how should employers prioritize hazard mitigation methods?',
       answer: 'The Hierarchy of Controls prioritizes hazard mitigation from most to least effective: 1) Elimination (physically remove the hazard); 2) Substitution (replace the hazard with a safer alternative); 3) Engineering Controls (isolate people from the hazard, e.g., machine guards, ventilation); 4) Administrative Controls (change the way people work through procedures, training, and signs); and 5) Personal Protective Equipment (PPE: gloves, respirators, hard hats, earplugs). PPE is the last line of defense, not the first.',
-      citation: 'OSHA & NIOSH Safety Standards. Verified October 2026. Note: Platform-curated educational reference; does not replace employer site safety training.',
+      citation: 'NIOSH Hierarchy of Controls (CDC/NIOSH). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not replace employer site safety training.',
     ),
     (
       id: 'seed-faq-008',
       domain: 'workplace_safety',
       conceptId: 'workplace.safety.hazcom',
       title: 'What information must be included on an OSHA-compliant GHS chemical safety label?',
-      body: 'What are the mandatory elements required on hazardous chemical container labels under OSHA HazCom 2012?',
-      answer: 'Under OSHA\'s Hazard Communication Standard (29 CFR 1910.1200) aligned with the Globally Harmonized System (GHS), container labels must include six mandatory elements: 1) Product Identifier (chemical name/code); 2) Signal Word ("Danger" for severe hazards, "Warning" for less severe); 3) Hazard Statements (nature and degree of hazard); 4) Precautionary Statements (prevention, response, storage, disposal); 5) GHS Pictograms (red diamond borders with black hazard symbols); and 6) Supplier Identification (manufacturer name, address, and emergency telephone number).',
-      citation: 'OSHA HazCom Standard (29 CFR 1910.1200). Verified October 2026. Note: Platform-curated educational reference; does not replace employer site safety training.',
+      body: 'What are the mandatory elements required on hazardous chemical container labels under OSHA\'s Hazard Communication Standard?',
+      answer: 'Under OSHA\'s Hazard Communication Standard (29 CFR 1910.1200, aligned with the Globally Harmonized System and updated by the final rule of May 20, 2024), labels on shipped containers of hazardous chemicals must include: 1) Product identifier; 2) Signal word (\'Danger\' for the more severe hazards, \'Warning\' for the less severe); 3) Hazard statement(s); 4) Pictogram(s): a black hazard symbol on a white background inside a red square frame set on its point; 5) Precautionary statement(s); and 6) The name, U.S. address and U.S. telephone number of the chemical manufacturer, importer or other responsible party. The 2024 update is phased in: manufacturers, importers and distributors had until May 19, 2026 for substances and have until November 19, 2027 for mixtures; employers had until November 20, 2026 for substances and have until May 19, 2028 for mixtures.',
+      citation: 'OSHA Hazard Communication Standard (29 CFR 1910.1200(f)(1), (j) and Appendix C). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not replace employer site safety training.',
     ),
     (
       id: 'seed-faq-009',
@@ -201,8 +257,8 @@ class SeedFaqsCatalog {
       conceptId: 'workplace.safety.fire',
       title: 'What is the PASS method for operating a portable fire extinguisher?',
       body: 'What four-step sequence should workers follow when using a portable fire extinguisher during an incipient-stage fire?',
-      answer: 'The PASS acronym summarizes the correct technique: 1) Pull the safety pin from the handle; 2) Aim low, pointing the extinguisher nozzle or hose at the base of the fire (not into the flames); 3) Squeeze the handle lever slowly and evenly to discharge the extinguishing agent; 4) Sweep the nozzle from side to side across the base of the fire until the fire is completely out. Workers should only fight fires in their incipient stage when a safe exit path is behind them.',
-      citation: 'OSHA Standard 29 CFR 1910.157 & NFPA Guidelines. Verified October 2026. Note: Platform-curated educational reference; does not replace employer site safety training.',
+      answer: 'OSHA\'s portable fire extinguisher guidance uses the P.A.S.S. technique: 1) Pull the pin, which also breaks the tamper seal; 2) Aim low, pointing the nozzle (or its horn or hose) at the base of the fire; 3) Squeeze the handle to release the extinguishing agent; 4) Sweep from side to side at the base of the fire until it appears to be out, then watch the area and repeat steps 2 to 4 if it re-ignites. Only fight a fire in its incipient (beginning) stage: identify a safe evacuation path before approaching, never let the fire, heat or smoke come between you and that path, and evacuate immediately if the extinguisher runs empty, the fire grows beyond the incipient stage, or you have any doubt.',
+      citation: 'OSHA Evacuation Plans and Procedures eTool: Fire Extinguisher Use; OSHA 29 CFR 1910.157. Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not replace employer site safety training.',
     ),
     (
       id: 'seed-faq-010',
@@ -210,8 +266,8 @@ class SeedFaqsCatalog {
       conceptId: 'workplace.safety.lockout_tagout',
       title: 'What is Lockout/Tagout (LOTO) and why is it mandatory during machinery maintenance?',
       body: 'Under OSHA standard 29 CFR 1910.147, what is the primary purpose of hazardous energy control procedures?',
-      answer: 'Lockout/Tagout (LOTO) establishes minimum performance requirements to prevent unexpected energization, startup, or release of stored energy during servicing or maintenance of machines and equipment. A designated lockout device physically holds the energy-isolating mechanism in a safe position, while a standardized tagout warning tag indicates the equipment must not be energized until the authorized technician removes the lock.',
-      citation: 'OSHA Standard 29 CFR 1910.147. Verified October 2026. Note: Platform-curated educational reference; does not replace employer site safety training.',
+      answer: 'Lockout/Tagout (29 CFR 1910.147) sets minimum requirements to prevent the unexpected energization, start-up or release of stored energy while machines and equipment are serviced or maintained. A lockout device uses a positive means, such as a key or combination lock, to hold an energy-isolating device in a safe position. A tagout device is a prominent warning tag, securely attached, showing that the equipment may not be operated until the tag is removed. Each lock or tag must be removed by the employee who applied it; the standard allows the employer to direct removal only under specific documented procedures when that employee is not available.',
+      citation: 'OSHA Standard 29 CFR 1910.147. Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not replace employer site safety training.',
     ),
     (
       id: 'seed-faq-011',
@@ -219,8 +275,8 @@ class SeedFaqsCatalog {
       conceptId: 'workplace.safety.slips_trips_falls',
       title: 'What are the primary OSHA walking-working surface requirements for housekeeping?',
       body: 'How should walkways, aisles, and floors be maintained in commercial and industrial workspaces to prevent fall injuries?',
-      answer: 'Under OSHA 29 CFR 1910.22, all places of employment, passageways, storerooms, and service rooms must be kept clean, orderly, and in a sanitary condition. Floors must be kept dry and clear of debris, electrical cords, and protrusions. Where wet processes are used, employers must provide adequate drainage, non-slip mats, or false floors to maintain traction.',
-      citation: 'OSHA Standard 29 CFR 1910.22. Verified October 2026. Note: Platform-curated educational reference; does not replace employer site safety training.',
+      answer: 'Under OSHA 29 CFR 1910.22, all places of employment, passageways, storerooms, service rooms and walking-working surfaces must be kept clean, orderly and sanitary. Each workroom floor must be kept clean and, to the extent feasible, dry. Where wet processes are used, drainage must be maintained and, to the extent feasible, dry standing places such as false floors, platforms and mats must be provided. Walking-working surfaces must be kept free of hazards such as sharp or protruding objects, loose boards, corrosion, leaks, spills, snow and ice.',
+      citation: 'OSHA Standard 29 CFR 1910.22. Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not replace employer site safety training.',
     ),
     (
       id: 'seed-faq-012',
@@ -228,8 +284,8 @@ class SeedFaqsCatalog {
       conceptId: 'workplace.safety.emergency_action',
       title: 'What core components are required in an OSHA Emergency Action Plan (EAP)?',
       body: 'When an employer is required to have an Emergency Action Plan under 29 CFR 1910.38, what procedures must be documented?',
-      answer: 'An OSHA Emergency Action Plan must document: 1) Procedures for reporting fires and other emergencies; 2) Emergency evacuation procedures, including designated exit route assignments; 3) Procedures for employees who remain to operate critical operations before evacuation; 4) Procedures to account for all employees after evacuation; 5) Rescue and medical duties for assigned workers; and 6) Preferred names or job titles of individuals to contact for further information.',
-      citation: 'OSHA Standard 29 CFR 1910.38. Verified October 2026. Note: Platform-curated educational reference; does not replace employer site safety training.',
+      answer: 'Under 29 CFR 1910.38(c), an OSHA Emergency Action Plan must include at least: 1) Procedures for reporting a fire or other emergency; 2) Procedures for emergency evacuation, including the type of evacuation and exit route assignments; 3) Procedures for employees who remain to operate critical plant operations before they evacuate; 4) Procedures to account for all employees after evacuation; 5) Procedures for employees performing rescue or medical duties; and 6) The name or job title of every employee who may be contacted for more information about the plan or an explanation of their duties under it. The plan must be in writing, kept in the workplace and available to employees for review; an employer with 10 or fewer employees may communicate it orally.',
+      citation: 'OSHA Standard 29 CFR 1910.38. Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not replace employer site safety training.',
     ),
     (
       id: 'seed-faq-013',
@@ -237,8 +293,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.cosmetology.ce',
       title: 'What are the continuing education (CE) requirements for Florida Cosmetology license renewal?',
       body: 'How many continuing education hours are required by the Florida Board of Cosmetology for biennial license renewal?',
-      answer: 'Under Section 477.019, Florida Statutes, and Rule 61G5-20.002, Florida Administrative Code (F.A.C.), Florida licensed cosmetologists must complete 10 hours of Board-approved continuing education prior to biennial license renewal. Cosmetology licenses are divided into two renewal groups: Group 1 expires October 31 of odd-numbered years, and Group 2 expires October 31 of even-numbered years. The mandatory 10-hour curriculum allocation requires: 1 hour of Board-approved HIV/AIDS education, 3 hours of sanitation and sterilization, 0.5 hour of Occupational Safety and Health Administration (OSHA) regulations, 0.5 hour of Workers\' Compensation law, 1 hour of Florida and Federal laws and rules, and 4 hours of General cosmetology courses or specialty electives.',
-      citation: 'Florida DBPR Board of Cosmetology (Rule 61G5-20.002, F.A.C.; § 477.019, Fla. Stat.). Verified October 2026. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
+      answer: 'Under Section 477.019, Florida Statutes, and Rule 61G5-32.001, Florida Administrative Code, Florida cosmetologists must complete 10 hours of Board-approved continuing education each two-year renewal period. Licenses fall into two renewal groups: Group 1 expires October 31 of odd-numbered years and Group 2 expires October 31 of even-numbered years. The 10 hours are: 1 hour HIV/AIDS; 3 hours sanitation and sterilization; 0.5 hour OSHA regulations; 0.5 hour workers\' compensation; 2 hours state and federal laws and rules; 1 hour chemical makeup as it relates to hair, skin and nails; 1 hour environmental issues; and 1 hour elective related to cosmetology. The Board proposed an update to this rule in March 2026, so check the Board\'s current requirements before renewing.',
+      citation: 'Florida Board of Cosmetology (Rule 61G5-32.001, F.A.C.; § 477.019, Fla. Stat.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
     ),
     (
       id: 'seed-faq-014',
@@ -246,8 +302,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.cna.renewal',
       title: 'What are the work and in-service training requirements to renew a Florida CNA certificate?',
       body: 'How does a Certified Nursing Assistant maintain an active license with the Florida Board of Nursing?',
-      answer: 'Under Florida Statutes Chapter 464 and Rule 64B9-15, F.A.C., a Certified Nursing Assistant (CNA) license renews biennially. To qualify for active renewal, the CNA must perform nursing-related services for monetary compensation within the 24-month renewal cycle and complete a minimum of 24 hours of in-service training (12 hours per calendar year) covering mandatory topics such as medical error prevention, infection control, CPR, patient rights, and HIPAA compliance.',
-      citation: 'Florida Board of Nursing (Rule 64B9-15, F.A.C.; Ch. 464, Fla. Stat.). Verified October 2026. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
+      answer: 'Under Section 464.203, Florida Statutes, and Rule 64B9-15.011, F.A.C., a Florida Certified Nursing Assistant must complete at least 24 hours of in-service training each two-year renewal period (prorated at 1 hour per month for someone certified partway through). The hours must include: bloodborne pathogens and infection control; domestic violence; medical record documentation and legal aspects for nursing assistants; resident rights; communication with cognitively impaired clients; CPR skills; and medical error prevention and safety. Certification can be renewed unless 24 consecutive months pass without nursing-related services for pay; after that, the person must complete a new training and competency evaluation program or a new competency evaluation program. Keep in-service records for 4 years; do not send certificates to the Board.',
+      citation: 'Florida Board of Nursing (Rule 64B9-15.011, F.A.C.; § 464.203, Fla. Stat.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
     ),
     (
       id: 'seed-faq-015',
@@ -255,8 +311,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.real_estate.post_licensing',
       title: 'What is the first-renewal post-licensing requirement for Florida Real Estate Sales Associates?',
       body: 'What coursework must a newly licensed Florida real estate sales associate complete before their initial license expiration date?',
-      answer: 'Florida Real Estate Commission (FREC) Rule 61J2-3 requires all newly licensed sales associates to satisfactorily complete a commission-approved 45-hour post-licensing education course prior to their first biennial license expiration date. There is no grace period in Florida: failure to complete the 45-hour post-licensing course before the expiration date renders the license null and void by operation of law.',
-      citation: 'Florida Real Estate Commission (Rule 61J2-3, F.A.C.; Ch. 475, Fla. Stat.). Verified October 2026. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
+      answer: 'Under Section 475.17(3), Florida Statutes, and Rule 61J2-3.020, F.A.C., a newly licensed sales associate must complete the Commission-prescribed post-licensing education, which may not exceed 45 classroom hours of 50 minutes each including the end-of-course exam (a grade of 75% or higher is needed), before the first renewal after initial licensure. If it is not completed in time, the license is considered null and void; to practice again, the person must complete the pre-licensing course and pass the state exam again. The Commission may allow up to 6 extra months only for individual physical hardship, and the requirement does not apply to someone with a 4-year or higher degree in real estate from an accredited institution.',
+      citation: 'Florida Real Estate Commission (Rule 61J2-3.020, F.A.C.; § 475.17, Fla. Stat.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
     ),
     (
       id: 'seed-faq-016',
@@ -264,8 +320,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.electrical.reciprocity',
       title: 'How does license reciprocity work for Florida Certified Electrical Contractors?',
       body: 'Does the Florida Electrical Contractors\' Licensing Board (ECLB) grant reciprocal recognition to electrical licenses from other states?',
-      answer: 'The Florida Electrical Contractors\' Licensing Board (ECLB) explicitly states that Florida does not have reciprocal licensing agreements with any other state. Under Section 489.511, Florida Statutes, out-of-state contractors must apply for Licensure by Endorsement rather than reciprocity. To qualify for endorsement without retaking the Florida technical examination, an applicant must demonstrate either: 1) They passed a state or national examination substantially equivalent to Florida\'s examination at the time taken; or 2) They held a valid, active electrical contractor license in another state for at least 10 years, with qualifications meeting or exceeding Florida statutory standards. All endorsement applicants must independently satisfy Florida financial responsibility requirements, credit reporting, fingerprint-based criminal history background checks, and proof of active workers\' compensation insurance.',
-      citation: 'Florida DBPR Electrical Contractors\' Licensing Board (ECLB; § 489.511, Fla. Stat.). Verified October 2026. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
+      answer: 'Florida law offers certification by endorsement, not reciprocity, for electrical and alarm system contractors licensed elsewhere (Section 489.511(5), Florida Statutes). An applicant may qualify in one of three ways: 1) passing a national, regional, state or U.S. territorial licensing exam substantially equivalent to Florida\'s; 2) holding a valid license from another state or territory whose issuing criteria were substantially equivalent to Florida\'s certification criteria at the time; or 3) having held a valid, current license from another state or territory for at least 10 years before applying, for the same or a similar license, and applying while it is active or within 2 years after it was last active. Endorsement applicants must still meet the section\'s other certification requirements, and electrical and alarm system contractors must complete a 2-hour course on the Florida Building Code.',
+      citation: 'Florida Electrical Contractors\' Licensing Board (§ 489.511, Fla. Stat.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
     ),
     (
       id: 'seed-faq-017',
@@ -273,8 +329,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.security_guard.class_d',
       title: 'What training hours are required for the Florida Class D Security Officer License?',
       body: 'Under Florida Chapter 493, what curriculum and hours must an applicant complete to earn a Class D Security Officer License?',
-      answer: 'Under Florida Statutes Chapter 493, applicants for the Class "D" Security Officer License must successfully complete a 40-hour training curriculum at a licensed security officer school. The training covers Florida law, security officer conduct, observation techniques, report writing, emergency procedures, terrorism awareness, and first aid. Once completed, the license is issued by the Florida Department of Agriculture and Consumer Services (FDACS) and is valid for two years.',
-      citation: 'Florida Department of Agriculture and Consumer Services (FDACS; Ch. 493, Fla. Stat.). Verified October 2026. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
+      answer: 'Under Section 493.6303, Florida Statutes, an applicant for a Class \'D\' Security Officer License must complete at least 40 hours of professional training at a school or training facility licensed by the Florida Department of Agriculture and Consumer Services (FDACS); live online instruction is allowed. Rule 5N-1.140, F.A.C., sets the subjects through FDACS\'s Security Officer Training Curriculum Guide and ends the course with a test of at least 2 hours and 170 questions (128 correct answers to pass). The license is renewed every two years (Section 493.6113). Someone whose license has been expired for a year or more must complete the 40 hours again before a new license is issued.',
+      citation: 'Florida Department of Agriculture and Consumer Services (§ 493.6303, Fla. Stat.; Rule 5N-1.140, F.A.C.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
     ),
     (
       id: 'seed-faq-018',
@@ -282,8 +338,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.construction.general_contractor',
       title: 'What experience qualifications are required for the Florida Certified General Contractor (CGC) exam?',
       body: 'What combination of education and four years of commercial construction experience is required by the Florida CILB?',
-      answer: 'The Florida Construction Industry Licensing Board (CILB) requires applicants for the Certified General Contractor (CGC) license under Section 489.111, Florida Statutes, and Rule 61G4-15.001, F.A.C., to demonstrate four years of proven commercial construction experience. For general contractors, commercial high-rise experience is specifically defined as new commercial construction of structures of not less than four stories (at least four stories or taller). Qualifying experience must encompass substantial structural knowledge in: foundations and piers, structural framing, elevated slabs and post-tensioning, structural masonry, and curtain walls. Acceptable qualifying paths include: 1) A 4-year accredited degree in construction, engineering, or architecture plus 1 year of proven supervisory experience; 2) 3 years of accredited college credits plus 1 year of supervisory experience; or 3) 4 years of active field experience, with at least 1 year acting as a foreman or supervisor on commercial projects including structures of not less than four stories.',
-      citation: 'Florida DBPR Construction Industry Licensing Board (CILB; § 489.111, Fla. Stat.; Rule 61G4-15.001, F.A.C.). Verified October 2026. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
+      answer: 'Under Section 489.111, Florida Statutes, and Rule 61G4-15.001, F.A.C., a Certified General Contractor applicant qualifies for the exam through one of these routes: 1) a 4-year degree in engineering, architecture or building construction plus 1 year of proven experience; 2) 4 years of active experience as a skilled worker or foreman, including at least 1 year as a foreman; or 3) a combination of college credits and experience, such as 1 year as a foreman plus 3 years of college credits. At least 1 year of the experience must be in building structures at least four stories high, and the commercial experience must cover four or more of these areas: foundations or slabs over 20,000 square feet; masonry walls; steel erection; elevated slabs; column erection; and formwork for structural reinforced concrete. Certified residential and building contractors have separate upgrade routes.',
+      citation: 'Florida Construction Industry Licensing Board (§ 489.111, Fla. Stat.; Rule 61G4-15.001, F.A.C.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not constitute legal counsel or regulatory endorsement.',
     ),
     (
       id: 'seed-faq-019',
@@ -345,8 +401,8 @@ class SeedFaqsCatalog {
       conceptId: 'safety.osha.bloodborne_pathogens',
       title: 'What are Universal Precautions under the OSHA Bloodborne Pathogens Standard?',
       body: 'How must employees handle potential exposure to blood or other potentially infectious materials (OPIM)?',
-      answer: 'Under 29 CFR 1910.1030, Universal Precautions is an infection control approach where all human blood and certain human body fluids are treated as if known to be infectious for HIV, HBV, HCV, and other bloodborne pathogens. Control measures mandate engineering controls (sharps containers, needleless systems), PPE (gloves, eye protection, gowns), post-exposure evaluation, and free Hepatitis B vaccination offered to exposed workers.',
-      citation: 'OSHA Standard 29 CFR 1910.1030. Verified October 2026. Note: Platform-curated educational reference; does not replace employer site safety training.',
+      answer: 'Under 29 CFR 1910.1030, Universal Precautions is an approach to infection control in which all human blood and certain human body fluids are treated as if known to be infectious for HIV, HBV and other bloodborne pathogens. The standard requires engineering and work practice controls (such as sharps disposal containers, needleless systems and sharps with engineered injury protection), personal protective equipment (such as gloves, gowns and eye protection), post-exposure evaluation and follow-up, and the hepatitis B vaccine series made available at no cost to every employee with occupational exposure, after training and within 10 working days of initial assignment.',
+      citation: 'OSHA Bloodborne Pathogens Standard 29 CFR 1910.1030. Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not replace employer site safety training.',
     ),
     (
       id: 'seed-faq-026',
@@ -354,8 +410,8 @@ class SeedFaqsCatalog {
       conceptId: 'safety.osha.respiratory_protection',
       title: 'What are the medical evaluation and fit-testing rules for tight-fitting respirators?',
       body: 'Can an employee wear an N95 or half-mask elastomeric respirator without prior evaluation or fit testing?',
-      answer: 'Under 29 CFR 1910.134, before any employee uses a negative- or positive-pressure tight-fitting respirator, the employer must provide a confidential medical evaluation by a licensed healthcare professional to ensure the worker is physically able to wear it. In addition, mandatory qualitative or quantitative fit testing must be completed prior to initial use and at least annually thereafter using the exact make, model, and size.',
-      citation: 'OSHA Respiratory Protection Standard 29 CFR 1910.134. Verified October 2026. Note: Platform-curated educational reference.',
+      answer: 'Under 29 CFR 1910.134, the employer must provide a medical evaluation, by a physician or other licensed health care professional, to determine whether an employee can use a respirator before the employee is fit tested or required to use one; the medical questionnaire is administered confidentially. Employees who use tight-fitting facepiece respirators (negative or positive pressure) must pass a qualitative or quantitative fit test before first use, whenever a different respirator facepiece (size, style, model or make) is used, and at least annually after that, using the same make, model, style and size they will wear.',
+      citation: 'OSHA Respiratory Protection Standard 29 CFR 1910.134. Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference.',
     ),
     (
       id: 'seed-faq-027',
@@ -363,8 +419,8 @@ class SeedFaqsCatalog {
       conceptId: 'safety.osha.confined_spaces',
       title: 'What is the mandatory atmospheric testing sequence for permit-required confined spaces?',
       body: 'In what order must internal atmospheres be tested before workers enter a permit confined space?',
-      answer: 'Under 29 CFR 1910.146, atmospheric testing must be performed strictly in the following sequence: 1) Oxygen content (safe range 19.5% to 23.5%); 2) Flammable gases and vapors (must be below 10% of the Lower Explosive Limit - LEL); and 3) Potential toxic contaminants and gases (e.g., Carbon Monoxide < 35 ppm, Hydrogen Sulfide < 10 ppm). Oxygen must always be verified first because most combustible gas sensors require oxygen to function accurately.',
-      citation: 'OSHA Confined Space Standard 29 CFR 1910.146. Verified October 2026. Note: Platform-curated educational reference.',
+      answer: 'Under 29 CFR 1910.146, when a permit space is tested for several possible hazards, test first for oxygen, then for combustible gases and vapors, and then for toxic gases and vapors. The standard treats these as hazardous atmospheres: oxygen below 19.5% or above 23.5%; flammable gas or vapor above 10% of its lower flammable limit (LFL); and an airborne toxic substance above its OSHA permissible exposure limit. Oxygen comes first because many combustible gas meters need enough oxygen to read correctly.',
+      citation: 'OSHA Permit-Required Confined Spaces Standard 29 CFR 1910.146. Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference.',
     ),
     (
       id: 'seed-faq-028',
@@ -372,8 +428,8 @@ class SeedFaqsCatalog {
       conceptId: 'safety.osha.fall_protection',
       title: 'What are the trigger heights for fall protection across industry sectors?',
       body: 'At what elevated working height must employers provide fall protection systems under OSHA rules?',
-      answer: 'OSHA mandates fall protection at different trigger heights depending on industry sector: 1) General Industry (29 CFR 1910.28): 4 feet; 2) Construction (29 CFR 1926.501): 6 feet; 3) Shipyards: 5 feet; and 4) Longshoring operations: 8 feet. Regardless of the fall distance, fall protection (guardrails, personal fall arrest systems, or safety nets) is required whenever employees work over dangerous equipment or machinery.',
-      citation: 'OSHA 29 CFR 1910.28 & 29 CFR 1926.501. Verified October 2026. Note: Platform-curated educational reference.',
+      answer: 'OSHA\'s fall protection trigger heights are: general industry 4 feet (29 CFR 1910.28), shipyards 5 feet, construction 6 feet (29 CFR 1926.501) and longshoring operations 8 feet. In general industry, work above dangerous equipment needs protection at any height: below 4 feet, a guardrail or travel restraint system unless the equipment is covered or guarded; at 4 feet or more, a guardrail, safety net, travel restraint or personal fall arrest system.',
+      citation: 'OSHA Fall Protection (29 CFR 1910.28; 29 CFR 1926.501). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference.',
     ),
     (
       id: 'seed-faq-029',
@@ -381,17 +437,17 @@ class SeedFaqsCatalog {
       conceptId: 'safety.osha.heat_illness',
       title: 'What are the core components of an OSHA heat illness prevention program?',
       body: 'How should outdoor and indoor hot workplace environments protect workers from heat exhaustion and stroke?',
-      answer: 'OSHA\'s National Emphasis Program on Outdoor and Indoor Heat Hazards centers on "Water, Rest, and Shade": 1) Potable cool drinking water provided at 1 quart per worker per hour; 2) Dedicated shaded or air-conditioned break areas; 3) Mandatory rest breaks scaled according to the Heat Index; 4) A 7- to 14-day gradual acclimatization protocol for new and returning workers; and 5) Buddy systems and rapid emergency response protocols for early symptoms.',
-      citation: 'OSHA National Emphasis Program on Heat Illness (CPL 03-00-024). Verified October 2026. Note: Platform-curated educational reference.',
+      answer: 'Federal OSHA has no specific heat standard yet. A Heat Injury and Illness Prevention rule was proposed on August 30, 2024; its public hearing ended July 2, 2025 and post-hearing comments closed October 30, 2025. Until a final rule takes effect, OSHA addresses heat under the General Duty Clause and its National Emphasis Program on Outdoor and Indoor Heat-Related Hazards (directive CPL 03-00-024, dated April 10, 2026), and its sanitation standards already require potable drinking water. OSHA\'s guidance, rather than a legal requirement, centers on water, rest and shade: provide cool water in sufficient quantity, require breaks when heat stress is high, give workers a cool place to recover, and build new workers up gradually (about 20 percent of the usual exposure on the first day, adding about 20 percent a day; some need up to 14 days). Some states, such as California, have their own heat rules.',
+      citation: 'OSHA Heat Exposure: rulemaking, standards and guidance (CPL 03-00-024). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference.',
     ),
     (
       id: 'seed-faq-030',
       domain: 'workplace_safety',
       conceptId: 'safety.osha.sds_sections',
       title: 'What are the 16 standardized sections of a GHS Safety Data Sheet (SDS)?',
-      body: 'How is chemical safety information structured on an SDS under HazCom 2012?',
-      answer: 'Under OSHA HazCom 2012, all SDS documents follow a rigid 16-section format: 1) Identification; 2) Hazard(s) Identification; 3) Composition/Ingredients; 4) First-Aid Measures; 5) Fire-Fighting Measures; 6) Accidental Release Measures; 7) Handling and Storage; 8) Exposure Controls/PPE; 9) Physical and Chemical Properties; 10) Stability and Reactivity; 11) Toxicological Information; 12) Ecological Information; 13) Disposal Considerations; 14) Transport Information; 15) Regulatory Information; and 16) Other Information. Sections 1-8 and 11 prioritize immediate worker safety.',
-      citation: 'OSHA 29 CFR 1910.1200 Appendix D. Verified October 2026. Note: Platform-curated educational reference.',
+      body: 'How is chemical safety information structured on an SDS under OSHA\'s Hazard Communication Standard?',
+      answer: 'Under OSHA\'s Hazard Communication Standard (29 CFR 1910.1200(g)(2) and Appendix D), a safety data sheet must use these 16 section headings in this order: 1) Identification; 2) Hazard(s) identification; 3) Composition/information on ingredients; 4) First-aid measures; 5) Fire-fighting measures; 6) Accidental release measures; 7) Handling and storage; 8) Exposure controls/personal protection; 9) Physical and chemical properties; 10) Stability and reactivity; 11) Toxicological information; 12) Ecological information; 13) Disposal considerations; 14) Transport information; 15) Regulatory information; and 16) Other information, including the date of preparation or last revision. Sections 12 to 15 must be included for consistency with the GHS, but OSHA does not enforce their content because those areas are outside its jurisdiction.',
+      citation: 'OSHA Hazard Communication Standard (29 CFR 1910.1200(g)(2), Appendix D). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference.',
     ),
     (
       id: 'seed-faq-031',
@@ -399,8 +455,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.home_inspector.prelicensing',
       title: 'What are the Florida pre-licensing education requirements for Home Inspectors?',
       body: 'How many hours of Board-approved study are required by DBPR before sitting for the Home Inspector exam?',
-      answer: 'Under Section 468.8314, Florida Statutes, and Rule 61-30, F.A.C., candidates for a Florida Home Inspector license must complete a minimum of 120 hours of approved pre-licensing education covering eight mandatory subjects: structure, roofing, electrical, HVAC, plumbing, interior, exterior, and site conditions. Following course completion, applicants must pass a proctored state examination or accredited psychometrically validated exam (e.g., NHIE), submit fingerprints for criminal background checks, and maintain a minimum of \$300,000 commercial general liability insurance.',
-      citation: 'Florida DBPR Home Inspectors Licensing Program (§ 468.8314, Fla. Stat.; Rule 61-30, F.A.C.). Verified October 2026. Note: Platform-curated educational reference.',
+      answer: 'Under Section 468.8313, Florida Statutes, a Florida home inspector applicant must complete a course of study of at least 120 hours covering eight components of a home: structure, electrical system, HVAC system, roof covering, plumbing system, interior components, exterior components, and site conditions that affect the structure. Applicants must pass a licensing exam approved by the Department of Business and Professional Regulation (DBPR does not give the exam itself; approved exams come from nationally recognized entities) and submit electronic fingerprints for a state and FBI criminal history check. Once licensed, a home inspector must maintain commercial general liability insurance of at least \$300,000 (Section 468.8322).',
+      citation: 'Florida DBPR Home Inspectors (§ 468.8313 and § 468.8322, Fla. Stat.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference.',
     ),
     (
       id: 'seed-faq-032',
@@ -409,7 +465,7 @@ class SeedFaqsCatalog {
       title: 'What are the four certification types under EPA Section 608 for HVAC technicians?',
       body: 'Which equipment classes are covered under Type I, Type II, Type III, and Universal certifications?',
       answer: 'Section 608 of the Clean Air Act mandates certification for technicians servicing stationary refrigeration and air conditioning equipment: 1) Type I: Small appliances holding five pounds or less of refrigerant; 2) Type II: High-pressure appliances (split systems, heat pumps, commercial chillers); 3) Type III: Low-pressure appliances (low-pressure chillers); and 4) Universal: Certification covering all three equipment types. Technicians must pass a Core exam plus the relevant specialty sections at an EPA-approved testing organization.',
-      citation: 'EPA Section 608 Clean Air Act Guidelines (40 CFR Part 82 Subpart F). Verified October 2026. Note: Platform-curated educational reference.',
+      citation: 'EPA Section 608 Technician Certification (40 CFR Part 82 Subpart F). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference.',
     ),
     (
       id: 'seed-faq-033',
@@ -417,8 +473,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.cam.requirements',
       title: 'What are the licensing and renewal rules for Florida Community Association Managers (CAM)?',
       body: 'What pre-licensing hours and biennial continuing education are required under Chapter 468?',
-      answer: 'Under Section 468.432, Florida Statutes, and Rule 61-20, F.A.C., managers supervising homeowner, condominium, or cooperative associations with more than 10 units or budgets exceeding \$100,000 must obtain a CAM license. Requirements include 16 hours of approved in-person or distance pre-licensing education, passing the state CAM exam, and submitting electronic fingerprints. Once licensed, CAMs must complete 15 hours of approved continuing education every two years (including 3 hours legal update, 3 hours insurance, 3 hours financial management, and 6 hours general).',
-      citation: 'Florida Regulatory Council of Community Association Managers (Ch. 468, Fla. Stat.; Rule 61-20, F.A.C.). Verified October 2026. Note: Platform-curated educational reference.',
+      answer: 'Under Part VIII of Chapter 468, Florida Statutes, managing community associations for pay needs a CAM license when the association or associations served have more than 10 units or an annual budget over \$100,000 (Section 468.431). Applicants must complete at least 16 hours of pre-licensure education, in person or through interactive real-time instruction, within 12 months before the exam (Rule 61E14-1.001, F.A.C.), and pass the state exam. Licensees complete 15 hours of continuing education each two-year renewal cycle (Rule 61E14-4.001): 3 hours legal update; 3 hours insurance and financial management; 3 hours operation of the association\'s physical property; 3 hours human resources; and 3 more hours in those areas or a directly related course. Managers who serve homeowners\' associations must also complete 5 hours specific to homeowners\' associations, 3 of them on recordkeeping (Section 468.4337).',
+      citation: 'Florida Regulatory Council of Community Association Managers (Part VIII, Ch. 468, Fla. Stat.; Rules 61E14-1.001 and 61E14-4.001, F.A.C.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference.',
     ),
     (
       id: 'seed-faq-034',
@@ -426,8 +482,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.barbering.examination',
       title: 'What is the difference between a Florida Barber license and a Restricted Barber license?',
       body: 'What training hour thresholds and service scopes apply to barbers under Florida Chapter 476?',
-      answer: 'Under Section 476.114, Florida Statutes, a full Florida Barber license requires completing 900 hours of training at an approved school and passing both written and practical examinations, granting authority to perform all barbering services including chemical treatments and coloring. A Restricted Barber license requires completing 600 hours of training, but prohibits the application of chemical waving, chemical relaxing, or hair coloring solutions.',
-      citation: 'Florida Barbers\' Board (§ 476.114, Fla. Stat.; Rule 61G3, F.A.C.). Verified October 2026. Note: Platform-curated educational reference.',
+      answer: 'Under Section 476.114, Florida Statutes, a Florida barber license requires being at least 16, completing at least 900 hours of training as set by the Board (a school may certify a student for the exam after 600 actual school hours), and passing the required examination set by Board rule. Section 476.144(6) also provides a restricted barber license: the applicant either completes a Board-approved restricted course or has held an active license in another state or country within the previous 5 years, and passes a written exam on Florida barbering laws and rules. A restricted license limits practice to the specific areas in which the applicant has shown competence, as set by Board rule (Chapter 61G3, F.A.C.).',
+      citation: 'Florida Barbers\' Board (§ 476.114 and § 476.144, Fla. Stat.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference.',
     ),
     (
       id: 'seed-faq-035',
@@ -435,8 +491,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.appraisal.trainee',
       title: 'What are the entry requirements for a Florida Registered Trainee Real Estate Appraiser?',
       body: 'What pre-requisite courses and supervisory oversight are needed before beginning appraisal practice?',
-      answer: 'Under Rule 61J1-10, F.A.C., and Section 475.611, Florida Statutes, an applicant must complete 100 hours of Board-approved qualifying appraisal education: 30 hours Basic Appraisal Principles, 30 hours Basic Appraisal Procedures, 15 hours National USPAP, 21 hours Real Estate Market Analysis, and the 4-hour Supervisor/Trainee Course. In addition, the trainee must be registered under a state-certified general or residential supervisory appraiser in good standing prior to active inspection work.',
-      citation: 'Florida Real Estate Appraisal Board (FREAB; § 475.611, Fla. Stat.; Rule 61J1-10, F.A.C.). Verified October 2026. Note: Platform-curated educational reference.',
+      answer: 'Under Section 475.617, Florida Statutes, a registered trainee appraiser applicant must complete at least 100 hours of Board-approved qualifying education in subjects related to real estate appraisal, including coverage of the Uniform Standards of Professional Appraisal Practice (USPAP); the Board may raise this to no more than 125 hours. A registered trainee may accept appraisal assignments only from a primary or secondary supervisory appraiser and works under the direct supervision of a certified residential or certified general appraiser (Section 475.611). The Board sets by rule how many trainees each supervisor may have.',
+      citation: 'Florida Real Estate Appraisal Board (§ 475.611 and § 475.617, Fla. Stat.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference.',
     ),
     (
       id: 'seed-faq-036',
@@ -444,8 +500,8 @@ class SeedFaqsCatalog {
       conceptId: 'licensure.dbpr.background_disclosure',
       title: 'How does Florida DBPR review applicant background disclosures and criminal history?',
       body: 'Are criminal records automatic disqualifiers for professional licensing under Chapter 455?',
-      answer: 'Under Section 455.227 and Section 112.011, Florida Statutes, past criminal history is not an automatic bar to professional licensure. The relevant professional board evaluates applications on a case-by-case basis considering: 1) The nature and severity of the offense; 2) The direct relationship between the crime and the licensed occupation; 3) The time elapsed since the conviction; and 4) Evidence of rehabilitation, honest disclosure on application documents, and clean subsequent record. Failure to truthfully disclose prior adjudications on the application itself constitutes independent grounds for license denial.',
-      citation: 'Florida DBPR General Licensing Provisions (§ 455.227, Fla. Stat.; § 112.011, Fla. Stat.). Verified October 2026. Note: Platform-curated educational reference; does not constitute legal counsel.',
+      answer: 'A past criminal record is not an automatic bar to licensure in Florida. Under Section 112.011, Florida Statutes, a person may be denied a license because of a felony or first-degree misdemeanor only if the crime is directly related to the standards needed to protect public health, safety and welfare for that occupation. For barbers, cosmetologists, certain construction contractors and other DBPR professions offered as training to inmates, Section 455.213(3) adds that a conviction more than 5 years before the application may not be grounds for denial (except certain serious crimes listed in the statute, when they relate to the profession), and a board may not deny an application solely because the applicant is currently confined or under supervision. Lying on an application is separate grounds for discipline: Section 455.227(1)(h) covers obtaining or trying to obtain a license by fraudulent misrepresentation.',
+      citation: 'Florida DBPR General Licensing Provisions (§ 112.011, § 455.213 and § 455.227, Fla. Stat.). Checked against the official text on 6 December 2026 by an AI assistant. Note: Platform-curated educational reference; does not constitute legal counsel.',
     ),
   ];
 

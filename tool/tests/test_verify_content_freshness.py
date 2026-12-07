@@ -123,6 +123,23 @@ class TreeTests(unittest.TestCase):
         self.assertIn("seed_faqs_manifest.json: seed-faq-001: missing freshness block", errors)
         self.assertIn("assets/lessons/lesson.json: missing freshness block", errors)
 
+    def test_the_database_seed_must_match_the_manifest(self):
+        faq = {"id": "seed-faq-001", "title": "Q?", "body_markdown": "Why?",
+               "answer_markdown": "It's so.", "source_citation": "Rule 1."}
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(root, ignore_errors=True))
+        mig = root / "supabase" / "migrations"
+        mig.mkdir(parents=True)
+        (mig / "1_old.sql").write_text(
+            "create or replace function public.seed_pilot_community_faqs() 'seed-faq-001', 'Q?', 'Why?', "
+            "'Old answer. Source: Rule 1.'", encoding="utf-8")
+        self.assertEqual(len(v.check_seeded_faq_sql(root, [faq])), 1)
+        (mig / "2_new.sql").write_text(
+            "create or replace function public.seed_pilot_community_faqs() 'seed-faq-001', 'Q?', 'Why?', "
+            "'It''s so. Source: Rule 1.'", encoding="utf-8")
+        self.assertEqual(v.check_seeded_faq_sql(root, [faq]), [])
+        self.assertEqual(v.check_seeded_faq_sql(root, [dict(faq, id="seed-faq-019")]), [])
+
     def test_overdue_is_reported_but_not_an_error(self):
         root = self.make_tree({"volatility_class": "V1"})
         errors, overdue = self.collect(root, today=date(2027, 2, 1))
