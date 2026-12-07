@@ -5,7 +5,7 @@
 **Status:** accepted under the owner's standing delegation for engineering calls. **Built behind a switch that cannot be turned on until a lawyer's review is recorded** (§9), and each school also needs its own signed agreement recorded before any of its classes work (§5). Nothing here is a legal conclusion: §2 lists questions for a lawyer.
 **Baseline:** `origin/main` at `13989c67`, newest migration `20261213160000`.
 **Source:** [docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md](docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md) §2.2 (the Teacher row), §2.4, §2.7 ("A school can consent for its students only under a contract and student-privacy law"), Part 3 row 7 ("Student-privacy contracts (FERPA, COPPA) on top of the organisation model"; before it starts: "Legal review; Phase 3") and Part 4 decision 9 ("A lawyer … before school contracts (FERPA)"). Phase 2 plan: [LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md](LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md). The latch copies Phase 5: [LEARNINGAPP_CHILD_PROFILES_IMPLEMENTATION_PLAN_V1_0_2026-12-07.md](LEARNINGAPP_CHILD_PROFILES_IMPLEMENTATION_PLAN_V1_0_2026-12-07.md) §10. This plan changes none of the owner's decisions.
-**Builds on Phase 3** (groups and organisations, built in parallel): schools are organisations of kind `school` in Phase 3's organisation model, and classes are groups that a school holds. Phase 7 adds no organisation model of its own. Table and function names from Phase 3 are confirmed against its merged migration before SC-1 is written (§12).
+**Builds on Phase 3** (groups and organisations, built in parallel): schools are organisations of kind `school` in Phase 3's organisation model, and classes are groups that a school holds. Phase 7 adds no organisation model of its own. Names below are from the Phase 3 plan (`LEARNINGAPP_MANAGER_MODE_PHASE_3_GROUPS_ORGS_PLAN_V1_0_2026-12-07.md`, #570) and its session; SC-1 checks them against Phase 3's merged migration (§12).
 **Binding constraints, unchanged:** one owner, AI builds and reviews, zero spend; append-only migrations through the guarded deploy path; default-OFF switches with real server gates (AGENTS.md FLAG-010); three navigation destinations, nothing new on Learn except through its single next action; no badges; no analytics notice change; new learner-facing words, terms and privacy text need the owner's yes.
 
 ---
@@ -92,14 +92,13 @@ Inside a class, the school's recorded agreement stands in for Phase 2's parent a
 
 ## 4. Data model
 
-Phase 3 supplies the organisation (`manager_organisations`, kind `school`), its owners and managers, and classes as groups the organisation holds (`manager_groups.organisation_id`, memberships in `manager_group_members`). Phase 7 adds these tables in `private`, row-level security on, every privilege revoked from `anon` and `authenticated`, reached only through checked functions:
+Phase 3 supplies the organisation (`manager_organisations`, kind `school`), its staff (`manager_organisation_members`, role `owner` = school owner, `manager` = teacher), classes as groups the organisation holds (`manager_groups.organisation_id`, memberships in `manager_group_members`), and each class's courses (`manager_group_courses`). Phase 3's course-limit triggers (`manager_org_share_guard`, `manager_org_share_course_guard`, `manager_org_assignment_guard`, `manager_group_course_removed`) apply to schools unchanged, so a teacher's suggestion must be one of the class's courses. Phase 7 adds these tables in `private`, row-level security on, every privilege revoked from `anon` and `authenticated`, reached only through checked functions:
 
 | Table | Holds | Notes |
 |---|---|---|
 | `school_legal_reviews` | `id`, `recorded_by`, `reviewer`, `summary`, `reference`, `recorded_at` | The latch (§9). Same shape and checks as `child_profile_legal_reviews` |
-| `school_agreements` | `organisation_id` (PK → organisation, cascade), `requested_by`, `school_legal_name`, `requested_at`, `signatory_name`, `signatory_title`, `agreement_version`, `reference`, `recorded_by`, `recorded_at`, `ends_on` (nullable), `ended_at`, `ended_by` | One per school. `recorded_at` null = waiting for the signed agreement. A school works only while `recorded_at` is set and `ended_at` is null |
+| `school_agreements` | `id`, `organisation_id` (unique, → organisation, **set null** on delete so the record outlives the school), `school_name`, `requested_by`, `school_legal_name`, `requested_at`, `signatory_name`, `signatory_title`, `agreement_version`, `reference`, `recorded_by`, `recorded_at`, `ends_on` (nullable), `ended_at`, `ended_by` | One per school. `recorded_at` null = waiting for the signed agreement. A school works only while `recorded_at` is set and `ended_at` is null |
 | `school_classes` | `group_id` (PK → group, cascade), `organisation_id`, `created_by`, `created_at` | Marks a group as a class of a school |
-| `school_class_courses` | `group_id`, `root_type` (`target` · `course` · `lesson`), `root_id` | The class's courses: the only things a teacher's summary covers. Uses Phase 3's per-group course list instead if it has one |
 | `school_codes` | `id`, `organisation_id`, `group_id` (null for a teacher code), `kind` (`student` · `teacher`), `code_hash` (SHA-256, unique), `created_by`, `created_at`, `expires_at`, `revoked_at` | A class code is reusable by many students for 30 days; a teacher code is one use for 7 days. Codes are shown once and stored hashed |
 
 **Why a student's class share is not a Phase 2 `manager_shares` row.** Phase 2's central check `manager_can_see` needs a share row and, for teens, a guardian's approval. Keeping school classes out of `manager_shares` means no Phase 2 or Phase 3 read function can return anything about a student in a class: teachers read only through Phase 7's functions, which check the school's agreement and the class's courses. Joining a class is the student's consent to the class share; leaving ends it.
@@ -115,7 +114,7 @@ Phase 3 supplies the organisation (`manager_organisations`, kind `school`), its 
 3. **Teaching.** Teachers make classes, choose courses, give class codes; students join (§7).
 4. **Ending.** The school owner (People) or the administrator (Admin → Schools) ends the agreement, or its end date passes. The server deletes every class of the school and everything in them (§10), marks the organisation ended, and keeps only the agreement record.
 
-Phase 3's generic organisation functions refuse kind `school` (agreed with the Phase 3 session), so a school can only be made through this path.
+Phase 3's `create_organisation` refuses kind `school` (`schools_later`, P0001) and no function changes an organisation's kind, so a school can only be made through `request_school`, which inserts the organisation and its owner directly.
 
 ## 6. What a teacher sees and does
 
@@ -155,7 +154,7 @@ Every function: `SECURITY DEFINER`, `SET search_path = ''`, `EXECUTE` revoked fr
 | `join_school_as_teacher(code, display_name)` | Registered adult | Required | |
 | `remove_school_teacher(org, teacher)` | School owner | Not required | Removing always works |
 | `create_school_class(org, name, courses)` | Teacher | Required | |
-| `set_school_class_courses(class, courses)` | Teacher of the class | Required | |
+| `set_school_class_courses(class, courses)` (writes `manager_group_courses`) | Teacher of the class | Required | |
 | `create_school_class_code(class)` / `revoke_school_code(code)` | Teacher of the class | Required / not required | |
 | `preview_school_class(code)` | Registered account | Required | §7 joining screen |
 | `join_school_class(code, display_name)` | Registered, 13+ | Required | §3 rules |
@@ -174,7 +173,9 @@ Every function: `SECURITY DEFINER`, `SET search_path = ''`, `EXECUTE` revoked fr
 
 "Not your class", "no such student" and "no such class" return the same error, so ids cannot be probed.
 
-**Guards on shared tables.** So nothing reaches a school class except through these functions, `BEFORE INSERT` triggers on `manager_invites`, `manager_shares`, `manager_group_members`, `manager_assignments`, `manager_notes` and `manager_note_replies` refuse a row for a group in `school_classes` unless it is written by a Phase 7 function (a transaction-local marker that only those functions set). Phase 2, 3 and 4 functions are not redefined. A Phase 2 summary read returns nothing for a class because no share row exists (§4).
+**Guards on shared tables.** So nothing reaches a school except through these functions, `BEFORE INSERT OR UPDATE` triggers on `manager_groups`, `manager_group_courses`, `manager_organisation_members`, `manager_organisation_invites`, `manager_invites`, `manager_shares`, `manager_group_members`, `manager_assignments`, `manager_notes` and `manager_note_replies` refuse a row belonging to a school organisation unless it is written by a Phase 7 function (a transaction-local marker that only those functions set). So Phase 3's `create_organisation_group`, `add_organisation_member_to_group`, `create_organisation_invite` and the rest cannot reach a school, while deleting and leaving through any path still work. A Phase 2 summary read returns nothing for a class because no share row exists (§4).
+
+**Hooks replaced.** Phase 3 left two helpers for schools to replace, and Phase 7 replaces only these: `private.manager_organisation_allows_minors(org)` returns true for a school with the switch on, a review recorded and an active agreement (so Phase 3's member trigger admits students aged 13–17); `private.manager_group_shows_questions(group)` returns true for a class of such a school (questions on tap, §6; §2 q17). Both stay false for every other kind. No other Phase 2, 3 or 4 function is redefined.
 
 ## 9. Switch and legal latch (FLAG-010)
 
@@ -204,7 +205,7 @@ Synthetic fixtures, rolled back. Each bypass gets its own assertion:
 
 - **Switch and latch:** with the switch off, or on without a review, every "Required" function refuses; the trigger refuses `enabled` and `release_ready` without a review, including a direct `UPDATE`; `record_schools_legal_review` and `record_school_agreement` refuse non-administrators and guests; `record_school_agreement` refuses before a review; with a review the switch can go on.
 - **Per-school gate:** before the agreement is recorded and after it ends, teacher codes, classes, class codes, joining, summaries, suggestions and notes refuse.
-- **Generic paths cannot reach a class:** Phase 3's organisation create refuses kind `school`; `create_manager_invite`, `accept_manager_invite`, `set_my_manager_share`, `create_manager_assignment`, `add_manager_note`, `reply_to_manager_note`, `get_manager_learner_summary` and direct inserts all refuse or return nothing for a school class.
+- **Generic paths cannot reach a school:** Phase 3's `create_organisation` refuses kind `school`; `create_organisation_group`, `set_organisation_group_courses`, `add_organisation_member_to_group`, `create_organisation_invite` and `accept_organisation_invite` refuse a school; `create_manager_invite`, `accept_manager_invite`, `set_my_manager_share`, `create_manager_assignment`, `add_manager_note`, `reply_to_manager_note`, `get_manager_learner_summary` and direct inserts all refuse or return nothing for a school class.
 - **Who joins:** signed out, guests, child profiles, under-13 statements, no age statement: refused. Teens 13–17 join without a guardian; adults join. Expired, revoked and made-up codes fail; a teacher code works once; codes are stored hashed.
 - **Who sees:** a teacher of another class in the same school, another school's teacher, another student, the student's Phase 2 manager or guardian (through any Phase 2 function), an outsider and a guest all get the same refusal. A teacher's summary includes nothing outside the class's courses, no answers and no scores.
 - **Students never see each other:** `get_my_schools` and every Phase 2/3 read return no other student of the class to a student.
@@ -224,10 +225,10 @@ Playwright on a separate local stack: a **school owner** asks; the **administrat
 
 Agreed or asked of the Phase 3 session (2026-12-07):
 
-- Phase 3's generic organisation create and update refuse kind `school`.
-- Phase 7 reuses Phase 3's organisation owners and managers for school owners and teachers, and Phase 3's per-group course list for a class's courses if it has one, instead of `school_class_courses`.
-- Phase 7 adds triggers and its own functions; it does not `CREATE OR REPLACE` any Phase 2, 3 or 4 function. If Phase 3's merged code makes a hook cleaner (for example a helper deciding who may join an organisation's group), SC-1 uses it and says so in its PR.
-- Phase 7's migration takes the next free version after Phase 3's merges.
+- `create_organisation` refuses kind `school` with `schools_later` (P0001); there is no function that changes an organisation's kind.
+- School owners and teachers are Phase 3's organisation staff (`manager_organisation_members`, roles `owner` and `manager`); a class's courses are `manager_group_courses`. Helpers `private.manager_group_org(group)` and `private.manager_org_role(org, user)` are reused.
+- Phase 7 replaces only the two hooks Phase 3 left for it (§8) and adds triggers and its own functions.
+- Phase 3's migration is `20261213190000`; Phase 7's takes the next free version after it. SC-1 starts once Phase 3's server PR is on `main`.
 
 ## 13. Screens and words (drafts for the owner's yes)
 
