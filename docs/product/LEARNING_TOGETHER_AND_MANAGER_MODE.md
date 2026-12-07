@@ -1,6 +1,6 @@
 # Learning together: engagement findings and Manager mode
 
-**Status:** Brainstorm, 2026-12-06. The owner answered twelve questions the same day ([Part 4](#part-4-owner-decisions-2026-12-06)); nothing else is approved, and nothing is built. No code, migration or switch exists for it.
+**Status:** Brainstorm, 2026-12-06. The owner answered twelve questions the same day ([Part 4](#part-4-owner-decisions-2026-12-06)). Phase 2 is built and on in production since 2026-12-07: plan `LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md`, server #555, app #556, switch-on migration `20261213100000`. Later phases are not approved or built.
 **Why:** LearningApp was made to help the owner's family and friends learn, not only the owner. This document records what the research says about keeping learners going without intimidating them, where the app stands, and ideas for learning with other people: a **Manager mode** for parents, teachers, family, friends and organisations, inviting a friend or mentor, and, last and most carefully, connecting adults who don't know each other.
 
 Evidence labels used below: **strong** (repeated meta-analyses), **moderate** (meta-analyses with mixed results, or one large well-run study), **weak** (single studies, failed replications, or practitioner experience). Citations are for orientation, not legal or clinical advice.
