@@ -27,6 +27,8 @@ target:
   version_code: "CS2023"
   version_title: "B.S. Computer Science Core Academic Curriculum (CS2023)"
   version_description: "Rigorous 5-tier foundational computer science program spanning discrete mathematics, systems architecture, operating systems, compiler theory, and algorithms."
+  # Plan v2.6 §7.1 / content freshness plan: Slow-changing (V1): review every 24 months.
+  volatility_class: "V1"
 
 domains:
   # --------------------------------------------------------------------------

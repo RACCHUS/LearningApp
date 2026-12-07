@@ -8,7 +8,111 @@ import 'package:learning_pwa/models/community/community_answer.dart';
 /// - Workplace Safety & Health / OSHA (12 FAQs)
 /// - Florida Licensure & Professional Regulations (12 FAQs)
 class SeedFaqsCatalog {
-  static final DateTime _epoch = DateTime.utc(2026, 10, 31);
+  /// When each answer was added, when it was last checked, who checked it,
+  /// against what, and when it is due again. Mirrors `freshness` in
+  /// `data/seed_faqs/seed_faqs_manifest.json`; `seed_faqs_catalog_test.dart`
+  /// keeps the two equal. The October 2026 checks are recorded as the FAQ set
+  /// recorded them: marked verified, with no note of what was compared.
+  static final Map<String, SeedFaqFreshness> freshness = {
+    'seed-faq-001': _research(
+        "National Reading Panel & Evidence-Based Reading Research"),
+    'seed-faq-002': _research(
+        "National Reading Panel & Evidence-Based Reading Research"),
+    'seed-faq-003': _research(
+        "National Reading Panel & Evidence-Based Reading Research"),
+    'seed-faq-004': _research(
+        "National Reading Panel & Evidence-Based Reading Research"),
+    'seed-faq-005': _research(
+        "National Reading Panel & Evidence-Based Reading Research"),
+    'seed-faq-006': _research(
+        "National Reading Panel & Evidence-Based Reading Research"),
+    'seed-faq-007': _regulated(
+        "OSHA & NIOSH Safety Standards"),
+    'seed-faq-008': _regulated(
+        "OSHA HazCom Standard (29 CFR 1910.1200)"),
+    'seed-faq-009': _regulated(
+        "OSHA Standard 29 CFR 1910.157 & NFPA Guidelines"),
+    'seed-faq-010': _regulated(
+        "OSHA Standard 29 CFR 1910.147"),
+    'seed-faq-011': _regulated(
+        "OSHA Standard 29 CFR 1910.22"),
+    'seed-faq-012': _regulated(
+        "OSHA Standard 29 CFR 1910.38"),
+    'seed-faq-013': _regulated(
+        "Florida DBPR Board of Cosmetology (Rule 61G5-20.002, F.A.C.; § 477.019, Fla. Stat.)"),
+    'seed-faq-014': _regulated(
+        "Florida Board of Nursing (Rule 64B9-15, F.A.C.; Ch. 464, Fla. Stat.)"),
+    'seed-faq-015': _regulated(
+        "Florida Real Estate Commission (Rule 61J2-3, F.A.C.; Ch. 475, Fla. Stat.)"),
+    'seed-faq-016': _regulated(
+        "Florida DBPR Electrical Contractors' Licensing Board (ECLB; § 489.511, Fla. Stat.)"),
+    'seed-faq-017': _regulated(
+        "Florida Department of Agriculture and Consumer Services (FDACS; Ch. 493, Fla. Stat.)"),
+    'seed-faq-018': _regulated(
+        "Florida DBPR Construction Industry Licensing Board (CILB; § 489.111, Fla. Stat.; Rule 61G4-15.001, F.A.C.)"),
+    'seed-faq-019': _research(
+        "Linnea Ehri & National Reading Panel Research"),
+    'seed-faq-020': _research(
+        "Orton-Gillingham Academy & National Reading Panel"),
+    'seed-faq-021': _research(
+        "Evidence-Based Reading Research Register"),
+    'seed-faq-022': _research(
+        "Linguistics in Reading Instruction, Chall & Adams"),
+    'seed-faq-023': _research(
+        "Mark Seidenberg (Language at the Speed of Sight) & NRP"),
+    'seed-faq-024': _research(
+        "Institute of Education Sciences (IES) Adult Literacy Practice Guide"),
+    'seed-faq-025': _regulated(
+        "OSHA Standard 29 CFR 1910.1030"),
+    'seed-faq-026': _regulated(
+        "OSHA Respiratory Protection Standard 29 CFR 1910.134"),
+    'seed-faq-027': _regulated(
+        "OSHA Confined Space Standard 29 CFR 1910.146"),
+    'seed-faq-028': _regulated(
+        "OSHA 29 CFR 1910.28 & 29 CFR 1926.501"),
+    'seed-faq-029': _regulated(
+        "OSHA National Emphasis Program on Heat Illness (CPL 03-00-024)"),
+    'seed-faq-030': _regulated(
+        "OSHA 29 CFR 1910.1200 Appendix D"),
+    'seed-faq-031': _regulated(
+        "Florida DBPR Home Inspectors Licensing Program (§ 468.8314, Fla. Stat.; Rule 61-30, F.A.C.)"),
+    'seed-faq-032': _regulated(
+        "EPA Section 608 Clean Air Act Guidelines (40 CFR Part 82 Subpart F)"),
+    'seed-faq-033': _regulated(
+        "Florida Regulatory Council of Community Association Managers (Ch. 468, Fla. Stat.; Rule 61-20, F.A.C.)"),
+    'seed-faq-034': _regulated(
+        "Florida Barbers' Board (§ 476.114, Fla. Stat.; Rule 61G3, F.A.C.)"),
+    'seed-faq-035': _regulated(
+        "Florida Real Estate Appraisal Board (FREAB; § 475.611, Fla. Stat.; Rule 61J1-10, F.A.C.)"),
+    'seed-faq-036': _regulated(
+        "Florida DBPR General Licensing Provisions (§ 455.227, Fla. Stat.; § 112.011, Fla. Stat.)"),
+  };
+
+  static final DateTime _added = DateTime.utc(2026, 11, 6);
+
+  static SeedFaqFreshness _research(String source) => SeedFaqFreshness(
+        volatilityClass: 'V1',
+        added: _added,
+        lastChanged: _added,
+        checkBy: DateTime.utc(2028, 10, 31),
+        checkedAt: DateTime.utc(2026, 10, 31),
+        checkerKind: 'ai',
+        checkerLabel: 'AI assistant',
+        checkedAgainst: source,
+      );
+
+  // Regulations and licensing rules (V3). The original check left no record
+  // of what was compared, so these come up for a real check soon.
+  static SeedFaqFreshness _regulated(String source) => SeedFaqFreshness(
+        volatilityClass: 'V3',
+        added: _added,
+        lastChanged: _added,
+        checkBy: DateTime.utc(2027, 1, 31),
+        checkedAt: DateTime.utc(2026, 10, 31),
+        checkerKind: 'ai',
+        checkerLabel: 'AI assistant',
+        checkedAgainst: source,
+      );
 
   static final List<({
     String id,
@@ -359,8 +463,8 @@ class SeedFaqsCatalog {
         viewCount: 0,
         upvoteCount: 0,
         answerCount: 1,
-        createdAt: _epoch,
-        updatedAt: _epoch,
+        createdAt: freshness[faq.id]!.added,
+        updatedAt: freshness[faq.id]!.lastChanged,
       );
     }).toList();
   }
@@ -380,8 +484,8 @@ class SeedFaqsCatalog {
         isAccepted: true,
         status: 'published',
         upvoteCount: 0,
-        createdAt: _epoch,
-        updatedAt: _epoch,
+        createdAt: freshness[match.id]!.added,
+        updatedAt: freshness[match.id]!.lastChanged,
       ),
     ];
   }
@@ -401,9 +505,36 @@ class SeedFaqsCatalog {
               viewCount: 0,
               upvoteCount: 0,
               answerCount: 1,
-              createdAt: _epoch,
-              updatedAt: _epoch,
+              createdAt: freshness[f.id]!.added,
+              updatedAt: freshness[f.id]!.lastChanged,
             ))
         .toList();
   }
+}
+
+/// The dates and checker of one built-in FAQ answer
+/// (docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md, Part 2).
+class SeedFaqFreshness {
+  const SeedFaqFreshness({
+    required this.volatilityClass,
+    required this.added,
+    required this.lastChanged,
+    required this.checkBy,
+    required this.checkedAt,
+    required this.checkerKind,
+    required this.checkerLabel,
+    required this.checkedAgainst,
+  });
+
+  /// V0 timeless to V3 regulated.
+  final String volatilityClass;
+  final DateTime added;
+  final DateTime lastChanged;
+  final DateTime checkBy;
+  final DateTime checkedAt;
+
+  /// 'ai', 'person' or 'automatic'.
+  final String checkerKind;
+  final String checkerLabel;
+  final String checkedAgainst;
 }

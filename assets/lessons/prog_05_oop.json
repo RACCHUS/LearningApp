@@ -1,4 +1,11 @@
 {
+  "freshness": {
+    "volatility_class": "V1",
+    "added": "2026-06-30",
+    "last_changed": "2026-06-30",
+    "check_by": "2028-06-30",
+    "checks": []
+  },
   "title": "Object-Oriented Programming Basics",
   "description": "Understand classes, objects, inheritance, and encapsulation — the core of OOP.",
   "tags": ["programming", "beginner", "fundamentals", "oop"],

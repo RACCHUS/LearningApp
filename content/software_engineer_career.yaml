@@ -41,6 +41,8 @@ target:
   version_code: "SWEBOK-v4"
   version_title: "Software Engineering Professional Core (SWEBOK v4)"
   version_description: "Authoritative engineering track encompassing data structures, distributed systems, API architecture, testing, and modern DevOps."
+  # Plan v2.6 §7.1 / content freshness plan: Slow-changing (V1): review every 24 months.
+  volatility_class: "V1"
 
 domains:
   # --------------------------------------------------------------------------

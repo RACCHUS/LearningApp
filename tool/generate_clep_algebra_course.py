@@ -123,6 +123,10 @@ def build_manifest() -> dict:
             "version_code": "2026-R5",
             "version_title": "CLEP College Algebra (2026)",
             "version_description": "Covers all 4 topic areas of the College Board's CLEP College Algebra exam. Made by LearningApp, with references to OpenStax College Algebra 1e. Not a College Board course.",
+            # Content freshness plan: an official exam (V3), re-checked against
+            # the College Board exam guide by mid-2027.
+            "volatility_class": "V3",
+            "review_by": "2027-06-30",
         },
         "stimuli": [
             {
