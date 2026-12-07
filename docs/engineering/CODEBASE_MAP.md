@@ -202,7 +202,7 @@ Gates `people.manager_mode` (RPCs), `people.assignments_in_learn` (Learn), `peop
 <!-- map-ref path="lib/screens/people/people_screen.dart" role="owner" -->
 - App: `lib/*/people/`, `people_provider.dart`; Learn's suggestion in `next_action_engine.dart` (case 2a). Tests: `test/screens/people/`.
 <!-- map-ref path="supabase/migrations/20261213150000_child_profiles.sql" role="owner" -->
-<!-- map-ref path="supabase/migrations/20261213190000_manager_groups_and_organisations.sql" role="owner" -->
+<!-- map-ref path="supabase/migrations/20261213200000_manager_groups_and_organisations.sql" role="owner" -->
 - Groups and organisations (Phase 3): `people.group_tools`, `people.organisations`; workplace limits are row triggers that hold with the switches off; hooks for schools `private.manager_organisation_allows_minors`, `private.manager_group_shows_questions`. App: `group_tools.dart`, `organisations_card.dart`, `organisation_screen.dart`. Tests: `manager_mode_groups_orgs_test.sql`, `test/screens/people/people_groups_orgs_test.dart`.
 - Children's profiles: `people.child_profiles`, latched OFF until a legal review is recorded (plan `LEARNINGAPP_CHILD_PROFILES_IMPLEMENTATION_PLAN_V1_0_2026-12-07.md`). `private.is_child_profile()`, row triggers; `lib/services/people/family_device.dart`. Tests: `child_profiles_test.sql`, `test/widgets/people/child_profiles_card_test.dart`.
 
