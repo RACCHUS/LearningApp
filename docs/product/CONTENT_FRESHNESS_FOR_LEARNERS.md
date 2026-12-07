@@ -1,0 +1,133 @@
+# Content freshness learners can see
+
+**Status:** Plan, 2026-12-06. The owner made four decisions the same day ([Part 1](#part-1-owner-decisions-2026-12-06)). Nothing in this plan is built yet; [Part 3](#part-3-what-already-exists) lists the parts that already exist.
+**Why:** A learning app is only as trustworthy as its facts. Exam rules, licence requirements, software menus and wage figures change. Learners should be able to see, on anything that states a fact, **when it was last checked, who or what checked it, what it was checked against, and when it is due for a re-check**. When something is overdue they still see it, with a clear note. There has to be a working way to get it updated.
+
+---
+
+## Part 1. Owner decisions, 2026-12-06
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Should fact content carry dates? | **Yes.** Every fact-bearing item has dates, including when it was last reviewed. This goes into our plans. |
+| 2 | When something passes its check-by date, should it be hidden? | **No. Learners still see it**, with a clear "due for a re-check" note and a link to the official source. "They have the info; that is what matters." |
+| 3 | Should learners see who checked it? | **Yes, always**: an AI, a person, the owner, an automatic source comparison, whoever it was. Never present an AI check as a person's. |
+| 4 | Can guests report "this looks out of date"? | The owner was unsure and left it to Claude. **Decision: yes.** Guests pick a reason from a short list, with no free text and a daily limit. Signed-in learners may add a short note and an https link. This keeps moderation small and the flag open to everyone. |
+
+**A separate case:** decision 2 is about content that is *old*, not content that is known to be *wrong*. A practice check that a moderator has upheld as wrong is still pulled from scoring and shown as "being corrected" (`learning.check_disputes`, already built). A fact we have confirmed is wrong is fixed through a new version, the same as today.
+
+## Part 2. The dates and labels
+
+Each fact-bearing item carries:
+
+| Field | Meaning | Example |
+|---|---|---|
+| **Source edition** | Which version of the official source it follows | "CLEP College Algebra guide, 2026" |
+| **Last checked** | When someone or something last confirmed it is still true. A check does not have to change anything | 2 Dec 2026 |
+| **Checked by** | `ai` (which model and method), `person` (their role: owner, verified educator), or `automatic` (a script compared it with the source) | "an AI assistant" |
+| **Checked against** | The source used for the check, linked where it is public | the issuer's official page |
+| **Last changed** | When the learner-visible content last changed (its version date) | 14 Nov 2026 |
+| **Check by** | When the next check is due, from its freshness class | 2 Sep 2027 |
+| **Result** | `confirmed`, `changed` (a new version followed) or `could_not_confirm` | confirmed |
+
+### What learners see
+
+Two short states, quiet on purpose, shown where the fact is shown (goal page, lesson footer, FAQ answer, official-link card, exam rules card, wage card). Learn itself stays free of extra prompts.
+
+- **Current:** "Checked 2 Dec 2026 by an AI assistant against the College Board CLEP guide (2026)." Tapping it opens the details: source edition, last changed, check-by date, and the history of checks.
+- **Overdue** (past check-by, or the source has changed upstream): "Due for a re-check since 2 Sep 2027. Shown so you still have it — confirm with the official source →". This uses a visible, non-alarming colour. It is never a red error, and the content stays.
+- **Could not confirm:** "We could not confirm this on 3 Mar 2027. Check the official source →". The same rule applies: shown, never hidden.
+- **Approval:** where the owner also approved it, the label says so, as the guides site does ("Approved for publication by the site owner").
+- **Offline:** content saved on the device shows the dates it has, worded as "as of this copy". The app does not claim a newer check it can't see.
+
+The wording for each checker follows `review_note()` in `tool/build_public_site.py`: "an AI assistant" or "a person"; for a person, their role; for a script, "an automatic comparison with [source]".
+
+### Freshness classes
+
+These reuse the existing classes (`private.target_version_freshness`) and extend them to items that are not courses:
+
+| Class | Re-check after | Used for |
+|---|---|---|
+| V0 timeless | 36 months | algebra, reading, psychology basics |
+| V1 slow | 24 months | general courses |
+| V2 software/UI | 9 months | Excel, Word, PowerPoint, Google Sheets |
+| V3 regulated/official | tied to the source's next release, required | exam rules, licence requirements, regulated FAQ answers |
+| Links | 6 months for content; a monthly automatic reachability check | official issuer and regulator pages |
+| Yearly data | the publisher's next yearly release | wage and job-demand numbers ([CHOOSING_GOALS_AND_AFTER_LEARNING.md](CHOOSING_GOALS_AND_AFTER_LEARNING.md)) |
+| V4 fast-moving | not authored as lessons; linked instead | unchanged |
+
+## Part 3. What already exists
+
+| Piece | Where | Learners see it? |
+|---|---|---|
+| Course check-by dates and freshness class; daily `raise_due_curriculum_refresh_items`; source-change reports | `supabase/migrations/20261122010000_curriculum_freshness.sql`, `.github/workflows/curriculum-freshness.yml`, `tool/check_open_source_versions.py` | **No.** The table is private, and raising an item "changes nothing learners see" |
+| Owner review list | `lib/screens/governance/curriculum_freshness_screen.dart` | Admin only |
+| Source fetch date in course manifests | all 12 `content/*.yaml` have `retrieved_at` | No |
+| Check-by date in the manifest file | only 6 of 12 (Excel, Sheets, Word, PowerPoint, both OpenStax books). The other 6 were backfilled in the database only | No |
+| Release fetch date of taxonomy sources | `ProvenanceInspectorSheet` in the lesson reader | **Yes** ("Retrieved: …") |
+| Official issuer/regulator links: `verified_at` | `catalog_verified_destinations` | No. The card says only "Reviewed issuer source" |
+| Exam rule lists: `effectiveFrom`, `sourceCheckedAt`, revision | `lib/models/assessment_engine/exam_reference_manifest.dart` | Revision number only, with no date |
+| Built-in FAQ answers (37, some regulated, such as Florida CNA renewal) | `lib/data/seed_faqs_catalog.dart` | Source text only. All share one placeholder date (2026-10-31); none has a check-by date or is on the review list |
+| Bundled lessons (7) | `assets/lessons/` | No dates at all |
+| Guides site pages | `public_site/content/pages.json` → `review_note()` | **Yes:** who checked, when, and owner approval. No check-by date |
+| Who-checked precedent | `reviewer_kind` `ai`/`human` + `reviewer_model` (`20261124030000_held_out_ai_review.sql`) | n/a |
+| Learner reports | `learning.check_disputes` (practice checks, signed in); `content.refresh_proposals` (community lessons, signed in); community "It is out of date" reason | Partly; both switches were created default OFF |
+
+**In short:** the owner-side mechanism exists for courses. What is missing is (a) dates on FAQs, bundled lessons and parts of the manifests, (b) a record of a check that changes nothing, with who did it, (c) anything shown to learners, and (d) a report button on official content.
+
+Help topics describe the app itself and change with the code, so they are out of scope; tests keep them true.
+
+## Part 4. How updating works
+
+1. **Something raises an item on the review list.** A check-by date passes (existing daily job). The publisher releases a new edition (existing source check, extended to exam rules and links). A link stops answering (new monthly check). Or a learner reports it (new, Part 5).
+2. **Claude checks it against the official source** and records the check: date, checker, source, result. Checks for the same item are combined into one.
+3. **If the source still agrees:** record `confirmed`. "Last checked" and "check by" move forward, and **no new version** is made, because a check is not an edit.
+4. **If it changed:** Claude prepares the correction as a new version (course, FAQ answer, link or rule list) through the existing import paths. The owner says yes to the production run, as with textbook imports today. After publishing, the result is `changed`, and the item shows the new "last changed" date.
+5. **If it can't be confirmed** (the source is gone, or it's ambiguous): record `could_not_confirm`. Learners see that, and the item stays on the list.
+6. **Reporting back:** someone who reported it sees what happened in plain words ("Checked: still correct" / "Updated" / "We couldn't confirm it").
+
+A person (the owner or a verified educator) can also check an item. The label then says so. Both kinds of check can exist for one item; the label shows the latest, and the history shows all of them.
+
+## Part 5. "This looks out of date"
+
+- **Where:** in the details of any dated item, and on lesson and FAQ footers.
+- **Guests:** pick one reason: *the official source says something different*, *a link doesn't work*, *the screen or menu looks different now*, *something else*. No free text, a daily limit per guest, and no account needed.
+- **Signed in:** the same reasons, plus an optional short note (moderated like Q&A) and an optional https link.
+- **Where reports go:** onto the same review list. Several reports on one item count as one item, with the number of reports shown.
+- **Not analytics:** these are content reports, stored as content reports. They add nothing to the analytics notice.
+
+## Part 6. Keeping it from slipping: a CI guard
+
+Extend the existing validators so that a fact-bearing item can't merge without its dates:
+
+- **Course manifests:** `volatility_class` and `review_by` are required in the file, not only in the database. This fixes the 6 manifests that lack them.
+- **FAQ answers:** each needs a source edition, last checked, checked by, check by and class. The shared placeholder date goes.
+- **Bundled lessons:** each needs the same fields in its JSON.
+- **Exam rule lists and links:** already dated in the database. The guard checks that the learner-facing read returns the dates.
+- **Wage/job data:** an "as of" release and a check-by date, required from the first row.
+
+## Part 7. Build steps
+
+| Step | What | Size | Status |
+|---|---|---|---|
+| **FR-1** | Data: a content-check record (append-only: item, version, checked at, checker kind/label/model, method, sources, result) and a public read of the latest check and check-by date per published item. Backfill from what exists (`retrieved_at`, `verified_at`, `sourceCheckedAt`, guides-site reviews) | M | Not started |
+| **FR-2** | Fill the gaps in content: dates and classes for the 37 FAQ answers, the 7 bundled lessons and the 6 manifests; then the CI guard (Part 6) | M | Not started |
+| **FR-3** | Learner labels: one shared widget showing the current/overdue/could-not-confirm states and a details sheet, on goal page, lesson footer, FAQ, official-link card and exam rules card. Update the UI rules in `docs/ui/` in the same PR | M | Not started |
+| **FR-4** | Review list: add the reasons `link_broken` and `learner_report` and the result states; a monthly link check; extend the source check to exam rules | S–M | Not started |
+| **FR-5** | "This looks out of date" for guests and signed-in learners (Part 5) | M | Not started |
+| **FR-6** | Report-back to whoever reported (Part 4, step 6) | S | Not started |
+
+**Feature controls (FLAG-010):** `content.freshness_labels` covers FR-3. It is read-only, has no cost and is low risk, so it can be turned on once its release evidence is in. `content.freshness_reports` covers FR-5. It writes from guests, so it defaults **OFF** until the review list handles it. With the labels switch off, learners see today's screens, and the dates are still recorded.
+
+**Verification:** walk each label as a guest and signed in, in the real build, including an item pushed past its check-by date on a local stack. Confirm an overdue item is still readable with its note. Confirm a guest report lands on the review list.
+
+## Part 8. Risks
+
+| Risk | Answer |
+|---|---|
+| Labels everywhere become noise | One quiet line, only on items that state facts; details on tap; nothing on Learn |
+| "Checked by an AI" lowers trust | Being honest about who checked builds more trust than hiding it. A person's check is labelled as such when it happens, and the guides site already does this |
+| "Checked" read as a guarantee | The details say what it was checked *against*, and the overdue and could-not-confirm states always point to the official source |
+| A slow review list leaves many items overdue | They stay readable (decision 2). The owner list sorts regulated items first |
+| Guest reports used as spam | Reasons only, no text, a daily limit, and repeated reports count as one item |
+
