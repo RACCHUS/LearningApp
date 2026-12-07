@@ -69,6 +69,7 @@ abstract final class SiteFeatureKeys {
   static const String peopleManagerMode = 'people.manager_mode';
   static const String peopleAssignmentsInLearn = 'people.assignments_in_learn';
   static const String peopleNoteReplies = 'people.note_replies';
+  static const String peopleStudyPartners = 'people.study_partners';
   static const String peopleChildProfiles = 'people.child_profiles';
   static const String learningHints = 'learning.hints';
   static const String learningReturnCatchUp = 'learning.return_catch_up';
@@ -128,6 +129,7 @@ abstract final class SiteFeatureKeys {
     peopleManagerMode,
     peopleAssignmentsInLearn,
     peopleNoteReplies,
+    peopleStudyPartners,
     peopleChildProfiles,
     learningHints,
     learningReturnCatchUp,

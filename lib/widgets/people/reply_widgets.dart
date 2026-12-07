@@ -134,17 +134,37 @@ class _ReplyDialogState extends ConsumerState<ReplyDialog> {
 class ReportDialog extends ConsumerStatefulWidget {
   const ReportDialog({
     super.key,
-    required this.kind,
-    required this.messageId,
+    required PeopleMessageKind this.kind,
+    required String this.messageId,
     required this.writerName,
     this.canBlock = true,
     this.offerUnsafe = false,
-  });
+  }) : title = null,
+       explainer = null,
+       submit = null,
+       problemText = null;
 
-  final PeopleMessageKind kind;
-  final String messageId;
+  /// Any other report (a study partner): [submit] sends it.
+  const ReportDialog.custom({
+    super.key,
+    required String this.title,
+    required String this.explainer,
+    required this.writerName,
+    required ReportSubmit this.submit,
+    this.problemText,
+    this.canBlock = true,
+  }) : kind = null,
+       messageId = null,
+       offerUnsafe = false;
+
+  final PeopleMessageKind? kind;
+  final String? messageId;
   final String writerName;
   final bool canBlock;
+  final String? title;
+  final String? explainer;
+  final ReportSubmit? submit;
+  final String Function(Object error)? problemText;
 
   /// "Makes me feel unsafe" is offered only where a teenager is involved.
   final bool offerUnsafe;
@@ -152,6 +172,14 @@ class ReportDialog extends ConsumerStatefulWidget {
   @override
   ConsumerState<ReportDialog> createState() => _ReportDialogState();
 }
+
+/// Sends a report: the reason, optional details, and whether to block too.
+typedef ReportSubmit =
+    Future<void> Function(
+      PeopleReportReason reason,
+      String? details,
+      bool alsoBlock,
+    );
 
 String _reasonText(PeopleReportReason r) => switch (r) {
   PeopleReportReason.unkind => 'Unkind or upsetting',
@@ -184,22 +212,29 @@ class _ReportDialogState extends ConsumerState<ReportDialog> {
       _busy = true;
       _error = null;
     });
+    final details = _details.text.trim().isEmpty ? null : _details.text.trim();
+    final alsoBlock = widget.canBlock && _alsoBlock;
     try {
-      await ref
-          .read(peopleServiceProvider)
-          .reportMessage(
-            kind: widget.kind,
-            id: widget.messageId,
-            reason: reason,
-            details: _details.text.trim().isEmpty ? null : _details.text.trim(),
-            alsoBlock: widget.canBlock && _alsoBlock,
-          );
+      final submit = widget.submit;
+      if (submit != null) {
+        await submit(reason, details, alsoBlock);
+      } else {
+        await ref
+            .read(peopleServiceProvider)
+            .reportMessage(
+              kind: widget.kind!,
+              id: widget.messageId!,
+              reason: reason,
+              details: details,
+              alsoBlock: alsoBlock,
+            );
+      }
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
         setState(() {
           _busy = false;
-          _error = peopleProblemText(e);
+          _error = (widget.problemText ?? peopleProblemText)(e);
         });
       }
     }
@@ -214,18 +249,19 @@ class _ReportDialogState extends ConsumerState<ReportDialog> {
     final what = switch (widget.kind) {
       PeopleMessageKind.note => 'note',
       PeopleMessageKind.assignment => 'suggestion',
-      PeopleMessageKind.reply => 'reply',
+      PeopleMessageKind.reply || null => 'reply',
     };
     return AlertDialog(
-      title: Text('Report this $what'),
+      title: Text(widget.title ?? 'Report this $what'),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "It's removed from your list at once, and the app's owner "
-              'will look at it.',
+              widget.explainer ??
+                  "It's removed from your list at once, and the app's owner "
+                      'will look at it.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             RadioGroup<PeopleReportReason>(
