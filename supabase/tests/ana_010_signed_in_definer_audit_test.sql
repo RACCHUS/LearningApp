@@ -113,7 +113,7 @@ SELECT is(
         || '|can_read_item_statistics\(\)|learner_resources_writer\(\)|exm03_portability_owner\(\)'
         || '|target_version_content_readable\(|\mis_target_visible\(|\mis_target_version_visible\('
         || '|\mis_lesson_visible\(|private\.require_administrator\(\)'
-        || '|private\.manager_require_caller\(\)')),
+        || '|private\.manager_require_caller\(\)|private\.child_profiles_require_parent\(\)')),
   ARRAY['exm03_has_protected_binding', 'get_assessment_questions_for_taking',
         'get_content_freshness', 'get_learner_summary', 'get_site_feature_snapshot', 'get_support_link',
         'lesson_replacement', 'list_published_contributions', 'quarantined_check_items',

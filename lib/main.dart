@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:learning_pwa/providers/child_profile_provider.dart';
 import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/theme/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -202,6 +203,8 @@ class _LearningAppState extends ConsumerState<LearningApp> {
     // Moves learning contexts off lessons whose curriculum version was
     // retired (corrected re-imports). Background only; never blocks.
     ref.watch(retiredLessonContextRepairProvider);
+    // Keeps the sign-ins of children's profiles on this device current.
+    ref.watch(familyDeviceProvider);
 
     // Set global scaffoldMessengerKey for push notifications
     PushNotificationService.scaffoldMessengerKey =

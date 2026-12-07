@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/providers/child_profile_provider.dart';
 import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/providers/display_name_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
+import 'package:learning_pwa/widgets/people/child_profiles_card.dart';
 import 'package:learning_pwa/widgets/people/for_me_section.dart';
 import 'package:learning_pwa/widgets/people/people_forms.dart';
 import 'package:learning_pwa/widgets/people/reply_widgets.dart';
@@ -37,6 +39,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
   @override
   Widget build(BuildContext context) {
     final enabled = ref.watch(peopleFeatureEnabledProvider);
+    final isChild = ref.watch(isChildProfileProvider);
     final hasAccount = ref.watch(peopleAccountReadyProvider);
     final overview = ref.watch(peopleOverviewProvider);
     return Scaffold(
@@ -65,6 +68,10 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
               child: !enabled
                   ? const Text("People isn't available right now.",
                       key: ValueKey('people-off'))
+                  : isChild
+                      ? const Text(
+                          "People isn't available on a child's profile.",
+                          key: ValueKey('people-child'))
                   : !hasAccount
                       ? const PeopleSignInNote()
                       : overview.when(
@@ -153,6 +160,10 @@ class _PeopleBody extends ConsumerWidget {
           notes: overview.notes,
           isTeen: overview.age == AgeBand.teen,
         ),
+        if (overview.age == AgeBand.adult) ...[
+          const ChildProfilesCard(),
+          const SizedBox(height: DesignTokens.space4),
+        ],
         if (helping.isNotEmpty) ...[
           Text('Manager mode: people you help', style: theme.textTheme.titleMedium),
           const SizedBox(height: DesignTokens.space1),

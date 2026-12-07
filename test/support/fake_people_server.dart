@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/learning_context.dart';
+import 'package:learning_pwa/providers/child_profile_provider.dart';
 import 'package:learning_pwa/providers/display_name_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
@@ -51,6 +52,9 @@ List<Override> peopleOverrides(
       peopleServiceProvider.overrideWithValue(server.service),
       learningContextsProvider.overrideWith((_) => _StubContexts(contexts)),
       displayNameProvider.overrideWith((_) async => displayName),
+      // Children's profiles (CP-1) are tested on their own.
+      isChildProfileProvider.overrideWithValue(false),
+      childProfilesOverviewProvider.overrideWith((_) async => null),
     ];
 
 Widget peopleApp(List<Override> overrides, Widget home) => ProviderScope(
