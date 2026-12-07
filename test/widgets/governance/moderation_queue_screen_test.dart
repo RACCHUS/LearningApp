@@ -41,6 +41,27 @@ class FakeModerationService extends Fake implements ModerationService {
     lastActionReason = reason;
     lastActionType = action;
   }
+
+  bool barred = false;
+  final List<(String, bool)> barCalls = [];
+
+  @override
+  Future<Map<String, dynamic>> fetchReportedStudyPartner(String reportId) async => {
+        'available': true,
+        'reported_id': 'usr-ivy',
+        'reported_name': 'Ivy',
+        'course_title': 'CLEP College Algebra',
+        'proposed_at': '2026-12-07T10:00:00Z',
+        'started_at': '2026-12-07T11:00:00Z',
+        'cheers_from_reported': 2,
+        'barred': barred,
+      };
+
+  @override
+  Future<void> setStudyPartnerBar(String userId, {required bool barred}) async {
+    barCalls.add((userId, barred));
+    this.barred = barred;
+  }
 }
 
 void main() {
@@ -140,6 +161,34 @@ void main() {
         fakeService.lastActionReason,
         contains('Violates platform safety policy'),
       );
+    });
+
+    testWidgets('a study partner report shows who was reported and can bar them',
+        (tester) async {
+      final report = ModerationReport(
+        id: 'rep-sp',
+        reporterId: 'usr-jon',
+        targetType: ModerationTargetType.studyPartner,
+        targetId: 'pairing-1',
+        reason: ReportReason.harassment,
+        status: ReportStatus.pending,
+        createdAt: DateTime.utc(2026, 12, 7, 12),
+        updatedAt: DateTime.utc(2026, 12, 7, 12),
+      );
+      final service = FakeModerationService(reports: [report]);
+      await tester.pumpWidget(createWidgetUnderTest(service));
+      await tester.pumpAndSettle();
+      expect(find.text('Read the reported message'), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('read-study-partner-rep-sp')));
+      await tester.pumpAndSettle();
+      expect(find.text('First name: Ivy'), findsOneWidget);
+      expect(find.text('Course: CLEP College Algebra'), findsOneWidget);
+      expect(find.text('Not barred from study partners.'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('study-partner-bar-toggle')));
+      await tester.pumpAndSettle();
+      expect(service.barCalls, [('usr-ivy', true)]);
+      expect(find.text('Barred from study partners.'), findsOneWidget);
+      expect(find.text('Lift the bar'), findsOneWidget);
     });
 
     testWidgets('status filter chip updates query', (tester) async {

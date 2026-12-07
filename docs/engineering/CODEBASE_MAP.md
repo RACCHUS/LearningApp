@@ -195,7 +195,7 @@ Gate `learning.scratchpad` (OFF) plus a Settings opt-in. One blank pad per quest
 
 ## People and Manager mode {#people}
 
-Gates `people.manager_mode` (all RPCs), `people.assignments_in_learn` (Learn), `people.note_replies` (Phase 4). Plans: `LEARNINGAPP_MANAGER_MODE_*`.
+Gates `people.manager_mode` (RPCs), `people.assignments_in_learn` (Learn), `people.note_replies`, `people.study_partners`. Plans: `LEARNINGAPP_MANAGER_MODE_*`.
 <!-- map-ref path="supabase/migrations/20261213070000_manager_mode_foundation.sql" role="owner" -->
 - Server: `private` tables, no grants; RPCs start with `private.manager_require_caller()`; another person only via `private.manager_can_see`.
 <!-- map-ref path="supabase/tests/manager_mode_test.sql" role="test" -->
