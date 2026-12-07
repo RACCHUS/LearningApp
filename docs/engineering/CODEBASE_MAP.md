@@ -195,12 +195,14 @@ Gate `learning.scratchpad` (OFF) plus a Settings opt-in. One blank pad per quest
 
 ## People and Manager mode {#people}
 
-Gates `people.manager_mode` (every RPC) and `people.assignments_in_learn` (Learn). Plan: `LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md`.
+Gates `people.manager_mode` (all RPCs), `people.assignments_in_learn` (Learn), `people.note_replies` (Phase 4). Plans: `LEARNINGAPP_MANAGER_MODE_*`.
 <!-- map-ref path="supabase/migrations/20261213070000_manager_mode_foundation.sql" role="owner" -->
 - Server: `private` tables, no grants; RPCs start with `private.manager_require_caller()`; another person only via `private.manager_can_see`.
 <!-- map-ref path="supabase/tests/manager_mode_test.sql" role="test" -->
 <!-- map-ref path="lib/screens/people/people_screen.dart" role="owner" -->
 - App: `lib/*/people/`, `people_provider.dart`; Learn's suggestion in `next_action_engine.dart` (case 2a). Tests: `test/screens/people/`.
+<!-- map-ref path="supabase/migrations/20261213150000_child_profiles.sql" role="owner" -->
+- Children's profiles: `people.child_profiles`, latched OFF until a legal review is recorded (plan `LEARNINGAPP_CHILD_PROFILES_IMPLEMENTATION_PLAN_V1_0_2026-12-07.md`). `private.is_child_profile()`, row triggers; `lib/services/people/family_device.dart`. Tests: `child_profiles_test.sql`, `test/widgets/people/child_profiles_card_test.dart`.
 
 ## Auth {#auth}
 

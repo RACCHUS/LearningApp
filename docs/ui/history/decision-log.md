@@ -216,6 +216,14 @@ Content freshness labels, FR-3 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.
 
 ### 1.15 Changes in v1.12 (2026-12-07)
 
+Replies to notes with report and block, Manager mode Phase 4 ([`LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md)), built behind `people.note_replies` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J2** | **Short replies to notes, with report and block (Manager mode Phase 4, owner decision 6, 2026-12-06: "short learner replies later, once moderation is ready").** The app's moderation queue already runs, so replies reuse it. | §5.5 People: a learner can answer a note (up to three short replies, never chat); anyone can report or block from a note, suggestion or reply they received; "New reply" shows only on that person's line inside People, never as a badge. Hidden while `people.note_replies` is off. |
+
+### 1.16 Changes in v1.13 (2026-12-07)
+
 Help when stuck, Phase 6 of [`docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md`](../../product/LEARNING_TOGETHER_AND_MANAGER_MODE.md), built behind `learning.hints` and `learning.return_catch_up` (both default off). Plan: `LEARNINGAPP_HELP_WHEN_STUCK_PLAN_V1_0_2026-12-07.md`.
 
 | # | Finding | Resolution |

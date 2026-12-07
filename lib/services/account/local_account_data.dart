@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:learning_pwa/services/account/guest_progress_adoption.dart';
 import 'package:learning_pwa/services/fast_preference_store.dart';
 import 'package:learning_pwa/services/hive_service.dart';
+import 'package:learning_pwa/services/people/family_device.dart';
 import 'package:learning_pwa/utils/account_owner.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -40,6 +41,7 @@ class LocalAccountData {
     'learning.backfill.v1.',
     'device_local_avatar_v2_',
     GuestProgressAdoption.declinedKeyPrefix,
+    FamilyDevice.keyPrefix,
   ];
 
   Future<void> clear(String userId) async {
@@ -53,6 +55,21 @@ class LocalAccountData {
         await prefs.remove(key);
       } else {
         await prefs.setString(key, rest);
+      }
+    }
+    await hive.clearAccountData(userId);
+  }
+
+  /// Removes only what this device keeps under [userId]'s own keys: for a
+  /// child's profile that a parent deleted from their own session, where
+  /// everything else on the device is the parent's.
+  Future<void> clearOnly(String userId) async {
+    final prefs = await preferences();
+    await prefs.reload();
+    for (final key in prefs.getKeys().toList()) {
+      if (accountKeyPrefixes.any((prefix) =>
+          key.startsWith(prefix) && accountIdAt(key, prefix.length) == userId)) {
+        await prefs.remove(key);
       }
     }
     await hive.clearAccountData(userId);

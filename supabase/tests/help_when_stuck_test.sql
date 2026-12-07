@@ -1,4 +1,4 @@
--- pgTAP: Phase 6, help when stuck (migration 20261213130000).
+-- pgTAP: Phase 6, help when stuck (migration 20261213160000).
 -- Both switches seeded OFF; a hinted answer is graded as usual but is never
 -- logged as a first answer, and no later answer to that question is either.
 -- Fictional fixtures, rolled back.

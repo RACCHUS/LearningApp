@@ -208,7 +208,7 @@ Each phase gets its own switch, off by default, under `lib/models/governance/sit
 | **1. Decide** | Open questions answered (Part 4, done 2026-12-06); the owner's reading of the terms for teenagers with a parent as manager, and for organisations; a change-control entry in `UI_ARCHITECTURE_LOCKED.md` for parent assignments leading | — |
 | **2. Sharing between adults and teens** | The group model from 2.7; invite by link; learner chooses to share; several managers, visible to each other; manager sees summaries and missed concepts, with questions on tap; assign with a note | Phase 1 |
 | **3. Groups and organisations** | Group assignments; co-managers; study groups where everyone shares; organisations holding groups; per-course sharing; workplace limits | Phase 2 used by the family |
-| **4. Replies** | Short learner replies to a manager's note, with report and block | Moderation queue running |
+| **4. Replies** | Short learner replies to a manager's note, with report and block. **Built 2026-12-07, switch `people.note_replies` OFF** (plan `LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md`) | Moderation queue running (it is: ECO-00B, reused) |
 | **5. Children's profiles** | Parent-created profiles for under-13s, family-device sign-in, parent controls | Legal review; Phase 2 |
 | **6. Help when stuck** | Hints on practice items; a gentle catch-up after a break. Plan: `LEARNINGAPP_HELP_WHEN_STUCK_PLAN_V1_0_2026-12-07.md`; built behind `learning.hints` and `learning.return_catch_up` (off) | Independent of 2–5; can start any time |
 | **7. Schools** | Student-privacy contracts (FERPA, COPPA) on top of the organisation model | Legal review; Phase 3 |

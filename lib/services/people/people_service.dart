@@ -1,4 +1,5 @@
 import 'package:learning_pwa/models/people/people_models.dart';
+import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// A refusal the person can act on, from the server's short machine message.
@@ -223,4 +224,68 @@ class PeopleService {
 
   Future<void> markNotesSeen(List<String> ids) =>
       _call('mark_my_manager_notes_seen', {'p_ids': ids});
+
+  // Replies, report and block (`people.note_replies`) ------------------------
+
+  static List<Map<String, dynamic>> _rows(Object? v) => v is List
+      ? v.whereType<Map>().map((m) => Map<String, dynamic>.from(m)).toList()
+      : const [];
+
+  Future<void> replyToNote(String noteId, String body) =>
+      _call('reply_to_manager_note', {'p_note': noteId, 'p_body': body});
+
+  /// The learner's replies and options, keyed by note id.
+  Future<Map<String, MyNoteThread>> loadMyNoteThreads() async => {
+        for (final t in _rows(await _call('get_my_note_replies'))
+            .map(MyNoteThread.fromJson))
+          t.noteId: t,
+      };
+
+  Future<List<NoteReply>> loadRepliesFor(String groupId, String learnerId) async =>
+      _rows(await _call('get_manager_note_replies', {
+        'p_group': groupId,
+        'p_learner': learnerId,
+      })).map(NoteReply.fromJson).toList();
+
+  Future<List<UnseenReplies>> loadUnseenReplyCounts() async =>
+      _rows(await _call('get_my_unseen_note_reply_counts'))
+          .map(UnseenReplies.fromJson)
+          .toList();
+
+  Future<void> markRepliesSeen(List<String> ids) =>
+      _call('mark_note_replies_seen', {'p_ids': ids});
+
+  /// Files a report with the app's moderation queue. The message is removed
+  /// from the reporter's screen at once.
+  Future<void> reportMessage({
+    required PeopleMessageKind kind,
+    required String id,
+    required PeopleReportReason reason,
+    String? details,
+    bool alsoBlock = false,
+  }) =>
+      _call('report_people_message', {
+        'p_kind': kind.wire,
+        'p_id': id,
+        'p_reason': reason.wire,
+        'p_details': details,
+        'p_also_block': alsoBlock,
+      });
+
+  Future<void> blockFromMessage(PeopleMessageKind kind, String id) =>
+      _call('block_person_from_message', {'p_kind': kind.wire, 'p_id': id});
+
+  Future<void> blockPerson(String groupId, String personId) =>
+      _call('block_person', {'p_group': groupId, 'p_person': personId});
+
+  Future<void> unblockPerson(String personId) =>
+      _call('unblock_person', {'p_person': personId});
+
+  Future<List<BlockedPerson>> loadMyBlocks() async =>
+      _rows(await _call('get_my_blocks')).map(BlockedPerson.fromJson).toList();
+
+  /// Moderators only.
+  Future<ReportedPeopleMessage> loadReportedMessage(String reportId) async =>
+      ReportedPeopleMessage.fromJson(_map(await _call(
+          'get_reported_people_message', {'p_report': reportId})));
 }

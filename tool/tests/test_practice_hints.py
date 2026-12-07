@@ -7,6 +7,10 @@ import sys
 import unittest
 from pathlib import Path
 
+# practice_hints reads YAML and, through verify_held_out_items, SymPy: this
+# suite needs the pinned venv, so early feedback leaves it to the verify job.
+import yaml  # noqa: F401
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import practice_hints as ph  # noqa: E402
 

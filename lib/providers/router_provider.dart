@@ -44,6 +44,7 @@ import 'package:learning_pwa/screens/study_sets/content_picker_screen.dart';
 import 'package:learning_pwa/screens/study_sets/saved_study_sets_screen.dart';
 import 'package:learning_pwa/screens/words/word_learning_screen.dart';
 import 'package:learning_pwa/screens/words/word_transfer_screen.dart';
+import 'package:learning_pwa/screens/people/child_profile_summary_screen.dart';
 import 'package:learning_pwa/screens/people/join_group_screen.dart';
 import 'package:learning_pwa/screens/people/people_screen.dart';
 import 'package:learning_pwa/screens/people/person_summary_screen.dart';
@@ -200,6 +201,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'people-join',
         builder: (context, state) =>
             JoinGroupScreen(code: state.uri.queryParameters['code']),
+      ),
+      // A parent's view of one child's profile (people.child_profiles); the
+      // server checks the caller is its parent. Before the person route.
+      GoRoute(
+        path: '/progress/people/child/:profileId',
+        name: 'people-child',
+        builder: (context, state) => ChildProfileSummaryScreen(
+          profileId: state.pathParameters['profileId']!,
+        ),
       ),
       GoRoute(
         path: '/progress/people/:groupId/:learnerId',
