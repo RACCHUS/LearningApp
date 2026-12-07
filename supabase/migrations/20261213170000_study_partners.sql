@@ -137,6 +137,11 @@ BEGIN
   END LOOP;
 END $$;
 
+-- Never a child's profile (Manager mode Phase 5). Children's accounts stay
+-- guests, which private.partner_eligible already refuses; this holds anyway.
+CREATE TRIGGER refuse_child_profile_rows BEFORE INSERT OR UPDATE ON private.partner_profiles
+  FOR EACH ROW EXECUTE FUNCTION private.refuse_child_profile_rows('user_id');
+
 -- Helpers (not callable by clients) -------------------------------------------
 
 -- An account that may take part: signed up (not a guest), a stated adult, and

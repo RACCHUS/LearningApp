@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/providers/child_profile_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
 
 /// The People section in Progress (owner decision 11): one line about who
@@ -11,7 +12,12 @@ class PeopleProgressCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.watch(peopleFeatureEnabledProvider)) return const SizedBox.shrink();
+    // A child's profile shares only with their parent, who sees it from their
+    // own account (plan CP-1 §3).
+    if (!ref.watch(peopleFeatureEnabledProvider) ||
+        ref.watch(isChildProfileProvider)) {
+      return const SizedBox.shrink();
+    }
     final theme = Theme.of(context);
     final String subtitle;
     if (!ref.watch(peopleAccountReadyProvider)) {

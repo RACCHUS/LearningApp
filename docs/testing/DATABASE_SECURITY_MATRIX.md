@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 154 test files, 3825 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 155 test files, 3923 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -28,7 +28,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 2 | 180 | 2 | 0 | 82 | 10 | 2 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 69 | 1677 | 21 | 37 | 427 | 125 | 8 |
+| Other | 70 | 1775 | 22 | 37 | 485 | 133 | 8 |
 
 ## Files with no security signal
 
@@ -160,6 +160,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `analytics_eligibility_admin_test.sql` | Other | 19 | anon, authenticated | 1 | 6 | 0 | 0 |
 | `analytics_retention_schedule_test.sql` | Other | 13 | authenticated | 2 | 3 | 3 | 0 |
 | `champion_challenger_test.sql` | Other | 18 | authenticated | 4 | 11 | 1 | 0 |
+| `child_profiles_test.sql` | Other | 97 | anon, authenticated | 1 | 58 | 8 | 0 |
 | `companion_embeds_activation_test.sql` | Other | 6 | — | 0 | 0 | 0 | 0 |
 | `companion_extension_activation_test.sql` | Other | 5 | — | 0 | 0 | 0 | 0 |
 | `companion_outcome_report_test.sql` | Other | 25 | — | 0 | 6 | 0 | 0 |
@@ -204,7 +205,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `rescue_candidate_search_test.sql` | Other | 9 | anon, authenticated | 2 | 0 | 0 | 0 |
 | `resource_recommendations_activation_test.sql` | Other | 5 | — | 0 | 0 | 0 | 0 |
 | `seed_faq_official_checks_test.sql` | Other | 8 | — | 0 | 0 | 0 | 0 |
-| `study_partners_test.sql` | Other | 129 | anon, authenticated | 1 | 39 | 12 | 1 |
+| `study_partners_test.sql` | Other | 130 | anon, authenticated | 1 | 39 | 12 | 1 |
 | `study_reminders_web_push_test.sql` | Other | 37 | anon, authenticated, service_role | 5 | 15 | 0 | 0 |
 | `support_ledger_test.sql` | Other | 40 | anon, authenticated | 2 | 13 | 0 | 0 |
 | `version_decision_evidence_test.sql` | Other | 10 | authenticated | 2 | 3 | 0 | 0 |

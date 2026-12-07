@@ -9,7 +9,7 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(129);
+SELECT plan(130);
 
 SELECT ok((SELECT NOT enabled AND NOT release_ready FROM private.site_feature_controls
             WHERE feature_key = 'people.study_partners'),
@@ -591,6 +591,8 @@ SELECT ok(NOT has_function_privilege('anon', 'public.report_study_partner(uuid, 
 SELECT ok(NOT has_table_privilege('authenticated', 'private.partner_barred', 'SELECT')
       AND NOT has_table_privilege('authenticated', 'private.partner_reports', 'SELECT'),
   'Nobody reads the bar list or the copies directly');
+SELECT has_trigger('private', 'partner_profiles', 'refuse_child_profile_rows',
+  'A child''s account can never take a study partner name (Phase 5)');
 
 -- Deleting the reported account removes the copy; the report stays.
 INSERT INTO ids VALUES ('r7', (SELECT id::text FROM public.moderation_reports WHERE target_id = pg_temp.id('p7')));

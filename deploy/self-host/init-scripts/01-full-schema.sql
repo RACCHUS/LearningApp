@@ -1,13 +1,13 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
--- Automatically compiled from 239 immutable migrations
--- Generated: 2026-12-07T08:18:45.198418Z
+-- Automatically compiled from 240 immutable migrations
+-- Generated: 2026-12-07T08:33:58.407294Z
 -- ====================================================================
 
 BEGIN;
 
 -- --------------------------------------------------------------------
--- [1/239] Migration: 20241228000000_legacy_base_tables.sql
+-- [1/240] Migration: 20241228000000_legacy_base_tables.sql
 -- --------------------------------------------------------------------
 -- Bootstrap the legacy public tables that predate supabase/migrations.
 -- Existing installations already have these tables, so this migration is
@@ -104,7 +104,7 @@ create table if not exists public.offline_content (
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20241228000000', 'legacy_base_tables') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [2/239] Migration: 20250101000001_create_review_items.sql
+-- [2/240] Migration: 20250101000001_create_review_items.sql
 -- --------------------------------------------------------------------
 -- Spaced Repetition Review Items Table
 -- Stores user's review queue with SM-2 algorithm data
@@ -182,7 +182,7 @@ COMMENT ON TABLE review_items IS 'Stores spaced repetition review items for user
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20250101000001', 'create_review_items') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [3/239] Migration: 20250101000002_create_user_xp.sql
+-- [3/240] Migration: 20250101000002_create_user_xp.sql
 -- --------------------------------------------------------------------
 -- User XP and Level System Tables
 -- Tracks XP earned and provides level progression
@@ -282,7 +282,7 @@ COMMENT ON FUNCTION increment_user_xp IS 'Safely increment user XP with upsert';
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20250101000002', 'create_user_xp') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [4/239] Migration: 20251228045018_courses_and_study_sets.sql
+-- [4/240] Migration: 20251228045018_courses_and_study_sets.sql
 -- --------------------------------------------------------------------
 -- Migration: courses_and_study_sets
 -- Purpose: Add tables for courses, study sets, and their progress tracking
@@ -515,7 +515,7 @@ FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20251228045018', 'courses_and_study_sets') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [5/239] Migration: 20260528000000_secure_rls_with_anonymous_guests.sql
+-- [5/240] Migration: 20260528000000_secure_rls_with_anonymous_guests.sql
 -- --------------------------------------------------------------------
 -- Re-secure the public schema.
 --
@@ -803,7 +803,7 @@ DELETE FROM public.users WHERE id = '00000000-0000-0000-0000-000000000000';
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260528000000', 'secure_rls_with_anonymous_guests') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [6/239] Migration: 20260909000000_learning_contexts.sql
+-- [6/240] Migration: 20260909000000_learning_contexts.sql
 -- --------------------------------------------------------------------
 -- Learning contexts and resume pointers.
 --
@@ -899,7 +899,7 @@ create trigger resume_pointers_touch
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260909000000', 'learning_contexts') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [7/239] Migration: 20260925000000_v2_migration_map.sql
+-- [7/240] Migration: 20260925000000_v2_migration_map.sql
 -- --------------------------------------------------------------------
 -- Migration mapping table for Learning Architecture v2.
 -- Preserves idempotent mappings between legacy v1 string IDs (e.g. career_paths, courses, lessons)
@@ -929,7 +929,7 @@ create policy "v2_migration_map_read"
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260925000000', 'v2_migration_map') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [8/239] Migration: 20260925000001_v2_additive_schema.sql
+-- [8/240] Migration: 20260925000001_v2_additive_schema.sql
 -- --------------------------------------------------------------------
 -- Learning Architecture v2 — Phase 1: Additive Schema & DDL
 -- Ordered execution:
@@ -1662,7 +1662,7 @@ create policy "user_concept_state_owner" on public.user_concept_state
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260925000001', 'v2_additive_schema') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [9/239] Migration: 20260925000002_v2_data_migration.sql
+-- [9/240] Migration: 20260925000002_v2_data_migration.sql
 -- --------------------------------------------------------------------
 -- Learning Architecture v2 — Phase 2: Additive Data Migration
 -- Safe, idempotent backfill from legacy tables into v2 structures:
@@ -1964,7 +1964,7 @@ end $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260925000002', 'v2_data_migration') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [10/239] Migration: 20260928000000_v2_sample_data.sql
+-- [10/240] Migration: 20260928000000_v2_sample_data.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Learning Architecture v2 — Sample Target & Knowledge Graph Seed
@@ -2140,7 +2140,7 @@ END $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260928000000', 'v2_sample_data') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [11/239] Migration: 20260929000000_canonical_taxonomy_v2.sql
+-- [11/240] Migration: 20260929000000_canonical_taxonomy_v2.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Canonical Taxonomy Architecture v2.4 Consolidated Schema Migration
@@ -2580,7 +2580,7 @@ create policy "concept_fields_read_inherited" on public.concept_fields for selec
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260929000000', 'canonical_taxonomy_v2') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [12/239] Migration: 20260929000001_seed_catalog_clusters_and_fields.sql
+-- [12/240] Migration: 20260929000001_seed_catalog_clusters_and_fields.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Seed Migration: 12 Presentation Catalog Clusters, Source Releases & Primary Fields
@@ -2674,7 +2674,7 @@ END $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260929000001', 'seed_catalog_clusters_and_fields') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [13/239] Migration: 20260929000002_seed_canonical_taxonomy_full.sql
+-- [13/240] Migration: 20260929000002_seed_canonical_taxonomy_full.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20260929000002_seed_canonical_taxonomy_full.sql
@@ -3072,7 +3072,7 @@ END $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260929000002', 'seed_canonical_taxonomy_full') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [14/239] Migration: 20260929000003_v2_stabilization_and_hardening.sql
+-- [14/240] Migration: 20260929000003_v2_stabilization_and_hardening.sql
 -- --------------------------------------------------------------------
 -- Migration: 20260929000003_v2_stabilization_and_hardening.sql
 -- Description:
@@ -3217,7 +3217,7 @@ END $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260929000003', 'v2_stabilization_and_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [15/239] Migration: 20260929000004_v2_stabilization_fix.sql
+-- [15/240] Migration: 20260929000004_v2_stabilization_fix.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20260929000004_v2_stabilization_fix.sql
@@ -3526,7 +3526,7 @@ END $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260929000004', 'v2_stabilization_fix') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [16/239] Migration: 20260929000005_v2_immutability_and_curriculum_seed.sql
+-- [16/240] Migration: 20260929000005_v2_immutability_and_curriculum_seed.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20260929000005_v2_immutability_and_curriculum_seed.sql
@@ -3724,7 +3724,7 @@ END $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260929000005', 'v2_immutability_and_curriculum_seed') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [17/239] Migration: 20260929000006_v2_system_targets_rls_hardening.sql
+-- [17/240] Migration: 20260929000006_v2_system_targets_rls_hardening.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20260929000006_v2_system_targets_rls_hardening.sql
@@ -3802,7 +3802,7 @@ create policy "nodes_write" on public.curriculum_nodes
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20260929000006', 'v2_system_targets_rls_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [18/239] Migration: 20261001000000_lesson_visibility.sql
+-- [18/240] Migration: 20261001000000_lesson_visibility.sql
 -- --------------------------------------------------------------------
 -- Existing lessons were readable to everyone. Preserve that state explicitly,
 -- then make future user-created lessons private by default.
@@ -3882,7 +3882,7 @@ create policy node_lessons_lesson_visible on public.curriculum_node_lessons
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261001000000', 'lesson_visibility') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [19/239] Migration: 20261001000001_user_curriculum_resources.sql
+-- [19/240] Migration: 20261001000001_user_curriculum_resources.sql
 -- --------------------------------------------------------------------
 -- User-owned supplements to exact published curriculum nodes. This table
 -- never changes curriculum_node_lessons or official requirement counts.
@@ -3971,7 +3971,7 @@ create policy user_curriculum_resources_owner_delete
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261001000001', 'user_curriculum_resources') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [20/239] Migration: 20261002000000_retired_version_immutability.sql
+-- [20/240] Migration: 20261002000000_retired_version_immutability.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261002000000_retired_version_immutability.sql
@@ -4136,7 +4136,7 @@ create policy "node_concepts_owner_write" on public.curriculum_node_concepts
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261002000000', 'retired_version_immutability') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [21/239] Migration: 20261003000000_content_provenance.sql
+-- [21/240] Migration: 20261003000000_content_provenance.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261003000000_content_provenance.sql
@@ -4223,7 +4223,7 @@ create policy "content_source_mappings_service_write" on public.content_source_m
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261003000000', 'content_provenance') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [22/239] Migration: 20261004000000_content_primitives_v2.sql
+-- [22/240] Migration: 20261004000000_content_primitives_v2.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261004000000_content_primitives_v2.sql
@@ -4641,7 +4641,7 @@ alter table public.content_source_mappings
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261004000000', 'content_primitives_v2') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [23/239] Migration: 20261005000000_content_hardening.sql
+-- [23/240] Migration: 20261005000000_content_hardening.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261005000000_content_hardening.sql
@@ -5064,7 +5064,7 @@ grant execute on function public.resolve_canonical_concept(text, text, uuid) to 
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261005000000', 'content_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [24/239] Migration: 20261006000000_import_ownership_and_staging.sql
+-- [24/240] Migration: 20261006000000_import_ownership_and_staging.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261006000000_import_ownership_and_staging.sql
@@ -6381,7 +6381,7 @@ grant execute on function public.ingest_curriculum_manifest(jsonb) to service_ro
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261006000000', 'import_ownership_and_staging') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [25/239] Migration: 20261006000001_rpc_provenance_and_clean_fix.sql
+-- [25/240] Migration: 20261006000001_rpc_provenance_and_clean_fix.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261006000001_rpc_provenance_and_clean_fix.sql
@@ -7281,7 +7281,7 @@ grant execute on function public.ingest_curriculum_manifest(jsonb) to service_ro
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261006000001', 'rpc_provenance_and_clean_fix') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [26/239] Migration: 20261006000002_update_ingest_curriculum_manifest.sql
+-- [26/240] Migration: 20261006000002_update_ingest_curriculum_manifest.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261006000002_update_ingest_curriculum_manifest.sql
@@ -8181,7 +8181,7 @@ grant execute on function public.ingest_curriculum_manifest(jsonb) to service_ro
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261006000002', 'update_ingest_curriculum_manifest') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [27/239] Migration: 20261006000003_phase_c5_final_hardening.sql
+-- [27/240] Migration: 20261006000003_phase_c5_final_hardening.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261006000003_phase_c5_final_hardening.sql
@@ -10057,7 +10057,7 @@ grant execute on function public.ingest_curriculum_manifest(jsonb) to service_ro
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261006000003', 'phase_c5_final_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [28/239] Migration: 20261007000000_phase_f_taxonomy_crosswalk.sql
+-- [28/240] Migration: 20261007000000_phase_f_taxonomy_crosswalk.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Phase F: Full Taxonomy & Crosswalk Expansion Migration
@@ -10369,7 +10369,7 @@ grant execute on function public.get_cross_target_shared_concepts(uuid, uuid) to
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261007000000', 'phase_f_taxonomy_crosswalk') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [29/239] Migration: 20261008000000_phase_g_version_governance.sql
+-- [29/240] Migration: 20261008000000_phase_g_version_governance.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261008000000_phase_g_version_governance.sql
@@ -11113,7 +11113,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261008000000', 'phase_g_version_governance') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [30/239] Migration: 20261008000001_phase_g_security_hardening.sql
+-- [30/240] Migration: 20261008000001_phase_g_security_hardening.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Phase G.5: Version Governance Security & Integrity Hardening
@@ -11949,7 +11949,7 @@ grant execute on function public.retire_target_version(uuid)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261008000001', 'phase_g_security_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [31/239] Migration: 20261008000002_phase_f1_production_taxonomy_hardening.sql
+-- [31/240] Migration: 20261008000002_phase_f1_production_taxonomy_hardening.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Phase F.1: Production Taxonomy Ingestion Hardening
@@ -13168,7 +13168,7 @@ grant execute on function public.publish_target_version(uuid, boolean) to authen
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261008000002', 'phase_f1_production_taxonomy_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [32/239] Migration: 20261009000000_manifest_concept_mappings_and_target_security.sql
+-- [32/240] Migration: 20261009000000_manifest_concept_mappings_and_target_security.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261009000000_manifest_concept_mappings_and_target_security.sql
@@ -14701,7 +14701,7 @@ create policy "content_source_artifacts_service_write"
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261009000000', 'manifest_concept_mappings_and_target_security') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [33/239] Migration: 20261009000001_harden_cross_version_mappings_and_target_version_security.sql
+-- [33/240] Migration: 20261009000001_harden_cross_version_mappings_and_target_version_security.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261009000001_harden_cross_version_mappings_and_target_version_security.sql
@@ -16225,7 +16225,7 @@ grant execute on function public.ingest_curriculum_manifest(jsonb) to service_ro
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261009000001', 'harden_cross_version_mappings_and_target_version_security') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [34/239] Migration: 20261009000002_harden_mapping_rls_migration_rpc_and_retired_visibility.sql
+-- [34/240] Migration: 20261009000002_harden_mapping_rls_migration_rpc_and_retired_visibility.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261009000002_harden_mapping_rls_migration_rpc_and_retired_visibility.sql
@@ -16663,7 +16663,7 @@ grant execute on function public.migrate_user_context_target_version(uuid, uuid,
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261009000002', 'harden_mapping_rls_migration_rpc_and_retired_visibility') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [35/239] Migration: 20261009000003_control_learning_context_target_version_and_migration_auth.sql
+-- [35/240] Migration: 20261009000003_control_learning_context_target_version_and_migration_auth.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261009000003_control_learning_context_target_version_and_migration_auth.sql
@@ -17204,7 +17204,7 @@ grant execute on function public.migrate_user_context_target_version(uuid, uuid,
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261009000003', 'control_learning_context_target_version_and_migration_auth') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [36/239] Migration: 20261009000004_restore_rpc_contracts_and_close_enrollment_oracle.sql
+-- [36/240] Migration: 20261009000004_restore_rpc_contracts_and_close_enrollment_oracle.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261009000004_restore_rpc_contracts_and_close_enrollment_oracle.sql
@@ -17665,7 +17665,7 @@ grant execute on function public.migrate_user_context_target_version(uuid, uuid,
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261009000004', 'restore_rpc_contracts_and_close_enrollment_oracle') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [37/239] Migration: 20261009000005_learning_target_catalog_provenance.sql
+-- [37/240] Migration: 20261009000005_learning_target_catalog_provenance.sql
 -- --------------------------------------------------------------------
 -- Catalog source integrity. This migration is append-only.
 -- A public entry is either an official platform record or a reviewed community record.
@@ -17789,7 +17789,7 @@ comment on column public.learning_targets.review_status is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261009000005', 'learning_target_catalog_provenance') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [38/239] Migration: 20261012000000_catalog_candidate_intake.sql
+-- [38/240] Migration: 20261012000000_catalog_candidate_intake.sql
 -- --------------------------------------------------------------------
 -- Phase P0: private credential/license/exam/program candidate intake.
 -- Candidate names and issuer links are NOT approved catalog destinations.
@@ -17883,7 +17883,7 @@ grant select, insert, update, delete on table public.catalog_intake_demand_signa
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261012000000', 'catalog_candidate_intake') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [39/239] Migration: 20261012000001_catalog_official_demand_observations.sql
+-- [39/240] Migration: 20261012000001_catalog_official_demand_observations.sql
 -- --------------------------------------------------------------------
 -- P1 official numerical evidence: private, versioned CIP/SOC observations.
 -- NEVER interpret a CIP-SOC mapping as proof of a license, exam or
@@ -17956,7 +17956,7 @@ grant select, insert, update on table public.catalog_official_demand_imports to 
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261012000001', 'catalog_official_demand_observations') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [40/239] Migration: 20261012000002_catalog_bls_reporting_code_members.sql
+-- [40/240] Migration: 20261012000002_catalog_bls_reporting_code_members.sql
 -- --------------------------------------------------------------------
 -- BLS publication/combined reporting codes are not detailed SOC 2018 codes.
 -- These associations state membership ONLY. Job openings for the combined
@@ -18057,7 +18057,7 @@ comment on view public.v_catalog_bls_observation_coverage is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261012000002', 'catalog_bls_reporting_code_members') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [41/239] Migration: 20261012000003_catalog_reviewed_destinations.sql
+-- [41/240] Migration: 20261012000003_catalog_reviewed_destinations.sql
 -- --------------------------------------------------------------------
 -- P2: public directory of source-reviewed issuer names and links only.
 -- NOT a certification issuance database, course catalog or requirements audit.
@@ -18169,7 +18169,7 @@ for each row execute function public.retire_destination_after_intake_review_chan
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261012000003', 'catalog_reviewed_destinations') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [42/239] Migration: 20261012000004_catalog_destination_resources_goal_links.sql
+-- [42/240] Migration: 20261012000004_catalog_destination_resources_goal_links.sql
 -- --------------------------------------------------------------------
 -- Phase P2b: user-owned draft links and approved off-site preparation links.
 -- The Learning App does NOT issue any third-party credential.
@@ -18258,7 +18258,7 @@ create policy destination_resource_published_parent
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261012000004', 'catalog_destination_resources_goal_links') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [43/239] Migration: 20261012000005_professional_license_goals_and_regulator_links.sql
+-- [43/240] Migration: 20261012000005_professional_license_goals_and_regulator_links.sql
 -- --------------------------------------------------------------------
 -- P2c: distinguish a professional license from its licensure examination.
 -- Existing goals are untouched; professional-license drafts require jurisdiction.
@@ -18353,7 +18353,7 @@ alter table public.catalog_destination_resources
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261012000005', 'professional_license_goals_and_regulator_links') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [44/239] Migration: 20261012000006_catalog_license_pathway_versions.sql
+-- [44/240] Migration: 20261012000006_catalog_license_pathway_versions.sql
 -- --------------------------------------------------------------------
 -- P2e: carefully reviewed, versioned regulator-sourced *selected* licensing steps.
 -- This does not change the original issuer directory's requirements_status:
@@ -18566,7 +18566,7 @@ using (
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261012000006', 'catalog_license_pathway_versions') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [45/239] Migration: 20261015000000_cip_internal_field_bootstrap.sql
+-- [45/240] Migration: 20261015000000_cip_internal_field_bootstrap.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- CIP 2020 internal field bootstrap (CANONICAL_TAXONOMY_ARCHITECTURE.md §3.2,
@@ -18983,7 +18983,7 @@ analyze public.field_external_classifications;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261015000000', 'cip_internal_field_bootstrap') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [46/239] Migration: 20261015010000_native_literacy_life_skills_fields.sql
+-- [46/240] Migration: 20261015010000_native_literacy_life_skills_fields.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- LearningApp-authored literacy and practical-life field taxonomy.
@@ -19283,7 +19283,7 @@ on conflict (concept_id, field_id) do nothing;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261015010000', 'native_literacy_life_skills_fields') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [47/239] Migration: 20261016000000_word_learning_w1_foundation.sql
+-- [47/240] Migration: 20261016000000_word_learning_w1_foundation.sql
 -- --------------------------------------------------------------------
 -- Word Learning W1: private word lists and skill-aware review.
 -- Additive only; do not apply to hosted Supabase without explicit authorization.
@@ -19362,7 +19362,7 @@ alter table public.review_items
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261016000000', 'word_learning_w1_foundation') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [48/239] Migration: 20261016010000_word_learning_guest_import.sql
+-- [48/240] Migration: 20261016010000_word_learning_guest_import.sql
 -- --------------------------------------------------------------------
 -- W1 guest transfer: stable import provenance enables retry-safe list import.
 -- The imported list stays owned by the current signed-in user; data from another
@@ -19377,7 +19377,7 @@ create unique index if not exists word_lists_import_origin_unique
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261016010000', 'word_learning_guest_import') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [49/239] Migration: 20261016020000_word_learning_optional_meaning.sql
+-- [49/240] Migration: 20261016020000_word_learning_optional_meaning.sql
 -- --------------------------------------------------------------------
 -- W1: Optional learner-authored gloss; not a canonical dictionary sense.
 -- Do not infer meaning mastery or vocabulary evidence from this private note.
@@ -19388,7 +19388,7 @@ alter table public.word_list_entries
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261016020000', 'word_learning_optional_meaning') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [50/239] Migration: 20261017000000_moderation_trust_and_safety.sql
+-- [50/240] Migration: 20261017000000_moderation_trust_and_safety.sql
 -- --------------------------------------------------------------------
 -- ECO-00B: Trust, Safety, Legal & Moderation Architecture Foundation
 -- Migration Version: 20261017000000
@@ -19782,7 +19782,7 @@ grant execute on function public.submit_moderation_report(text, uuid, text, text
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261017000000', 'moderation_trust_and_safety') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [51/239] Migration: 20261019000000_moderation_roles_least_privilege.sql
+-- [51/240] Migration: 20261019000000_moderation_roles_least_privilege.sql
 -- --------------------------------------------------------------------
 -- ECO-00B: Moderation Roles Least Privilege & View Security
 -- Migration Version: 20261019000000
@@ -19815,7 +19815,7 @@ on conflict (user_id) do update set role = 'admin';
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261019000000', 'moderation_roles_least_privilege') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [52/239] Migration: 20261021000000_cost_and_observability_quotas.sql
+-- [52/240] Migration: 20261021000000_cost_and_observability_quotas.sql
 -- --------------------------------------------------------------------
 -- ECO-00C: Cost Quotas, Rate Limiting & Observability Architecture
 -- Migration Version: 20261021000000
@@ -20081,7 +20081,7 @@ grant execute on function public.get_system_usage_telemetry(int) to authenticate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261021000000', 'cost_and_observability_quotas') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [53/239] Migration: 20261022000000_usage_quotas_hardening_and_stt.sql
+-- [53/240] Migration: 20261022000000_usage_quotas_hardening_and_stt.sql
 -- --------------------------------------------------------------------
 -- ECO-00C Hardening: Usage Quotas & Event Table Protection, STT Metering, and Abuse Prevention
 -- Migration Version: 20261022000000
@@ -20351,7 +20351,7 @@ grant execute on function public.get_system_usage_telemetry(int) to authenticate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261022000000', 'usage_quotas_hardening_and_stt') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [54/239] Migration: 20261023000000_quota_provider_length_guard.sql
+-- [54/240] Migration: 20261023000000_quota_provider_length_guard.sql
 -- --------------------------------------------------------------------
 -- =============================================================================
 -- Migration 54: Quota Usage-Event Hardening (Provider String Bounding)
@@ -20543,7 +20543,7 @@ grant execute on function public.check_and_record_usage(text, int, text, jsonb) 
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261023000000', 'quota_provider_length_guard') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [55/239] Migration: 20261024000000_eco_01_community_qa.sql
+-- [55/240] Migration: 20261024000000_eco_01_community_qa.sql
 -- --------------------------------------------------------------------
 -- =============================================================================
 -- Migration 55: ECO-01 Community Q&A Baseline & Moderation Integration
@@ -21046,7 +21046,7 @@ create policy community_votes_select_policy on public.community_votes
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261024000000', 'eco_01_community_qa') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [56/239] Migration: 20261025000000_eco_01_community_hardening.sql
+-- [56/240] Migration: 20261025000000_eco_01_community_hardening.sql
 -- --------------------------------------------------------------------
 -- =============================================================================
 -- Migration 56: ECO-01 Community Q&A Access-Control & Counter Hardening
@@ -21506,7 +21506,7 @@ grant execute on function public.submit_moderation_report(text, uuid, text, text
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261025000000', 'eco_01_community_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [57/239] Migration: 20261026000000_eco_01_insert_hardening.sql
+-- [57/240] Migration: 20261026000000_eco_01_insert_hardening.sql
 -- --------------------------------------------------------------------
 -- =============================================================================
 -- Migration 57: ECO-01 Community Q&A INSERT Integrity & Trigger ACL Hardening
@@ -21688,7 +21688,7 @@ revoke all on function public.prevent_community_answer_tampering() from public, 
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261026000000', 'eco_01_insert_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [58/239] Migration: 20261027000000_eco_02_moderator_review_workflow.sql
+-- [58/240] Migration: 20261027000000_eco_02_moderator_review_workflow.sql
 -- --------------------------------------------------------------------
 -- =============================================================================
 -- Migration 58: ECO-02 Pilot FAQ Seeding & Review Workflow
@@ -22137,7 +22137,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261027000000', 'eco_02_moderator_review_workflow') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [59/239] Migration: 20261028000000_eco_02_hardening.sql
+-- [59/240] Migration: 20261028000000_eco_02_hardening.sql
 -- --------------------------------------------------------------------
 -- ECO-02 Hardening & Integrity Fixes
 -- Migration Version: 20261028000000
@@ -22639,7 +22639,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261028000000', 'eco_02_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [60/239] Migration: 20261029000000_eco_02_ugc_gate_and_seed_stability.sql
+-- [60/240] Migration: 20261029000000_eco_02_ugc_gate_and_seed_stability.sql
 -- --------------------------------------------------------------------
 -- ECO-02 Hardening & Integrity Fixes (Follow-up)
 -- Migration Version: 20261029000000
@@ -23328,7 +23328,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261029000000', 'eco_02_ugc_gate_and_seed_stability') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [61/239] Migration: 20261030000000_harden_seed_pilot_matching.sql
+-- [61/240] Migration: 20261030000000_harden_seed_pilot_matching.sql
 -- --------------------------------------------------------------------
 -- =============================================================================
 -- Migration 61: ECO-02 Hardening — Seed Pilot FAQ Matching Integrity
@@ -23561,7 +23561,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261030000000', 'harden_seed_pilot_matching') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [62/239] Migration: 20261031000000_eco_02_author_feedback_and_internal_notes.sql
+-- [62/240] Migration: 20261031000000_eco_02_author_feedback_and_internal_notes.sql
 -- --------------------------------------------------------------------
 -- =============================================================================
 -- Migration 62: ECO-02 Author Review Feedback, Context & Internal Notes Separation
@@ -23827,7 +23827,7 @@ grant execute on function public.fetch_my_submission_feedback(uuid) to authentic
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261031000000', 'eco_02_author_feedback_and_internal_notes') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [63/239] Migration: 20261101000000_eco_04_educator_profiles.sql
+-- [63/240] Migration: 20261101000000_eco_04_educator_profiles.sql
 -- --------------------------------------------------------------------
 -- =============================================================================
 -- Migration 63: ECO-04 Educator Profiles, Subject Associations & Verification Claims
@@ -24815,7 +24815,7 @@ grant execute on function public.fetch_my_credential_feedback(uuid) to authentic
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101000000', 'eco_04_educator_profiles') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [64/239] Migration: 20261101010000_exm_01_reference_manifest_revisions.sql
+-- [64/240] Migration: 20261101010000_exm_01_reference_manifest_revisions.sql
 -- --------------------------------------------------------------------
 -- EXM-01: independently revisioned, source-reviewed examination reference lists.
 -- Does not modify target_versions, curriculum nodes, books, or hosted learner data.
@@ -25088,7 +25088,7 @@ using (
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101010000', 'exm_01_reference_manifest_revisions') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [65/239] Migration: 20261101020000_exm_02a_item_reference_validity.sql
+-- [65/240] Migration: 20261101020000_exm_02a_item_reference_validity.sql
 -- --------------------------------------------------------------------
 -- EXM-02A foundation: source/edition-specific validity for canonical assessment items.
 -- Private editorial record. No learner-facing answer locations or review notes are exposed.
@@ -25370,7 +25370,7 @@ grant select,insert,update,delete on public.assessment_item_reference_validity
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101020000', 'exm_02a_item_reference_validity') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [66/239] Migration: 20261101030000_exm_02b_durable_drill_events.sql
+-- [66/240] Migration: 20261101030000_exm_02b_durable_drill_events.sql
 -- --------------------------------------------------------------------
 -- EXM-02B foundation: durable, owner-isolated, UNGRADED drill step events.
 -- Version-pinned attempts without exposing approved answer keys or inventing
@@ -25536,7 +25536,7 @@ create policy exm_drill_permanent_owner_delete
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101030000', 'exm_02b_durable_drill_events') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [67/239] Migration: 20261101040000_exm_02b_private_scoring.sql
+-- [67/240] Migration: 20261101040000_exm_02b_private_scoring.sql
 -- --------------------------------------------------------------------
 -- EXM-02B: server-private, independently reviewed R1-R4 scoring keys.
 -- No live items or keys are seeded. This file is a LOCAL migration only until
@@ -25874,7 +25874,7 @@ grant execute on function public.score_exam_reference_drill_step(uuid,text)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101040000', 'exm_02b_private_scoring') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [68/239] Migration: 20261101050000_exm_02b_reviewed_practice_delivery.sql
+-- [68/240] Migration: 20261101050000_exm_02b_reviewed_practice_delivery.sql
 -- --------------------------------------------------------------------
 -- EXM-02B — safe learner-delivery projection of independently reviewed
 -- ORIGINAL practice prompts. No real regulator questions or references seeded.
@@ -26133,7 +26133,7 @@ grant execute on function public.get_exam_reference_drill_practice(uuid,text,dat
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101050000', 'exm_02b_reviewed_practice_delivery') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [69/239] Migration: 20261101060000_exm_02b_progress_export_page.sql
+-- [69/240] Migration: 20261101060000_exm_02b_progress_export_page.sql
 -- --------------------------------------------------------------------
 -- EXM-02B: durable version-scoped Progress and owner-only data export page.
 -- The invoker's ordinary SELECT grants + RLS on BOTH underlying tables are
@@ -26224,7 +26224,7 @@ comment on function public.exam_reference_drill_progress_page(
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101060000', 'exm_02b_progress_export_page') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [70/239] Migration: 20261101070000_exm_02b_context_progress.sql
+-- [70/240] Migration: 20261101070000_exm_02b_context_progress.sql
 -- --------------------------------------------------------------------
 -- EXM-02B: cross-edition *presentation* of owner-read-only graded evidence
 -- inside the existing Progress Current Context view.
@@ -26325,7 +26325,7 @@ comment on function public.exam_reference_drill_context_progress(uuid) is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101070000', 'exm_02b_context_progress') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [71/239] Migration: 20261101080000_exm_02b_account_practice_export.sql
+-- [71/240] Migration: 20261101080000_exm_02b_account_practice_export.sql
 -- --------------------------------------------------------------------
 -- EXM-02B: one-statement, owner-only account-wide R1–R4 evidence export.
 -- This covers saved reference-practice events across ALL original and retired
@@ -26434,7 +26434,7 @@ comment on function public.exam_reference_drill_account_export(integer) is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101080000', 'exm_02b_account_practice_export') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [72/239] Migration: 20261101090000_exm_02b_owner_practice_erasure.sql
+-- [72/240] Migration: 20261101090000_exm_02b_owner_practice_erasure.sql
 -- --------------------------------------------------------------------
 -- EXM-02B: opt-in owner-only preview and erasure of SAVED reference
 -- practice events across current and retired manifest editions.
@@ -26577,7 +26577,7 @@ comment on function public.exam_reference_drill_erase_owned(integer,text,text) i
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101090000', 'exm_02b_owner_practice_erasure') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [73/239] Migration: 20261101100000_exm_02b_batched_practice_erasure.sql
+-- [73/240] Migration: 20261101100000_exm_02b_batched_practice_erasure.sql
 -- --------------------------------------------------------------------
 -- EXM-02B: explicitly approved bounded erasure for large saved histories.
 -- No automatic retention, background job, UPDATE privilege or scheduler.
@@ -26730,7 +26730,7 @@ comment on function public.exam_reference_drill_erase_batch(integer,integer,text
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101100000', 'exm_02b_batched_practice_erasure') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [74/239] Migration: 20261101110000_exm_02b_verified_large_export.sql
+-- [74/240] Migration: 20261101110000_exm_02b_verified_large_export.sql
 -- --------------------------------------------------------------------
 -- EXM-02B: verified bounded multi-request export for >5,000 saved events.
 -- Existing single-statement export stays untouched. No answer keys, client
@@ -26873,7 +26873,7 @@ comment on function public.exam_reference_drill_export_page(integer,timestamptz,
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101110000', 'exm_02b_verified_large_export') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [75/239] Migration: 20261101120000_exm_03_private_part_attempt_foundation.sql
+-- [75/240] Migration: 20261101120000_exm_03_private_part_attempt_foundation.sql
 -- --------------------------------------------------------------------
 -- EXM-03 — scoped educational practice-attempt foundation.
 -- This table is private, append-only, opt-in at a future application gate.
@@ -26921,7 +26921,7 @@ comment on table public.exam_part_practice_attempts is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101120000', 'exm_03_private_part_attempt_foundation') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [76/239] Migration: 20261101130000_exm_03_assigned_practice_scoring.sql
+-- [76/240] Migration: 20261101130000_exm_03_assigned_practice_scoring.sql
 -- --------------------------------------------------------------------
 -- EXM-03: Backend-only canonical recording for assigned practice sets.
 -- Deliberately NOT a public RPC; production consumer/portability release gate
@@ -27357,7 +27357,7 @@ comment on function public.exm03_erase_part_attempts(uuid,text) is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101130000', 'exm_03_assigned_practice_scoring') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [77/239] Migration: 20261101140000_exm_03_authenticated_assignment_issuer.sql
+-- [77/240] Migration: 20261101140000_exm_03_authenticated_assignment_issuer.sql
 -- --------------------------------------------------------------------
 -- EXM-03: Authenticated, server-assigned educational practice questions.
 -- Only the database chooses reviewed canonical items; clients specify solely
@@ -27612,7 +27612,7 @@ comment on function public.exm03_issue_assigned_practice(uuid,text) is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101140000', 'exm_03_authenticated_assignment_issuer') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [78/239] Migration: 20261101150000_exm_03_authenticated_submit_protected_items.sql
+-- [78/240] Migration: 20261101150000_exm_03_authenticated_submit_protected_items.sql
 -- --------------------------------------------------------------------
 -- EXM-03: secure the browser-to-canonical-scorer boundary and prevent
 -- protected independently approved exam answer keys leaking through legacy
@@ -27806,7 +27806,7 @@ comment on function public.exm03_safe_visible_choices(jsonb) is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101150000', 'exm_03_authenticated_submit_protected_items') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [79/239] Migration: 20261101160000_exm_03_account_practice_portability.sql
+-- [79/240] Migration: 20261101160000_exm_03_account_practice_portability.sql
 -- --------------------------------------------------------------------
 -- EXM-03: account-wide educational practice portability for bounded histories.
 -- Never grants direct access to private assignments, scoring rubrics or responses.
@@ -28082,7 +28082,7 @@ comment on function public.exm03_erase_account_practice(integer,integer,integer,
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101160000', 'exm_03_account_practice_portability') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [80/239] Migration: 20261101170000_exm_03_verified_large_combined_export.sql
+-- [80/240] Migration: 20261101170000_exm_03_verified_large_combined_export.sql
 -- --------------------------------------------------------------------
 -- EXM-03: verified 50k per-store inventory and private keyset page for
 -- issued assignments.  This forward migration does not change prior files.
@@ -28220,7 +28220,7 @@ comment on function public.exm03_account_part_export_page(integer,timestamptz,uu
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101170000', 'exm_03_verified_large_combined_export') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [81/239] Migration: 20261101180000_exm_03_release_hardening_and_date_eligibility.sql
+-- [81/240] Migration: 20261101180000_exm_03_release_hardening_and_date_eligibility.sql
 -- --------------------------------------------------------------------
 -- =============================================================================
 -- Migration 81: EXM-03 Release Hardening, Date-Specific Eligibility & RLS Defenses
@@ -28911,7 +28911,7 @@ $export$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101180000', 'exm_03_release_hardening_and_date_eligibility') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [82/239] Migration: 20261101190000_eco_05_fix_user_xp_security.sql
+-- [82/240] Migration: 20261101190000_eco_05_fix_user_xp_security.sql
 -- --------------------------------------------------------------------
 -- Migration 82: Secure User XP Progression & Definer Hardening
 -- Closes FIX-2: Prohibits direct client tampering with user_xp balances and xp_events.
@@ -29244,7 +29244,7 @@ WHERE event_type IN ('questionCorrect', 'lessonComplete', 'courseComplete', 'rev
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101190000', 'eco_05_fix_user_xp_security') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [83/239] Migration: 20261101195000_reconcile_user_progress_study_time_seconds.sql
+-- [83/240] Migration: 20261101195000_reconcile_user_progress_study_time_seconds.sql
 -- --------------------------------------------------------------------
 -- Reconcile hosted drift: production's public.user_progress predates the
 -- 20241228000000 baseline (created with IF NOT EXISTS) and never received
@@ -29269,7 +29269,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101195000', 'reconcile_user_progress_study_time_seconds') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [84/239] Migration: 20261101200000_eco_06_port_legacy_skills_and_missing_schema.sql
+-- [84/240] Migration: 20261101200000_eco_06_port_legacy_skills_and_missing_schema.sql
 -- --------------------------------------------------------------------
 -- Migration 83: Port Legacy Skills Taxonomy, Career Paths, and Missing Schema
 -- Closes FIX-3: Brings legacy database/ tables, views, and RPCs into the canonical migration chain with hardened RLS.
@@ -29939,7 +29939,7 @@ TO service_role;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261101200000', 'eco_06_port_legacy_skills_and_missing_schema') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [85/239] Migration: 20261102140000_arch_01_learning_events_fsrs_and_server_scoring.sql
+-- [85/240] Migration: 20261102140000_arch_01_learning_events_fsrs_and_server_scoring.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Architecture Phase 1: Learning Events, FSRS Projections & Server-Side Scoring
@@ -30742,7 +30742,7 @@ $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_te
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261102140000', 'arch_01_learning_events_fsrs_and_server_scoring') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [86/239] Migration: 20261106000000_arch_02_item_analytics_and_readiness_v2.sql
+-- [86/240] Migration: 20261106000000_arch_02_item_analytics_and_readiness_v2.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Architecture Phase 1 Deliverable: Item Analytics & Readiness v2
@@ -31297,7 +31297,7 @@ GRANT EXECUTE ON FUNCTION public.get_target_readiness_v2(UUID, TIMESTAMPTZ) TO a
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261106000000', 'arch_02_item_analytics_and_readiness_v2') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [87/239] Migration: 20261106010000_arch_03_versioned_api_schema_and_scope_resolver.sql
+-- [87/240] Migration: 20261106010000_arch_03_versioned_api_schema_and_scope_resolver.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Architecture Phase 2 Deliverable: Versioned API Schema & Fast Scope Resolver
@@ -31716,7 +31716,7 @@ GRANT EXECUTE ON FUNCTION public.search_catalog(TEXT, TEXT, INTEGER) TO anon, au
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261106010000', 'arch_03_versioned_api_schema_and_scope_resolver') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [88/239] Migration: 20261106020000_harden_field_relations_view_privileges.sql
+-- [88/240] Migration: 20261106020000_harden_field_relations_view_privileges.sql
 -- --------------------------------------------------------------------
 -- Harden the public taxonomy relation view without removing its intended read API.
 -- The hosted project already has security_invoker=true from 20261019000000.
@@ -31736,7 +31736,7 @@ grant select on table public.v_field_relations_bidirectional
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261106020000', 'harden_field_relations_view_privileges') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [89/239] Migration: 20261106030000_catalog_pathway_evidence_provenance.sql
+-- [89/240] Migration: 20261106030000_catalog_pathway_evidence_provenance.sql
 -- --------------------------------------------------------------------
 -- P2e evidence provenance. Existing published revisions remain immutable.
 alter table public.catalog_license_pathway_versions
@@ -31791,7 +31791,7 @@ for each row execute function public.guard_catalog_license_pathway_evidence();
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261106030000', 'catalog_pathway_evidence_provenance') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [90/239] Migration: 20261107025537_short_answer_grading_persistence.sql
+-- [90/240] Migration: 20261107025537_short_answer_grading_persistence.sql
 -- --------------------------------------------------------------------
 -- Additive short-answer grading persistence. Deploy manually after merge.
 alter table public.questions
@@ -32567,7 +32567,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261107025537', 'short_answer_grading_persistence') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [91/239] Migration: 20261107041341_restore_manifest_ingestion_with_short_answer_grading.sql
+-- [91/240] Migration: 20261107041341_restore_manifest_ingestion_with_short_answer_grading.sql
 -- --------------------------------------------------------------------
 create or replace function public.ingest_curriculum_manifest(
   payload jsonb
@@ -33963,7 +33963,7 @@ grant execute on function public.ingest_curriculum_manifest(jsonb) to service_ro
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261107041341', 'restore_manifest_ingestion_with_short_answer_grading') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [92/239] Migration: 20261107045000_temporary_digest_resolution_for_backfill.sql
+-- [92/240] Migration: 20261107045000_temporary_digest_resolution_for_backfill.sql
 -- --------------------------------------------------------------------
 -- Hosted deploys run as the CLI's temporary login role (cli_login_postgres),
 -- whose search_path lacks the extensions schema, so the unqualified top-level
@@ -33986,7 +33986,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261107045000', 'temporary_digest_resolution_for_backfill') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [93/239] Migration: 20261107050000_arch_04_learning_events_strict_rules.sql
+-- [93/240] Migration: 20261107050000_arch_04_learning_events_strict_rules.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Architecture Phase 4: Strict Learning Events Rules, Constraints & Projections
@@ -34744,7 +34744,7 @@ GRANT EXECUTE ON FUNCTION public.record_events(JSONB[]) TO authenticated;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261107050000', 'arch_04_learning_events_strict_rules') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [94/239] Migration: 20261107060000_performance_library_search_trigram_indexes.sql
+-- [94/240] Migration: 20261107060000_performance_library_search_trigram_indexes.sql
 -- --------------------------------------------------------------------
 -- Improve substring searches used by the Library without changing query semantics.
 -- pg_trgm supports ILIKE '%term%' where a conventional B-tree cannot.
@@ -34762,7 +34762,7 @@ create index if not exists courses_title_trgm_idx
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261107060000', 'performance_library_search_trigram_indexes') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [95/239] Migration: 20261107100000_simulation_lesson_blocks.sql
+-- [95/240] Migration: 20261107100000_simulation_lesson_blocks.sql
 -- --------------------------------------------------------------------
 -- Add the simulation lesson block as an append-only schema change.
 -- Unknown block types still need a populated body for older-client fallback.
@@ -34799,7 +34799,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261107100000', 'simulation_lesson_blocks') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [96/239] Migration: 20261107110000_drop_temporary_digest_resolution.sql
+-- [96/240] Migration: 20261107110000_drop_temporary_digest_resolution.sql
 -- --------------------------------------------------------------------
 -- Remove the temporary digest pass-through from 20261107045000 (only if it is
 -- that shim, identified by its marker comment) so pgcrypto's
@@ -34822,7 +34822,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261107110000', 'drop_temporary_digest_resolution') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [97/239] Migration: 20261108000000_assessment_item_server_grading.sql
+-- [97/240] Migration: 20261108000000_assessment_item_server_grading.sql
 -- --------------------------------------------------------------------
 -- Server-side grading for assessment items (follow-up to FIX-12).
 --
@@ -35075,7 +35075,7 @@ GRANT EXECUTE ON FUNCTION public.grade_assessment_items(JSONB)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261108000000', 'assessment_item_server_grading') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [98/239] Migration: 20261108140000_clep_simulation_bank_and_item_privacy.sql
+-- [98/240] Migration: 20261108140000_clep_simulation_bank_and_item_privacy.sql
 -- --------------------------------------------------------------------
 -- Migration: 20261108140000_clep_simulation_bank_and_item_privacy.sql
 -- Description: Enforce database-level question-bank separation, metadata persistence in ingest_curriculum_manifest,
@@ -37128,7 +37128,7 @@ grant execute on function public.grade_assessment_items(jsonb) to anon, authenti
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261108140000', 'clep_simulation_bank_and_item_privacy') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [99/239] Migration: 20261110000000_ana_008_learning_events_rpc_only.sql
+-- [99/240] Migration: 20261110000000_ana_008_learning_events_rpc_only.sql
 -- --------------------------------------------------------------------
 -- ANA-008: Learning evidence must be written only through validated server RPCs.
 -- This additive, data-preserving migration removes public client DML on
@@ -37161,7 +37161,7 @@ GRANT ALL PRIVILEGES ON TABLE public.learning_events TO service_role;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261110000000', 'ana_008_learning_events_rpc_only') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [100/239] Migration: 20261110150000_clep_simulation_domain_code_projection.sql
+-- [100/240] Migration: 20261110150000_clep_simulation_domain_code_projection.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Migration: 20261110150000_clep_simulation_domain_code_projection.sql
@@ -37582,7 +37582,7 @@ comment on function public.clep_submit_simulation_exam(uuid, jsonb) is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261110150000', 'clep_simulation_domain_code_projection') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [101/239] Migration: 20261110170000_clep_simulation_attempt_recovery_and_eligibility.sql
+-- [101/240] Migration: 20261110170000_clep_simulation_attempt_recovery_and_eligibility.sql
 -- --------------------------------------------------------------------
 -- Migration: 20261110170000_clep_simulation_attempt_recovery_and_eligibility.sql
 -- Description: Adds authenticated attempt recovery, active session polling, guest-account rejection,
@@ -37949,7 +37949,7 @@ comment on function public.clep_issue_simulation_exam(uuid) is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261110170000', 'clep_simulation_attempt_recovery_and_eligibility') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [102/239] Migration: 20261110180000_clep_simulation_domain_quota_and_metadata_validation.sql
+-- [102/240] Migration: 20261110180000_clep_simulation_domain_quota_and_metadata_validation.sql
 -- --------------------------------------------------------------------
 -- Migration: 20261110180000_clep_simulation_domain_quota_and_metadata_validation.sql
 -- Description: Backfill target_versions.metadata.bank for blueprint authorities,
@@ -38310,7 +38310,7 @@ comment on function public.clep_issue_simulation_exam(uuid) is
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261110180000', 'clep_simulation_domain_quota_and_metadata_validation') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [103/239] Migration: 20261110190000_ana_001b_canonical_learner_progress.sql
+-- [103/240] Migration: 20261110190000_ana_001b_canonical_learner_progress.sql
 -- --------------------------------------------------------------------
 -- ANA-001B: canonical learner progress storage, separate from scored evidence.
 -- Additive only. Never mutate public.learning_events or the legacy user_progress.
@@ -38631,7 +38631,7 @@ GRANT EXECUTE ON FUNCTION public.record_learner_progress(jsonb[]) TO service_rol
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261110190000', 'ana_001b_canonical_learner_progress') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [104/239] Migration: 20261110200000_ana_102_private_product_event_ingestion.sql
+-- [104/240] Migration: 20261110200000_ana_102_private_product_event_ingestion.sql
 -- --------------------------------------------------------------------
 -- ANA-102 / ANA-105: opt-in, privacy-gated product event ingestion.
 -- Feature remains OFF in Flutter. Schema is intentionally NOT Data API exposed.
@@ -38960,7 +38960,7 @@ GRANT EXECUTE ON FUNCTION analytics.purge_expired_product_events()
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261110200000', 'ana_102_private_product_event_ingestion') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [105/239] Migration: 20261110210000_ana_103_product_privacy_controls.sql
+-- [105/240] Migration: 20261110210000_ana_103_product_privacy_controls.sql
 -- --------------------------------------------------------------------
 -- ANA-103/105: make product-analytics opt-in observable, revocable,
 -- exportable at scale, and fail closed when trusted eligibility changes.
@@ -39287,7 +39287,7 @@ GRANT EXECUTE ON FUNCTION analytics.product_retention_health()
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261110210000', 'ana_103_product_privacy_controls') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [106/239] Migration: 20261110220000_marketing_feature_control_foundation.sql
+-- [106/240] Migration: 20261110220000_marketing_feature_control_foundation.sql
 -- --------------------------------------------------------------------
 -- FLAG-001..004: trusted, default-dark first-party feature controls.
 -- Additive only. Do not deploy except via the owner-gated guarded migration path.
@@ -39543,7 +39543,7 @@ REVOKE ALL ON TABLE private.site_feature_controls,
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261110220000', 'marketing_feature_control_foundation') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [107/239] Migration: 20261110230000_software_learning_excel_attempt_issuance.sql
+-- [107/240] Migration: 20261110230000_software_learning_excel_attempt_issuance.sql
 -- --------------------------------------------------------------------
 -- Software Learning Excel pilot: authenticated, server-issued synthetic attempts.
 -- DRAFT FOUNDATION ONLY. No workbook upload/storage, grading, learning_events
@@ -39756,7 +39756,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261110230000', 'software_learning_excel_attempt_issuance') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [108/239] Migration: 20261111000000_software_learning_excel_private_upload_gate.sql
+-- [108/240] Migration: 20261111000000_software_learning_excel_private_upload_gate.sql
 -- --------------------------------------------------------------------
 -- Excel pilot: private storage bucket with authenticated owner/session/path gate.
 -- No learner-facing file upload or worker processing is released here.
@@ -39917,7 +39917,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261111000000', 'software_learning_excel_private_upload_gate') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [109/239] Migration: 20261111010000_software_learning_excel_processing_lease.sql
+-- [109/240] Migration: 20261111010000_software_learning_excel_processing_lease.sql
 -- --------------------------------------------------------------------
 -- Excel pilot: service-only, single-use processing lease and provisional receipt.
 -- No learner-facing upload/grade route. No learning_events or skill awards.
@@ -40105,7 +40105,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261111010000', 'software_learning_excel_processing_lease') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [110/239] Migration: 20261111020000_software_learning_excel_brokered_upload_seal.sql
+-- [110/240] Migration: 20261111020000_software_learning_excel_brokered_upload_seal.sql
 -- --------------------------------------------------------------------
 -- Excel pilot: broker-sealed upload; client Storage inserts stay denied.
 -- Source-only feature; no hosted service or learner upload enabled.
@@ -40341,7 +40341,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261111020000', 'software_learning_excel_brokered_upload_seal') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [111/239] Migration: 20261111030000_tel_01b_context_fast_preferences.sql
+-- [111/240] Migration: 20261111030000_tel_01b_context_fast_preferences.sql
 -- --------------------------------------------------------------------
 -- TEL-01B / TEL-04A: Dedicated per-context Fast preference storage and atomic
 -- compare-and-set RPC.
@@ -40705,7 +40705,7 @@ GRANT EXECUTE ON FUNCTION public.update_context_fast_preferences(
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261111030000', 'tel_01b_context_fast_preferences') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [112/239] Migration: 20261112010000_manifest_answer_key_integrity.sql
+-- [112/240] Migration: 20261112010000_manifest_answer_key_integrity.sql
 -- --------------------------------------------------------------------
 -- Answer-key integrity for curriculum manifest ingestion (master plan v2.6
 -- §14.8, PR-0a follow-up; P0-light audit finding "server-side SQL default").
@@ -42176,7 +42176,7 @@ grant execute on function public.ingest_curriculum_manifest(jsonb) to service_ro
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261112010000', 'manifest_answer_key_integrity') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [113/239] Migration: 20261112020000_learning_quick_rescue_feature_control.sql
+-- [113/240] Migration: 20261112020000_learning_quick_rescue_feature_control.sql
 -- --------------------------------------------------------------------
 -- PR-B (master plan v2.6 §15.0): register the `learning.quick_rescue` gate.
 --
@@ -42198,7 +42198,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261112020000', 'learning_quick_rescue_feature_control') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [114/239] Migration: 20261112040000_ai_manual_generation_v2_feature_control.sql
+-- [114/240] Migration: 20261112040000_ai_manual_generation_v2_feature_control.sql
 -- --------------------------------------------------------------------
 -- PR-C (master plan v2.6 §15.0): register the `ai.manual_generation_v2` gate.
 --
@@ -42219,7 +42219,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261112040000', 'ai_manual_generation_v2_feature_control') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [115/239] Migration: 20261112050000_learning_auto_gap_suggestions_feature_control.sql
+-- [115/240] Migration: 20261112050000_learning_auto_gap_suggestions_feature_control.sql
 -- --------------------------------------------------------------------
 -- PR-D (master plan v2.6 §15.0): register the `learning.auto_gap_suggestions`
 -- gate.
@@ -42240,7 +42240,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261112050000', 'learning_auto_gap_suggestions_feature_control') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [116/239] Migration: 20261112060000_content_external_companion_feature_control.sql
+-- [116/240] Migration: 20261112060000_content_external_companion_feature_control.sql
 -- --------------------------------------------------------------------
 -- PR-E (master plan v2.6 §15.0): register the `content.external_companion`
 -- gate.
@@ -42261,7 +42261,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261112060000', 'content_external_companion_feature_control') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [117/239] Migration: 20261112070000_content_public_contribution_foundation.sql
+-- [117/240] Migration: 20261112070000_content_public_contribution_foundation.sql
 -- --------------------------------------------------------------------
 -- PR-H slice 1 (master plan v2.6 §5.2 AssetPublicationStatus, §8.6, §14,
 -- P5.1, Gate G5): governed public contribution of personal lessons.
@@ -42839,7 +42839,7 @@ grant execute on function public.list_published_contributions(integer) to anon, 
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261112070000', 'content_public_contribution_foundation') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [118/239] Migration: 20261113000000_schema_drift_backfill.sql
+-- [118/240] Migration: 20261113000000_schema_drift_backfill.sql
 -- --------------------------------------------------------------------
 -- Schema drift backfill (P0-hosted audit item B.7).
 --
@@ -42858,7 +42858,7 @@ alter table public.lessons   add column if not exists content jsonb;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261113000000', 'schema_drift_backfill') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [119/239] Migration: 20261113010000_lesson_contribution_reports.sql
+-- [119/240] Migration: 20261113010000_lesson_contribution_reports.sql
 -- --------------------------------------------------------------------
 -- PR-H slice 3 (master plan v2.6 §8.6: community content is "searchable
 -- separately with reporting and takedown").
@@ -42945,7 +42945,7 @@ grant execute on function public.report_lesson_contribution(uuid, text, text)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261113010000', 'lesson_contribution_reports') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [120/239] Migration: 20261113020000_content_refresh_proposals.sql
+-- [120/240] Migration: 20261113020000_content_refresh_proposals.sql
 -- --------------------------------------------------------------------
 -- PR-H slice 4 (master plan v2.6 §8.7, §15.0 `content.refresh_proposals`):
 -- source-change and correction proposals for published community lessons.
@@ -43187,7 +43187,7 @@ grant execute on function public.withdraw_refresh_proposal(uuid) to authenticate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261113020000', 'content_refresh_proposals') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [121/239] Migration: 20261115000000_learning_xp_achievements.sql
+-- [121/240] Migration: 20261115000000_learning_xp_achievements.sql
 -- --------------------------------------------------------------------
 -- XP and achievements (UI_ARCHITECTURE_LOCKED.md §9; Progress §4 and the
 -- session summary only).
@@ -43367,7 +43367,7 @@ GRANT EXECUTE ON FUNCTION public.claim_activity_xp(uuid, text, text) TO authenti
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261115000000', 'learning_xp_achievements') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [122/239] Migration: 20261115010000_study_reminders_web_push.sql
+-- [122/240] Migration: 20261115010000_study_reminders_web_push.sql
 -- --------------------------------------------------------------------
 -- Study reminders delivered by Web Push.
 --
@@ -43702,7 +43702,7 @@ GRANT EXECUTE ON FUNCTION public.record_push_delivery(uuid, integer) TO service_
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261115010000', 'study_reminders_web_push') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [123/239] Migration: 20261115020000_device_avatar_customizer_flag.sql
+-- [123/240] Migration: 20261115020000_device_avatar_customizer_flag.sql
 -- --------------------------------------------------------------------
 -- Device-local avatar customizer. No user avatar data is stored in Supabase.
 -- This additive operator flag controls whether avatar editing is offered
@@ -43718,7 +43718,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261115020000', 'device_avatar_customizer_flag') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [124/239] Migration: 20261115030000_question_scratchpad_flag.sql
+-- [124/240] Migration: 20261115030000_question_scratchpad_flag.sql
 -- --------------------------------------------------------------------
 -- Question scratchpad (whiteboard under questions). UI-only gate: the
 -- scratchpad is temporary, one per question, and is never saved or sent
@@ -43734,7 +43734,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261115030000', 'question_scratchpad_flag') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [125/239] Migration: 20261115040000_push_subscription_endpoint_allowlist.sql
+-- [125/240] Migration: 20261115040000_push_subscription_endpoint_allowlist.sql
 -- --------------------------------------------------------------------
 -- Study reminders: accept browser push subscriptions only for the real Web
 -- Push services, matching the dispatcher's send-time check (PR #285), so an
@@ -43798,7 +43798,7 @@ DELETE FROM public.push_subscriptions
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261115040000', 'push_subscription_endpoint_allowlist') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [126/239] Migration: 20261115050000_community_answer_revisions.sql
+-- [126/240] Migration: 20261115050000_community_answer_revisions.sql
 -- --------------------------------------------------------------------
 -- Community answer revisions (learning.answer_revisions, default OFF).
 --
@@ -43975,7 +43975,7 @@ GRANT EXECUTE ON FUNCTION public.list_community_answer_revisions(uuid[]) TO auth
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261115050000', 'community_answer_revisions') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [127/239] Migration: 20261116000000_reinforcement_suggestions_flag.sql
+-- [127/240] Migration: 20261116000000_reinforcement_suggestions_flag.sql
 -- --------------------------------------------------------------------
 -- Progress "needs reinforcement" list (UI spec section 5.5). UI-only gate:
 -- the list reads the learner's own concept states, concept names, the shared
@@ -43992,7 +43992,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261116000000', 'reinforcement_suggestions_flag') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [128/239] Migration: 20261117033523_study_reminders_release_readiness.sql
+-- [128/240] Migration: 20261117033523_study_reminders_release_readiness.sql
 -- --------------------------------------------------------------------
 -- Allow the admin UI to activate study reminders after production validation.
 -- The operator still controls the enabled state through the audited admin RPC.
@@ -44004,7 +44004,7 @@ WHERE feature_key = 'learning.study_reminders'
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261117033523', 'study_reminders_release_readiness') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [129/239] Migration: 20261117190000_educator_profiles_flag.sql
+-- [129/240] Migration: 20261117190000_educator_profiles_flag.sql
 -- --------------------------------------------------------------------
 -- Contributor (educator) profile pages and their entry points (Q&A answer
 -- author link, Profile screen). UI gate: public reads are already gated on
@@ -44021,7 +44021,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261117190000', 'educator_profiles_flag') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [130/239] Migration: 20261117230000_activate_verified_learning_features.sql
+-- [130/240] Migration: 20261117230000_activate_verified_learning_features.sql
 -- --------------------------------------------------------------------
 -- Owner-approved activation (2026-11-17) of four learner features that were
 -- built, tested and verified in the deployed web build:
@@ -44070,7 +44070,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261117230000', 'activate_verified_learning_features') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [131/239] Migration: 20261119000000_learning_check_disputes.sql
+-- [131/240] Migration: 20261119000000_learning_check_disputes.sql
 -- --------------------------------------------------------------------
 -- PR-D follow-up (master plan v2.6 §10.0 wrong-answer triage, §14.0A):
 -- a review queue for practice checks that learners say are wrong.
@@ -44293,7 +44293,7 @@ grant execute on function public.quarantined_check_items() to anon, authenticate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261119000000', 'learning_check_disputes') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [132/239] Migration: 20261119010000_content_wanted_board.sql
+-- [132/240] Migration: 20261119010000_content_wanted_board.sql
 -- --------------------------------------------------------------------
 -- PR-H slice 5 (master plan v2.6 §6.8 M-14, §9.6, §12.0): the Wanted Board.
 --
@@ -44672,7 +44672,7 @@ grant execute on function public.set_wanted_need_status(uuid, text, uuid, text) 
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261119010000', 'content_wanted_board') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [133/239] Migration: 20261119020000_parametric_practice_pilot.sql
+-- [133/240] Migration: 20261119020000_parametric_practice_pilot.sql
 -- --------------------------------------------------------------------
 -- Parametric practice pilot (master plan v2.6 §6.6, C09, A19, §15.0
 -- `content.parametric_practice`): zero-AI practice items made from
@@ -45007,7 +45007,7 @@ grant execute on function public.parametric_submit(uuid, text) to authenticated;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261119020000', 'parametric_practice_pilot') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [134/239] Migration: 20261119030000_activate_plan_v2_6_features.sql
+-- [134/240] Migration: 20261119030000_activate_plan_v2_6_features.sql
 -- --------------------------------------------------------------------
 -- Owner-approved activation (2026-11-19) of four master-plan v2.6 features
 -- that were built, tested and verified in a real browser against a local
@@ -45063,7 +45063,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261119030000', 'activate_plan_v2_6_features') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [135/239] Migration: 20261119040000_product_analytics_basic_release.sql
+-- [135/240] Migration: 20261119040000_product_analytics_basic_release.sql
 -- --------------------------------------------------------------------
 -- Owner-approved basic release of opt-in product analytics (2026-11-19).
 --
@@ -45118,7 +45118,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261119040000', 'product_analytics_basic_release') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [136/239] Migration: 20261119050000_public_content_one_person_team.sql
+-- [136/240] Migration: 20261119050000_public_content_one_person_team.sql
 -- --------------------------------------------------------------------
 -- One-person team (owner instruction 2026-11-19): the sole admin may review,
 -- publish and decide their OWN community items. Plain moderators keep the
@@ -45308,7 +45308,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261119050000', 'public_content_one_person_team') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [137/239] Migration: 20261120010000_managed_gemini_free_tier.sql
+-- [137/240] Migration: 20261120010000_managed_gemini_free_tier.sql
 -- --------------------------------------------------------------------
 -- ai.managed: free AI lesson generation on LearningApp's own free-tier
 -- Gemini key, used only while the free allowance lasts.
@@ -45522,7 +45522,7 @@ FROM before b JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261120010000', 'managed_gemini_free_tier') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [138/239] Migration: 20261120020000_grade_numeric_entry_items.sql
+-- [138/240] Migration: 20261120020000_grade_numeric_entry_items.sql
 -- --------------------------------------------------------------------
 -- Server grading for numeric_entry assessment items.
 --
@@ -45796,7 +45796,7 @@ grant execute on function public.grade_assessment_items(jsonb) to anon, authenti
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261120020000', 'grade_numeric_entry_items') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [139/239] Migration: 20261120030000_lesson_replacement_lookup.sql
+-- [139/240] Migration: 20261120030000_lesson_replacement_lookup.sql
 -- --------------------------------------------------------------------
 -- Replacement lookup for lessons whose curriculum version was retired.
 --
@@ -45849,7 +45849,7 @@ GRANT EXECUTE ON FUNCTION public.lesson_replacement(uuid) TO anon, authenticated
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261120030000', 'lesson_replacement_lookup') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [140/239] Migration: 20261121000000_carry_learner_progress_across_versions.sql
+-- [140/240] Migration: 20261121000000_carry_learner_progress_across_versions.sql
 -- --------------------------------------------------------------------
 -- Learner history survives publication of a new curriculum version
 -- (master plan v2.6 P5.2 acceptance).
@@ -46072,7 +46072,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261121000000', 'carry_learner_progress_across_versions') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [141/239] Migration: 20261121010000_prompt_quality_telemetry.sql
+-- [141/240] Migration: 20261121010000_prompt_quality_telemetry.sql
 -- --------------------------------------------------------------------
 -- Opt-in prompt-quality telemetry (master plan v2.6 §5.7.6, signal 1).
 --
@@ -46337,7 +46337,7 @@ GRANT EXECUTE ON FUNCTION analytics.purge_expired_prompt_quality_events() TO ser
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261121010000', 'prompt_quality_telemetry') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [142/239] Migration: 20261121020000_curriculum_lesson_tags.sql
+-- [142/240] Migration: 20261121020000_curriculum_lesson_tags.sql
 -- --------------------------------------------------------------------
 -- Lesson tags from curriculum manifests.
 --
@@ -46408,7 +46408,7 @@ GRANT EXECUTE ON FUNCTION public.set_curriculum_lesson_tags(uuid, jsonb) TO serv
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261121020000', 'curriculum_lesson_tags') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [143/239] Migration: 20261121030000_local_ai_experiment_switch.sql
+-- [143/240] Migration: 20261121030000_local_ai_experiment_switch.sql
 -- --------------------------------------------------------------------
 -- On-device AI experiment (master plan v2.6 P4.1).
 --
@@ -46429,7 +46429,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261121030000', 'local_ai_experiment_switch') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [144/239] Migration: 20261121040000_prompt_quality_privacy_controls.sql
+-- [144/240] Migration: 20261121040000_prompt_quality_privacy_controls.sql
 -- --------------------------------------------------------------------
 -- Privacy review fixes for opt-in prompt-quality telemetry
 -- (docs/privacy/PROMPT_QUALITY_PRIVACY_REVIEW.md).
@@ -46497,7 +46497,7 @@ GRANT EXECUTE ON FUNCTION public.export_my_prompt_quality_events() TO authentica
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261121040000', 'prompt_quality_privacy_controls') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [145/239] Migration: 20261121050000_activate_prompt_quality_and_local_ai.sql
+-- [145/240] Migration: 20261121050000_activate_prompt_quality_and_local_ai.sql
 -- --------------------------------------------------------------------
 -- Owner-approved activation (2026-11-21) of two master-plan v2.6 features:
 --   analytics.prompt_quality   opt-in prompt-quality telemetry (#347, #350).
@@ -46545,7 +46545,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261121050000', 'activate_prompt_quality_and_local_ai') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [146/239] Migration: 20261121060000_generated_lesson_feedback_chips.sql
+-- [146/240] Migration: 20261121060000_generated_lesson_feedback_chips.sql
 -- --------------------------------------------------------------------
 -- Learner feedback chips on AI-generated lessons (master plan v2.6
 -- §5.7.6, signal 2): "Too hard", "Too easy", "Confusing", "Wrong",
@@ -46678,7 +46678,7 @@ GRANT EXECUTE ON FUNCTION public.get_generated_lesson_feedback_overview(integer)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261121060000', 'generated_lesson_feedback_chips') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [147/239] Migration: 20261122000000_activate_feedback_chips.sql
+-- [147/240] Migration: 20261122000000_activate_feedback_chips.sql
 -- --------------------------------------------------------------------
 -- Owner-approved activation (2026-11-22) of content.feedback_chips:
 -- Too hard / Too easy / Confusing / Wrong / Not what I needed on
@@ -46716,7 +46716,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261122000000', 'activate_feedback_chips') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [148/239] Migration: 20261122010000_curriculum_freshness.sql
+-- [148/240] Migration: 20261122010000_curriculum_freshness.sql
 -- --------------------------------------------------------------------
 -- Curriculum freshness (master plan v2.6 §7.1–7.2, §7.5).
 --
@@ -46932,7 +46932,7 @@ ON CONFLICT (target_version_id) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261122010000', 'curriculum_freshness') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [149/239] Migration: 20261122020000_contribution_duplicate_candidates.sql
+-- [149/240] Migration: 20261122020000_contribution_duplicate_candidates.sql
 -- --------------------------------------------------------------------
 -- Duplicate and near-duplicate detection without model calls (master plan
 -- v2.6 §6.4), for moderators reviewing community contributions.
@@ -47025,7 +47025,7 @@ GRANT EXECUTE ON FUNCTION public.contribution_duplicate_candidates(uuid) TO auth
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261122020000', 'contribution_duplicate_candidates') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [150/239] Migration: 20261122030000_wanted_priority_score.sql
+-- [150/240] Migration: 20261122030000_wanted_priority_score.sql
 -- --------------------------------------------------------------------
 -- Reuse-value priority score (master plan v2.6 §6.5, D21) for the Wanted
 -- Board and the maintainer seeding list.
@@ -47157,7 +47157,7 @@ GRANT EXECUTE ON FUNCTION public.wanted_priority_list() TO authenticated;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261122030000', 'wanted_priority_score') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [151/239] Migration: 20261122040000_coverage_matrix.sql
+-- [151/240] Migration: 20261122040000_coverage_matrix.sql
 -- --------------------------------------------------------------------
 -- Coverage Matrix source data (master plan v2.6 §4.2).
 --
@@ -47232,7 +47232,7 @@ GRANT EXECUTE ON FUNCTION public.get_coverage_matrix(text) TO anon, authenticate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261122040000', 'coverage_matrix') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [152/239] Migration: 20261122050000_prompt_pack_signals.sql
+-- [152/240] Migration: 20261122050000_prompt_pack_signals.sql
 -- --------------------------------------------------------------------
 -- Prompt-pack feedback signals 3-5 (master plan v2.6 §5.7.6).
 --
@@ -47538,7 +47538,7 @@ GRANT EXECUTE ON FUNCTION public.get_prompt_pack_signals(integer) TO authenticat
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261122050000', 'prompt_pack_signals') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [153/239] Migration: 20261122060000_champion_challenger.sql
+-- [153/240] Migration: 20261122060000_champion_challenger.sql
 -- --------------------------------------------------------------------
 -- Champion/challenger for curriculum content (master plan v2.6 §7.3).
 --
@@ -47821,7 +47821,7 @@ grant execute on function public.publish_target_version(uuid, boolean) to authen
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261122060000', 'champion_challenger') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [154/239] Migration: 20261123000000_coverage_fill_list.sql
+-- [154/240] Migration: 20261123000000_coverage_fill_list.sql
 -- --------------------------------------------------------------------
 -- Coverage fill list (master plan v2.6 §4.2 "the matrix feeds ... the
 -- generation priority queue" and §6.5 "the maintainer seeding list").
@@ -47935,7 +47935,7 @@ GRANT EXECUTE ON FUNCTION public.get_coverage_fill_list(integer) TO authenticate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261123000000', 'coverage_fill_list') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [155/239] Migration: 20261123010000_catalog_duplicate_candidates.sql
+-- [155/240] Migration: 20261123010000_catalog_duplicate_candidates.sql
 -- --------------------------------------------------------------------
 -- Near-duplicate detection across the published catalog (master plan v2.6
 -- §6.4), beyond community contributions.
@@ -48053,7 +48053,7 @@ GRANT EXECUTE ON FUNCTION public.dismiss_catalog_duplicate(uuid, uuid) TO authen
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261123010000', 'catalog_duplicate_candidates') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [156/239] Migration: 20261123020000_rescue_candidate_search.sql
+-- [156/240] Migration: 20261123020000_rescue_candidate_search.sql
 -- --------------------------------------------------------------------
 -- Rescue candidate search fed by coverage (master plan v2.6 §4.2 "the
 -- matrix feeds ... rescue candidate search"; §10.0 no-AI fallback order:
@@ -48130,7 +48130,7 @@ GRANT EXECUTE ON FUNCTION public.find_rescue_candidates(uuid, integer) TO anon, 
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261123020000', 'rescue_candidate_search') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [157/239] Migration: 20261123030000_coverage_priority.sql
+-- [157/240] Migration: 20261123030000_coverage_priority.sql
 -- --------------------------------------------------------------------
 -- Reuse-value priority per objective in the Coverage Matrix (master plan
 -- v2.6 §6.5: the score orders "the prompt cart, the maintainer seeding
@@ -48240,7 +48240,7 @@ GRANT EXECUTE ON FUNCTION public.get_coverage_matrix(text) TO anon, authenticate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261123030000', 'coverage_priority') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [158/239] Migration: 20261123040000_version_decision_evidence.sql
+-- [158/240] Migration: 20261123040000_version_decision_evidence.sql
 -- --------------------------------------------------------------------
 -- Evidence for champion/challenger decisions (master plan v2.6 §7.3:
 -- "beats the champion on a defined rubric by a margin (clarity, accuracy,
@@ -48355,7 +48355,7 @@ GRANT EXECUTE ON FUNCTION public.get_version_comparison(uuid, uuid) TO authentic
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261123040000', 'version_decision_evidence') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [159/239] Migration: 20261124010000_readiness_coverage_gate.sql
+-- [159/240] Migration: 20261124010000_readiness_coverage_gate.sql
 -- --------------------------------------------------------------------
 -- Readiness coverage gate (ingestion plan v1.2 §8.6, owner decision D-14,
 -- accepted 2026-11-24).
@@ -48511,7 +48511,7 @@ COMMENT ON FUNCTION public.get_target_readiness_coverage(uuid) IS
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124010000', 'readiness_coverage_gate') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [160/239] Migration: 20261124020000_held_out_item_reviews.sql
+-- [160/240] Migration: 20261124020000_held_out_item_reviews.sql
 -- --------------------------------------------------------------------
 -- General held-out check items (ingestion plan v1.2 §8.6 / D-14; owner chose
 -- option B of docs/content_intelligence/HELD_OUT_CHECKS_DESIGN.md on
@@ -48872,7 +48872,7 @@ COMMENT ON FUNCTION public.get_target_readiness_coverage(uuid) IS
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124020000', 'held_out_item_reviews') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [161/239] Migration: 20261124030000_held_out_ai_review.sql
+-- [161/240] Migration: 20261124030000_held_out_ai_review.sql
 -- --------------------------------------------------------------------
 -- Operating model D-16 (owner, 2026-11-24): one person runs LearningApp, AI
 -- does most building and reviewing, and nothing costs money. Every paid or
@@ -49212,7 +49212,7 @@ COMMENT ON FUNCTION public.get_target_readiness_coverage(uuid) IS
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124030000', 'held_out_ai_review') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [162/239] Migration: 20261124040000_performance_task_lesson_blocks.sql
+-- [162/240] Migration: 20261124040000_performance_task_lesson_blocks.sql
 -- --------------------------------------------------------------------
 -- Performance task lesson block (ingestion plan v1.2 §8.8): an authentic task
 -- that produces real output (a workbook, code, a configuration or a written
@@ -49274,7 +49274,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124040000', 'performance_task_lesson_blocks') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [163/239] Migration: 20261124050000_activate_readiness_coverage_gate.sql
+-- [163/240] Migration: 20261124050000_activate_readiness_coverage_gate.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-11-24, owner-delegated decision; see ingestion plan v1.2
 -- D-14 progress note) of learning.readiness_coverage_gate.
@@ -49320,7 +49320,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124050000', 'activate_readiness_coverage_gate') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [164/239] Migration: 20261124060000_guest_readiness_coverage.sql
+-- [164/240] Migration: 20261124060000_guest_readiness_coverage.sql
 -- --------------------------------------------------------------------
 -- Readiness coverage for signed-out guests (ingestion plan v1.2 D-14).
 --
@@ -49513,7 +49513,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124060000', 'guest_readiness_coverage') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [165/239] Migration: 20261124070000_objective_readiness_view.sql
+-- [165/240] Migration: 20261124070000_objective_readiness_view.sql
 -- --------------------------------------------------------------------
 -- Readiness by objective (ingestion plan v1.2 §8.7): a per-domain view of a
 -- target's objectives, each marked strong, building, not started or not yet
@@ -49759,7 +49759,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124070000', 'objective_readiness_view') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [166/239] Migration: 20261124080000_activate_objective_readiness_view.sql
+-- [166/240] Migration: 20261124080000_activate_objective_readiness_view.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-11-24, owner-delegated decision) of
 -- learning.objective_readiness_view (readiness by objective, plan v1.2 §8.7;
@@ -49799,7 +49799,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124080000', 'activate_objective_readiness_view') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [167/239] Migration: 20261124090000_readiness_projection.sql
+-- [167/240] Migration: 20261124090000_readiness_projection.sql
 -- --------------------------------------------------------------------
 -- Study-time estimates for the projected readiness date (ingestion plan v1.2
 -- §8.5 item 4 and §8.7). Switch learning.readiness_projection (default OFF).
@@ -49935,7 +49935,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124090000', 'readiness_projection') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [168/239] Migration: 20261124100000_activate_readiness_projection.sql
+-- [168/240] Migration: 20261124100000_activate_readiness_projection.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-11-24, owner-delegated decision) of
 -- learning.readiness_projection (projected finish on the daily plan, plan
@@ -49975,7 +49975,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124100000', 'activate_readiness_projection') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [169/239] Migration: 20261124110000_item_statistics_hardening.sql
+-- [169/240] Migration: 20261124110000_item_statistics_hardening.sql
 -- --------------------------------------------------------------------
 -- Question statistics, made safe and aligned with ingestion plan v1.2 §16.4.
 --
@@ -50285,7 +50285,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124110000', 'item_statistics_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [170/239] Migration: 20261124120000_consented_response_feed.sql
+-- [170/240] Migration: 20261124120000_consented_response_feed.sql
 -- --------------------------------------------------------------------
 -- Consented response feed for question statistics, and readiness that
 -- ignores unreliable checks (ingestion plan v1.2 §16.4, slice 12 part 2).
@@ -51023,7 +51023,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124120000', 'consented_response_feed') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [171/239] Migration: 20261124130000_coverage_independent_checks.sql
+-- [171/240] Migration: 20261124130000_coverage_independent_checks.sql
 -- --------------------------------------------------------------------
 -- Coverage Matrix: Check means independent checks (ingestion plan v1.2
 -- §8.2, slice 8).
@@ -51183,7 +51183,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261124130000', 'coverage_independent_checks') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [172/239] Migration: 20261125010000_learner_signal_report.sql
+-- [172/240] Migration: 20261125010000_learner_signal_report.sql
 -- --------------------------------------------------------------------
 -- Learner-signal report (ingestion plan v1.2 slice 13 and §16.4): the two
 -- objective-level signals that item statistics do not cover.
@@ -51464,7 +51464,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261125010000', 'learner_signal_report') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [173/239] Migration: 20261125020000_remove_duplicate_term_flashcards.sql
+-- [173/240] Migration: 20261125020000_remove_duplicate_term_flashcards.sql
 -- --------------------------------------------------------------------
 -- Remove the glossary-term flashcards that importer revision 7 added to the
 -- open-textbook College Algebra and Prealgebra R7 versions (#413,
@@ -51510,7 +51510,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261125020000', 'remove_duplicate_term_flashcards') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [174/239] Migration: 20261125030000_learner_external_resources.sql
+-- [174/240] Migration: 20261125030000_learner_external_resources.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources, EX-1 (companion plan v1.0 §3.2-§3.4,
 -- §7.2): a learner's own outside resources for a goal.
@@ -51790,7 +51790,7 @@ grant execute on function public.delete_learner_external_resource(uuid) to authe
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261125030000', 'learner_external_resources') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [175/239] Migration: 20261125040000_activate_learner_resources.sql
+-- [175/240] Migration: 20261125040000_activate_learner_resources.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-11-25, owner said "Deploy and switch on") of
 -- content.learner_resources (companion plan v1.0 EX-1; migration
@@ -51833,7 +51833,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261125040000', 'activate_learner_resources') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [176/239] Migration: 20261125050000_learner_resource_sections.sql
+-- [176/240] Migration: 20261125050000_learner_resource_sections.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources, EX-3 (companion plan v1.0 §3.4 rungs 2-3,
 -- §7.2): the outline of a learner's outside resource and the objectives the
@@ -51970,7 +51970,7 @@ grant execute on function public.set_learner_resource_sections(uuid, jsonb) to a
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261125050000', 'learner_resource_sections') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [177/239] Migration: 20261125060000_learner_resource_section_progress.sql
+-- [177/240] Migration: 20261125060000_learner_resource_section_progress.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources, EX-4 (companion plan v1.0 §3.1, §7.2):
 -- self-reported progress through the parts of a learner's outside resource,
@@ -52143,7 +52143,7 @@ grant execute on function public.set_learner_resource_section_studied(uuid, inte
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261125060000', 'learner_resource_section_progress') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [178/239] Migration: 20261125070000_companion_capture_feature_control.sql
+-- [178/240] Migration: 20261125070000_companion_capture_feature_control.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources, EX-6 (companion plan v1.0 §5.1 layer L2,
 -- §7.4): register the `content.companion_capture` gate.
@@ -52176,7 +52176,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261125070000', 'companion_capture_feature_control') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [179/239] Migration: 20261125080000_activate_companion_capture.sql
+-- [179/240] Migration: 20261125080000_activate_companion_capture.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-11-25, owner said "Deploy and switch on") of
 -- content.companion_capture (companion plan v1.0 EX-6; migration
@@ -52227,7 +52227,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261125080000', 'activate_companion_capture') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [180/239] Migration: 20261125090000_companion_embeds.sql
+-- [180/240] Migration: 20261125090000_companion_embeds.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources, EX-7 (companion plan v1.0 §5.1 layer L3,
 -- §7.3, §7.4): the in-app player for embeddable video.
@@ -52370,7 +52370,7 @@ grant execute on function public.set_learner_resource_sections(uuid, jsonb) to a
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261125090000', 'companion_embeds') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [181/239] Migration: 20261125100000_companion_extension_feature_control.sql
+-- [181/240] Migration: 20261125100000_companion_extension_feature_control.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources, EX-9 (companion plan v1.0 §5.4, §7.4):
 -- register the `content.companion_extension` gate.
@@ -52403,7 +52403,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261125100000', 'companion_extension_feature_control') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [182/239] Migration: 20261126010000_companion_outcome_report.sql
+-- [182/240] Migration: 20261126010000_companion_outcome_report.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources, EX-10 (companion plan v1.0 §10): a
 -- descriptive outcome report for one goal.
@@ -52643,7 +52643,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261126010000', 'companion_outcome_report') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [183/239] Migration: 20261126020000_resource_recommendations_feature_control.sql
+-- [183/240] Migration: 20261126020000_resource_recommendations_feature_control.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources, EX-5 (companion plan v1.0 §3.5, §7.4):
 -- register the `content.resource_recommendations` gate.
@@ -52674,7 +52674,7 @@ ON CONFLICT (feature_key) DO NOTHING;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261126020000', 'resource_recommendations_feature_control') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [184/239] Migration: 20261126030000_activate_resource_recommendations.sql
+-- [184/240] Migration: 20261126030000_activate_resource_recommendations.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-11-26, owner said "switch it on") of
 -- content.resource_recommendations (companion plan v1.0 EX-5; migration
@@ -52727,7 +52727,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261126030000', 'activate_resource_recommendations') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [185/239] Migration: 20261126040000_activate_companion_extension.sql
+-- [185/240] Migration: 20261126040000_activate_companion_extension.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-11-26, owner: "finish everything that can be done on
 -- your own"; Chrome Web Store fee approved) of content.companion_extension
@@ -52781,7 +52781,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261126040000', 'activate_companion_extension') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [186/239] Migration: 20261126050000_product_analytics_notice_outside_study.sql
+-- [186/240] Migration: 20261126050000_product_analytics_notice_outside_study.sql
 -- --------------------------------------------------------------------
 -- Approve the product-analytics notice with the outside-study sentence
 -- (owner decision 2026-11-26: the owner asked the AI building the app to
@@ -52810,7 +52810,7 @@ UPDATE analytics.product_release_gate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261126050000', 'product_analytics_notice_outside_study') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [187/239] Migration: 20261126060000_activate_companion_embeds.sql
+-- [187/240] Migration: 20261126060000_activate_companion_embeds.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-11-26, owner: "You can handle the YouTube too") of
 -- content.companion_embeds (companion plan v1.0 EX-7; migration
@@ -52870,7 +52870,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261126060000', 'activate_companion_embeds') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [188/239] Migration: 20261130010000_companion_outcome_gap_and_break.sql
+-- [188/240] Migration: 20261130010000_companion_outcome_gap_and_break.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources, plan v1.0 §10: the two measures the
 -- outcome report listed as "not measured" (gap offers opened, return after
@@ -53255,7 +53255,7 @@ COMMIT;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261130010000', 'companion_outcome_gap_and_break') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [189/239] Migration: 20261130020000_companion_study_reminder.sql
+-- [189/240] Migration: 20261130020000_companion_study_reminder.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources, EX-4 follow-up (companion plan v1.0 §5.2
 -- "During"): a one-off reminder when the planned time for a part is up, which
@@ -53427,7 +53427,7 @@ GRANT EXECUTE ON FUNCTION public.claim_due_study_reminders(integer) TO service_r
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261130020000', 'companion_study_reminder') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [190/239] Migration: 20261130030000_external_resource_nominations.sql
+-- [190/240] Migration: 20261130030000_external_resource_nominations.sql
 -- --------------------------------------------------------------------
 -- Companion to external resources (companion plan v1.0 §3.3, "Nominated
 -- resource"): a learner may suggest one of their own outside resources for
@@ -53653,7 +53653,7 @@ grant execute on function public.review_resource_nomination(uuid, boolean, text)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261130030000', 'external_resource_nominations') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [191/239] Migration: 20261130040000_activate_resource_nominations_and_gap_suggestions.sql
+-- [191/240] Migration: 20261130040000_activate_resource_nominations_and_gap_suggestions.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-11-30, owner: "You can turn on anything that seems ready
 -- so we can test") of two switches that were built, tested and seeded OFF:
@@ -53727,7 +53727,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261130040000', 'activate_resource_nominations_and_gap_suggestions') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [192/239] Migration: 20261130050000_concept_state_bands_server_side.sql
+-- [192/240] Migration: 20261130050000_concept_state_bands_server_side.sql
 -- --------------------------------------------------------------------
 -- ============================================================================
 -- Concept-state bands are computed by the server (ingestion plan v1.2 IN-8).
@@ -53797,7 +53797,7 @@ WHERE evidence_count > 0;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261130050000', 'concept_state_bands_server_side') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [193/239] Migration: 20261201010000_ana_011_server_progress_reset.sql
+-- [193/240] Migration: 20261201010000_ana_011_server_progress_reset.sql
 -- --------------------------------------------------------------------
 -- ANA-011: server-side progress reset and revert (analytics plan §12).
 --
@@ -54486,7 +54486,7 @@ GRANT EXECUTE ON FUNCTION public.list_my_progress_resets(integer) TO authenticat
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261201010000', 'ana_011_server_progress_reset') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [194/239] Migration: 20261201020000_ana_006_rls_initplan.sql
+-- [194/240] Migration: 20261201020000_ana_006_rls_initplan.sql
 -- --------------------------------------------------------------------
 -- ANA-006: RLS policies evaluate auth.<fn>() once per statement, not per row.
 --
@@ -55141,7 +55141,7 @@ RESET search_path;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261201020000', 'ana_006_rls_initplan') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [195/239] Migration: 20261201030000_ana_006_reminder_timezone_cache.sql
+-- [195/240] Migration: 20261201030000_ana_006_reminder_timezone_cache.sql
 -- --------------------------------------------------------------------
 -- ANA-006: save_study_reminder no longer scans pg_timezone_names on every call.
 --
@@ -55237,7 +55237,7 @@ GRANT EXECUTE ON FUNCTION public.save_study_reminder(uuid, time without time zon
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261201030000', 'ana_006_reminder_timezone_cache') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [196/239] Migration: 20261201040000_ana_107_product_daily_rollup.sql
+-- [196/240] Migration: 20261201040000_ana_107_product_daily_rollup.sql
 -- --------------------------------------------------------------------
 -- ANA-107: UTC daily read model for consented product analytics.
 --
@@ -55504,7 +55504,7 @@ GRANT EXECUTE ON FUNCTION public.get_product_analytics_daily(integer)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261201040000', 'ana_107_product_daily_rollup') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [197/239] Migration: 20261202010000_ana_010_security_advisor_hardening.sql
+-- [197/240] Migration: 20261202010000_ana_010_security_advisor_hardening.sql
 -- --------------------------------------------------------------------
 -- ANA-010: database security prerequisites from the Supabase security advisor.
 -- Audit and decisions: docs/analytics/ANA_010_SECURITY_AND_SCHEDULER.md.
@@ -55643,7 +55643,7 @@ DROP EXTENSION IF EXISTS pg_graphql;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261202010000', 'ana_010_security_advisor_hardening') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [198/239] Migration: 20261202020000_ana_010_catalog_scope_visibility.sql
+-- [198/240] Migration: 20261202020000_ana_010_catalog_scope_visibility.sql
 -- --------------------------------------------------------------------
 -- ANA-010 follow-up: catalogue and scope functions must honour draft/private
 -- visibility. Found while auditing the SECURITY DEFINER functions `anon` may
@@ -56360,7 +56360,7 @@ $function$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261202020000', 'ana_010_catalog_scope_visibility') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [199/239] Migration: 20261202030000_ana_010_signed_in_definer_audit.sql
+-- [199/240] Migration: 20261202030000_ana_010_signed_in_definer_audit.sql
 -- --------------------------------------------------------------------
 -- ANA-010: findings from reading all 149 SECURITY DEFINER functions that
 -- signed-in users (guests included) may call
@@ -56986,7 +56986,7 @@ $function$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261202030000', 'ana_010_signed_in_definer_audit') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [200/239] Migration: 20261202040000_ana_007_account_erasure.sql
+-- [200/240] Migration: 20261202040000_ana_007_account_erasure.sql
 -- --------------------------------------------------------------------
 -- ANA-007: deleting an account erases the person's data
 -- (docs/analytics/ANA_007_ELIGIBILITY_AND_ERASURE.md).
@@ -57418,7 +57418,7 @@ CREATE TRIGGER trg_account_erasure_finish
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261202040000', 'ana_007_account_erasure') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [201/239] Migration: 20261203010000_mkt_105_public_mcp_pilot.sql
+-- [201/240] Migration: 20261203010000_mkt_105_public_mcp_pilot.sql
 -- --------------------------------------------------------------------
 -- MKT-105: public read-only MCP pilot (marketing plan §6.5 A, §14).
 --
@@ -57919,7 +57919,7 @@ COMMENT ON FUNCTION public.mcp_public_call(text, text, jsonb) IS
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261203010000', 'mkt_105_public_mcp_pilot') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [202/239] Migration: 20261203020000_ana_007_self_service_account_deletion.sql
+-- [202/240] Migration: 20261203020000_ana_007_self_service_account_deletion.sql
 -- --------------------------------------------------------------------
 -- ANA-007: a person can delete their own account
 -- (docs/analytics/ANA_007_ELIGIBILITY_AND_ERASURE.md).
@@ -58037,7 +58037,7 @@ COMMENT ON FUNCTION public.delete_my_account(text) IS
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261203020000', 'ana_007_self_service_account_deletion') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [203/239] Migration: 20261203030000_mkt_103_support_ledger.sql
+-- [203/240] Migration: 20261203030000_mkt_103_support_ledger.sql
 -- --------------------------------------------------------------------
 -- MKT-103 voluntary support and MKT-204 business summary, built dark.
 --
@@ -58328,7 +58328,7 @@ GRANT EXECUTE ON FUNCTION public.admin_support_ledger(integer, bigint) TO authen
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261203030000', 'mkt_103_support_ledger') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [204/239] Migration: 20261203040000_mkt_302_paid_acquisition_guard.sql
+-- [204/240] Migration: 20261203040000_mkt_302_paid_acquisition_guard.sql
 -- --------------------------------------------------------------------
 -- MKT-302 paid acquisition: a server-side spend ceiling, built dark.
 --
@@ -58433,7 +58433,7 @@ GRANT EXECUTE ON FUNCTION public.paid_acquisition_admit(text, bigint, text, text
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261203040000', 'mkt_302_paid_acquisition_guard') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [205/239] Migration: 20261203045000_activate_self_service_account_deletion.sql
+-- [205/240] Migration: 20261203045000_activate_self_service_account_deletion.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-12-02, owner: "Yes, make it live") of
 -- account.self_service_deletion: a signed-in person or guest may permanently
@@ -58475,7 +58475,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261203045000', 'activate_self_service_account_deletion') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [206/239] Migration: 20261203050000_mkt_205_signed_in_mcp_pilot.sql
+-- [206/240] Migration: 20261203050000_mkt_205_signed_in_mcp_pilot.sql
 -- --------------------------------------------------------------------
 -- MKT-205: signed-in read-only MCP pilot (marketing plan §6.5 B).
 --
@@ -58950,7 +58950,7 @@ COMMENT ON FUNCTION public.mcp_personal_call(text, jsonb) IS
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261203050000', 'mkt_205_signed_in_mcp_pilot') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [207/239] Migration: 20261203060000_mkt_204_operating_cost_entry.sql
+-- [207/240] Migration: 20261203060000_mkt_204_operating_cost_entry.sql
 -- --------------------------------------------------------------------
 -- MKT-204 business summary: admins record and correct operating costs from
 -- the admin screen (/admin/support), instead of typing SQL.
@@ -59117,7 +59117,7 @@ GRANT EXECUTE ON FUNCTION public.admin_remove_operating_cost(bigint, text)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261203060000', 'mkt_204_operating_cost_entry') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [208/239] Migration: 20261203080000_ana_106_high_value_events.sql
+-- [208/240] Migration: 20261203080000_ana_106_high_value_events.sql
 -- --------------------------------------------------------------------
 -- ANA-106: record searches, official links and failures, with fixed values.
 --
@@ -59404,7 +59404,7 @@ UPDATE analytics.product_release_gate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261203080000', 'ana_106_high_value_events') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [209/239] Migration: 20261204010000_software_learning_excel_workbook_check.sql
+-- [209/240] Migration: 20261204010000_software_learning_excel_workbook_check.sql
 -- --------------------------------------------------------------------
 -- Software learning plan, Phases 1 and 2: check an uploaded Excel workbook and
 -- record the result as evidence (docs/product/EXCEL_WORKBOOK_CHECK.md).
@@ -60128,7 +60128,7 @@ COMMENT ON TABLE public.software_learning_attempts IS
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261204010000', 'software_learning_excel_workbook_check') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [210/239] Migration: 20261204020000_activate_excel_workbook_check.sql
+-- [210/240] Migration: 20261204020000_activate_excel_workbook_check.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-12-02, owner: "Yes, switch on") of
 -- learning.excel_workbook_check: a signed-in learner may upload the Budget
@@ -60173,7 +60173,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261204020000', 'activate_excel_workbook_check') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [211/239] Migration: 20261205010000_ana_108_admin_analytics_surfaces.sql
+-- [211/240] Migration: 20261205010000_ana_108_admin_analytics_surfaces.sql
 -- --------------------------------------------------------------------
 -- ANA-108: the three admin analytics reports beside the Overview.
 --
@@ -60697,7 +60697,7 @@ GRANT EXECUTE ON FUNCTION public.get_product_analytics_operations(integer)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261205010000', 'ana_108_admin_analytics_surfaces') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [212/239] Migration: 20261207010000_course_target_type.sql
+-- [212/240] Migration: 20261207010000_course_target_type.sql
 -- --------------------------------------------------------------------
 -- A plain-course target type, and no default type on manifest ingestion.
 --
@@ -62182,7 +62182,7 @@ grant execute on function public.ingest_curriculum_manifest(jsonb) to service_ro
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261207010000', 'course_target_type') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [213/239] Migration: 20261208010000_ana_204_gap_report.sql
+-- [213/240] Migration: 20261208010000_ana_204_gap_report.sql
 -- --------------------------------------------------------------------
 -- ANA-204: what learners look for and do not find.
 --
@@ -62422,7 +62422,7 @@ GRANT EXECUTE ON FUNCTION public.get_product_analytics_gaps(integer)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261208010000', 'ana_204_gap_report') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [214/239] Migration: 20261208020000_worked_problem_examples.sql
+-- [214/240] Migration: 20261208020000_worked_problem_examples.sql
 -- --------------------------------------------------------------------
 -- One rule for "this block is a worked example".
 --
@@ -62692,7 +62692,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261208020000', 'worked_problem_examples') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [215/239] Migration: 20261209010000_analytics_retention_schedule.sql
+-- [215/240] Migration: 20261209010000_analytics_retention_schedule.sql
 -- --------------------------------------------------------------------
 -- Delete analytics events after 90 days, every day, from inside the database.
 --
@@ -62859,7 +62859,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261209010000', 'analytics_retention_schedule') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [216/239] Migration: 20261209020000_mkt_205_outside_client_confinement.sql
+-- [216/240] Migration: 20261209020000_mkt_205_outside_client_confinement.sql
 -- --------------------------------------------------------------------
 -- MKT-205 go-live item 1: confine an outside client's access token to the
 -- signed-in MCP pilot's front door.
@@ -63201,7 +63201,7 @@ COMMENT ON FUNCTION public.mcp_personal_call(text, jsonb) IS
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261209020000', 'mkt_205_outside_client_confinement') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [217/239] Migration: 20261210010000_ana_201_official_link_journey.sql
+-- [217/240] Migration: 20261210010000_ana_201_official_link_journey.sql
 -- --------------------------------------------------------------------
 -- ANA-201: official links shown, opened, and what people did here afterwards.
 --
@@ -63679,7 +63679,7 @@ UPDATE analytics.product_release_gate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261210010000', 'ana_201_official_link_journey') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [218/239] Migration: 20261210020000_mkt_104_first_steps.sql
+-- [218/240] Migration: 20261210020000_mkt_104_first_steps.sql
 -- --------------------------------------------------------------------
 -- MKT-104: what people do in the week after choosing their first goal.
 --
@@ -63812,7 +63812,7 @@ GRANT EXECUTE ON FUNCTION public.get_product_analytics_first_steps(integer)
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261210020000', 'mkt_104_first_steps') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [219/239] Migration: 20261211010000_ana_202_learning_change.sql
+-- [219/240] Migration: 20261211010000_ana_202_learning_change.sql
 -- --------------------------------------------------------------------
 -- ANA-202: do scores go up after studying, and do they stay up?
 --
@@ -64273,7 +64273,7 @@ UPDATE analytics.product_release_gate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261211010000', 'ana_202_learning_change') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [220/239] Migration: 20261211020000_course_subjects.sql
+-- [220/240] Migration: 20261211020000_course_subjects.sql
 -- --------------------------------------------------------------------
 -- Give the six published courses a subject.
 --
@@ -64326,7 +64326,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261211020000', 'course_subjects') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [221/239] Migration: 20261211030000_powerpoint_course_subject.sql
+-- [221/240] Migration: 20261211030000_powerpoint_course_subject.sql
 -- --------------------------------------------------------------------
 -- Give the Microsoft PowerPoint Fundamentals course its subject.
 --
@@ -64364,7 +64364,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261211030000', 'powerpoint_course_subject') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [222/239] Migration: 20261212010000_readiness_little_evidence.sql
+-- [222/240] Migration: 20261212010000_readiness_little_evidence.sql
 -- --------------------------------------------------------------------
 -- Little evidence is not weak knowledge.
 --
@@ -64578,7 +64578,7 @@ $function$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261212010000', 'readiness_little_evidence') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [223/239] Migration: 20261212020000_google_sheets_course_subject.sql
+-- [223/240] Migration: 20261212020000_google_sheets_course_subject.sql
 -- --------------------------------------------------------------------
 -- Give the Google Sheets Fundamentals course its subject.
 --
@@ -64616,7 +64616,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261212020000', 'google_sheets_course_subject') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [224/239] Migration: 20261212030000_ana_403_daily_checks.sql
+-- [224/240] Migration: 20261212030000_ana_403_daily_checks.sql
 -- --------------------------------------------------------------------
 -- ANA-403: check the analytics every day, and say so when something is wrong.
 --
@@ -64965,7 +64965,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261212030000', 'ana_403_daily_checks') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [225/239] Migration: 20261212040000_ana_401_speed.sql
+-- [225/240] Migration: 20261212040000_ana_401_speed.sql
 -- --------------------------------------------------------------------
 -- ANA-401: the reports still answer with a million events.
 --
@@ -65208,7 +65208,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261212040000', 'ana_401_speed') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [226/239] Migration: 20261213010000_ana_203_simulations.sql
+-- [226/240] Migration: 20261213010000_ana_203_simulations.sql
 -- --------------------------------------------------------------------
 -- ANA-203: simulations started, and how they ended.
 --
@@ -65602,7 +65602,7 @@ UPDATE analytics.product_release_gate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213010000', 'ana_203_simulations') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [227/239] Migration: 20261213020000_ana_205_lesson_comparisons.sql
+-- [227/240] Migration: 20261213020000_ana_205_lesson_comparisons.sql
 -- --------------------------------------------------------------------
 -- ANA-205: does another version of a lesson teach better?
 --
@@ -66115,7 +66115,7 @@ GRANT EXECUTE ON FUNCTION public.stop_lesson_comparison(uuid) TO authenticated;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213020000', 'ana_205_lesson_comparisons') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [228/239] Migration: 20261213030000_first_lesson_comparison.sql
+-- [228/240] Migration: 20261213030000_first_lesson_comparison.sql
 -- --------------------------------------------------------------------
 -- ANA-205: the first comparison, written but not started.
 --
@@ -66176,7 +66176,7 @@ $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213030000', 'first_lesson_comparison') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [229/239] Migration: 20261213040000_activate_lesson_comparisons.sql
+-- [229/240] Migration: 20261213040000_activate_lesson_comparisons.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-12-05 UTC, owner: "Yes, turn it on") of
 -- learning.lesson_comparisons: someone who opted in to analytics may get one of
@@ -66219,7 +66219,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213040000', 'activate_lesson_comparisons') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [230/239] Migration: 20261213050000_analytics_notice_kinds.sql
+-- [230/240] Migration: 20261213050000_analytics_notice_kinds.sql
 -- --------------------------------------------------------------------
 -- The optional analytics notice names kinds of information, not single events.
 --
@@ -66247,7 +66247,7 @@ UPDATE analytics.product_release_gate
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213050000', 'analytics_notice_kinds') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [231/239] Migration: 20261213060000_analytics_eligibility_admin.sql
+-- [231/240] Migration: 20261213060000_analytics_eligibility_admin.sql
 -- --------------------------------------------------------------------
 -- Let the administrator mark a confirmed adult as able to opt in to product
 -- analytics, or take that back, from Admin → Product Analytics.
@@ -66368,7 +66368,7 @@ GRANT EXECUTE ON FUNCTION public.set_product_analytics_eligibility(text, boolean
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213060000', 'analytics_eligibility_admin') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [232/239] Migration: 20261213070000_manager_mode_foundation.sql
+-- [232/240] Migration: 20261213070000_manager_mode_foundation.sql
 -- --------------------------------------------------------------------
 -- Manager mode, Phase 2 server side (LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md,
 -- MM-1). People who know each other share their learning progress in groups:
@@ -67780,7 +67780,7 @@ END $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213070000', 'manager_mode_foundation') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [233/239] Migration: 20261213080000_content_checks.sql
+-- [233/240] Migration: 20261213080000_content_checks.sql
 -- --------------------------------------------------------------------
 -- Content freshness learners can see, FR-1
 -- (docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md, Parts 2-4 and 7).
@@ -68171,7 +68171,7 @@ SELECT 'license_pathway',
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213080000', 'content_checks') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [234/239] Migration: 20261213090000_seed_faq_official_checks.sql
+-- [234/240] Migration: 20261213090000_seed_faq_official_checks.sql
 -- --------------------------------------------------------------------
 -- =============================================================================
 -- Built-in FAQ answers checked against the official text (content freshness)
@@ -68452,7 +68452,7 @@ update public.community_answers a
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213090000', 'seed_faq_official_checks') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [235/239] Migration: 20261213100000_activate_manager_mode.sql
+-- [235/240] Migration: 20261213100000_activate_manager_mode.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-12-07 UTC, owner: "Yes, after release") of Manager mode for
 -- the family: people.manager_mode (People in Progress, invitations, sharing,
@@ -68498,7 +68498,7 @@ JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213100000', 'activate_manager_mode') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [236/239] Migration: 20261213110000_content_review_list.sql
+-- [236/240] Migration: 20261213110000_content_review_list.sql
 -- --------------------------------------------------------------------
 -- Content freshness FR-4: one review list for every fact-bearing item
 -- (docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md, Parts 4 and 7).
@@ -68849,7 +68849,7 @@ GRANT EXECUTE ON FUNCTION public.get_curriculum_freshness() TO authenticated;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213110000', 'content_review_list') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [237/239] Migration: 20261213120000_content_freshness_reports.sql
+-- [237/240] Migration: 20261213120000_content_freshness_reports.sql
 -- --------------------------------------------------------------------
 -- Content freshness FR-5: "This looks out of date"
 -- (docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md, Part 5).
@@ -69087,7 +69087,7 @@ GRANT EXECUTE ON FUNCTION public.get_curriculum_freshness() TO authenticated;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213120000', 'content_freshness_reports') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [238/239] Migration: 20261213130000_manager_mode_replies.sql
+-- [238/240] Migration: 20261213130000_manager_mode_replies.sql
 -- --------------------------------------------------------------------
 -- Manager mode, Phase 4: replies, report and block
 -- (LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md, MM-R1).
@@ -69732,7 +69732,876 @@ END $$;
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213130000', 'manager_mode_replies') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [239/239] Migration: 20261213140000_study_partners.sql
+-- [239/240] Migration: 20261213150000_child_profiles.sql
+-- --------------------------------------------------------------------
+-- Children's profiles, Manager mode Phase 5
+-- (LEARNINGAPP_CHILD_PROFILES_IMPLEMENTATION_PLAN_V1_0_2026-12-07.md, CP-1).
+-- A parent with an account creates a profile for a child under 13. The child
+-- learns on a family device with a guest-style sign-in that the parent's
+-- one-time code links to the profile. The child has no email or password.
+--
+-- Rules, all checked on the server:
+--   * Behind the switch people.child_profiles (default OFF), which cannot be
+--     turned on, or marked release-ready, until an administrator records a
+--     legal review (trigger below). CI refuses a migration that records a
+--     review or turns the switch on (tool/verify_feature_registry.py).
+--   * Only the parent who created a profile can see it, rename it, start it
+--     on a device, or delete it.
+--   * A child's account stays a guest for ever: no email, phone or Google
+--     sign-in can be added. Every check that refuses guests refuses children.
+--   * On top of that, a child cannot post to the community, make anything
+--     public, contribute, send free text to staff, receive push or reminders,
+--     or use the managed AI provider. These hold whether or not the switch is
+--     on, so a child stays protected if it is later turned off.
+--   * Deleting a profile, or the parent's account, deletes the child's account
+--     and everything in it (ANA-007 erasure). Profiles nobody used for 12
+--     months are deleted by a daily job.
+
+INSERT INTO private.site_feature_controls
+  (feature_key, label, category, kind, enabled, maturity, release_ready, description)
+VALUES
+ ('people.child_profiles', 'Child profiles (People in Progress)', 'Learning', 'release', false, 'experimental', false,
+  'Parents create profiles for children under 13 who learn on a family device; cannot be switched on until a legal review is recorded')
+ON CONFLICT (feature_key) DO NOTHING;
+
+-- Tables ----------------------------------------------------------------------
+
+CREATE TABLE private.child_profiles (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  parent_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  child_id uuid UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
+  display_name text NOT NULL CHECK (char_length(btrim(display_name)) BETWEEN 1 AND 40),
+  birth_year smallint NOT NULL CHECK (birth_year BETWEEN 1900 AND 2100),
+  birth_month smallint NOT NULL CHECK (birth_month BETWEEN 1 AND 12),
+  -- The parent's consent: who (parent_id), when, against which notice.
+  consent_version text NOT NULL CHECK (char_length(consent_version) BETWEEN 1 AND 60),
+  consented_at timestamptz NOT NULL DEFAULT now(),
+  claim_code_hash text UNIQUE CHECK (claim_code_hash ~ '^[0-9a-f]{64}$'),
+  claim_expires_at timestamptz,
+  claimed_at timestamptz,
+  parent_viewed_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT child_profile_not_parent CHECK (child_id IS DISTINCT FROM parent_id),
+  CONSTRAINT child_profile_claim_state CHECK ((child_id IS NULL) = (claimed_at IS NULL))
+);
+CREATE INDEX child_profiles_parent_idx ON private.child_profiles (parent_id);
+
+CREATE TABLE private.child_profile_legal_reviews (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  recorded_by uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  reviewer text NOT NULL CHECK (char_length(btrim(reviewer)) BETWEEN 3 AND 200),
+  summary text NOT NULL CHECK (char_length(btrim(summary)) BETWEEN 20 AND 4000),
+  reference text NOT NULL CHECK (char_length(btrim(reference)) BETWEEN 3 AND 300),
+  recorded_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE private.child_profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE private.child_profile_legal_reviews ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE private.child_profiles FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON TABLE private.child_profile_legal_reviews FROM PUBLIC, anon, authenticated;
+
+-- Helpers (not callable by clients) -------------------------------------------
+
+-- True when p_user is a child's account. Phases 4 and 8 call it too.
+CREATE FUNCTION private.is_child_profile(p_user uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+  SELECT p_user IS NOT NULL
+     AND EXISTS (SELECT 1 FROM private.child_profiles AS c WHERE c.child_id = p_user)
+$$;
+
+-- The notice the parent must have read; bump only with the owner's new words.
+CREATE FUNCTION private.child_profiles_notice_version()
+RETURNS text
+LANGUAGE sql
+IMMUTABLE
+SET search_path = ''
+AS $$ SELECT 'child-profiles-2026-12-07'::text $$;
+
+CREATE FUNCTION private.child_profiles_review_recorded()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$ SELECT EXISTS (SELECT 1 FROM private.child_profile_legal_reviews) $$;
+
+-- Refuses unless the switch is on and a legal review is recorded.
+CREATE FUNCTION private.child_profiles_require_on()
+RETURNS void
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  IF NOT private.site_feature_enabled('people.child_profiles')
+     OR NOT private.child_profiles_review_recorded() THEN
+    RAISE EXCEPTION 'feature_disabled' USING ERRCODE = '42501';
+  END IF;
+END;
+$$;
+
+-- The signed-in, registered (non-guest) caller who may act as a parent.
+CREATE FUNCTION private.child_profiles_require_parent()
+RETURNS uuid
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid := (SELECT auth.uid());
+BEGIN
+  IF v_user IS NULL
+     OR NOT EXISTS (SELECT 1 FROM auth.users AS u
+                     WHERE u.id = v_user AND u.is_anonymous IS FALSE)
+     OR private.is_child_profile(v_user) THEN
+    RAISE EXCEPTION 'account_required' USING ERRCODE = '42501';
+  END IF;
+  RETURN v_user;
+END;
+$$;
+
+-- The caller's own profile row. "Not yours" and "no such profile" are the same
+-- error, so ids cannot be probed.
+CREATE FUNCTION private.child_profile_of(p_parent uuid, p_profile uuid)
+RETURNS private.child_profiles
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_row private.child_profiles;
+BEGIN
+  SELECT * INTO v_row FROM private.child_profiles AS c
+   WHERE c.id = p_profile AND c.parent_id = p_parent;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'not_found' USING ERRCODE = '42501';
+  END IF;
+  RETURN v_row;
+END;
+$$;
+
+-- Months since the stated birth month, or NULL.
+CREATE FUNCTION private.child_profile_age_months(p_year integer, p_month integer)
+RETURNS integer
+LANGUAGE sql
+STABLE
+SET search_path = ''
+AS $$
+  SELECT (pg_catalog.date_part('year', now() AT TIME ZONE 'UTC')::integer * 12
+          + pg_catalog.date_part('month', now() AT TIME ZONE 'UTC')::integer)
+         - (p_year * 12 + p_month)
+$$;
+
+-- When the child last studied, and on how many days in the last 7.
+CREATE FUNCTION private.child_profile_activity(p_child uuid)
+RETURNS TABLE (last_studied_at timestamptz, days_last_7 integer)
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+  WITH activity AS (
+    SELECT e.occurred_at AS at, (e.occurred_at AT TIME ZONE 'UTC')::date AS day
+      FROM public.learning_events AS e WHERE e.user_id = p_child
+    UNION ALL
+    SELECT p.updated_at, p.reporting_date_utc
+      FROM public.learner_activity_progress AS p WHERE p.user_id = p_child
+  )
+  SELECT max(a.at),
+         coalesce(count(DISTINCT a.day) FILTER (WHERE a.day > (now() AT TIME ZONE 'UTC')::date - 7), 0)::integer
+    FROM activity AS a
+   WHERE p_child IS NOT NULL
+$$;
+
+CREATE FUNCTION private.child_profile_new_code()
+RETURNS text
+LANGUAGE sql
+VOLATILE
+SET search_path = ''
+AS $$
+  SELECT pg_catalog.translate(
+    pg_catalog.encode(extensions.gen_random_bytes(24), 'base64'), '+/', '-_')
+$$;
+
+CREATE FUNCTION private.child_profile_code_hash(p_code text)
+RETURNS text
+LANGUAGE sql
+IMMUTABLE
+SET search_path = ''
+AS $$ SELECT pg_catalog.encode(extensions.digest(p_code, 'sha256'), 'hex') $$;
+
+-- Parent functions ----------------------------------------------------------------
+
+CREATE FUNCTION public.create_child_profile(
+  p_display_name text, p_birth_year integer, p_birth_month integer,
+  p_consent boolean, p_notice_version text
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid;
+  v_band text;
+  v_months integer;
+  v_code text;
+  v_id uuid;
+  v_expires timestamptz := now() + interval '30 minutes';
+BEGIN
+  PERFORM private.child_profiles_require_on();
+  v_user := private.child_profiles_require_parent();
+  v_band := private.manager_age_band(v_user);
+  IF v_band = 'unknown' THEN
+    RAISE EXCEPTION 'age_needed' USING ERRCODE = 'P0001';
+  ELSIF v_band <> 'adult' THEN
+    RAISE EXCEPTION 'adults_only' USING ERRCODE = '42501';
+  END IF;
+  IF p_display_name IS NULL OR char_length(btrim(p_display_name)) NOT BETWEEN 1 AND 40 THEN
+    RAISE EXCEPTION 'bad_name' USING ERRCODE = '22023';
+  END IF;
+  IF p_birth_year IS NULL OR p_birth_month IS NULL OR p_birth_month NOT BETWEEN 1 AND 12
+     OR p_birth_year NOT BETWEEN 1900 AND 2100 THEN
+    RAISE EXCEPTION 'bad_birth_month' USING ERRCODE = '22023';
+  END IF;
+  v_months := private.child_profile_age_months(p_birth_year, p_birth_month);
+  IF v_months < 0 THEN
+    RAISE EXCEPTION 'bad_birth_month' USING ERRCODE = '22023';
+  ELSIF v_months >= 156 THEN
+    RAISE EXCEPTION 'too_old' USING ERRCODE = 'P0001';
+  END IF;
+  IF p_consent IS NOT TRUE OR p_notice_version IS DISTINCT FROM private.child_profiles_notice_version() THEN
+    RAISE EXCEPTION 'consent_required' USING ERRCODE = '22023';
+  END IF;
+  -- One request at a time per parent, so the limit holds.
+  PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('child_profiles:' || v_user::text, 0));
+  IF (SELECT count(*) FROM private.child_profiles AS c WHERE c.parent_id = v_user) >= 10 THEN
+    RAISE EXCEPTION 'too_many' USING ERRCODE = 'P0001';
+  END IF;
+
+  v_code := private.child_profile_new_code();
+  INSERT INTO private.child_profiles
+    (parent_id, display_name, birth_year, birth_month, consent_version, claim_code_hash, claim_expires_at)
+  VALUES
+    (v_user, btrim(p_display_name), p_birth_year, p_birth_month, p_notice_version,
+     private.child_profile_code_hash(v_code), v_expires)
+  RETURNING id INTO v_id;
+  RETURN pg_catalog.jsonb_build_object('profile_id', v_id, 'code', v_code, 'expires_at', v_expires);
+END;
+$$;
+
+CREATE FUNCTION public.renew_child_profile_code(p_profile uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid;
+  v_row private.child_profiles;
+  v_code text;
+  v_expires timestamptz := now() + interval '30 minutes';
+BEGIN
+  PERFORM private.child_profiles_require_on();
+  v_user := private.child_profiles_require_parent();
+  v_row := private.child_profile_of(v_user, p_profile);
+  IF v_row.child_id IS NOT NULL THEN
+    RAISE EXCEPTION 'already_started' USING ERRCODE = 'P0001';
+  END IF;
+  v_code := private.child_profile_new_code();
+  UPDATE private.child_profiles AS c
+     SET claim_code_hash = private.child_profile_code_hash(v_code), claim_expires_at = v_expires
+   WHERE c.id = v_row.id;
+  RETURN pg_catalog.jsonb_build_object('profile_id', v_row.id, 'code', v_code, 'expires_at', v_expires);
+END;
+$$;
+
+CREATE FUNCTION public.get_my_child_profiles()
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid := private.child_profiles_require_parent();
+BEGIN
+  RETURN pg_catalog.jsonb_build_object(
+    'enabled', private.site_feature_enabled('people.child_profiles')
+               AND private.child_profiles_review_recorded(),
+    'age_status', private.manager_age_band(v_user),
+    'notice_version', private.child_profiles_notice_version(),
+    'profiles', coalesce((
+      SELECT pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object(
+               'id', c.id, 'display_name', c.display_name, 'child_id', c.child_id,
+               'age_years', private.child_profile_age_months(c.birth_year, c.birth_month) / 12,
+               'started', c.child_id IS NOT NULL, 'created_at', c.created_at,
+               'code_expires_at', c.claim_expires_at,
+               'last_studied_at', a.last_studied_at, 'days_last_7', coalesce(a.days_last_7, 0))
+               ORDER BY c.created_at)
+        FROM private.child_profiles AS c
+        LEFT JOIN LATERAL private.child_profile_activity(c.child_id) AS a ON true
+       WHERE c.parent_id = v_user), '[]'::jsonb));
+END;
+$$;
+
+-- Activity, lessons finished and the concepts the child keeps missing. Works
+-- with the switch off so a parent can always see what is kept.
+CREATE FUNCTION public.get_child_profile_summary(p_profile uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid := private.child_profiles_require_parent();
+  v_row private.child_profiles := private.child_profile_of(v_user, p_profile);
+  v_child uuid := v_row.child_id;
+  v_last timestamptz;
+  v_days integer;
+BEGIN
+  UPDATE private.child_profiles AS c SET parent_viewed_at = now() WHERE c.id = v_row.id;
+  SELECT a.last_studied_at, a.days_last_7 INTO v_last, v_days
+    FROM private.child_profile_activity(v_child) AS a;
+  RETURN pg_catalog.jsonb_build_object(
+    'id', v_row.id, 'display_name', v_row.display_name, 'started', v_child IS NOT NULL,
+    'age_years', private.child_profile_age_months(v_row.birth_year, v_row.birth_month) / 12,
+    'activity', pg_catalog.jsonb_build_object('last_studied_at', v_last, 'days_last_7', coalesce(v_days, 0)),
+    'lessons_finished', pg_catalog.jsonb_build_object(
+      'total', (SELECT count(DISTINCT p.content_id) FROM public.learner_activity_progress AS p
+                 WHERE p.user_id = v_child AND p.completed),
+      'last_30_days', (SELECT count(DISTINCT p.content_id) FROM public.learner_activity_progress AS p
+                        WHERE p.user_id = v_child AND p.completed
+                          AND p.reporting_date_utc > (now() AT TIME ZONE 'UTC')::date - 30)),
+    'missed_concepts', coalesce((
+      SELECT pg_catalog.jsonb_agg(x.c ORDER BY x.at DESC NULLS LAST)
+        FROM (SELECT s.last_evidence_at AS at, pg_catalog.jsonb_build_object(
+                'concept_id', s.concept_id, 'name', k.name, 'last_seen_at', s.last_evidence_at,
+                'missed_last_30_days', (
+                  SELECT count(*) FROM public.learning_events AS e
+                   WHERE e.user_id = v_child AND e.event_type = 'concept_evidence'
+                     AND e.metadata->>'concept_id' = s.concept_id::text
+                     AND e.score < 0.5 AND e.occurred_at > now() - interval '30 days')) AS c
+                FROM public.user_concept_state AS s
+                JOIN public.knowledge_concepts AS k ON k.id = s.concept_id
+               WHERE s.user_id = v_child AND s.retrieval_band = 'needs_reinforcement'
+               ORDER BY s.last_evidence_at DESC NULLS LAST LIMIT 8) AS x), '[]'::jsonb));
+END;
+$$;
+
+-- Up to five questions behind one concept that the child recently got wrong:
+-- the question text only, never the child's answer (as Phase 2).
+CREATE FUNCTION public.get_child_profile_concept_questions(p_profile uuid, p_concept uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid := private.child_profiles_require_parent();
+  v_child uuid := (private.child_profile_of(v_user, p_profile)).child_id;
+BEGIN
+  IF v_child IS NULL OR p_concept IS NULL THEN
+    RETURN '[]'::jsonb;
+  END IF;
+  RETURN coalesce((
+    SELECT pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object(
+             'kind', q.kind, 'prompt', pg_catalog.left(q.prompt, 500), 'missed_at', q.missed_at)
+             ORDER BY q.missed_at DESC)
+      FROM (SELECT d.kind, d.prompt, d.missed_at FROM (
+            SELECT DISTINCT ON (t.kind, t.prompt) t.kind, t.prompt, t.missed_at
+              FROM (SELECT coalesce(qu.question_text, fc.front, te.term) AS prompt,
+                           CASE WHEN qu.id IS NOT NULL THEN 'question'
+                                WHEN fc.id IS NOT NULL THEN 'flashcard'
+                                ELSE 'term' END AS kind,
+                           e.occurred_at AS missed_at
+                      FROM public.learning_events AS e
+                      LEFT JOIN public.questions AS qu
+                        ON e.item_id ~* '^[0-9a-f-]{36}$' AND qu.id::text = e.item_id
+                      LEFT JOIN public.flashcards AS fc
+                        ON e.item_id ~* '^[0-9a-f-]{36}$' AND fc.id::text = e.item_id
+                      LEFT JOIN public.terms AS te
+                        ON e.item_id ~* '^[0-9a-f-]{36}$' AND te.id::text = e.item_id
+                     WHERE e.user_id = v_child AND e.event_type = 'concept_evidence'
+                       AND e.item_type <> 'assessment_item'
+                       AND e.metadata->>'concept_id' = p_concept::text
+                       AND e.score < 0.5
+                       AND e.occurred_at > now() - interval '90 days') AS t
+             WHERE t.prompt IS NOT NULL
+             ORDER BY t.kind, t.prompt, t.missed_at DESC) AS d
+     ORDER BY d.missed_at DESC
+     LIMIT 5) AS q), '[]'::jsonb);
+END;
+$$;
+
+CREATE FUNCTION public.rename_child_profile(p_profile uuid, p_display_name text)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid;
+  v_row private.child_profiles;
+BEGIN
+  PERFORM private.child_profiles_require_on();
+  v_user := private.child_profiles_require_parent();
+  v_row := private.child_profile_of(v_user, p_profile);
+  IF p_display_name IS NULL OR char_length(btrim(p_display_name)) NOT BETWEEN 1 AND 40 THEN
+    RAISE EXCEPTION 'bad_name' USING ERRCODE = '22023';
+  END IF;
+  UPDATE private.child_profiles AS c SET display_name = btrim(p_display_name) WHERE c.id = v_row.id;
+  RETURN pg_catalog.jsonb_build_object('id', v_row.id, 'display_name', btrim(p_display_name));
+END;
+$$;
+
+-- Deletes the profile and the child's account with everything in it. Works with
+-- the switch off: a parent can always delete. Needs a sign-in in the last 15
+-- minutes in the session that asks, as delete_my_account does.
+CREATE FUNCTION public.delete_child_profile(p_profile uuid, p_confirmation text)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+SET statement_timeout = '55s'
+AS $$
+DECLARE
+  v_user uuid := private.child_profiles_require_parent();
+  v_row private.child_profiles;
+  v_signed_in_at timestamptz;
+BEGIN
+  IF auth.jwt() ? 'client_id' THEN
+    RAISE EXCEPTION 'app_session_required' USING ERRCODE = '42501';
+  END IF;
+  v_row := private.child_profile_of(v_user, p_profile);
+  IF p_confirmation IS DISTINCT FROM 'DELETE' THEN
+    RAISE EXCEPTION 'confirmation_required' USING ERRCODE = '22023';
+  END IF;
+  SELECT s.created_at INTO v_signed_in_at
+    FROM auth.sessions AS s
+   WHERE s.id::text = auth.jwt() ->> 'session_id'
+     AND s.user_id = v_user
+     AND (s.not_after IS NULL OR s.not_after > now());
+  IF v_signed_in_at IS NULL THEN
+    RAISE EXCEPTION 'session_ended' USING ERRCODE = '42501';
+  END IF;
+  IF v_signed_in_at < now() - interval '15 minutes' THEN
+    RAISE EXCEPTION 'recent_sign_in_required' USING ERRCODE = '42501';
+  END IF;
+  -- The trigger below deletes the child's account with the row.
+  DELETE FROM private.child_profiles AS c WHERE c.id = v_row.id;
+  RETURN pg_catalog.jsonb_build_object('deleted', true, 'child_id', v_row.child_id);
+END;
+$$;
+
+-- Child functions -----------------------------------------------------------------
+
+-- Links a fresh guest sign-in on the family device to the profile.
+CREATE FUNCTION public.claim_child_profile(p_code text)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid := (SELECT auth.uid());
+  v_created timestamptz;
+  v_anonymous boolean;
+  v_row private.child_profiles;
+BEGIN
+  PERFORM private.child_profiles_require_on();
+  IF v_user IS NULL THEN
+    RAISE EXCEPTION 'not_signed_in' USING ERRCODE = '42501';
+  END IF;
+  SELECT u.created_at, coalesce(u.is_anonymous, false) INTO v_created, v_anonymous
+    FROM auth.users AS u WHERE u.id = v_user;
+  -- Only a guest made for this purpose: an older guest may hold someone
+  -- else's history, and a registered account is a person of their own.
+  IF NOT coalesce(v_anonymous, false) OR v_created < now() - interval '15 minutes'
+     OR private.is_child_profile(v_user)
+     OR EXISTS (SELECT 1 FROM private.child_profiles AS c WHERE c.parent_id = v_user) THEN
+    RAISE EXCEPTION 'fresh_guest_required' USING ERRCODE = '42501';
+  END IF;
+  SELECT * INTO v_row FROM private.child_profiles AS c
+   WHERE p_code IS NOT NULL
+     AND c.claim_code_hash = private.child_profile_code_hash(p_code)
+     AND c.child_id IS NULL AND c.claim_expires_at > now()
+   FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'invalid_code' USING ERRCODE = '42501';
+  END IF;
+  UPDATE private.child_profiles AS c
+     SET child_id = v_user, claimed_at = now(), claim_code_hash = NULL, claim_expires_at = NULL
+   WHERE c.id = v_row.id;
+  RETURN pg_catalog.jsonb_build_object('profile_id', v_row.id, 'display_name', v_row.display_name);
+END;
+$$;
+
+-- For the device: is this sign-in a child's profile? Works with the switch off
+-- so the app keeps a child's restrictions.
+CREATE FUNCTION public.get_my_child_profile()
+RETURNS jsonb
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+  SELECT coalesce(
+    (SELECT pg_catalog.jsonb_build_object('is_child', true, 'profile_id', c.id,
+                                          'display_name', c.display_name)
+       FROM private.child_profiles AS c
+      WHERE c.child_id = (SELECT auth.uid())),
+    pg_catalog.jsonb_build_object('is_child', false))
+$$;
+
+-- Legal review latch -------------------------------------------------------------
+
+-- An administrator records the review; that marks the switch release-ready so
+-- the owner can then turn it on in Admin, Features.
+CREATE FUNCTION public.record_child_profiles_legal_review(
+  p_reviewer text, p_summary text, p_reference text
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid := (SELECT auth.uid());
+  v_before private.site_feature_controls;
+  v_id bigint;
+BEGIN
+  IF v_user IS NULL OR NOT private.is_admin()
+     OR NOT EXISTS (SELECT 1 FROM auth.users AS u WHERE u.id = v_user AND u.is_anonymous IS FALSE) THEN
+    RAISE EXCEPTION 'administrator_required' USING ERRCODE = '42501';
+  END IF;
+  IF p_reviewer IS NULL OR char_length(btrim(p_reviewer)) NOT BETWEEN 3 AND 200
+     OR p_summary IS NULL OR char_length(btrim(p_summary)) NOT BETWEEN 20 AND 4000
+     OR p_reference IS NULL OR char_length(btrim(p_reference)) NOT BETWEEN 3 AND 300 THEN
+    RAISE EXCEPTION 'review_details_required' USING ERRCODE = '22023';
+  END IF;
+  INSERT INTO private.child_profile_legal_reviews (recorded_by, reviewer, summary, reference)
+  VALUES (v_user, btrim(p_reviewer), btrim(p_summary), btrim(p_reference))
+  RETURNING id INTO v_id;
+
+  SELECT * INTO v_before FROM private.site_feature_controls AS f
+   WHERE f.feature_key = 'people.child_profiles' FOR UPDATE;
+  IF FOUND AND NOT v_before.release_ready THEN
+    UPDATE private.site_feature_controls AS f
+       SET release_ready = true, revision = v_before.revision + 1,
+           updated_at = now(), updated_by = v_user
+     WHERE f.feature_key = 'people.child_profiles';
+    INSERT INTO private.site_feature_change_audit (
+      feature_key, actor_id, prior_enabled, next_enabled,
+      prior_maturity, next_maturity, previous_revision, new_revision, reason)
+    VALUES ('people.child_profiles', v_user, v_before.enabled, v_before.enabled,
+            v_before.maturity, v_before.maturity, v_before.revision, v_before.revision + 1,
+            'Legal review recorded: ' || pg_catalog.left(btrim(p_reviewer), 150));
+  END IF;
+  RETURN pg_catalog.jsonb_build_object('review_id', v_id, 'release_ready', true);
+END;
+$$;
+
+CREATE FUNCTION private.child_profiles_latch()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  IF NEW.feature_key = 'people.child_profiles' AND (NEW.enabled OR NEW.release_ready)
+     AND NOT private.child_profiles_review_recorded() THEN
+    RAISE EXCEPTION 'legal_review_required' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+CREATE TRIGGER child_profiles_latch
+  BEFORE INSERT OR UPDATE ON private.site_feature_controls
+  FOR EACH ROW EXECUTE FUNCTION private.child_profiles_latch();
+
+-- A child's account stays a guest ------------------------------------------------
+
+CREATE FUNCTION private.keep_child_profile_a_guest()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  IF (NEW.is_anonymous IS DISTINCT FROM true
+      OR nullif(NEW.email, '') IS NOT NULL OR nullif(NEW.email_change, '') IS NOT NULL
+      OR nullif(NEW.phone, '') IS NOT NULL OR nullif(NEW.phone_change, '') IS NOT NULL)
+     AND private.is_child_profile(NEW.id) THEN
+    RAISE EXCEPTION 'child_profile' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+CREATE TRIGGER keep_child_profile_a_guest
+  BEFORE UPDATE ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION private.keep_child_profile_a_guest();
+
+CREATE FUNCTION private.refuse_child_profile_identity()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  IF private.is_child_profile(NEW.user_id) THEN
+    RAISE EXCEPTION 'child_profile' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+CREATE TRIGGER refuse_child_profile_identity
+  BEFORE INSERT OR UPDATE ON auth.identities
+  FOR EACH ROW EXECUTE FUNCTION private.refuse_child_profile_identity();
+
+-- What a child cannot do even where a guest can ---------------------------------
+
+-- TG_ARGV[0] names the person column. Refuses a row that names a child, or any
+-- write by a child's session. Fires for SECURITY DEFINER functions too.
+CREATE FUNCTION private.refuse_child_profile_rows()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_person uuid := (pg_catalog.to_jsonb(NEW) ->> TG_ARGV[0])::uuid;
+BEGIN
+  IF private.is_child_profile(v_person) OR private.is_child_profile((SELECT auth.uid())) THEN
+    RAISE EXCEPTION 'child_profile' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+-- TG_ARGV[0] names the owner column. A child's lessons, courses, goals and
+-- career paths stay private: not public, not unlisted, not sent for review.
+CREATE FUNCTION private.keep_child_content_private()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_row jsonb := pg_catalog.to_jsonb(NEW);
+BEGIN
+  IF (private.is_child_profile((v_row ->> TG_ARGV[0])::uuid)
+      OR private.is_child_profile((SELECT auth.uid())))
+     AND (coalesce(v_row ->> 'visibility', 'private') <> 'private'
+          OR coalesce((v_row ->> 'is_public')::boolean, false)
+          OR coalesce(v_row ->> 'review_status', 'unreviewed') <> 'unreviewed') THEN
+    RAISE EXCEPTION 'child_profile' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DO $$
+DECLARE
+  r record;
+BEGIN
+  FOR r IN SELECT * FROM (VALUES
+      ('community_questions', 'author_id'), ('community_answers', 'author_id'),
+      ('community_votes', 'user_id'), ('educator_profiles', 'id'),
+      ('educator_follows', 'follower_id'), ('content_contributions', 'contributor_id'),
+      ('content_contribution_events', 'actor_id'), ('content_refresh_proposals', 'proposer_id'),
+      ('learning_check_disputes', 'reporter_id'), ('content_wanted_needs', 'proposed_by'),
+      ('content_wanted_votes', 'user_id'), ('content_wanted_links', 'linked_by'),
+      ('external_resource_nominations', 'user_id'), ('push_subscriptions', 'user_id'),
+      ('reminders', 'user_id')) AS t(tbl, col)
+  LOOP
+    EXECUTE format('CREATE TRIGGER refuse_child_profile_rows BEFORE INSERT OR UPDATE ON public.%I '
+                   'FOR EACH ROW EXECUTE FUNCTION private.refuse_child_profile_rows(%L)', r.tbl, r.col);
+  END LOOP;
+  FOR r IN SELECT * FROM (VALUES
+      ('lessons', 'user_id'), ('courses', 'user_id'),
+      ('learning_targets', 'created_by'), ('career_paths', 'created_by')) AS t(tbl, col)
+  LOOP
+    EXECUTE format('CREATE TRIGGER keep_child_content_private BEFORE INSERT OR UPDATE ON public.%I '
+                   'FOR EACH ROW EXECUTE FUNCTION private.keep_child_content_private(%L)', r.tbl, r.col);
+  END LOOP;
+END $$;
+
+-- Nothing a child types reaches the managed AI provider. Same function as
+-- 20261120010000, with the child check after the sign-in check.
+CREATE OR REPLACE FUNCTION public.ai_managed_admit(p_user uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_settings private.ai_managed_settings;
+  v_day date := private.ai_managed_day();
+  v_shared integer;
+  v_mine integer;
+BEGIN
+  IF p_user IS NULL THEN
+    RETURN jsonb_build_object('ok', false, 'code', 'not_signed_in');
+  END IF;
+  IF private.is_child_profile(p_user) THEN
+    RETURN jsonb_build_object('ok', false, 'code', 'child_profile');
+  END IF;
+  IF NOT private.site_feature_enabled('ai.managed') THEN
+    RETURN jsonb_build_object('ok', false, 'code', 'off');
+  END IF;
+
+  SELECT * INTO v_settings FROM private.ai_managed_settings WHERE id FOR UPDATE;
+  IF v_settings.paused_until IS NOT NULL AND v_settings.paused_until > now() THEN
+    RETURN jsonb_build_object('ok', false, 'code', 'paused',
+                              'resumes_at', v_settings.paused_until);
+  END IF;
+
+  INSERT INTO private.ai_managed_daily AS d (usage_day, requests)
+  VALUES (v_day, 0) ON CONFLICT (usage_day) DO NOTHING;
+  SELECT d.requests INTO v_shared FROM private.ai_managed_daily d
+  WHERE d.usage_day = v_day FOR UPDATE;
+  IF v_shared >= v_settings.shared_daily_limit THEN
+    UPDATE private.ai_managed_settings
+    SET paused_until = private.ai_managed_next_reset(), pause_reason = 'shared_limit',
+        updated_at = now()
+    WHERE id;
+    RETURN jsonb_build_object('ok', false, 'code', 'paused',
+                              'resumes_at', private.ai_managed_next_reset());
+  END IF;
+
+  INSERT INTO private.ai_managed_usage AS u (user_id, usage_day, requests)
+  VALUES (p_user, v_day, 0) ON CONFLICT (user_id, usage_day) DO NOTHING;
+  SELECT u.requests INTO v_mine FROM private.ai_managed_usage u
+  WHERE u.user_id = p_user AND u.usage_day = v_day FOR UPDATE;
+  IF v_mine >= v_settings.per_user_daily_limit THEN
+    RETURN jsonb_build_object('ok', false, 'code', 'user_limit',
+                              'resumes_at', private.ai_managed_next_reset());
+  END IF;
+
+  UPDATE private.ai_managed_daily SET requests = requests + 1 WHERE usage_day = v_day;
+  UPDATE private.ai_managed_usage SET requests = requests + 1
+  WHERE user_id = p_user AND usage_day = v_day;
+  RETURN jsonb_build_object(
+    'ok', true,
+    'remaining_today', v_settings.per_user_daily_limit - v_mine - 1
+  );
+END;
+$$;
+
+-- Erasure and retention -----------------------------------------------------------
+
+-- Removing a profile row (delete_child_profile, the parent's account deleted, or
+-- the retention job) deletes the child's account with it.
+CREATE FUNCTION private.child_profile_after_delete()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  IF OLD.child_id IS NOT NULL THEN
+    DELETE FROM auth.users AS u WHERE u.id = OLD.child_id;
+    PERFORM private.purge_account_auth_traces(OLD.child_id);
+  END IF;
+  RETURN NULL;
+END;
+$$;
+CREATE TRIGGER child_profile_after_delete
+  AFTER DELETE ON private.child_profiles
+  FOR EACH ROW EXECUTE FUNCTION private.child_profile_after_delete();
+
+-- Daily: profiles nobody used for 12 months, and codes that expired a day ago.
+-- Runs whether or not the switch is on; with no profiles it does nothing.
+CREATE FUNCTION private.run_child_profile_retention()
+RETURNS integer
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_count integer;
+BEGIN
+  WITH due AS (
+    SELECT c.id
+      FROM private.child_profiles AS c
+     WHERE (c.child_id IS NULL AND coalesce(c.claim_expires_at, c.created_at) < now() - interval '1 day')
+        OR (c.child_id IS NOT NULL
+            AND greatest(c.created_at, c.claimed_at, c.parent_viewed_at,
+                         (SELECT a.last_studied_at FROM private.child_profile_activity(c.child_id) AS a),
+                         (SELECT max(coalesce(s.refreshed_at::timestamptz, s.updated_at))
+                            FROM auth.sessions AS s WHERE s.user_id = c.child_id))
+                < now() - interval '12 months')
+  ), gone AS (
+    DELETE FROM private.child_profiles AS c USING due WHERE c.id = due.id RETURNING 1
+  )
+  SELECT count(*) INTO v_count FROM gone;
+  RETURN v_count;
+END;
+$$;
+
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'pg_cron') THEN
+    PERFORM cron.schedule('child-profile-retention', '40 5 * * *',
+                          'SELECT private.run_child_profile_retention()');
+  ELSE
+    RAISE NOTICE 'pg_cron is not enabled: the child profile clean-up is not scheduled';
+  END IF;
+END;
+$$;
+
+-- Privileges ----------------------------------------------------------------------
+
+REVOKE ALL ON FUNCTION
+  private.is_child_profile(uuid), private.child_profiles_notice_version(),
+  private.child_profiles_review_recorded(), private.child_profiles_require_on(),
+  private.child_profiles_require_parent(), private.child_profile_of(uuid, uuid),
+  private.child_profile_age_months(integer, integer), private.child_profile_activity(uuid),
+  private.child_profile_new_code(), private.child_profile_code_hash(text),
+  private.child_profiles_latch(), private.keep_child_profile_a_guest(),
+  private.refuse_child_profile_identity(), private.refuse_child_profile_rows(),
+  private.keep_child_content_private(), private.child_profile_after_delete(),
+  private.run_child_profile_retention()
+  FROM PUBLIC, anon, authenticated;
+
+REVOKE ALL ON FUNCTION
+  public.create_child_profile(text, integer, integer, boolean, text),
+  public.renew_child_profile_code(uuid), public.get_my_child_profiles(),
+  public.get_child_profile_summary(uuid), public.get_child_profile_concept_questions(uuid, uuid),
+  public.rename_child_profile(uuid, text), public.delete_child_profile(uuid, text),
+  public.claim_child_profile(text), public.get_my_child_profile(),
+  public.record_child_profiles_legal_review(text, text, text)
+  FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION
+  public.create_child_profile(text, integer, integer, boolean, text),
+  public.renew_child_profile_code(uuid), public.get_my_child_profiles(),
+  public.get_child_profile_summary(uuid), public.get_child_profile_concept_questions(uuid, uuid),
+  public.rename_child_profile(uuid, text), public.delete_child_profile(uuid, text),
+  public.claim_child_profile(text), public.get_my_child_profile(),
+  public.record_child_profiles_legal_review(text, text, text)
+  TO authenticated;
+
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213150000', 'child_profiles') ON CONFLICT (version) DO NOTHING;
+
+-- --------------------------------------------------------------------
+-- [240/240] Migration: 20261213170000_study_partners.sql
 -- --------------------------------------------------------------------
 -- Manager mode Phase 8, study partners, server side
 -- (LEARNINGAPP_MANAGER_MODE_STUDY_PARTNERS_PLAN_V1_0_2026-12-07.md, SP-1 and
@@ -69872,6 +70741,11 @@ BEGIN
     EXECUTE format('REVOKE ALL ON TABLE private.%I FROM PUBLIC, anon, authenticated', t);
   END LOOP;
 END $$;
+
+-- Never a child's profile (Manager mode Phase 5). Children's accounts stay
+-- guests, which private.partner_eligible already refuses; this holds anyway.
+CREATE TRIGGER refuse_child_profile_rows BEFORE INSERT OR UPDATE ON private.partner_profiles
+  FOR EACH ROW EXECUTE FUNCTION private.refuse_child_profile_rows('user_id');
 
 -- Helpers (not callable by clients) -------------------------------------------
 
@@ -70665,7 +71539,7 @@ BEGIN
   END LOOP;
 END $$;
 
-INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213140000', 'study_partners') ON CONFLICT (version) DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213170000', 'study_partners') ON CONFLICT (version) DO NOTHING;
 
 COMMIT;
 

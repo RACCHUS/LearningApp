@@ -33,8 +33,10 @@ DEFAULT_MAP = "docs/engineering/CODEBASE_MAP.md"
 # (marketing plan MKT-101), for the same reason.
 # Raised again from 270 / 22 KiB on 2026-12-06 for the People section (Manager
 # mode, MM-1), for the same reason.
-MAX_LINES = 280
-MAX_BYTES = 23 * 1024
+# Raised again from 280 / 23 KiB on 2026-12-07 for children's profiles
+# (Manager mode Phase 5, CP-1): the map had 5 bytes free.
+MAX_LINES = 285
+MAX_BYTES = 24 * 1024
 
 REF = re.compile(
     r'^<!-- map-ref path="([^"]+)" role="(owner|contract|test|policy)"'
