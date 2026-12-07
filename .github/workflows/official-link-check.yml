@@ -1,0 +1,54 @@
+# Monthly official-link check (content freshness FR-4,
+# docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md Part 4). Tries every
+# published official link, licence pathway source and exam rule list
+# source. A link that is clearly gone, twice in a row, goes on the owner's
+# review list as link_broken (migration 20261213110000). Sites that only
+# refuse scripts are listed as unsure, not reported. Nothing learners see
+# changes. Uses the repository's Supabase secrets.
+name: Official link check
+
+on:
+  schedule:
+    - cron: '50 7 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: learningapp-official-link-check
+  cancel-in-progress: false
+
+jobs:
+  links:
+    if: ${{ github.repository == 'RACCHUS/LearningApp' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Reject a wrong destination or missing secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ "${SUPABASE_URL%/}" != "https://xzvkdwebtbxlrxagtzlv.supabase.co" ]]; then
+            echo "::error::SUPABASE_URL is absent or points at the wrong project."
+            exit 2
+          fi
+          if [[ -z "${SUPABASE_SERVICE_ROLE_KEY}" ]]; then
+            echo "::error::SUPABASE_SERVICE_ROLE_KEY secret is not configured."
+            exit 2
+          fi
+
+      - name: Check official links and raise review items
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          python3 tool/check_official_links.py --report | tee -a "$GITHUB_STEP_SUMMARY"
