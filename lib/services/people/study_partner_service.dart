@@ -1,4 +1,5 @@
 import 'package:learning_pwa/models/people/people_models.dart';
+import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/models/people/study_partner_models.dart';
 import 'package:learning_pwa/services/people/people_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -77,4 +78,35 @@ class StudyPartnerService {
     if (ids.isEmpty) return;
     await _call('mark_study_partner_cheers_seen', {'p_ids': ids});
   }
+
+  /// Reports the partner or suggested partner in [pairingId]; the pairing
+  /// ends at once. Returns whether the block (when asked for) was made.
+  Future<bool> report(
+    String pairingId, {
+    required PeopleReportReason reason,
+    String? details,
+    bool alsoBlock = false,
+  }) async =>
+      _map(await _call('report_study_partner', {
+        'p_pairing': pairingId,
+        'p_reason': reason.wire,
+        'p_details': details,
+        'p_also_block': alsoBlock,
+      }))['blocked'] ==
+      true;
+
+  /// Blocks the partner or suggested partner in [pairingId] (a Manager mode
+  /// block); the pairing ends at once.
+  Future<void> block(String pairingId) =>
+      _call('block_study_partner', {'p_pairing': pairingId});
+
+  /// Moderators only: who was reported, kept until the report is resolved.
+  Future<Map<String, dynamic>> loadReported(String reportId) async =>
+      _map(await _call('get_reported_study_partner', {'p_report': reportId}));
+
+  /// Administrators only: bar an account from study partners, or lift it.
+  Future<void> setBarred(String userId, {required bool barred}) => _call(
+    'admin_bar_from_study_partners',
+    {'p_user': userId, 'p_barred': barred},
+  );
 }

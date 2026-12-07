@@ -162,6 +162,8 @@ Each one: full local CI (every `jobs.verify` step, `flutter test`, pgTAP on the 
 | **SP-1** | Server (§3–§5, switch row OFF, age triggers, pgTAP) and app (§6 without Report/Block), switch key in Dart, codebase map, ANA-007 *Deleted* list | — |
 | **SP-2** | Report, block and the administrator bar (§7), with tests and the two buttons | Phase 4's report and block merged |
 
+*As built (2026-12-07):* Phase 4 merged (#567) before SP-1 did, so SP-1 and SP-2 went out as one pull request and one migration (`20261213140000_study_partners.sql`). Phase 4 merged no `people_can_report` helper and no person target type; the names used are `private.people_block` and `private.people_blocked_between`, a `study_partner` report target (the pairing id), `report_study_partner`, `block_study_partner`, `get_reported_study_partner` (moderators) and `admin_bar_from_study_partners`. A trigger on `private.people_blocks` ends the pairings of any two people blocked anywhere in Manager mode.
+
 After SP-2 is deployed: the walk again, then the report to the owner with the wording and a request to switch on. Turning on is its own migration after the owner's yes.
 
 ## 12. Not in Phase 8

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_pwa/models/governance/moderation_report.dart';
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/models/people/study_partner_models.dart';
@@ -258,6 +259,124 @@ void main() {
         find.text("You've sent 3 cheers today. Try again tomorrow."),
         findsOneWidget,
       );
+    });
+
+    testWidgets('report a partner: adult reasons, optional block, ends at once', (
+      tester,
+    ) async {
+      final server = FakePeopleServer({
+        'get_my_study_partners': (_) => _overview([
+          _request('partnered', pairing: _pair(started: true, days: 2)),
+        ]),
+        'report_study_partner': (_) => {'reported': true, 'blocked': true},
+      });
+      await tester.pumpWidget(_app(server));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('study-partner-report-$_goal')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Report Bo'), findsOneWidget);
+      expect(
+        find.textContaining('You stop being partners at once'),
+        findsOneWidget,
+      );
+      expect(find.text('Makes me feel unsafe'), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('people-report-send')));
+      await tester.pumpAndSettle();
+      expect(find.text('Choose what is wrong.'), findsOneWidget);
+      expect(server.paramsOf('report_study_partner'), isEmpty);
+      await tester.tap(
+        find.byKey(const ValueKey('people-report-reason-harassment')),
+      );
+      await tester.tap(find.byKey(const ValueKey('people-report-also-block')));
+      await tester.pumpAndSettle();
+      expect(find.text('Also block Bo'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('people-report-send')));
+      await tester.pumpAndSettle();
+      expect(server.paramsOf('report_study_partner'), [
+        {
+          'p_pairing': _pairing,
+          'p_reason': 'harassment',
+          'p_details': null,
+          'p_also_block': true,
+        },
+      ]);
+      expect(find.text('Reported and blocked Bo.'), findsOneWidget);
+    });
+
+    testWidgets('a report refused is shown in plain words', (tester) async {
+      final server = FakePeopleServer({
+        'get_my_study_partners': (_) =>
+            _overview([_request('suggested', pairing: _pair())]),
+        'report_study_partner': FakePeopleServer.refuse('not_found'),
+      });
+      await tester.pumpWidget(_app(server));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('study-partner-report-$_goal')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('people-report-reason-spam')));
+      await tester.tap(find.byKey(const ValueKey('people-report-send')));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('This has ended. Refresh to see the latest.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('block a suggested partner: asks first', (tester) async {
+      final server = FakePeopleServer({
+        'get_my_study_partners': (_) =>
+            _overview([_request('suggested', pairing: _pair())]),
+        'block_study_partner': (_) => {'blocked': true},
+      });
+      await tester.pumpWidget(_app(server));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('study-partner-block-$_goal')));
+      await tester.pumpAndSettle();
+      expect(find.text('Block Bo?'), findsOneWidget);
+      expect(find.textContaining('on any course'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(server.paramsOf('block_study_partner'), isEmpty);
+      await tester.tap(find.byKey(const ValueKey('study-partner-block-$_goal')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('study-partner-block-confirm')),
+      );
+      await tester.pumpAndSettle();
+      expect(server.paramsOf('block_study_partner'), [
+        {'p_pairing': _pairing},
+      ]);
+      expect(find.text('Blocked Bo.'), findsOneWidget);
+    });
+
+    testWidgets('nobody to report or block while only looking', (
+      tester,
+    ) async {
+      final server = FakePeopleServer({
+        'get_my_study_partners': (_) => _overview([_request('looking')]),
+      });
+      await tester.pumpWidget(_app(server));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('study-partner-report-$_goal')),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey('study-partner-block-$_goal')),
+        findsNothing,
+      );
+    });
+
+    test('the moderation queue knows a study partner report', () {
+      expect(
+        ModerationTargetType.fromDb('study_partner'),
+        ModerationTargetType.studyPartner,
+      );
+      expect(ModerationTargetType.studyPartner.isPeopleMessage, isFalse);
     });
 
     testWidgets(

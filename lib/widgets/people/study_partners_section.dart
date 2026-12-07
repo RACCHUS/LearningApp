@@ -7,6 +7,7 @@ import 'package:learning_pwa/providers/study_partners_provider.dart';
 import 'package:learning_pwa/services/people/people_service.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/people/people_forms.dart';
+import 'package:learning_pwa/widgets/people/reply_widgets.dart';
 
 /// Plain words for a refusal from the study-partner functions.
 String studyPartnerProblemText(Object error) {
@@ -22,7 +23,8 @@ String studyPartnerProblemText(Object error) {
     'too_many_cheers' => "You've sent 3 cheers today. Try again tomorrow.",
     'not_found' || 'no_request' => 'This has ended. Refresh to see the latest.',
     'adults_only' => 'Study partners are for people 18 and over.',
-    'feature_disabled' => "Study partners aren't available right now.",
+    'feature_disabled' || 'not_available' =>
+      "Study partners aren't available right now.",
     _ => peopleProblemText(error),
   };
 }
@@ -255,6 +257,22 @@ class _RequestCard extends ConsumerWidget {
           );
         }
     }
+    if (p != null && request.state != PartnerRequestState.looking) {
+      buttons.add(
+        TextButton(
+          key: ValueKey('study-partner-report-${request.item.id}'),
+          onPressed: () => _report(context, ref, p),
+          child: const Text('Report'),
+        ),
+      );
+      buttons.add(
+        TextButton(
+          key: ValueKey('study-partner-block-${request.item.id}'),
+          onPressed: () => _block(context, ref, p),
+          child: const Text('Block'),
+        ),
+      );
+    }
     buttons.add(
       TextButton(
         key: ValueKey('study-partner-stop-${request.item.id}'),
@@ -334,6 +352,80 @@ class _RequestCard extends ConsumerWidget {
         context,
         ref,
         () => ref.read(studyPartnerServiceProvider).leave(p.id),
+      );
+    }
+  }
+
+  Future<void> _report(
+    BuildContext context,
+    WidgetRef ref,
+    PartnerPairing p,
+  ) async {
+    var blocked = false;
+    final sent = await showDialog<bool>(
+      context: context,
+      builder: (_) => ReportDialog.custom(
+        title: 'Report ${p.partnerName}',
+        explainer:
+            "You stop being partners at once and won't be suggested to "
+            "each other again. The app's owner will look at it.",
+        writerName: p.partnerName,
+        problemText: studyPartnerProblemText,
+        submit: (reason, details, alsoBlock) async {
+          blocked = await ref
+              .read(studyPartnerServiceProvider)
+              .report(
+                p.id,
+                reason: reason,
+                details: details,
+                alsoBlock: alsoBlock,
+              );
+        },
+      ),
+    );
+    if (sent == true && context.mounted) {
+      _snack(
+        context,
+        blocked
+            ? 'Reported and blocked ${p.partnerName}.'
+            : 'Reported ${p.partnerName}.',
+      );
+    }
+    ref.invalidate(studyPartnersProvider);
+  }
+
+  Future<void> _block(
+    BuildContext context,
+    WidgetRef ref,
+    PartnerPairing p,
+  ) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Block ${p.partnerName}?'),
+        content: const Text(
+          "You stop being partners at once and won't be suggested to each "
+          "other again, on any course.",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            key: const ValueKey('study-partner-block-confirm'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Block'),
+          ),
+        ],
+      ),
+    );
+    if (ok == true && context.mounted) {
+      await _run(
+        context,
+        ref,
+        () => ref.read(studyPartnerServiceProvider).block(p.id),
+        done: 'Blocked ${p.partnerName}.',
       );
     }
   }

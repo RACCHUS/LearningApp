@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 239 immutable migrations
--- Generated: 2026-12-07T08:06:57.151089Z
+-- Generated: 2026-12-07T08:18:45.198418Z
 -- ====================================================================
 
 BEGIN;
@@ -69735,7 +69735,8 @@ INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261
 -- [239/239] Migration: 20261213140000_study_partners.sql
 -- --------------------------------------------------------------------
 -- Manager mode Phase 8, study partners, server side
--- (LEARNINGAPP_MANAGER_MODE_STUDY_PARTNERS_PLAN_V1_0_2026-12-07.md, SP-1).
+-- (LEARNINGAPP_MANAGER_MODE_STUDY_PARTNERS_PLAN_V1_0_2026-12-07.md, SP-1 and
+-- SP-2 together: Phase 4's report and block were merged first).
 -- An adult who asks for a study partner on a goal or course is suggested one
 -- other adult who asked for the same one. Both say yes before anything is
 -- shown beyond a first name and the course; then each sees how many of the
@@ -69756,9 +69757,13 @@ INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261
 --   * Leaving, declining, stopping and account deletion delete the pairing and
 --     its cheers. Only an ids-only "not again" row stays, so the two are never
 --     suggested to each other again; it goes with either account.
+--   * Report and block from the first day, through Manager mode Phase 4's
+--     system: a report goes to public.moderation_reports (target type
+--     'study_partner') and ends the pairing; a block is a Phase 4 block
+--     (private.people_block), and any block between two people, however it was
+--     made, ends their pairings and stops them being suggested to each other.
+--     An administrator can bar an account from study partners.
 --   * No analytics, no notifications, no email, no AI: database rows only.
--- Report and block come from Manager mode Phase 4 in SP-2; the switch is not
--- turned on before they are live.
 
 INSERT INTO private.site_feature_controls
   (feature_key, label, category, kind, enabled, maturity, release_ready, description)
@@ -69766,6 +69771,18 @@ VALUES
  ('people.study_partners', 'Study partners (People in Progress)', 'Learning', 'release', false, 'experimental', false,
   'Adults who ask for a study partner on the same goal or course are suggested to each other; first name, course and days studied only; no messages; needs people.manager_mode')
 ON CONFLICT (feature_key) DO NOTHING;
+
+-- Report target types: every value Phase 4 left (20261213130000), one added.
+ALTER TABLE public.moderation_reports
+  DROP CONSTRAINT IF EXISTS moderation_reports_target_type_check;
+ALTER TABLE public.moderation_reports
+  ADD CONSTRAINT moderation_reports_target_type_check
+  CHECK (target_type IN (
+    'course', 'lesson', 'study_set', 'word_list', 'curriculum',
+    'resource', 'question', 'profile', 'community_question', 'community_answer',
+    'lesson_contribution', 'manager_note', 'manager_assignment', 'manager_note_reply',
+    'study_partner'
+  ));
 
 -- Tables ----------------------------------------------------------------------
 
@@ -69817,7 +69834,8 @@ CREATE TABLE private.partner_not_again (
   user_a uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   user_b uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   ended_by uuid REFERENCES auth.users(id) ON DELETE CASCADE,
-  reason text NOT NULL CHECK (reason IN ('declined', 'left', 'stopped', 'lapsed')),
+  reason text NOT NULL CHECK (reason IN ('declined', 'left', 'stopped', 'lapsed', 'reported',
+                                         'blocked', 'barred')),
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (user_a, user_b),
   CONSTRAINT partner_not_again_order CHECK (user_a < user_b)
@@ -69825,11 +69843,31 @@ CREATE TABLE private.partner_not_again (
 CREATE INDEX partner_not_again_b_idx ON private.partner_not_again (user_b);
 CREATE INDEX partner_not_again_ended_by_idx ON private.partner_not_again (ended_by, created_at);
 
+-- Accounts an administrator has barred from study partners.
+CREATE TABLE private.partner_barred (
+  user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  barred_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+  barred_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- The moderator's copy of who was reported, kept until the report is resolved
+-- (the pairing itself is deleted when it is reported).
+CREATE TABLE private.partner_reports (
+  report_id uuid PRIMARY KEY REFERENCES public.moderation_reports(id) ON DELETE CASCADE,
+  reported_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  reported_name text NOT NULL,
+  course_title text,
+  proposed_at timestamptz NOT NULL,
+  started_at timestamptz,
+  cheers_from_reported integer NOT NULL DEFAULT 0
+);
+CREATE INDEX partner_reports_reported_idx ON private.partner_reports (reported_id);
+
 DO $$
 DECLARE t text;
 BEGIN
   FOREACH t IN ARRAY ARRAY['partner_profiles', 'partner_requests', 'partner_pairings',
-    'partner_cheers', 'partner_not_again'] LOOP
+    'partner_cheers', 'partner_not_again', 'partner_barred', 'partner_reports'] LOOP
     EXECUTE format('ALTER TABLE private.%I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('REVOKE ALL ON TABLE private.%I FROM PUBLIC, anon, authenticated', t);
   END LOOP;
@@ -69837,7 +69875,8 @@ END $$;
 
 -- Helpers (not callable by clients) -------------------------------------------
 
--- An account that may take part: signed up (not a guest) and a stated adult.
+-- An account that may take part: signed up (not a guest), a stated adult, and
+-- not barred by an administrator.
 CREATE FUNCTION private.partner_eligible(p_user uuid)
 RETURNS boolean
 LANGUAGE sql
@@ -69848,6 +69887,7 @@ AS $$
   SELECT p_user IS NOT NULL
      AND EXISTS (SELECT 1 FROM auth.users AS u WHERE u.id = p_user AND u.is_anonymous IS FALSE)
      AND private.manager_age_band(p_user) = 'adult'
+     AND NOT EXISTS (SELECT 1 FROM private.partner_barred AS b WHERE b.user_id = p_user)
 $$;
 
 -- Called right after private.manager_require_caller() (which checks
@@ -69864,6 +69904,9 @@ AS $$
 BEGIN
   IF NOT private.site_feature_enabled('people.study_partners') THEN
     RAISE EXCEPTION 'feature_disabled' USING ERRCODE = '42501';
+  END IF;
+  IF p_adult_only AND EXISTS (SELECT 1 FROM private.partner_barred AS b WHERE b.user_id = p_user) THEN
+    RAISE EXCEPTION 'not_available' USING ERRCODE = '42501';
   END IF;
   IF p_adult_only AND NOT private.partner_eligible(p_user) THEN
     RAISE EXCEPTION 'adults_only' USING ERRCODE = '42501';
@@ -70043,6 +70086,7 @@ BEGIN
      AND pr.last_seen_at > now() - interval '14 days'
      AND private.partner_eligible(r.user_id)
      AND private.partner_pairing_of(r.user_id, p_type, p_root) IS NULL
+     AND NOT private.people_blocked_between(p_user, r.user_id)
      AND NOT EXISTS (SELECT 1 FROM private.partner_not_again AS n
                       WHERE n.user_a = least(p_user, r.user_id)
                         AND n.user_b = greatest(p_user, r.user_id))
@@ -70090,6 +70134,50 @@ CREATE TRIGGER partner_age_statement_delete_cleanup
   AFTER DELETE ON private.manager_age_statements
   FOR EACH ROW EXECUTE FUNCTION private.partner_age_statement_guard();
 
+-- Any block between two people (Phase 4's private.people_blocks, from a note,
+-- a group or a study partner) ends their pairings on every course, and they
+-- are never suggested to each other again.
+CREATE FUNCTION private.partner_block_ends()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  DELETE FROM private.partner_pairings AS p
+   WHERE p.user_a = least(NEW.blocker_id, NEW.blocked_id)
+     AND p.user_b = greatest(NEW.blocker_id, NEW.blocked_id);
+  IF EXISTS (SELECT 1 FROM private.partner_profiles AS p WHERE p.user_id = NEW.blocker_id)
+     AND EXISTS (SELECT 1 FROM private.partner_profiles AS p WHERE p.user_id = NEW.blocked_id) THEN
+    INSERT INTO private.partner_not_again (user_a, user_b, ended_by, reason)
+    VALUES (least(NEW.blocker_id, NEW.blocked_id), greatest(NEW.blocker_id, NEW.blocked_id),
+            NEW.blocker_id, 'blocked')
+    ON CONFLICT (user_a, user_b) DO UPDATE SET reason = 'blocked', ended_by = EXCLUDED.ended_by;
+  END IF;
+  RETURN NULL;
+END;
+$$;
+CREATE TRIGGER partner_block_ends AFTER INSERT ON private.people_blocks
+  FOR EACH ROW EXECUTE FUNCTION private.partner_block_ends();
+
+-- A resolved report keeps no copy of who was reported.
+CREATE FUNCTION private.partner_report_resolved()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+BEGIN
+  DELETE FROM private.partner_reports AS r WHERE r.report_id = NEW.id;
+  RETURN NULL;
+END;
+$$;
+CREATE TRIGGER partner_report_resolved
+  AFTER UPDATE OF status ON public.moderation_reports
+  FOR EACH ROW
+  WHEN (NEW.status IN ('actioned', 'dismissed') AND NEW.target_type = 'study_partner')
+  EXECUTE FUNCTION private.partner_report_resolved();
+
 DO $$
 DECLARE f text;
 BEGIN
@@ -70105,7 +70193,9 @@ BEGIN
     'private.partner_course_content(text, uuid)',
     'private.partner_days_last_7(uuid, text, uuid)',
     'private.partner_try_match(uuid, text, uuid)',
-    'private.partner_age_statement_guard()'] LOOP
+    'private.partner_age_statement_guard()',
+    'private.partner_block_ends()',
+    'private.partner_report_resolved()'] LOOP
     EXECUTE format('REVOKE ALL ON FUNCTION %s FROM PUBLIC, anon, authenticated, service_role', f);
   END LOOP;
 END $$;
@@ -70390,10 +70480,178 @@ BEGIN
 END;
 $$;
 
+-- Report and block --------------------------------------------------------------
+
+-- Report the partner or suggested partner in one pairing. The pairing ends at
+-- once for both (they are never suggested to each other again), the app's
+-- moderators see the report, and the caller may block them too.
+CREATE FUNCTION public.report_study_partner(
+  p_pairing uuid, p_reason text, p_details text DEFAULT NULL, p_also_block boolean DEFAULT false
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid := private.manager_require_caller();
+  v_pair record;
+  v_other uuid;
+  v_report uuid;
+  v_blocked boolean := false;
+BEGIN
+  PERFORM private.partner_check(v_user, true);
+  IF p_reason IS NULL OR p_reason NOT IN ('spam', 'harassment', 'inappropriate', 'other') THEN
+    RAISE EXCEPTION 'invalid_reason' USING ERRCODE = '22023';
+  END IF;
+  IF p_details IS NOT NULL AND char_length(p_details) > 500 THEN
+    RAISE EXCEPTION 'invalid_details' USING ERRCODE = '22023';
+  END IF;
+  v_other := private.partner_other(p_pairing, v_user);
+  SELECT * INTO v_pair FROM private.partner_pairings AS p WHERE p.id = p_pairing;
+  IF v_other IS NULL OR NOT FOUND THEN
+    RAISE EXCEPTION 'not_found' USING ERRCODE = '42501';
+  END IF;
+
+  -- Same lock key and hourly limit as submit_moderation_report.
+  PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('moderation_report_rate_limit'),
+                                           pg_catalog.hashtext(v_user::text));
+  IF (SELECT count(*) FROM public.moderation_reports AS m
+       WHERE m.reporter_id = v_user AND m.created_at > now() - interval '1 hour') >= 10 THEN
+    RAISE EXCEPTION 'rate_limited' USING ERRCODE = '54000';
+  END IF;
+  INSERT INTO public.moderation_reports (reporter_id, target_type, target_id, reason, description)
+  VALUES (v_user, 'study_partner', p_pairing, p_reason, nullif(btrim(coalesce(p_details, '')), ''))
+  RETURNING id INTO v_report;
+  INSERT INTO private.partner_reports
+    (report_id, reported_id, reported_name, course_title, proposed_at, started_at,
+     cheers_from_reported)
+  VALUES (v_report, v_other,
+          coalesce((SELECT p.first_name FROM private.partner_profiles AS p WHERE p.user_id = v_other), ''),
+          private.manager_item_title(v_pair.root_type, v_pair.root_id),
+          v_pair.proposed_at, v_pair.started_at,
+          (SELECT count(*) FROM private.partner_cheers AS c
+            WHERE c.pairing_id = p_pairing AND c.from_user = v_other));
+
+  DELETE FROM private.partner_pairings AS p WHERE p.id = p_pairing;
+  INSERT INTO private.partner_not_again (user_a, user_b, ended_by, reason)
+  VALUES (least(v_user, v_other), greatest(v_user, v_other), v_user, 'reported')
+  ON CONFLICT (user_a, user_b) DO UPDATE SET reason = 'reported', ended_by = EXCLUDED.ended_by;
+  -- A block Phase 4 refuses (a guardian link, too many blocks) leaves the report.
+  IF coalesce(p_also_block, false) THEN
+    BEGIN
+      PERFORM private.people_block(v_user, v_other);
+      v_blocked := true;
+    EXCEPTION WHEN SQLSTATE 'P0001' THEN
+      v_blocked := false;
+    END;
+  END IF;
+  RETURN pg_catalog.jsonb_build_object('reported', true, 'blocked', v_blocked);
+END;
+$$;
+
+-- Block the partner or suggested partner in one pairing (a Phase 4 block:
+-- private.partner_block_ends ends the pairing).
+CREATE FUNCTION public.block_study_partner(p_pairing uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_user uuid := private.manager_require_caller();
+  v_other uuid;
+BEGIN
+  PERFORM private.partner_check(v_user, true);
+  v_other := private.partner_other(p_pairing, v_user);
+  IF v_other IS NULL THEN
+    RAISE EXCEPTION 'not_found' USING ERRCODE = '42501';
+  END IF;
+  PERFORM private.people_block(v_user, v_other);
+  RETURN pg_catalog.jsonb_build_object('blocked', true);
+END;
+$$;
+
+-- Moderators only: who was reported. Not behind either switch, so a report
+-- stays reviewable after a switch is turned off.
+CREATE FUNCTION public.get_reported_study_partner(p_report uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_type text;
+  v_copy record;
+BEGIN
+  IF NOT private.is_moderator() THEN
+    RAISE EXCEPTION 'moderators_only' USING ERRCODE = '42501';
+  END IF;
+  SELECT r.target_type INTO v_type FROM public.moderation_reports AS r WHERE r.id = p_report;
+  IF v_type IS DISTINCT FROM 'study_partner' THEN
+    RAISE EXCEPTION 'not_a_study_partner_report' USING ERRCODE = '22023';
+  END IF;
+  SELECT * INTO v_copy FROM private.partner_reports AS c WHERE c.report_id = p_report;
+  IF NOT FOUND THEN
+    RETURN pg_catalog.jsonb_build_object('available', false);
+  END IF;
+  RETURN pg_catalog.jsonb_build_object(
+    'available', true, 'reported_id', v_copy.reported_id, 'reported_name', v_copy.reported_name,
+    'course_title', v_copy.course_title,
+    'proposed_at', v_copy.proposed_at, 'started_at', v_copy.started_at,
+    'cheers_from_reported', v_copy.cheers_from_reported,
+    'barred', EXISTS (SELECT 1 FROM private.partner_barred AS b WHERE b.user_id = v_copy.reported_id));
+END;
+$$;
+
+-- Administrators only: bar an account from study partners (its requests,
+-- suggestions and partnerships are deleted, and it reads {"available": false})
+-- or lift the bar. Works whatever the switches say.
+CREATE FUNCTION public.admin_bar_from_study_partners(p_user uuid, p_barred boolean)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  r record;
+BEGIN
+  PERFORM private.require_administrator();
+  IF p_user IS NULL OR p_barred IS NULL
+     OR NOT EXISTS (SELECT 1 FROM auth.users AS u WHERE u.id = p_user) THEN
+    RAISE EXCEPTION 'not_found' USING ERRCODE = '22023';
+  END IF;
+  IF NOT p_barred THEN
+    DELETE FROM private.partner_barred AS b WHERE b.user_id = p_user;
+    RETURN pg_catalog.jsonb_build_object('barred', false);
+  END IF;
+  INSERT INTO private.partner_barred (user_id, barred_by)
+  VALUES (p_user, (SELECT auth.uid()))
+  ON CONFLICT (user_id) DO NOTHING;
+  FOR r IN DELETE FROM private.partner_pairings AS p
+            WHERE p_user IN (p.user_a, p.user_b)
+            RETURNING p.user_a, p.user_b LOOP
+    INSERT INTO private.partner_not_again (user_a, user_b, ended_by, reason)
+    VALUES (r.user_a, r.user_b, NULL, 'barred')
+    ON CONFLICT (user_a, user_b) DO NOTHING;
+  END LOOP;
+  DELETE FROM private.partner_profiles AS p WHERE p.user_id = p_user;
+  RETURN pg_catalog.jsonb_build_object('barred', true);
+END;
+$$;
+
 DO $$
 DECLARE f text;
 BEGIN
   FOREACH f IN ARRAY ARRAY[
+    'public.report_study_partner(uuid, text, text, boolean)',
+    'public.block_study_partner(uuid)',
+    'public.get_reported_study_partner(uuid)',
+    'public.admin_bar_from_study_partners(uuid, boolean)',
     'public.get_my_study_partners()',
     'public.request_study_partner(text, uuid, text)',
     'public.find_study_partner(text, uuid)',

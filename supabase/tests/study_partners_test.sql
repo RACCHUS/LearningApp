@@ -1,13 +1,15 @@
--- Manager mode Phase 8, study partners (SP-1): every way round the server
+-- Manager mode Phase 8, study partners (SP-1, SP-2): every way round the server
 -- checks. The switches, signed-out callers and guests, adults only, first
 -- names, matching (same course, longest waiting, never stale, never a teenager
 -- or an unknown age), answers, what a partner sees, cheers, leaving, stopping,
--- the decline cap, lapsed suggestions, the fixed age and account deletion.
+-- the decline cap, lapsed suggestions, the fixed age and account deletion;
+-- and (SP-2) reporting, blocking from here or anywhere else in Manager mode,
+-- what a moderator sees, and the administrator's bar.
 -- All records are synthetic; the whole fixture rolls back.
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(87);
+SELECT plan(129);
 
 SELECT ok((SELECT NOT enabled AND NOT release_ready FROM private.site_feature_controls
             WHERE feature_key = 'people.study_partners'),
@@ -37,12 +39,12 @@ $$ SELECT r FROM jsonb_array_elements(public.get_my_study_partners()->'requests'
 GRANT EXECUTE ON FUNCTION pg_temp.act_as(integer), pg_temp.person(integer), pg_temp.year_ago(integer),
   pg_temp.goal(integer), pg_temp.request(integer) TO authenticated, anon;
 
--- Five published goals and a draft. Goal 1 has a concept and a lesson node.
+-- Six published goals and a draft. Goal 1 has a concept and a lesson node.
 INSERT INTO public.learning_targets (id, target_type, title, slug, status, is_public, review_status, created_by)
 SELECT pg_temp.goal(n), 'career', 'sp goal ' || n, 'sp-goal-' || n,
        CASE WHEN n = 9 THEN 'draft' ELSE 'published' END, n <> 9,
        CASE WHEN n = 9 THEN 'unreviewed' ELSE 'approved' END, pg_temp.person(1)
-  FROM unnest(ARRAY[1, 2, 3, 4, 9]) AS n;
+  FROM unnest(ARRAY[1, 2, 3, 4, 5, 6, 9]) AS n;
 INSERT INTO public.target_versions (id, target_id, version_code, title, status) VALUES
  ('5b0d0000-0000-4000-8000-000000000211', pg_temp.goal(1), 'v1', 'sp one v1', 'published'),
  ('5b0d0000-0000-4000-8000-000000000212', pg_temp.goal(2), 'v1', 'sp two v1', 'published');
@@ -419,6 +421,183 @@ SELECT is((SELECT count(*)::int FROM private.partner_profiles WHERE user_id = pg
 SET LOCAL ROLE authenticated;
 SELECT pg_temp.act_as(2);
 SELECT is(pg_temp.request(1)->>'state', 'looking', 'Bo is looking again');
+
+-- Report, block and the administrator's bar (SP-2) ---------------------------------
+-- 12 Ivy · 13 Jon · 14 Kay · 15 Lou (adults) · 16 Mo (administrator) · 17 Ned (moderator)
+RESET ROLE;
+INSERT INTO auth.users (id, email, is_anonymous)
+SELECT pg_temp.person(n), 'sp-' || n || '@example.invalid', false FROM generate_series(12, 17) AS n;
+INSERT INTO public.moderation_roles (user_id, role) VALUES
+  (pg_temp.person(16), 'admin'), (pg_temp.person(17), 'moderator');
+UPDATE private.site_feature_controls SET enabled = true, release_ready = true
+ WHERE feature_key IN ('people.study_partners', 'people.manager_mode');
+SET LOCAL ROLE authenticated;
+SELECT pg_temp.act_as(12);
+SELECT public.state_my_birth_month(pg_temp.year_ago(42), 5);
+SELECT pg_temp.act_as(13);
+SELECT public.state_my_birth_month(pg_temp.year_ago(43), 5);
+SELECT pg_temp.act_as(14);
+SELECT public.state_my_birth_month(pg_temp.year_ago(44), 5);
+SELECT pg_temp.act_as(15);
+SELECT public.state_my_birth_month(pg_temp.year_ago(45), 5);
+SELECT pg_temp.act_as(16);
+SELECT public.state_my_birth_month(pg_temp.year_ago(46), 5);
+SELECT pg_temp.act_as(17);
+SELECT public.state_my_birth_month(pg_temp.year_ago(47), 5);
+
+SELECT pg_temp.act_as(12);
+SELECT public.request_study_partner('target', pg_temp.goal(5), 'Ivy');
+SELECT pg_temp.act_as(13);
+SELECT public.request_study_partner('target', pg_temp.goal(5), 'Jon');
+INSERT INTO ids SELECT 'p5', pg_temp.request(5)->'pairing'->>'id';
+SELECT public.answer_study_partner(pg_temp.id('p5'), true);
+SELECT pg_temp.act_as(12);
+SELECT public.answer_study_partner(pg_temp.id('p5'), true);
+SELECT public.send_study_partner_cheer(pg_temp.id('p5'), 'keep_going');
+
+SELECT pg_temp.act_as(14);
+SELECT throws_ok($$ SELECT public.report_study_partner(pg_temp.id('p5'), 'spam') $$, '42501', 'not_found',
+  'Only the two people can report their pairing');
+SELECT throws_ok($$ SELECT public.block_study_partner(pg_temp.id('p5')) $$, '42501', 'not_found',
+  '... or block from it');
+SELECT pg_temp.act_as(13);
+SELECT throws_ok($$ SELECT public.report_study_partner(pg_temp.id('p5'), 'minor_safety') $$, '22023',
+  'invalid_reason', 'Only the reasons the app offers adults');
+SELECT throws_ok($$ SELECT public.report_study_partner(pg_temp.id('p5'), 'other', repeat('x', 501)) $$,
+  '22023', 'invalid_details', 'Details are at most 500 characters');
+SELECT is(public.report_study_partner(pg_temp.id('p5'), 'harassment', 'Rude cheers'),
+  '{"reported": true, "blocked": false}'::jsonb, 'Jon reports Ivy');
+SELECT is(pg_temp.request(5)->>'state', 'looking', 'The pairing ends at once for Jon');
+SELECT throws_ok($$ SELECT public.report_study_partner(pg_temp.id('p5'), 'spam') $$, '42501', 'not_found',
+  'An ended pairing cannot be reported again');
+SELECT is(public.find_study_partner('target', pg_temp.goal(5))->>'suggested', 'false',
+  'Looking again does not suggest Ivy to Jon');
+SELECT pg_temp.act_as(12);
+SELECT is(pg_temp.request(5)->>'state', 'looking', '... and Ivy is simply looking again');
+SELECT throws_ok($$ SELECT public.get_reported_study_partner(
+    (SELECT id FROM public.moderation_reports WHERE target_id = pg_temp.id('p5'))) $$,
+  '42501', 'moderators_only', 'Only moderators read who was reported');
+RESET ROLE;
+SELECT is((SELECT count(*)::int FROM private.partner_pairings WHERE id = pg_temp.id('p5'))
+        + (SELECT count(*)::int FROM private.partner_cheers WHERE pairing_id = pg_temp.id('p5')), 0,
+  'The pairing and its cheers are deleted');
+SELECT ok(EXISTS (SELECT 1 FROM public.moderation_reports
+                   WHERE target_type = 'study_partner' AND target_id = pg_temp.id('p5')
+                     AND reporter_id = pg_temp.person(13) AND reason = 'harassment' AND status = 'pending'),
+  'The report is in the moderation queue');
+SELECT is((SELECT reason FROM private.partner_not_again
+            WHERE user_a = least(pg_temp.person(12), pg_temp.person(13))
+              AND user_b = greatest(pg_temp.person(12), pg_temp.person(13))), 'reported',
+  'An ids-only not-again row says it was reported');
+INSERT INTO ids SELECT 'r5', id::text FROM public.moderation_reports WHERE target_id = pg_temp.id('p5');
+
+SET LOCAL ROLE authenticated;
+SELECT pg_temp.act_as(17);
+SELECT is(public.get_reported_study_partner(pg_temp.id('r5')) - 'proposed_at' - 'started_at',
+  jsonb_build_object('available', true, 'reported_id', pg_temp.person(12), 'reported_name', 'Ivy',
+    'course_title', 'sp goal 5', 'cheers_from_reported', 1, 'barred', false),
+  'The moderator sees who was reported, on which course, and nothing about the reporter');
+SELECT throws_ok($$ SELECT public.admin_bar_from_study_partners(pg_temp.person(12), true) $$, '42501',
+  'Administrator authorization required', 'A moderator cannot bar');
+SELECT pg_temp.act_as(12);
+SELECT throws_ok($$ SELECT public.admin_bar_from_study_partners(pg_temp.person(13), true) $$, '42501',
+  'Administrator authorization required', 'Nor can a learner');
+SELECT pg_temp.act_as(16);
+SELECT is(public.admin_bar_from_study_partners(pg_temp.person(12), true), '{"barred": true}'::jsonb,
+  'The administrator bars Ivy');
+SELECT is(public.get_reported_study_partner(pg_temp.id('r5'))->'barred', 'true'::jsonb,
+  'The report shows she is barred');
+SELECT pg_temp.act_as(12);
+SELECT is(public.get_my_study_partners(), '{"available": false}'::jsonb, 'Barred, Ivy sees nothing');
+SELECT throws_ok($$ SELECT public.request_study_partner('target', pg_temp.goal(6), 'Ivy') $$, '42501',
+  'not_available', '... and cannot ask, without being told she is under 18');
+RESET ROLE;
+SELECT is((SELECT count(*)::int FROM private.partner_profiles WHERE user_id = pg_temp.person(12))
+        + (SELECT count(*)::int FROM private.partner_requests WHERE user_id = pg_temp.person(12)), 0,
+  'Barring deletes her name and requests');
+SET LOCAL ROLE authenticated;
+SELECT pg_temp.act_as(17);
+SELECT lives_ok($$ SELECT public.apply_moderation_action(pg_temp.id('r5'), 'dismiss', 'Checked', NULL) $$,
+  'The moderator resolves the report');
+SELECT is(public.get_reported_study_partner(pg_temp.id('r5')), '{"available": false}'::jsonb,
+  'A resolved report keeps no copy of who was reported');
+SELECT pg_temp.act_as(16);
+SELECT is(public.admin_bar_from_study_partners(pg_temp.person(12), false), '{"barred": false}'::jsonb,
+  'The administrator lifts the bar');
+SELECT pg_temp.act_as(12);
+SELECT is(public.get_my_study_partners()->'available', 'true'::jsonb, 'Ivy can take part again');
+
+-- Block from a suggestion: Kay and Lou on goal 6.
+SELECT pg_temp.act_as(14);
+SELECT public.request_study_partner('target', pg_temp.goal(6), 'Kay');
+SELECT pg_temp.act_as(15);
+SELECT public.request_study_partner('target', pg_temp.goal(6), 'Lou');
+INSERT INTO ids SELECT 'p6', pg_temp.request(6)->'pairing'->>'id';
+SELECT is(public.block_study_partner(pg_temp.id('p6')), '{"blocked": true}'::jsonb, 'Lou blocks Kay');
+SELECT is(pg_temp.request(6)->>'state', 'looking', 'The suggestion ends at once');
+RESET ROLE;
+SELECT ok(private.people_blocked_between(pg_temp.person(14), pg_temp.person(15)),
+  'It is a Manager mode block (Phase 4)');
+SELECT is((SELECT reason FROM private.partner_not_again
+            WHERE user_a = least(pg_temp.person(14), pg_temp.person(15))
+              AND user_b = greatest(pg_temp.person(14), pg_temp.person(15))), 'blocked',
+  'An ids-only not-again row says it was blocked');
+-- Without that row (say it went with a restated age), the block alone keeps them apart.
+DELETE FROM private.partner_not_again
+ WHERE user_a = least(pg_temp.person(14), pg_temp.person(15))
+   AND user_b = greatest(pg_temp.person(14), pg_temp.person(15));
+SET LOCAL ROLE authenticated;
+SELECT pg_temp.act_as(14);
+SELECT is(public.find_study_partner('target', pg_temp.goal(6))->>'suggested', 'false',
+  'Blocked people are never suggested to each other');
+
+-- Report and block together: Ivy asks on goal 6 and is suggested Kay.
+SELECT pg_temp.act_as(12);
+SELECT public.request_study_partner('target', pg_temp.goal(6), 'Ivy');
+INSERT INTO ids SELECT 'p7', pg_temp.request(6)->'pairing'->>'id';
+SELECT ok(pg_temp.id('p7') IS NOT NULL, 'Ivy is suggested Kay');
+SELECT is(public.report_study_partner(pg_temp.id('p7'), 'spam', NULL, true),
+  '{"reported": true, "blocked": true}'::jsonb, 'Ivy reports and blocks Kay');
+RESET ROLE;
+SELECT ok(private.people_blocked_between(pg_temp.person(12), pg_temp.person(14)), 'Both are recorded');
+
+-- A block made anywhere else in Manager mode ends a partnership too.
+SET LOCAL ROLE authenticated;
+SELECT pg_temp.act_as(15);
+SELECT public.request_study_partner('target', pg_temp.goal(5), 'Lou');
+INSERT INTO ids SELECT 'p8', pg_temp.request(5)->'pairing'->>'id';
+SELECT ok(pg_temp.id('p8') IS NOT NULL, 'Lou is suggested Jon on goal 5');
+RESET ROLE;
+SELECT private.people_block(pg_temp.person(13), pg_temp.person(15));
+SELECT is((SELECT count(*)::int FROM private.partner_pairings WHERE id = pg_temp.id('p8')), 0,
+  'A block between them from a group ends the suggestion');
+SELECT is((SELECT reason FROM private.partner_not_again
+            WHERE user_a = least(pg_temp.person(13), pg_temp.person(15))
+              AND user_b = greatest(pg_temp.person(13), pg_temp.person(15))), 'blocked',
+  '... and they are not suggested again');
+SELECT is((SELECT count(*)::int FROM private.partner_not_again
+            WHERE pg_temp.person(16) IN (user_a, user_b)), 0,
+  'A block between people who never used study partners leaves no study-partner row');
+SELECT private.people_block(pg_temp.person(16), pg_temp.person(17));
+SELECT is((SELECT count(*)::int FROM private.partner_not_again
+            WHERE pg_temp.person(16) IN (user_a, user_b)), 0, '... checked');
+
+-- Privileges.
+SELECT ok(NOT has_function_privilege('anon', 'public.report_study_partner(uuid, text, text, boolean)', 'EXECUTE')
+      AND NOT has_function_privilege('anon', 'public.block_study_partner(uuid)', 'EXECUTE')
+      AND NOT has_function_privilege('anon', 'public.get_reported_study_partner(uuid)', 'EXECUTE')
+      AND NOT has_function_privilege('anon', 'public.admin_bar_from_study_partners(uuid, boolean)', 'EXECUTE'),
+  'Signed-out callers can call none of the report, block or bar functions');
+SELECT ok(NOT has_table_privilege('authenticated', 'private.partner_barred', 'SELECT')
+      AND NOT has_table_privilege('authenticated', 'private.partner_reports', 'SELECT'),
+  'Nobody reads the bar list or the copies directly');
+
+-- Deleting the reported account removes the copy; the report stays.
+INSERT INTO ids VALUES ('r7', (SELECT id::text FROM public.moderation_reports WHERE target_id = pg_temp.id('p7')));
+DELETE FROM auth.users WHERE id = pg_temp.person(14);
+SELECT is((SELECT count(*)::int FROM private.partner_reports WHERE report_id = pg_temp.id('r7')), 0,
+  'Deleting the reported account removes the moderator''s copy');
+SELECT ok(EXISTS (SELECT 1 FROM public.moderation_reports WHERE id = pg_temp.id('r7')), '... the report stays');
 
 -- Switch off again --------------------------------------------------------------------------------
 RESET ROLE;
