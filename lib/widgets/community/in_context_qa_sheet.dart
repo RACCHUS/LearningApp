@@ -26,6 +26,7 @@ import 'package:learning_pwa/widgets/community/bookmarked_explanations_sheet.dar
 import 'package:learning_pwa/widgets/community/qa_audit_log_list.dart';
 import 'package:learning_pwa/widgets/community/answer_revisions_dialog.dart';
 import 'package:learning_pwa/widgets/community/qa_review_dialogs.dart';
+import 'package:learning_pwa/widgets/content/freshness_label.dart';
 
 part 'qa_sheet/faqs_tab.dart';
 part 'qa_sheet/ask_tab.dart';

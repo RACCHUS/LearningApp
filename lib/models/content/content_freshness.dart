@@ -1,0 +1,163 @@
+import 'package:learning_pwa/data/seed_faqs_catalog.dart';
+
+/// What a learner is told about how current a fact is (content freshness
+/// plan FR-3, docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md Part 2).
+///
+/// Overdue and could-not-confirm items stay visible with a note: they are
+/// never hidden for being old (owner decision, 2026-12-06).
+enum FreshnessStatus { current, overdue, couldNotConfirm, notChecked }
+
+/// The kinds of item the server read `get_content_freshness` knows.
+enum FreshnessItemKind {
+  targetVersion('target_version'),
+  officialLink('official_link'),
+  licensePathway('license_pathway'),
+  examReferenceManifest('exam_reference_manifest');
+
+  const FreshnessItemKind(this.wireName);
+  final String wireName;
+}
+
+class FreshnessSource {
+  const FreshnessSource({required this.title, this.url});
+
+  final String title;
+  final Uri? url;
+
+  static FreshnessSource? fromJson(Object? raw) {
+    if (raw is! Map) return null;
+    final title = raw['title'];
+    if (title is! String || title.trim().isEmpty) return null;
+    final url = raw['url'] is String ? Uri.tryParse(raw['url'] as String) : null;
+    return FreshnessSource(
+      title: title.trim(),
+      url: url != null && url.scheme == 'https' ? url : null,
+    );
+  }
+}
+
+class FreshnessCheck {
+  const FreshnessCheck({
+    required this.checkedAt,
+    required this.checkerKind,
+    required this.checkerLabel,
+    required this.result,
+    this.method,
+    this.sources = const [],
+    this.comparisonRecorded = true,
+  });
+
+  final DateTime checkedAt;
+
+  /// 'ai', 'person' or 'automatic'.
+  final String checkerKind;
+  final String checkerLabel;
+
+  /// 'confirmed', 'changed' or 'could_not_confirm'.
+  final String result;
+  final String? method;
+  final List<FreshnessSource> sources;
+
+  /// False when the record says only that the item was marked as checked.
+  final bool comparisonRecorded;
+}
+
+class ContentFreshness {
+  const ContentFreshness({
+    required this.status,
+    this.lastChangedAt,
+    this.sourceEdition,
+    this.checkBy,
+    this.sourceChanged = false,
+    this.lastCheck,
+  });
+
+  final FreshnessStatus status;
+  final DateTime? lastChangedAt;
+  final String? sourceEdition;
+  final DateTime? checkBy;
+
+  /// The publisher released something newer since the last check.
+  final bool sourceChanged;
+  final FreshnessCheck? lastCheck;
+
+  /// The first source with a link, to point learners at the official text.
+  Uri? get officialUrl {
+    for (final s in lastCheck?.sources ?? const <FreshnessSource>[]) {
+      if (s.url != null) return s.url;
+    }
+    return null;
+  }
+
+  /// The same rules as the server read, for items checked on the device.
+  static FreshnessStatus statusFor({
+    required DateTime today,
+    DateTime? checkedAt,
+    String? result,
+    DateTime? checkBy,
+    bool sourceChanged = false,
+  }) {
+    if (result == 'could_not_confirm') return FreshnessStatus.couldNotConfirm;
+    // Compare calendar days, whatever time zone each date was parsed in.
+    final day = DateTime.utc(today.year, today.month, today.day);
+    final due = checkBy == null ? null : DateTime.utc(checkBy.year, checkBy.month, checkBy.day);
+    if (sourceChanged || (due != null && !due.isAfter(day))) {
+      return FreshnessStatus.overdue;
+    }
+    if (checkedAt == null) return FreshnessStatus.notChecked;
+    return FreshnessStatus.current;
+  }
+
+  /// One row of `get_content_freshness`.
+  factory ContentFreshness.fromJson(Map<String, dynamic> json) {
+    final check = json['last_check'];
+    FreshnessCheck? lastCheck;
+    if (check is Map) {
+      final at = DateTime.tryParse('${check['checked_at']}');
+      if (at != null) {
+        lastCheck = FreshnessCheck(
+          checkedAt: at,
+          checkerKind: '${check['checker_kind'] ?? ''}',
+          checkerLabel: '${check['checker_label'] ?? ''}',
+          result: '${check['result'] ?? ''}',
+          method: check['method'] as String?,
+          sources: [
+            for (final s in (check['sources'] as List? ?? const []))
+              if (FreshnessSource.fromJson(s) case final source?) source,
+          ],
+        );
+      }
+    }
+    return ContentFreshness(
+      status: switch (json['status']) {
+        'current' => FreshnessStatus.current,
+        'overdue' => FreshnessStatus.overdue,
+        'could_not_confirm' => FreshnessStatus.couldNotConfirm,
+        _ => FreshnessStatus.notChecked,
+      },
+      lastChangedAt: DateTime.tryParse('${json['last_changed_at']}'),
+      sourceEdition: json['source_edition'] as String?,
+      checkBy: DateTime.tryParse('${json['check_by']}'),
+      sourceChanged: json['source_changed'] == true,
+      lastCheck: lastCheck,
+    );
+  }
+
+  /// A built-in FAQ answer, dated in `data/seed_faqs/seed_faqs_manifest.json`.
+  factory ContentFreshness.fromSeedFaq(SeedFaqFreshness f, {required DateTime today}) {
+    final url = f.checkedAgainstUrl == null ? null : Uri.tryParse(f.checkedAgainstUrl!);
+    return ContentFreshness(
+      status: statusFor(today: today, checkedAt: f.checkedAt, result: 'confirmed', checkBy: f.checkBy),
+      lastChangedAt: f.lastChanged,
+      checkBy: f.checkBy,
+      lastCheck: FreshnessCheck(
+        checkedAt: f.checkedAt,
+        checkerKind: f.checkerKind,
+        checkerLabel: f.checkerLabel,
+        result: 'confirmed',
+        sources: [FreshnessSource(title: f.checkedAgainst, url: url)],
+        comparisonRecorded: f.comparisonRecorded,
+      ),
+    );
+  }
+}

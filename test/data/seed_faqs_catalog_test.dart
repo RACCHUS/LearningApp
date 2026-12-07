@@ -86,6 +86,14 @@ void main() {
                 as Map<String, dynamic>)['title'],
             reason: id,
           );
+          final firstSource =
+              (latest['sources'] as List<dynamic>).first as Map<String, dynamic>;
+          expect(actual.checkedAgainstUrl, firstSource['url'], reason: id);
+          expect(
+            actual.comparisonRecorded,
+            !(latest['method'] as String).startsWith('Marked as verified'),
+            reason: id,
+          );
         }
         expect(SeedFaqsCatalog.freshness.length, 36);
       },

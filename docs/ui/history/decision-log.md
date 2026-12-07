@@ -197,3 +197,12 @@ Manager mode, Phase 2 of [`docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md`](
 | # | Finding | Resolution |
 |---|---|---|
 | **J1** | **The owner decided (decisions 1, 2 and 11, 2026-12-06) that people can share their learning with family and friends, suggest what to study and leave notes; that for adults a suggestion is only a suggestion; and that a parent's suggestion leads for their under-18 child.** | §5.2 gains case 2a (`AssignedActivity`) and §5.2.0: adults see one quiet suggestion line under the Continue card; a parent's suggestion is primary for their teen after any half-done activity. §8.2 records the one exception. §5.1B lists the suggestion line. §5.5 gains a People card opening `/progress/people`, where the manager's side is called Manager mode and the learner's side names the person ("Shared with Mum"). All of it is hidden while `people.manager_mode` and `people.assignments_in_learn` are off. |
+
+### 1.13 Changes in v1.10 (2026-12-07)
+
+Content freshness labels, FR-3 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md`](../../product/CONTENT_FRESHNESS_FOR_LEARNERS.md), built behind `content.freshness_labels` (default off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **K1** | **The owner decided (2026-12-06) that facts carry dates learners can see, that overdue facts stay visible with a note, and that the label always says who checked it (AI, person, automatic).** The first real check of the regulated FAQ answers (#557) found 22 of 24 wrong, which shows why learners need to see when and how a fact was checked. | New rule file [`../visual/freshness-labels.md`](../visual/freshness-labels.md): one shared quiet line, only on fact-bearing items, `info`/`warning` with icons (never red) for overdue and could-not-confirm, honest checker wording, calendar dates shown as stored, a details sheet that ends with "a check is not a guarantee". |
+

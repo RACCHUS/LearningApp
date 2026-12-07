@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../models/assessment_engine/exam_reference_manifest.dart';
+import '../../models/content/content_freshness.dart';
+import '../content/freshness_label.dart';
 import '../../models/learning_target.dart';
 import '../../services/assessment/exam_reference_manifest_service.dart';
 import '../../services/assessment/exam_reference_drill_event_service.dart';
@@ -188,6 +190,10 @@ class _ExamPreparationOverviewCardState
         Text(
           'Reviewed reference list (revision ${revision.revision}). Confirm the latest rules with the exam provider.',
           key: const Key('exam-reference-reviewed'),
+        ),
+        ContentFreshnessLabel(
+          kind: FreshnessItemKind.examReferenceManifest,
+          itemKey: revision.id,
         ),
         const SizedBox(height: 8),
         for (final book in revision.references)

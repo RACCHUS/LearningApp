@@ -359,6 +359,10 @@ extension _QaFaqsTab on InContextQaSheetState {
               ),
             ),
           ],
+          // Built-in FAQ answers: when this was last checked and against what
+          // (content freshness FR-3; nothing shows while the switch is off).
+          if (ans.seedKey ?? (isOfflineDemo ? q.id : null) case final seedKey?)
+            SeedFaqFreshnessLabel(seedKey: seedKey),
         ],
       ),
     );

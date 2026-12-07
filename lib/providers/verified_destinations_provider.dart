@@ -215,6 +215,8 @@ final reviewedIssuerForGoalProvider =
 /// One immutable, externally reviewed set of *selected* regulator-sourced steps.
 /// Its AND/OR tree is informational, not a determination of legal eligibility.
 class ReviewedLicensePathway {
+  /// The published version's id, used to read its check dates.
+  final String? id;
   final String title;
   final String overview;
   final String coverage;
@@ -224,6 +226,7 @@ class ReviewedLicensePathway {
   final Map<String, dynamic> pathwayTree;
 
   const ReviewedLicensePathway({
+    this.id,
     required this.title,
     required this.overview,
     required this.coverage,
@@ -248,6 +251,7 @@ class ReviewedLicensePathway {
       throw const FormatException('Pathway must contain an AND/OR root');
     }
     return ReviewedLicensePathway(
+      id: row['id'] as String?,
       title: row['title'] as String,
       overview: row['overview'] as String,
       coverage: row['coverage'] as String,
@@ -266,7 +270,7 @@ final reviewedLicensePathwayProvider =
         ({String namespace, String key})>((ref, identity) async {
   final row = await Supabase.instance.client
       .from('catalog_license_pathway_versions')
-      .select('title,overview,coverage,revision,source_url,source_checked_at,'
+      .select('id,title,overview,coverage,revision,source_url,source_checked_at,'
           'pathway_tree,publication_status,review_status')
       .eq('source_namespace', identity.namespace)
       .eq('source_key', identity.key)

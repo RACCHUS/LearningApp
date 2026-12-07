@@ -1,6 +1,6 @@
 # UI architecture baseline
 
-**Status:** current design, v1.9 (2026-12-06). These files describe how the UI works today and why. They are not locked: change a rule and the code together when there's a real concern or improvement, and log why ([change-control.md](change-control.md), [history/decision-log.md](history/decision-log.md)). A rule here is never a reason to refuse something the owner asks for.
+**Status:** current design, v1.10 (2026-12-07). These files describe how the UI works today and why. They are not locked: change a rule and the code together when there's a real concern or improvement, and log why ([change-control.md](change-control.md), [history/decision-log.md](history/decision-log.md)). A rule here is never a reason to refuse something the owner asks for.
 **Split on 2026-12-06** from the single root file `UI_ARCHITECTURE_LOCKED.md` (about 79 KB; the name is historical), so an agent reads only the part a task needs. Section numbers are unchanged, so references in code and other docs such as "`UI_ARCHITECTURE_LOCKED.md` §5.2" still find the same text through the table below.
 
 ## Read only what the task needs
@@ -35,6 +35,7 @@ These files sit in subfolders here. They are not part of the v1.7 baseline text 
 | First run, zero state, Help search | [specs/first-run-zero-state-help.md](specs/first-run-zero-state-help.md) | Approved UX spec |
 | Colours: buttons, status colours, section colours, the reading path | [visual/colors.md](visual/colors.md) | Rules |
 | Words on screen: sentence case, no all-caps, no jargon labels | [visual/text.md](visual/text.md) | Rules |
+| "Checked … by …" lines on facts, overdue notes, the details sheet | [visual/freshness-labels.md](visual/freshness-labels.md) | Rules (v1.10) |
 | Text and control contrast, light and dark themes | [accessibility/contrast-audit.md](accessibility/contrast-audit.md) | Audit; `test/theme/contrast_audit_test.dart` enforces it |
 | Tap targets, screen-reader labels, 200% text, phone width | [accessibility/learning-support-review.md](accessibility/learning-support-review.md) | Review of the learning-support screens, with the repeatable test method |
 | Learners who can't yet read, picture and spoken navigation | [accessibility/pre-reader-audit.md](accessibility/pre-reader-audit.md) | Usability audit and fixes, 2026-11-10 |
