@@ -71,6 +71,7 @@ Before this migration, three things were wrong:
 - Contributions that are not published, with their review history.
 - Outside resources and nominations, community questions, answers and votes, and the educator profile.
 - Manager mode (People in Progress): the stated birth month, group memberships, what the person shared and with which courses, parent links in both directions, approvals given or received, invitations made or used, suggestions and notes sent or received, and the audit rows that name the person (migration `20261213070000`). A group passes to its longest-standing adult member, and a group with no adult left is deleted.
+- Study partners (Manager mode Phase 8): the first name chosen for partners, requests, suggestions and partnerships in both directions, cheers sent or received, and the ids-only rows that stop two people being suggested to each other again (migration `20261213140000`).
 - Concepts the person added that nothing else uses.
 
 ### Kept, without the person

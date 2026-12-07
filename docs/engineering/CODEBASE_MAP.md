@@ -195,9 +195,9 @@ Gate `learning.reinforcement_suggestions` (OFF, read-only): the §5.5 list in Re
 
 ## People and Manager mode {#people}
 
-Gates `people.manager_mode` (every RPC) and `people.assignments_in_learn` (Learn). Plan: `LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md`.
+Gates `people.manager_mode` (RPCs), `people.assignments_in_learn` (Learn), `people.study_partners`. Plans: `LEARNINGAPP_MANAGER_MODE_*`.
 <!-- map-ref path="supabase/migrations/20261213070000_manager_mode_foundation.sql" role="owner" -->
-- Server: `private` tables, no grants; RPCs start with `private.manager_require_caller()`; another person only via `private.manager_can_see`.
+- Server: `private` tables, no grants; RPCs start with `private.manager_require_caller()`; another person only via `private.manager_can_see`; partners: `partner_*`.
 <!-- map-ref path="supabase/tests/manager_mode_test.sql" role="test" -->
 <!-- map-ref path="lib/screens/people/people_screen.dart" role="owner" -->
 - App: `lib/*/people/`, `people_provider.dart`; Learn's suggestion in `next_action_engine.dart` (case 2a). Tests: `test/screens/people/`.

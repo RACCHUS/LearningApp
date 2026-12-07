@@ -4,10 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/providers/display_name_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
+import 'package:learning_pwa/providers/study_partners_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/people/for_me_section.dart';
 import 'package:learning_pwa/widgets/people/people_forms.dart';
+import 'package:learning_pwa/widgets/people/study_partners_section.dart';
 
 /// Progress › People (owner decision 11). The manager's side is called
 /// Manager mode; the learner's side names the person ("Shared with Mum").
@@ -29,6 +31,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
       if (!mounted) return;
       ref.invalidate(peopleOverviewProvider);
       ref.invalidate(learnSuggestionsProvider);
+      ref.invalidate(studyPartnersProvider);
     });
   }
 
@@ -47,6 +50,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
             onPressed: () {
               ref.invalidate(peopleOverviewProvider);
               ref.invalidate(myAssignmentsProvider);
+              ref.invalidate(studyPartnersProvider);
             },
           ),
           const HelpAction(),
@@ -196,6 +200,7 @@ class _PeopleBody extends ConsumerWidget {
           ),
         for (final g in overview.groups)
           _GroupCard(group: g, isAdult: overview.age == AgeBand.adult),
+        if (overview.age == AgeBand.adult) const StudyPartnersSection(),
       ],
     );
   }
