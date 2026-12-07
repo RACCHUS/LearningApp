@@ -44,6 +44,9 @@ import 'package:learning_pwa/screens/study_sets/content_picker_screen.dart';
 import 'package:learning_pwa/screens/study_sets/saved_study_sets_screen.dart';
 import 'package:learning_pwa/screens/words/word_learning_screen.dart';
 import 'package:learning_pwa/screens/words/word_transfer_screen.dart';
+import 'package:learning_pwa/screens/people/join_group_screen.dart';
+import 'package:learning_pwa/screens/people/people_screen.dart';
+import 'package:learning_pwa/screens/people/person_summary_screen.dart';
 import 'package:learning_pwa/screens/progress/progress_screen.dart';
 import 'package:learning_pwa/screens/skills/skills_profile_screen.dart';
 import 'package:learning_pwa/screens/skills/skill_detail_screen.dart';
@@ -183,6 +186,28 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const ProgressScreen(),
           ),
         ],
+      ),
+
+      // Progress › People (Manager mode). Each screen shows nothing while
+      // people.manager_mode is off; the server refuses every call then too.
+      GoRoute(
+        path: '/progress/people',
+        name: 'people',
+        builder: (context, state) => const PeopleScreen(),
+      ),
+      GoRoute(
+        path: '/progress/people/join',
+        name: 'people-join',
+        builder: (context, state) =>
+            JoinGroupScreen(code: state.uri.queryParameters['code']),
+      ),
+      GoRoute(
+        path: '/progress/people/:groupId/:learnerId',
+        name: 'people-person',
+        builder: (context, state) => PersonSummaryScreen(
+          groupId: state.pathParameters['groupId']!,
+          learnerId: state.pathParameters['learnerId']!,
+        ),
       ),
 
       // Course outline — the single secondary destination from Learn for courses.

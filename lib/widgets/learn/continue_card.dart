@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
@@ -98,6 +99,15 @@ class ContinueCard extends ConsumerWidget {
   }
 }
 
+/// "For Fri, Dec 12 · For your test" from a suggestion's date and note.
+String? suggestionDetail(AssignedItem item) {
+  final parts = <String>[
+    if (item.dueOn != null) 'For ${DateFormat('EEE, MMM d').format(item.dueOn!)}',
+    if (item.note != null && item.note!.trim().isNotEmpty) item.note!.trim(),
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
+}
+
 /// Flattens a [NextAction] into what the card actually renders.
 class _ContinueView {
   final String sectionLabel;
@@ -144,6 +154,20 @@ class _ContinueView {
           primaryRoute: _route(activity),
           secondaryLabel: _secondaryLabel(activity, context),
           secondaryRoute: _secondaryRoute(activity, context),
+        );
+
+      // A parent's suggestion for their under-18 child (precedence 2a). The
+      // child can still pick something else; it stays until done.
+      case AssignedActivity(:final item):
+        return _ContinueView(
+          sectionLabel: 'Suggested',
+          title: item.title,
+          orientation: suggestionDetail(item),
+          rationale: action.rationale,
+          primaryLabel: 'Open',
+          primaryRoute: item.route,
+          secondaryLabel: 'Choose something else',
+          secondaryRoute: '/library',
         );
 
       case ReinforceConcepts(:final activity):

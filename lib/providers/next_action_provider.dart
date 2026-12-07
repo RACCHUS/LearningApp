@@ -11,6 +11,7 @@ import 'package:learning_pwa/models/spaced_repetition.dart';
 import 'package:learning_pwa/providers/daily_plan_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/learning_strategy_provider.dart';
+import 'package:learning_pwa/providers/people_provider.dart';
 import 'package:learning_pwa/providers/scope_resolver_provider.dart';
 import 'package:learning_pwa/providers/target_readiness_provider.dart';
 import 'package:learning_pwa/services/concept_evidence_service.dart';
@@ -820,9 +821,11 @@ final nextActionProvider = FutureProvider<NextAction>((ref) async {
   final state = ref.watch(learningContextsProvider);
   final engine = ref.watch(nextActionEngineProvider);
   final active = state.active;
+  // Empty while people.assignments_in_learn is off (the default).
+  final assignments = await ref.watch(learnSuggestionsProvider.future);
 
   if (active == null) {
-    return const ChooseSomething();
+    return engine.resolve(contexts: state.contexts, assignments: assignments);
   }
 
   try {
@@ -835,6 +838,7 @@ final nextActionProvider = FutureProvider<NextAction>((ref) async {
       active: snapshot,
       reviewEmphasis: emphasis,
       dailyPlan: dailyPlan,
+      assignments: assignments,
     );
   } catch (e, stack) {
     debugPrint('❌ Next action resolution failed: $e\n$stack');
