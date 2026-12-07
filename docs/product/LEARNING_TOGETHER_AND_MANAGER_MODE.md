@@ -1,6 +1,6 @@
 # Learning together: engagement findings and Manager mode
 
-**Status:** Brainstorm, 2026-12-06. The owner answered twelve questions the same day ([Part 4](#part-4-owner-decisions-2026-12-06)). Phase 2 is built and on in production since 2026-12-07: plan `LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md`, server #555, app #556, switch-on migration `20261213100000`. Later phases are not approved or built.
+**Status:** Brainstorm, 2026-12-06. The owner answered twelve questions the same day ([Part 4](#part-4-owner-decisions-2026-12-06)). Phase 2 is built and on in production since 2026-12-07: plan `LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md`, server #555, app #556, switch-on migration `20261213100000`. Phases 4 (replies, report and block), 6 (help when stuck) and 8 (study partners) are built and on since 2026-12-07 (migration `20261213190000`); Phase 5 (children's profiles) is built and off behind a legal-review latch; Phases 3 and 7 are being built.
 **Why:** LearningApp was made to help the owner's family and friends learn, not only the owner. This document records what the research says about keeping learners going without intimidating them, where the app stands, and ideas for learning with other people: a **Manager mode** for parents, teachers, family, friends and organisations, inviting a friend or mentor, and, last and most carefully, connecting adults who don't know each other.
 
 Evidence labels used below: **strong** (repeated meta-analyses), **moderate** (meta-analyses with mixed results, or one large well-run study), **weak** (single studies, failed replications, or practitioner experience). Citations are for orientation, not legal or clinical advice.
@@ -211,7 +211,7 @@ Each phase gets its own switch, off by default, under `lib/models/governance/sit
 | **4. Replies** | Short learner replies to a manager's note, with report and block. **Built 2026-12-07, switch `people.note_replies` OFF** (plan `LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md`) | Moderation queue running (it is: ECO-00B, reused) |
 | **5. Children's profiles** | Parent-created profiles for under-13s, family-device sign-in, parent controls | Legal review; Phase 2 |
 | **6. Help when stuck** | Hints on practice items; a gentle catch-up after a break. Plan: `LEARNINGAPP_HELP_WHEN_STUCK_PLAN_V1_0_2026-12-07.md`; built behind `learning.hints` and `learning.return_catch_up` (off) | Independent of 2–5; can start any time |
-| **7. Schools** | Student-privacy contracts (FERPA, COPPA) on top of the organisation model | Legal review; Phase 3 |
+| **7. Schools** | Student-privacy contracts (FERPA, COPPA) on top of the organisation model. Plan: `LEARNINGAPP_MANAGER_MODE_SCHOOLS_PLAN_V1_0_2026-12-07.md`; to be built behind `people.schools`, latched OFF until a lawyer's review is recorded; students 13+ only | Legal review; Phase 3 |
 | **8. Connecting adults** | Opt-in study partners per course | Phases 2–4 proven; moderation running |
 
 Success, once analytics has opted-in adults: do people who share with someone study on more days and come back after breaks more often than those who don't? (The First steps and Gaps reports already exist.) The family's own experience counts as much as the numbers at this size.

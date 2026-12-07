@@ -4,8 +4,13 @@
   "author_ref": "ai-drafted-by-claude",
   "ai_drafted": true,
   "review": {
-    "review_status": "pending",
-    "note": "An independent AI review of every pairing (D-16) is required before learning.hints is switched on."
+    "review_status": "approved",
+    "reviewer_kind": "ai",
+    "reviewer_model": "claude-sonnet-5-5",
+    "reviewer_ref": "ai-review:claude-sonnet-5-5",
+    "reviewed_on": "2026-12-07",
+    "reviewer_qualification": "Independent AI review under D-16: a separate model from the author (Claude Opus 5.5), run as a subagent that had not seen any earlier review. It solved every question with its own code and checked each pairing for fit (reminder and worked example) and for any trace of the question's answer. 17 of 17 approved, none rejected; weaker fits are noted in the record. No person reviewed this.",
+    "evidence": "content/hints/reviews/2026-12-07/"
   },
   "entries": [
     {

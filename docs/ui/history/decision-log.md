@@ -233,6 +233,14 @@ Help when stuck, Phase 6 of [`docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md
 
 ### 1.17 Changes in v1.14 (2026-12-07)
 
+Four switches go on (migration `20261213190000`, owner: "Approve all four", 2026-12-07). No rule changes: the screens are the ones J2, L1 and K3 describe.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J3** | **The owner approved the wording of #567, #566 and #569 and asked for the four switches to go on.** The live web release carries all three, and the independent AI review of every hint pairing (D-16) is recorded in `content/hints/reviews/2026-12-07/`. | `people.note_replies` (J2), `people.study_partners` (L1), `learning.hints` and `learning.return_catch_up` (K3) are on, still labelled Experimental. Turning any off in the admin UI hides it again and deletes nothing. |
+
+### 1.18 Changes in v1.15 (2026-12-07)
+
 Reporting back to whoever reported, FR-6 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md`](../../product/CONTENT_FRESHNESS_FOR_LEARNERS.md), behind `content.freshness_reports` (on since 2026-12-07).
 
 | # | Finding | Resolution |
