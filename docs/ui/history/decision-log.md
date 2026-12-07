@@ -206,3 +206,10 @@ Content freshness labels, FR-3 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.
 |---|---|---|
 | **K1** | **The owner decided (2026-12-06) that facts carry dates learners can see, that overdue facts stay visible with a note, and that the label always says who checked it (AI, person, automatic).** The first real check of the regulated FAQ answers (#557) found 22 of 24 wrong, which shows why learners need to see when and how a fact was checked. | New rule file [`../visual/freshness-labels.md`](../visual/freshness-labels.md): one shared quiet line, only on fact-bearing items, `info`/`warning` with icons (never red) for overdue and could-not-confirm, honest checker wording, calendar dates shown as stored, a details sheet that ends with "a check is not a guarantee". |
 
+### 1.14 Changes in v1.11 (2026-12-07)
+
+"This looks out of date" reports, FR-5 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md`](../../product/CONTENT_FRESHNESS_FOR_LEARNERS.md), built behind `content.freshness_reports` (default off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **K2** | **Guests may report an out-of-date fact (owner decision 3, 2026-12-06, delegated): reasons only, no free text, a daily limit.** Learners are often the first to see that an exam page or a menu changed. | [`../visual/freshness-labels.md`](../visual/freshness-labels.md) gains the report button at the end of the details sheet and its dialog: four reasons; a note and an https link for signed-in learners only; the sheet closes and a snackbar thanks them. |
