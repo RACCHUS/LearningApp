@@ -29,50 +29,62 @@ class SeedFaqsCatalog {
         "National Reading Panel & Evidence-Based Reading Research"),
     'seed-faq-007': _checked(
         "NIOSH Hierarchy of Controls (CDC/NIOSH)",
+        url: "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html",
         checkBy: DateTime.utc(2027, 12, 31),
         changed: false),
     'seed-faq-008': _checked(
         "OSHA 29 CFR 1910.1200 Hazard Communication",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200",
         checkBy: DateTime.utc(2027, 11, 1),
         changed: true),
     'seed-faq-009': _checked(
         "OSHA eTool: Portable Fire Extinguishers - Fire Extinguisher Use",
+        url: "https://www.osha.gov/etools/evacuation-plans-procedures/emergency-standards/portable-extinguishers/use",
         checkBy: DateTime.utc(2027, 12, 31),
         changed: true),
     'seed-faq-010': _checked(
         "OSHA 29 CFR 1910.147 The control of hazardous energy",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
         checkBy: DateTime.utc(2027, 12, 31),
         changed: true),
     'seed-faq-011': _checked(
         "OSHA 29 CFR 1910.22 Walking-working surfaces: general requirements",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.22",
         checkBy: DateTime.utc(2027, 12, 31),
         changed: true),
     'seed-faq-012': _checked(
         "OSHA 29 CFR 1910.38 Emergency action plans",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38",
         checkBy: DateTime.utc(2027, 12, 31),
         changed: true),
     'seed-faq-013': _checked(
         "Rule 61G5-32.001, F.A.C. (Continuing Education)",
+        url: "https://www.flrules.org/gateway/ruleNo.asp?id=61G5-32.001",
         checkBy: DateTime.utc(2027, 3, 31),
         changed: true),
     'seed-faq-014': _checked(
         "Rule 64B9-15.011, F.A.C. (In-service training)",
+        url: "https://www.flrules.org/gateway/ruleNo.asp?id=64B9-15.011",
         checkBy: DateTime.utc(2027, 7, 31),
         changed: true),
     'seed-faq-015': _checked(
         "Section 475.17, Florida Statutes (2026)",
+        url: "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0475/Sections/0475.17.html",
         checkBy: DateTime.utc(2027, 7, 31),
         changed: true),
     'seed-faq-016': _checked(
         "Section 489.511, Florida Statutes (2026)",
+        url: "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.511.html",
         checkBy: DateTime.utc(2027, 7, 31),
         changed: true),
     'seed-faq-017': _checked(
         "Section 493.6303, Florida Statutes (2026)",
+        url: "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0493/Sections/0493.6303.html",
         checkBy: DateTime.utc(2027, 7, 31),
         changed: true),
     'seed-faq-018': _checked(
         "Section 489.111, Florida Statutes (2026)",
+        url: "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.111.html",
         checkBy: DateTime.utc(2027, 7, 31),
         changed: true),
     'seed-faq-019': _research(
@@ -89,50 +101,62 @@ class SeedFaqsCatalog {
         "Institute of Education Sciences (IES) Adult Literacy Practice Guide"),
     'seed-faq-025': _checked(
         "OSHA 29 CFR 1910.1030 Bloodborne pathogens",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
         checkBy: DateTime.utc(2027, 12, 31),
         changed: true),
     'seed-faq-026': _checked(
         "OSHA 29 CFR 1910.134 Respiratory protection",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134",
         checkBy: DateTime.utc(2027, 12, 31),
         changed: true),
     'seed-faq-027': _checked(
         "OSHA 29 CFR 1910.146 Permit-required confined spaces",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146",
         checkBy: DateTime.utc(2027, 12, 31),
         changed: true),
     'seed-faq-028': _checked(
         "OSHA Fall Protection",
+        url: "https://www.osha.gov/fall-protection",
         checkBy: DateTime.utc(2027, 12, 31),
         changed: true),
     'seed-faq-029': _checked(
         "OSHA Heat Exposure: Rulemaking",
+        url: "https://www.osha.gov/heat-exposure/rulemaking",
         checkBy: DateTime.utc(2027, 3, 31),
         changed: true),
     'seed-faq-030': _checked(
         "OSHA 29 CFR 1910.1200 Hazard Communication",
+        url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200",
         checkBy: DateTime.utc(2027, 11, 1),
         changed: true),
     'seed-faq-031': _checked(
         "Section 468.8313, Florida Statutes (2026)",
+        url: "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0468/Sections/0468.8313.html",
         checkBy: DateTime.utc(2027, 7, 31),
         changed: true),
     'seed-faq-032': _checked(
         "EPA Section 608 Technician Certification Requirements",
+        url: "https://www.epa.gov/section608/section-608-technician-certification-requirements",
         checkBy: DateTime.utc(2027, 12, 31),
         changed: false),
     'seed-faq-033': _checked(
         "Rule 61E14-1.001, F.A.C. (Prelicensure education)",
+        url: "https://www.flrules.org/gateway/ruleNo.asp?id=61E14-1.001",
         checkBy: DateTime.utc(2027, 7, 31),
         changed: true),
     'seed-faq-034': _checked(
         "Section 476.114, Florida Statutes (2026)",
+        url: "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0476/Sections/0476.114.html",
         checkBy: DateTime.utc(2027, 7, 31),
         changed: true),
     'seed-faq-035': _checked(
         "Section 475.617, Florida Statutes (2026)",
+        url: "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0475/Sections/0475.617.html",
         checkBy: DateTime.utc(2027, 7, 31),
         changed: true),
     'seed-faq-036': _checked(
         "Section 112.011, Florida Statutes (2026)",
+        url: "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0112/Sections/0112.011.html",
         checkBy: DateTime.utc(2027, 7, 31),
         changed: true),
   };
@@ -148,6 +172,7 @@ class SeedFaqsCatalog {
         checkerKind: 'ai',
         checkerLabel: 'AI assistant',
         checkedAgainst: source,
+        comparisonRecorded: false,
       );
 
   static final DateTime _checkedOn = DateTime.utc(2026, 12, 6);
@@ -156,6 +181,7 @@ class SeedFaqsCatalog {
   // on 6 Dec 2026. `changed` answers were corrected on that day.
   static SeedFaqFreshness _checked(
     String source, {
+    required String url,
     required DateTime checkBy,
     required bool changed,
   }) =>
@@ -168,6 +194,8 @@ class SeedFaqsCatalog {
         checkerKind: 'ai',
         checkerLabel: 'AI assistant (Claude Opus 5.5)',
         checkedAgainst: source,
+        checkedAgainstUrl: url,
+        comparisonRecorded: true,
       );
 
   static final List<({
@@ -580,6 +608,8 @@ class SeedFaqFreshness {
     required this.checkerKind,
     required this.checkerLabel,
     required this.checkedAgainst,
+    this.checkedAgainstUrl,
+    required this.comparisonRecorded,
   });
 
   /// V0 timeless to V3 regulated.
@@ -593,4 +623,11 @@ class SeedFaqFreshness {
   final String checkerKind;
   final String checkerLabel;
   final String checkedAgainst;
+
+  /// Link to [checkedAgainst], when the check recorded one.
+  final String? checkedAgainstUrl;
+
+  /// False for the October 2026 marks, which say only that the answer was
+  /// marked verified, not what it was compared with.
+  final bool comparisonRecorded;
 }

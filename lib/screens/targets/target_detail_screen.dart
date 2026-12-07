@@ -23,6 +23,8 @@ import '../../widgets/targets/pathway_preparation_goal_card.dart';
 import '../../widgets/taxonomy/career_crosswalk_sheet.dart';
 import '../../widgets/library/quick_overview_entry.dart';
 import '../governance/version_staging_dashboard_screen.dart';
+import '../../models/content/content_freshness.dart';
+import '../../widgets/content/freshness_label.dart';
 
 class TargetDetailScreen extends ConsumerWidget {
   final String targetId;
@@ -325,6 +327,11 @@ class TargetDetailScreen extends ConsumerWidget {
                                             color: theme.colorScheme.onSurfaceVariant,
                                           ),
                                         ),
+                                      if (ver.isPublished)
+                                        ContentFreshnessLabel(
+                                          kind: FreshnessItemKind.targetVersion,
+                                          itemKey: ver.id,
+                                        ),
                                     ],
                                   ),
                                 ),
@@ -495,6 +502,10 @@ class TargetDetailScreen extends ConsumerWidget {
               'eligibility, costs and popularity are not verified. Your '
               'learning goal does not represent a license or certification award.',
               style: theme.textTheme.bodySmall,
+            ),
+            ContentFreshnessLabel(
+              kind: FreshnessItemKind.officialLink,
+              itemKey: '${issuer.sourceNamespace}/${issuer.sourceKey}',
             ),
             const SizedBox(height: DesignTokens.space2),
             OfficialLinkShown(

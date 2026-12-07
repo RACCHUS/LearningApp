@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../models/content/content_freshness.dart';
 import '../../models/license_pathway_readiness.dart';
 import '../../providers/pathway_readiness_provider.dart';
 import '../../providers/verified_destinations_provider.dart';
 import '../../theme/design_tokens.dart';
+import '../content/freshness_label.dart';
 import '../taxonomy/pathway_preparation_sheet.dart';
 
 /// Embedded card displayed on a private learning goal's detail screen when
@@ -113,6 +115,11 @@ class PathwayPreparationGoalCard extends ConsumerWidget {
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
+                    if (reviewed.id case final pathwayVersionId?)
+                      ContentFreshnessLabel(
+                        kind: FreshnessItemKind.licensePathway,
+                        itemKey: pathwayVersionId,
+                      ),
                     const SizedBox(height: DesignTokens.space3),
 
                     // Route summary

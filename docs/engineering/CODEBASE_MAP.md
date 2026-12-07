@@ -2,12 +2,7 @@
 
 Read **one section**, not the whole file. Each section gives the owner, the contract that must not break, and the tests to run. Line numbers were verified at `06221ed`; if they have drifted, search for the named symbol and fix the section.
 
-## How to use
-
-1. Find the feature below. Open the owner at the listed lines, not the whole file.
-2. Read the contract before editing. Run the listed tests plus `flutter analyze`.
-3. Large root plans, `supabase/migrations/`, `content/`, `data/` and generated files are **not** default reading. Open them only when a section points to them or the task is in that domain.
-4. If you move or rename an owner, update its section in the same PR.
+**How to use:** find the feature; open the owner at the listed lines. Read the contract before editing; run the listed tests plus `flutter analyze`. Large root plans, `supabase/migrations/`, `content/`, `data/` and generated files are **not** default reading unless a section points to them or the task is in that domain. Moving or renaming an owner? Update its section in the same PR.
 
 ## Navigation shell and destinations {#nav}
 
@@ -102,6 +97,12 @@ Learner feature (switch `learning.excel_workbook_check`): a workbook is checked 
 - Answer history (`learning.answer_revisions`): `answer_revisions_dialog.dart`; RPCs in migration `20261115050000`. Author and moderators only; never internal notes.
 <!-- map-ref path="test/widgets/community/in_context_qa_sheet_test.dart" role="test" -->
 - Tests: `in_context_qa_sheet_test.dart`, `qa_audit_log_list_test.dart`, `community_qa_service_test.dart`, `community_answer_revisions_service_test.dart`, pgTAP `community_answer_revisions_test.sql`.
+
+## Content freshness {#freshness}
+<!-- map-ref path="lib/widgets/content/freshness_label.dart" role="owner" -->
+- FR-3 labels, `content.freshness_labels`; also `content_freshness_provider.dart`.
+<!-- map-ref path="test/widgets/content/freshness_label_test.dart" role="test" -->
+- Tests: this, `tool/verify_content_freshness.py`.
 
 ## Community lessons and refresh proposals {#contributions}
 
