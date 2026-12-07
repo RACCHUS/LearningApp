@@ -229,7 +229,7 @@ Agreed or asked of the Phase 3 session (2026-12-07):
 - `create_organisation` refuses kind `school` with `schools_later` (P0001); there is no function that changes an organisation's kind.
 - School owners and teachers are Phase 3's organisation staff (`manager_organisation_members`, roles `owner` and `manager`); a class's courses are `manager_group_courses`. Helpers `private.manager_group_org(group)` and `private.manager_org_role(org, user)` are reused.
 - Phase 7 replaces only the two hooks Phase 3 left for it (§8) and adds triggers and its own functions.
-- Phase 3's migration is `20261213190000`; Phase 7's takes the next free version after it. SC-1 starts once Phase 3's server PR is on `main`.
+- Phase 3's migration takes `20261213200000` or later (`190000` went to a switch-on migration); Phase 7's takes the next free version after Phase 3's, per AGENTS.md, fetched from `origin/main` when SC-1 is written. SC-1 starts once Phase 3's server PR is on `main`.
 
 ## 13. Screens and words (drafts for the owner's yes)
 
