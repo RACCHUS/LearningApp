@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 240 immutable migrations
--- Generated: 2026-12-07T08:33:58.407294Z
+-- Generated: 2026-12-07T08:36:28.804104Z
 -- ====================================================================
 
 BEGIN;
@@ -70744,7 +70744,7 @@ END $$;
 
 -- Never a child's profile (Manager mode Phase 5). Children's accounts stay
 -- guests, which private.partner_eligible already refuses; this holds anyway.
-CREATE TRIGGER refuse_child_profile_rows BEFORE INSERT OR UPDATE ON private.partner_profiles
+CREATE TRIGGER partner_refuse_child_profile BEFORE INSERT OR UPDATE ON private.partner_profiles
   FOR EACH ROW EXECUTE FUNCTION private.refuse_child_profile_rows('user_id');
 
 -- Helpers (not callable by clients) -------------------------------------------

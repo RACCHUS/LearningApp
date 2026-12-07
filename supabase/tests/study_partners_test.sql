@@ -591,7 +591,7 @@ SELECT ok(NOT has_function_privilege('anon', 'public.report_study_partner(uuid, 
 SELECT ok(NOT has_table_privilege('authenticated', 'private.partner_barred', 'SELECT')
       AND NOT has_table_privilege('authenticated', 'private.partner_reports', 'SELECT'),
   'Nobody reads the bar list or the copies directly');
-SELECT has_trigger('private', 'partner_profiles', 'refuse_child_profile_rows',
+SELECT has_trigger('private', 'partner_profiles', 'partner_refuse_child_profile',
   'A child''s account can never take a study partner name (Phase 5)');
 
 -- Deleting the reported account removes the copy; the report stays.
