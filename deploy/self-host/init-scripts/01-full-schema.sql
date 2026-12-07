@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 244 immutable migrations
--- Generated: 2026-12-07T17:28:22.230259Z
+-- Generated: 2026-12-07T18:41:35.814805Z
 -- ====================================================================
 
 BEGIN;
@@ -72050,8 +72050,8 @@ SET search_path = ''
 AS $$
 DECLARE
   v_item jsonb;
-  v_kinds text[] := '{}';
-  v_ids uuid[] := '{}';
+  v_kinds text[] := ARRAY[]::text[];
+  v_ids uuid[] := ARRAY[]::uuid[];
   v_kind text;
   v_id uuid;
 BEGIN

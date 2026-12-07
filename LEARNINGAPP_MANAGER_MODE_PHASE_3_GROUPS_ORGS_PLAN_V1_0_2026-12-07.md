@@ -167,7 +167,7 @@ Each: full local CI (every `jobs.verify` step, `flutter test`, pgTAP on a throwa
 | **MM-G0** | This plan |
 | **MM-G1** | Everything else in one batch: the migration (§2, §3, §6) with its pgTAP file; switch keys in Dart and the registry seed; models, service, providers; the People, join, organisation and staff-join screens with widget tests; `CODEBASE_MAP.md` People section, `docs/ui/progress.md` and the decision log, ANA-007 erasure doc, the doc's Part 3 status, the terms paragraph; the new wording listed for the owner |
 
-**Migration version:** `20261213200000`, by the AGENTS.md rule at build time (Phase 8 holds `20261213170000`, the freshness switch-on #572 `20261213180000`, the switch-on #573 `20261213190000`). Phase 7 builds on this model in a parallel session and will take a later version.
+**Migration version:** `20261213210000`, by the AGENTS.md rule at build time (Phase 8 holds `20261213170000`, #572 `20261213180000`, #573 `20261213190000`, #575 `20261213200000`). Phase 7 builds on this model in a parallel session and will take a later version.
 
 ## 11. Owner decisions still open
 

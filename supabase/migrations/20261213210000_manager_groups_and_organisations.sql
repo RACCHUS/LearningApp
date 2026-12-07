@@ -240,8 +240,8 @@ SET search_path = ''
 AS $$
 DECLARE
   v_item jsonb;
-  v_kinds text[] := '{}';
-  v_ids uuid[] := '{}';
+  v_kinds text[] := ARRAY[]::text[];
+  v_ids uuid[] := ARRAY[]::uuid[];
   v_kind text;
   v_id uuid;
 BEGIN

@@ -1,4 +1,4 @@
--- Manager mode, Phase 3 (20261213200000): group tools and organisations, every
+-- Manager mode, Phase 3 (20261213210000): group tools and organisations, every
 -- way round the server checks. Both switches off (and refusing), signed-out
 -- callers and guests, suggesting to everyone, co-owners and helpers, a
 -- parent's one-step approval, deleting a group, organisations and their staff,
