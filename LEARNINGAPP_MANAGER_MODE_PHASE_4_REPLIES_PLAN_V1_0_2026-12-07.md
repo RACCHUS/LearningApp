@@ -2,7 +2,7 @@
 
 ## Implementation Plan — v1.0 (2026-12-07)
 
-**Status:** accepted under the owner's standing delegation ("all your calls"). Build behind a new switch, `people.note_replies`, **OFF** in production until the owner says yes to the wording and to switching it on.
+**Status:** accepted under the owner's standing delegation ("all your calls"). Plan #561; built in MM-R1. Build behind a new switch, `people.note_replies`, **OFF** in production until the owner says yes to the wording and to switching it on.
 **Baseline:** `origin/main` at `5f394897`, newest migration `20261213110000`.
 **Source:** [docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md](docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md) Part 3 (Phase 4: "short learner replies to a manager's note, with report and block", before it starts: "moderation queue running") and Part 4 decision 6 ("short learner replies later, once moderation is ready"). Builds on the Phase 2 plan, [LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md](LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md), whose rules all stand.
 **Binding constraints, unchanged:** one owner, AI builds and reviews, zero spend; append-only migrations through the guarded deploy; default-OFF switch with real server gates (AGENTS.md FLAG-010); no badges; no push or email; the learner never sees the word "manager".
@@ -42,7 +42,7 @@ All new tables live in `private` with row-level security on and every privilege 
 
 ## 4. Server functions
 
-Every function: `SECURITY DEFINER`, `SET search_path = ''`, `EXECUTE` revoked from `PUBLIC` and `anon`, granted to `authenticated`, and starts with `private.people_replies_caller()`, which calls Phase 2's `private.manager_require_caller()` (switch `people.manager_mode`, signed in, not a guest) **and** refuses with `42501` when `people.note_replies` is off. No Phase 2 function is redefined: the parallel Phase 5, 6 and 8 work may touch them, and redefining one would silently drop the other's change.
+Every function: `SECURITY DEFINER`, `SET search_path = ''`, `EXECUTE` revoked from `PUBLIC` and `anon`, granted to `authenticated`, and starts with Phase 2's `private.manager_require_caller()` (switch `people.manager_mode`, signed in, not a guest) followed by `private.people_require_replies()`, which refuses with `42501` while `people.note_replies` is off. (Calling the Phase 2 check by name keeps the ANA-010 definer audit, which looks for it, unchanged.) No Phase 2 function is redefined: the parallel Phase 5, 6 and 8 work may touch them, and redefining one would silently drop the other's change.
 
 | Function | Does |
 |---|---|
@@ -77,7 +77,7 @@ A block does not stop an adult's progress sharing: that stays the learner's own 
 
 | Key | Controls | Server gate | Default |
 |---|---|---|---|
-| `people.note_replies` | Replies, report and block in People | `private.people_replies_caller()` in every function of §4 except the moderator reader; blocks already made are enforced by triggers regardless | **OFF** |
+| `people.note_replies` | Replies, report and block in People | `private.people_require_replies()` in every function of §4 except the moderator reader; blocks already made are enforced by triggers regardless | **OFF** |
 
 Owner = the owner; dependencies = `people.manager_mode`, the moderation queue; safe OFF fallback = Phase 2 exactly (one-way notes), replies kept but unread, blocks still enforced, reports still reviewable; privacy = a learner's reply reaches the note's writer (and a teenager's parent); a reported message is copied for review and deleted on resolution; no analytics events; cost = database rows only, no email, no push, no AI; release evidence = the pgTAP file, widget tests and the local walk (§9).
 
@@ -123,7 +123,7 @@ Each: full local CI (every `jobs.verify` step, `flutter test`, pgTAP on a throwa
 | **MM-R0** | This plan |
 | **MM-R1** | Everything else in one batch: the migration (§2–§6) with its pgTAP file; switch key in Dart and the registry seed; service, models, provider; the learner, manager, People and moderation queue screens with widget tests; `CODEBASE_MAP.md` People section, `docs/ui/progress.md`, ANA-007 erasure doc, the doc's Part 3 status; the new wording listed for the owner |
 
-**Migration version:** the AGENTS.md rule at build time (after `20261213110000` on today's `main` that is `20261213120000`). Phases 5, 6 and 8 run in parallel and may take the same version; whichever merges second renames its own unmerged file.
+**Migration version:** the AGENTS.md rule at build time (`20261213130000`: `20261213120000` went to freshness FR-5, #564, while this was built). Phases 5, 6 and 8 run in parallel and may take the same version; whichever merges second renames its own unmerged file.
 
 **Overlap with Phase 8:** study partners also need report and block (doc §2.5). Phase 8 should reuse `private.people_blocks` and the queue; if it also extends `moderation_reports_target_type_check`, the second to merge must carry the other's values in its list (the constraint is replaced whole). Recorded in the shared notes for the parallel sessions.
 
