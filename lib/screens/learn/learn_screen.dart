@@ -50,6 +50,7 @@ class LearnScreen extends ConsumerWidget {
         builder: (context, viewport) => RefreshIndicator(
           onRefresh: () async {
             await ref.read(learningContextsProvider.notifier).load();
+            ref.invalidate(learnSuggestionsProvider);
             ref.invalidate(nextActionProvider);
             ref.invalidate(activeFastPlanProvider);
             ref.invalidate(resolvedActionPresentationProvider);
@@ -57,6 +58,7 @@ class LearnScreen extends ConsumerWidget {
           child: ListView(
             children: [
               const PwaAudioUnlockBanner(),
+              const _SuggestionsRefresher(),
               LearnColumn(
                 child: action.when(
                   loading: () => const _LearnLoading(),
@@ -234,3 +236,29 @@ class _LearnError extends StatelessWidget {
 
 /// Helper used by widgets that need the active context label.
 String contextLabelOf(LearningContext? context) => context?.label ?? 'Learn';
+
+/// Reloads People suggestions each time Learn appears, so one made while the
+/// app was open shows up without a pull to refresh. Does nothing while
+/// `people.assignments_in_learn` is off.
+class _SuggestionsRefresher extends ConsumerStatefulWidget {
+  const _SuggestionsRefresher();
+
+  @override
+  ConsumerState<_SuggestionsRefresher> createState() =>
+      _SuggestionsRefresherState();
+}
+
+class _SuggestionsRefresherState extends ConsumerState<_SuggestionsRefresher> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && ref.read(peopleSuggestionsInLearnEnabledProvider)) {
+        ref.invalidate(learnSuggestionsProvider);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}

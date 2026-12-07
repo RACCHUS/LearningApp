@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/screens/people/join_group_screen.dart';
@@ -370,7 +371,8 @@ void main() {
         (tester) async {
       final server = FakePeopleServer({
         'preview_manager_invite': (_) =>
-            preview(age: 'teen', needs: 'parent', fromGuardian: true),
+            // As the server sends it: a parent's invitation needs nothing more.
+            preview(age: 'teen', fromGuardian: true),
         'accept_manager_invite': (_) => {'status': 'joined', 'group_id': _family},
       });
       await tester.pumpWidget(peopleApp(
@@ -406,6 +408,31 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('people-join-needs-parent')), findsOneWidget);
       expect(find.byKey(const ValueKey('people-join-button')), findsNothing);
+    });
+
+    testWidgets('after saying their age the form appears, fetched once more',
+        (tester) async {
+      var age = 'unknown';
+      final server = FakePeopleServer({
+        'preview_manager_invite': (_) =>
+            age == 'unknown' ? preview(age: 'unknown', needs: 'age') : preview(),
+        'state_my_birth_month': (_) {
+          age = 'adult';
+          return {'status': 'adult'};
+        },
+      });
+      await tester.pumpWidget(peopleApp(
+          peopleOverrides(server), const JoinGroupScreen(code: 'abc')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('people-age-month')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('March').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('people-age-year')), '1990');
+      await tester.tap(find.byKey(const ValueKey('people-age-save')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('people-join-form')), findsOneWidget);
+      expect(server.paramsOf('preview_manager_invite'), hasLength(2));
     });
 
     testWidgets('someone who has not said their age is asked first', (tester) async {
@@ -496,5 +523,32 @@ void main() {
         {'p_assignment': 'a1', 'p_done': true},
       ]);
     });
+  });
+
+  testWidgets('People reloads on every visit, even while the Progress card keeps the overview',
+      (tester) async {
+    var age = 'adult';
+    final server = FakePeopleServer({
+      'get_my_people': (_) => _overview(age: age),
+    });
+    final overrides = peopleOverrides(server);
+    final container = ProviderContainer(overrides: overrides);
+    addTearDown(container.dispose);
+    Widget app(Widget body) => UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(home: Scaffold(body: body)),
+        );
+    await tester.pumpWidget(app(const PeopleProgressCard()));
+    await tester.pumpAndSettle();
+    expect(server.paramsOf('get_my_people'), hasLength(1));
+
+    age = 'teen';
+    await tester.pumpWidget(app(const Column(children: [
+      PeopleProgressCard(),
+      Expanded(child: PeopleScreen()),
+    ])));
+    await tester.pumpAndSettle();
+    expect(server.paramsOf('get_my_people').length, greaterThanOrEqualTo(2));
+    expect(find.byKey(const ValueKey('people-start-group')), findsNothing);
   });
 }

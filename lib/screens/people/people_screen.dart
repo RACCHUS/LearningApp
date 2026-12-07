@@ -12,11 +12,28 @@ import 'package:learning_pwa/widgets/people/people_forms.dart';
 /// Progress › People (owner decision 11). The manager's side is called
 /// Manager mode; the learner's side names the person ("Shared with Mum").
 /// Every action is checked again on the server.
-class PeopleScreen extends ConsumerWidget {
+class PeopleScreen extends ConsumerStatefulWidget {
   const PeopleScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PeopleScreen> createState() => _PeopleScreenState();
+}
+
+class _PeopleScreenState extends ConsumerState<PeopleScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // The Progress card keeps the overview alive underneath this screen, so
+    // reload it on every visit: someone may have joined, shared or written.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.invalidate(peopleOverviewProvider);
+      ref.invalidate(learnSuggestionsProvider);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final enabled = ref.watch(peopleFeatureEnabledProvider);
     final hasAccount = ref.watch(peopleAccountReadyProvider);
     final overview = ref.watch(peopleOverviewProvider);

@@ -15,8 +15,6 @@ final _invitePreviewProvider =
       !ref.watch(peopleAccountReadyProvider)) {
     return null;
   }
-  // Saying your age changes what the invitation needs.
-  ref.watch(peopleOverviewProvider);
   return ref.read(peopleServiceProvider).previewInvite(code);
 });
 
@@ -122,7 +120,7 @@ class _JoinBodyState extends ConsumerState<_JoinBody> {
       setState(() => _error = 'Say what to call you in this group.');
       return;
     }
-    if (p.fromGuardian && !_isParent && p.needs == 'parent') {
+    if (p.fromGuardian && !_isParent) {
       setState(() => _error = 'Confirm that ${p.inviterName} is your parent or guardian.');
       return;
     }
@@ -177,10 +175,16 @@ class _JoinBodyState extends ConsumerState<_JoinBody> {
         );
     }
     if (p.needs == 'age') {
-      return const AgeQuestionCard();
+      // Saying your age changes what the invitation needs. Refresh once,
+      // keeping this form on screen, so nothing typed later is rebuilt away.
+      return AgeQuestionCard(
+        onSaved: (_) => ref.invalidate(_invitePreviewProvider(widget.code)),
+      );
     }
-    final parentLink = p.fromGuardian && p.needs == 'parent';
-    if (p.needs == 'parent' && !p.fromGuardian) {
+    // The server sets fromGuardian only for a teenager opening a parent's
+    // invitation; joining it links them once they confirm.
+    final parentLink = p.fromGuardian;
+    if (p.needs == 'parent') {
       return const Text(
           'To join, a parent or guardian of yours needs to be in this group '
           'first. Ask them to invite you.',
