@@ -13,11 +13,19 @@ enum ModerationTargetType {
   profile('profile', 'User Profile'),
   communityQuestion('community_question', 'Community Question'),
   communityAnswer('community_answer', 'Community Answer'),
-  lessonContribution('lesson_contribution', 'Community Lesson');
+  lessonContribution('lesson_contribution', 'Community Lesson'),
+  // Manager mode messages (people.note_replies): private, so the moderator
+  // reads the reported copy through get_reported_people_message.
+  managerNote('manager_note', 'People Note'),
+  managerAssignment('manager_assignment', 'People Suggestion'),
+  managerNoteReply('manager_note_reply', 'People Reply');
 
   const ModerationTargetType(this.dbValue, this.displayName);
   final String dbValue;
   final String displayName;
+
+  bool get isPeopleMessage =>
+      this == managerNote || this == managerAssignment || this == managerNoteReply;
 
   static ModerationTargetType fromDb(String? value) {
     if (value == null) {

@@ -213,4 +213,12 @@ Content freshness labels, FR-3 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.
 | # | Finding | Resolution |
 |---|---|---|
 | **K2** | **Guests may report an out-of-date fact (owner decision 3, 2026-12-06, delegated): reasons only, no free text, a daily limit.** Learners are often the first to see that an exam page or a menu changed. | [`../visual/freshness-labels.md`](../visual/freshness-labels.md) gains the report button at the end of the details sheet and its dialog: four reasons; a note and an https link for signed-in learners only; the sheet closes and a snackbar thanks them. |
-| **L1** | **The owner asked (2026-12-07) to start Manager mode Phase 8, study partners for adults who don't know each other** (doc §2.5, decision 8: adults only, opt-in per course, no private messages, report and block from the first day). | People gains a Study partners section at its end, hidden while `people.study_partners` is off and for anyone not a stated adult. Nothing on Learn, no badge. The README version is bumped when the switch goes on. Plan: `LEARNINGAPP_MANAGER_MODE_STUDY_PARTNERS_PLAN_V1_0_2026-12-07.md`. |
+
+### 1.15 Changes in v1.12 (2026-12-07)
+
+Replies to notes with report and block, Manager mode Phase 4 ([`LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md)), built behind `people.note_replies` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J2** | **Short replies to notes, with report and block (Manager mode Phase 4, owner decision 6, 2026-12-06: "short learner replies later, once moderation is ready").** The app's moderation queue already runs, so replies reuse it. | §5.5 People: a learner can answer a note (up to three short replies, never chat); anyone can report or block from a note, suggestion or reply they received; "New reply" shows only on that person's line inside People, never as a badge. Hidden while `people.note_replies` is off. |
+| **L1** | **The owner asked (2026-12-07) to start Manager mode Phase 8, study partners for adults who don't know each other** (doc §2.5, decision 8: adults only, opt-in per course, no private messages, report and block from the first day). | People gains a Study partners section near its end, hidden while `people.study_partners` is off and for anyone not a stated adult. Nothing on Learn, no badge. The README version is bumped when the switch goes on. Plan: `LEARNINGAPP_MANAGER_MODE_STUDY_PARTNERS_PLAN_V1_0_2026-12-07.md`. |

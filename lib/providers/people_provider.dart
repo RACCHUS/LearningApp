@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/governance/site_feature_keys.dart';
 import 'package:learning_pwa/models/people/people_models.dart';
+import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/services/governance/site_feature_service.dart';
@@ -79,4 +80,56 @@ final learnSuggestionsProvider = FutureProvider<List<AssignedItem>>((ref) async 
   } catch (_) {
     return const [];
   }
+});
+
+/// `people.note_replies`: replies, report and block in People. Needs Manager
+/// mode as well. Default OFF; the server refuses every call while it is off.
+final peopleRepliesEnabledProvider = Provider<bool>((ref) {
+  return ref.watch(peopleFeatureEnabledProvider) &&
+      isSiteFeatureEnabled(
+        ref.watch(siteFeatureSnapshotProvider).valueOrNull,
+        SiteFeatureKeys.peopleNoteReplies,
+        runtimeReady: SiteFeatureRuntime.snapshotEnabled,
+      );
+});
+
+bool _repliesReady(Ref ref) =>
+    ref.watch(peopleRepliesEnabledProvider) &&
+    ref.watch(peopleAccountReadyProvider);
+
+/// The learner's replies and options per note. Empty while replies are off;
+/// a failure leaves the Phase 2 notes as they were.
+final myNoteThreadsProvider =
+    FutureProvider.autoDispose<Map<String, MyNoteThread>>((ref) async {
+  if (!_repliesReady(ref)) return const {};
+  try {
+    return await ref.read(peopleServiceProvider).loadMyNoteThreads();
+  } catch (_) {
+    return const {};
+  }
+});
+
+/// Replies to me not yet opened, per group and person ("New reply").
+final unseenRepliesProvider =
+    FutureProvider.autoDispose<List<UnseenReplies>>((ref) async {
+  if (!_repliesReady(ref)) return const [];
+  try {
+    return await ref.read(peopleServiceProvider).loadUnseenReplyCounts();
+  } catch (_) {
+    return const [];
+  }
+});
+
+final myBlocksProvider =
+    FutureProvider.autoDispose<List<BlockedPerson>>((ref) async {
+  if (!_repliesReady(ref)) return const [];
+  return ref.read(peopleServiceProvider).loadMyBlocks();
+});
+
+/// On a person's screen: their replies to my notes (and, for a parent, all of
+/// their teenager's replies in that group). Key: (group id, learner id).
+final repliesForPersonProvider = FutureProvider.autoDispose
+    .family<List<NoteReply>, (String, String)>((ref, key) async {
+  if (!_repliesReady(ref)) return const [];
+  return ref.read(peopleServiceProvider).loadRepliesFor(key.$1, key.$2);
 });

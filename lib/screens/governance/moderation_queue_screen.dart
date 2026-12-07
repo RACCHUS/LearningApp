@@ -562,6 +562,15 @@ class _ModerationQueueScreenState extends State<ModerationQueueScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
+                if (report.targetType.isPeopleMessage) ...[
+                  OutlinedButton.icon(
+                    key: ValueKey('read-people-message-${report.id}'),
+                    onPressed: () => _showReportedPeopleMessage(report),
+                    icon: const Icon(Icons.visibility_outlined, size: 18),
+                    label: const Text('Read the reported message'),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 if (!report.status.isTerminal)
                   FilledButton.icon(
                     onPressed: () => _showActionDialog(report),
@@ -607,7 +616,75 @@ class _ModerationQueueScreenState extends State<ModerationQueueScreen> {
         return Icons.volunteer_activism_outlined;
       case ModerationTargetType.profile:
         return Icons.person;
+      case ModerationTargetType.managerNote:
+      case ModerationTargetType.managerAssignment:
+      case ModerationTargetType.managerNoteReply:
+        return Icons.forum_outlined;
     }
+  }
+
+  /// A Manager mode message is private: show the copy kept for this report.
+  Future<void> _showReportedPeopleMessage(ModerationReport report) async {
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Reported message'),
+        content: FutureBuilder<Map<String, dynamic>>(
+          future: _service.fetchReportedPeopleMessage(report.id),
+          builder: (context, snap) {
+            if (snap.hasError) {
+              return const Text('Could not load the message.');
+            }
+            final m = snap.data;
+            if (m == null) {
+              return const SizedBox(
+                height: 48,
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            if (m['available'] != true) {
+              return const Text(
+                'No longer available: the report was resolved or an account '
+                'was deleted.',
+              );
+            }
+            final context0 = m['context_body'] as String?;
+            return SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SelectableText(m['body'] as String? ?? '',
+                      key: const ValueKey('reported-people-message-body')),
+                  if (context0 != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      m['kind'] == 'reply'
+                          ? 'Answering: $context0'
+                          : 'Suggested: $context0',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                  const SizedBox(height: 8),
+                  Text('Sent ${m['sent_at'] ?? ''}',
+                      style: Theme.of(context).textTheme.bodySmall),
+                  Text('Writer: ${m['author_id']}'
+                      '${m['author_was_teen'] == true ? ' (under 18)' : ''}'),
+                  Text('Reported by: ${m['recipient_id']}'
+                      '${m['recipient_was_teen'] == true ? ' (under 18)' : ''}'),
+                ],
+              ),
+            );
+          },
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
