@@ -42,6 +42,75 @@ class FreshnessReportTarget {
 
 enum FreshnessReportOutcome { sent, alreadySent, rateLimited, failed }
 
+/// What happened to a report (FR-6, plan Part 4 step 6), in plain words.
+enum FreshnessReportResult {
+  waiting('waiting', 'Waiting to be checked'),
+  confirmed('confirmed', 'Checked: still correct'),
+  changed('changed', 'Updated'),
+  couldNotConfirm('could_not_confirm', "We couldn't confirm it"),
+  resolved('resolved', 'Looked at and dealt with'),
+  dismissed('dismissed', 'Looked at: no change needed');
+
+  const FreshnessReportResult(this.wireName, this.headline);
+  final String wireName;
+  final String headline;
+
+  static FreshnessReportResult parse(Object? wire) =>
+      values.firstWhere((r) => r.wireName == wire, orElse: () => waiting);
+}
+
+/// One of the learner's own reports, from `get_my_content_reports`. Notes
+/// and links are never sent back.
+class MyFreshnessReport {
+  const MyFreshnessReport({
+    required this.id,
+    required this.itemKind,
+    required this.itemKey,
+    required this.label,
+    required this.reportedAt,
+    required this.result,
+    this.reason,
+    this.resultAt,
+    this.checkerKind,
+    this.checkerLabel,
+  });
+
+  factory MyFreshnessReport.fromJson(Map<String, dynamic> json) {
+    DateTime? at(Object? v) => v == null ? null : DateTime.tryParse('$v')?.toLocal();
+    final reason = json['reason'];
+    return MyFreshnessReport(
+      id: '${json['report_id']}',
+      itemKind: '${json['item_kind'] ?? ''}',
+      itemKey: '${json['item_key'] ?? ''}',
+      label: '${json['label'] ?? 'An item you reported'}',
+      reportedAt: at(json['reported_at']) ?? DateTime.now(),
+      result: FreshnessReportResult.parse(json['outcome']),
+      reason: FreshnessReportReason.values.where((r) => r.wireName == reason).firstOrNull,
+      resultAt: at(json['outcome_at']),
+      checkerKind: json['checker_kind'] as String?,
+      checkerLabel: json['checker_label'] as String?,
+    );
+  }
+
+  final String id;
+  final String itemKind;
+  final String itemKey;
+  final String label;
+  final DateTime reportedAt;
+  final FreshnessReportResult result;
+  final FreshnessReportReason? reason;
+  final DateTime? resultAt;
+  final String? checkerKind;
+  final String? checkerLabel;
+
+  bool get answered => result != FreshnessReportResult.waiting;
+
+  /// Changes when the answer changes, so a new answer is told once.
+  String get tellKey => '$id:${result.wireName}';
+
+  bool isAbout(FreshnessReportTarget target) => itemKind == target.kind && itemKey == target.key;
+}
+
 class FreshnessSource {
   const FreshnessSource({required this.title, this.url});
 

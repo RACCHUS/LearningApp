@@ -63,6 +63,7 @@ import 'package:learning_pwa/screens/settings/delete_account_screen.dart'
     deferred as delete_account;
 import 'package:learning_pwa/screens/settings/product_analytics_privacy_screen.dart'
     deferred as product_analytics_privacy;
+import 'package:learning_pwa/screens/settings/freshness_reports_screen.dart';
 import 'package:learning_pwa/screens/settings/motivation_settings_screen.dart';
 import 'package:learning_pwa/screens/settings/study_reminders_screen.dart';
 import 'package:learning_pwa/screens/lessons/manual_generation_v2_screen.dart';
@@ -99,6 +100,7 @@ import 'package:learning_pwa/models/simulation_activity.dart';
 import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/widgets/account/guest_adoption_prompt.dart';
 import 'package:learning_pwa/widgets/app_shell.dart';
+import 'package:learning_pwa/widgets/content/freshness_report_back.dart';
 import 'package:learning_pwa/widgets/site_feature_refresh_observer.dart';
 import 'package:learning_pwa/widgets/deferred_loader_widget.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -165,7 +167,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ShellRoute(
         builder: (context, state, child) =>
             SiteFeatureRefreshObserver(
-          child: GuestAdoptionPrompt(child: AppShell(child: child)),
+          child: FreshnessReportBack(
+            child: GuestAdoptionPrompt(child: AppShell(child: child)),
+          ),
         ),
         routes: [
           GoRoute(
@@ -635,6 +639,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/settings/motivation',
         name: 'settings-motivation',
         builder: (context, state) => const MotivationSettingsScreen(),
+      ),
+      GoRoute(
+        path: freshnessReportsRoute,
+        name: 'settings-content-reports',
+        builder: (context, state) => const FreshnessReportsScreen(),
       ),
       GoRoute(
         path: '/settings/reminders',

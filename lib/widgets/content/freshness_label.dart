@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:learning_pwa/models/content/content_freshness.dart';
 import 'package:learning_pwa/providers/content_freshness_provider.dart';
+import 'package:learning_pwa/widgets/content/freshness_report_back.dart';
 import 'package:learning_pwa/theme/semantic_colors.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -276,7 +277,10 @@ class _FreshnessDetails extends StatelessWidget {
               'Items past their check-by date stay here so you still have them.',
               style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
-            if (reportTarget != null && _hasProviderScope(context)) _ReportButton(target: reportTarget!),
+            if (reportTarget != null && _hasProviderScope(context)) ...[
+              FreshnessYourReportLine(target: reportTarget!),
+              _ReportButton(target: reportTarget!),
+            ],
           ],
         ),
       ),
@@ -303,11 +307,13 @@ class _ReportButton extends ConsumerWidget {
         onPressed: () async {
           final canAddNote = ref.read(freshnessReportCanAddNoteProvider);
           final service = ref.read(contentFreshnessServiceProvider);
+          final container = ProviderScope.containerOf(context, listen: false);
           final messenger = ScaffoldMessenger.maybeOf(context);
           final navigator = Navigator.of(context);
           final choice = await showFreshnessReportDialog(context, canAddNote: canAddNote);
           if (choice == null) return;
           final outcome = await service.report(target, choice.reason, note: choice.note, link: choice.link);
+          if (outcome == FreshnessReportOutcome.sent) container.invalidate(myFreshnessReportsProvider);
           // Close the details so the answer is not hidden behind them.
           if (navigator.mounted && navigator.canPop()) navigator.pop();
           messenger?.showSnackBar(SnackBar(content: Text(freshnessReportMessage(outcome))));

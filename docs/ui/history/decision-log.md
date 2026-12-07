@@ -238,3 +238,11 @@ Four switches go on (migration `20261213190000`, owner: "Approve all four", 2026
 | # | Finding | Resolution |
 |---|---|---|
 | **J3** | **The owner approved the wording of #567, #566 and #569 and asked for the four switches to go on.** The live web release carries all three, and the independent AI review of every hint pairing (D-16) is recorded in `content/hints/reviews/2026-12-07/`. | `people.note_replies` (J2), `people.study_partners` (L1), `learning.hints` and `learning.return_catch_up` (K3) are on, still labelled Experimental. Turning any off in the admin UI hides it again and deletes nothing. |
+
+### 1.18 Changes in v1.15 (2026-12-07)
+
+Reporting back to whoever reported, FR-6 of [`docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md`](../../product/CONTENT_FRESHNESS_FOR_LEARNERS.md), behind `content.freshness_reports` (on since 2026-12-07).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **K4** | **People who said a fact looked out of date never heard what happened** (plan Part 4 step 6). Without an answer, reporting feels like shouting into a void, and nobody reports twice. | [`../visual/freshness-labels.md`](../visual/freshness-labels.md) gains "Hearing back": six plain answers with when and who; one snackbar on the next app open on the reporting device, Settings → Things you reported, and a line in the item's details sheet; no badge, nothing on Learn. Visitors with no account hear back through report ids kept in their browser. [`../settings.md`](../settings.md) lists the new entry. |
