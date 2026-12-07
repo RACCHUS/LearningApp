@@ -44,6 +44,8 @@ Details that matter when reading the numbers:
 | How long someone studied | `private.learner_progress_events` |
 | Whether a follow-up check was taken | The checks themselves, as [the companion report](COMPANION_OUTCOME_REPORT.md) counts them |
 
+Opening a practice hint (Phase 6) sends no event: the answer that follows is marked hinted for grading, and the server keeps it out of the first answers ([ANA-202](ANA_202_LEARNING_CHANGE.md#first-answers-what-is-kept)).
+
 Reports on these must still count opted-in accounts only. `goal_selected` was in the first version of this list and was never sent; the server no longer accepts it.
 
 ## The notice

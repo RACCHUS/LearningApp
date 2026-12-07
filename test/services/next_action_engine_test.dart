@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/daily_plan.dart';
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/services/next_action_engine.dart';
+import 'package:learning_pwa/services/return_catch_up_policy.dart';
 
 /// The engine is pure, so every precedence case is covered here without Hive,
 /// Supabase, or a widget tree. Ship-gate items from §12 are marked SHIP GATE.
@@ -699,6 +700,97 @@ void main() {
     test('goals, courses and lessons open their own pages', () {
       expect(item(kind: 'target', itemId: 't').route, '/target/t');
       expect(item(kind: 'lesson', itemId: 'l').route, '/lesson/l');
+    });
+  });
+
+  group('§5.2.2 catch-up after a break', () {
+    final due = [for (var i = 0; i < 30; i++) 'c$i'];
+    final byNeed = due.reversed.toList();
+    final plan = ReturnCatchUpPolicy.plan(byNeed)!;
+    ContextSnapshot snap({LearningActivity? next = lesson}) => ContextSnapshot(
+          context: ctx(),
+          nextActivity: next,
+          dueConceptIds: due,
+          dueConceptIdsByNeed: byNeed,
+        );
+
+    test('without a plan the engine is unchanged', () {
+      final a = engine.resolve(contexts: [ctx()], active: snap());
+      expect(a, isA<PrioritizedReview>());
+      expect((a as PrioritizedReview).activity.conceptIds, due);
+      expect(a.rationale, 'Review backlog needs attention.');
+    });
+
+    test('a review card offers only the short batch, with a welcome back', () {
+      final a = engine.resolve(contexts: [ctx()], active: snap(), catchUp: plan);
+      expect(a, isA<PrioritizedReview>());
+      final r = a as PrioritizedReview;
+      expect(r.activity.conceptIds, byNeed.take(10).toList());
+      expect(r.forwardActivity, lesson, reason: 'the way forward stays');
+      expect(r.rationale, kCatchUpRationale);
+    });
+
+    test('a finished context offers the short batch and keeps its way on', () {
+      final a = engine.resolve(
+        contexts: [ctx()],
+        active: snap(next: null),
+        catchUp: plan,
+      );
+      expect(a, isA<ReviewOnly>());
+      expect((a as ReviewOnly).activity.count, 10);
+      expect(a.offer, isNotNull);
+      expect(a.rationale, kCatchUpRationale);
+    });
+
+    test('missed concepts after a break come one short batch at a time', () {
+      final missed = ContextSnapshot(
+        context: ctx(),
+        nextActivity: lesson,
+        dueConceptIds: due,
+        dueConceptIdsByNeed: byNeed,
+        strugglingConceptIds: due,
+      );
+      final before = engine.resolve(contexts: [ctx()], active: missed);
+      expect((before as ReinforceConcepts).activity.count, 30,
+          reason: 'without a plan the engine is unchanged');
+      final after =
+          engine.resolve(contexts: [ctx()], active: missed, catchUp: plan);
+      expect(after, isA<ReinforceConcepts>());
+      expect((after as ReinforceConcepts).activity.conceptIds,
+          due.take(10).toList());
+      expect(after.rationale, 'You missed these last time.');
+    });
+
+    test("the learner's forward choice still leads when they prefer new "
+        'material', () {
+      final a = engine.resolve(
+        contexts: [ctx()],
+        active: snap(),
+        reviewEmphasis: ReviewEmphasis.prioritiseNew,
+        catchUp: plan,
+      );
+      expect(a, isA<StartActivity>());
+    });
+
+    test('a half-done activity still comes first', () {
+      final a = engine.resolve(
+        contexts: [ctx()],
+        active: ContextSnapshot(
+          context: ctx(),
+          resume: ResumePointer(
+            contextId: 'c1',
+            kind: ResumableKind.lesson,
+            activityId: 'l1',
+            itemIndex: 2,
+            updatedAt: now,
+          ),
+          resumeActivity: lesson,
+          resumeItemCount: 5,
+          dueConceptIds: due,
+        ),
+        catchUp: plan,
+      );
+      expect(a, isA<ResumeActivity>());
     });
   });
 }

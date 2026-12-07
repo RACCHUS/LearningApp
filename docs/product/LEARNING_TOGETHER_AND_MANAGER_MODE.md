@@ -210,7 +210,7 @@ Each phase gets its own switch, off by default, under `lib/models/governance/sit
 | **3. Groups and organisations** | Group assignments; co-managers; study groups where everyone shares; organisations holding groups; per-course sharing; workplace limits | Phase 2 used by the family |
 | **4. Replies** | Short learner replies to a manager's note, with report and block. **Built 2026-12-07, switch `people.note_replies` OFF** (plan `LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md`) | Moderation queue running (it is: ECO-00B, reused) |
 | **5. Children's profiles** | Parent-created profiles for under-13s, family-device sign-in, parent controls | Legal review; Phase 2 |
-| **6. Help when stuck** | Hints on practice items; a gentle catch-up after a break | Independent of 2–5; can start any time |
+| **6. Help when stuck** | Hints on practice items; a gentle catch-up after a break. Plan: `LEARNINGAPP_HELP_WHEN_STUCK_PLAN_V1_0_2026-12-07.md`; built behind `learning.hints` and `learning.return_catch_up` (off) | Independent of 2–5; can start any time |
 | **7. Schools** | Student-privacy contracts (FERPA, COPPA) on top of the organisation model | Legal review; Phase 3 |
 | **8. Connecting adults** | Opt-in study partners per course | Phases 2–4 proven; moderation running |
 

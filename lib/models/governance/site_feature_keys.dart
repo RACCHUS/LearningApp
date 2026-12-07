@@ -70,6 +70,8 @@ abstract final class SiteFeatureKeys {
   static const String peopleAssignmentsInLearn = 'people.assignments_in_learn';
   static const String peopleNoteReplies = 'people.note_replies';
   static const String peopleChildProfiles = 'people.child_profiles';
+  static const String learningHints = 'learning.hints';
+  static const String learningReturnCatchUp = 'learning.return_catch_up';
 
   static const Set<String> all = {
     telFast,
@@ -127,5 +129,7 @@ abstract final class SiteFeatureKeys {
     peopleAssignmentsInLearn,
     peopleNoteReplies,
     peopleChildProfiles,
+    learningHints,
+    learningReturnCatchUp,
   };
 }

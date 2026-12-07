@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/governance/site_feature_keys.dart';
 import 'package:learning_pwa/models/learning_support/bridge_lesson.dart';
+import 'package:learning_pwa/models/learning_support/practice_hint.dart';
 import 'package:learning_pwa/models/learning_support/return_anchor.dart';
 import 'package:learning_pwa/models/learning_support/return_anchor_stack.dart';
 import 'package:learning_pwa/models/learning_support/support_identifiers.dart';
@@ -13,6 +14,7 @@ import 'package:learning_pwa/services/learning_support/bridge_library.dart';
 import 'package:learning_pwa/services/learning_support/check_dispute_service.dart';
 import 'package:learning_pwa/services/learning_support/external_companion_library.dart';
 import 'package:learning_pwa/services/learning_support/parametric_practice_service.dart';
+import 'package:learning_pwa/services/learning_support/practice_hint_library.dart';
 import 'package:learning_pwa/services/learning_support/support_session_store.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -93,18 +95,63 @@ final lessonGapDismissedProvider = StateProvider.family<Set<String>, String>(
   (ref, lessonId) => const {},
 );
 
+/// Practice items in an open lesson whose hint the learner opened (Phase 6).
+/// In memory only. Their answers are not first tries, so they never become
+/// lesson help evidence, neither right nor wrong.
+final lessonHintedItemsProvider = StateProvider.family<Set<String>, String>(
+  (ref, lessonId) => const {},
+);
+
+/// Records that the hint for [itemId] was opened in [lessonId].
+void recordLessonHintOpened(WidgetRef ref, String lessonId, String itemId) {
+  final notifier = ref.read(lessonHintedItemsProvider(lessonId).notifier);
+  if (notifier.state.contains(itemId)) return;
+  notifier.state = {...notifier.state, itemId};
+}
+
 /// Records a first practice answer for [lessonId]; later answers to the
-/// same item are ignored.
+/// same item are ignored, and so is any answer after its hint was opened.
 void recordLessonPractice(
   WidgetRef ref,
   String lessonId,
   String itemId,
   bool correct,
 ) {
+  if (ref.read(lessonHintedItemsProvider(lessonId)).contains(itemId)) return;
   final notifier = ref.read(lessonPracticeAttemptsProvider(lessonId).notifier);
   if (notifier.state.containsKey(itemId)) return;
   notifier.state = {...notifier.state, itemId: correct};
 }
+
+/// `learning.hints` (Phase 6, help when stuck). Default OFF and fails
+/// closed. UI-only: hints are bundled Bridge text; the server needs no gate
+/// because a hinted answer can only withhold a first-answer log row.
+final hintsEnabledProvider = Provider<bool>((ref) {
+  return isSiteFeatureEnabled(
+    ref.watch(siteFeatureSnapshotProvider).valueOrNull,
+    SiteFeatureKeys.learningHints,
+    runtimeReady: SiteFeatureRuntime.snapshotEnabled,
+  );
+});
+
+/// Bundled practice hints, resolved against the Bridge library.
+final practiceHintLibraryProvider = FutureProvider<PracticeHintLibrary>((
+  ref,
+) async {
+  final bridges = await ref.watch(bridgeLibraryProvider.future);
+  return PracticeHintLibrary.load(rootBundle, bridges);
+});
+
+/// Looks up hints for lesson practice: null while `learning.hints` is off or
+/// the library is loading, so callers show no hint at all.
+final practiceHintLookupProvider = Provider<PracticeHint? Function(String)?>((
+  ref,
+) {
+  if (!ref.watch(hintsEnabledProvider)) return null;
+  final library = ref.watch(practiceHintLibraryProvider).valueOrNull;
+  if (library == null) return null;
+  return library.forPrompt;
+});
 
 /// `content.parametric_practice` (master plan v2.6 §6.6). Default OFF and
 /// fails closed; the server re-checks it on every call.
