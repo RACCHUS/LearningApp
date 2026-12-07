@@ -70,7 +70,7 @@ Before this migration, three things were wrong:
 - Lessons, cards, questions, passages, courses, study sets, word lists and career paths the person made, **including ones they had set to public themselves**. Sharing a link is not a licence for the app to keep the work.
 - Contributions that are not published, with their review history.
 - Outside resources and nominations, community questions, answers and votes, and the educator profile.
-- Manager mode (People in Progress): the stated birth month, group memberships, what the person shared and with which courses, parent links in both directions, approvals given or received, invitations made or used, suggestions and notes sent or received, and the audit rows that name the person (migration `20261213070000`). A group passes to its longest-standing adult member, and a group with no adult left is deleted.
+- Manager mode (People in Progress): the stated birth month, group memberships, what the person shared and with which courses, parent links in both directions, approvals given or received, invitations made or used, suggestions and notes sent or received, replies to notes sent or received, blocks made or received, the moderator's copies of reported messages the person wrote or reported, and the audit rows that name the person (migrations `20261213070000`, `20261213120000`). A report the person filed stays in the moderation queue without their id, like every report. A group passes to its longest-standing adult member, and a group with no adult left is deleted.
 - Concepts the person added that nothing else uses.
 
 ### Kept, without the person

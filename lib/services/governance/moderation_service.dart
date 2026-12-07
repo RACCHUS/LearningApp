@@ -100,6 +100,18 @@ class ModerationService {
     );
   }
 
+  /// Moderators only: the copy of a reported Manager mode message, kept until
+  /// the report is resolved. `available` is false once it is gone.
+  Future<Map<String, dynamic>> fetchReportedPeopleMessage(String reportId) async {
+    final response = await _supabase.rpc(
+      'get_reported_people_message',
+      params: {'p_report': reportId},
+    );
+    return response is Map
+        ? Map<String, dynamic>.from(response)
+        : const <String, dynamic>{'available': false};
+  }
+
   /// Fetch past moderation actions for audit and history review.
   Future<List<ModerationAction>> fetchActionHistory({
     String? reportId,

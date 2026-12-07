@@ -29,6 +29,17 @@ String peopleProblemText(Object error) {
     'too_many_groups' => "You're in as many groups as one person can be.",
     'feature_disabled' => "People isn't available right now.",
     'not_shared' => "This person isn't sharing their progress with you here.",
+    'blocked' => "This can't be sent: one of you has blocked the other.",
+    'guardian_link' =>
+      "You can't block your parent or guardian, or your own teenager. You can report a note instead.",
+    'too_many_replies' => "You've replied to this note as many times as you can.",
+    'too_many_replies_today' =>
+      "You've sent a lot of replies today. Try again tomorrow.",
+    'invalid_reply' => 'Keep it to 280 characters or fewer.',
+    'rate_limited' => "You've sent a lot of reports this hour. Try again later.",
+    'already_reported' => "You've already reported this.",
+    'not_found' => 'This has already been removed.',
+    'too_many_blocks' => "You've blocked as many people as you can.",
     _ => "That didn't work. Check your connection and try again.",
   };
 }

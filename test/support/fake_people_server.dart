@@ -40,12 +40,14 @@ List<Override> peopleOverrides(
   FakePeopleServer server, {
   bool enabled = true,
   bool hasAccount = true,
+  bool replies = false,
   List<LearningContext> contexts = const [],
   String displayName = 'Sam',
 }) =>
     [
       peopleFeatureEnabledProvider.overrideWithValue(enabled),
       peopleAccountReadyProvider.overrideWithValue(hasAccount),
+      peopleRepliesEnabledProvider.overrideWithValue(enabled && replies),
       peopleServiceProvider.overrideWithValue(server.service),
       learningContextsProvider.overrideWith((_) => _StubContexts(contexts)),
       displayNameProvider.overrideWith((_) async => displayName),

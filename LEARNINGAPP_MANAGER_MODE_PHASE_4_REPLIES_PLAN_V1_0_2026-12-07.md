@@ -2,7 +2,7 @@
 
 ## Implementation Plan — v1.0 (2026-12-07)
 
-**Status:** accepted under the owner's standing delegation ("all your calls"). Build behind a new switch, `people.note_replies`, **OFF** in production until the owner says yes to the wording and to switching it on.
+**Status:** accepted under the owner's standing delegation ("all your calls"). Plan #561; built in MM-R1. Build behind a new switch, `people.note_replies`, **OFF** in production until the owner says yes to the wording and to switching it on.
 **Baseline:** `origin/main` at `5f394897`, newest migration `20261213110000`.
 **Source:** [docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md](docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md) Part 3 (Phase 4: "short learner replies to a manager's note, with report and block", before it starts: "moderation queue running") and Part 4 decision 6 ("short learner replies later, once moderation is ready"). Builds on the Phase 2 plan, [LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md](LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md), whose rules all stand.
 **Binding constraints, unchanged:** one owner, AI builds and reviews, zero spend; append-only migrations through the guarded deploy; default-OFF switch with real server gates (AGENTS.md FLAG-010); no badges; no push or email; the learner never sees the word "manager".
@@ -42,7 +42,7 @@ All new tables live in `private` with row-level security on and every privilege 
 
 ## 4. Server functions
 
-Every function: `SECURITY DEFINER`, `SET search_path = ''`, `EXECUTE` revoked from `PUBLIC` and `anon`, granted to `authenticated`, and starts with `private.people_replies_caller()`, which calls Phase 2's `private.manager_require_caller()` (switch `people.manager_mode`, signed in, not a guest) **and** refuses with `42501` when `people.note_replies` is off. No Phase 2 function is redefined: the parallel Phase 5, 6 and 8 work may touch them, and redefining one would silently drop the other's change.
+Every function: `SECURITY DEFINER`, `SET search_path = ''`, `EXECUTE` revoked from `PUBLIC` and `anon`, granted to `authenticated`, and starts with Phase 2's `private.manager_require_caller()` (switch `people.manager_mode`, signed in, not a guest) followed by `private.people_require_replies()`, which refuses with `42501` while `people.note_replies` is off. (Calling the Phase 2 check by name keeps the ANA-010 definer audit, which looks for it, unchanged.) No Phase 2 function is redefined: the parallel Phase 5, 6 and 8 work may touch them, and redefining one would silently drop the other's change.
 
 | Function | Does |
 |---|---|
@@ -77,7 +77,7 @@ A block does not stop an adult's progress sharing: that stays the learner's own 
 
 | Key | Controls | Server gate | Default |
 |---|---|---|---|
-| `people.note_replies` | Replies, report and block in People | `private.people_replies_caller()` in every function of §4 except the moderator reader; blocks already made are enforced by triggers regardless | **OFF** |
+| `people.note_replies` | Replies, report and block in People | `private.people_require_replies()` in every function of §4 except the moderator reader; blocks already made are enforced by triggers regardless | **OFF** |
 
 Owner = the owner; dependencies = `people.manager_mode`, the moderation queue; safe OFF fallback = Phase 2 exactly (one-way notes), replies kept but unread, blocks still enforced, reports still reviewable; privacy = a learner's reply reaches the note's writer (and a teenager's parent); a reported message is copied for review and deleted on resolution; no analytics events; cost = database rows only, no email, no push, no AI; release evidence = the pgTAP file, widget tests and the local walk (§9).
 

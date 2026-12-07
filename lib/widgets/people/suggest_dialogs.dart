@@ -233,7 +233,9 @@ class _NoteDialogState extends ConsumerState<NoteDialog> {
               ),
             ),
             Text(
-              "${widget.learnerName} sees it in People. They can't reply yet.",
+              ref.watch(peopleRepliesEnabledProvider)
+                  ? '${widget.learnerName} sees it in People and can send a short reply.'
+                  : "${widget.learnerName} sees it in People. They can't reply yet.",
               style: Theme.of(context).textTheme.bodySmall,
             ),
             if (_error != null)
