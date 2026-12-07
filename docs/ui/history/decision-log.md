@@ -233,8 +233,16 @@ Help when stuck, Phase 6 of [`docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md
 
 ### 1.17 Changes in v1.14 (2026-12-07)
 
+Four switches go on (migration `20261213190000`, owner: "Approve all four", 2026-12-07). No rule changes: the screens are the ones J2, L1 and K3 describe.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J3** | **The owner approved the wording of #567, #566 and #569 and asked for the four switches to go on.** The live web release carries all three, and the independent AI review of every hint pairing (D-16) is recorded in `content/hints/reviews/2026-12-07/`. | `people.note_replies` (J2), `people.study_partners` (L1), `learning.hints` and `learning.return_catch_up` (K3) are on, still labelled Experimental. Turning any off in the admin UI hides it again and deletes nothing. |
+
+### 1.18 Changes in v1.15 (2026-12-07)
+
 Groups and organisations, Manager mode Phase 3 ([`LEARNINGAPP_MANAGER_MODE_PHASE_3_GROUPS_ORGS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_MANAGER_MODE_PHASE_3_GROUPS_ORGS_PLAN_V1_0_2026-12-07.md)), built behind `people.group_tools` and `people.organisations` (both off).
 
 | # | Finding | Resolution |
 |---|---|---|
-| **J3** | **Families, friends and small workplaces asked to help a whole group at once and to run more than one group (product doc Part 3 row 3, §2.6, §2.7).** A workplace must never use what people share for grading, hiring or discipline, and joining must stay each adult's own choice. | §5.5 People gains group tools (suggest to everyone, the group view in name order, co-owners and helpers, a parent's one-step approval for the people there now, delete group) and organisations (staff, teams with a course list, workplace limits shown at joining and to helpers). Limits are enforced on the server whatever the switches say. |
+| **J4** | **Families, friends and small workplaces asked to help a whole group at once and to run more than one group (product doc Part 3 row 3, §2.6, §2.7).** A workplace must never use what people share for grading, hiring or discipline, and joining must stay each adult's own choice. | §5.5 People gains group tools (suggest to everyone, the group view in name order, co-owners and helpers, a parent's one-step approval for the people there now, delete group) and organisations (staff, teams with a course list, workplace limits shown at joining and to helpers). Limits are enforced on the server whatever the switches say. |
