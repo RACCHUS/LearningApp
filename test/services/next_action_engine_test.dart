@@ -588,4 +588,117 @@ void main() {
       expect(engine.showSecondaryReviewPrompt(action, 2), isFalse);
     });
   });
+
+  group('suggestions from People (owner decision 2)', () {
+    AssignedItem item({
+      String id = 's1',
+      String kind = 'course',
+      String itemId = 'course-2',
+      bool leads = false,
+      bool done = false,
+      DateTime? dueOn,
+      DateTime? createdAt,
+    }) =>
+        AssignedItem(
+          id: id,
+          kind: kind,
+          itemId: itemId,
+          title: 'Fractions',
+          fromName: 'Mum',
+          leads: leads,
+          done: done,
+          dueOn: dueOn,
+          createdAt: createdAt ?? now,
+        );
+
+    ContextSnapshot studying({bool halfDone = false, List<String> struggling = const []}) =>
+        ContextSnapshot(
+          context: ctx(),
+          nextActivity: lesson,
+          resume: halfDone
+              ? ResumePointer(
+                  contextId: 'c1',
+                  kind: ResumableKind.lesson,
+                  activityId: 'l1',
+                  itemIndex: 2,
+                  updatedAt: now,
+                )
+              : null,
+          resumeActivity: halfDone ? lesson : null,
+          resumeItemCount: 10,
+          strugglingConceptIds: struggling,
+        );
+
+    test("an adult's suggestion never replaces the primary action", () {
+      final action = engine.resolve(
+        contexts: [ctx()],
+        active: studying(),
+        assignments: [item()],
+      );
+      expect(action, isA<StartActivity>());
+      expect(engine.suggestionLine(action, [item()], activeContext: ctx())?.id, 's1');
+    });
+
+    test("a parent's suggestion leads for their teen, after a half-done activity", () {
+      final lead = item(leads: true);
+      final resumed = engine.resolve(
+        contexts: [ctx()],
+        active: studying(halfDone: true),
+        assignments: [lead],
+      );
+      expect(resumed, isA<ResumeActivity>());
+
+      final action = engine.resolve(
+        contexts: [ctx()],
+        active: studying(struggling: const ['a', 'b', 'c']),
+        assignments: [lead],
+      );
+      expect(action, isA<AssignedActivity>());
+      expect(action.rationale, 'From Mum.');
+      expect((action as AssignedActivity).item.route, '/course/course-2/outline');
+      // The primary suggestion is not repeated as the quiet line.
+      expect(engine.suggestionLine(action, [lead], activeContext: ctx()), isNull);
+    });
+
+    test('a leading suggestion the teen is already studying lets the context continue', () {
+      final lead = item(leads: true, itemId: 'course-1');
+      final action = engine.resolve(
+        contexts: [ctx()],
+        active: studying(),
+        assignments: [lead],
+      );
+      expect(action, isA<StartActivity>());
+      expect(engine.suggestionLine(action, [lead], activeContext: ctx()), isNull);
+    });
+
+    test("a parent's suggestion gives a teen with nothing started somewhere to go", () {
+      final action = engine.resolve(contexts: const [], assignments: [item(leads: true)]);
+      expect(action, isA<AssignedActivity>());
+      expect(engine.resolve(contexts: const [], assignments: [item()]),
+          isA<ChooseSomething>());
+    });
+
+    test('done suggestions are ignored', () {
+      final action = engine.resolve(
+        contexts: [ctx()],
+        active: studying(),
+        assignments: [item(leads: true, done: true)],
+      );
+      expect(action, isA<StartActivity>());
+      expect(engine.suggestionLine(action, [item(done: true)]), isNull);
+    });
+
+    test('the nearest date comes first, then the oldest', () {
+      final undated = item(id: 'old', createdAt: DateTime(2025, 1, 1));
+      final later = item(id: 'later', dueOn: DateTime(2026, 3, 1));
+      final sooner = item(id: 'sooner', dueOn: DateTime(2026, 2, 1));
+      expect(NextActionEngine.firstAssignment([undated, later, sooner])?.id, 'sooner');
+      expect(NextActionEngine.firstAssignment([undated, item(id: 'new')])?.id, 'old');
+    });
+
+    test('goals, courses and lessons open their own pages', () {
+      expect(item(kind: 'target', itemId: 't').route, '/target/t');
+      expect(item(kind: 'lesson', itemId: 'l').route, '/lesson/l');
+    });
+  });
 }

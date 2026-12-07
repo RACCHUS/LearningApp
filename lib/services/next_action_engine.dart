@@ -99,6 +99,57 @@ class ForwardOffer {
   );
 }
 
+/// A goal, course or lesson someone in People suggested (Manager mode).
+///
+/// [leads] is true only for a parent's or guardian's suggestion to their
+/// under-18 child (owner decision 2): then it can be the primary action.
+/// For everyone else a suggestion is one quiet line beside the primary
+/// action and never replaces it.
+class AssignedItem {
+  final String id;
+
+  /// `target`, `course` or `lesson`.
+  final String kind;
+  final String itemId;
+  final String title;
+  final String fromName;
+  final String? note;
+  final DateTime? dueOn;
+  final DateTime? createdAt;
+  final bool done;
+  final bool leads;
+
+  const AssignedItem({
+    required this.id,
+    required this.kind,
+    required this.itemId,
+    required this.title,
+    required this.fromName,
+    this.note,
+    this.dueOn,
+    this.createdAt,
+    this.done = false,
+    this.leads = false,
+  });
+
+  /// Where the item opens: its goal page, course outline or lesson.
+  String get route => switch (kind) {
+        'target' => '/target/$itemId',
+        'course' => '/course/$itemId/outline',
+        _ => '/lesson/$itemId',
+      };
+
+  bool matches(LearningContext context) {
+    final rootKind = switch (context.rootType) {
+      ContextRootType.target => 'target',
+      ContextRootType.course => 'course',
+      ContextRootType.lesson => 'lesson',
+      _ => null,
+    };
+    return rootKind == kind && context.rootId == itemId;
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Actions
 // ---------------------------------------------------------------------------
@@ -123,6 +174,15 @@ class ResumeActivity extends NextAction {
 
   @override
   String get rationale => 'Picking up where you left off.';
+}
+
+/// A parent's suggestion leads for their under-18 child (precedence 2a).
+class AssignedActivity extends NextAction {
+  final AssignedItem item;
+  const AssignedActivity({required this.item});
+
+  @override
+  String get rationale => 'From ${item.fromName}.';
 }
 
 class ReinforceConcepts extends NextAction {
@@ -277,11 +337,14 @@ class NextActionEngine {
     bool catalogEmpty = false,
     ReviewEmphasis reviewEmphasis = ReviewEmphasis.balanced,
     DailyPlan? dailyPlan,
+    List<AssignedItem> assignments = const [],
   }) {
     final live = contexts.where((c) => !c.isArchived).toList();
+    final leading = firstAssignment(assignments.where((a) => a.leads));
 
-    // 1 — nothing to learn yet.
+    // 1 — nothing to learn yet, unless a parent has suggested something.
     if (live.isEmpty || active == null) {
+      if (leading != null) return AssignedActivity(item: leading);
       return ChooseSomething(catalogEmpty: catalogEmpty);
     }
 
@@ -294,6 +357,12 @@ class NextActionEngine {
       if (isPartial) {
         return ResumeActivity(activity: resumeActivity, itemIndex: index);
       }
+    }
+
+    // 2a — a parent's suggestion leads for their under-18 child, unless the
+    // child is already studying it (then it simply continues below).
+    if (leading != null && !leading.matches(active.context)) {
+      return AssignedActivity(item: leading);
     }
 
     // 3 — targeted remediation before new material.
@@ -377,6 +446,33 @@ class NextActionEngine {
     final rest = live.where((c) => !c.isPinned).toList()
       ..sort((a, b) => b.lastActiveAt.compareTo(a.lastActiveAt));
     return [...pinned, ...rest];
+  }
+
+  /// The open suggestion to show first: the nearest date, else the oldest.
+  static AssignedItem? firstAssignment(Iterable<AssignedItem> assignments) {
+    final open = assignments.where((a) => !a.done).toList();
+    if (open.isEmpty) return null;
+    final far = DateTime.utc(9999);
+    open.sort((a, b) {
+      final byDate = (a.dueOn ?? far).compareTo(b.dueOn ?? far);
+      if (byDate != 0) return byDate;
+      return (a.createdAt ?? far).compareTo(b.createdAt ?? far);
+    });
+    return open.first;
+  }
+
+  /// The one quiet suggestion line under the primary action: an open
+  /// suggestion that is not already the primary action and not what the
+  /// learner is studying now. At most one; the learner's choice still leads.
+  AssignedItem? suggestionLine(
+    NextAction action,
+    List<AssignedItem> assignments, {
+    LearningContext? activeContext,
+  }) {
+    final primary = action is AssignedActivity ? action.item.id : null;
+    return firstAssignment(assignments.where((a) =>
+        a.id != primary &&
+        (activeContext == null || !a.matches(activeContext))));
   }
 
   /// Whether the secondary review prompt renders beneath the primary action.

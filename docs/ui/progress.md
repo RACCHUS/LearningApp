@@ -13,4 +13,6 @@ Order is not arbitrary — retention first, motivation last, because that is the
 3. **Activity** *(collapsed)* — study time, sessions, days active.
 4. **Motivation** *(collapsed; hidden entirely under the Minimal preset)* — XP, level, streak, achievements.
 
+5. **People** *(v1.9, J1; only while `people.manager_mode` is on)* — one card near the top: who sees your progress ("Shared with Mum") and whom you help, opening `/progress/people`. It is a single line that opens its own screen, so it takes no room when it doesn't apply, and it never badges the Progress tab. The manager's side of that screen is called **Manager mode**; the learner's side never uses the word "manager".
+
 Progressive disclosure applies *within* Progress too. Sections 2–4 are collapsed accordions on first visit; expansion state persists per user.

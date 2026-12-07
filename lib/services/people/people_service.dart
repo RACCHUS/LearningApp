@@ -1,0 +1,226 @@
+import 'package:learning_pwa/models/people/people_models.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// A refusal the person can act on, from the server's short machine message.
+class PeopleProblem implements Exception {
+  const PeopleProblem(this.code);
+
+  /// For example `needs_parent`, `ask_parent`, `invalid_invite`,
+  /// `age_fixed_in_group`, `not_shared`, `feature_disabled`.
+  final String code;
+
+  @override
+  String toString() => 'PeopleProblem($code)';
+}
+
+/// Manager mode (`people.manager_mode`). Every call goes to a server function
+/// that checks the switch, the account and who may see whom; this class only
+/// carries the answers.
+typedef PeopleRpc = Future<Object?> Function(
+    String fn, Map<String, dynamic>? params);
+
+class PeopleService {
+  PeopleService(SupabaseClient client)
+      : _rpc = ((fn, params) async => await client.rpc(fn, params: params));
+
+  /// For tests: answers each call without a server.
+  PeopleService.withRpc(this._rpc);
+
+  final PeopleRpc _rpc;
+
+  Future<Object?> _call(String fn, [Map<String, dynamic>? params]) async {
+    try {
+      return await _rpc(fn, params);
+    } on PostgrestException catch (e) {
+      throw PeopleProblem(e.message);
+    }
+  }
+
+  static Map<String, dynamic> _map(Object? v) =>
+      v is Map ? Map<String, dynamic>.from(v) : const <String, dynamic>{};
+
+  Future<PeopleOverview> loadOverview() async =>
+      PeopleOverview.fromJson(_map(await _call('get_my_people')));
+
+  /// Returns the band the server worked out: adult, teen or too young.
+  Future<AgeBand> stateBirthMonth({required int year, required int month}) async {
+    final res = _map(await _call('state_my_birth_month', {
+      'p_year': year,
+      'p_month': month,
+    }));
+    return AgeBand.parse(res['status']);
+  }
+
+  Future<String> createGroup({
+    required String name,
+    required GroupStyle style,
+    required String displayName,
+  }) async {
+    final res = _map(await _call('create_manager_group', {
+      'p_name': name,
+      'p_style': style.wire,
+      'p_display_name': displayName,
+    }));
+    return res['group_id'] as String;
+  }
+
+  /// The one-time code; only its hash is kept on the server.
+  Future<String> createInvite({
+    required String groupId,
+    required bool offersManages,
+    required bool offersLearns,
+    bool fromGuardian = false,
+  }) async {
+    final res = _map(await _call('create_manager_invite', {
+      'p_group': groupId,
+      'p_offers_manages': offersManages,
+      'p_offers_learns': offersLearns,
+      'p_from_guardian': fromGuardian,
+    }));
+    return res['code'] as String;
+  }
+
+  Future<void> revokeInvite(String inviteId) =>
+      _call('revoke_manager_invite', {'p_invite': inviteId});
+
+  Future<InvitePreview> previewInvite(String code) async =>
+      InvitePreview.fromJson(
+          _map(await _call('preview_manager_invite', {'p_code': code})));
+
+  /// [courses] is used only when [everything] is false and [share] is true.
+  Future<String> acceptInvite({
+    required String code,
+    required String displayName,
+    required bool share,
+    bool everything = true,
+    List<PeopleItem> courses = const [],
+    bool confirmGuardian = false,
+  }) async {
+    final res = _map(await _call('accept_manager_invite', {
+      'p_code': code,
+      'p_display_name': displayName,
+      'p_share_scope': !share ? 'none' : (everything ? 'all' : 'courses'),
+      'p_courses': share && !everything
+          ? courses.map((c) => c.toShareJson()).toList()
+          : null,
+      'p_confirm_guardian': confirmGuardian,
+    }));
+    return res['group_id'] as String;
+  }
+
+  /// Start, change or stop (`share: false`) sharing with one group.
+  Future<void> setShare({
+    required String groupId,
+    required bool share,
+    bool everything = true,
+    List<PeopleItem> courses = const [],
+  }) =>
+      _call('set_my_manager_share', {
+        'p_group': groupId,
+        'p_scope': !share ? 'none' : (everything ? 'all' : 'courses'),
+        'p_courses': share && !everything
+            ? courses.map((c) => c.toShareJson()).toList()
+            : null,
+      });
+
+  Future<void> leaveGroup(String groupId) =>
+      _call('leave_manager_group', {'p_group': groupId});
+
+  Future<void> removeMember(String groupId, String memberId) =>
+      _call('remove_manager_group_member', {
+        'p_group': groupId,
+        'p_member': memberId,
+      });
+
+  Future<void> approveForTeen({
+    required String groupId,
+    required String minorId,
+    required String memberId,
+    required bool approve,
+  }) =>
+      _call('approve_manager_member_for_minor', {
+        'p_group': groupId,
+        'p_minor': minorId,
+        'p_member': memberId,
+        'p_approve': approve,
+      });
+
+  Future<LearnerSummary> loadSummary(String groupId, String learnerId) async =>
+      LearnerSummary.fromJson(_map(await _call('get_manager_learner_summary', {
+        'p_group': groupId,
+        'p_learner': learnerId,
+      })));
+
+  Future<List<ConceptQuestion>> loadConceptQuestions(
+    String groupId,
+    String learnerId,
+    String conceptId,
+  ) async {
+    final res = await _call('get_manager_concept_questions', {
+      'p_group': groupId,
+      'p_learner': learnerId,
+      'p_concept': conceptId,
+    });
+    return res is List
+        ? res
+            .whereType<Map>()
+            .map((m) => ConceptQuestion.fromJson(Map<String, dynamic>.from(m)))
+            .toList()
+        : const [];
+  }
+
+  Future<void> createAssignment({
+    required String groupId,
+    required String learnerId,
+    required PeopleItem item,
+    String? note,
+    DateTime? dueOn,
+  }) =>
+      _call('create_manager_assignment', {
+        'p_group': groupId,
+        'p_learner': learnerId,
+        'p_item_kind': item.kind,
+        'p_item_id': item.id,
+        'p_note': note,
+        'p_due_on': dueOn == null
+            ? null
+            : '${dueOn.year.toString().padLeft(4, '0')}-'
+                '${dueOn.month.toString().padLeft(2, '0')}-'
+                '${dueOn.day.toString().padLeft(2, '0')}',
+      });
+
+  Future<void> withdrawAssignment(String assignmentId) =>
+      _call('withdraw_manager_assignment', {'p_assignment': assignmentId});
+
+  Future<void> markAssignmentDone(String assignmentId, {required bool done}) =>
+      _call('mark_my_assignment_done', {
+        'p_assignment': assignmentId,
+        'p_done': done,
+      });
+
+  Future<List<PeopleAssignment>> loadMyAssignments() async {
+    final res = await _call('get_my_assignments');
+    return res is List
+        ? res
+            .whereType<Map>()
+            .map((m) => PeopleAssignment.fromJson(Map<String, dynamic>.from(m)))
+            .toList()
+        : const [];
+  }
+
+  Future<void> addNote({
+    required String groupId,
+    required String learnerId,
+    required String body,
+    String? assignmentId,
+  }) =>
+      _call('add_manager_note', {
+        'p_group': groupId,
+        'p_learner': learnerId,
+        'p_body': body,
+        'p_assignment': assignmentId,
+      });
+
+  Future<void> markNotesSeen(List<String> ids) =>
+      _call('mark_my_manager_notes_seen', {'p_ids': ids});
+}
