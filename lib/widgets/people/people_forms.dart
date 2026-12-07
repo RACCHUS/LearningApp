@@ -40,6 +40,29 @@ String peopleProblemText(Object error) {
     'already_reported' => "You've already reported this.",
     'not_found' => 'This has already been removed.',
     'too_many_blocks' => "You've blocked as many people as you can.",
+    'nobody_to_suggest' =>
+      "Nobody here shares their progress with you yet, so there's nobody to suggest it to.",
+    'course_not_in_group' => 'Choose one of the courses this team covers.',
+    'courses_only' => 'In a team you share chosen courses, not everything.',
+    'staff_only' => "Only the organisation's staff can help in its teams.",
+    'last_owner' => 'Make someone else an owner first.',
+    'needs_a_role' =>
+      'They need to learn or help here. To take them out of the group, use Remove.',
+    'too_many_suggestions' =>
+      "You've made as many suggestions to everyone here as you can. Withdraw one first.",
+    'schools_later' => "Schools aren't available yet.",
+    'agree_limits_needed' => 'Tick the box to agree first.',
+    'hand_over_first' =>
+      'Hand the organisation to someone else first, or delete it.',
+    'name_mismatch' => "Type the organisation's name exactly to delete it.",
+    'organisation_full' =>
+      'This organisation has as many staff or open invitations as it can.',
+    'too_many_organisations' =>
+      "You're in as many organisations as one person can be.",
+    'invalid_organisation' => 'Give it a name and choose what kind it is.',
+    'choose_one_to_twenty_courses' => 'Choose between 1 and 20 courses.',
+    'invalid_course' =>
+      'Only published goals, courses and lessons can be chosen.',
     _ => "That didn't work. Check your connection and try again.",
   };
 }
@@ -420,9 +443,12 @@ String peopleInviteLink(String code, [Uri? base]) {
 
 /// Makes a one-use invitation link for a group and shows it.
 class InviteDialog extends ConsumerStatefulWidget {
-  const InviteDialog({super.key, required this.group});
+  const InviteDialog({super.key, required this.group, this.forTeam = false});
 
   final PeopleGroup group;
+
+  /// A team in an organisation: adults only, so no parent's invitation.
+  final bool forTeam;
 
   @override
   ConsumerState<InviteDialog> createState() => _InviteDialogState();
@@ -471,15 +497,17 @@ class _InviteDialogState extends ConsumerState<InviteDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(switch (widget.group.style) {
+            Text(widget.forTeam
+                ? "They choose which of the team's courses to share with its helpers."
+                : switch (widget.group.style) {
               GroupStyle.together =>
                 'They can share their progress with the group and see the progress others share.',
               GroupStyle.helping =>
                 "They can share their progress with you. You'll see it and can suggest what to study.",
               GroupStyle.helped =>
                 'They will see the progress you share and can suggest what to study.',
-            }),
-            if (_offer.learns && link == null)
+              }),
+            if (_offer.learns && link == null && !widget.forTeam)
               CheckboxListTile(
                 key: const ValueKey('people-invite-as-parent'),
                 contentPadding: EdgeInsets.zero,

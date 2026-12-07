@@ -229,3 +229,11 @@ Help when stuck, Phase 6 of [`docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md
 | # | Finding | Resolution |
 |---|---|---|
 | **K3** | **A struggling learner had no help on a question short of the answer, and a learner back from a break faced the whole pile of reviews and "Review backlog needs attention."** Step-by-step help is among the best-supported ways to learn (VanLehn 2011); missing days does not harm a habit (Lally et al. 2010), but a large backlog is a common reason to quit spaced review (practitioner experience, weak). | §5.6 gains a clarification: **Show a hint** under lesson practice questions, from reviewed Bridge blocks, never the answer, never on checks, diagnostics or practice exams; an answer after a hint is never a first try. §5.2 gains §5.2.2: after a week away and with more than 10 due, review offers at most 10 at a time for a week, with a plain welcome back; precedence is unchanged. Two checklist lines. |
+
+### 1.17 Changes in v1.14 (2026-12-07)
+
+Groups and organisations, Manager mode Phase 3 ([`LEARNINGAPP_MANAGER_MODE_PHASE_3_GROUPS_ORGS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_MANAGER_MODE_PHASE_3_GROUPS_ORGS_PLAN_V1_0_2026-12-07.md)), built behind `people.group_tools` and `people.organisations` (both off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J3** | **Families, friends and small workplaces asked to help a whole group at once and to run more than one group (product doc Part 3 row 3, §2.6, §2.7).** A workplace must never use what people share for grading, hiring or discipline, and joining must stay each adult's own choice. | §5.5 People gains group tools (suggest to everyone, the group view in name order, co-owners and helpers, a parent's one-step approval for the people there now, delete group) and organisations (staff, teams with a course list, workplace limits shown at joining and to helpers). Limits are enforced on the server whatever the switches say. |

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/governance/site_feature_keys.dart';
+import 'package:learning_pwa/models/people/people_group_models.dart';
 import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
@@ -133,3 +134,71 @@ final repliesForPersonProvider = FutureProvider.autoDispose
   if (!_repliesReady(ref)) return const [];
   return ref.read(peopleServiceProvider).loadRepliesFor(key.$1, key.$2);
 });
+
+/// `people.group_tools`: suggest to everyone, the group view, co-owners and
+/// helpers, a parent's one-step approval, deleting a group. Needs Manager
+/// mode. Default OFF; the server refuses every call while it is off.
+final peopleGroupToolsEnabledProvider = Provider<bool>((ref) {
+  return ref.watch(peopleFeatureEnabledProvider) &&
+      isSiteFeatureEnabled(
+        ref.watch(siteFeatureSnapshotProvider).valueOrNull,
+        SiteFeatureKeys.peopleGroupTools,
+        runtimeReady: SiteFeatureRuntime.snapshotEnabled,
+      );
+});
+
+/// `people.organisations`: organisations, their staff and teams. Needs
+/// Manager mode. Default OFF. Workplace limits hold on the server whatever
+/// this says.
+final peopleOrganisationsEnabledProvider = Provider<bool>((ref) {
+  return ref.watch(peopleFeatureEnabledProvider) &&
+      isSiteFeatureEnabled(
+        ref.watch(siteFeatureSnapshotProvider).valueOrNull,
+        SiteFeatureKeys.peopleOrganisations,
+        runtimeReady: SiteFeatureRuntime.snapshotEnabled,
+      );
+});
+
+/// Per group id: its organisation, course list and what I may do there.
+/// Empty while both Phase 3 switches are off; a failure leaves People as
+/// Phase 2 showed it.
+final groupDetailsProvider =
+    FutureProvider<Map<String, GroupDetails>>((ref) async {
+  if (!(ref.watch(peopleGroupToolsEnabledProvider) ||
+          ref.watch(peopleOrganisationsEnabledProvider)) ||
+      !ref.watch(peopleAccountReadyProvider)) {
+    return const {};
+  }
+  try {
+    return await ref.read(peopleServiceProvider).loadGroupDetails();
+  } catch (_) {
+    return const {};
+  }
+});
+
+/// The group view of suggestions made to everyone, for one group.
+final groupSuggestionsProvider = FutureProvider.autoDispose
+    .family<List<GroupSuggestion>, String>((ref, groupId) async {
+  if (!ref.watch(peopleGroupToolsEnabledProvider) ||
+      !ref.watch(peopleAccountReadyProvider)) {
+    return const [];
+  }
+  return ref.read(peopleServiceProvider).loadGroupSuggestions(groupId);
+});
+
+/// My organisations, as staff. Empty while the switch is off.
+final myOrganisationsProvider =
+    FutureProvider<List<Organisation>>((ref) async {
+  if (!ref.watch(peopleOrganisationsEnabledProvider) ||
+      !ref.watch(peopleAccountReadyProvider)) {
+    return const [];
+  }
+  return ref.read(peopleServiceProvider).loadOrganisations();
+});
+
+/// After a change in People: reload what Phase 3 shows as well.
+void refreshPeopleGroups(WidgetRef ref) {
+  ref.invalidate(peopleOverviewProvider);
+  ref.invalidate(groupDetailsProvider);
+  ref.invalidate(myOrganisationsProvider);
+}

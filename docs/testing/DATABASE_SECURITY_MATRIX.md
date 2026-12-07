@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 155 test files, 3813 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 156 test files, 3949 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -26,7 +26,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Content, lessons & import | 18 | 379 | 10 | 11 | 110 | 24 | 2 |
 | Catalog, taxonomy & versioning | 16 | 331 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
-| People & Manager mode | 2 | 180 | 2 | 0 | 82 | 10 | 2 |
+| People & Manager mode | 3 | 316 | 3 | 0 | 155 | 16 | 3 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
 | Other | 70 | 1665 | 22 | 38 | 449 | 124 | 7 |
 
@@ -137,6 +137,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `versioned_api_schema_and_scope_resolver_test.sql` | Catalog, taxonomy & versioning | 20 | anon, authenticated | 2 | 2 | 0 | 0 |
 | `cost_observability_test.sql` | Feature controls & cost | 39 | anon, authenticated | 5 | 14 | 0 | 0 |
 | `marketing_feature_control_foundation_test.sql` | Feature controls & cost | 15 | anon, authenticated | 1 | 4 | 0 | 0 |
+| `manager_mode_groups_orgs_test.sql` | People & Manager mode | 136 | anon, authenticated | 1 | 73 | 6 | 1 |
 | `manager_mode_replies_test.sql` | People & Manager mode | 89 | anon, authenticated | 1 | 37 | 5 | 1 |
 | `manager_mode_test.sql` | People & Manager mode | 91 | anon, authenticated | 1 | 45 | 5 | 1 |
 | `schema_drift_backfill_test.sql` | Schema integrity | 8 | — | 0 | 0 | 0 | 0 |
