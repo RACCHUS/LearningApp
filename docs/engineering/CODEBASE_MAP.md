@@ -100,9 +100,9 @@ Learner feature (switch `learning.excel_workbook_check`): a workbook is checked 
 
 ## Content freshness {#freshness}
 <!-- map-ref path="lib/widgets/content/freshness_label.dart" role="owner" -->
-- FR-3 labels, `content.freshness_labels`; also `content_freshness_provider.dart`.
+- FR-3 labels (`content.freshness_labels`); review list: `get_curriculum_freshness`, `check_official_links.py`.
 <!-- map-ref path="test/widgets/content/freshness_label_test.dart" role="test" -->
-- Tests: this, `tool/verify_content_freshness.py`.
+- Tests: this, `verify_content_freshness.py`.
 
 ## Community lessons and refresh proposals {#contributions}
 

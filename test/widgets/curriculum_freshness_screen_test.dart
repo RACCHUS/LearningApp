@@ -17,6 +17,40 @@ void main() {
     ],
   };
 
+  testWidgets('shows link items with their reason, reports and result, and checked links', (tester) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpWidget(MaterialApp(
+      home: CurriculumFreshnessScreen(
+        load: () async => {
+          'versions': const [],
+          'open_items': [
+            {'id': 'l1', 'item_kind': 'official_link', 'item_key': 'ns/board',
+             'label': 'Example Licence (Example Board)', 'reason': 'link_broken',
+             'detail': 'https://example.org/ did not answer: HTTP 404', 'report_count': 1,
+             'last_result': 'could_not_confirm'},
+            {'id': 'l2', 'item_kind': 'license_pathway', 'item_key': 'p1',
+             'label': 'Nursing checklist (revision 2)', 'reason': 'learner_report',
+             'detail': 'The official source says something different', 'report_count': 3},
+          ],
+          'checked_items': [
+            {'item_kind': 'official_link', 'item_key': 'ns/board',
+             'label': 'Example Licence (Example Board)', 'check_by': '2027-04-12'},
+          ],
+        },
+        loadDecisions: () async => const [],
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Link not answering: Example Licence (Example Board)'), findsOneWidget);
+    expect(find.textContaining('HTTP 404 · Last check: could not confirm'), findsOneWidget);
+    expect(find.text('Reported by learners: Nursing checklist (revision 2)'), findsOneWidget);
+    expect(find.textContaining('· 3 reports'), findsOneWidget);
+    expect(find.text('Official links, licence steps and exam rules (1)'), findsOneWidget);
+    expect(find.text('Official link · check by 2027-04-12'), findsOneWidget);
+  });
+
   testWidgets('shows the queue and the versions, and resolves an item', (tester) async {
     var withItem = true;
     final resolved = <String>[];

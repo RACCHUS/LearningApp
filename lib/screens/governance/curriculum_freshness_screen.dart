@@ -4,9 +4,12 @@ import 'package:learning_pwa/screens/governance/version_decision_screen.dart';
 
 /// Owner view of curriculum freshness (master plan v2.6 §7.1–7.2): each
 /// published version's volatility class, review-by date and source pin,
-/// and the open refresh queue (review due, source changed) with resolve
-/// and dismiss; and every champion/challenger decision (§7.3). Admin-only
-/// on the server.
+/// and the open review list with resolve and dismiss: course versions,
+/// official links, licence pathways and exam rule lists that are due for a
+/// check, whose source changed, whose link stopped answering or that a
+/// learner reported (content freshness FR-4); the check-by date of each
+/// checked link, pathway and exam rule list; and every champion/challenger
+/// decision (§7.3). Admin-only on the server.
 class CurriculumFreshnessScreen extends StatefulWidget {
   const CurriculumFreshnessScreen({super.key, this.load, this.resolve, this.loadDecisions});
 
@@ -80,6 +83,7 @@ class _CurriculumFreshnessScreenState extends State<CurriculumFreshnessScreen> {
     final theme = Theme.of(context);
     final items = (_data?['open_items'] as List?) ?? const [];
     final versions = (_data?['versions'] as List?) ?? const [];
+    final checked = (_data?['checked_items'] as List?) ?? const [];
     return Scaffold(
       appBar: AppBar(
         title: const Text('Curriculum freshness'),
@@ -112,8 +116,9 @@ class _CurriculumFreshnessScreenState extends State<CurriculumFreshnessScreen> {
                     Text('Needs attention (${items.length})', style: theme.textTheme.titleMedium),
                     const SizedBox(height: 4),
                     Text(
-                      'Raised daily when a review-by date passes or a pinned source changes. '
-                      'Nothing learners see changes until you publish a corrected version.',
+                      'Raised daily when a check-by date passes or a pinned source changes, and '
+                      'monthly when an official link stops answering. Recording a check resolves '
+                      'an item; nothing learners see changes until you publish a corrected version.',
                       style: theme.textTheme.bodySmall,
                     ),
                     if (items.isEmpty)
@@ -124,6 +129,11 @@ class _CurriculumFreshnessScreenState extends State<CurriculumFreshnessScreen> {
                     Text('Published versions (${versions.length})', style: theme.textTheme.titleMedium),
                     for (final raw in versions)
                       _versionTile(Map<String, dynamic>.from(raw as Map)),
+                    const SizedBox(height: 16),
+                    Text('Official links, licence steps and exam rules (${checked.length})',
+                        style: theme.textTheme.titleMedium),
+                    for (final raw in checked)
+                      _checkedTile(Map<String, dynamic>.from(raw as Map)),
                     const SizedBox(height: 16),
                     Text('Replacement decisions (${_decisions.length})',
                         style: theme.textTheme.titleMedium),
@@ -144,12 +154,22 @@ class _CurriculumFreshnessScreenState extends State<CurriculumFreshnessScreen> {
 
   Widget _itemCard(Map<String, dynamic> item) {
     final id = item['id'] as String;
-    final reason = item['reason'] == 'source_changed' ? 'Source changed' : 'Review due';
+    final reason = switch (item['reason']) {
+      'source_changed' => 'Source changed',
+      'link_broken' => 'Link not answering',
+      'learner_report' => 'Reported by learners',
+      _ => 'Review due',
+    };
+    final label = item['label'] ?? '${item['target_slug']} (${item['version_code']})';
+    final reports = item['report_count'] is int && (item['report_count'] as int) > 1
+        ? ' · ${item['report_count']} reports'
+        : '';
+    final result = item['last_result'] == 'could_not_confirm' ? ' · Last check: could not confirm' : '';
     return Card(
       key: Key('freshness_item_$id'),
       child: ListTile(
-        title: Text('$reason: ${item['target_slug']} (${item['version_code']})'),
-        subtitle: Text('${item['detail'] ?? ''}'),
+        title: Text('$reason: $label'),
+        subtitle: Text('${item['detail'] ?? ''}$reports$result'),
         trailing: Wrap(
           spacing: 4,
           children: [
@@ -191,6 +211,21 @@ class _CurriculumFreshnessScreenState extends State<CurriculumFreshnessScreen> {
             : '$cls · review by ${v['review_by']}'
                 '${v['source_pin'] != null ? ' · source ${v['source_pin']}' : ''}',
       ),
+    );
+  }
+
+  Widget _checkedTile(Map<String, dynamic> c) {
+    final kind = switch (c['item_kind']) {
+      'official_link' => 'Official link',
+      'license_pathway' => 'Licence steps',
+      'exam_reference_manifest' => 'Exam rules',
+      _ => '${c['item_kind']}',
+    };
+    return ListTile(
+      dense: true,
+      key: Key('checked_${c['item_kind']}_${c['item_key']}'),
+      title: Text('${c['label']}'),
+      subtitle: Text('$kind · check by ${c['check_by'] ?? 'not set'}'),
     );
   }
 

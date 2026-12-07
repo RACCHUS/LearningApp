@@ -5,8 +5,9 @@ Compares the OpenStax book version each open-textbook manifest is pinned to
 current release (https://openstax.org/rex/release.json). With --report it
 records each change as a `source_changed` curriculum refresh item, and with
 --raise-due it raises `review_due` items for published versions past their
-review-by date. Both use service-role RPCs from migration 20261122010000;
-neither changes anything learners see.
+review-by date (and, since migration 20261213110000, for official links,
+licence pathways and exam rule lists past their check-by date). All use
+service-role RPCs; none changes anything learners see.
 
     python tool/check_open_source_versions.py                  # report only
     python tool/check_open_source_versions.py --report --raise-due
@@ -100,6 +101,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  raised {raised} source_changed item(s) for {r['slug']}")
     if args.raise_due:
         print(f"review_due items raised: {_rpc('raise_due_curriculum_refresh_items', {})}")
+        print(f"review_due link, pathway and exam rule items raised: "
+              f"{_rpc('raise_due_content_review_items', {})}")
     return 0
 
 

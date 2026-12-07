@@ -1,6 +1,7 @@
 # Daily curriculum freshness check (master plan v2.6 §7.2, §8.7).
 # Compares open-textbook manifests' pinned book versions with the
-# publisher's current release and raises review-due items. It only adds
+# publisher's current release and raises review-due items (courses, and
+# official links, licence pathways and exam rule lists). It only adds
 # owner work-queue items (migration 20261122010000); nothing learners see
 # changes. Uses the repository's Supabase secrets.
 name: Curriculum freshness check
