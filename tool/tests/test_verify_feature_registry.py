@@ -5,7 +5,7 @@ from pathlib import Path
 
 TOOL_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOL_DIR))
-from verify_feature_registry import effective_seed_sql, verify  # noqa: E402
+from verify_feature_registry import effective_seed_sql, latch_violations, verify  # noqa: E402
 
 OK_SQL = """
 INSERT INTO private.site_feature_controls
@@ -96,6 +96,40 @@ ON CONFLICT (feature_key) DO NOTHING;
             with self.assertRaises(FileNotFoundError):
                 effective_seed_sql(Path(tmp))
 
+
+class LatchedSwitchTest(unittest.TestCase):
+    CREATED = "20261213130000_child_profiles.sql"
+
+    def test_repository_migrations_respect_the_latch(self):
+        migrations = Path(__file__).resolve().parents[2] / "supabase" / "migrations"
+        found = {f.name: f.read_text(encoding="utf-8") for f in migrations.glob("*.sql")}
+        self.assertIn(self.CREATED, found)
+        self.assertEqual(latch_violations(found), [])
+
+    def test_recording_a_review_in_a_migration_fails(self):
+        sql = "INSERT INTO private.child_profile_legal_reviews (reviewer) VALUES ('x');"
+        self.assertTrue(latch_violations({"20270101000000_x.sql": sql}))
+
+    def test_turning_the_switch_on_in_a_migration_fails(self):
+        for sql in (
+            "UPDATE private.site_feature_controls SET enabled = true "
+            "WHERE feature_key = 'people.child_profiles';",
+            "UPDATE private.site_feature_controls SET release_ready=TRUE "
+            "WHERE feature_key IN ('people.child_profiles');",
+        ):
+            self.assertTrue(latch_violations({"20270101000000_x.sql": sql}), sql)
+
+    def test_other_switches_and_comments_pass(self):
+        sql = (
+            "-- people.child_profiles stays off: enabled = true is not set here\n"
+            "UPDATE private.site_feature_controls SET enabled = true "
+            "WHERE feature_key = 'people.manager_mode';"
+        )
+        self.assertEqual(latch_violations({"20270101000000_x.sql": sql}), [])
+
+    def test_the_creating_migration_is_allowed(self):
+        sql = "INSERT INTO private.child_profile_legal_reviews VALUES (1);"
+        self.assertEqual(latch_violations({self.CREATED: sql}), [])
 
 if __name__ == "__main__":
     unittest.main()

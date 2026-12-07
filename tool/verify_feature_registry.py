@@ -22,6 +22,17 @@ MIGRATIONS = ROOT / "supabase" / "migrations"
 FOUNDATION = "20261110220000_marketing_feature_control_foundation.sql"
 SEED_MARKER = "INSERT INTO private.site_feature_controls"
 SAFE_ON = {"tel.fast", "tel.overview"}
+# Switches with an independent latch: no migration may record the latch's
+# evidence or turn the switch (or its release_ready) on. Only the migration that
+# creates the latch may mention both. people.child_profiles needs a legal
+# review that an administrator records in the app (plan
+# LEARNINGAPP_CHILD_PROFILES_IMPLEMENTATION_PLAN_V1_0_2026-12-07.md section 10).
+LATCHED = {
+    "people.child_profiles": {
+        "evidence_table": "child_profile_legal_reviews",
+        "created_in": "20261213130000_child_profiles.sql",
+    },
+}
 # Tolerates `dart format` wrapping a long declaration after `=`.
 KEY_RE = re.compile(r"static const String [A-Za-z0-9_]+\s*=\s*'([^']+)';")
 SEED_RE = re.compile(
@@ -64,6 +75,38 @@ def verify(dart_text: str, sql_text: str) -> list[str]:
     return errors
 
 
+def _without_comments(sql: str) -> str:
+    return re.sub(r"--[^\n]*", "", sql)
+
+
+def latch_violations(migrations: dict[str, str]) -> list[str]:
+    """Migrations that would bypass a latched switch's evidence."""
+    errors: list[str] = []
+    for key, latch in LATCHED.items():
+        table = latch["evidence_table"]
+        write = re.compile(
+            rf"\b(INSERT\s+INTO|UPDATE|COPY|MERGE\s+INTO)\s+(private\.)?{table}\b",
+            re.IGNORECASE,
+        )
+        turn_on = re.compile(
+            r"\b(enabled|release_ready)\s*=\s*true\b", re.IGNORECASE
+        )
+        for name, text in sorted(migrations.items()):
+            if name == latch["created_in"]:
+                continue
+            sql = _without_comments(text)
+            if write.search(sql):
+                errors.append(f"{name} writes {table}; record it in the app.")
+            for statement in sql.split(";"):
+                if key in statement and turn_on.search(statement):
+                    errors.append(
+                        f"{name} turns on {key} or its release_ready; "
+                        "only the latch's recorded evidence may do that."
+                    )
+                    break
+    return errors
+
+
 def effective_seed_sql(migrations_dir: Path = MIGRATIONS) -> str:
     """Concatenates, in version order, every migration that seeds the registry.
 
@@ -83,6 +126,9 @@ def effective_seed_sql(migrations_dir: Path = MIGRATIONS) -> str:
 
 def main() -> int:
     errors = verify(DART.read_text(encoding="utf-8"), effective_seed_sql())
+    errors += latch_violations({
+        f.name: f.read_text(encoding="utf-8") for f in sorted(MIGRATIONS.glob("*.sql"))
+    })
     if errors:
         for error in errors:
             print("Feature registry contract FAIL:", error, file=sys.stderr)

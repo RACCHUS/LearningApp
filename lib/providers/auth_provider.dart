@@ -66,8 +66,12 @@ class AuthNotifier extends StateNotifier<AuthState> {
     }
   }
 
-  Future<void> signInWithGoogle() async {
-    if (isAnonymousSession) {
+  /// [replacingChildProfile]: on a child's profile, a parent signs in with
+  /// their own account. The child's guest sign-in is replaced on this device,
+  /// never linked (the server refuses that) and never signed out, so the
+  /// family device keeps it (plan CP-1 §6).
+  Future<void> signInWithGoogle({bool replacingChildProfile = false}) async {
+    if (isAnonymousSession && !replacingChildProfile) {
       throw StateError(
         'Use linkGuestToGoogle to preserve the anonymous learner ID.',
       );

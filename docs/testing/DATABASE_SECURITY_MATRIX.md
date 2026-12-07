@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 151 test files, 3575 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 152 test files, 3672 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -28,7 +28,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 1 | 91 | 1 | 0 | 45 | 5 | 1 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 68 | 1548 | 20 | 37 | 388 | 113 | 7 |
+| Other | 69 | 1645 | 21 | 37 | 446 | 121 | 7 |
 
 ## Files with no security signal
 
@@ -158,6 +158,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `analytics_eligibility_admin_test.sql` | Other | 19 | anon, authenticated | 1 | 6 | 0 | 0 |
 | `analytics_retention_schedule_test.sql` | Other | 13 | authenticated | 2 | 3 | 3 | 0 |
 | `champion_challenger_test.sql` | Other | 18 | authenticated | 4 | 11 | 1 | 0 |
+| `child_profiles_test.sql` | Other | 97 | anon, authenticated | 1 | 58 | 8 | 0 |
 | `companion_embeds_activation_test.sql` | Other | 6 | — | 0 | 0 | 0 | 0 |
 | `companion_extension_activation_test.sql` | Other | 5 | — | 0 | 0 | 0 | 0 |
 | `companion_outcome_report_test.sql` | Other | 25 | — | 0 | 6 | 0 | 0 |

@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:learning_pwa/providers/child_profile_provider.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/config/supabase_config.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -58,7 +59,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Future<void> _handleSignIn() async {
     setState(() => _isLoading = true);
     try {
-      if (ref.read(authProvider.notifier).isAnonymousSession) {
+      if (ref.read(isChildProfileProvider)) {
+        await ref
+            .read(authProvider.notifier)
+            .signInWithGoogle(replacingChildProfile: true);
+      } else if (ref.read(authProvider.notifier).isAnonymousSession) {
         await ref.read(authProvider.notifier).linkGuestToGoogle();
       } else {
         await ref.read(authProvider.notifier).signInWithGoogle();
@@ -111,7 +116,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final auth = ref.watch(authProvider);
-    final isAnonymousGuest = ref.read(authProvider.notifier).isAnonymousSession;
+    // On a child's profile only a parent signs in here, with their own
+    // account; nothing offers to link or replace the child's sign-in.
+    final isChild = ref.watch(isChildProfileProvider);
+    final isAnonymousGuest =
+        !isChild && ref.read(authProvider.notifier).isAnonymousSession;
     final profileNeedsRetry =
         auth is AuthError &&
         ref.read(authProvider.notifier).hasAuthenticatedSession;
@@ -194,6 +203,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                 ),
               ],
+              if (isChild) ...[
+                const Text(
+                  "A parent signs in with their own account. The child's "
+                  'profile stays on this device for next time.',
+                  key: ValueKey('login-parent-note'),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+              ],
               if (isAnonymousGuest) ...[
                 const Text(
                   'You are using a guest account. Link Google to keep your '
@@ -274,7 +292,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               const SizedBox(height: 24),
               
               // Do not create a second anonymous UID on an existing guest.
-              if (!isAnonymousGuest) OutlinedButton(
+              if (!isAnonymousGuest && !isChild) OutlinedButton(
                 onPressed: _isLoading ? null : _handleGuestSignIn,
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),

@@ -180,7 +180,7 @@ The triggers and the AI check apply **whether or not the switch is on**: a child
 
 - **On request:** §7's delete, immediately, in one transaction.
 - **Parent deletes their own account:** every profile and every child account under it are deleted in the same transaction (a trigger after a `child_profiles` row is removed deletes the child's `auth.users` row).
-- **Inactivity:** a daily job deletes a profile, and the child's account, when neither the child studied nor the parent opened it for 12 months; unclaimed profiles are deleted when their code has expired for a day. The job does nothing while the switch is off. The 12 months is a proposal for the reviewer (§2.1 q6).
+- **Inactivity:** a daily job (05:40 UTC, pg_cron) deletes a profile, and the child's account, when neither the child studied or signed in nor the parent opened its summary for 12 months; unclaimed profiles are deleted when their code has expired for a day. It runs whether or not the switch is on, so profiles left after a switch-off still expire; with no profiles it does nothing. The 12 months is a proposal for the reviewer (§2.1 q6).
 - **Backups:** the ANA-007 rule (no dump older than 30 days) applies.
 - **Device:** deleting a profile removes its stored sign-in and its local data on the device that asks. Another device keeps nothing because a profile lives on one device.
 - `docs/analytics/ANA_007_ELIGIBILITY_AND_ERASURE.md` lists child profiles under *Deleted*.
@@ -201,7 +201,7 @@ Synthetic fixtures, rolled back. Each bypass gets its own assertion:
 - **AI:** `ai_managed_admit` refuses a child.
 - **Manager mode:** a child cannot create a group, accept an invitation or state an age; a parent cannot reach a child's profile through Manager mode functions.
 - **Analytics:** a child cannot record a product event or give consent.
-- **Erasure:** `delete_child_profile` leaves 0 rows naming the child in every table (the ANA-007 search); deleting the parent's account removes the child accounts; a child deleting their own account removes the profile row; the retention job deletes only what is due and does nothing with the switch off.
+- **Erasure:** `delete_child_profile` leaves 0 rows naming the child in every table (the ANA-007 search); deleting the parent's account removes the child accounts; a child deleting their own account removes the profile row; the retention job deletes only what is due.
 - **Privileges:** neither table is readable by `anon` or `authenticated`; no function is callable by `anon`.
 
 ### 12.2 App tests
@@ -214,7 +214,7 @@ Playwright on a separate local stack: a parent adds a child and starts the profi
 
 ## 13. Screens and words (drafts for the owner's yes)
 
-**Where.** A **Children's profiles** card in People (Progress → People), shown only when the switch is on and the parent stated an adult age. Nothing new on Learn; nothing badges Progress.
+**Where.** A **Children's profiles** card in People (Progress → People), for parents who stated an adult age, shown while the switch is on or while the parent has profiles (so they can always see and delete them). People asks the server for the parent's profiles once per visit; with none and the switch off, nothing is shown. Nothing new on Learn; nothing badges Progress.
 
 | Screen | Words (draft) |
 |---|---|

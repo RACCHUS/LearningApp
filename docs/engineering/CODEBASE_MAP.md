@@ -201,6 +201,8 @@ Gates `people.manager_mode` (every RPC) and `people.assignments_in_learn` (Learn
 <!-- map-ref path="supabase/tests/manager_mode_test.sql" role="test" -->
 <!-- map-ref path="lib/screens/people/people_screen.dart" role="owner" -->
 - App: `lib/*/people/`, `people_provider.dart`; Learn's suggestion in `next_action_engine.dart` (case 2a). Tests: `test/screens/people/`.
+<!-- map-ref path="supabase/migrations/20261213130000_child_profiles.sql" role="owner" -->
+- Children's profiles: `people.child_profiles`, latched OFF until a legal review is recorded (plan `LEARNINGAPP_CHILD_PROFILES_IMPLEMENTATION_PLAN_V1_0_2026-12-07.md`). `private.is_child_profile()`, row triggers; `lib/services/people/family_device.dart`. Tests: `child_profiles_test.sql`, `test/widgets/people/child_profiles_card_test.dart`.
 
 ## Auth {#auth}
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/widgets/people/child_profile_note.dart';
+import 'package:learning_pwa/providers/child_profile_provider.dart';
 import 'package:learning_pwa/models/daily_plan.dart';
 import 'package:learning_pwa/models/settings_model.dart';
 import 'package:learning_pwa/providers/daily_plan_provider.dart';
@@ -214,6 +216,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isChild = ref.watch(isChildProfileProvider);
     if (_loading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
@@ -235,16 +238,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // A child's profile: who it is and the way back to a parent.
+            const ChildProfileNote(),
             // Reminders are scheduled on the server and delivered by web
-            // push; the old local notification times never fired.
-            ListTile(
-              leading: const Icon(Icons.notifications_outlined),
-              title: const Text('Study reminders'),
-              subtitle: const Text('Optional notifications at times you choose'),
-              trailing: const Icon(Icons.arrow_forward_ios),
-              onTap: () => context.push('/settings/reminders'),
-            ),
-            const Divider(height: 32),
+            // push; the old local notification times never fired. Never for
+            // a child's profile (plan CP-1 §3).
+            if (!isChild) ...[
+              ListTile(
+                leading: const Icon(Icons.notifications_outlined),
+                title: const Text('Study reminders'),
+                subtitle: const Text('Optional notifications at times you choose'),
+                trailing: const Icon(Icons.arrow_forward_ios),
+                onTap: () => context.push('/settings/reminders'),
+              ),
+              const Divider(height: 32),
+            ],
 
             // Audio Settings Navigation
             ListTile(
@@ -270,6 +278,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               onTap: () => context.push('/settings/reset'),
             ),
 
+            if (!isChild)
             ListTile(
               leading: const Icon(Icons.privacy_tip_outlined),
               title: const Text('Optional Product Analytics Privacy'),
@@ -509,7 +518,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
             // Only someone with an account, guests included
             // (account.self_service_deletion).
+            // A parent deletes a child's profile from their own account.
             if (ref.watch(accountDeletionEnabledProvider) &&
+                !isChild &&
                 ref.watch(authProvider) is AuthSuccess) ...[
               const Divider(height: 32),
               ListTile(

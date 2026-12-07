@@ -49,6 +49,7 @@ Every report on learner behaviour hides a group of fewer than five people, on th
 | Unsent events on the device | 7 days, at most 100 | Enforced in the app |
 | Study progress and everything the person makes | As long as the account exists | — |
 | Guest accounts | No automatic expiry | 24 guest accounts exist in production. They hold no email address |
+| Children's profiles | Until the parent deletes them, or 12 months with no use by the child or the parent | Deleted every day at 05:40 UTC by `private.run_child_profile_retention()` where pg_cron runs |
 | Reset undo records | Set by the reset feature (ANA-011), or until the account is deleted | — |
 
 ## What deleting an account does
@@ -71,6 +72,7 @@ Before this migration, three things were wrong:
 - Contributions that are not published, with their review history.
 - Outside resources and nominations, community questions, answers and votes, and the educator profile.
 - Manager mode (People in Progress): the stated birth month, group memberships, what the person shared and with which courses, parent links in both directions, approvals given or received, invitations made or used, suggestions and notes sent or received, and the audit rows that name the person (migration `20261213070000`). A group passes to its longest-standing adult member, and a group with no adult left is deleted.
+- Children's profiles (switch `people.child_profiles`, off; migration `20261213130000`): deleting a parent's account deletes every profile they made and every child account under it, with everything in those accounts. A parent can delete one profile the same way (a sign-in in the last 15 minutes, typed `DELETE`). A child's account deleted on its own removes its profile. Profiles nobody used for 12 months, and codes for profiles never started, are deleted by a daily job.
 - Concepts the person added that nothing else uses.
 
 ### Kept, without the person
