@@ -94,7 +94,7 @@ A **"You're ready — what's next?"** screen appears when the existing readiness
 | **GJ-3** | Exam finish line: book, checklist, "how did it go?", keep fresh. Mostly joins readiness and the stored official links | M | Not started |
 | **GJ-4** | Pay and demand data: import the yearly release with dates and checks, and show it on career and goal cards | M | Not started (needs FR-1 of the freshness plan) |
 | **GJ-5** | Certification and licence finish line: how to show it, renewal dates | S–M | Not started |
-| **GJ-6** | Career job-ready kit | L | Not started |
+| **GJ-6** | Career job-ready kit. Worked out in detail, with schools and programs, aid, the résumé builder, job-search guidance and readiness checklists, in [LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md](../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) | L | Planned (2026-12-07) |
 | **GJ-7** | Hobby, performance and life-skills content, plus their finish lines | L (curriculum) | Not started |
 
 **Feature controls (FLAG-010):** `learning.goal_reasons` (GJ-1, GJ-2), `learning.finish_lines` (GJ-3, GJ-5, GJ-6) and `content.pay_and_demand` (GJ-4) each get a key. Each defaults OFF until walked as a guest and signed in. With a switch off, today's screens stay as they are.
