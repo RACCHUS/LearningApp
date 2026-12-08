@@ -1,6 +1,18 @@
 /// Learner-facing words for the pathway catalogue (next steps plan §4,
 /// NS-5 onward). Kept in one place so the owner can approve them together.
 abstract final class PathwayTexts {
+  // Paying for school (NS-6). The facts themselves are in
+  // content/pathways/pathway_directory.json.
+  static const payingTitle = 'Paying for school';
+  static const payingEntrySubtitle = 'Federal and Florida aid, the FAFSA, free places to look and how to spot aid scams.';
+  static const payingIntro =
+      'Public aid only: federal grants, work-study and loans, the FAFSA and Florida\'s own programs. '
+      'Each fact links to its official page. LearningApp does not list private scholarships or say who qualifies.';
+  static const directoryFailed = "This list couldn't load. Try again later.";
+  static const directoryEmpty = 'Nothing is listed here yet.';
+  static const officialPage = 'Official page';
+  static const linkCopied = "The page couldn't open, so its address was copied.";
+
   // Schools & programs (NS-5, College Scorecard).
   static const schoolsTitle = 'Schools & programs';
   static const schoolsEntrySubtitle =

@@ -18,6 +18,8 @@ Parts 2 and 6). Checks, with no network:
 * ``content/checklists/readiness_checklists.json`` (next-steps plan NS-1):
   the shape the database accepts, a check and a check-by date on every
   checklist, and the same JSON as the newest migration that publishes it.
+* ``content/pathways/pathway_directory.json`` (NS-6, NS-7): the same for the
+  pathway directory's sections, and every entry's link is a listed source.
 
 A passed check-by date is not an error: overdue content stays visible to
 learners with a note (owner decision, 2026-12-06), and failing CI on the
@@ -299,6 +301,116 @@ def check_checklists(root: Path, today: date) -> tuple[list[str], list[str]]:
     return errors, overdue
 
 
+DIRECTORY = Path("content") / "pathways" / "pathway_directory.json"
+DIRECTORY_TOPICS = {"paying", "training", "licences"}
+DIRECTORY_BLOCK = re.compile(
+    r"public\.publish_pathway_directory\(\$manifest\$(.*?)\$manifest\$::jsonb\)", re.S)
+
+
+def check_directory(root: Path, today: date) -> tuple[list[str], list[str]]:
+    """Pathway directory (NS-6, NS-7): shape, check, check-by date and the
+    migration copy, as for the readiness checklists."""
+    path = root / DIRECTORY
+    if not path.exists():
+        return [], []
+    name = DIRECTORY.as_posix()
+    errors: list[str] = []
+    overdue: list[str] = []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("schema_version") != 1:
+        errors.append(f"{name}: schema_version must be 1")
+    check = data.get("check") or {}
+    checked = _day(check.get("checked_at"), f"{name}: check.checked_at", errors)
+    if checked and checked > today:
+        errors.append(f"{name}: a check cannot be in the future")
+    if check.get("checker_kind") not in CHECKER_KINDS:
+        errors.append(f"{name}: check.checker_kind must be one of {sorted(CHECKER_KINDS)}")
+    if not _text(check.get("checker_label"), 3, 120):
+        errors.append(f"{name}: check.checker_label needs 3-120 characters")
+    if not _text(check.get("method"), 10, 500):
+        errors.append(f"{name}: check.method needs 10-500 characters")
+    sections = data.get("sections")
+    if not isinstance(sections, list) or not sections:
+        return errors + [f"{name}: no sections"], overdue
+    keys: set[str] = set()
+    for i, sec in enumerate(sections):
+        key = sec.get("key") if isinstance(sec, dict) else None
+        where = f"{name}: {key or i}"
+        if not isinstance(sec, dict):
+            errors.append(f"{where}: must be an object")
+            continue
+        unknown = set(sec) - {"key", "revision", "topic", "region", "title", "summary", "volatility_class",
+                              "check_by", "entries", "sources"}
+        if unknown:
+            errors.append(f"{where}: unknown keys {sorted(unknown)}")
+        if not (isinstance(key, str) and SLUG.match(key) and len(key) <= 60) or key in keys:
+            errors.append(f"{where}: key must be a unique slug")
+        keys.add(str(key))
+        if not isinstance(sec.get("revision"), int) or sec["revision"] < 1:
+            errors.append(f"{where}: revision must be a whole number from 1")
+        if sec.get("topic") not in DIRECTORY_TOPICS:
+            errors.append(f"{where}: topic must be one of {sorted(DIRECTORY_TOPICS)}")
+        if not (isinstance(sec.get("region"), str) and re.fullmatch(r"[A-Z]{2}", sec["region"])):
+            errors.append(f"{where}: region must be US or a two-letter state code")
+        if not _text(sec.get("title"), 3, 120):
+            errors.append(f"{where}: title needs 3-120 characters")
+        if not _text(sec.get("summary"), 3, 300):
+            errors.append(f"{where}: summary needs 3-300 characters")
+        if sec.get("volatility_class") not in {"V1", "V3"}:
+            errors.append(f"{where}: volatility_class must be V1 or V3")
+        due = _day(sec.get("check_by"), f"{where}.check_by", errors)
+        if due and checked and due <= checked:
+            errors.append(f"{where}: check_by must come after the check")
+        if due and due <= today:
+            overdue.append(f"{where}: due since {due.isoformat()}")
+        entries = sec.get("entries")
+        if not isinstance(entries, list) or not 1 <= len(entries) <= 30:
+            errors.append(f"{where}: needs 1-30 entries")
+            entries = []
+        links: list[dict] = []
+        ids: set[str] = set()
+        for j, entry in enumerate(entries):
+            ew = f"{where}.entries[{j}]"
+            if not isinstance(entry, dict):
+                errors.append(f"{ew}: must be an object")
+                continue
+            if set(entry) - {"id", "title", "text", "link"}:
+                errors.append(f"{ew}: unknown keys {sorted(set(entry) - {'id', 'title', 'text', 'link'})}")
+            eid = entry.get("id")
+            if not (isinstance(eid, str) and SLUG.match(eid) and len(eid) <= 60) or eid in ids:
+                errors.append(f"{ew}: id must be a unique slug")
+            ids.add(str(eid))
+            if not _text(entry.get("title"), 3, 120):
+                errors.append(f"{ew}: title needs 3-120 characters")
+            if not _text(entry.get("text"), 3, 600):
+                errors.append(f"{ew}: text needs 3-600 characters")
+            if "link" in entry:
+                links += _sources([entry["link"]], f"{ew}.link", errors, low=1)
+        listed_urls = {s.get("url") for s in _sources(sec.get("sources"), f"{where}.sources", errors, low=1)}
+        for link in links:
+            if link.get("url") not in listed_urls:
+                errors.append(f"{where}: link {link.get('url')} is missing from the section's sources")
+
+    latest = None
+    for mig in sorted((root / "supabase" / "migrations").glob("*.sql")):
+        found = DIRECTORY_BLOCK.findall(mig.read_text(encoding="utf-8"))
+        if found:
+            latest = (mig, found[-1])
+    if latest is None:
+        errors.append(f"{name}: no migration publishes it (public.publish_pathway_directory)")
+    else:
+        try:
+            published = json.loads(latest[1])
+        except json.JSONDecodeError as exc:
+            published = None
+            errors.append(f"{latest[0].name}: the published directory JSON does not parse ({exc})")
+        if published is not None and published != data:
+            errors.append(
+                f"{latest[0].name}: publishes a different directory from {name}; add a migration that "
+                "publishes the changed sections with a new revision")
+    return errors, overdue
+
+
 def collect(root: Path = ROOT, today: date | None = None) -> tuple[list[str], list[str]]:
     """Returns (errors, overdue) for every fact-bearing file under ``root``."""
     today = today or date.today()
@@ -333,6 +445,10 @@ def collect(root: Path = ROOT, today: date | None = None) -> tuple[list[str], li
     errs, due_lists = check_checklists(root, today)
     errors += errs
     overdue += due_lists
+
+    errs, due_sections = check_directory(root, today)
+    errors += errs
+    overdue += due_sections
 
     for path in sorted((root / "content" / "gated_lessons").glob("*.json")):
         where = f"content/gated_lessons/{path.name}"

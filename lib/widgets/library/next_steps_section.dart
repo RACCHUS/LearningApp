@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/governance/site_feature_keys.dart';
 import 'package:learning_pwa/models/pathways/pathway_texts.dart';
+import 'package:learning_pwa/providers/pathway_directory_provider.dart';
 import 'package:learning_pwa/providers/schools_programs_provider.dart';
 import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/services/governance/site_feature_service.dart';
@@ -41,6 +42,15 @@ class NextStepsSection extends ConsumerWidget {
           subtitle: const Text(PathwayTexts.schoolsEntrySubtitle),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push('/schools-programs'),
+        ),
+      if (ref.watch(pathwayDirectoryEnabledProvider))
+        ListTile(
+          key: const Key('library-next-steps-paying-for-school'),
+          leading: const Text('💵', style: TextStyle(fontSize: 20)),
+          title: const Text(PathwayTexts.payingTitle),
+          subtitle: const Text(PathwayTexts.payingEntrySubtitle),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/paying-for-school'),
         ),
       if (ref.watch(jobSearchGuideEnabledProvider))
         ListTile(

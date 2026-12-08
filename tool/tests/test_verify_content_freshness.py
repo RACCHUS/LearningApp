@@ -225,5 +225,74 @@ class ChecklistTests(unittest.TestCase):
         self.assertEqual(overdue, ["content/checklists/readiness_checklists.json: fafsa: due since 2027-09-30"])
 
 
+DIRECTORY = {
+    "schema_version": 1,
+    "about": "Test directory.",
+    "check": {"checked_at": "2026-12-07", "checker_kind": "ai", "checker_label": "AI assistant",
+              "method": "Compared each entry with its link."},
+    "sections": [{
+        "key": "federal-aid", "revision": 1, "topic": "paying", "region": "US",
+        "title": "Federal student aid", "summary": "Grants, work-study and loans.",
+        "volatility_class": "V3", "check_by": "2027-06-30",
+        "entries": [{"id": "fafsa", "title": "The FAFSA", "text": "Fill it in every year.", "link": SOURCE},
+                    {"id": "office", "title": "Your aid office", "text": "Ask them."}],
+        "sources": [SOURCE],
+    }],
+}
+
+
+class DirectoryTests(unittest.TestCase):
+    def tree(self, manifest: dict, published: dict | None = None) -> Path:
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(root, ignore_errors=True))
+        (root / "content" / "pathways").mkdir(parents=True)
+        (root / "content" / "pathways" / "pathway_directory.json").write_text(
+            json.dumps(manifest), encoding="utf-8")
+        mig = root / "supabase" / "migrations"
+        mig.mkdir(parents=True)
+        body = json.dumps(published if published is not None else manifest, indent=2)
+        (mig / "1_directory.sql").write_text(
+            "SELECT public.publish_pathway_directory($manifest$" + body + "$manifest$::jsonb);",
+            encoding="utf-8")
+        return root
+
+    def test_a_matching_manifest_passes(self):
+        self.assertEqual(v.check_directory(self.tree(DIRECTORY), TODAY), ([], []))
+
+    def test_the_migration_copy_must_match(self):
+        changed = copy.deepcopy(DIRECTORY)
+        changed["sections"][0]["entries"][0]["text"] = "Something else"
+        errors, _ = v.check_directory(self.tree(changed, published=DIRECTORY), TODAY)
+        self.assertTrue(any("publishes a different directory" in e for e in errors))
+
+    def test_topic_region_and_ids(self):
+        bad = copy.deepcopy(DIRECTORY)
+        bad["sections"][0]["topic"] = "jobs"
+        bad["sections"][0]["region"] = "Florida"
+        bad["sections"][0]["entries"][1]["id"] = "fafsa"
+        errors, _ = v.check_directory(self.tree(bad), TODAY)
+        self.assertTrue(any("topic must be" in e for e in errors))
+        self.assertTrue(any("region must be" in e for e in errors))
+        self.assertTrue(any("unique slug" in e for e in errors))
+
+    def test_entry_links_must_be_listed_sources(self):
+        bad = copy.deepcopy(DIRECTORY)
+        bad["sections"][0]["sources"] = [{"title": "Other", "url": "https://example.org/"}]
+        errors, _ = v.check_directory(self.tree(bad), TODAY)
+        self.assertTrue(any("missing from the section's sources" in e for e in errors))
+
+    def test_overdue_sections_are_reported_not_failed(self):
+        late = copy.deepcopy(DIRECTORY)
+        late["sections"][0]["check_by"] = "2026-12-08"
+        errors, overdue = v.check_directory(self.tree(late), date(2027, 1, 1))
+        self.assertEqual(errors, [])
+        self.assertEqual(len(overdue), 1)
+
+    def test_no_manifest_is_fine(self):
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(root, ignore_errors=True))
+        self.assertEqual(v.check_directory(root, TODAY), ([], []))
+
+
 if __name__ == "__main__":
     unittest.main()

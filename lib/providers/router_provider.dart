@@ -70,6 +70,9 @@ import 'package:learning_pwa/screens/resume/resume_builder_screen.dart'
     deferred as resume_builder;
 import 'package:learning_pwa/screens/pathways/schools_programs_screen.dart'
     deferred as schools_programs;
+import 'package:learning_pwa/screens/pathways/pathway_topic_screen.dart'
+    deferred as pathway_topic;
+import 'package:learning_pwa/models/pathways/pathway_texts.dart';
 import 'package:learning_pwa/screens/settings/product_analytics_privacy_screen.dart'
     deferred as product_analytics_privacy;
 import 'package:learning_pwa/screens/settings/freshness_reports_screen.dart';
@@ -723,6 +726,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => DeferredLoaderWidget(
           loader: schools_programs.loadLibrary,
           builder: () => schools_programs.SchoolsProgramsScreen(),
+        ),
+      ),
+      // Paying for school (content.pathway_directory, NS-6). Empty while
+      // the switch is off or on a child's profile.
+      GoRoute(
+        path: '/paying-for-school',
+        name: 'paying-for-school',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: pathway_topic.loadLibrary,
+          builder: () => pathway_topic.PathwayTopicScreen(
+            topic: 'paying',
+            title: PathwayTexts.payingTitle,
+            intro: PathwayTexts.payingIntro,
+          ),
         ),
       ),
       GoRoute(
