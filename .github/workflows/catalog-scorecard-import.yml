@@ -6,6 +6,12 @@
 # for a reviewer of the supabase-production-deployment environment.
 # A new release means new pinned URLs and SHA-256 values in
 # tool/catalog_scorecard.py, reviewed in a PR, then another run.
+# The official download host refuses GitHub's runners (HTTP 403, first run
+# 2026-12-08). Then the owner's delegate attaches the two official zips,
+# downloaded elsewhere, to a DRAFT release (visible only to people with write
+# access) and names it in staged_release. The importer still checks each file
+# against its pinned SHA-256, so only the reviewed official bytes can load.
+# Delete the draft release after the run.
 name: College Scorecard import (owner-approved)
 
 on:
@@ -14,6 +20,11 @@ on:
       confirm_project_ref:
         description: 'Type the hosted Supabase project ref xzvkdwebtbxlrxagtzlv'
         required: true
+        type: string
+      staged_release:
+        description: 'Optional: tag of a draft release holding inst.zip and fos.zip (when the official host refuses the runner)'
+        required: false
+        default: ''
         type: string
 
 permissions:
@@ -24,10 +35,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  import:
+  stage:
+    # No secrets and no environment: only copies the draft release's two
+    # files into a one-day artifact for the import job.
     if: ${{ github.repository == 'RACCHUS/LearningApp' &&
       github.ref == 'refs/heads/main' &&
-      github.actor == 'RACCHUS' }}
+      github.actor == 'RACCHUS' &&
+      inputs.staged_release != '' }}
+    name: Stage the official files from a draft release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # draft releases are visible only with write access
+    steps:
+      - name: Download inst.zip and fos.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.staged_release }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TAG" =~ ^scorecard-[0-9a-z-]+$ ]]; then
+            echo "::error::staged_release must look like scorecard-<name>"
+            exit 2
+          fi
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern inst.zip --pattern fos.zip --dir scorecard
+          ls -l scorecard
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scorecard-zips
+          path: scorecard/
+          retention-days: 1
+          if-no-files-found: error
+
+  import:
+    needs: stage
+    if: ${{ always() && github.repository == 'RACCHUS/LearningApp' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'RACCHUS' &&
+      (needs.stage.result == 'success' || (needs.stage.result == 'skipped' && inputs.staged_release == '')) }}
     name: Import the pinned College Scorecard release
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -59,11 +104,31 @@ jobs:
             echo "::error::Expected modern sb_secret_ backend key"
             exit 2
           fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: ${{ inputs.staged_release != '' }}
+        with:
+          name: scorecard-zips
+          path: scorecard
       - name: Download, check SHA-256 and parse the official files
-        run: python tool/catalog_scorecard.py --validate
+        env:
+          STAGED: ${{ inputs.staged_release }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$STAGED" ]]; then
+            python tool/catalog_scorecard.py --validate --dir scorecard
+          else
+            python tool/catalog_scorecard.py --validate
+          fi
       - name: Import into private tables and publish the release
         env:
           CONFIRM: ${{ inputs.confirm_project_ref }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python tool/catalog_scorecard.py --import --confirm-project "$CONFIRM"
+          STAGED: ${{ inputs.staged_release }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$STAGED" ]]; then
+            python tool/catalog_scorecard.py --import --confirm-project "$CONFIRM" --dir scorecard
+          else
+            python tool/catalog_scorecard.py --import --confirm-project "$CONFIRM"
+          fi
