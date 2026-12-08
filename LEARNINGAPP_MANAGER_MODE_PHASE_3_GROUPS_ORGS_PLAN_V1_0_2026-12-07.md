@@ -2,7 +2,7 @@
 
 ## Implementation Plan — v1.0 (2026-12-07)
 
-**Status:** accepted under the owner's standing delegation ("all your calls"); the owner asked on 2026-12-07 to proceed with Phases 3 and 7. MM-G0 #570 merged. MM-G1 built behind two new switches, `people.group_tools` and `people.organisations`, both **OFF** in production until the owner says yes to the wording and to switching each on.
+**Status:** accepted under the owner's standing delegation ("all your calls"); the owner asked on 2026-12-07 to proceed with Phases 3 and 7. MM-G0 #570 merged. MM-G1 built behind two new switches, `people.group_tools` and `people.organisations`, both **OFF** in production until the owner says yes to the wording and to switching each on. MM-G1 #574 deployed 2026-12-07; the owner said yes to the wording, the terms paragraph and both switches on 2026-12-08 ("Phase 3 is a yes so go and you can turn them on"): both **ON** by migration `20261213220000`, and the paragraph is in `docs/legal/TERMS_OF_SERVICE.md` §4.
 **Baseline:** `origin/main` at `13989c67`, newest migration `20261213160000`; Phase 8 (#569) holds `20261213170000`.
 **Source:** [docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md](docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md) Part 3 row 3 ("group assignments; co-managers; study groups where everyone shares; organisations holding groups; per-course sharing; workplace limits"), §2.2 items 5 and "what a manager cannot do", §2.6 and §2.7. Builds on the Phase 2 plan, [LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md](LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md); all of its rules stand, as do Phase 4's blocks and Phase 5's child profiles.
 **Binding constraints, unchanged:** one owner, AI builds and reviews, zero spend; append-only migrations through the guarded deploy; default-OFF switches with real server gates (AGENTS.md FLAG-010); three destinations, nothing new on Learn, no badges; the learner never sees the word "manager"; summaries only, never answers live.
@@ -119,8 +119,8 @@ Groups cannot be moved into or out of an organisation: limits apply from the day
 
 | Key | Controls | Server gate | Default |
 |---|---|---|---|
-| `people.group_tools` | Suggest to everyone, the group view, co-owners and helpers, a parent's one-step approval, deleting a group | `private.people_require_group_tools()` in every §3.1 function (deleting: either switch, by path) | **OFF** |
-| `people.organisations` | Organisations, their staff and teams, course lists | `private.people_require_organisations()` in every §3.2 function | **OFF** |
+| `people.group_tools` | Suggest to everyone, the group view, co-owners and helpers, a parent's one-step approval, deleting a group | `private.people_require_group_tools()` in every §3.1 function (deleting: either switch, by path) | **OFF**; **ON** since 2026-12-08 |
+| `people.organisations` | Organisations, their staff and teams, course lists | `private.people_require_organisations()` in every §3.2 function | **OFF**; **ON** since 2026-12-08 |
 
 Both: owner = the owner; dependencies = `people.manager_mode`, Phase 2 tables, Phase 4 blocks; safe OFF fallback = Phase 2 exactly, data kept, existing group suggestions stay as ordinary suggestions, organisations' groups keep working as Phase 2 groups **with the §3.3 limits still enforced**, staff screens hidden; privacy and cost as §5; release evidence = the pgTAP file, widget tests and the local walk (§9).
 

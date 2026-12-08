@@ -6,7 +6,7 @@
 
 **Status:** Draft / Pending Operational & Legal Verification  
 **Effective Date:** Pending Public Launch  
-**Last Revised:** October 2026  
+**Last Revised:** December 2026  
 **Application:** LearningApp (`RACCHUS/LearningApp`)  
 
 ---
@@ -52,6 +52,7 @@ If you are using the Service on behalf of an institution, organization, or famil
    - Impersonate any person, licensing board, government agency, or educational institution.
    - Attempt to reverse engineer, scrape, overload, or bypass security, rate limits, or access controls of the Service.
    - Submit malicious code, automated bots, prompt-injection attacks, or spam.
+3. **Organisations and teams**: If you start an organisation in People, you agree that what people share with its teams is to help them learn, and that you will not use it for grading, hiring, discipline or any decision about their job or place. People join a team only by accepting an invitation, choose which of its courses to share, and can stop sharing or leave at any time.
 
 ---
 
