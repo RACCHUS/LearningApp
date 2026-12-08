@@ -45,6 +45,19 @@ class _FakeFeatureService extends SiteFeatureService {
     ),
   ];
 
+  List<Map<String, String>> reviews = [];
+  bool reviewFails = false;
+
+  @override
+  Future<void> recordChildProfilesLegalReview({
+    required String reviewer,
+    required String summary,
+    required String reference,
+  }) async {
+    if (reviewFails) throw StateError('administrator_required');
+    reviews.add({'reviewer': reviewer, 'summary': summary, 'reference': reference});
+  }
+
   @override
   Future<bool> isAdmin() async => allowed;
 
@@ -150,5 +163,117 @@ void main() {
 
     expect(find.byKey(const Key('feature-verified-evidence')), findsOneWidget);
     expect(fake.writes, 0);
+  });
+
+  group("Children's profiles legal review", () {
+    const latched = AdminSiteFeature(
+      key: 'people.child_profiles',
+      label: "Children's profiles",
+      category: 'People',
+      kind: 'release',
+      description: 'Parent-created profiles for children under 13',
+      enabled: false,
+      releaseReady: false,
+      maturity: 'experimental',
+      revision: 0,
+    );
+
+    Future<_FakeFeatureService> open(WidgetTester tester,
+        {bool ready = false}) async {
+      tester.view.physicalSize = const Size(1200, 2400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+      final fake = _FakeFeatureService()
+        ..rows = [
+          ready
+              ? const AdminSiteFeature(
+                  key: 'people.child_profiles',
+                  label: "Children's profiles",
+                  category: 'People',
+                  kind: 'release',
+                  description: 'Parent-created profiles for children under 13',
+                  enabled: false,
+                  releaseReady: true,
+                  maturity: 'experimental',
+                  revision: 1,
+                )
+              : latched,
+        ];
+      await tester.pumpWidget(ProviderScope(
+        child: MaterialApp(home: FeatureControlCenterScreen(service: fake)),
+      ));
+      await tester.pumpAndSettle();
+      return fake;
+    }
+
+    testWidgets('the latched switch is locked and offers the review form',
+        (tester) async {
+      await open(tester);
+      final tile = tester.widget<SwitchListTile>(find.byType(SwitchListTile));
+      expect(tile.onChanged, isNull);
+      expect(find.text('Stays off until a legal review is recorded.'),
+          findsOneWidget);
+      expect(find.byKey(const Key('feature-record-legal-review')),
+          findsOneWidget);
+    });
+
+    testWidgets('recording needs every field, then sends them once',
+        (tester) async {
+      final fake = await open(tester);
+      await tester.tap(find.byKey(const Key('feature-record-legal-review')));
+      await tester.pumpAndSettle();
+      FilledButton confirm() => tester
+          .widget<FilledButton>(find.byKey(const Key('legal-review-confirm')));
+      expect(confirm().onPressed, isNull);
+
+      await tester.enterText(
+          find.byKey(const Key('legal-review-reviewer')), 'Law school clinic');
+      await tester.enterText(
+          find.byKey(const Key('legal-review-summary')), 'Too short');
+      await tester.enterText(
+          find.byKey(const Key('legal-review-reference')), 'Letter 2027-01-10');
+      await tester.pump();
+      expect(confirm().onPressed, isNull, reason: 'summary under 20 characters');
+
+      await tester.enterText(find.byKey(const Key('legal-review-summary')),
+          'Answers to questions 1-12 are in the letter; no changes needed.');
+      await tester.pump();
+      expect(confirm().onPressed, isNotNull);
+      await tester.tap(find.byKey(const Key('legal-review-confirm')));
+      await tester.pumpAndSettle();
+
+      expect(fake.reviews, hasLength(1));
+      expect(fake.reviews.single['reviewer'], 'Law school clinic');
+      expect(find.text('Legal review recorded. The switch can now be turned on.'),
+          findsOneWidget);
+    });
+
+    testWidgets('a refused review says so', (tester) async {
+      final fake = await open(tester);
+      fake.reviewFails = true;
+      await tester.tap(find.byKey(const Key('feature-record-legal-review')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+          find.byKey(const Key('legal-review-reviewer')), 'Law school clinic');
+      await tester.enterText(find.byKey(const Key('legal-review-summary')),
+          'Answers to questions 1-12 are in the letter; no changes needed.');
+      await tester.enterText(
+          find.byKey(const Key('legal-review-reference')), 'Letter 2027-01-10');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('legal-review-confirm')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('The review was not recorded.'), findsOneWidget);
+    });
+
+    testWidgets('once recorded, the form is gone and the switch can be used',
+        (tester) async {
+      await open(tester, ready: true);
+      expect(find.byKey(const Key('feature-record-legal-review')), findsNothing);
+      final tile = tester.widget<SwitchListTile>(find.byType(SwitchListTile));
+      expect(tile.onChanged, isNotNull);
+    });
   });
 }

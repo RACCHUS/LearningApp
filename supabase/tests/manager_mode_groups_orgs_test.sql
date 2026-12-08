@@ -7,12 +7,18 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(136);
+SELECT plan(137);
 
-SELECT ok((SELECT bool_and(NOT enabled AND NOT release_ready) AND count(*) = 2
+-- Seeded off in 20261213210000, turned on by 20261213220000.
+SELECT ok((SELECT bool_and(enabled AND release_ready) AND count(*) = 2
              FROM private.site_feature_controls
             WHERE feature_key IN ('people.group_tools', 'people.organisations')),
-  'Both new switches are seeded off');
+  'Both switches are on');
+SELECT is((SELECT count(*) FROM private.site_feature_change_audit
+            WHERE feature_key IN ('people.group_tools', 'people.organisations')
+              AND next_enabled AND NOT prior_enabled
+              AND reason LIKE '%(migration 20261213220000)'), 2::bigint,
+  'Turning them on was recorded once each');
 
 -- 1 Owen (org owner) · 2 Mia (org manager) · 3 Lia (adult learner) · 4 guest
 -- 5 Xan (outsider) · 6 Pam (Tom's parent) · 7 Tom (15) · 8 Quin (Uma's parent)
@@ -90,6 +96,8 @@ SELECT pg_temp.keep('goal1', 'ab3d0000-0000-4000-8000-000000000101');
 SELECT pg_temp.keep('goal2', 'ab3d0000-0000-4000-8000-000000000102');
 
 -- Switches off --------------------------------------------------------------
+UPDATE private.site_feature_controls SET enabled = false
+ WHERE feature_key IN ('people.group_tools', 'people.organisations');
 SET LOCAL ROLE authenticated;
 SELECT pg_temp.act_as(6);
 SELECT throws_ok($$ SELECT public.suggest_to_manager_group(pg_temp.id('family'), 'target', pg_temp.id('goal1')) $$,
