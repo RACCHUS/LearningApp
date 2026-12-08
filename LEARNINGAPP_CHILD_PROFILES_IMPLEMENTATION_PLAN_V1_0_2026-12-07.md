@@ -2,7 +2,7 @@
 
 ## Implementation Plan — v1.0 (2026-12-07)
 
-**Status:** accepted under the owner's standing delegation for engineering calls. **Built behind a switch that cannot be turned on until a legal review is recorded** (§10). Nothing here is a legal conclusion: §2 lists questions for a lawyer.
+**Status:** accepted under the owner's standing delegation for engineering calls. **Built behind a switch that cannot be turned on until a legal review is recorded** (§10). Nothing here is a legal conclusion: §2 lists questions for a lawyer. CP-1 #568 deployed 2026-12-07 with the switch off. On 2026-12-08 the owner said yes to the words in #568 and chose to wait for a lawyer's answers before the review is recorded; the form for recording it is in Admin → Features.
 **Baseline:** `origin/main` at `5f394897`, newest migration `20261213110000`.
 **Source:** [docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md](docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md) §2.4, Part 3 (Phase 5: "Parent-created profiles for under-13s, family-device sign-in, parent controls"; before it starts: "Legal review; Phase 2"), and Part 4 decisions 3 and 9 ("A lawyer before parent-created profiles for under-13s (COPPA)"). Phase 2 plan: [LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md](LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md). This plan changes none of the owner's decisions.
 **Binding constraints, unchanged:** one owner, AI builds and reviews, zero spend; append-only migrations through the guarded deploy path; default-OFF switches with real server gates (AGENTS.md FLAG-010); three navigation destinations, nothing new on Learn; no analytics notice change; new learner-facing words, terms and privacy text need the owner's yes.
@@ -59,7 +59,7 @@ None of these is a lawyer's opinion unless a lawyer gives it, and none costs mon
 
 ### 2.4 What "recorded" means
 
-The owner records the review in **Admin → Features** (§10): who reviewed it (for example "Florida law school clinic, supervised by …"), a short summary of the answers, and a reference (date of the letter or email). If the answers require changes, those changes ship and are walked before the owner records the review.
+The owner records the review in **Admin → Features** (§10), with **Record the legal review** on the Children's profiles card: who reviewed it (for example "Florida law school clinic, supervised by …"), a short summary of the answers, and a reference (date of the letter or email). If the answers require changes, those changes ship and are walked before the owner records the review.
 
 ## 3. Data minimisation: what a child profile can and cannot do
 
