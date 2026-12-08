@@ -77,6 +77,70 @@ void main() {
     },
   );
 
+  testWidgets(
+    'choosing "I do not know yet" moves on and is sent as not known',
+    (tester) async {
+      final target = LearningTarget(
+        id: 'target-1',
+        targetType: TargetType.certification,
+        title: 'Security Fundamentals',
+        slug: 'security-fundamentals',
+        createdAt: DateTime(2026),
+        updatedAt: DateTime(2026),
+      );
+      final items = [
+        _item('item-1', 'Concept One'),
+        _item('item-2', 'Concept Two'),
+      ];
+      final service = _FakeDiagnosticService();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            targetDetailProvider('target-1')
+                .overrideWith((ref) => Future.value(target)),
+            diagnosticItemsProvider((
+              targetId: 'target-1',
+              targetVersionId: 'version-1',
+            )).overrideWith((ref) => Future.value(items)),
+            diagnosticAssessmentServiceProvider.overrideWithValue(service),
+            learnerIdProvider.overrideWith((ref) => 'user-1'),
+          ],
+          child: const MaterialApp(
+            home: DiagnosticAssessmentScreen(
+              targetId: 'target-1',
+              targetVersionId: 'version-1',
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('diagnostic-start-note')), findsOneWidget);
+      await tester.tap(find.text("I don't know yet"));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Question 2 of 2'), findsOneWidget);
+      expect(find.byKey(const Key('diagnostic-start-note')), findsNothing);
+
+      await tester.tap(find.text('Previous'));
+      await tester.pumpAndSettle();
+      expect(find.text('Marked: not known yet'), findsOneWidget);
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Answer A'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Complete Diagnostic'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Diagnostic Results'), findsOneWidget);
+      expect(service.lastSubmissions.map((s) => s.itemId), ['item-1', 'item-2']);
+      expect(service.lastSubmissions.first.response, DiagnosticDontKnow.instance);
+      expect(service.lastSubmissions.last.response, isNot(DiagnosticDontKnow.instance));
+    },
+  );
+
   group('opened through the app router', () {
     late int itemLoads;
 
@@ -252,6 +316,7 @@ class _FakeDiagnosticService extends DiagnosticAssessmentService {
 
   String? lastTargetVersionId;
   List<String> lastItemIds = const [];
+  List<DiagnosticAnswerSubmission> lastSubmissions = const [];
   String? lastExamPartKey;
 
   @override
@@ -265,6 +330,7 @@ class _FakeDiagnosticService extends DiagnosticAssessmentService {
   }) async {
     lastTargetVersionId = targetVersionId;
     lastItemIds = items.map((entry) => entry.item.id).toList();
+    lastSubmissions = submissions;
     return DiagnosticAssessmentReport(
       id: 'report-1',
       targetId: targetId,

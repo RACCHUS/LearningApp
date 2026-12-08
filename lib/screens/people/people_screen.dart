@@ -6,6 +6,8 @@ import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/providers/display_name_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
+import 'package:learning_pwa/providers/school_provider.dart';
+import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/providers/study_partners_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -15,6 +17,7 @@ import 'package:learning_pwa/widgets/people/group_tools.dart';
 import 'package:learning_pwa/widgets/people/organisations_card.dart';
 import 'package:learning_pwa/widgets/people/people_forms.dart';
 import 'package:learning_pwa/widgets/people/reply_widgets.dart';
+import 'package:learning_pwa/widgets/people/schools_card.dart';
 import 'package:learning_pwa/widgets/people/study_partners_section.dart';
 
 /// Progress › People (owner decision 11). The manager's side is called
@@ -40,12 +43,14 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
       ref.invalidate(groupDetailsProvider);
       ref.invalidate(myOrganisationsProvider);
       ref.invalidate(studyPartnersProvider);
+      ref.invalidate(mySchoolsProvider);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final enabled = ref.watch(peopleFeatureEnabledProvider);
+    final switchesPending = ref.watch(siteFeatureSnapshotPendingProvider);
     final isChild = ref.watch(isChildProfileProvider);
     final hasAccount = ref.watch(peopleAccountReadyProvider);
     final overview = ref.watch(peopleOverviewProvider);
@@ -62,6 +67,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
               ref.invalidate(groupDetailsProvider);
               ref.invalidate(myOrganisationsProvider);
               ref.invalidate(studyPartnersProvider);
+              ref.invalidate(mySchoolsProvider);
             },
           ),
           const HelpAction(),
@@ -76,8 +82,12 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
               constraints:
                   const BoxConstraints(maxWidth: DesignTokens.maxCardWidth),
               child: !enabled
-                  ? const Text("People isn't available right now.",
-                      key: ValueKey('people-off'))
+                  ? (switchesPending
+                      ? const Center(
+                          key: ValueKey('people-switches-loading'),
+                          child: CircularProgressIndicator())
+                      : const Text("People isn't available right now.",
+                          key: ValueKey('people-off')))
                   : isChild
                       ? const Text(
                           "People isn't available on a child's profile.",
@@ -149,8 +159,14 @@ class _PeopleBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     if (overview.age == AgeBand.unknown) return const AgeQuestionCard();
-    final helping = overview.peopleIHelp;
-    final sharingGroups = overview.groups.where((g) => g.iLearn).toList();
+    // A school class shows only through the school cards and screens.
+    final classIds = ref.watch(schoolClassIdsProvider);
+    final groups =
+        overview.groups.where((g) => !classIds.contains(g.id)).toList();
+    final helping = overview.peopleIHelp
+        .where((p) => !classIds.contains(p.group.id))
+        .toList();
+    final sharingGroups = groups.where((g) => g.iLearn).toList();
     final replies = ref.watch(peopleRepliesEnabledProvider);
     final unseen = replies
         ? (ref.watch(unseenRepliesProvider).valueOrNull ?? const <UnseenReplies>[])
@@ -170,6 +186,7 @@ class _PeopleBody extends ConsumerWidget {
           notes: overview.notes,
           isTeen: overview.age == AgeBand.teen,
         ),
+        const YourClassesCard(),
         if (overview.age == AgeBand.adult) ...[
           const ChildProfilesCard(),
           const SizedBox(height: DesignTokens.space4),
@@ -222,15 +239,16 @@ class _PeopleBody extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: DesignTokens.space2),
-        if (overview.groups.isEmpty)
+        if (groups.isEmpty)
           Text(
             overview.age == AgeBand.adult
                 ? "You're not in a group yet. Start one, or open an invitation link someone sent you."
                 : 'Open the invitation link your parent or guardian sent you.',
           ),
-        for (final g in overview.groups)
+        for (final g in groups)
           _GroupCard(group: g, isAdult: overview.age == AgeBand.adult),
         if (overview.age == AgeBand.adult) const OrganisationsCard(),
+        SchoolsCard(isAdult: overview.age == AgeBand.adult),
         if (overview.age == AgeBand.adult) const StudyPartnersSection(),
         if (replies) ...[
           const SizedBox(height: DesignTokens.space4),

@@ -218,17 +218,20 @@ class DiagnosticAssessmentService {
       items.map((entry) => entry.item).toList(),
       {
         for (final submission in submissions)
-          submission.itemId: submission.response,
+          if (submission.response is! DiagnosticDontKnow)
+            submission.itemId: submission.response,
       },
     );
     final gradedById = {for (final item in gradedItems) item.id: item};
 
     for (final entry in items) {
       final response = submissionByItem[entry.item.id]!.response;
-      final score = _evaluationService.evaluateItemResponse(
-        gradedById[entry.item.id] ?? entry.item,
-        response,
-      );
+      final score = response is DiagnosticDontKnow
+          ? (isCorrect: false, isPartial: false, scoreEarned: 0.0)
+          : _evaluationService.evaluateItemResponse(
+              gradedById[entry.item.id] ?? entry.item,
+              response,
+            );
 
       if (score.isCorrect) {
         correct++;

@@ -135,6 +135,12 @@ class _CostObservabilityScreenState extends State<CostObservabilityScreen> {
             ),
           if (_isAdmin)
             IconButton(
+              icon: const Icon(Icons.account_balance_outlined),
+              tooltip: 'Schools',
+              onPressed: () => context.push('/admin/schools'),
+            ),
+          if (_isAdmin)
+            IconButton(
               icon: const Icon(Icons.volunteer_activism_outlined),
               tooltip: 'Support and costs',
               onPressed: () => context.push('/admin/support'),

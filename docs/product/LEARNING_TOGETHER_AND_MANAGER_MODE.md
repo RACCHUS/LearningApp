@@ -30,7 +30,10 @@ Switched on in production on 2026-12-06: XP and achievements, study reminders, r
 3. **Nobody says hard practice is meant to feel hard.** People rate rereading and cramming as more effective than spaced, mixed practice, even when they learned more from the second (Kornell & Bjork 2008, **moderate**). Without being told, a learner reads effort as failure.
 4. **The optional diagnostic tests people before they are taught.** Questions before a lesson help people remember that material (g ≈ .54, `docs/learning_science/05_LEARNER_ADAPTATION.md` §1.1), but a beginner can get most of it wrong and leave. No question screen offers "I don't know yet".
 
-A session proposed on 2026-12-06 ("Make mistakes and low scores feel safe") covers items 1 to 4 as one small PR.
+Phase 0 (2026-12-07) made items 1 to 4 in one PR:
+- **The results screen** keeps one calm colour at any score. Its headline says "All correct" or "N to practice again". Below a miss it adds that getting some wrong is part of learning.
+- **Answer feedback** says "Correct" or "Not quite", in the muted text colour for a miss, with no exclamation mark. The review button "Wrong" is now "Mixed up".
+- **The diagnostic** says on its first question that hard questions are expected. Every question offers "I don't know yet", which scores zero for that question without a guess.
 
 ### 1.3 What is missing
 
@@ -204,14 +207,14 @@ Each phase gets its own switch, off by default, under `lib/models/governance/sit
 
 | Phase | Scope | Before it starts |
 |---|---|---|
-| **0. Quick fixes** | The wording fixes in 1.2 | Already proposed as one PR |
+| **0. Quick fixes** | The wording fixes in 1.2. **Done 2026-12-07** | — |
 | **1. Decide** | Open questions answered (Part 4, done 2026-12-06); the owner's reading of the terms for teenagers with a parent as manager, and for organisations; a change-control entry in `UI_ARCHITECTURE_LOCKED.md` for parent assignments leading | — |
 | **2. Sharing between adults and teens** | The group model from 2.7; invite by link; learner chooses to share; several managers, visible to each other; manager sees summaries and missed concepts, with questions on tap; assign with a note | Phase 1 |
 | **3. Groups and organisations** | Group assignments; co-managers; study groups where everyone shares; organisations holding groups; per-course sharing; workplace limits. Plan: `LEARNINGAPP_MANAGER_MODE_PHASE_3_GROUPS_ORGS_PLAN_V1_0_2026-12-07.md`; built behind `people.group_tools` and `people.organisations`, migration `20261213210000`; both on since 2026-12-08 (`20261213220000`) | Phase 2 used by the family |
 | **4. Replies** | Short learner replies to a manager's note, with report and block. **Built 2026-12-07, switch `people.note_replies` OFF** (plan `LEARNINGAPP_MANAGER_MODE_PHASE_4_REPLIES_PLAN_V1_0_2026-12-07.md`) | Moderation queue running (it is: ECO-00B, reused) |
 | **5. Children's profiles** | Parent-created profiles for under-13s, family-device sign-in, parent controls | Legal review; Phase 2 |
 | **6. Help when stuck** | Hints on practice items; a gentle catch-up after a break. Plan: `LEARNINGAPP_HELP_WHEN_STUCK_PLAN_V1_0_2026-12-07.md`; built behind `learning.hints` and `learning.return_catch_up` (off) | Independent of 2–5; can start any time |
-| **7. Schools** | Student-privacy contracts (FERPA, COPPA) on top of the organisation model. Plan: `LEARNINGAPP_MANAGER_MODE_SCHOOLS_PLAN_V1_0_2026-12-07.md`; to be built behind `people.schools`, latched OFF until a lawyer's review is recorded; students 13+ only | Legal review; Phase 3 |
+| **7. Schools** | Student-privacy contracts (FERPA, COPPA) on top of the organisation model. Plan: `LEARNINGAPP_MANAGER_MODE_SCHOOLS_PLAN_V1_0_2026-12-07.md`; **built 2026-12-07 (SC-1) behind `people.schools`, OFF and latched until a lawyer's review is recorded**; each school also needs its signed agreement recorded; students 13+ only | Legal review; Phase 3 |
 | **8. Connecting adults** | Opt-in study partners per course | Phases 2–4 proven; moderation running |
 
 Success, once analytics has opted-in adults: do people who share with someone study on more days and come back after breaks more often than those who don't? (The First steps and Gaps reports already exist.) The family's own experience counts as much as the numbers at this size.

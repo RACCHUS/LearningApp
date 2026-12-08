@@ -44,6 +44,8 @@ class _SiteFeatureRefreshObserverState
       return;
     }
     _lastRefreshAt = now;
+    // A return to the app earns a fresh set of retries.
+    ref.read(siteFeatureSnapshotRetriesProvider).made = 0;
     ref.invalidate(siteFeatureSnapshotProvider);
   }
 
