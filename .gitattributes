@@ -1,0 +1,7 @@
+# Migrations are applied exactly as committed. Without this, a Windows checkout
+# (core.autocrlf=true) turns LF into CRLF, and a multi-line string literal then
+# stores "\r\n" in the database: the guarded deploy runs from such a checkout,
+# while CI (Linux) tests the LF bytes. Found 2026-12-08 on 20261213260000, whose
+# lesson text is multi-line literals. -text keeps the committed bytes (LF, or
+# CRLF for the few older files committed that way); diffs still work.
+supabase/migrations/*.sql -text

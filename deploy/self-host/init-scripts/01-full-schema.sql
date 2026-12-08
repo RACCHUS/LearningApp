@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 253 immutable migrations
--- Generated: 2026-12-08T08:08:58.050207Z
+-- Generated: 2026-12-08T08:15:52.093660Z
 -- ====================================================================
 
 BEGIN;
