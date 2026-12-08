@@ -286,3 +286,11 @@ Résumé builder, step NS-3 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-
 | # | Finding | Resolution |
 |---|---|---|
 | **J8** | **Learners who finish a goal often need a résumé next, and most free builders want an account, a fee or the learner's data** (plan §5.3). A résumé also holds contact details that must not leave the device for a feature this small. | [`../library.md`](../library.md) §5.4 gains **Résumé** as the last row of **Your Learning**: one single-column template that hiring software reads, kept in this browser only (no server copy, no analytics), with PDF, Word, plain-text and JSON Resume export, JSON Resume import, **Delete my résumé**, and the shared-browser line on the screen and at sign-out. **Delete my account** removes it. No photo, birth date or SSN fields; hidden on a child's profile. |
+
+### 1.24 Changes in v1.21 (2026-12-08)
+
+Résumé help from the app, step NS-4 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §5.2, built behind `learning.resume_from_app` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J9** | **A blank résumé is hard to start, and learners don't know how to name what they studied here or what a job asks for** (plan §5.1, §5.2). Lines written for them would claim too much, and AI writing is off. | [`../library.md`](../library.md) §5.4: the résumé builder gains three folded cards that only suggest. A line per goal with practiced topics in the app's own counts, added to Education on a tap; O*NET 31.0 skills and core tasks for a job, searched on the device with the credit line; and a pasted job ad's words split by whether the résumé uses them, never saved. Nothing says passed, certified or mastered; exams and licences stay typed by the learner. |

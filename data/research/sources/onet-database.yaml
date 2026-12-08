@@ -18,7 +18,11 @@ permitted_actions:
 - discover
 - link
 - reference
+- adapt
+- redistribute
+registry_source_id: onet-database
 format: bulk text/Excel files (already imported for taxonomy)
 recommendation: discover
-decision_reason: Already imported for the taxonomy. Tasks and skills feed NS-4 with
-  the credit line; adapting needs a registry entry first
+decision_reason: Already imported for the taxonomy. NS-4 ships a selection of skills
+  and core tasks per occupation (assets/onet/onet_31_0_job_words.json) with the
+  credit line, under the data/content_sources.json entry onet-database
