@@ -272,14 +272,12 @@ Gates `content.learner_resources`, `.companion_capture` (`add_resource_screen.da
 - Tests: `tool/tests/test_check_required_results.py` (fail-closed gate), `tool/tests/test_check_test_inventory.py` (every suite runs in CI).
 - This map is checked by `tool/verify_codebase_map.py` (paths and line ranges only, advisory `early-feedback` job). It cannot tell whether an owner is still the owner: update the section when you move one.
 
-## Device-local avatar {#avatar}
+## Device-local avatar and résumé {#avatar}
 
-Browser-only, per account; nothing uploaded. Gate `learning.avatar_customizer` (OFF).
+Browser-only, per account; nothing uploaded. Gates `learning.avatar_customizer`, `learning.resume_builder` (OFF; résumé never on children's profiles, no analytics).
 <!-- map-ref path="lib/providers/device_avatar_provider.dart" role="owner" -->
-- Gate and user-scoped lifecycle: `lib/providers/device_avatar_provider.dart`.
-<!-- map-ref path="lib/services/avatar/avatar_persistence_service.dart" role="contract" -->
-- Persistence: `lib/services/avatar/avatar_persistence_service.dart` (never the legacy unscoped key for accounts).
-<!-- map-ref path="lib/widgets/avatar/avatar_customizer_sheet.dart" role="owner" -->
-- Editor: `lib/widgets/avatar/avatar_customizer_sheet.dart`; entry point `lib/screens/profile_screen.dart`, header preview `lib/widgets/account_actions.dart`.
-<!-- map-ref path="test/services/avatar/avatar_persistence_service_test.dart" role="test" -->
-- Tests: that service's test, `profile_display_name_test.dart`, `account_header_test.dart`.
+- Avatar gate: that file; store `lib/services/avatar/avatar_persistence_service.dart` (never the unscoped key); editor `lib/widgets/avatar/avatar_customizer_sheet.dart`.
+<!-- map-ref path="lib/providers/resume_provider.dart" role="owner" -->
+- Résumé gate: that file; Hive `lib/services/resume/resume_store.dart` (cleared by `local_account_data.dart`); screen `/resume`; `resume_export.dart`; words `resume_texts.dart`.
+<!-- map-ref path="supabase/tests/resume_builder_device_only_test.sql" role="test" -->
+- Tests: that file (no server storage), `test/**/resume/`, avatar service test, `profile_display_name_test.dart`.

@@ -278,3 +278,11 @@ The *Getting the job* lesson, step NS-2 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLA
 | # | Finding | Resolution |
 |---|---|---|
 | **J7** | **Learners ready for work get no help getting through the door**, and most job-search advice online is unsourced or wrong (plan §6). | [`../library.md`](../library.md) §5.4 Discover gains **Next steps**, shown only while one of its entries' switches is on, with **Getting the job**: a lesson whose every tip carries an evidence label and its sources, read in full or from the publisher's abstract and checked by an independent AI review (D-16). Practice goes through normal spaced review. The lesson lives only in the database so the switch is enforced by the server. |
+
+### 1.23 Changes in v1.20 (2026-12-08)
+
+Résumé builder, step NS-3 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §5, built behind `learning.resume_builder` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J8** | **Learners who finish a goal often need a résumé next, and most free builders want an account, a fee or the learner's data** (plan §5.3). A résumé also holds contact details that must not leave the device for a feature this small. | [`../library.md`](../library.md) §5.4 gains **Résumé** as the last row of **Your Learning**: one single-column template that hiring software reads, kept in this browser only (no server copy, no analytics), with PDF, Word, plain-text and JSON Resume export, JSON Resume import, **Delete my résumé**, and the shared-browser line on the screen and at sign-out. **Delete my account** removes it. No photo, birth date or SSN fields; hidden on a child's profile. |

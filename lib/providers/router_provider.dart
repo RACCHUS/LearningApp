@@ -66,6 +66,8 @@ import 'package:learning_pwa/screens/settings/connected_assistants_screen.dart'
     deferred as connected_assistants;
 import 'package:learning_pwa/screens/settings/delete_account_screen.dart'
     deferred as delete_account;
+import 'package:learning_pwa/screens/resume/resume_builder_screen.dart'
+    deferred as resume_builder;
 import 'package:learning_pwa/screens/settings/product_analytics_privacy_screen.dart'
     deferred as product_analytics_privacy;
 import 'package:learning_pwa/screens/settings/freshness_reports_screen.dart';
@@ -699,6 +701,16 @@ final routerProvider = Provider<GoRouter>((ref) {
           loader: product_analytics_privacy.loadLibrary,
           builder: () =>
               product_analytics_privacy.ProductAnalyticsPrivacyScreen(),
+        ),
+      ),
+      // Résumé builder (learning.resume_builder). The screen leaves for
+      // Library when the switch is off or on a child's profile.
+      GoRoute(
+        path: '/resume',
+        name: 'resume-builder',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: resume_builder.loadLibrary,
+          builder: () => resume_builder.ResumeBuilderScreen(),
         ),
       ),
       GoRoute(
