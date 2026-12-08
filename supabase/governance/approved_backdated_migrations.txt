@@ -4,3 +4,4 @@
 # other immutability rule still applies. Adding an entry requires owner review.
 20261101195000 Production user_progress predates the baseline and lacks study_time_seconds, which 20261101200000 (pending historical backfill) requires; must sort before it.
 20261107045000 Hosted CLI login role cannot resolve unqualified digest() used by pending 20261107050000; temporary shim must sort before it (dropped by 20261107110000).
+20261213255000 Production lessons, terms and concepts predate the baseline and lack emoji, which pending 20261213260000 (job search guide, failed and rolled back in production 2026-12-08) inserts into; must sort before it. Owner chose adding the columns 2026-12-08.
