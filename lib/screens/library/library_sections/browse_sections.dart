@@ -319,6 +319,8 @@ extension _LibraryBrowseSections on _LibraryScreenState {
         ],
         const SizedBox(height: DesignTokens.space5),
       ],
+      // Next steps (next-steps plan NS-2): hidden while no entry's switch is on.
+      const NextStepsSection(),
       _SectionHeader('More'),
       ListTile(
         title: const Text('Career pathways & official classifications'),

@@ -271,3 +271,10 @@ Readiness checklists, step NS-1 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2
 |---|---|---|
 | **J6** | **Learners who reach their goal still don't know what to bring to the next step:** the papers for a first job, what a college application asks for, the FAFSA, a scholarship, an apprenticeship (plan §1). Generic advice online is often wrong, out of date or a scam. | [`../library.md`](../library.md) §5.4 gains **Checklists for your next step** on the target detail screen: six lists checked against official pages, each with a freshness label and per-item sources (or **General advice**), suggested by goal type, add or remove any. Ticks stay on the device and never count toward readiness (the P2h rule); nothing on Learn, no reminders, hidden on a child's profile. |
 
+### 1.22 Changes in v1.19 (2026-12-08)
+
+The *Getting the job* lesson, step NS-2 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §6, built behind `learning.job_search_guide` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J7** | **Learners ready for work get no help getting through the door**, and most job-search advice online is unsourced or wrong (plan §6). | [`../library.md`](../library.md) §5.4 Discover gains **Next steps**, shown only while one of its entries' switches is on, with **Getting the job**: a lesson whose every tip carries an evidence label and its sources, read in full or from the publisher's abstract and checked by an independent AI review (D-16). Practice goes through normal spaced review. The lesson lives only in the database so the switch is enforced by the server. |

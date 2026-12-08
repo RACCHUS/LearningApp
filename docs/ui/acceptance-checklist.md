@@ -32,6 +32,7 @@ Ship gate. Every box must be checked.
 - [ ] A reply to a note never badges Progress or Learn: "New reply" shows only on that person's line inside People (v1.12, J2).
 - [ ] In an organisation's team, the join screen offers only the team's courses (never "Everything") and says it isn't for grading, hiring or discipline; helpers there see no questions behind a topic (v1.16, J4). Tested in `test/screens/people/people_groups_orgs_test.dart` and `manager_mode_groups_orgs_test.sql`.
 - [ ] A school class shows only through Schools and Your classes; the class and student screens carry "For helping students learn. Not for grades or discipline.", list students by name and show no score, percentage, ranking or "behind" label; the join screen lists what teachers see and refuses under-13s (v1.17, J5). Tested in `test/screens/people/schools_test.dart` and `manager_mode_schools_test.sql`.
+- [ ] Library → Discover → **Next steps** shows **Getting the job** only while `learning.job_search_guide` is on, and nothing at all while every Next steps switch is off; every tip in the lesson ends with its evidence label and sources; while the switch is off the server refuses the lesson to guests and signed-in learners (v1.19, J7). Tested in `test/widgets/library/next_steps_section_test.dart` and `job_search_guide_test.sql`.
 - [ ] **Under every preset, zero motivation mechanics render on Learn, in the app bar, or mid-lesson** (A4).
 - [ ] Streaks and daily goals are off until explicitly enabled.
 - [ ] All motivation mechanics off ⇒ no gamification pixels remain.
