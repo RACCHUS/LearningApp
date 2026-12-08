@@ -2,7 +2,7 @@
 
 ## Plan — v1.0 (2026-12-07)
 
-**Status:** NS-0 and NS-1 built; the readiness checklists are on since 2026-12-08 (texts approved by the owner, migration `20261213280000`). NS-2 (#583) and NS-3 (#585) are built with their switches off. NS-4 onward not started. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
+**Status:** NS-0 to NS-3 built and on since 2026-12-08: the readiness checklists (texts approved, migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 onward not started. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
 
 **What the owner asked (2026-12-07):** "three things we might not be aggregating that we might need to add to our plans: schools, colleges, programs, jobs, companies, scholarships, other things related to that. We probably should also have a resume builder and best tips to job search how to best get there. Might need thorough research for that. A resume builder. Checklist of things likely needed for a job, college, program and so on."
 
@@ -181,7 +181,7 @@ Export runs in the browser and downloads a file. Nothing is uploaded.
 | Children's profiles (under 13) | **Not shown**, whether the latch is on or off. It needs no change to the children's-profiles plan |
 | Fields we don't offer | Photo, date of birth, marital status, Social Security number. A typed nine-digit number shaped like an SSN gets a warning |
 | Analytics | **None** in v1: no event and no content. If counts are wanted later, they use an existing kind of the analytics notice, and the notice stays at `kinds-2026-12-05` |
-| Privacy policy | One sentence in §2.3 ("Information kept strictly on-device"). Learner-facing privacy text, so it **needs the owner's yes** |
+| Privacy policy | One sentence in §2.3 ("Information kept strictly on-device"). Learner-facing privacy text, approved by the owner 2026-12-08 and added |
 
 ---
 

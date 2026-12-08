@@ -6,18 +6,26 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(6);
+select plan(7);
 
 select is(
   (select row(enabled, release_ready, kind, maturity)::text
      from private.site_feature_controls
     where feature_key = 'learning.resume_builder'),
-  row(false, false, 'release', 'experimental')::text,
-  'learning.resume_builder is seeded off, not release-ready');
+  row(true, true, 'release', 'experimental')::text,
+  'learning.resume_builder is on (seeded off by 20261213270000, on since 20261213290000)');
+
+select is(
+  (select count(*)::int from private.site_feature_change_audit as a
+     join private.site_feature_controls as c using (feature_key)
+    where a.feature_key = 'learning.resume_builder'
+      and a.new_revision = c.revision
+      and a.reason like '%migration 20261213290000%'), 1,
+  'turning it on was recorded once');
 
 select is(
   (get_site_feature_snapshot() -> 'learning.resume_builder' ->> 'enabled')::boolean,
-  false, 'the public snapshot reports it off');
+  true, 'the public snapshot reports it on');
 
 select is_empty(
   $$ select n.nspname || '.' || c.relname

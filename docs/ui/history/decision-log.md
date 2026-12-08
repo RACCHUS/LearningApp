@@ -273,7 +273,7 @@ Readiness checklists, step NS-1 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2
 
 ### 1.22 Changes in v1.19 (2026-12-08)
 
-The *Getting the job* lesson, step NS-2 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §6, built behind `learning.job_search_guide` (off).
+The *Getting the job* lesson, step NS-2 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §6, behind `learning.job_search_guide`. The owner approved the texts and it was turned on on 2026-12-08 ("Approve both"; migration `20261213290000`), still labelled Experimental.
 
 | # | Finding | Resolution |
 |---|---|---|
@@ -281,7 +281,7 @@ The *Getting the job* lesson, step NS-2 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLA
 
 ### 1.23 Changes in v1.20 (2026-12-08)
 
-Résumé builder, step NS-3 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §5, built behind `learning.resume_builder` (off).
+Résumé builder, step NS-3 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §5, behind `learning.resume_builder`. The owner approved the texts and the privacy-policy sentence (§2.3) and it was turned on on 2026-12-08 ("Approve both"; migration `20261213290000`), still labelled Experimental.
 
 | # | Finding | Resolution |
 |---|---|---|
