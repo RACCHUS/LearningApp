@@ -8,7 +8,7 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
-SELECT plan(42);
+SELECT plan(45);
 
 CREATE FUNCTION pg_temp.lesson() RETURNS uuid LANGUAGE sql AS
 $$ SELECT 'a5e00002-0000-4000-8000-000000000001'::uuid $$;
@@ -65,6 +65,19 @@ VALUES ('a5e00002-0000-4000-8000-000000000990', 'jsg other career lesson', ARRAY
 UPDATE private.site_feature_controls SET enabled = true, release_ready = true
  WHERE feature_key = 'learning.quick_rescue';
 
+-- Seeded off by 20261213260000, turned on by 20261213290000.
+SELECT ok((SELECT enabled AND release_ready FROM private.site_feature_controls
+            WHERE feature_key = 'learning.job_search_guide'),
+          'the switch is on');
+SELECT is((SELECT count(*)::int FROM private.site_feature_change_audit AS a
+             JOIN private.site_feature_controls AS c USING (feature_key)
+            WHERE a.feature_key = 'learning.job_search_guide'
+              AND a.new_revision = c.revision
+              AND a.reason LIKE '%migration 20261213290000%'), 1,
+          'turning it on was recorded once');
+SELECT is((SELECT visibility FROM public.lessons WHERE id = pg_temp.lesson()), 'public',
+          'turning it on published the lesson');
+
 -- Start from the seeded state, whatever this database had.
 UPDATE private.site_feature_controls SET enabled = false, release_ready = false
  WHERE feature_key = 'learning.job_search_guide';
@@ -73,7 +86,7 @@ UPDATE private.site_feature_controls SET enabled = false, release_ready = false
 
 SELECT is((SELECT kind || '/' || enabled || '/' || release_ready || '/' || maturity
              FROM private.site_feature_controls WHERE feature_key = 'learning.job_search_guide'),
-          'release/false/false/experimental', 'the switch is seeded off and experimental');
+          'release/false/false/experimental', 'turned off for the checks below, still experimental');
 SELECT has_table('private', 'lesson_feature_gates', 'the gate table exists');
 SELECT is((SELECT feature_key FROM private.lesson_feature_gates WHERE lesson_id = pg_temp.lesson()),
           'learning.job_search_guide', 'the lesson follows learning.job_search_guide');

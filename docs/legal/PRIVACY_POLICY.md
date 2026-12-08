@@ -6,7 +6,7 @@
 
 **Status:** Draft / Pending Operational & Legal Verification  
 **Effective Date:** Pending Public Launch  
-**Last Revised:** December 2026 (§2.4 product analytics described as four kinds of information; earlier: searches, official links, failures, first answers, simulations and lesson comparisons in optional product analytics; §2.7 outside AI assistants)  
+**Last Revised:** December 2026 (§2.3 résumé builder kept on the device; earlier: §2.4 product analytics described as four kinds of information; searches, official links, failures, first answers, simulations and lesson comparisons in optional product analytics; §2.7 outside AI assistants)  
 **Application:** LearningApp (`RACCHUS/LearningApp`)  
 
 ---
@@ -37,6 +37,8 @@ Our core privacy principles:
 
 ### 2.3 Information Kept Strictly On-Device
 - **Foundational Literacy Practice**: Tactile Zaner-Bloser handwriting canvas strokes, pre-reader audio settings, and caseworker profile presets are stored locally via `SharedPreferences` / Hive and are not transmitted to backend servers unless cloud synchronization is explicitly enabled.
+
+- **Résumé builder (when offered)**: a résumé you write in LearningApp is saved only in this browser on this device. It is never sent to our servers, and we keep no copy. Anyone who uses the same browser can open it. Files you export (PDF, Word, text or a JSON backup) are made on your device and saved where you choose. You can delete it with Delete my résumé; deleting your account also removes it from this device.
 
 - **On-device key points (experimental)**: when your browser has a built-in AI model (for example desktop Chrome), you can ask for key points of the section you are reading. The text is processed by your browser on your device; LearningApp sends it nowhere and does not save the result. Only how long it took is kept, on your device.
 

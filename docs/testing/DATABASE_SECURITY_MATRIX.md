@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 162 test files, 4351 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 162 test files, 4355 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -28,7 +28,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 4 | 465 | 4 | 0 | 223 | 19 | 3 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 74 | 1886 | 25 | 40 | 514 | 147 | 8 |
+| Other | 74 | 1890 | 25 | 40 | 514 | 147 | 8 |
 
 ## Files with no security signal
 
@@ -184,7 +184,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `held_out_ai_review_test.sql` | Other | 9 | authenticated | 1 | 2 | 0 | 0 |
 | `held_out_item_reviews_test.sql` | Other | 21 | authenticated | 1 | 11 | 5 | 0 |
 | `help_when_stuck_test.sql` | Other | 22 | anon, authenticated | 2 | 3 | 3 | 0 |
-| `job_search_guide_test.sql` | Other | 42 | anon, authenticated | 2 | 10 | 4 | 0 |
+| `job_search_guide_test.sql` | Other | 45 | anon, authenticated | 2 | 10 | 4 | 0 |
 | `learner_external_resources_test.sql` | Other | 30 | authenticated | 4 | 17 | 5 | 2 |
 | `learner_progress_version_carry_test.sql` | Other | 16 | authenticated | 1 | 4 | 3 | 0 |
 | `learner_resource_section_progress_test.sql` | Other | 20 | authenticated | 4 | 10 | 2 | 0 |
@@ -210,7 +210,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `reinforcement_suggestions_flag_test.sql` | Other | 3 | — | 0 | 0 | 0 | 0 |
 | `rescue_candidate_search_test.sql` | Other | 9 | anon, authenticated | 2 | 0 | 0 | 0 |
 | `resource_recommendations_activation_test.sql` | Other | 5 | — | 0 | 0 | 0 | 0 |
-| `resume_builder_device_only_test.sql` | Other | 6 | — | 0 | 4 | 0 | 0 |
+| `resume_builder_device_only_test.sql` | Other | 7 | — | 0 | 4 | 0 | 0 |
 | `seed_faq_official_checks_test.sql` | Other | 8 | — | 0 | 0 | 0 | 0 |
 | `study_partners_test.sql` | Other | 132 | anon, authenticated | 1 | 39 | 12 | 1 |
 | `study_reminders_web_push_test.sql` | Other | 37 | anon, authenticated, service_role | 5 | 15 | 0 | 0 |
