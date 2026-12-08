@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/resume/resume.dart';
 import 'package:learning_pwa/models/resume/resume_texts.dart';
+import 'package:learning_pwa/providers/resume_from_app_provider.dart';
 import 'package:learning_pwa/providers/resume_provider.dart';
 import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/services/resume/resume_checks.dart';
@@ -17,6 +18,7 @@ import 'package:learning_pwa/services/resume/resume_store.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/utils/account_owner.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
+import 'package:learning_pwa/widgets/resume/resume_from_app_cards.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Saving and opening files; replaced in tests.
@@ -55,6 +57,10 @@ class _ResumeBuilderScreenState extends ConsumerState<ResumeBuilderScreen> {
     'certifications': [],
   };
   int _nextId = 0;
+
+  /// Bumped when a skill is added from "Words for a job", so the Skills
+  /// field starts again from the new list (the field owns its text).
+  int _skillsRevision = 0;
 
   Timer? _saveTimer;
   Timer? _pagesTimer;
@@ -299,6 +305,7 @@ class _ResumeBuilderScreenState extends ConsumerState<ResumeBuilderScreen> {
     final r = _resume;
     final problems = ResumeChecks.problems(r);
     final saved = ref.watch(savedResumeProvider).valueOrNull ?? false;
+    final fromApp = ref.watch(resumeFromAppEnabledProvider);
 
     return [
       Card(
@@ -554,20 +561,30 @@ class _ResumeBuilderScreenState extends ConsumerState<ResumeBuilderScreen> {
         'education',
         () => r.copyWith(education: [...r.education, const ResumeEducation()]),
       ),
+      if (fromApp) ResumeStudyLinesCard(resume: r, onAdd: _addEducation),
 
       _heading(context, ResumeTexts.skills),
-      _field(
-        'skills',
-        ResumeTexts.skillsLabel,
-        r.skills.join('\n'),
-        (v) => _update(
-          r.copyWith(
-            skills: v.split(RegExp(r'[\n,]')).map((s) => s.trim()).toList(),
+      KeyedSubtree(
+        key: ValueKey('resume-skills-$_skillsRevision'),
+        child: _field(
+          'skills',
+          ResumeTexts.skillsLabel,
+          r.skills.join('\n'),
+          (v) => _update(
+            r.copyWith(
+              skills: v.split(RegExp(r'[\n,]')).map((s) => s.trim()).toList(),
+            ),
           ),
+          hint: ResumeTexts.skillsHint,
+          lines: 4,
         ),
-        hint: ResumeTexts.skillsHint,
-        lines: 4,
       ),
+      if (fromApp) ...[
+        ResumeJobWordsCard(resume: r, onAddSkill: _addSkill),
+        ResumeJobAdCard(
+          resumeText: () => ResumeLayout.of(_resume).toPlainText(),
+        ),
+      ],
 
       _heading(context, ResumeTexts.certifications),
       Text(ResumeTexts.certNote, style: theme.textTheme.bodySmall),
@@ -706,6 +723,21 @@ class _ResumeBuilderScreenState extends ConsumerState<ResumeBuilderScreen> {
         ),
       const SizedBox(height: DesignTokens.space6),
     ];
+  }
+
+  void _addEducation(ResumeEducation e) {
+    _ids['education']!.add(_nextId++);
+    _update(_resume.copyWith(education: [..._resume.education, e]));
+  }
+
+  void _addSkill(String skill) {
+    final skills = [
+      for (final s in _resume.skills)
+        if (s.trim().isNotEmpty) s.trim(),
+    ];
+    if (skills.any((s) => s.toLowerCase() == skill.toLowerCase())) return;
+    _skillsRevision++;
+    _update(_resume.copyWith(skills: [...skills, skill]));
   }
 
   void _setExperience(int i, ResumeExperience e) =>

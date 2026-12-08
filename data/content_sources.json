@@ -347,6 +347,23 @@
       "status": "candidate",
       "decided_by": null,
       "notes": "Adapting is possible only if the derived lesson is published under CC BY-SA 4.0. Wikibooks logos are not free to use."
+    },
+    {
+      "id": "onet-database",
+      "publisher": "National Center for O*NET Development for USDOL/ETA",
+      "title": "O*NET 31.0 Database",
+      "url_prefixes": ["https://www.onetcenter.org/"],
+      "license": "cc_by_4",
+      "license_evidence": {
+        "url": "https://www.onetcenter.org/license_db.html",
+        "checked_at": "2026-12-08",
+        "statement": "Except as noted below, the content of the O*NET 31.0 Database is licensed under a Creative Commons Attribution 4.0 International License"
+      },
+      "allowed_uses": ["link", "reference", "quote", "adapt", "redistribute"],
+      "attribution": "This page includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. LearningApp has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.",
+      "status": "approved",
+      "decided_by": "AI 2026-12-08 under the owner's delegation, within the next-steps plan the owner accepted (NS-4: skill and task words for the résumé builder, with the credit line)",
+      "notes": "Used for assets/onet/onet_31_0_job_words.json (tool/onet_job_words.py): a selection of skills and core tasks per occupation, shown on the device with the credit line and a link to the licence. 'O*NET' is used only as an adjective. No ai_transform."
     }
   ]
 }

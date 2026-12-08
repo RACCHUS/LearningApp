@@ -2,7 +2,7 @@
 
 ## Plan — v1.0 (2026-12-07)
 
-**Status:** NS-0 to NS-3 built and on since 2026-12-08: the readiness checklists (texts approved, migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 onward not started. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
+**Status:** NS-0 to NS-3 built and on since 2026-12-08: the readiness checklists (texts approved, migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 (help from the app) is built behind `learning.resume_from_app` (off); its texts await the owner's yes. NS-5 onward not started. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
 
 **What the owner asked (2026-12-07):** "three things we might not be aggregating that we might need to add to our plans: schools, colleges, programs, jobs, companies, scholarships, other things related to that. We probably should also have a resume builder and best tips to job search how to best get there. Might need thorough research for that. A resume builder. Checklist of things likely needed for a job, college, program and so on."
 
@@ -262,7 +262,8 @@ All default **OFF**, are added to `lib/models/governance/site_feature_keys.dart`
 |---|---|---|---|---|
 | `learning.readiness_checklists` | NS-1 | `get_readiness_checklists` calls `private.site_feature_enabled(...)` and returns nothing while off | Low. Read-only public content | Goal page as today; the P2h licence checklist unchanged |
 | `learning.job_search_guide` | NS-2 | The lesson's catalog row is published only when on; the read RPC checks the switch | Low | Hidden in Library |
-| `learning.resume_builder` | NS-3, NS-4 | **Nothing to gate on the server**, by design: no table, no RPC. pgTAP asserts that none exists. Client check only, the same as the avatar precedent | Low privacy risk (device-only); no cost | Entry hidden. A résumé already saved stays on the device and can still be deleted from Settings |
+| `learning.resume_builder` | NS-3 | **Nothing to gate on the server**, by design: no table, no RPC. pgTAP asserts that none exists. Client check only, the same as the avatar precedent | Low privacy risk (device-only); no cost | Entry hidden. A résumé already saved stays on the device and can still be deleted from Settings |
+| `learning.resume_from_app` | NS-4 | **Nothing to gate on the server**: the O*NET words ship with the app and are searched on the device, the job ad is compared in memory, and the study lines use reads the app already makes. Client check only, and only where the résumé builder shows | Low; no cost (a 583 KB file, read only when the card opens) | The three cards are hidden; the builder is as in NS-3 |
 | `content.schools_and_programs` | NS-5 | `get_programs_for_occupation` and `search_programs` check the switch; the staging tables are private | Database size (measured in NS-5); no request cost | Occupation page as today |
 | `content.pathway_directory` | NS-6, NS-7 (aid, training, apprenticeship, licence lists) | `get_pathway_directory` checks the switch | Low | Hidden |
 | `content.federal_job_listings` | NS-8 (optional) | An Edge Function checks the switch before calling USAJOBS; the key is held server-side | Needs an owner-registered key; free calls; cached 24 hours | Link to USAJOBS |
@@ -281,7 +282,7 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 | **NS-1** ✅ (on 2026-12-08) | Checklist templates (table, RPC, switch), the first six templates in §7.1 checked against their sources, goal-page attachment, ticks on the device, freshness kinds, CI guard. UI rules in `docs/ui/` in the same PR | M | NS-0 for the aid items |
 | **NS-2** | *Getting the job* lesson with evidence labels and practice items, full-text read of each paper, independent review (D-16) | M | — |
 | **NS-3** | Résumé builder: device storage, one ATS-safe template, PDF, DOCX, text and JSON export and import, delete, shared-device notice, teen tips, hidden for children's profiles, the pgTAP "no server storage" test. Privacy policy sentence (owner's yes) | M–L | — |
-| **NS-4** | From the app: suggested lines from finished courses and readiness; O*NET skill words with the credit line; job-ad comparison on the device | M | NS-3; GJ-2 (goal reason) helps but isn't required |
+| **NS-4** ✅ (built, off) | From the app: suggested lines from finished courses and readiness; O*NET skill words with the credit line; job-ad comparison on the device | M | NS-3; GJ-2 (goal reason) helps but isn't required |
 | **NS-5** | College Scorecard import (measure size first), "Programs that lead here", Library entry, freshness and credit | L | NS-0 |
 | **NS-6** | Paying for school: federal aid entries, the FAFSA, the family's state, finder links, scam box | S–M | NS-0; owner decision 4 |
 | **NS-7** | Training, apprenticeships, American Job Centers (lookup on the device), certification and licence lists | M | NS-0 |

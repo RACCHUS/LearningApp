@@ -5,3 +5,7 @@
 # lesson text is multi-line literals. -text keeps the committed bytes (LF, or
 # CRLF for the few older files committed that way); diffs still work.
 supabase/migrations/*.sql -text
+
+# Generated data the app ships, compared byte for byte with its generator in CI
+# (tool/onet_job_words.py).
+assets/onet/*.json -text

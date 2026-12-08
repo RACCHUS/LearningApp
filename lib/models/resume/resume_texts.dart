@@ -153,6 +153,54 @@ abstract final class ResumeTexts {
   // Settings (shown whenever a résumé is saved, switch on or off).
   static const settingsSubtitle = 'A résumé is saved in this browser';
 
+  // From the app (NS-4, behind learning.resume_from_app).
+  static const fromAppTitle = 'From what you studied here';
+  static const fromAppIntro =
+      'Lines the app can back up. Add one, then change it as you like. '
+      "Exams and licences you passed are yours to type: the app doesn't "
+      'fill them in.';
+  static const fromAppEmpty =
+      'Nothing here yet. A line appears once you have practiced topics for '
+      'a goal.';
+  static const studyInstitution = 'LearningApp (online self-study)';
+  static String studyLinePrefix(String title) => 'Studied $title:';
+  static String studyLine(String title, int practiced, int total) =>
+      'Studied $title: $practiced of $total topics practiced';
+  static const addToEducation = 'Add to Education';
+  static const addedToEducation = 'In your Education';
+
+  // Words for a job (O*NET).
+  static const jobWordsTitle = 'Words for a job';
+  static const jobWordsIntro =
+      'Skills and tasks that U.S. Department of Labor data lists for a job. '
+      'Use only the ones that are true for you, and say what you did.';
+  static const jobWordsSearch = 'Job title, for example Cashier';
+  static const jobWordsNone =
+      'No job with that name. Try a shorter or more general title.';
+  static const jobWordsSkills = 'Skills: tap one to add it to your Skills';
+  static const jobWordsTasks = 'What people in this job do: tap one to copy it';
+  static const skillAdded = 'Added to your Skills.';
+  static const taskCopied =
+      'Copied. Paste it into Experience and make it about what you did.';
+  static const jobWordsFailed = "The list of jobs didn't open.";
+  static const onetLicense = 'CC BY 4.0 license';
+  static const onetLicenseUrl = 'https://creativecommons.org/licenses/by/4.0/';
+
+  // Compare with a job ad.
+  static const adTitle = 'Compare with a job ad';
+  static const adIntro =
+      'Paste a job ad to see which of its words your résumé already uses. '
+      'The ad stays on this screen and is not saved.';
+  static const adField = 'Job ad text';
+  static const adCompare = 'Compare';
+  static const adFound = 'Already in your résumé';
+  static const adMissing = 'Not in your résumé yet';
+  static const adMissingNote =
+      "Add a word only if it is true for you. If you meet the ad's minimum "
+      'requirements, say so in its words.';
+  static const adNothing = 'No words to compare. Paste more of the ad.';
+  static const adNone = 'None';
+
   // Sign-out reminder.
   static const signOutTitle = 'Your résumé stays in this browser';
   static const signOutDeleteAndSignOut = 'Delete it and sign out';

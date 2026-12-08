@@ -6,7 +6,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(7);
+select plan(9);
 
 select is(
   (select row(enabled, release_ready, kind, maturity)::text
@@ -26,6 +26,19 @@ select is(
 select is(
   (get_site_feature_snapshot() -> 'learning.resume_builder' ->> 'enabled')::boolean,
   true, 'the public snapshot reports it on');
+
+-- NS-4 (20261213300000): help from the app, inside the builder. Also nothing
+-- on the server, so this switch too is only read by the app.
+select is(
+  (select row(enabled, release_ready, kind, maturity)::text
+     from private.site_feature_controls
+    where feature_key = 'learning.resume_from_app'),
+  row(false, false, 'release', 'experimental')::text,
+  'learning.resume_from_app is seeded off, not release-ready');
+
+select is(
+  (get_site_feature_snapshot() -> 'learning.resume_from_app' ->> 'enabled')::boolean,
+  false, 'the public snapshot reports it off');
 
 select is_empty(
   $$ select n.nspname || '.' || c.relname

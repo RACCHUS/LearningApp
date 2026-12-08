@@ -377,6 +377,14 @@ jobs:
           "$CI_TEST_PYTHON" tool/verify_content_freshness.py --report
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_verify_content_freshness.py' -v
 
+      # Next steps NS-4: the résumé builder's job words ship with the app. The
+      # file must be exactly what the generator writes from the pinned O*NET
+      # 31.0 files, carry O*NET's credit line and stay under its size limit.
+      - name: Check the O*NET job words file
+        run: |
+          "$CI_TEST_PYTHON" tool/onet_job_words.py --check
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_onet_job_words.py' -v
+
       # Next steps NS-2: a lesson behind a switch lives only in the database.
       # Every tip carries its evidence label and sources, and the newest seed
       # migration must carry the file's current text.
