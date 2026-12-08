@@ -69,7 +69,7 @@ class _ParametricPracticeCardState
 
   String _verdict(ParametricResult r) {
     if (!r.readable) return 'Type a number, for example 25 or 0.75.';
-    if (r.correct == true) return 'Correct!';
+    if (r.correct == true) return 'Correct';
     return 'Not quite. The answer is ${r.answer}.';
   }
 

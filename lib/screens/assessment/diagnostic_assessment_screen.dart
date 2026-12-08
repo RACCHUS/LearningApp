@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../models/assessment/diagnostic_assessment.dart';
 import '../../providers/diagnostic_assessment_provider.dart';
 import '../../providers/learning_context_provider.dart';
 import '../../providers/learning_target_provider.dart';
@@ -227,17 +228,56 @@ class _DiagnosticAssessmentScreenState
                           ),
                         ],
                       ),
+                      if (session.currentIndex == 0) ...[
+                        const SizedBox(height: DesignTokens.space2),
+                        Text(
+                          'This shows where to start. Questions on things '
+                          "you haven't learned yet are expected to be hard.",
+                          key: const Key('diagnostic-start-note'),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: DesignTokens.space3),
                       Expanded(
                         child: AssessmentItemRenderer(
-                          key: ValueKey(current.item.id),
+                          // A fresh renderer when "I don't know yet" is chosen
+                          // clears any half-made choice on screen.
+                          key: ValueKey(
+                            '${current.item.id}-${response is DiagnosticDontKnow}',
+                          ),
                           item: current.item,
                           isExamMode: true,
-                          initialResponse: response,
+                          initialResponse:
+                              response is DiagnosticDontKnow ? null : response,
                           presentationSeed: target.id.hashCode ^ (widget.examPartKey?.hashCode ?? 0) ^ session.currentIndex,
                           onResponseChanged: (value) {
                             _notifier().recordResponse(current.item.id, value);
                           },
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          key: const Key('diagnostic-dont-know'),
+                          onPressed: session.isSubmitting
+                              ? null
+                              : () {
+                                  _notifier().recordResponse(
+                                    current.item.id,
+                                    DiagnosticDontKnow.instance,
+                                  );
+                                  if (session.currentIndex <
+                                      session.items.length - 1) {
+                                    _notifier().nextQuestion();
+                                  }
+                                },
+                          child: Text(
+                            response is DiagnosticDontKnow
+                                ? 'Marked: not known yet'
+                                : "I don't know yet",
+                          ),
                         ),
                       ),
                       const SizedBox(height: DesignTokens.space3),

@@ -165,7 +165,7 @@ void main() {
     await tester.enterText(input, '15%');
     await tester.tap(submit);
     await tester.pump();
-    expect(tester.widget<Text>(result).data, 'Correct!');
+    expect(tester.widget<Text>(result).data, 'Correct');
 
     // Choice check: picking the divide-by-new mistake is wrong.
     final wrong = find.byKey(const Key('bridge-check-option-pc-check-2-b'));

@@ -128,7 +128,7 @@ void main() {
             find.byKey(const Key('bridge-check-result-pcx-check-1')),
           )
           .data,
-      'Correct!',
+      'Correct',
     );
   });
 

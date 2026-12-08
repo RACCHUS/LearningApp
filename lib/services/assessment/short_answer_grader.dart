@@ -89,7 +89,7 @@ class ShortAnswerGrader {
         return ShortAnswerGrade(
           isCorrect: false,
           feedback:
-              'Incorrect. Enter a number. '
+              'Not quite. Enter a number. '
                       '${display == null ? '' : 'Answer: $display'}'
                   .trim(),
         );
@@ -126,8 +126,8 @@ class ShortAnswerGrader {
           isCorrect: true,
           matchedAnswer: answer,
           feedback: exactMatch
-              ? 'Correct!'
-              : 'Correct! Accepted as "$answer" (${method.ruleDescription}).',
+              ? 'Correct'
+              : 'Correct. Accepted as "$answer" (${method.ruleDescription}).',
         );
       }
     }
@@ -137,7 +137,7 @@ class ShortAnswerGrader {
     return ShortAnswerGrade(
       isCorrect: false,
       feedback:
-          'Incorrect. Answer: ${display ?? '—'}.$alternatives '
+          'Not quite. Answer: ${display ?? '—'}.$alternatives '
                   'Rule: ${method.ruleDescription}.'
               .trim(),
     );

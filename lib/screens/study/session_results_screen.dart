@@ -20,11 +20,9 @@ class SessionResultsScreen extends StatelessWidget {
     final accuracy = result.accuracy;
     final percentage = (accuracy * 100).round();
 
-    final accentColor = percentage >= 80
-        ? Colors.green
-        : percentage >= 50
-            ? Colors.orange
-            : colorScheme.error;
+    // One calm colour whatever the score: a low score is information about
+    // what to practice next, not a warning (Phase 0, UI §9.2).
+    final accentColor = colorScheme.primary;
 
     return Scaffold(
       appBar: AppBar(
@@ -85,7 +83,7 @@ class SessionResultsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  _getMessage(percentage),
+                  _headline(),
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -98,6 +96,19 @@ class SessionResultsScreen extends StatelessWidget {
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
+                if (result.missed > 0) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    'Getting some wrong is part of learning. Seeing the right '
+                    'answer after a miss helps you remember it, and practice '
+                    'that feels hard is often the kind that works.',
+                    key: const Key('session-results-mistakes-note'),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
                 if (result.formattedDuration != null) ...[
                   const SizedBox(height: 12),
                   Chip(
@@ -123,7 +134,7 @@ class SessionResultsScreen extends StatelessWidget {
                       icon: Icons.cancel,
                       label: 'Missed',
                       value: '${result.missed}',
-                      color: colorScheme.error,
+                      color: colorScheme.secondary,
                       theme: theme,
                     ),
                     const SizedBox(width: 12),
@@ -183,12 +194,12 @@ class SessionResultsScreen extends StatelessWidget {
     );
   }
 
-  String _getMessage(int percentage) {
-    if (percentage == 100) return 'Perfect Score!';
-    if (percentage >= 80) return 'Great Job!';
-    if (percentage >= 60) return 'Good Effort!';
-    if (percentage >= 40) return 'Keep Practicing!';
-    return 'Room to Improve';
+  /// Says what happened and what is next, never a verdict on the person.
+  String _headline() {
+    if (result.total == 0) return 'Session finished';
+    if (result.missed == 0) return 'All correct';
+    if (result.missed == 1) return '1 to practice again';
+    return '${result.missed} to practice again';
   }
 
   String _modeLabel(SessionMode mode) {
