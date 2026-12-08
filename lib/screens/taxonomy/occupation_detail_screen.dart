@@ -6,6 +6,7 @@ import '../../models/taxonomy/taxonomy.dart';
 import '../../providers/learning_context_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/pathways/program_card.dart';
 import '../../widgets/taxonomy/cip_detail_sheet.dart';
 
 /// Comprehensive Occupation Detail View
@@ -463,6 +464,10 @@ class OccupationDetailScreen extends ConsumerWidget {
                 ),
 
                 const SizedBox(height: DesignTokens.space5),
+
+                // College Scorecard programs (content.schools_and_programs;
+                // hidden while off).
+                ProgramsLeadHereSection(occupationCode: occ.code),
 
                 // Pedagogical safeguards notice
                 _buildPedagogicalSafeguardsNotice(theme),

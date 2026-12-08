@@ -385,6 +385,13 @@ jobs:
           "$CI_TEST_PYTHON" tool/onet_job_words.py --check
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_onet_job_words.py' -v
 
+      # Next steps NS-5: the College Scorecard importer, offline, with small
+      # made-up files (the real files are downloaded only by the one-time
+      # import workflow, catalog-scorecard-import.yml).
+      - name: Test the College Scorecard importer (offline)
+        run: |
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_catalog_scorecard.py' -v
+
       # Next steps NS-2: a lesson behind a switch lives only in the database.
       # Every tip carries its evidence label and sources, and the newest seed
       # migration must carry the file's current text.

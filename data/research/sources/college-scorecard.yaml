@@ -14,14 +14,17 @@ metadata_checked_at: '2026-12-08'
 license_claim: U.S. federal government work (17 U.S.C. 105); older data.gov entries
   label it CC0
 license_evidence_locator: https://catalog.data.gov/dataset/college-scorecard
-rights_review_state: in_review
+rights_review_state: verified
 permitted_actions:
 - discover
 - link
 - reference
+- adapt
+- redistribute
 format: zipped CSV bulk files; JSON API (api.data.gov key)
-recommendation: defer
-defer_reason: adapter_not_ready
-revisit_trigger: NS-5 builds tool/catalog_scorecard.py and measures the loaded size
+recommendation: discover
+registry_source_id: college-scorecard
 decision_reason: Primary source for schools and programs. Bulk files need no key.
-  The Scorecard pages state no licence; NS-5 records the ed.gov notice before import
+  A federal work (17 U.S.C. 105); data.gov labels vary (CC0, once CC BY), so the
+  credit line is shown under every card. NS-5 measured the national import at
+  about 17 MB of database (under the 40 MB limit) and imports it nationally

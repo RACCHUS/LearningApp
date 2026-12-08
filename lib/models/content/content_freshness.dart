@@ -13,7 +13,8 @@ enum FreshnessItemKind {
   officialLink('official_link'),
   licensePathway('license_pathway'),
   examReferenceManifest('exam_reference_manifest'),
-  readinessChecklist('readiness_checklist');
+  readinessChecklist('readiness_checklist'),
+  scorecardRelease('scorecard_release');
 
   const FreshnessItemKind(this.wireName);
   final String wireName;

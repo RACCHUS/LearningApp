@@ -68,6 +68,8 @@ import 'package:learning_pwa/screens/settings/delete_account_screen.dart'
     deferred as delete_account;
 import 'package:learning_pwa/screens/resume/resume_builder_screen.dart'
     deferred as resume_builder;
+import 'package:learning_pwa/screens/pathways/schools_programs_screen.dart'
+    deferred as schools_programs;
 import 'package:learning_pwa/screens/settings/product_analytics_privacy_screen.dart'
     deferred as product_analytics_privacy;
 import 'package:learning_pwa/screens/settings/freshness_reports_screen.dart';
@@ -711,6 +713,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => DeferredLoaderWidget(
           loader: resume_builder.loadLibrary,
           builder: () => resume_builder.ResumeBuilderScreen(),
+        ),
+      ),
+      // Schools & programs (content.schools_and_programs). The screen shows
+      // nothing while the switch is off or on a child's profile.
+      GoRoute(
+        path: '/schools-programs',
+        name: 'schools-programs',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: schools_programs.loadLibrary,
+          builder: () => schools_programs.SchoolsProgramsScreen(),
         ),
       ),
       GoRoute(

@@ -64,6 +64,7 @@ abstract final class SiteFeatureKeys {
       'content.resource_nominations';
   static const String contentFreshnessLabels = 'content.freshness_labels';
   static const String contentFreshnessReports = 'content.freshness_reports';
+  static const String contentSchoolsAndPrograms = 'content.schools_and_programs';
   static const String accountSelfServiceDeletion =
       'account.self_service_deletion';
   static const String peopleManagerMode = 'people.manager_mode';
@@ -148,5 +149,6 @@ abstract final class SiteFeatureKeys {
     learningJobSearchGuide,
     learningResumeBuilder,
     learningResumeFromApp,
+    contentSchoolsAndPrograms,
   };
 }

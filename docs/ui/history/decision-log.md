@@ -294,3 +294,11 @@ Résumé help from the app, step NS-4 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_
 | # | Finding | Resolution |
 |---|---|---|
 | **J9** | **A blank résumé is hard to start, and learners don't know how to name what they studied here or what a job asks for** (plan §5.1, §5.2). Lines written for them would claim too much, and AI writing is off. | [`../library.md`](../library.md) §5.4: the résumé builder gains three folded cards that only suggest. A line per goal with practiced topics in the app's own counts, added to Education on a tap; O*NET 31.0 skills and core tasks for a job, searched on the device with the credit line; and a pasted job ad's words split by whether the résumé uses them, never saved. Nothing says passed, certified or mastered; exams and licences stay typed by the learner. |
+
+### 1.25 Changes in v1.22 (2026-12-08)
+
+Schools & programs, step NS-5 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §4.2, built behind `content.schools_and_programs` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J10** | **After a goal, learners don't know which schools teach the field, what they cost or how students do after** (plan §4.2). Ranking lists would claim more than the data shows, and pay figures are not for teenagers (plan §1 rule 9). | [`../library.md`](../library.md) §5.4: College Scorecard programs, imported nationally (about 17 MB of database, under the plan's 40 MB limit), searchable from Next steps and listed under **Programs that lead here** on an occupation page through the federal crosswalk, with its caveat. Sorted by name, never ranked; suppressed values say "not published"; the server leaves pay out for a stated age under 18; every card carries the release and the credit line. |
