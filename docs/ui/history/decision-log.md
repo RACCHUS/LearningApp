@@ -310,3 +310,11 @@ Paying for school, step NS-6 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026
 | # | Finding | Resolution |
 |---|---|---|
 | **J11** | **Learners who find a program don't know how to pay for it, and aid scams target exactly them** (plan §4.3). Private scholarship lists are licensed third-party data and change without notice; "you qualify" would be a promise the app can't check. | [`../library.md`](../library.md) §5.4: a short directory of public aid (federal, then Florida first per plan decision 4) and free finders, each section a dated V3 fact set with official links, a freshness label and the report button; the FTC scam rules always shown, last and set apart. Published from `content/pathways/pathway_directory.json` by migration `20261213320000`; the same directory will hold NS-7's training sections. |
+
+### 1.27 Changes in v1.24 (2026-12-08)
+
+Training & apprenticeships, step NS-7 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §4.4–§4.5, built behind `content.pathway_directory` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J12** | **A learner who picks a job doesn't know where to train for it, whether apprenticeships exist, or which licenses their state lists** (plan §4.4–§4.5). CareerOneStop's lists can't be downloaded automatically (HTTP 403), and a copied license list would go stale and read like a requirement check. | [`../library.md`](../library.md) §5.4: two `training` directory sections (national finders, then Florida) and, on the occupation page, links built on the device to O*NET OnLine's training, license and certification lists for the job and the learner's state, with the note that the issuer decides what each needs. Nothing is copied or ranked. |

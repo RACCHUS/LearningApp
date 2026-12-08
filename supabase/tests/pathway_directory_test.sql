@@ -1,8 +1,8 @@
--- pgTAP: pathway directory (next steps plan NS-6, migration 20261213320000).
+-- pgTAP: pathway directory (next steps plan NS-6 and NS-7, migrations 20261213320000 and 20261213330000).
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(24);
+select plan(28);
 
 create function pg_temp.as_visitor() returns void language sql as $$
   select set_config('request.jwt.claims', '{"role":"anon"}', true);
@@ -27,13 +27,15 @@ select ok(not (select (public.get_site_feature_snapshot() -> 'content.pathway_di
   'the public snapshot reports it off');
 select is((select array_agg(section_key order by position) from private.pathway_directory_versions
             where publication_status = 'published'),
-  array['federal-aid', 'florida-aid', 'aid-finders', 'aid-scam-rules'],
-  'four sections are published, in the manifest''s order');
+  array['federal-aid', 'florida-aid', 'aid-finders', 'aid-scam-rules', 'training-finders', 'florida-training'],
+  'six sections are published, in the manifest''s order');
+select is((select count(*)::int from private.pathway_directory_versions), 6,
+  'publishing NS-7 left the unchanged paying sections alone (no new revisions)');
 select is((select count(*)::int from private.content_checks c
              join private.pathway_directory_versions d on d.id::text = c.item_key
-            where c.item_kind = 'pathway_section' and c.checker_kind = 'ai' and c.result = 'confirmed'), 4,
+            where c.item_kind = 'pathway_section' and c.checker_kind = 'ai' and c.result = 'confirmed'), 6,
   'each section has a recorded AI check');
-select is((select count(*)::int from private.content_review_targets() where item_kind = 'pathway_section'), 4,
+select is((select count(*)::int from private.content_review_targets() where item_kind = 'pathway_section'), 6,
   'each section is on the review list');
 select ok(not has_table_privilege('anon', 'private.pathway_directory_versions', 'select'), 'visitors cannot read the table');
 select ok(not has_table_privilege('authenticated', 'private.pathway_directory_versions', 'select'), 'learners cannot read the table');
@@ -74,13 +76,16 @@ set local role anon;
 select is(jsonb_array_length(public.get_pathway_directory('paying')), 4, 'on: a visitor sees the four aid sections');
 select is(public.get_pathway_directory('paying')->1->>'region', 'FL', 'the Florida section is marked FL');
 select is(public.get_pathway_directory('paying')->3->>'key', 'aid-scam-rules', 'the scam rules come last');
-select is(public.get_pathway_directory('training'), '[]'::jsonb, 'no training sections yet');
+select is(jsonb_array_length(public.get_pathway_directory('training')), 2, 'on: a visitor sees the two training sections');
+select is(public.get_pathway_directory('training')->0->>'key', 'training-finders', 'the national finders come first');
+select is(public.get_pathway_directory('training')->1->>'region', 'FL', 'the Florida training section is marked FL');
+select is(public.get_pathway_directory('licences'), '[]'::jsonb, 'no license sections: the occupation page links the official lists');
 select throws_ok($$select public.get_pathway_directory('jobs')$$, '22023', 'unknown_topic', 'an unknown topic is refused');
 reset role;
 -- The ids come from the private table, so this one reads as the owner with a visitor's claims.
 select is((select count(*)::int from jsonb_array_elements(public.get_content_freshness('pathway_section',
   array(select id::text from private.pathway_directory_versions where publication_status = 'published'))) x
-   where x->>'status' = 'current' and x->'last_check'->>'checker_kind' = 'ai'), 4,
+   where x->>'status' = 'current' and x->'last_check'->>'checker_kind' = 'ai'), 6,
   'each section has a current freshness label naming the AI check');
 select pg_temp.as_user('cf600000-0000-4000-8000-000000000002', true);
 set local role authenticated;
@@ -88,7 +93,7 @@ select is(jsonb_array_length(public.get_pathway_directory('paying')), 4, 'a gues
 reset role;
 select pg_temp.as_user('cf600000-0000-4000-8000-000000000001', false);
 set local role authenticated;
-select is(jsonb_array_length(public.get_pathway_directory()), 4, 'a signed-in learner sees them');
+select is(jsonb_array_length(public.get_pathway_directory()), 6, 'a signed-in learner sees all six');
 reset role;
 
 select * from finish();
