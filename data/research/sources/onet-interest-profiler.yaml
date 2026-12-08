@@ -1,0 +1,20 @@
+# Source candidate (next-steps plan NS-0, LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md §3).
+# Not a reuse approval: the runtime policy is data/content_sources.json. Validate: python tool/verify_research.py
+id: onet-interest-profiler
+publisher: National Center for O*NET Development for USDOL/ETA
+resource: O*NET Interest Profiler
+canonical_url: https://www.onetcenter.org/IP.html
+locale: en-US
+subjects:
+- career-exploration
+metadata_checked_at: '2026-12-08'
+license_claim: CC BY-ND 4.0 for verbatim copies; O*NET Tools Developer License (with
+  validation duty) for changes
+license_evidence_locator: https://www.onetcenter.org/license_tools.html
+rights_review_state: verified
+permitted_actions:
+- link
+- reference
+recommendation: link_only
+decision_reason: Embedding or adapting carries a validation duty that is not worth
+  it; link to the free official version

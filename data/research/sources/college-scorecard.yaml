@@ -1,0 +1,27 @@
+# Source candidate (next-steps plan NS-0, LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md §3).
+# Not a reuse approval: the runtime policy is data/content_sources.json. Validate: python tool/verify_research.py
+id: college-scorecard
+publisher: U.S. Department of Education
+resource: College Scorecard (institution and field-of-study data)
+canonical_url: https://collegescorecard.ed.gov/data/
+locale: en-US
+subjects:
+- postsecondary-education
+- programs
+- costs
+- earnings
+metadata_checked_at: '2026-12-08'
+license_claim: U.S. federal government work (17 U.S.C. 105); older data.gov entries
+  label it CC0
+license_evidence_locator: https://catalog.data.gov/dataset/college-scorecard
+rights_review_state: in_review
+permitted_actions:
+- discover
+- link
+- reference
+format: zipped CSV bulk files; JSON API (api.data.gov key)
+recommendation: defer
+defer_reason: adapter_not_ready
+revisit_trigger: NS-5 builds tool/catalog_scorecard.py and measures the loaded size
+decision_reason: Primary source for schools and programs. Bulk files need no key.
+  The Scorecard pages state no licence; NS-5 records the ed.gov notice before import

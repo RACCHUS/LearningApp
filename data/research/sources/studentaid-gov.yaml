@@ -1,0 +1,19 @@
+# Source candidate (next-steps plan NS-0, LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md §3).
+# Not a reuse approval: the runtime policy is data/content_sources.json. Validate: python tool/verify_research.py
+id: studentaid-gov
+publisher: Federal Student Aid, U.S. Department of Education
+resource: StudentAid.gov (FAFSA form, deadlines, aid types)
+canonical_url: https://studentaid.gov/apply-for-aid/fafsa/filling-out
+locale: en-US
+subjects:
+- financial-aid
+metadata_checked_at: '2026-12-08'
+license_claim: Federal work; the notices page did not load on 2026-12-08
+rights_review_state: in_review
+permitted_actions:
+- discover
+- link
+- reference
+recommendation: link_only
+decision_reason: Checklists state short facts in our own words with the official link;
+  no text is copied

@@ -1,0 +1,26 @@
+# Source candidate (next-steps plan NS-0, LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md §3).
+# Not a reuse approval: the runtime policy is data/content_sources.json. Validate: python tool/verify_research.py
+id: careeronestop-data
+publisher: CareerOneStop (sponsored by USDOL/ETA)
+resource: CareerOneStop data downloads and finders (certifications, licences, American
+  Job Centers)
+canonical_url: https://www.careeronestop.org/Developers/Data/data-downloads.aspx
+locale: en-US
+subjects:
+- certifications
+- licences
+- local-help
+metadata_checked_at: '2026-12-08'
+license_claim: '"You are welcome to share or re-use data and information" with a citation;
+  API data are open data under the USDOL Open Data Policy'
+license_evidence_locator: https://www.careeronestop.org/Help/cite-this-website.aspx
+rights_review_state: verified
+permitted_actions:
+- discover
+- link
+- reference
+format: Excel/Access downloads; Web API (not accepting new registrations as of 2026-12-08)
+recommendation: discover
+decision_reason: Reuse allowed with a citation. Licence list last updated May 2024,
+  so it is shown as a list with official links only. Checklists link the American
+  Job Center Finder

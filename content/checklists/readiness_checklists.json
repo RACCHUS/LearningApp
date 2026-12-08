@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "about": "Readiness checklists (next-steps plan NS-1). Learner-facing text: needs the owner's approval before the switch learning.readiness_checklists is turned on. Published by the migration that calls public.publish_readiness_checklists with this exact JSON; validate with python tool/verify_readiness_checklists.py.",
+  "check": {
+    "checked_at": "2026-12-08",
+    "checker_kind": "ai",
+    "checker_label": "AI assistant",
+    "method": "Each item compared with the official page it cites on 2026-12-08; items with no source are general advice and say so."
+  },
+  "checklists": [
+    {
+      "key": "starting-a-job",
+      "revision": 1,
+      "title": "Starting a new job",
+      "summary": "What to bring and know before your first day of work.",
+      "suggested_for": [
+        "career",
+        "certification",
+        "professional_license",
+        "course"
+      ],
+      "volatility_class": "V3",
+      "check_by": "2027-06-08",
+      "items": [
+        {
+          "id": "id-and-work-permission",
+          "text": "Bring proof of who you are and that you may work in the US: one document from List A (such as a US passport or a Permanent Resident Card), or one from List B (such as a driver's licence or state ID card) plus one from List C (such as a Social Security card or a certified birth certificate).",
+          "why": "Every new employee fills in Form I-9. Your employer has to see the original documents within 3 business days of your first day of paid work.",
+          "sources": [
+            {
+              "title": "USCIS: Form I-9 Acceptable Documents",
+              "url": "https://www.uscis.gov/i-9-central/form-i-9-acceptable-documents"
+            },
+            {
+              "title": "USCIS: Completing Section 2 of Form I-9",
+              "url": "https://www.uscis.gov/i-9-central/completing-form-i-9/completing-section-2-employer-review-and-attestation"
+            }
+          ]
+        },
+        {
+          "id": "form-i9-section-1",
+          "text": "Fill in Section 1 of Form I-9 by your first day of paid work.",
+          "why": "That is the legal deadline. You can fill it in any time after you accept the job offer.",
+          "sources": [
+            {
+              "title": "USCIS: Completing Section 1 of Form I-9",
+              "url": "https://www.uscis.gov/i-9-central/completing-form-i-9/completing-section-1-employee-information-and-attestation"
+            }
+          ]
+        },
+        {
+          "id": "hours-14-15",
+          "text": "If you are 14 or 15: no more than 3 hours on a school day or 18 hours in a school week, and only between 7 a.m. and 7 p.m. (until 9 p.m. from 1 June to Labor Day).",
+          "why": "These are the federal limits for workers aged 14 and 15.",
+          "only_if": "under_18",
+          "sources": [
+            {
+              "title": "U.S. Department of Labor YouthRules: ages 14 and 15",
+              "url": "https://www.dol.gov/agencies/whd/youthrules/young-workers/non-ag-14-15"
+            }
+          ]
+        },
+        {
+          "id": "jobs-16-17",
+          "text": "If you are 16 or 17: you can work any hours, but not in jobs the government lists as hazardous, such as driving for work, using a forklift, roofing or using a power-driven meat slicer.",
+          "why": "Hazardous jobs are off-limits until 18.",
+          "only_if": "under_18",
+          "sources": [
+            {
+              "title": "U.S. Department of Labor YouthRules: ages 16 and 17",
+              "url": "https://www.dol.gov/agencies/whd/youthrules/young-workers/non-ag-16-17"
+            },
+            {
+              "title": "U.S. Department of Labor: jobs off-limits for workers under 18",
+              "url": "https://www.dol.gov/agencies/whd/child-labor/what-jobs-are-off-limits"
+            }
+          ]
+        },
+        {
+          "id": "state-youth-rules",
+          "text": "Check your state's rules for workers under 18 as well.",
+          "why": "Where a state's rule is stricter than the federal rule, the state rule applies.",
+          "only_if": "under_18",
+          "sources": [
+            {
+              "title": "U.S. Department of Labor: state child labor standards",
+              "url": "https://www.dol.gov/agencies/whd/state/child-labor"
+            }
+          ]
+        },
+        {
+          "id": "licence-if-needed",
+          "text": "If the job needs a state licence, make sure you have it before you start.",
+          "why": "Some jobs, such as nursing or real estate, need a licence. If your goal has a licence checklist, it lists the steps.",
+          "sources": [
+            {
+              "title": "CareerOneStop License Finder",
+              "url": "https://www.careeronestop.org/Toolkit/Training/find-licenses.aspx"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "USCIS: Form I-9 Acceptable Documents",
+          "url": "https://www.uscis.gov/i-9-central/form-i-9-acceptable-documents"
+        },
+        {
+          "title": "USCIS: Completing Section 2 of Form I-9",
+          "url": "https://www.uscis.gov/i-9-central/completing-form-i-9/completing-section-2-employer-review-and-attestation"
+        },
+        {
+          "title": "USCIS: Completing Section 1 of Form I-9",
+          "url": "https://www.uscis.gov/i-9-central/completing-form-i-9/completing-section-1-employee-information-and-attestation"
+        },
+        {
+          "title": "U.S. Department of Labor YouthRules: ages 14 and 15",
+          "url": "https://www.dol.gov/agencies/whd/youthrules/young-workers/non-ag-14-15"
+        },
+        {
+          "title": "U.S. Department of Labor YouthRules: ages 16 and 17",
+          "url": "https://www.dol.gov/agencies/whd/youthrules/young-workers/non-ag-16-17"
+        },
+        {
+          "title": "U.S. Department of Labor: jobs off-limits for workers under 18",
+          "url": "https://www.dol.gov/agencies/whd/child-labor/what-jobs-are-off-limits"
+        },
+        {
+          "title": "U.S. Department of Labor: state child labor standards",
+          "url": "https://www.dol.gov/agencies/whd/state/child-labor"
+        },
+        {
+          "title": "CareerOneStop License Finder",
+          "url": "https://www.careeronestop.org/Toolkit/Training/find-licenses.aspx"
+        }
+      ]
+    },
+    {
+      "key": "applying-for-a-job",
+      "revision": 1,
+      "title": "Applying for a job",
+      "summary": "What to have ready before you apply.",
+      "suggested_for": [
+        "career",
+        "certification",
+        "professional_license",
+        "course"
+      ],
+      "volatility_class": "V3",
+      "check_by": "2027-06-08",
+      "items": [
+        {
+          "id": "resume",
+          "text": "A résumé with your contact details, experience, education and skills. Read it through for spelling mistakes before you send it.",
+          "why": "In a study, recruiters were less likely to invite someone to interview when their résumé had spelling mistakes.",
+          "sources": [
+            {
+              "title": "Sterkens et al. 2023, PLOS ONE: spelling errors in resumes",
+              "url": "https://doi.org/10.1371/journal.pone.0283280"
+            }
+          ]
+        },
+        {
+          "id": "save-posting",
+          "text": "Save a copy of the job posting.",
+          "why": "Postings are often taken down. You will want it again to prepare for the interview."
+        },
+        {
+          "id": "meet-requirements",
+          "text": "For each requirement the posting marks as required, make sure your résumé says plainly how you meet it.",
+          "why": "Many employers use software that filters applications on their stated requirements before a person reads them.",
+          "sources": [
+            {
+              "title": "Harvard Business School Working Knowledge: Hidden Workers (2021)",
+              "url": "https://hbswk.hbs.edu/item/how-to-tap-the-talent-automated-hr-platforms-miss"
+            }
+          ]
+        },
+        {
+          "id": "references",
+          "text": "Ask two or three people whether they are happy to be a reference before you give their names.",
+          "why": "A reference who expects the call gives a better answer."
+        },
+        {
+          "id": "background-checks",
+          "text": "Know your rights on background checks: an employer needs your written permission first, and if a report is used against you, you get a copy of it.",
+          "why": "This is federal law (the Fair Credit Reporting Act).",
+          "sources": [
+            {
+              "title": "FTC: Employer Background Checks and Your Rights",
+              "url": "https://consumer.ftc.gov/articles/employer-background-checks-and-your-rights"
+            }
+          ]
+        },
+        {
+          "id": "scams",
+          "text": "Never pay to get a job, and never send money back from a cheque an employer sent you.",
+          "why": "Honest employers never ask you to pay. These are signs of a scam.",
+          "sources": [
+            {
+              "title": "FTC: Job Scams",
+              "url": "https://consumer.ftc.gov/articles/job-scams"
+            }
+          ]
+        },
+        {
+          "id": "free-help",
+          "text": "Free help with résumés, job search and training is available at American Job Centers.",
+          "why": "There are about 2,300 of them across the country.",
+          "sources": [
+            {
+              "title": "CareerOneStop American Job Center Finder",
+              "url": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx"
+            }
+          ]
+        },
+        {
+          "id": "federal-two-pages",
+          "text": "Applying for a federal job on USAJOBS: keep your résumé to two pages or fewer.",
+          "why": "Federal agencies only accept résumés of up to two pages.",
+          "only_if": "federal_job",
+          "sources": [
+            {
+              "title": "OPM: two-page limit on federal resumes",
+              "url": "https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/agency-guidance-on-the-two-page-limit-on-resume-length"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sterkens et al. 2023, PLOS ONE: spelling errors in resumes",
+          "url": "https://doi.org/10.1371/journal.pone.0283280"
+        },
+        {
+          "title": "Harvard Business School Working Knowledge: Hidden Workers (2021)",
+          "url": "https://hbswk.hbs.edu/item/how-to-tap-the-talent-automated-hr-platforms-miss"
+        },
+        {
+          "title": "FTC: Employer Background Checks and Your Rights",
+          "url": "https://consumer.ftc.gov/articles/employer-background-checks-and-your-rights"
+        },
+        {
+          "title": "FTC: Job Scams",
+          "url": "https://consumer.ftc.gov/articles/job-scams"
+        },
+        {
+          "title": "CareerOneStop American Job Center Finder",
+          "url": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx"
+        },
+        {
+          "title": "OPM: two-page limit on federal resumes",
+          "url": "https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/agency-guidance-on-the-two-page-limit-on-resume-length"
+        }
+      ]
+    },
+    {
+      "key": "applying-to-college",
+      "revision": 1,
+      "title": "Applying to college (first year)",
+      "summary": "What a first-year college application usually asks for.",
+      "suggested_for": [
+        "academic_program"
+      ],
+      "volatility_class": "V3",
+      "check_by": "2027-06-08",
+      "items": [
+        {
+          "id": "transcript",
+          "text": "Ask your school counsellor to send your high school transcript.",
+          "why": "Counsellors send the school report and transcripts to colleges.",
+          "sources": [
+            {
+              "title": "Common App: first-year students",
+              "url": "https://www.commonapp.org/apply/first-year-students"
+            }
+          ]
+        },
+        {
+          "id": "activities",
+          "text": "List your activities and any honours or awards.",
+          "why": "The application asks for them.",
+          "sources": [
+            {
+              "title": "Common App: first-year students",
+              "url": "https://www.commonapp.org/apply/first-year-students"
+            }
+          ]
+        },
+        {
+          "id": "testing",
+          "text": "Check each college's testing rules: some want SAT or ACT scores, and many are test-optional.",
+          "why": "Every college sets its own testing requirements.",
+          "sources": [
+            {
+              "title": "Common App: first-year students",
+              "url": "https://www.commonapp.org/apply/first-year-students"
+            }
+          ]
+        },
+        {
+          "id": "recommendations",
+          "text": "Check how many recommendations each college wants, and ask the people writing them early.",
+          "why": "Every college chooses its own recommendation requirements.",
+          "sources": [
+            {
+              "title": "Common App: first-year students",
+              "url": "https://www.commonapp.org/apply/first-year-students"
+            }
+          ]
+        },
+        {
+          "id": "essays",
+          "text": "Check whether each college wants a personal essay or extra short answers.",
+          "why": "The essay can be optional or required, depending on the college.",
+          "sources": [
+            {
+              "title": "Common App: first-year students",
+              "url": "https://www.commonapp.org/apply/first-year-students"
+            }
+          ]
+        },
+        {
+          "id": "parent-information",
+          "text": "Have your parent's or guardian's information ready.",
+          "why": "The application asks for it.",
+          "sources": [
+            {
+              "title": "Common App: first-year students",
+              "url": "https://www.commonapp.org/apply/first-year-students"
+            }
+          ]
+        },
+        {
+          "id": "deadlines",
+          "text": "Write down each college's application deadline.",
+          "why": "Each college sets its own dates."
+        },
+        {
+          "id": "fafsa",
+          "text": "Fill in the FAFSA to apply for financial aid (there is a separate checklist for it).",
+          "why": "Colleges and states use the FAFSA to award their own aid, not just federal aid.",
+          "sources": [
+            {
+              "title": "StudentAid.gov: FAFSA Application Deadlines",
+              "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Common App: first-year students",
+          "url": "https://www.commonapp.org/apply/first-year-students"
+        },
+        {
+          "title": "StudentAid.gov: FAFSA Application Deadlines",
+          "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+        }
+      ]
+    },
+    {
+      "key": "fafsa",
+      "revision": 1,
+      "title": "The FAFSA (federal student aid)",
+      "summary": "Applying for federal student aid for the 2027–28 school year.",
+      "suggested_for": [
+        "academic_program"
+      ],
+      "volatility_class": "V3",
+      "check_by": "2027-09-30",
+      "items": [
+        {
+          "id": "account",
+          "text": "Create a StudentAid.gov account. A parent or spouse who has to add information needs their own account.",
+          "why": "You need an account to start, see or submit the form.",
+          "sources": [
+            {
+              "title": "StudentAid.gov: Filling Out the FAFSA Form",
+              "url": "https://studentaid.gov/apply-for-aid/fafsa/filling-out"
+            }
+          ]
+        },
+        {
+          "id": "keep-login-private",
+          "text": "Never share your account login with anyone, including people who offer to help.",
+          "why": "Only you and your family should fill in your FAFSA.",
+          "sources": [
+            {
+              "title": "FTC: How To Avoid Scholarship and Financial Aid Scams",
+              "url": "https://consumer.ftc.gov/articles/how-avoid-scholarship-and-financial-aid-scams"
+            }
+          ]
+        },
+        {
+          "id": "free-and-official",
+          "text": "Use only the official .gov website. The FAFSA is free: a site that asks you to pay is the wrong site.",
+          "why": "There is no fee to fill in the FAFSA.",
+          "sources": [
+            {
+              "title": "StudentAid.gov: Filling Out the FAFSA Form",
+              "url": "https://studentaid.gov/apply-for-aid/fafsa/filling-out"
+            }
+          ]
+        },
+        {
+          "id": "right-year",
+          "text": "For school between 1 July 2027 and 30 June 2028, fill in the 2027–28 form. It asks for 2025 tax information.",
+          "why": "Each year's form covers one school year.",
+          "sources": [
+            {
+              "title": "StudentAid.gov: Filling Out the FAFSA Form",
+              "url": "https://studentaid.gov/apply-for-aid/fafsa/filling-out"
+            }
+          ]
+        },
+        {
+          "id": "tax-consent",
+          "text": "Everyone who adds information to the form must agree to bring in their federal tax information from the IRS.",
+          "why": "Without that agreement, the student cannot get federal student aid.",
+          "sources": [
+            {
+              "title": "StudentAid.gov: Filling Out the FAFSA Form",
+              "url": "https://studentaid.gov/apply-for-aid/fafsa/filling-out"
+            }
+          ]
+        },
+        {
+          "id": "documents-nearby",
+          "text": "Keep these nearby in case the form asks: tax returns, records of child support received, current bank balances, and the value of any investments, business or farm.",
+          "why": "Most people can bring their tax information straight in, but the form tells you when it needs a document. Keep your records; don't mail them.",
+          "sources": [
+            {
+              "title": "StudentAid.gov: Filling Out the FAFSA Form",
+              "url": "https://studentaid.gov/apply-for-aid/fafsa/filling-out"
+            }
+          ]
+        },
+        {
+          "id": "list-schools",
+          "text": "Add every school you are applying to (up to 20 on the online form).",
+          "why": "The schools you add receive your FAFSA information and use it to work out your aid.",
+          "sources": [
+            {
+              "title": "StudentAid.gov: Filling Out the FAFSA Form",
+              "url": "https://studentaid.gov/apply-for-aid/fafsa/filling-out"
+            }
+          ]
+        },
+        {
+          "id": "deadlines",
+          "text": "Note the deadlines. The federal deadline for 2027–28 is 30 June 2028, but states and schools set earlier ones. Florida's is 15 May 2027 (date processed). Some aid runs out, so apply early.",
+          "why": "Missing a state or school deadline can mean missing aid.",
+          "sources": [
+            {
+              "title": "StudentAid.gov: FAFSA Application Deadlines",
+              "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+            }
+          ]
+        },
+        {
+          "id": "check-email",
+          "text": "Check your email, including the spam folder, for messages from the U.S. Department of Education or your school.",
+          "why": "That is how they tell you what happens next.",
+          "sources": [
+            {
+              "title": "StudentAid.gov: Filling Out the FAFSA Form",
+              "url": "https://studentaid.gov/apply-for-aid/fafsa/filling-out"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "StudentAid.gov: Filling Out the FAFSA Form",
+          "url": "https://studentaid.gov/apply-for-aid/fafsa/filling-out"
+        },
+        {
+          "title": "FTC: How To Avoid Scholarship and Financial Aid Scams",
+          "url": "https://consumer.ftc.gov/articles/how-avoid-scholarship-and-financial-aid-scams"
+        },
+        {
+          "title": "StudentAid.gov: FAFSA Application Deadlines",
+          "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+        }
+      ]
+    },
+    {
+      "key": "applying-for-a-scholarship",
+      "revision": 1,
+      "title": "Applying for a scholarship",
+      "summary": "What to check before and while you apply.",
+      "suggested_for": [
+        "academic_program"
+      ],
+      "volatility_class": "V3",
+      "check_by": "2027-06-08",
+      "items": [
+        {
+          "id": "read-who-can-apply",
+          "text": "Save the scholarship's official page and read who can apply.",
+          "why": "Every scholarship sets its own rules."
+        },
+        {
+          "id": "deadline",
+          "text": "Write down the deadline, and check the sponsor's own page again just before you apply.",
+          "why": "Details can change."
+        },
+        {
+          "id": "fafsa-first",
+          "text": "Fill in the FAFSA first.",
+          "why": "States and colleges use FAFSA information to award their own grants and scholarships.",
+          "sources": [
+            {
+              "title": "StudentAid.gov: FAFSA Application Deadlines",
+              "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+            }
+          ]
+        },
+        {
+          "id": "gather-materials",
+          "text": "Gather what it asks for. Often that is an essay, one or two recommendations and a transcript.",
+          "why": "Asking early gives the people writing recommendations time."
+        },
+        {
+          "id": "never-pay",
+          "text": "Never pay to apply. No one can guarantee you a scholarship.",
+          "why": "These are the warning signs of a scam.",
+          "sources": [
+            {
+              "title": "FTC: How To Avoid Scholarship and Financial Aid Scams",
+              "url": "https://consumer.ftc.gov/articles/how-avoid-scholarship-and-financial-aid-scams"
+            }
+          ]
+        },
+        {
+          "id": "free-finders",
+          "text": "Search for free: the CareerOneStop Scholarship Finder, and your school's financial aid office.",
+          "why": "Both are free to use.",
+          "sources": [
+            {
+              "title": "CareerOneStop Scholarship Finder",
+              "url": "https://www.careeronestop.org/Toolkit/Training/find-scholarships.aspx"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "StudentAid.gov: FAFSA Application Deadlines",
+          "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+        },
+        {
+          "title": "FTC: How To Avoid Scholarship and Financial Aid Scams",
+          "url": "https://consumer.ftc.gov/articles/how-avoid-scholarship-and-financial-aid-scams"
+        },
+        {
+          "title": "CareerOneStop Scholarship Finder",
+          "url": "https://www.careeronestop.org/Toolkit/Training/find-scholarships.aspx"
+        }
+      ]
+    },
+    {
+      "key": "training-or-apprenticeship",
+      "revision": 1,
+      "title": "Starting a training program or apprenticeship",
+      "summary": "Finding a program and checking you can start.",
+      "suggested_for": [
+        "career",
+        "certification",
+        "professional_license"
+      ],
+      "volatility_class": "V3",
+      "check_by": "2027-06-08",
+      "items": [
+        {
+          "id": "find-programs",
+          "text": "Find registered apprenticeships near you on the Apprenticeship Finder.",
+          "why": "It lists programs by job and place.",
+          "sources": [
+            {
+              "title": "Apprenticeship.gov: Apprenticeship Finder",
+              "url": "https://www.apprenticeship.gov/apprenticeship-job-finder"
+            }
+          ]
+        },
+        {
+          "id": "minimum-age",
+          "text": "Check the age limit. Registered apprenticeships can start at 16, and a sponsor can set a higher minimum.",
+          "why": "Federal rules set 16 as the lowest starting age.",
+          "sources": [
+            {
+              "title": "29 CFR 29.5: Standards of apprenticeship",
+              "url": "https://www.ecfr.gov/current/title-29/subtitle-A/part-29/section-29.5"
+            }
+          ]
+        },
+        {
+          "id": "entry-requirements",
+          "text": "Read the program's entry requirements.",
+          "why": "Each sponsor sets its own minimum qualifications.",
+          "sources": [
+            {
+              "title": "29 CFR 29.5: Standards of apprenticeship",
+              "url": "https://www.ecfr.gov/current/title-29/subtitle-A/part-29/section-29.5"
+            }
+          ]
+        },
+        {
+          "id": "help-paying",
+          "text": "Ask your nearest American Job Center about training and help paying for it.",
+          "why": "They help people find training and answer employment questions.",
+          "sources": [
+            {
+              "title": "CareerOneStop American Job Center Finder",
+              "url": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx"
+            }
+          ]
+        },
+        {
+          "id": "keep-agreement",
+          "text": "If you are accepted, keep a copy of the written apprenticeship agreement you sign.",
+          "why": "Every registered apprentice works under a written agreement.",
+          "sources": [
+            {
+              "title": "29 CFR 29.5: Standards of apprenticeship",
+              "url": "https://www.ecfr.gov/current/title-29/subtitle-A/part-29/section-29.5"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Apprenticeship.gov: Apprenticeship Finder",
+          "url": "https://www.apprenticeship.gov/apprenticeship-job-finder"
+        },
+        {
+          "title": "29 CFR 29.5: Standards of apprenticeship",
+          "url": "https://www.ecfr.gov/current/title-29/subtitle-A/part-29/section-29.5"
+        },
+        {
+          "title": "CareerOneStop American Job Center Finder",
+          "url": "https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx"
+        }
+      ]
+    }
+  ]
+}

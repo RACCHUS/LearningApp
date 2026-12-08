@@ -76,6 +76,8 @@ abstract final class SiteFeatureKeys {
   static const String peopleSchools = 'people.schools';
   static const String learningHints = 'learning.hints';
   static const String learningReturnCatchUp = 'learning.return_catch_up';
+  static const String learningReadinessChecklists =
+      'learning.readiness_checklists';
 
   static const Set<String> all = {
     telFast,
@@ -139,5 +141,6 @@ abstract final class SiteFeatureKeys {
     peopleSchools,
     learningHints,
     learningReturnCatchUp,
+    learningReadinessChecklists,
   };
 }
