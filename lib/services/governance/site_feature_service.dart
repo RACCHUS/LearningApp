@@ -155,8 +155,10 @@ class SiteFeatureService {
     if (raw is! List) throw StateError('Feature registry is unavailable.');
     return raw
         .whereType<Map>()
-        .map((entry) =>
-            AdminSiteFeature.fromJson(Map<String, dynamic>.from(entry)))
+        .map(
+          (entry) =>
+              AdminSiteFeature.fromJson(Map<String, dynamic>.from(entry)),
+        )
         .toList();
   }
 
@@ -164,13 +166,17 @@ class SiteFeatureService {
   /// This call is never used by learner-facing code.
   Future<List<AdminFeatureChange>> listRecentChanges({int limit = 20}) async {
     if (!await isAdmin()) throw StateError('Administrator access required.');
-    final raw = await _client.rpc('admin_recent_site_feature_changes',
-        params: {'p_limit': limit.clamp(1, 100)});
+    final raw = await _client.rpc(
+      'admin_recent_site_feature_changes',
+      params: {'p_limit': limit.clamp(1, 100)},
+    );
     if (raw is! List) throw StateError('Feature audit is unavailable.');
     return raw
         .whereType<Map>()
-        .map((entry) =>
-            AdminFeatureChange.fromJson(Map<String, dynamic>.from(entry)))
+        .map(
+          (entry) =>
+              AdminFeatureChange.fromJson(Map<String, dynamic>.from(entry)),
+        )
         .toList();
   }
 
@@ -184,12 +190,35 @@ class SiteFeatureService {
     if (reason.trim().length < 8) {
       throw ArgumentError('Audit reason must have at least eight characters.');
     }
-    await _client.rpc('admin_set_site_feature', params: {
-      'p_feature_key': current.key,
-      'p_enabled': enabled,
-      'p_maturity': maturity,
-      'p_expected_revision': current.revision,
-      'p_reason': reason.trim(),
-    });
+    await _client.rpc(
+      'admin_set_site_feature',
+      params: {
+        'p_feature_key': current.key,
+        'p_enabled': enabled,
+        'p_maturity': maturity,
+        'p_expected_revision': current.revision,
+        'p_reason': reason.trim(),
+      },
+    );
+  }
+
+  /// Records the legal review that `people.child_profiles` needs before it can
+  /// be turned on (plan LEARNINGAPP_CHILD_PROFILES_IMPLEMENTATION_PLAN section
+  /// 2.4). The server checks the administrator and the lengths, marks the
+  /// switch release-ready and audits it; it never turns the switch on.
+  Future<void> recordChildProfilesLegalReview({
+    required String reviewer,
+    required String summary,
+    required String reference,
+  }) async {
+    if (!await isAdmin()) throw StateError('Administrator access required.');
+    await _client.rpc(
+      'record_child_profiles_legal_review',
+      params: {
+        'p_reviewer': reviewer.trim(),
+        'p_summary': summary.trim(),
+        'p_reference': reference.trim(),
+      },
+    );
   }
 }
