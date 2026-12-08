@@ -553,7 +553,7 @@ extension RecallQualityLabels on RecallQuality {
       case RecallQuality.blackout:
         return 'Forgot';
       case RecallQuality.incorrect:
-        return 'Wrong';
+        return 'Mixed up';
       case RecallQuality.difficult:
         return 'Hard';
       case RecallQuality.hesitant:

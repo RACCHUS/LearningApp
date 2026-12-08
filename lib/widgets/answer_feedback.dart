@@ -29,7 +29,9 @@ class AnswerMarkIcon extends StatelessWidget {
   }
 }
 
-/// "Correct!" / "Incorrect" result line with an icon.
+/// "Correct" / "Not quite" result line with an icon. A miss is part of
+/// learning, so it is never shown in the danger colour or with "!" (Phase 0 of
+/// docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md, UI §9.2).
 class AnswerFeedbackText extends StatelessWidget {
   const AnswerFeedbackText({super.key, required this.correct});
 
@@ -43,9 +45,11 @@ class AnswerFeedbackText extends StatelessWidget {
         ExcludeSemantics(child: AnswerMarkIcon(correct: correct)),
         const SizedBox(width: 6),
         Text(
-          correct ? 'Correct!' : 'Incorrect',
+          correct ? 'Correct' : 'Not quite',
           style: TextStyle(
-            color: answerColor(context, correct: correct),
+            color: correct
+                ? answerColor(context, correct: true)
+                : Theme.of(context).colorScheme.onSurfaceVariant,
             fontWeight: FontWeight.bold,
           ),
         ),

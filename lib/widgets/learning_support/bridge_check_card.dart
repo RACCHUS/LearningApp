@@ -155,7 +155,7 @@ class _BridgeCheckCardState extends State<BridgeCheckCard> {
                 liveRegion: true,
                 child: Text(
                   switch (_result) {
-                    _Result.correct => 'Correct!',
+                    _Result.correct => 'Correct',
                     _Result.wrong =>
                       'Not quite. Try again, or see how it works.',
                     _Result.unreadable =>
