@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/assessment/diagnostic_assessment.dart';
 import 'package:learning_pwa/models/assessment_item.dart';
 import 'package:learning_pwa/models/user_concept_state.dart';
+import 'package:learning_pwa/services/assessment/assessment_grading_service.dart';
 import 'package:learning_pwa/services/assessment/diagnostic_assessment_service.dart';
 import 'package:learning_pwa/services/concept_evidence_service.dart';
 import 'package:learning_pwa/services/saved_study_set_service.dart';
@@ -176,6 +177,69 @@ void main() {
       expect(report.evidencePersisted, isTrue);
       expect(evidence.itemIds, ['item-a', 'item-b']);
       expect(evidence.values, [1.0, 0.0]);
+    });
+
+    test('"I do not know yet" scores zero and is never sent to the grader',
+        () async {
+      final evidence = _CapturingEvidenceService();
+      final graderCalls = <List<Map<String, dynamic>>>[];
+      final service = DiagnosticAssessmentService(
+        supabase: FakeSupabaseClient(),
+        evidenceService: evidence,
+        gradingService: AssessmentGradingService(
+          transport: (payload) async {
+            graderCalls.add(payload);
+            throw StateError('A not-known answer must not be graded.');
+          },
+        ),
+      );
+      final hiddenKey = _diagnosticItem(
+        id: 'item-hidden',
+        conceptId: 'concept-a',
+        conceptName: 'Concept A',
+        correctIndex: 0,
+      );
+      final items = [
+        DiagnosticAssessmentItem(
+          item: AssessmentItem(
+            id: hiddenKey.item.id,
+            interactionType: hiddenKey.item.interactionType,
+            prompt: hiddenKey.item.prompt,
+            responseSpec: hiddenKey.item.responseSpec,
+            scoringSpec: const {},
+            createdAt: DateTime(2026),
+            updatedAt: DateTime(2026),
+          ),
+          concepts: hiddenKey.concepts,
+        ),
+        _diagnosticItem(
+          id: 'item-b',
+          conceptId: 'concept-b',
+          conceptName: 'Concept B',
+          correctIndex: 1,
+        ),
+      ];
+
+      final report = await service.evaluateDiagnosticSession(
+        userId: 'user-1',
+        targetId: 'target-1',
+        targetTitle: 'Target',
+        targetVersionId: 'version-1',
+        items: items,
+        submissions: const [
+          DiagnosticAnswerSubmission(
+            itemId: 'item-hidden',
+            response: DiagnosticDontKnow.instance,
+          ),
+          DiagnosticAnswerSubmission(itemId: 'item-b', response: 1),
+        ],
+      );
+
+      expect(graderCalls, isEmpty);
+      expect(report.correctQuestions, 1);
+      expect(report.partialQuestions, 0);
+      expect(evidence.itemIds, ['item-hidden', 'item-b']);
+      expect(evidence.values, [0.0, 1.0]);
     });
 
     test('remedial creation propagates persistence failure instead of faking success',

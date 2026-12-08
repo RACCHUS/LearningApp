@@ -164,7 +164,9 @@ color. **Correct/incorrect must never rely on color alone.** Spot checks of
 primary study flows:
 
 - `MCQQuestionWidget`, `TrueFalseQuestionWidget`, and `ShortAnswerField` print
-  "Correct!" or "Incorrect", so they don't rely on color alone. They still use
+  "Correct" or "Not quite", so they don't rely on color alone. (Changed from
+  "Correct!" / "Incorrect" in Phase 0 of the learning-together document; a
+  miss now prints in the muted text colour rather than the danger colour.) They still use
   `Colors.green` and `Colors.red` text, which is 2.64:1 and 3.50:1 in light mode.
 - `AudioMCQWidget` marks the selected and correct options **only** with a
   green or red background tint. This needs an icon or text label.

@@ -55,7 +55,7 @@ void main() {
       );
       await _answerTrueFalse(tester, 'True');
       expect(find.textContaining('Correct'), findsWidgets);
-      expect(find.textContaining('Incorrect'), findsNothing);
+      expect(find.textContaining('Not quite'), findsNothing);
     });
 
     testWidgets('[False, True] key 0: "False" is correct', (tester) async {
@@ -68,7 +68,7 @@ void main() {
         ),
       );
       await _answerTrueFalse(tester, 'False');
-      expect(find.textContaining('Incorrect'), findsNothing);
+      expect(find.textContaining('Not quite'), findsNothing);
     });
 
     testWidgets('[True, False] key 0: "False" is incorrect', (tester) async {
@@ -81,7 +81,7 @@ void main() {
         ),
       );
       await _answerTrueFalse(tester, 'False');
-      expect(find.textContaining('Incorrect'), findsOneWidget);
+      expect(find.textContaining('Not quite'), findsOneWidget);
     });
 
     testWidgets('unknown labels are not scored', (tester) async {
@@ -116,7 +116,7 @@ void main() {
     await tester.tap(find.text('Submit'));
     await tester.pump();
     expect(find.byType(UnscorableAnswerNotice), findsOneWidget);
-    expect(find.textContaining('Incorrect'), findsNothing);
+    expect(find.textContaining('Not quite'), findsNothing);
   });
 
   testWidgets('results screen survives invalid selected and correct indices', (
