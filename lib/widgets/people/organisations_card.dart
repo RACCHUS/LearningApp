@@ -61,7 +61,8 @@ class OrganisationsCard extends ConsumerWidget {
             data: (list) => Card(
               child: Column(
                 children: [
-                  for (final o in list)
+                  // A school has its own card (people.schools).
+                  for (final o in list.where((o) => o.kind != 'school'))
                     ListTile(
                       key: ValueKey('people-org-${o.id}'),
                       leading: const Icon(Icons.domain_outlined),
