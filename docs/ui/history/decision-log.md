@@ -265,7 +265,7 @@ Schools, Manager mode Phase 7 ([`LEARNINGAPP_MANAGER_MODE_SCHOOLS_PLAN_V1_0_2026
 
 ### 1.21 Changes in v1.18 (2026-12-08)
 
-Readiness checklists, step NS-1 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §7, built behind `learning.readiness_checklists` (off).
+Readiness checklists, step NS-1 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §7, behind `learning.readiness_checklists`. The owner approved the texts and turned it on on 2026-12-08 ("Texts approved", "Turn them on"; migration `20261213280000`), still labelled Experimental.
 
 | # | Finding | Resolution |
 |---|---|---|
