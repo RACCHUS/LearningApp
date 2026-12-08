@@ -32,6 +32,10 @@ LATCHED = {
         "evidence_table": "child_profile_legal_reviews",
         "created_in": "20261213150000_child_profiles.sql",
     },
+    "people.schools": {
+        "evidence_table": "school_legal_reviews",
+        "created_in": "20261213230000_manager_mode_schools.sql",
+    },
 }
 # Tolerates `dart format` wrapping a long declaration after `=`.
 KEY_RE = re.compile(r"static const String [A-Za-z0-9_]+\s*=\s*'([^']+)';")

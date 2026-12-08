@@ -22,6 +22,8 @@ import 'package:learning_pwa/screens/governance/companion_outcome_screen.dart'
     deferred as companion_outcome;
 import 'package:learning_pwa/screens/governance/support_summary_screen.dart'
     deferred as support_summary;
+import 'package:learning_pwa/screens/governance/school_agreements_screen.dart'
+    deferred as school_agreements;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,6 +51,8 @@ import 'package:learning_pwa/screens/people/join_group_screen.dart';
 import 'package:learning_pwa/screens/people/organisation_screen.dart';
 import 'package:learning_pwa/screens/people/people_screen.dart';
 import 'package:learning_pwa/screens/people/person_summary_screen.dart';
+import 'package:learning_pwa/screens/people/school_class_screen.dart';
+import 'package:learning_pwa/screens/people/school_join_screen.dart';
 import 'package:learning_pwa/screens/progress/progress_screen.dart';
 import 'package:learning_pwa/screens/skills/skills_profile_screen.dart';
 import 'package:learning_pwa/screens/skills/skill_detail_screen.dart';
@@ -229,6 +233,28 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'people-org',
         builder: (context, state) => OrganisationScreen(
           organisationId: state.pathParameters['organisationId']!,
+        ),
+      ),
+      // Schools (people.schools, Phase 7): the join link, a teacher's class
+      // and one student. Before the person route, which would match them.
+      GoRoute(
+        path: '/progress/people/school-join',
+        name: 'people-school-join',
+        builder: (context, state) =>
+            SchoolJoinScreen(code: state.uri.queryParameters['code']),
+      ),
+      GoRoute(
+        path: '/progress/people/class/:classId',
+        name: 'people-school-class',
+        builder: (context, state) =>
+            SchoolClassScreen(classId: state.pathParameters['classId']!),
+      ),
+      GoRoute(
+        path: '/progress/people/class/:classId/:studentId',
+        name: 'people-school-student',
+        builder: (context, state) => SchoolStudentScreen(
+          classId: state.pathParameters['classId']!,
+          studentId: state.pathParameters['studentId']!,
         ),
       ),
       GoRoute(
@@ -798,6 +824,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => DeferredLoaderWidget(
           loader: support_summary.loadLibrary,
           builder: () => support_summary.SupportSummaryScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/admin/schools',
+        name: 'school-agreements',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: school_agreements.loadLibrary,
+          builder: () => school_agreements.SchoolAgreementsScreen(),
         ),
       ),
       GoRoute(

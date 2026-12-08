@@ -73,6 +73,7 @@ abstract final class SiteFeatureKeys {
   static const String peopleChildProfiles = 'people.child_profiles';
   static const String peopleGroupTools = 'people.group_tools';
   static const String peopleOrganisations = 'people.organisations';
+  static const String peopleSchools = 'people.schools';
   static const String learningHints = 'learning.hints';
   static const String learningReturnCatchUp = 'learning.return_catch_up';
 
@@ -135,6 +136,7 @@ abstract final class SiteFeatureKeys {
     peopleChildProfiles,
     peopleGroupTools,
     peopleOrganisations,
+    peopleSchools,
     learningHints,
     learningReturnCatchUp,
   };
