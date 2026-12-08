@@ -1,0 +1,24 @@
+# Source candidate (next-steps plan NS-0, LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md §3).
+# Not a reuse approval: the runtime policy is data/content_sources.json. Validate: python tool/verify_research.py
+id: onet-database
+publisher: National Center for O*NET Development for USDOL/ETA
+resource: O*NET Database (release 31.0)
+canonical_url: https://www.onetcenter.org/database.html
+locale: en-US
+subjects:
+- occupations
+- skills
+- tasks
+metadata_checked_at: '2026-12-08'
+license_claim: CC BY 4.0 with a fixed credit line; mark changes; O*NET is a trademark
+  used only as an adjective
+license_evidence_locator: https://www.onetcenter.org/license_db.html
+rights_review_state: verified
+permitted_actions:
+- discover
+- link
+- reference
+format: bulk text/Excel files (already imported for taxonomy)
+recommendation: discover
+decision_reason: Already imported for the taxonomy. Tasks and skills feed NS-4 with
+  the credit line; adapting needs a registry entry first

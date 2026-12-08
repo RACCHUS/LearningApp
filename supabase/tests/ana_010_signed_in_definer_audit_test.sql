@@ -97,6 +97,7 @@ GRANT SELECT ON staff_only TO authenticated;
 --   get_assessment_questions_for_taking  questions without the answer column
 --   get_content_freshness                dates and checker of published items; feature-gated
 --   get_learner_summary                  wrapper; the api function checks the caller
+--   get_readiness_checklists             published checklist content; feature-gated
 --   get_site_feature_snapshot            feature switches, needed before sign-in
 --   get_support_link                     the payment page address, only while support.donations is on
 --   lesson_replacement                   id of a public lesson
@@ -117,7 +118,8 @@ SELECT is(
         || '|private\.manager_require_caller\(\)|private\.child_profiles_require_parent\(\)'
         || '|private\.school_caller\(\)')),
   ARRAY['exm03_has_protected_binding', 'get_assessment_questions_for_taking',
-        'get_content_freshness', 'get_learner_summary', 'get_site_feature_snapshot', 'get_support_link',
+        'get_content_freshness', 'get_learner_summary', 'get_readiness_checklists',
+        'get_site_feature_snapshot', 'get_support_link',
         'lesson_replacement', 'list_published_contributions', 'quarantined_check_items',
         'record_learner_progress', 'resolve_taxonomy_lineage']::text[],
   'every definer function signed-in users can call looks at the caller, except the reviewed list');
