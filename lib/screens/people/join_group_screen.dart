@@ -5,6 +5,7 @@ import 'package:learning_pwa/models/people/people_group_models.dart';
 import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/providers/display_name_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
+import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/screens/people/people_screen.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -50,7 +51,9 @@ class JoinGroupScreen extends ConsumerWidget {
     final hasAccount = ref.watch(peopleAccountReadyProvider);
     final c = code?.trim() ?? '';
     Widget body;
-    if (!enabled) {
+    if (!enabled && ref.watch(siteFeatureSnapshotPendingProvider)) {
+      body = const Center(child: CircularProgressIndicator());
+    } else if (!enabled) {
       body = const Text("People isn't available right now.",
           key: ValueKey('people-off'));
     } else if (!hasAccount) {

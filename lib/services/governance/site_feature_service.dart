@@ -117,7 +117,14 @@ class SiteFeatureService {
 
   SupabaseClient get _client => _providedClient ?? Supabase.instance.client;
 
+  /// Whether the last [loadPublicSnapshot] could not reach the server, so its
+  /// empty answer means "unknown", not "every switch off". The snapshot
+  /// provider reads it to try again.
+  bool get lastPublicSnapshotFailed => _lastPublicSnapshotFailed;
+  bool _lastPublicSnapshotFailed = false;
+
   Future<Map<String, SiteFeatureSetting>> loadPublicSnapshot() async {
+    _lastPublicSnapshotFailed = false;
     if (!SiteFeatureRuntime.snapshotEnabled) {
       return const <String, SiteFeatureSetting>{};
     }
@@ -136,6 +143,7 @@ class SiteFeatureService {
     } catch (_) {
       // Existing TEL Fast/Overview remain available if the registry is offline.
       // All new sensitive or cost-bearing features remain default OFF.
+      _lastPublicSnapshotFailed = true;
       return const <String, SiteFeatureSetting>{};
     }
   }
