@@ -84,7 +84,8 @@ CREATE TEMP TABLE staff_only AS SELECT ARRAY[
   'record_prompt_golden_run', 'resolve_curriculum_refresh_item', 'review_community_answer',
   'review_community_question', 'review_lesson_contribution', 'review_resource_nomination',
   'review_wanted_need', 'seed_pilot_community_faqs', 'set_wanted_need_status',
-  'start_lesson_comparison', 'stop_lesson_comparison', 'takedown_lesson_contribution', 'verify_educator_credential', 'wanted_priority_list'
+  'start_lesson_comparison', 'stop_lesson_comparison', 'takedown_lesson_contribution', 'verify_educator_credential', 'wanted_priority_list',
+  'get_school_requests', 'record_school_agreement', 'record_schools_legal_review'
 ] AS names;
 GRANT SELECT ON staff_only TO authenticated;
 
@@ -113,7 +114,8 @@ SELECT is(
         || '|can_read_item_statistics\(\)|learner_resources_writer\(\)|exm03_portability_owner\(\)'
         || '|target_version_content_readable\(|\mis_target_visible\(|\mis_target_version_visible\('
         || '|\mis_lesson_visible\(|private\.require_administrator\(\)'
-        || '|private\.manager_require_caller\(\)|private\.child_profiles_require_parent\(\)')),
+        || '|private\.manager_require_caller\(\)|private\.child_profiles_require_parent\(\)'
+        || '|private\.school_caller\(\)')),
   ARRAY['exm03_has_protected_binding', 'get_assessment_questions_for_taking',
         'get_content_freshness', 'get_learner_summary', 'get_site_feature_snapshot', 'get_support_link',
         'lesson_replacement', 'list_published_contributions', 'quarantined_check_items',

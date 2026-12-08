@@ -254,3 +254,11 @@ Groups and organisations, Manager mode Phase 3 ([`LEARNINGAPP_MANAGER_MODE_PHASE
 | # | Finding | Resolution |
 |---|---|---|
 | **J4** | **Families, friends and small workplaces asked to help a whole group at once and to run more than one group (product doc Part 3 row 3, §2.6, §2.7).** A workplace must never use what people share for grading, hiring or discipline, and joining must stay each adult's own choice. | §5.5 People gains group tools (suggest to everyone, the group view in name order, co-owners and helpers, a parent's one-step approval for the people there now, delete group) and organisations (staff, teams with a course list, workplace limits shown at joining and to helpers). Limits are enforced on the server whatever the switches say. |
+
+### 1.20 Changes in v1.17 (2026-12-07)
+
+Schools, Manager mode Phase 7 ([`LEARNINGAPP_MANAGER_MODE_SCHOOLS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_MANAGER_MODE_SCHOOLS_PLAN_V1_0_2026-12-07.md)), built behind `people.schools` (off, latched until a lawyer's review is recorded).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J5** | **Teachers asked to help a class (product doc Part 3 row 7).** School records fall under FERPA and COPPA and a school contract; what teachers see must never become a grade book or a discipline tool, and students must not see each other. | §5.5 People gains **Schools** (owners and teachers) and **Your classes** (students), a join screen that lists what teachers see, a class screen in name order without scores and a student screen for the class's courses only, both carrying the purpose line; Admin gains **Schools** for the legal review and each school's signed agreement. Leaving a class, leaving a school's staff and ending a school always work. |
