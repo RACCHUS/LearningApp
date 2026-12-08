@@ -123,6 +123,8 @@ Extend the existing validators so that a fact-bearing item can't merge without i
 
 **Verification:** walk each label as a guest and signed in, in the real build, including an item pushed past its check-by date on a local stack. Confirm an overdue item is still readable with its note. Confirm a guest report lands on the review list.
 
+**Fixed 2026-12-08:** a read rule from 2026-10 hid a licence pathway once its source check was more than 180 days old, and a later recorded check never reset that date. Migration `20261213240000` removes that rule, so an overdue pathway stays visible with its note. Nothing had been hidden yet: the first would have gone on 2027-04-10. Publishing a new revision still needs a source check from the last 180 days.
+
 ## Part 8. Risks
 
 | Risk | Answer |
