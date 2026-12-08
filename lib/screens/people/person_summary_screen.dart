@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
+import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/screens/people/people_screen.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -36,6 +37,7 @@ class PersonSummaryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final enabled = ref.watch(peopleFeatureEnabledProvider);
     final hasAccount = ref.watch(peopleAccountReadyProvider);
+    final switchesPending = ref.watch(siteFeatureSnapshotPendingProvider);
     final summary =
         enabled && hasAccount ? ref.watch(learnerSummaryProvider(_key)) : null;
     final name = summary?.valueOrNull?.displayName;
@@ -62,7 +64,9 @@ class PersonSummaryScreen extends ConsumerWidget {
               child: summary == null
                   ? (enabled
                       ? const PeopleSignInNote()
-                      : const Text("People isn't available right now."))
+                      : switchesPending
+                          ? const Center(child: CircularProgressIndicator())
+                          : const Text("People isn't available right now."))
                   : summary.when(
                       loading: () =>
                           const Center(child: CircularProgressIndicator()),

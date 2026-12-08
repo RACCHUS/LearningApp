@@ -5,6 +5,7 @@ import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/models/people/school_models.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
 import 'package:learning_pwa/providers/school_provider.dart';
+import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/screens/people/people_screen.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -48,6 +49,7 @@ class _SchoolFrame extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final enabled = ref.watch(peopleFeatureEnabledProvider);
+    final switchesPending = ref.watch(siteFeatureSnapshotPendingProvider);
     final hasAccount = ref.watch(peopleAccountReadyProvider);
     return Scaffold(
       appBar: AppBar(
@@ -70,8 +72,10 @@ class _SchoolFrame extends ConsumerWidget {
               constraints:
                   const BoxConstraints(maxWidth: DesignTokens.maxCardWidth),
               child: !enabled
-                  ? const Text("People isn't available right now.",
-                      key: ValueKey('people-off'))
+                  ? (switchesPending
+                      ? const Center(child: CircularProgressIndicator())
+                      : const Text("People isn't available right now.",
+                          key: ValueKey('people-off')))
                   : !hasAccount
                       ? const PeopleSignInNote()
                       : child,

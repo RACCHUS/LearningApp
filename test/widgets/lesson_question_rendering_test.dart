@@ -52,6 +52,6 @@ void main() {
     await tester.tap(find.text('Submit'));
     await tester.pump();
 
-    expect(find.textContaining('Correct! Accepted as "Paris"'), findsOneWidget);
+    expect(find.textContaining('Correct. Accepted as "Paris"'), findsOneWidget);
   });
 }

@@ -98,7 +98,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('parametric-check-pc')));
     await tester.pumpAndSettle();
-    expect(find.text('Correct!'), findsOneWidget);
+    expect(find.text('Correct'), findsOneWidget);
     expect(s.submitted, ['i1=abc', 'i1=-20', 'i2=-25%']);
   });
 

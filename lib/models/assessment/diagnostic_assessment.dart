@@ -70,6 +70,15 @@ class DiagnosticAvailability {
       representedConceptCount >= minimumConceptCount;
 }
 
+/// The learner chose "I don't know yet" on a diagnostic question. It scores
+/// zero for that question without being sent to the grader, so a beginner can
+/// move on instead of guessing (Phase 0, item 4).
+class DiagnosticDontKnow {
+  const DiagnosticDontKnow._();
+
+  static const DiagnosticDontKnow instance = DiagnosticDontKnow._();
+}
+
 class DiagnosticAnswerSubmission {
   final String itemId;
   final dynamic response;

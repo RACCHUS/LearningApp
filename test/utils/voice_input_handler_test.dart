@@ -270,7 +270,7 @@ void main() {
 
         await tester.tap(find.text('Submit'));
         await tester.pumpAndSettle();
-        expect(find.text('Correct!'), findsOneWidget);
+        expect(find.text('Correct'), findsOneWidget);
 
         // Tap 'Try Again' to retry the same item and verify a fresh permutation + updated voice mapping
         await tester.tap(find.text('Try Again'));

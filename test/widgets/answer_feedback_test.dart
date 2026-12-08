@@ -110,7 +110,7 @@ void main() {
   testWidgets('AnswerFeedbackText pairs an icon with the result text',
       (tester) async {
     await tester.pumpWidget(host(const AnswerFeedbackText(correct: false)));
-    expect(find.text('Incorrect'), findsOneWidget);
+    expect(find.text('Not quite'), findsOneWidget);
     expect(incorrect, findsOneWidget);
   });
 }

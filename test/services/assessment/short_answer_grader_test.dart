@@ -52,13 +52,13 @@ void main() {
     test(
       'feedback explains a normalized match and shows the answer on a miss',
       () {
-        expect(ShortAnswerGrader.grade(legacy, 'Paris').feedback, 'Correct!');
+        expect(ShortAnswerGrader.grade(legacy, 'Paris').feedback, 'Correct');
         expect(
           ShortAnswerGrader.grade(legacy, 'paris.').feedback,
           contains('Accepted as "Paris"'),
         );
         final miss = ShortAnswerGrader.grade(legacy, 'Rome').feedback;
-        expect(miss, startsWith('Incorrect. Answer: Paris.'));
+        expect(miss, startsWith('Not quite. Answer: Paris.'));
         expect(miss, contains('spelling and accents count'));
       },
     );
