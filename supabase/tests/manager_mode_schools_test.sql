@@ -1,4 +1,4 @@
--- Schools, Manager mode Phase 7 (20261213220000): every way round the server
+-- Schools, Manager mode Phase 7 (20261213230000): every way round the server
 -- checks. The legal-review latch and the switch, each school's agreement, who
 -- may join as a teacher or a student, Phase 2/3/4 paths that must not reach a
 -- school, students never seeing each other, what a teacher sees, suggestions

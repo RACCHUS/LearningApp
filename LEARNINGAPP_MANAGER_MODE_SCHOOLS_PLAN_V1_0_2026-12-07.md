@@ -268,7 +268,7 @@ Then the report to the owner: the questions in §2 and the words in §13. The sw
 
 ## 15. As built (SC-1, 2026-12-07)
 
-Migration `20261213220000_manager_mode_schools.sql`, tests `supabase/tests/manager_mode_schools_test.sql` (146 checks) and `test/screens/people/schools_test.dart`. Where the build differs from §4, §8 and §13, the build is current:
+Migration `20261213230000_manager_mode_schools.sql`, tests `supabase/tests/manager_mode_schools_test.sql` (146 checks) and `test/screens/people/schools_test.dart`. Where the build differs from §4, §8 and §13, the build is current:
 
 - **Function names.** One `join_school(code, display_name)` and one `preview_school_code(code)` serve both teacher and class codes. `remove_school_staff(org, member)` replaces `remove_school_teacher` and also lets a teacher leave; the last staff member leaving ends the school. Added: `hand_over_school(org, member)`, `add_school_class_teacher(class, member)`, `delete_school_class(class)`, `private.run_school_retention()`.
 - **No `get_school_student_record`.** The school's owner can open every class (`get_school_class`) and every student's screen (`get_school_student_summary`), which is the same view across the school, so a parent's request (§2 q12) is answered from there. An export stays in "Later".

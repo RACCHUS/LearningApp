@@ -34,7 +34,7 @@ LATCHED = {
     },
     "people.schools": {
         "evidence_table": "school_legal_reviews",
-        "created_in": "20261213220000_manager_mode_schools.sql",
+        "created_in": "20261213230000_manager_mode_schools.sql",
     },
 }
 # Tolerates `dart format` wrapping a long declaration after `=`.

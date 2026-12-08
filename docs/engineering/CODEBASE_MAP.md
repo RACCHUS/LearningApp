@@ -204,7 +204,7 @@ Gates `people.manager_mode` (RPCs), `.assignments_in_learn` (Learn), `.note_repl
 <!-- map-ref path="supabase/migrations/20261213150000_child_profiles.sql" role="owner" -->
 <!-- map-ref path="supabase/migrations/20261213210000_manager_groups_and_organisations.sql" role="owner" -->
 - Groups and orgs (Phase 3): `people.group_tools`, `people.organisations`; workplace limits are row triggers. App: `group_tools.dart`, `organisations_card.dart`, `organisation_screen.dart`. Tests: `manager_mode_groups_orgs_test.sql`, `people_groups_orgs_test.dart`.
-<!-- map-ref path="supabase/migrations/20261213220000_manager_mode_schools.sql" role="owner" -->
+<!-- map-ref path="supabase/migrations/20261213230000_manager_mode_schools.sql" role="owner" -->
 - Latched OFF until a lawyer's review: `people.child_profiles` (`private.is_child_profile()`, `family_device.dart`; tests `child_profiles_test.sql`, `child_profiles_card_test.dart`) and `people.schools` (plus each school's agreement; classes are Phase 3 groups written only by `school_*` RPCs; app `schools_card.dart`, `school_*_screen.dart`; tests `manager_mode_schools_test.sql`, `schools_test.dart`).
 
 ## Auth {#auth}

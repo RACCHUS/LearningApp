@@ -744,7 +744,6 @@ DECLARE
   v_user uuid := private.school_caller();
   v_band text;
   v_org uuid;
-  v_agreement uuid;
 BEGIN
   PERFORM private.schools_require_on();
   v_band := private.manager_age_band(v_user);
@@ -776,7 +775,7 @@ BEGIN
   INSERT INTO private.manager_organisation_events (organisation_id, actor_id, subject_id, event)
   VALUES (v_org, v_user, v_user, 'created');
   INSERT INTO private.school_agreements (organisation_id, school_name, school_legal_name, requested_by)
-  VALUES (v_org, btrim(p_name), btrim(p_legal_name), v_user) RETURNING id INTO v_agreement;
+  VALUES (v_org, btrim(p_name), btrim(p_legal_name), v_user);
   PERFORM private.school_mark(false);
   RETURN pg_catalog.jsonb_build_object('organisation_id', v_org, 'status', 'waiting');
 END;
