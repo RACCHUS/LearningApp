@@ -44,9 +44,12 @@ class _StubContexts extends LearningContextsNotifier {
 }
 
 /// Overrides for the People screens: switch, account, server, studied items.
+/// [enabledOverride] replaces the fixed Manager mode switch, for tests that
+/// drive it from the site switch snapshot.
 List<Override> peopleOverrides(
   FakePeopleServer server, {
   bool enabled = true,
+  Override? enabledOverride,
   bool hasAccount = true,
   bool replies = false,
   bool groupTools = false,
@@ -56,7 +59,7 @@ List<Override> peopleOverrides(
   String displayName = 'Sam',
 }) =>
     [
-      peopleFeatureEnabledProvider.overrideWithValue(enabled),
+      enabledOverride ?? peopleFeatureEnabledProvider.overrideWithValue(enabled),
       peopleAccountReadyProvider.overrideWithValue(hasAccount),
       peopleRepliesEnabledProvider.overrideWithValue(enabled && replies),
       peopleGroupToolsEnabledProvider.overrideWithValue(enabled && groupTools),

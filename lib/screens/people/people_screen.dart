@@ -7,6 +7,7 @@ import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/providers/display_name_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
 import 'package:learning_pwa/providers/school_provider.dart';
+import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/providers/study_partners_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -49,6 +50,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
   @override
   Widget build(BuildContext context) {
     final enabled = ref.watch(peopleFeatureEnabledProvider);
+    final switchesPending = ref.watch(siteFeatureSnapshotPendingProvider);
     final isChild = ref.watch(isChildProfileProvider);
     final hasAccount = ref.watch(peopleAccountReadyProvider);
     final overview = ref.watch(peopleOverviewProvider);
@@ -80,8 +82,12 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
               constraints:
                   const BoxConstraints(maxWidth: DesignTokens.maxCardWidth),
               child: !enabled
-                  ? const Text("People isn't available right now.",
-                      key: ValueKey('people-off'))
+                  ? (switchesPending
+                      ? const Center(
+                          key: ValueKey('people-switches-loading'),
+                          child: CircularProgressIndicator())
+                      : const Text("People isn't available right now.",
+                          key: ValueKey('people-off')))
                   : isChild
                       ? const Text(
                           "People isn't available on a child's profile.",
