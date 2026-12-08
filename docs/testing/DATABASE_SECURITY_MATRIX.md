@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 159 test files, 4264 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 160 test files, 4302 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -28,7 +28,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 4 | 465 | 4 | 0 | 223 | 19 | 3 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 71 | 1799 | 23 | 38 | 488 | 136 | 8 |
+| Other | 72 | 1837 | 24 | 39 | 500 | 143 | 8 |
 
 ## Files with no security signal
 
@@ -203,6 +203,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `prompt_pack_signals_test.sql` | Other | 20 | authenticated | 6 | 8 | 1 | 0 |
 | `prompt_quality_telemetry_test.sql` | Other | 27 | authenticated | 7 | 11 | 2 | 0 |
 | `question_scratchpad_flag_test.sql` | Other | 3 | — | 0 | 0 | 0 | 0 |
+| `readiness_checklists_test.sql` | Other | 38 | anon, authenticated | 2 | 12 | 7 | 0 |
 | `readiness_coverage_gate_test.sql` | Other | 20 | anon, authenticated | 2 | 2 | 1 | 0 |
 | `readiness_projection_test.sql` | Other | 12 | anon | 2 | 1 | 0 | 0 |
 | `reinforcement_suggestions_flag_test.sql` | Other | 3 | — | 0 | 0 | 0 | 0 |
