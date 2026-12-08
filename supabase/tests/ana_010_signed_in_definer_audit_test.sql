@@ -99,6 +99,7 @@ GRANT SELECT ON staff_only TO authenticated;
 --   get_learner_summary                  wrapper; the api function checks the caller
 --   get_programs_for_occupation          published College Scorecard programs; feature-gated (pay
 --                                        hidden for a stated teen inside the private helper)
+--   get_pathway_directory                published directory sections; feature-gated
 --   get_readiness_checklists             published checklist content; feature-gated
 --   get_site_feature_snapshot            feature switches, needed before sign-in
 --   get_support_link                     the payment page address, only while support.donations is on
@@ -121,7 +122,7 @@ SELECT is(
         || '|private\.manager_require_caller\(\)|private\.child_profiles_require_parent\(\)'
         || '|private\.school_caller\(\)')),
   ARRAY['exm03_has_protected_binding', 'get_assessment_questions_for_taking',
-        'get_content_freshness', 'get_learner_summary', 'get_programs_for_occupation',
+        'get_content_freshness', 'get_learner_summary', 'get_pathway_directory', 'get_programs_for_occupation',
         'get_readiness_checklists',
         'get_site_feature_snapshot', 'get_support_link',
         'lesson_replacement', 'list_published_contributions', 'quarantined_check_items',

@@ -14,7 +14,8 @@ enum FreshnessItemKind {
   licensePathway('license_pathway'),
   examReferenceManifest('exam_reference_manifest'),
   readinessChecklist('readiness_checklist'),
-  scorecardRelease('scorecard_release');
+  scorecardRelease('scorecard_release'),
+  pathwaySection('pathway_section');
 
   const FreshnessItemKind(this.wireName);
   final String wireName;

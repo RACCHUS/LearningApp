@@ -65,6 +65,7 @@ abstract final class SiteFeatureKeys {
   static const String contentFreshnessLabels = 'content.freshness_labels';
   static const String contentFreshnessReports = 'content.freshness_reports';
   static const String contentSchoolsAndPrograms = 'content.schools_and_programs';
+  static const String contentPathwayDirectory = 'content.pathway_directory';
   static const String accountSelfServiceDeletion =
       'account.self_service_deletion';
   static const String peopleManagerMode = 'people.manager_mode';
@@ -150,5 +151,6 @@ abstract final class SiteFeatureKeys {
     learningResumeBuilder,
     learningResumeFromApp,
     contentSchoolsAndPrograms,
+    contentPathwayDirectory,
   };
 }

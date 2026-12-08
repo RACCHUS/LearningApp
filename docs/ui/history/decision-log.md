@@ -302,3 +302,11 @@ Schools & programs, step NS-5 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_202
 | # | Finding | Resolution |
 |---|---|---|
 | **J10** | **After a goal, learners don't know which schools teach the field, what they cost or how students do after** (plan §4.2). Ranking lists would claim more than the data shows, and pay figures are not for teenagers (plan §1 rule 9). | [`../library.md`](../library.md) §5.4: College Scorecard programs, imported nationally (about 17 MB of database, under the plan's 40 MB limit), searchable from Next steps and listed under **Programs that lead here** on an occupation page through the federal crosswalk, with its caveat. Sorted by name, never ranked; suppressed values say "not published"; the server leaves pay out for a stated age under 18; every card carries the release and the credit line. |
+
+### 1.26 Changes in v1.23 (2026-12-08)
+
+Paying for school, step NS-6 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §4.3, built behind `content.pathway_directory` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J11** | **Learners who find a program don't know how to pay for it, and aid scams target exactly them** (plan §4.3). Private scholarship lists are licensed third-party data and change without notice; "you qualify" would be a promise the app can't check. | [`../library.md`](../library.md) §5.4: a short directory of public aid (federal, then Florida first per plan decision 4) and free finders, each section a dated V3 fact set with official links, a freshness label and the report button; the FTC scam rules always shown, last and set apart. Published from `content/pathways/pathway_directory.json` by migration `20261213320000`; the same directory will hold NS-7's training sections. |

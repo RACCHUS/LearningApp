@@ -245,6 +245,7 @@ class _CurriculumFreshnessScreenState extends State<CurriculumFreshnessScreen> {
       'exam_reference_manifest' => 'Exam rules',
       'readiness_checklist' => 'Checklist',
       'scorecard_release' => 'College Scorecard',
+      'pathway_section' => 'Next steps',
       _ => '${c['item_kind']}',
     };
     return ListTile(
