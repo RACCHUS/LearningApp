@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path=public,extensions;
-select plan(23);
+select plan(24);
 
 select has_table('public','catalog_license_pathway_versions','Versioned state license pathway facts have a separate table');
 select has_function('public','catalog_license_tree_valid',array['jsonb','integer'],'Regulator pathways must pass nested expression validation');
@@ -55,6 +55,19 @@ select throws_ok(
 
 set local role anon;
 select is((select count(*)::integer from public.catalog_license_pathway_versions where source_namespace='p2e_fixture'),1,'Public can see only approved linked current pathway');
+reset role;
+
+-- An overdue check leaves the pathway visible (owner decision 2026-12-06:
+-- overdue facts stay visible with a note; migration 20261213240000). The
+-- guard triggers are bypassed only to age the fixture's dates.
+set local session_replication_role = replica;
+update public.catalog_license_pathway_versions
+   set source_checked_at = now() - interval '300 days',
+       source_retrieved_at = now() - interval '300 days'
+ where source_namespace='p2e_fixture' and source_key='rn-test';
+set local session_replication_role = origin;
+set local role anon;
+select is((select count(*)::integer from public.catalog_license_pathway_versions where source_namespace='p2e_fixture'),1,'A pathway whose check is overdue stays visible');
 reset role;
 
 update public.catalog_intake_candidates set review_status='rejected',publication_status='retired' where source_namespace='p2e_fixture' and source_key='rn-test';
