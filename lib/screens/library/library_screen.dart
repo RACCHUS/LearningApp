@@ -15,6 +15,8 @@ import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/product_telemetry_provider.dart';
+import 'package:learning_pwa/providers/resume_provider.dart';
+import 'package:learning_pwa/models/resume/resume_texts.dart';
 import 'package:learning_pwa/providers/scope_resolver_provider.dart';
 import 'package:learning_pwa/screens/community/community_lessons_screen.dart';
 import 'package:learning_pwa/screens/home/home_courses_list.dart';

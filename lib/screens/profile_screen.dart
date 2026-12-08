@@ -9,6 +9,7 @@ import 'package:learning_pwa/providers/display_name_provider.dart';
 import 'package:learning_pwa/providers/device_avatar_provider.dart';
 import 'package:learning_pwa/widgets/avatar/avatar_customizer_sheet.dart';
 import 'package:learning_pwa/widgets/avatar/device_local_avatar_widget.dart';
+import 'package:learning_pwa/widgets/resume/resume_device_actions.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -169,7 +170,12 @@ class ProfileScreen extends ConsumerWidget {
                 else
                 Center(
                   child: OutlinedButton.icon(
-                    onPressed: () {
+                    key: const Key('profile-sign-out'),
+                    onPressed: () async {
+                      // A résumé stays in this browser: say so first (NS-3).
+                      if (!await confirmSignOutKeepsResume(context, ref)) {
+                        return;
+                      }
                       ref.read(authProvider.notifier).signOut();
                     },
                     icon: const Icon(Icons.logout),

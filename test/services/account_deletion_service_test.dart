@@ -6,6 +6,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/models/lesson_progress.dart';
 import 'package:learning_pwa/models/local_lesson.dart';
+import 'package:learning_pwa/models/resume/resume.dart';
 import 'package:learning_pwa/services/account/account_deletion_service.dart';
 import 'package:learning_pwa/services/account/guest_progress_adoption.dart';
 import 'package:learning_pwa/services/account/local_account_data.dart';
@@ -16,6 +17,7 @@ import 'package:learning_pwa/services/hive_service.dart';
 import 'package:learning_pwa/services/learning_support/support_session_store.dart';
 import 'package:learning_pwa/services/offline/learning_event_outbox.dart';
 import 'package:learning_pwa/services/readiness_checklist_service.dart';
+import 'package:learning_pwa/services/resume/resume_store.dart';
 import 'package:learning_pwa/services/study_reminder_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -336,6 +338,31 @@ void main() {
       expect((await hive.getProgress()).map((p) => p.userId), [_other]);
       expect(hive.learningContextBox.keys, ['context-$_other']);
       expect(hive.resumePointerBox.keys, ['context-$_other']);
+    });
+
+    test("removes the résumé kept in this browser (NS-3), not another's",
+        () async {
+      const resumes = ResumeStore();
+      await resumes.save(_me, const Resume(name: 'Me'));
+      await resumes.save(ResumeStore.guestOwner, const Resume(name: 'Guest'));
+      await resumes.save(_other, const Resume(name: 'Other'));
+
+      await LocalAccountData(hive: hive).clear(_me);
+
+      expect(await resumes.has(_me), isFalse);
+      expect(await resumes.has(ResumeStore.guestOwner), isFalse);
+      expect(await resumes.has(_other), isTrue);
+    });
+
+    test("a deleted child's profile loses only its own résumé", () async {
+      const resumes = ResumeStore();
+      await resumes.save(_me, const Resume(name: 'Child'));
+      await resumes.save(_other, const Resume(name: 'Parent'));
+
+      await LocalAccountData(hive: hive).clearOnly(_me);
+
+      expect(await resumes.has(_me), isFalse);
+      expect(await resumes.has(_other), isTrue);
     });
   });
 }

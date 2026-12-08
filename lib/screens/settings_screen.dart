@@ -21,6 +21,8 @@ import 'package:learning_pwa/providers/scratchpad_provider.dart';
 import 'package:learning_pwa/providers/account_deletion_provider.dart';
 import 'package:learning_pwa/providers/outside_assistant_provider.dart';
 import 'package:learning_pwa/widgets/support/support_link_tile.dart';
+import 'package:learning_pwa/widgets/resume/resume_device_actions.dart';
+import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 
 const String _dailyGoalKey = 'dailyGoalMinutes';
@@ -551,9 +553,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
             ],
 
+            // A résumé saved in this browser can always be deleted here,
+            // even with learning.resume_builder off (NS-3).
+            const ResumeSettingsTile(),
+
             // Nothing unless support.donations is on and a payment page is
             // set (MKT-103).
             const SupportLinkTile(),
+
+            // The licences of the open-source code in the app, from the
+            // build's NOTICES (Flutter, the pdf package, fonts and others).
+            const Divider(height: 32),
+            ListTile(
+              key: const Key('settings-licences'),
+              leading: const Icon(Icons.gavel_outlined),
+              title: const Text('Open-source licences'),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: BrandConfig.appName,
+              ),
+            ),
           ],
         ),
       ),
