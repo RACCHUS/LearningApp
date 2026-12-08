@@ -262,3 +262,11 @@ Schools, Manager mode Phase 7 ([`LEARNINGAPP_MANAGER_MODE_SCHOOLS_PLAN_V1_0_2026
 | # | Finding | Resolution |
 |---|---|---|
 | **J5** | **Teachers asked to help a class (product doc Part 3 row 7).** School records fall under FERPA and COPPA and a school contract; what teachers see must never become a grade book or a discipline tool, and students must not see each other. | §5.5 People gains **Schools** (owners and teachers) and **Your classes** (students), a join screen that lists what teachers see, a class screen in name order without scores and a student screen for the class's courses only, both carrying the purpose line; Admin gains **Schools** for the legal review and each school's signed agreement. Leaving a class, leaving a school's staff and ending a school always work. |
+
+### 1.22 Changes in v1.19 (2026-12-08)
+
+The *Getting the job* lesson, step NS-2 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §6, built behind `learning.job_search_guide` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J7** | **Learners ready for work get no help getting through the door**, and most job-search advice online is unsourced or wrong (plan §6). | [`../library.md`](../library.md) §5.4 Discover gains **Next steps**, shown only while one of its entries' switches is on, with **Getting the job**: a lesson whose every tip carries an evidence label and its sources, read in full or from the publisher's abstract and checked by an independent AI review (D-16). Practice goes through normal spaced review. The lesson lives only in the database so the switch is enforced by the server. |

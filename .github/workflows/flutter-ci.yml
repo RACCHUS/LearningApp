@@ -377,6 +377,14 @@ jobs:
           "$CI_TEST_PYTHON" tool/verify_content_freshness.py --report
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_verify_content_freshness.py' -v
 
+      # Next steps NS-2: a lesson behind a switch lives only in the database.
+      # Every tip carries its evidence label and sources, and the newest seed
+      # migration must carry the file's current text.
+      - name: Check lessons behind a switch (content/gated_lessons)
+        run: |
+          "$CI_TEST_PYTHON" tool/gated_lessons.py
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_gated_lessons.py' -v
+
       - name: Check outside-source licenses and uses (data/content_sources.json)
         run: |
           "$CI_TEST_PYTHON" tool/ci/verify_content_sources.py

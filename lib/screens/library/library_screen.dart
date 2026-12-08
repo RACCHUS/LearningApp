@@ -26,6 +26,7 @@ import 'package:learning_pwa/widgets/literacy/life_milestones_banner_card.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_picture_grid_widget.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/widgets/library/create_chooser_sheet.dart';
+import 'package:learning_pwa/widgets/library/next_steps_section.dart';
 import 'package:learning_pwa/widgets/library/quick_overview_entry.dart';
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 

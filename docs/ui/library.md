@@ -23,6 +23,8 @@ Library                                    [?] [Account]
     [ Categories ]
     Source: Trusted catalog ▾   (Official · Reviewed community · My goals)
     ...results with source labels...
+    Next steps                 (only entries whose switch is on)
+      💼 Getting the job
 
   Empty search → "Nothing found for "query"."  [ + Create "query" ]
 
@@ -35,5 +37,6 @@ Library                                    [?] [Account]
 - Create lives here and **only** here (plus the Learn zero-state **Create your own** path into the same dialog). Library has **one** Create button, which opens a single chooser, plus a Create action in the empty-search state that carries the query into that chooser (v1.7, H1–H2). It is a normal-weight button, not the loudest element on the screen.
 - **Create Goal** fields: Goal type, Title, Organization, Description/purpose. All remain editable. Title, organization, and purpose suggest trusted catalog values for the selected type. Career and academic titles also suggest bounded SOC and CIP matches; selecting a classification still creates a private draft, never an official catalog row. Selecting an existing catalog target may open that target instead of duplicating it.
 - Owners of unreviewed or rejected personal goals may request community review from the target detail screen. Approval and public publication are service-role only.
+- **Next steps** (v1.19, J7). Discover ends with **Next steps**: what comes after studying. Each entry shows only while its own switch is on, and the heading is hidden when none is. First entry: **Getting the job** (behind `learning.job_search_guide`, off by default), a lesson of job-search tips in which every tip ends with its evidence label (**strong**, **moderate**, **common practice** or **official**) and its sources, with flashcards (including interview questions to rehearse aloud) and practice questions on scams, interview answers and showing a skill with an example, all in normal spaced review. It opens like any lesson and can be started as a learning context. The lesson is not bundled with the app: it lives only in the database, where the switch publishes or hides it, so while the switch is off nobody can open it, whatever the app shows.
 - Absorbs today's `Lessons | Courses | Study Sets` tabs plus `/careers`, `/my-careers`, `/course-management`, `/lesson-selection`, `/content-picker`.
 - Any **path, course, module, lesson or study set** can be turned into a Learning Context via a "Start learning this" action — matching `ContextRootType` exactly (B1). Concepts cannot; they are measurement atoms, not destinations.

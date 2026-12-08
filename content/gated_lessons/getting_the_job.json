@@ -1,0 +1,613 @@
+{
+  "lesson_id": "a5e00002-0000-4000-8000-000000000001",
+  "feature_key": "learning.job_search_guide",
+  "plan": "LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md section 6 (NS-2)",
+  "freshness": {
+    "volatility_class": "V3",
+    "added": "2026-12-08",
+    "last_changed": "2026-12-08",
+    "check_by": "2027-02-28",
+    "checks": [
+      {
+        "checked_at": "2026-12-08",
+        "checker_kind": "ai",
+        "checker_label": "Claude Opus 5.5 (author, NS-2)",
+        "method": "Read each source before writing its tip: full text for Van Hooft 2021, Kuhn & Mansour (IZA DP 5955), Burks et al. (IZA DP 7382), Card et al. (NBER w21431), Sterkens 2023, Hidden Workers 2021 and the OPM guidance; PubMed abstracts for Liu 2014, Rajkumar 2022, Sackett 2022 and Maurer 2001; the official FTC, DOL and NACE pages.",
+        "sources": [
+          {
+            "title": "Liu, Huang & Wang 2014 (PubMed abstract)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24588365/"
+          },
+          {
+            "title": "Van Hooft et al. 2021 (full text)",
+            "url": "https://carlsonschool-d8.prd.umn.edu/sites/carlsonschool.umn.edu/files/2021-06/VanHooftKammeyerMuellerWanbergKanferBasbug_JAP%202021.pdf"
+          },
+          {
+            "title": "Rajkumar et al. 2022 (PubMed abstract)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36107999/"
+          },
+          {
+            "title": "Burks et al., IZA DP 7382 (full text)",
+            "url": "https://docs.iza.org/dp7382.pdf"
+          },
+          {
+            "title": "Kuhn & Mansour, IZA DP 5955 (full text)",
+            "url": "https://docs.iza.org/dp5955.pdf"
+          },
+          {
+            "title": "Sterkens et al. 2023 (full text)",
+            "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283280"
+          },
+          {
+            "title": "Card, Kluve & Weber, NBER w21431 (full text)",
+            "url": "https://www.nber.org/papers/w21431"
+          },
+          {
+            "title": "Hidden Workers: Untapped Talent (full report)",
+            "url": "https://www.hbs.edu/managing-the-future-of-work/research/hidden-workers-untapped-talent"
+          },
+          {
+            "title": "FTC Job Scams and Employer Background Checks",
+            "url": "https://consumer.ftc.gov/articles/job-scams"
+          },
+          {
+            "title": "OPM two-page résumé limit (full guidance)",
+            "url": "https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/agency-guidance-on-the-two-page-limit-on-resume-length"
+          }
+        ],
+        "result": "confirmed"
+      },
+      {
+        "checked_at": "2026-12-08",
+        "checker_kind": "ai",
+        "checker_label": "Claude Sonnet 5.5 (independent review, D-16)",
+        "method": "Independent model checked all 36 items against the sources (full-text extractions, PubMed/Europe PMC abstracts, official pages); 8 corrected as it asked. Record: content/gated_lessons/reviews/2026-12-08/.",
+        "sources": [
+          {
+            "title": "Liu, Huang & Wang 2014 (PubMed abstract)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24588365/"
+          },
+          {
+            "title": "Van Hooft et al. 2021 (full text)",
+            "url": "https://carlsonschool-d8.prd.umn.edu/sites/carlsonschool.umn.edu/files/2021-06/VanHooftKammeyerMuellerWanbergKanferBasbug_JAP%202021.pdf"
+          },
+          {
+            "title": "Rajkumar et al. 2022 (PubMed abstract)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36107999/"
+          },
+          {
+            "title": "Burks et al., IZA DP 7382 (full text)",
+            "url": "https://docs.iza.org/dp7382.pdf"
+          },
+          {
+            "title": "Kuhn & Mansour, IZA DP 5955 (full text)",
+            "url": "https://docs.iza.org/dp5955.pdf"
+          },
+          {
+            "title": "Sterkens et al. 2023 (full text)",
+            "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283280"
+          },
+          {
+            "title": "Card, Kluve & Weber, NBER w21431 (full text)",
+            "url": "https://www.nber.org/papers/w21431"
+          },
+          {
+            "title": "Hidden Workers: Untapped Talent (full report)",
+            "url": "https://www.hbs.edu/managing-the-future-of-work/research/hidden-workers-untapped-talent"
+          },
+          {
+            "title": "FTC Job Scams and Employer Background Checks",
+            "url": "https://consumer.ftc.gov/articles/job-scams"
+          },
+          {
+            "title": "OPM two-page résumé limit (full guidance)",
+            "url": "https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/agency-guidance-on-the-two-page-limit-on-resume-length"
+          }
+        ],
+        "result": "changed"
+      }
+    ]
+  },
+  "title": "Getting the job",
+  "emoji": "💼",
+  "description": "What research says helps you find a job, how to practise for interviews, and how to spot scams. Each tip says how strong its evidence is.",
+  "tags": [
+    "career",
+    "job-search",
+    "next-steps",
+    "interviews"
+  ],
+  "concepts": [
+    {
+      "id": "a5e00002-0000-4000-8000-000000000101",
+      "emoji": "🧭",
+      "concept_text": "Build skills and keep your motivation up",
+      "example_text": "Across 47 job-search programs that were tested against a comparison group, people who took part were much more likely to find a job: their odds were 2.67 times higher. The parts that helped were learning search skills, presenting yourself well, believing you can do it, being proactive, setting goals and getting support from others. Programs helped only when they built both skills and motivation.\n\nEvidence: strong (a review of 47 tested programs).\nSource: Liu, Huang & Wang (2014), Psychological Bulletin.",
+      "evidence": "strong",
+      "freshness_class": "V1",
+      "check_by": "2028-12-08",
+      "sources": [
+        {
+          "citation": "Liu, S., Huang, J. L., & Wang, M. (2014). Effectiveness of job search interventions: A meta-analytic review. Psychological Bulletin, 140(4), 1009-1041. doi:10.1037/a0035923",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24588365/",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000102",
+      "emoji": "🎯",
+      "concept_text": "Search well, not just a lot",
+      "example_text": "Spending more effort on the search goes with a few more interviews and offers, but the link is weak, and effort alone does not predict how good the job turns out to be. Searching well does: planning, looking for information on purpose, preparing for interviews and writing careful applications went with more interviews, more offers and better jobs.\n\nEvidence: moderate (a large review of 378 samples, about 166,000 people, but it measures links, not causes, and only 3 to 10 studies measured how well people searched).\nSource: Van Hooft, Kammeyer-Mueller, Wanberg, Kanfer & Basbug (2021), Journal of Applied Psychology.",
+      "evidence": "moderate",
+      "freshness_class": "V1",
+      "check_by": "2028-12-08",
+      "sources": [
+        {
+          "citation": "Van Hooft, E. A. J., Kammeyer-Mueller, J. D., Wanberg, C. R., Kanfer, R., & Basbug, G. (2021). Job search and employment success: A quantitative review and future research agenda. Journal of Applied Psychology, 106(5), 674-713. doi:10.1037/apl0000675",
+          "url": "https://carlsonschool-d8.prd.umn.edu/sites/carlsonschool.umn.edu/files/2021-06/VanHooftKammeyerMuellerWanbergKanferBasbug_JAP%202021.pdf",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000103",
+      "emoji": "🤝",
+      "concept_text": "Tell people you know that you're looking",
+      "example_text": "At nine large firms, workers hired through an employee's recommendation were 10-30% less likely to quit, and where applicant records were available, recommended applicants were more likely to be hired. In LinkedIn experiments that changed which new contacts the site suggested to over 20 million people, contacts you share only a few connections with led to the most job changes. That held in more digital industries; in less digital ones, close contacts helped more. So it makes sense to tell friends, and also former classmates, teachers and people you know a little, that you're looking.\n\nEvidence: moderate (the LinkedIn finding comes from large experiments; the referral finding comes from company records, not experiments, and neither tested telling people you're looking).\nSources: Rajkumar, Saint-Jacques, Bojinov, Brynjolfsson & Aral (2022), Science; Burks, Cowgill, Hoffman & Housman (2015), Quarterly Journal of Economics.",
+      "evidence": "moderate",
+      "freshness_class": "V1",
+      "check_by": "2028-12-08",
+      "sources": [
+        {
+          "citation": "Rajkumar, K., Saint-Jacques, G., Bojinov, I., Brynjolfsson, E., & Aral, S. (2022). A causal test of the strength of weak ties. Science, 377(6612), 1304-1310. doi:10.1126/science.abl4476",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36107999/",
+          "read": "abstract"
+        },
+        {
+          "citation": "Burks, S. V., Cowgill, B., Hoffman, M., & Housman, M. (2015). The value of hiring through employee referrals. Quarterly Journal of Economics, 130(2), 805-839. doi:10.1093/qje/qjv010 (working paper read: IZA DP 7382)",
+          "url": "https://docs.iza.org/dp7382.pdf",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000104",
+      "emoji": "💻",
+      "concept_text": "Search online as well",
+      "example_text": "In a US survey of young adults in their mid-twenties in the late 2000s, unemployed people who looked for work online were out of work about 25% less time than similar people who didn't. Going online helped most when it was used to contact friends and relatives, send résumés or applications, and read job ads.\n\nEvidence: moderate (one survey study of young adults; it compares similar people rather than running an experiment).\nSource: Kuhn & Mansour (2014), The Economic Journal.",
+      "evidence": "moderate",
+      "freshness_class": "V1",
+      "check_by": "2028-12-08",
+      "sources": [
+        {
+          "citation": "Kuhn, P., & Mansour, H. (2014). Is Internet job search still ineffective? The Economic Journal, 124(581), 1213-1233. doi:10.1111/ecoj.12119 (working paper read: IZA DP 5955)",
+          "url": "https://docs.iza.org/dp5955.pdf",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000105",
+      "emoji": "🔍",
+      "concept_text": "Proofread before you send",
+      "example_text": "When 445 recruiters in Belgium rated made-up résumés, two spelling errors cut the chance of an interview by 7.3 percentage points, and five errors cut it by 18.5. Recruiters read the errors as a sign of weaker ability, less care and weaker people skills. Read your résumé aloud, or ask someone else to check it.\n\nEvidence: moderate (one experiment, with real recruiters but made-up résumés).\nSource: Sterkens, Caers, De Couck, Van Driessche, Geamanu & Baert (2023), PLOS ONE.",
+      "evidence": "moderate",
+      "freshness_class": "V1",
+      "check_by": "2028-12-08",
+      "sources": [
+        {
+          "citation": "Sterkens, P., Caers, R., De Couck, M., Van Driessche, V., Geamanu, M., & Baert, S. (2023). Costly mistakes: Why and when spelling errors in resumes jeopardise interview chances. PLOS ONE, 18(4), e0283280. doi:10.1371/journal.pone.0283280",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0283280",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000106",
+      "emoji": "🧩",
+      "concept_text": "Show your skills with examples",
+      "example_text": "Employers hiring recent college graduates look on résumés for signs of teamwork (85% of them in one 2026 survey), problem-solving and communication. Listing a skill is not enough: they want examples of when you used it. In the same organization's 2026 survey, 70% of these employers said they use skills-based hiring for entry-level jobs. Instead of \"team player\", write what you did with others and how it turned out.\n\nEvidence: moderate (surveys of what employers hiring graduates say, about 185 employers each).\nSource: NACE Job Outlook 2026 and its Spring Update.",
+      "evidence": "moderate",
+      "freshness_class": "V3",
+      "check_by": "2027-02-28",
+      "sources": [
+        {
+          "citation": "National Association of Colleges and Employers (2026). The key skills employers seek on college students' resumes (Job Outlook 2026 Spring Update, 185 respondents, February-March 2026).",
+          "url": "https://naceweb.org/talent-acquisition/candidate-selection/the-key-skills-employers-seek-on-college-students-resumes",
+          "read": "official_page"
+        },
+        {
+          "citation": "National Association of Colleges and Employers (2026). Skills-based hiring grows, but college students don't fully understand it (Job Outlook 2026, 183 respondents, August-September 2025).",
+          "url": "https://naceweb.org/about-us/press/2026/skills-based-hiring-grows-but-college-students-dont-fully-understand-it",
+          "read": "official_page"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000107",
+      "emoji": "📋",
+      "concept_text": "Show plainly that you meet the stated requirements",
+      "example_text": "More than 90% of employers surveyed in the US, the UK and Germany use software to filter or rank applicants before a person reads them. Some filters screen people out automatically: 48% filtered applicants for middle-skills jobs who had a gap of more than six months in their work history. Most employers said their process turns away people who could do the job but don't match the exact criteria in the posting. So make it easy to see: for each requirement you truly meet, use the posting's own words.\n\nEvidence: moderate (a survey of 2,275 employers and 8,720 job seekers).\nSource: Fuller, Raman, Sage-Gavin & Hines (2021), Hidden Workers: Untapped Talent, Harvard Business School and Accenture.",
+      "evidence": "moderate",
+      "freshness_class": "V1",
+      "check_by": "2028-12-08",
+      "sources": [
+        {
+          "citation": "Fuller, J. B., Raman, M., Sage-Gavin, E., & Hines, K. (2021). Hidden Workers: Untapped Talent. Harvard Business School Project on Managing the Future of Work and Accenture.",
+          "url": "https://www.hbs.edu/managing-the-future-of-work/research/hidden-workers-untapped-talent",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000108",
+      "emoji": "🎤",
+      "concept_text": "Practise answers for structured interviews",
+      "example_text": "In a structured interview, everyone gets the same planned questions and answers are scored the same way. A large 2022 review found structured interviews were the best predictor of job performance among the common hiring methods it covered. Practice goes with higher scores: among 213 police and fire candidates in \"what would you do\" interviews, those who went to coaching, studied in groups or role-played scored higher, and better-organized answers went with higher scores. That study was not an experiment, so it can't show that practice caused the higher scores.\n\nEvidence: strong that structured interviews predict job performance (a large review); moderate that practice goes with higher scores (one study).\nSources: Sackett, Zhang, Berry & Lievens (2022), Journal of Applied Psychology; Maurer, Solamon, Andrews & Troxtel (2001), Journal of Applied Psychology.",
+      "evidence": "strong",
+      "freshness_class": "V1",
+      "check_by": "2028-12-08",
+      "sources": [
+        {
+          "citation": "Sackett, P. R., Zhang, C., Berry, C. M., & Lievens, F. (2022). Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range. Journal of Applied Psychology, 107(11), 2040-2068. doi:10.1037/apl0000994",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34968080/",
+          "read": "abstract"
+        },
+        {
+          "citation": "Maurer, T. J., Solamon, J. M., Andrews, K. D., & Troxtel, D. D. (2001). Interviewee coaching, preparation strategies, and response strategies in relation to performance in situational employment interviews. Journal of Applied Psychology, 86(4), 709-717. doi:10.1037/0021-9010.86.4.709",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11519654/",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000109",
+      "emoji": "⭐",
+      "concept_text": "Shape answers as Situation, Task, Action, Result",
+      "example_text": "A common way to organize an answer to \"Tell me about a time...\": the Situation, your Task, the Action you took and the Result. No study we found tests this shape itself. It is widely used because it keeps answers organized. In one study of \"what would you do\" interviews, better-organized answers went with higher scores, but that study did not test the STAR shape or \"tell me about a time\" questions.\n\nEvidence: common practice (advice without its own research).",
+      "evidence": "common_practice",
+      "freshness_class": "V1",
+      "check_by": "2028-12-08",
+      "sources": [
+        {
+          "citation": "Maurer, T. J., Solamon, J. M., Andrews, K. D., & Troxtel, D. D. (2001). Journal of Applied Psychology, 86(4), 709-717 (organized answers and situational interview performance; STAR itself not tested).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11519654/",
+          "read": "abstract"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000110",
+      "emoji": "🌱",
+      "concept_text": "Learning pays off more slowly than job-search help",
+      "example_text": "Across more than 200 studies of government job programs, help with the search tended to work soon, while training had small effects at first and larger ones two to three years after it ended. Results for young people were less positive. Learning new skills is slow work too, so pair it with a good search now.\n\nEvidence: strong (a review of over 200 program studies).\nSource: Card, Kluve & Weber (2018), Journal of the European Economic Association.",
+      "evidence": "strong",
+      "freshness_class": "V1",
+      "check_by": "2028-12-08",
+      "sources": [
+        {
+          "citation": "Card, D., Kluve, J., & Weber, A. (2018). What works? A meta analysis of recent active labor market program evaluations. Journal of the European Economic Association, 16(3), 894-931. doi:10.1093/jeea/jvx028 (working paper read: NBER w21431)",
+          "url": "https://www.nber.org/papers/w21431",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000111",
+      "emoji": "🚫",
+      "concept_text": "Never pay to get a job",
+      "example_text": "Honest employers, including the federal government, never ask you to pay to get a job. If a \"job\" sends you a check to deposit and asks you to send part of the money on, it's a fake-check scam. Receiving packages and reshipping them is never a real job. Report scams at ReportFraud.ftc.gov.\n\nEvidence: official guidance.\nSource: Federal Trade Commission, Job Scams.",
+      "evidence": "official",
+      "freshness_class": "V3",
+      "check_by": "2027-12-08",
+      "sources": [
+        {
+          "citation": "Federal Trade Commission. Job Scams (consumer advice, March 2023).",
+          "url": "https://consumer.ftc.gov/articles/job-scams",
+          "read": "official_page"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000112",
+      "emoji": "📝",
+      "concept_text": "Background checks need your written permission",
+      "example_text": "Before an employer gets a report about you from a background-check company, it must tell you in writing, in a separate document, and get your written permission. If it might turn you down because of the report, it must first give you a copy of the report and a summary of your rights, so you can point out anything wrong.\n\nEvidence: official guidance (the Fair Credit Reporting Act).\nSource: Federal Trade Commission, Employer Background Checks and Your Rights.",
+      "evidence": "official",
+      "freshness_class": "V3",
+      "check_by": "2027-12-08",
+      "sources": [
+        {
+          "citation": "Federal Trade Commission. Employer Background Checks and Your Rights (consumer advice, August 2025).",
+          "url": "https://consumer.ftc.gov/articles/employer-background-checks-and-your-rights",
+          "read": "official_page"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000113",
+      "emoji": "🏛️",
+      "concept_text": "Federal jobs: a résumé of two pages at most",
+      "example_text": "Since 27 September 2025, USAJOBS accepts résumés of no more than two pages for most federal jobs. If the only résumé you send is longer, you are not considered for that job.\n\nEvidence: official rule.\nSource: U.S. Office of Personnel Management, Agency Guidance on the Two-Page Limit on Resume Length.",
+      "evidence": "official",
+      "freshness_class": "V3",
+      "check_by": "2027-12-08",
+      "sources": [
+        {
+          "citation": "U.S. Office of Personnel Management. Agency Guidance on the Two-Page Limit on Resume Length (Merit Hiring Plan resources, 2025).",
+          "url": "https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/agency-guidance-on-the-two-page-limit-on-resume-length",
+          "read": "full_text"
+        }
+      ]
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000114",
+      "emoji": "✉️",
+      "concept_text": "Follow up and say thank you",
+      "example_text": "A short thank-you note after an interview, and a polite follow-up if you haven't heard back by the date they gave, are common courtesy. We found no good research showing that either one changes hiring decisions.\n\nEvidence: common practice (no good research found).",
+      "evidence": "common_practice",
+      "freshness_class": "V1",
+      "check_by": "2028-12-08",
+      "sources": []
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000115",
+      "emoji": "🏢",
+      "concept_text": "Help exists near you",
+      "example_text": "About 2,300 American Job Centers across the US help people look for work and find training. Services vary, and some have eligibility rules, so ask your local center what it offers and whether anything costs money.\n\nEvidence: official information.\nSource: U.S. Department of Labor, American Job Centers.",
+      "evidence": "official",
+      "freshness_class": "V3",
+      "check_by": "2027-12-08",
+      "sources": [
+        {
+          "citation": "U.S. Department of Labor, Employment and Training Administration. American Job Centers.",
+          "url": "https://www.dol.gov/agencies/eta/american-job-centers",
+          "read": "official_page"
+        },
+        {
+          "citation": "U.S. Department of Labor. American Job Centers (topic page: centers \"help people search for jobs, find training\" and offer training referrals and career counseling).",
+          "url": "https://www.dol.gov/general/topic/training/onestop",
+          "read": "official_page"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "a5e00002-0000-4000-8000-000000000201",
+      "emoji": "🎤",
+      "term": "Structured interview",
+      "definition": "An interview where every candidate gets the same planned questions and the answers are scored the same way.",
+      "example": "Every applicant is asked \"Tell me about a time you handled an upset customer\" and scored on the same scale.",
+      "tip": "a5e00002-0000-4000-8000-000000000108"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000202",
+      "emoji": "⭐",
+      "term": "STAR answer",
+      "definition": "An answer shaped as Situation, Task, Action and Result.",
+      "example": "Situation: our club's fundraiser was a week away. Task: I ran sign-ups. Action: I made a shared sheet and texted reminders. Result: 30 volunteers came, twice as many as last year.",
+      "tip": "a5e00002-0000-4000-8000-000000000109"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000203",
+      "emoji": "🤝",
+      "term": "Referral",
+      "definition": "When someone who works for an employer recommends you for a job there.",
+      "example": "A friend's older sister tells her manager about you and passes on your résumé.",
+      "tip": "a5e00002-0000-4000-8000-000000000103"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000204",
+      "emoji": "🖥️",
+      "term": "Applicant tracking system",
+      "definition": "Software employers use to collect applications and, often, to filter or rank them before a person reads them.",
+      "example": "An application that doesn't show a required certificate in the posting's words may be ranked low before anyone reads it.",
+      "tip": "a5e00002-0000-4000-8000-000000000107"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000205",
+      "emoji": "🚫",
+      "term": "Fake-check scam",
+      "definition": "A \"job\" that sends you a check to deposit, then asks you to send part of the money on to someone else.",
+      "example": "\"Deposit this $2,000 check and send $1,500 to our equipment supplier.\" Honest employers never do this.",
+      "tip": "a5e00002-0000-4000-8000-000000000111"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000206",
+      "emoji": "🗣️",
+      "term": "Rehearse: \"Tell me about a time you worked with a team.\"",
+      "definition": "Say a true STAR story out loud: the situation, your part, what you did and how it turned out. School projects, sports, volunteering and family jobs all count.",
+      "example": "Practise it aloud or with a friend. Aim for about a minute.",
+      "tip": "a5e00002-0000-4000-8000-000000000109"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000207",
+      "emoji": "🗣️",
+      "term": "Rehearse: \"Tell me about a time you solved a problem.\"",
+      "definition": "Say a true STAR story out loud: what went wrong, what you had to fix, the steps you took and the result. Say what you would do again.",
+      "example": "Practise it aloud or with a friend. Aim for about a minute.",
+      "tip": "a5e00002-0000-4000-8000-000000000109"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000208",
+      "emoji": "🗣️",
+      "term": "Rehearse: \"Tell me about a mistake you made.\"",
+      "definition": "Pick a real, small mistake. Say what happened, how you put it right and what you do differently now.",
+      "example": "Practise it aloud or with a friend. Aim for about a minute.",
+      "tip": "a5e00002-0000-4000-8000-000000000109"
+    }
+  ],
+  "questions": [
+    {
+      "id": "a5e00002-0000-4000-8000-000000000301",
+      "question_text": "An employer you've never met offers you a remote job, mails you a $2,000 check and asks you to deposit it and send $1,500 to their equipment supplier. What is this?",
+      "options": [
+        "A signing bonus",
+        "A fake-check scam",
+        "A normal way to buy work equipment",
+        "A background check"
+      ],
+      "correct_answer": 1,
+      "explanation": "No honest employer sends you a check and asks you to send part of the money on. That is a fake-check scam (FTC).",
+      "tip": "a5e00002-0000-4000-8000-000000000111"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000302",
+      "question_text": "A website promises you a federal job if you pay a $95 placement fee. What should you do?",
+      "options": [
+        "Pay, because government jobs are hard to get",
+        "Pay only if they guarantee a refund",
+        "Don't pay: honest employers, including the federal government, never charge you to get a job",
+        "Pay half now and half when you start"
+      ],
+      "correct_answer": 2,
+      "explanation": "The FTC says honest employers, including the federal government, never ask you to pay to get a job. Federal jobs are listed free on USAJOBS.",
+      "tip": "a5e00002-0000-4000-8000-000000000111"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000303",
+      "question_text": "Which of these \"jobs\" does the FTC say is never a real job?",
+      "options": [
+        "Receiving packages at home and reshipping them",
+        "Stocking shelves on the night shift",
+        "Tutoring younger students after school",
+        "Answering phones at a clinic"
+      ],
+      "correct_answer": 0,
+      "explanation": "The FTC says reshipping goods is never a real job; it makes you part of a scam.",
+      "tip": "a5e00002-0000-4000-8000-000000000111"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000304",
+      "question_text": "Which résumé line shows teamwork with an example?",
+      "options": [
+        "Team player",
+        "Excellent teamwork skills",
+        "Planned a food drive with three classmates that collected 400 cans",
+        "Works well with others"
+      ],
+      "correct_answer": 2,
+      "explanation": "Employers want examples, not just a list of skills (NACE). The food-drive line says what you did with others and how it turned out.",
+      "tip": "a5e00002-0000-4000-8000-000000000106"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000305",
+      "question_text": "Which line best shows problem-solving?",
+      "options": [
+        "Strong problem-solving skills",
+        "Noticed orders were often late, set up a checklist with the team and cut late orders by half",
+        "Problem solver",
+        "Good at fixing things"
+      ],
+      "correct_answer": 1,
+      "explanation": "It names the problem, what you did and the result. A bare label doesn't show the skill.",
+      "tip": "a5e00002-0000-4000-8000-000000000106"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000306",
+      "question_text": "A posting asks for \"customer service experience\". You took orders at a café last summer. What is the best résumé line?",
+      "options": [
+        "Café work",
+        "Hard worker",
+        "Food service",
+        "Customer service: took orders and answered questions for about 100 café customers a day (summer 2026)"
+      ],
+      "correct_answer": 3,
+      "explanation": "Use the posting's own words for a requirement you truly meet, with an example. Screening software and busy readers may miss \"Café work\".",
+      "tip": "a5e00002-0000-4000-8000-000000000107"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000307",
+      "question_text": "In a STAR answer, what does the R stand for?",
+      "options": [
+        "Reason",
+        "Result",
+        "Reference",
+        "Role"
+      ],
+      "correct_answer": 1,
+      "explanation": "Situation, Task, Action, Result: end with how it turned out.",
+      "tip": "a5e00002-0000-4000-8000-000000000109"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000308",
+      "question_text": "\"Tell me about a time you met a tight deadline.\" Which answer follows the STAR shape?",
+      "options": [
+        "\"I'm always on time and I work well under pressure.\"",
+        "\"Deadlines are important in every job.\"",
+        "\"Our science project was due in two days and a teammate was sick. I took his part, we split the rest and stayed after school, and we handed it in on time and got a B+.\"",
+        "\"I would make a plan and stick to it.\""
+      ],
+      "correct_answer": 2,
+      "explanation": "It gives the situation, the task, the actions and the result. The others are claims or guesses about the future, not a story.",
+      "tip": "a5e00002-0000-4000-8000-000000000109"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000309",
+      "question_text": "Why practise interview answers out loud before the interview?",
+      "options": [
+        "Interviewers want answers recited word for word",
+        "In one study, practice went with better-organized answers and higher interview scores",
+        "Practice lets you skip the questions you don't like",
+        "It isn't useful: interviews can't be prepared for"
+      ],
+      "correct_answer": 1,
+      "explanation": "In a study of 213 police and fire candidates, those who went to coaching, studied in groups or role-played scored higher, and better-organized answers went with higher scores (Maurer et al. 2001). It wasn't an experiment, but practising costs little.",
+      "tip": "a5e00002-0000-4000-8000-000000000108"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000310",
+      "question_text": "Which approach goes with more offers and better jobs?",
+      "options": [
+        "Searching well: planning, preparing and writing careful applications",
+        "Sending the same application to as many jobs as possible",
+        "Waiting for employers to find you",
+        "Applying only to jobs that list your exact past job title"
+      ],
+      "correct_answer": 0,
+      "explanation": "Effort alone is only weakly linked to offers and doesn't predict job quality. Searching well went with more interviews, more offers and better jobs (Van Hooft et al. 2021).",
+      "tip": "a5e00002-0000-4000-8000-000000000102"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000311",
+      "question_text": "Before an employer gets a report about you from a background-check company, what must it do?",
+      "options": [
+        "Nothing: employers can check anyone",
+        "Tell you in writing, in a separate document, and get your written permission",
+        "Tell you only if the report finds something",
+        "Ask your previous employer for permission"
+      ],
+      "correct_answer": 1,
+      "explanation": "Under the Fair Credit Reporting Act, the employer must tell you in writing, in a separate document, and get your written permission first (FTC).",
+      "tip": "a5e00002-0000-4000-8000-000000000112"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000312",
+      "question_text": "You're applying for a federal job on USAJOBS. How long can your résumé be?",
+      "options": [
+        "One page",
+        "Two pages at most",
+        "Five pages at most",
+        "Any length"
+      ],
+      "correct_answer": 1,
+      "explanation": "Since 27 September 2025, USAJOBS accepts résumés of no more than two pages for most federal jobs (OPM).",
+      "tip": "a5e00002-0000-4000-8000-000000000113"
+    },
+    {
+      "id": "a5e00002-0000-4000-8000-000000000313",
+      "question_text": "In LinkedIn experiments with over 20 million people, which contacts led to the most job changes?",
+      "options": [
+        "Only your closest friends",
+        "People you have never met",
+        "Contacts you share only a few connections with",
+        "Recruiters only"
+      ],
+      "correct_answer": 2,
+      "explanation": "Moderately weak ties, measured by shared connections, led to the most job changes, especially in more digital industries (Rajkumar et al. 2022).",
+      "tip": "a5e00002-0000-4000-8000-000000000103"
+    }
+  ]
+}

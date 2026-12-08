@@ -10,6 +10,8 @@ Parts 2 and 6). Checks, with no network:
 * ``data/seed_faqs/seed_faqs_manifest.json``: a ``freshness`` block on every
   built-in FAQ answer.
 * ``assets/lessons/*.json``: a ``freshness`` block on every bundled lesson.
+* ``content/gated_lessons/*.json``: the same block on every lesson kept behind
+  a switch (its tips are checked by ``tool/gated_lessons.py``).
 * The database copy of the seeded FAQs: the newest migration that defines
   ``public.seed_pilot_community_faqs`` must carry each seeded FAQ's current
   title and answer, so a corrected answer cannot be left stale in production.
@@ -189,6 +191,13 @@ def collect(root: Path = ROOT, today: date | None = None) -> tuple[list[str], li
 
     for path in sorted((root / "assets" / "lessons").glob("*.json")):
         where = f"assets/lessons/{path.name}"
+        lesson = json.loads(path.read_text(encoding="utf-8"))
+        errs, due = check_block(lesson.get("freshness"), where, today)
+        errors += errs
+        note(where, due)
+
+    for path in sorted((root / "content" / "gated_lessons").glob("*.json")):
+        where = f"content/gated_lessons/{path.name}"
         lesson = json.loads(path.read_text(encoding="utf-8"))
         errs, due = check_block(lesson.get("freshness"), where, today)
         errors += errs

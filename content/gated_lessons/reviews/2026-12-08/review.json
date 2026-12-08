@@ -1,0 +1,344 @@
+{
+ "reviewer": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+ "reviewed_at": "2026-12-08",
+ "file": "content/gated_lessons/getting_the_job.json",
+ "items": [
+  {
+   "id": "a5e00002-0000-4000-8000-000000000101",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "Liu 2014 abstract (Europe PMC)"
+   ],
+   "notes": "Re-check: approved. Added 'much more likely... odds 2.67 times higher'; matches the Liu abstract.",
+   "rechecked": true
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000102",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "Van Hooft 2021 full text (extraction hxvi5o.txt; abstract, Table 3 rows for intensity and quality, discussion)"
+   ],
+   "notes": "378 samples, N 165,933; intensity vs interviews rc .23, offers .14, employment quality .06 (not predictive); quality measures k = 8 to 10 for interviews and offers, k = 3 for employment quality, so '3 to 10 studies' is right. Correlational caveat and 'moderate' label (downgraded from meta-analysis) are honest."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000103",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "Rajkumar 2022 abstract (Europe PMC)",
+    "Burks et al. IZA DP 7382 full text (abstract, intro, Table 2 text, footnote 13, Table C7)"
+   ],
+   "notes": "Re-check: approved. Now says 10-30% less likely to quit, hiring claim limited to 'where applicant records were available', LinkedIn experiments described as changing suggested contacts, and the card states neither tested telling people. 'Moderate' overall is a conservative label I accept.",
+   "rechecked": true
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000104",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "Kuhn & Mansour IZA DP 5955 full text (abstract, intro, data and results sections, Table 1)"
+   ],
+   "notes": "Re-check: approved. 'Mid-twenties in the late 2000s' fits ages 24-28 surveyed 2008-09 (spells from 2005); 'out of work about 25% less time' matches the paper; evidence line no longer says 'large'.",
+   "rechecked": true
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000105",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "Sterkens 2023 PLOS ONE web page (abstract, methods, results)"
+   ],
+   "notes": "445 recruiters (HR professionals in Flanders, Belgium), made-up graduate résumés, 7.3 and 18.5 point penalties, and the ability/conscientiousness/interpersonal-skill perceptions match. Note the outcome is recruiters' own rated probability of inviting the person, which the tip's 'chance of an interview' paraphrases acceptably; 'made-up résumés' is stated."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000106",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "NACE Spring Update article web page (read)",
+    "NACE skills-based hiring press release web page (read)"
+   ],
+   "notes": "Re-check: approved. Now restricted to employers hiring recent college graduates; 85% and 70% figures match NACE.",
+   "rechecked": true
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000107",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "Hidden Workers 2021 full text (extraction hw.txt; survey design, filtering sections, Figure 7/10 text)"
+   ],
+   "notes": "Checked: 2,275 executives and 8,720 hidden workers (people seeking work who face barriers, loosely 'job seekers'); >90% use recruiting software to filter/rank middle-skills (94%) and high-skills (92%) candidates; 48% filter on gaps over six months; 88% (94% middle skills) agree qualified people are vetted out. Optional: add that the survey was done in 2020 (Jan-Feb) and covers large employers; 'use the posting's own words' is clearly advice."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000108",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "Sackett 2022 abstract (Europe PMC)",
+    "Maurer 2001 abstract (Europe PMC)"
+   ],
+   "notes": "Re-check: approved. 'Not in sources' claim removed; practice described as going with higher scores, 'what would you do' interviews and not-an-experiment caveat added; evidence line split strong/moderate.",
+   "rechecked": true
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000109",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "Maurer 2001 abstract (Europe PMC)"
+   ],
+   "notes": "Re-check: approved. Now says the study covered 'what would you do' interviews and did not test STAR or 'tell me about a time' questions.",
+   "rechecked": true
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000110",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "Card, Kluve & Weber NBER w21431 full text (abstract, results, conclusion)"
+   ],
+   "notes": "Re-check: approved. Youth caveat added and the self-study equivalence removed; matches Card et al.",
+   "rechecked": true
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000111",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "FTC Job Scams page (WebFetch, quotes retrieved; dated March 2023)"
+   ],
+   "notes": "Page says 'Honest employers, including the federal government, will never ask you to pay to get a job', 'No honest potential employer will ever send you a check to deposit and then tell you to send on part of the money', 'Reshipping goods is never a real job', and reporting at ReportFraud.ftc.gov. All match."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000112",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "FTC Employer Background Checks page (WebFetch; dated August 2025)"
+   ],
+   "notes": "Matches the FTC page: written permission requested in its own separate document before the check; copy of report plus Summary of Rights before adverse action. Applies to reports from background-check companies under the FCRA, as stated."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000113",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "OPM two-page guidance full text (ez0dl6.txt)"
+   ],
+   "notes": "Matches OPM guidance: two-page limit from 27 Sept 2025, only-longer-résumé applicants are ineligible. 'Most federal jobs' is a fair hedge (non-Title 5 agencies may accept longer; CVs for some roles)."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000114",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [],
+   "notes": "No factual claims beyond 'common courtesy' and a negative-search statement ('we found no good research'), which is framed as the authors' finding and labelled common practice. I did not independently search for research on thank-you notes."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000115",
+   "kind": "tip",
+   "verdict": "approved",
+   "checked_against": [
+    "DOL American Job Centers page (WebFetch, two queries)"
+   ],
+   "notes": "Re-check: approved. 'Free' removed, eligibility and cost caveat added. 'Help people look for work and find training': the 2,300 figure, job search assistance and eligibility wording match the DOL page; my WebFetch of the page did not show an explicit 'find training' sentence (only veterans' priority referral to jobs and training), so that phrase rests on the coordinator's quote of the page and is low-risk.",
+   "rechecked": true
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000201",
+   "kind": "term",
+   "verdict": "approved",
+   "checked_against": [
+    "Sackett 2022 abstract (Europe PMC)"
+   ],
+   "notes": "Definition is accurate and consistent with tip 108; example is a structured, behavioral-style question with common scoring."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000202",
+   "kind": "term",
+   "verdict": "approved",
+   "checked_against": [
+    "Maurer 2001 abstract (Europe PMC)"
+   ],
+   "notes": "Definition and example match tip 109; the example is a well-formed STAR story."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000203",
+   "kind": "term",
+   "verdict": "approved",
+   "checked_against": [
+    "Burks et al. IZA DP 7382 full text (abstract, intro, Table 2 text, footnote 13, Table C7)"
+   ],
+   "notes": "Definition and example are accurate and consistent with tip 103."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000204",
+   "kind": "term",
+   "verdict": "approved",
+   "checked_against": [
+    "Hidden Workers 2021 full text (extraction hw.txt; survey design, filtering sections, Figure 7/10 text)"
+   ],
+   "notes": "Definition matches tip 107; the 'may be ranked low' hedge in the example is appropriate."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000205",
+   "kind": "term",
+   "verdict": "approved",
+   "checked_against": [
+    "FTC Job Scams page (WebFetch, quotes retrieved; dated March 2023)"
+   ],
+   "notes": "Matches the FTC description and tip 111."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000206",
+   "kind": "term",
+   "verdict": "approved",
+   "checked_against": [
+    "Maurer 2001 abstract (Europe PMC)"
+   ],
+   "notes": "Advice to rehearse a true STAR story aloud is consistent with tips 108-109; 'about a minute' is unsourced but harmless practical guidance. Better linked to tip 109 than 108 (optional)."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000207",
+   "kind": "term",
+   "verdict": "approved",
+   "checked_against": [
+    "Maurer 2001 abstract (Europe PMC)"
+   ],
+   "notes": "Consistent with tips 108-109; same note about 'about a minute' and the tip link."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000208",
+   "kind": "term",
+   "verdict": "approved",
+   "checked_against": [
+    "Maurer 2001 abstract (Europe PMC)"
+   ],
+   "notes": "Consistent with tips 108-109; same note. Advice to pick a small real mistake and show the fix is sensible practice, framed as advice."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000301",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "FTC Job Scams page (WebFetch, quotes retrieved; dated March 2023)"
+   ],
+   "notes": "Answer B correct; no other option defensible. Explanation matches the FTC."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000302",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "FTC Job Scams page (WebFetch, quotes retrieved; dated March 2023)"
+   ],
+   "notes": "C correct. Explanation first sentence is the FTC's; 'Federal jobs are listed free on USAJOBS' is true but not from the FTC page (acceptable general fact)."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000303",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "FTC Job Scams page (WebFetch, quotes retrieved; dated March 2023)"
+   ],
+   "notes": "A correct (FTC: 'Reshipping goods is never a real job'); others are normal jobs."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000304",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "NACE Spring Update article web page (read)",
+    "NACE skills-based hiring press release web page (read)"
+   ],
+   "notes": "C is the only line with an example and result; explanation matches NACE ('Employers want to see examples')."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000305",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "NACE Spring Update article web page (read)"
+   ],
+   "notes": "B is the only option with problem, action and result; explanation accurate."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000306",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "Hidden Workers 2021 full text (extraction hw.txt; survey design, filtering sections, Figure 7/10 text)",
+    "NACE Spring Update article web page (read)"
+   ],
+   "notes": "D is the only option using the posting's wording with an example; explanation is framed with 'may', which is accurate."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000307",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [],
+   "notes": "R = Result is correct; no other option is a standard STAR meaning."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000308",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [],
+   "notes": "C is a STAR story; the others are claims or intentions. Explanation accurate."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000309",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "Maurer 2001 abstract (Europe PMC)"
+   ],
+   "notes": "Re-check: approved. Explanation now says it wasn't an experiment; consistent with Maurer 2001.",
+   "rechecked": true
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000310",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "Van Hooft 2021 full text (extraction hxvi5o.txt; abstract, Table 3 rows for intensity and quality, discussion)"
+   ],
+   "notes": "Re-check: approved. Option A now reads 'careful applications' with no 'tailored'; explanation matches Van Hooft.",
+   "rechecked": true
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000311",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "FTC Employer Background Checks page (WebFetch; dated August 2025)"
+   ],
+   "notes": "B correct; others are defensibly wrong (notice is required even if nothing is found). Explanation matches the FTC."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000312",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "OPM two-page guidance full text (ez0dl6.txt)"
+   ],
+   "notes": "B correct per OPM; explanation matches. 'One page' is allowed but is not the maximum asked about."
+  },
+  {
+   "id": "a5e00002-0000-4000-8000-000000000313",
+   "kind": "question",
+   "verdict": "approved",
+   "checked_against": [
+    "Rajkumar 2022 abstract (Europe PMC)"
+   ],
+   "notes": "C correct per abstract (moderately weak ties measured by mutual connections). The abstract also says the weakest ties by interaction intensity created mobility, but 'People you have never met' is not a defensible reading of that, so I approve; explanation accurate."
+  }
+ ],
+ "summary": {
+  "approved": 36,
+  "needs_change": 0
+ }
+}
