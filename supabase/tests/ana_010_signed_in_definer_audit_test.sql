@@ -97,6 +97,8 @@ GRANT SELECT ON staff_only TO authenticated;
 --   get_assessment_questions_for_taking  questions without the answer column
 --   get_content_freshness                dates and checker of published items; feature-gated
 --   get_learner_summary                  wrapper; the api function checks the caller
+--   get_programs_for_occupation          published College Scorecard programs; feature-gated (pay
+--                                        hidden for a stated teen inside the private helper)
 --   get_readiness_checklists             published checklist content; feature-gated
 --   get_site_feature_snapshot            feature switches, needed before sign-in
 --   get_support_link                     the payment page address, only while support.donations is on
@@ -105,6 +107,7 @@ GRANT SELECT ON staff_only TO authenticated;
 --   quarantined_check_items              content ids only
 --   record_learner_progress              wrapper; the private core checks the caller
 --   resolve_taxonomy_lineage             official classification history
+--   search_programs                      as get_programs_for_occupation
 SELECT is(
   (SELECT coalesce(array_agg(p.proname::text ORDER BY p.proname::text COLLATE "C"), '{}')
      FROM pg_proc p
@@ -118,10 +121,11 @@ SELECT is(
         || '|private\.manager_require_caller\(\)|private\.child_profiles_require_parent\(\)'
         || '|private\.school_caller\(\)')),
   ARRAY['exm03_has_protected_binding', 'get_assessment_questions_for_taking',
-        'get_content_freshness', 'get_learner_summary', 'get_readiness_checklists',
+        'get_content_freshness', 'get_learner_summary', 'get_programs_for_occupation',
+        'get_readiness_checklists',
         'get_site_feature_snapshot', 'get_support_link',
         'lesson_replacement', 'list_published_contributions', 'quarantined_check_items',
-        'record_learner_progress', 'resolve_taxonomy_lineage']::text[],
+        'record_learner_progress', 'resolve_taxonomy_lineage', 'search_programs']::text[],
   'every definer function signed-in users can call looks at the caller, except the reviewed list');
 
 SELECT is(

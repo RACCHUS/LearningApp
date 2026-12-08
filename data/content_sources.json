@@ -364,6 +364,23 @@
       "status": "approved",
       "decided_by": "AI 2026-12-08 under the owner's delegation, within the next-steps plan the owner accepted (NS-4: skill and task words for the résumé builder, with the credit line)",
       "notes": "Used for assets/onet/onet_31_0_job_words.json (tool/onet_job_words.py): a selection of skills and core tasks per occupation, shown on the device with the credit line and a link to the licence. 'O*NET' is used only as an adjective. No ai_transform."
+    },
+    {
+      "id": "college-scorecard",
+      "publisher": "U.S. Department of Education",
+      "title": "College Scorecard (institution and field-of-study data)",
+      "url_prefixes": ["https://collegescorecard.ed.gov/", "https://ed-public-download.scorecard.network/"],
+      "license": "public_domain_us_gov",
+      "license_evidence": {
+        "url": "https://resources.data.gov/open-licenses/",
+        "checked_at": "2026-12-08",
+        "statement": "A work of the U.S. Department of Education, so not protected by copyright in the United States (17 U.S.C. 105). Data.gov's College Scorecard entries have labelled it CC0 (catalog.data.gov/dataset/college-scorecard, 2018) and, in one harvested record, CC BY; the Scorecard pages state no licence. The credit line is shown under every card, which meets either label."
+      },
+      "allowed_uses": ["link", "reference", "quote", "adapt", "redistribute"],
+      "attribution": "Data: U.S. Department of Education, College Scorecard",
+      "status": "approved",
+      "decided_by": "AI 2026-12-08 under the owner's delegation, within the next-steps plan the owner accepted (NS-5: schools and programs)",
+      "notes": "Imported by tool/catalog_scorecard.py (pinned SHA-256 of both bulk zips) into private tables; learners read it through get_programs_for_occupation and search_programs behind content.schools_and_programs. No ranking; suppressed values stay null. No ai_transform."
     }
   ]
 }
