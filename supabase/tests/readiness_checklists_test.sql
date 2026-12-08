@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(38);
+select plan(39);
 
 create function pg_temp.as_visitor() returns void language sql as $$
   select set_config('request.jwt.claims', '{"role":"anon"}', true);
@@ -23,9 +23,16 @@ insert into public.users (id, email) values
 on conflict do nothing;
 
 -- The switch and the content.
-select ok((select not enabled and not release_ready from private.site_feature_controls
+-- Seeded off by 20261213250000, turned on by 20261213280000.
+select ok((select enabled and release_ready from private.site_feature_controls
             where feature_key = 'learning.readiness_checklists'),
-  'the readiness checklists switch is seeded off');
+  'the readiness checklists switch is on');
+select is((select count(*)::int from private.site_feature_change_audit as a
+             join private.site_feature_controls as c using (feature_key)
+            where a.feature_key = 'learning.readiness_checklists'
+              and a.new_revision = c.revision
+              and a.reason like '%migration 20261213280000%'), 1,
+  'turning it on was recorded once');
 select is((select count(*)::int from private.readiness_checklist_versions where publication_status = 'published'), 6,
   'six checklists are published');
 select is((select count(*)::int from private.content_checks c
@@ -54,6 +61,8 @@ select ok(has_function_privilege('service_role', 'public.publish_readiness_check
   'the service role can publish');
 
 -- Switch off: every caller gets an empty list.
+update private.site_feature_controls set enabled = false, release_ready = false
+  where feature_key = 'learning.readiness_checklists';
 select pg_temp.as_visitor();
 set local role anon;
 select is(public.get_readiness_checklists(), '[]'::jsonb, 'switch off: a visitor gets nothing');
