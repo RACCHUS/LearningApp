@@ -248,7 +248,7 @@ Each checklist is a **template**: content we author, check and version, never pe
 
 - Templates live in the database as versioned content (`readiness_checklist_versions`, public read of published versions only, service-role writes), in the same shape as the licence pathways. Each template version has a source edition, item sources and a freshness class: **V3** when any item states a rule or a date, V1 otherwise.
 - Checks go through `record_content_check`. The label shows on the checklist (current, overdue, could not confirm) and the report button sits in its details (FR-5, FR-6). FR-1's item kinds gain `readiness_checklist`, `aid_program` and `pathway_link` in an additive migration.
-- **Overdue stays visible** with its note (freshness decision 2). The licence pathways' older rule of hiding after 180 days conflicts with that decision; see [§12](#12-open-questions), question 6.
+- **Overdue stays visible** with its note (freshness decision 2). The licence pathways follow the same rule since migration `20261213240000` ([§12](#12-open-questions), question 6).
 - Every official link joins the monthly link check (`tool/check_official_links.py`).
 - A CI guard (extending `tool/verify_content_freshness.py`) fails a template without a source, a class or a check-by date.
 
@@ -327,7 +327,7 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 3. **Scorecard size and coverage:** whether certificate-level programs are in the field-of-study file (the documentation PDFs were unreadable) and the loaded size. Both are settled in NS-5 before import.
 4. **ETPL and Credential Engine** access and terms, for training programs that Scorecard lacks.
 5. **Apprenticeship.gov** offers no public API we could find. Links are enough for v1.
-6. **The licence pathways' 180-day hiding rule** (migration `20261012000006`, [REGULATOR_PATHWAY_FRESHNESS_AND_RENEWAL.md](docs/catalog/REGULATOR_PATHWAY_FRESHNESS_AND_RENEWAL.md)) hides a pathway once its source check is older than 180 days. The owner's freshness decision 2 (overdue stays visible with a note) came later. This plan reuses the licence checklist, so the two rules should be reconciled. It is a separate change to an existing feature and is proposed as its own follow-up, not done here.
+6. **Resolved (2026-12-07): licence pathways now stay visible when overdue.** Migration `20261213240000_license_pathways_stay_visible_when_overdue.sql` (being built in another session at the owner's request) recreates the read policy without the 180-day clause. Overdue pathways stay visible with the freshness note, as freshness decision 2 requires. Publishing a new revision still needs a source check from the last 180 days. The reused licence checklist follows the same rule.
 7. **Reminders for personal deadlines** (FAFSA, applications): useful, but they are notifications, so they wait for a separate decision under the study-reminders switch.
 
 ---
