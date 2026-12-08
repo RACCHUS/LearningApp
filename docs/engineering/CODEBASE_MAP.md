@@ -100,9 +100,9 @@ Learner feature (switch `learning.excel_workbook_check`): a workbook is checked 
 
 ## Content freshness {#freshness}
 <!-- map-ref path="lib/widgets/content/freshness_label.dart" role="owner" -->
-- FR-3 labels (`content.freshness_labels`); review list: `get_curriculum_freshness`, `check_official_links.py`.
+- FR-3 labels (`content.freshness_labels`); FR-6 answers: `freshness_report_back.dart`; review list: `get_curriculum_freshness`, `check_official_links.py`.
 <!-- map-ref path="test/widgets/content/freshness_label_test.dart" role="test" -->
-- Tests: this, `verify_content_freshness.py`.
+- Tests: this, `freshness_report_back_test.dart`, `verify_content_freshness.py`.
 
 ## Community lessons and refresh proposals {#contributions}
 
@@ -195,13 +195,15 @@ Gate `learning.scratchpad` (OFF) plus a Settings opt-in. One blank pad per quest
 
 ## People and Manager mode {#people}
 
-Gates `people.manager_mode` (all RPCs), `people.assignments_in_learn` (Learn), `people.note_replies` (Phase 4). Plans: `LEARNINGAPP_MANAGER_MODE_*`.
+Gates `people.manager_mode` (RPCs), `people.assignments_in_learn` (Learn), `people.note_replies`, `people.study_partners`. Plans: `LEARNINGAPP_MANAGER_MODE_*`.
 <!-- map-ref path="supabase/migrations/20261213070000_manager_mode_foundation.sql" role="owner" -->
 - Server: `private` tables, no grants; RPCs start with `private.manager_require_caller()`; another person only via `private.manager_can_see`.
 <!-- map-ref path="supabase/tests/manager_mode_test.sql" role="test" -->
 <!-- map-ref path="lib/screens/people/people_screen.dart" role="owner" -->
 - App: `lib/*/people/`, `people_provider.dart`; Learn's suggestion in `next_action_engine.dart` (case 2a). Tests: `test/screens/people/`.
 <!-- map-ref path="supabase/migrations/20261213150000_child_profiles.sql" role="owner" -->
+<!-- map-ref path="supabase/migrations/20261213210000_manager_groups_and_organisations.sql" role="owner" -->
+- Groups and orgs (Phase 3): `people.group_tools`, `people.organisations`; workplace limits are row triggers that hold switches off; school hooks `private.manager_organisation_allows_minors`, `private.manager_group_shows_questions`. App: `group_tools.dart`, `organisations_card.dart`, `organisation_screen.dart`. Tests: `manager_mode_groups_orgs_test.sql`, `test/screens/people/people_groups_orgs_test.dart`.
 - Children's profiles: `people.child_profiles`, latched OFF until a legal review is recorded (plan `LEARNINGAPP_CHILD_PROFILES_IMPLEMENTATION_PLAN_V1_0_2026-12-07.md`). `private.is_child_profile()`, row triggers; `lib/services/people/family_device.dart`. Tests: `child_profiles_test.sql`, `test/widgets/people/child_profiles_card_test.dart`.
 
 ## Auth {#auth}

@@ -112,6 +112,26 @@ class ModerationService {
         : const <String, dynamic>{'available': false};
   }
 
+  /// Moderators only: who was reported as a study partner, kept until the
+  /// report is resolved. `available` is false once it is gone.
+  Future<Map<String, dynamic>> fetchReportedStudyPartner(String reportId) async {
+    final response = await _supabase.rpc(
+      'get_reported_study_partner',
+      params: {'p_report': reportId},
+    );
+    return response is Map
+        ? Map<String, dynamic>.from(response)
+        : const <String, dynamic>{'available': false};
+  }
+
+  /// Administrators only: bar an account from study partners, or lift it.
+  Future<void> setStudyPartnerBar(String userId, {required bool barred}) async {
+    await _supabase.rpc(
+      'admin_bar_from_study_partners',
+      params: {'p_user': userId, 'p_barred': barred},
+    );
+  }
+
   /// Fetch past moderation actions for audit and history review.
   Future<List<ModerationAction>> fetchActionHistory({
     String? reportId,

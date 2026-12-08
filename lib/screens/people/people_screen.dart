@@ -6,12 +6,16 @@ import 'package:learning_pwa/models/people/people_models.dart';
 import 'package:learning_pwa/models/people/people_reply_models.dart';
 import 'package:learning_pwa/providers/display_name_provider.dart';
 import 'package:learning_pwa/providers/people_provider.dart';
+import 'package:learning_pwa/providers/study_partners_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/people/child_profiles_card.dart';
 import 'package:learning_pwa/widgets/people/for_me_section.dart';
+import 'package:learning_pwa/widgets/people/group_tools.dart';
+import 'package:learning_pwa/widgets/people/organisations_card.dart';
 import 'package:learning_pwa/widgets/people/people_forms.dart';
 import 'package:learning_pwa/widgets/people/reply_widgets.dart';
+import 'package:learning_pwa/widgets/people/study_partners_section.dart';
 
 /// Progress › People (owner decision 11). The manager's side is called
 /// Manager mode; the learner's side names the person ("Shared with Mum").
@@ -33,6 +37,9 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
       if (!mounted) return;
       refreshPeopleMessages(ref);
       ref.invalidate(learnSuggestionsProvider);
+      ref.invalidate(groupDetailsProvider);
+      ref.invalidate(myOrganisationsProvider);
+      ref.invalidate(studyPartnersProvider);
     });
   }
 
@@ -52,6 +59,9 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
             onPressed: () {
               refreshPeopleMessages(ref);
               ref.invalidate(myAssignmentsProvider);
+              ref.invalidate(groupDetailsProvider);
+              ref.invalidate(myOrganisationsProvider);
+              ref.invalidate(studyPartnersProvider);
             },
           ),
           const HelpAction(),
@@ -220,6 +230,8 @@ class _PeopleBody extends ConsumerWidget {
           ),
         for (final g in overview.groups)
           _GroupCard(group: g, isAdult: overview.age == AgeBand.adult),
+        if (overview.age == AgeBand.adult) const OrganisationsCard(),
+        if (overview.age == AgeBand.adult) const StudyPartnersSection(),
         if (replies) ...[
           const SizedBox(height: DesignTokens.space4),
           const BlockedPeopleCard(),
@@ -315,17 +327,31 @@ class _MySharingCard extends ConsumerWidget {
       everything: share?.everything ?? true,
       courses: {...?share?.courses},
     );
+    final team = ref.read(groupDetailsProvider).valueOrNull?[group.id];
+    if (team != null && team.isTeam) {
+      value = ShareChoiceValue(
+        share: true,
+        everything: false,
+        courses: share == null ? {...team.courses} : {...share.courses},
+      );
+    }
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) => AlertDialog(
           title: Text('Share with ${group.name}'),
           content: SingleChildScrollView(
-            child: ShareChoice(
-              value: value,
-              allowNotYet: false,
-              onChanged: (v) => setState(() => value = v),
-            ),
+            child: team != null && team.isTeam
+                ? TeamShareChoice(
+                    courses: team.courses,
+                    value: value,
+                    onChanged: (v) => setState(() => value = v),
+                  )
+                : ShareChoice(
+                    value: value,
+                    allowNotYet: false,
+                    onChanged: (v) => setState(() => value = v),
+                  ),
           ),
           actions: [
             TextButton(
@@ -383,6 +409,9 @@ class _GroupCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final canInvite = isAdult && (group.iOwn || group.iManage);
+    final tools = ref.watch(peopleGroupToolsEnabledProvider);
+    final details = ref.watch(groupDetailsProvider).valueOrNull?[group.id];
+    final isTeam = details?.isTeam ?? false;
     return Card(
       key: ValueKey('people-group-${group.id}'),
       child: Padding(
@@ -392,6 +421,15 @@ class _GroupCard extends ConsumerWidget {
           children: [
             Text(group.name, style: theme.textTheme.titleMedium),
             const SizedBox(height: DesignTokens.space2),
+            if (details != null) TeamLimitsLine(details: details),
+            if (tools && details != null && details.studyGroup)
+              Padding(
+                padding: const EdgeInsets.only(bottom: DesignTokens.space2),
+                child: Text(
+                  'A study group: everyone here can share their progress and help each other.',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
             for (final m in group.members)
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -399,10 +437,17 @@ class _GroupCard extends ConsumerWidget {
                 title: Text(m.displayName),
                 subtitle: Text(_role(m)),
                 trailing: group.iOwn && !m.isMe
-                    ? IconButton(
-                        tooltip: 'Remove ${m.displayName} from the group',
-                        icon: const Icon(Icons.person_remove_outlined),
-                        onPressed: () => _remove(context, ref, m),
+                    ? Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (tools)
+                            MemberRolesMenu(group: group, member: m, isTeam: isTeam),
+                          IconButton(
+                            tooltip: 'Remove ${m.displayName} from the group',
+                            icon: const Icon(Icons.person_remove_outlined),
+                            onPressed: () => _remove(context, ref, m),
+                          ),
+                        ],
                       )
                     : null,
               ),
@@ -449,6 +494,7 @@ class _GroupCard extends ConsumerWidget {
                   ),
               ],
             ),
+            GroupToolsRow(group: group, details: details),
           ],
         ),
       ),
@@ -458,7 +504,10 @@ class _GroupCard extends ConsumerWidget {
   Future<void> _invite(BuildContext context, WidgetRef ref) async {
     await showDialog<bool>(
       context: context,
-      builder: (_) => InviteDialog(group: group),
+      builder: (_) => InviteDialog(
+        group: group,
+        forTeam: ref.read(groupDetailsProvider).valueOrNull?[group.id]?.isTeam ?? false,
+      ),
     );
     ref.invalidate(peopleOverviewProvider);
   }
@@ -466,7 +515,7 @@ class _GroupCard extends ConsumerWidget {
   Future<void> _run(BuildContext context, WidgetRef ref, Future<void> Function() f) async {
     try {
       await f();
-      ref.invalidate(peopleOverviewProvider);
+      refreshPeopleGroups(ref);
     } catch (e) {
       if (context.mounted) _snack(context, peopleProblemText(e));
     }

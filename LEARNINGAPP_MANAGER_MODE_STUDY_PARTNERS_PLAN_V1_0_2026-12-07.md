@@ -2,7 +2,7 @@
 
 ## Implementation Plan — v1.0 (2026-12-07)
 
-**Status:** accepted under the owner's standing delegation ("all your calls"); the owner asked on 2026-12-07 to start phases 4, 5, 6 and 8 in parallel. Nothing is built yet. The switch stays **OFF** in production until report and block (SP-2, which waits on Phase 4) are live **and** the owner says yes in chat.
+**Status:** accepted under the owner's standing delegation ("all your calls"); the owner asked on 2026-12-07 to start phases 4, 5, 6 and 8 in parallel. Built in #569 (SP-1 and SP-2). The switch stayed **OFF** in production until report and block were live **and** the owner said yes in chat; **ON since 2026-12-07** (owner: "Approve all four"; migration `20261213190000`, after the web release with #569).
 **Baseline:** `origin/main` at `5f394897`, newest migration `20261213110000`.
 **Source:** [docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md](docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md) §2.5, Part 3 row 8, Part 4 decision 8 ("wanted, kept last: adults only, opt-in per course, no private messages at first, report and block from the first day"). Builds on the Phase 2 plan [LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md](LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md) and its migration `20261213070000_manager_mode_foundation.sql`. Changes none of the owner's decisions.
 **Binding constraints, unchanged:** one owner, AI builds and reviews, zero spend; append-only migrations through the guarded deploy path; default-OFF switch with a real server gate (AGENTS.md FLAG-010); three navigation destinations, nothing new on Learn; no badges; no analytics beyond the existing notice kinds and no notice version bump.
@@ -161,6 +161,8 @@ Each one: full local CI (every `jobs.verify` step, `flutter test`, pgTAP on the 
 | **SP-0** | This plan | — |
 | **SP-1** | Server (§3–§5, switch row OFF, age triggers, pgTAP) and app (§6 without Report/Block), switch key in Dart, codebase map, ANA-007 *Deleted* list | — |
 | **SP-2** | Report, block and the administrator bar (§7), with tests and the two buttons | Phase 4's report and block merged |
+
+*As built (2026-12-07):* Phase 4 merged (#567) before SP-1 did, so SP-1 and SP-2 went out as one pull request and one migration (`20261213170000_study_partners.sql`). Phase 4 merged no `people_can_report` helper and no person target type; the names used are `private.people_block` and `private.people_blocked_between`, a `study_partner` report target (the pairing id), `report_study_partner`, `block_study_partner`, `get_reported_study_partner` (moderators) and `admin_bar_from_study_partners`. A trigger on `private.people_blocks` ends the pairings of any two people blocked anywhere in Manager mode.
 
 After SP-2 is deployed: the walk again, then the report to the owner with the wording and a request to switch on. Turning on is its own migration after the owner's yes.
 

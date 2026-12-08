@@ -42,6 +42,8 @@ List<Override> peopleOverrides(
   bool enabled = true,
   bool hasAccount = true,
   bool replies = false,
+  bool groupTools = false,
+  bool organisations = false,
   List<LearningContext> contexts = const [],
   String displayName = 'Sam',
 }) =>
@@ -49,6 +51,8 @@ List<Override> peopleOverrides(
       peopleFeatureEnabledProvider.overrideWithValue(enabled),
       peopleAccountReadyProvider.overrideWithValue(hasAccount),
       peopleRepliesEnabledProvider.overrideWithValue(enabled && replies),
+      peopleGroupToolsEnabledProvider.overrideWithValue(enabled && groupTools),
+      peopleOrganisationsEnabledProvider.overrideWithValue(enabled && organisations),
       peopleServiceProvider.overrideWithValue(server.service),
       learningContextsProvider.overrideWith((_) => _StubContexts(contexts)),
       displayNameProvider.overrideWith((_) async => displayName),
