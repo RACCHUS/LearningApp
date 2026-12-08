@@ -7,6 +7,7 @@ import '../../providers/learning_context_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/pathways/program_card.dart';
+import '../../widgets/pathways/training_for_occupation_section.dart';
 import '../../widgets/taxonomy/cip_detail_sheet.dart';
 
 /// Comprehensive Occupation Detail View
@@ -468,6 +469,10 @@ class OccupationDetailScreen extends ConsumerWidget {
                 // College Scorecard programs (content.schools_and_programs;
                 // hidden while off).
                 ProgramsLeadHereSection(occupationCode: occ.code),
+
+                // Training, certification and license links
+                // (content.pathway_directory, NS-7; hidden while off).
+                TrainingForOccupationSection(occupationCode: occ.code),
 
                 // Pedagogical safeguards notice
                 _buildPedagogicalSafeguardsNotice(theme),

@@ -13,6 +13,25 @@ abstract final class PathwayTexts {
   static const officialPage = 'Official page';
   static const linkCopied = "The page couldn't open, so its address was copied.";
 
+  // Training & apprenticeships (next steps plan NS-7). Learner-facing:
+  // owner approval before content.pathway_directory is turned on.
+  static const trainingTitle = 'Training & apprenticeships';
+  static const trainingEntrySubtitle = 'Apprenticeships, training and free local help';
+  static const trainingIntro =
+      'Official places to find training, apprenticeships and job help. Each one is free. '
+      'LearningApp does not rank them or say who qualifies.';
+  static const trainingHereTitle = 'Training, certifications and licenses';
+  static const trainingHereNote =
+      'Official lists for this job from CareerOneStop, shown on O*NET OnLine. LearningApp has not '
+      'checked what each license or certification needs: the agency or organization that issues it decides.';
+  static const trainingStateLabel = 'State';
+  static String trainingProgramsIn(String state) => 'Training programs in $state';
+  static String licensesIn(String state) => 'Licenses in $state';
+  static const certificationsLink = 'Certifications for this job';
+  static const trainingOverviewLink = 'Training and apprenticeship titles for this job';
+  static const trainingMoreLink = 'Apprenticeships and local help';
+  static const trainingCredit = 'Lists: CareerOneStop (U.S. Department of Labor), via O*NET OnLine';
+
   // Schools & programs (NS-5, College Scorecard).
   static const schoolsTitle = 'Schools & programs';
   static const schoolsEntrySubtitle =

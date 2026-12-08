@@ -52,6 +52,15 @@ class NextStepsSection extends ConsumerWidget {
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push('/paying-for-school'),
         ),
+      if (ref.watch(pathwayDirectoryEnabledProvider))
+        ListTile(
+          key: const Key('library-next-steps-training'),
+          leading: const Text('🛠️', style: TextStyle(fontSize: 20)),
+          title: const Text(PathwayTexts.trainingTitle),
+          subtitle: const Text(PathwayTexts.trainingEntrySubtitle),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/training-apprenticeships'),
+        ),
       if (ref.watch(jobSearchGuideEnabledProvider))
         ListTile(
           key: const Key('library-next-steps-job-search-guide'),

@@ -728,6 +728,19 @@ final routerProvider = Provider<GoRouter>((ref) {
           builder: () => schools_programs.SchoolsProgramsScreen(),
         ),
       ),
+      // Training & apprenticeships (content.pathway_directory, NS-7).
+      GoRoute(
+        path: '/training-apprenticeships',
+        name: 'training-apprenticeships',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: pathway_topic.loadLibrary,
+          builder: () => pathway_topic.PathwayTopicScreen(
+            topic: 'training',
+            title: PathwayTexts.trainingTitle,
+            intro: PathwayTexts.trainingIntro,
+          ),
+        ),
+      ),
       // Paying for school (content.pathway_directory, NS-6). Empty while
       // the switch is off or on a child's profile.
       GoRoute(
