@@ -15,6 +15,8 @@ class LinkCheckTests(unittest.TestCase):
         files = {f for fs in urls.values() for f in fs}
         self.assertTrue(any(f.endswith(".companion.json") for f in files))
         self.assertTrue(any(f.endswith(".bridge.json") for f in files))
+        # So are the readiness checklists' sources.
+        self.assertIn("readiness_checklists.json", files)
 
     def test_dead_means_an_error_status_or_no_response(self):
         self.assertFalse(c.is_dead(200))

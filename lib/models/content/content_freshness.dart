@@ -12,7 +12,8 @@ enum FreshnessItemKind {
   targetVersion('target_version'),
   officialLink('official_link'),
   licensePathway('license_pathway'),
-  examReferenceManifest('exam_reference_manifest');
+  examReferenceManifest('exam_reference_manifest'),
+  readinessChecklist('readiness_checklist');
 
   const FreshnessItemKind(this.wireName);
   final String wireName;

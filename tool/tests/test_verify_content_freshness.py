@@ -148,5 +148,82 @@ class TreeTests(unittest.TestCase):
         self.assertIn("due since 2027-01-31", overdue[0])
 
 
+SOURCE = {"title": "Filling out the FAFSA form", "url": "https://studentaid.gov/apply-for-aid/fafsa/filling-out"}
+CHECKLISTS = {
+    "schema_version": 1,
+    "about": "Test checklists.",
+    "check": {"checked_at": "2026-12-07", "checker_kind": "ai", "checker_label": "AI assistant",
+              "method": "Compared each item with its source."},
+    "checklists": [{
+        "key": "fafsa", "revision": 1, "title": "Filling out the FAFSA", "summary": "What to have ready.",
+        "suggested_for": ["academic_program"], "volatility_class": "V3", "check_by": "2027-09-30",
+        "items": [{"id": "account", "text": "Make a StudentAid.gov account.", "sources": [SOURCE]},
+                  {"id": "deadline", "text": "Note your deadlines.", "only_if": "under_18"}],
+        "sources": [SOURCE],
+    }],
+}
+
+
+class ChecklistTests(unittest.TestCase):
+    def tree(self, manifest: dict, published: dict | None = None) -> Path:
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(root, ignore_errors=True))
+        (root / "content" / "checklists").mkdir(parents=True)
+        (root / "content" / "checklists" / "readiness_checklists.json").write_text(
+            json.dumps(manifest), encoding="utf-8")
+        mig = root / "supabase" / "migrations"
+        mig.mkdir(parents=True)
+        body = json.dumps(published if published is not None else manifest, indent=2)
+        (mig / "1_lists.sql").write_text(
+            "SELECT public.publish_readiness_checklists($manifest$" + body + "$manifest$::jsonb);",
+            encoding="utf-8")
+        return root
+
+    def test_a_matching_manifest_passes(self):
+        self.assertEqual(v.check_checklists(self.tree(CHECKLISTS), TODAY), ([], []))
+
+    def test_the_migration_copy_must_match(self):
+        changed = copy.deepcopy(CHECKLISTS)
+        changed["checklists"][0]["title"] = "Something else"
+        errors, _ = v.check_checklists(self.tree(changed, published=CHECKLISTS), TODAY)
+        self.assertTrue(any("publishes different checklists" in e for e in errors))
+
+    def test_the_newest_publishing_migration_wins(self):
+        changed = copy.deepcopy(CHECKLISTS)
+        changed["checklists"][0]["revision"] = 2
+        root = self.tree(changed, published=CHECKLISTS)
+        (root / "supabase" / "migrations" / "2_lists.sql").write_text(
+            f"SELECT public.publish_readiness_checklists($manifest${json.dumps(changed)}$manifest$::jsonb);",
+            encoding="utf-8")
+        self.assertEqual(v.check_checklists(root, TODAY)[0], [])
+
+    def test_unknown_conditions_and_duplicate_ids_fail(self):
+        bad = copy.deepcopy(CHECKLISTS)
+        bad["checklists"][0]["items"][1]["only_if"] = "over_65"
+        bad["checklists"][0]["items"][1]["id"] = "account"
+        errors, _ = v.check_checklists(self.tree(bad), TODAY)
+        self.assertTrue(any("only_if" in e for e in errors))
+        self.assertTrue(any("unique slug" in e for e in errors))
+
+    def test_item_sources_must_be_listed_on_the_checklist(self):
+        bad = copy.deepcopy(CHECKLISTS)
+        bad["checklists"][0]["sources"] = [{"title": "Other", "url": "https://example.org/"}]
+        errors, _ = v.check_checklists(self.tree(bad), TODAY)
+        self.assertTrue(any("missing from the checklist's sources" in e for e in errors))
+
+    def test_a_check_and_check_by_date_are_required(self):
+        bad = copy.deepcopy(CHECKLISTS)
+        bad["check"]["checker_kind"] = "unknown"
+        bad["checklists"][0]["check_by"] = "2026-12-01"
+        errors, _ = v.check_checklists(self.tree(bad), TODAY)
+        self.assertTrue(any("checker_kind" in e for e in errors))
+        self.assertTrue(any("check_by must come after" in e for e in errors))
+
+    def test_overdue_checklists_are_reported_not_failed(self):
+        errors, overdue = v.check_checklists(self.tree(CHECKLISTS), date(2027, 10, 1))
+        self.assertEqual(errors, [])
+        self.assertEqual(overdue, ["content/checklists/readiness_checklists.json: fafsa: due since 2027-09-30"])
+
+
 if __name__ == "__main__":
     unittest.main()

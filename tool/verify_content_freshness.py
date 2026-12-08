@@ -15,6 +15,9 @@ Parts 2 and 6). Checks, with no network:
 * The database copy of the seeded FAQs: the newest migration that defines
   ``public.seed_pilot_community_faqs`` must carry each seeded FAQ's current
   title and answer, so a corrected answer cannot be left stale in production.
+* ``content/checklists/readiness_checklists.json`` (next-steps plan NS-1):
+  the shape the database accepts, a check and a check-by date on every
+  checklist, and the same JSON as the newest migration that publishes it.
 
 A passed check-by date is not an error: overdue content stays visible to
 learners with a note (owner decision, 2026-12-06), and failing CI on the
@@ -165,6 +168,137 @@ def check_seeded_faq_sql(root: Path, faqs: list) -> list[str]:
     return errors
 
 
+CHECKLIST_TARGET_TYPES = {
+    "career", "academic_program", "certification", "professional_license",
+    "licensure_exam", "standardized_exam", "curriculum_standard", "course",
+}
+CHECKLIST_CONDITIONS = {"under_18", "federal_job"}
+SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+CHECKLISTS = Path("content") / "checklists" / "readiness_checklists.json"
+PUBLISH_BLOCK = re.compile(
+    r"public\.publish_readiness_checklists\(\$manifest\$(.*?)\$manifest\$::jsonb\)", re.S)
+
+
+def _sources(value: object, where: str, errors: list[str], low: int = 0) -> list[dict]:
+    if not isinstance(value, list) or not low <= len(value) <= 10:
+        errors.append(f"{where}: needs {low}-10 sources")
+        return []
+    for j, src in enumerate(value):
+        sw = f"{where}[{j}]"
+        if not isinstance(src, dict) or set(src) != {"title", "url"}:
+            errors.append(f"{sw}: must be {{title, url}}")
+            continue
+        if not _text(src.get("title"), 2, 300):
+            errors.append(f"{sw}: title needs 2-300 characters")
+        if not (isinstance(src.get("url"), str) and HTTPS.match(src["url"])):
+            errors.append(f"{sw}: url must be https")
+    return [s for s in value if isinstance(s, dict)]
+
+
+def check_checklists(root: Path, today: date) -> tuple[list[str], list[str]]:
+    """Readiness checklists: shape, check, check-by date and the migration copy."""
+    path = root / CHECKLISTS
+    if not path.exists():
+        return [], []
+    name = CHECKLISTS.as_posix()
+    errors: list[str] = []
+    overdue: list[str] = []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("schema_version") != 1:
+        errors.append(f"{name}: schema_version must be 1")
+    check = data.get("check") or {}
+    checked = _day(check.get("checked_at"), f"{name}: check.checked_at", errors)
+    if checked and checked > today:
+        errors.append(f"{name}: a check cannot be in the future")
+    if check.get("checker_kind") not in CHECKER_KINDS:
+        errors.append(f"{name}: check.checker_kind must be one of {sorted(CHECKER_KINDS)}")
+    if not _text(check.get("checker_label"), 3, 120):
+        errors.append(f"{name}: check.checker_label needs 3-120 characters")
+    if not _text(check.get("method"), 10, 500):
+        errors.append(f"{name}: check.method needs 10-500 characters")
+    checklists = data.get("checklists")
+    if not isinstance(checklists, list) or not checklists:
+        return errors + [f"{name}: no checklists"], overdue
+    keys: set[str] = set()
+    for i, c in enumerate(checklists):
+        key = c.get("key") if isinstance(c, dict) else None
+        where = f"{name}: {key or i}"
+        if not isinstance(c, dict):
+            errors.append(f"{where}: must be an object")
+            continue
+        unknown = set(c) - {"key", "revision", "title", "summary", "suggested_for", "volatility_class",
+                            "check_by", "items", "sources"}
+        if unknown:
+            errors.append(f"{where}: unknown keys {sorted(unknown)}")
+        if not (isinstance(key, str) and SLUG.match(key) and len(key) <= 60) or key in keys:
+            errors.append(f"{where}: key must be a unique slug")
+        keys.add(str(key))
+        if not isinstance(c.get("revision"), int) or c["revision"] < 1:
+            errors.append(f"{where}: revision must be a whole number from 1")
+        if not _text(c.get("title"), 3, 120):
+            errors.append(f"{where}: title needs 3-120 characters")
+        if not _text(c.get("summary"), 3, 300):
+            errors.append(f"{where}: summary needs 3-300 characters")
+        if not isinstance(c.get("suggested_for"), list) or set(c["suggested_for"]) - CHECKLIST_TARGET_TYPES:
+            errors.append(f"{where}: suggested_for must list goal types from {sorted(CHECKLIST_TARGET_TYPES)}")
+        if c.get("volatility_class") not in {"V1", "V3"}:
+            errors.append(f"{where}: volatility_class must be V1 or V3")
+        due = _day(c.get("check_by"), f"{where}.check_by", errors)
+        if due and checked and due <= checked:
+            errors.append(f"{where}: check_by must come after the check")
+        if due and due <= today:
+            overdue.append(f"{where}: due since {due.isoformat()}")
+        items = c.get("items")
+        if not isinstance(items, list) or not 1 <= len(items) <= 30:
+            errors.append(f"{where}: needs 1-30 items")
+            items = []
+        cited: list[dict] = []
+        ids: set[str] = set()
+        for j, item in enumerate(items):
+            iw = f"{where}.items[{j}]"
+            if not isinstance(item, dict):
+                errors.append(f"{iw}: must be an object")
+                continue
+            if set(item) - {"id", "text", "why", "only_if", "sources"}:
+                errors.append(f"{iw}: unknown keys {sorted(set(item) - {'id', 'text', 'why', 'only_if', 'sources'})}")
+            iid = item.get("id")
+            if not (isinstance(iid, str) and SLUG.match(iid) and len(iid) <= 60) or iid in ids:
+                errors.append(f"{iw}: id must be a unique slug")
+            ids.add(str(iid))
+            if not _text(item.get("text"), 3, 500):
+                errors.append(f"{iw}: text needs 3-500 characters")
+            if "why" in item and not _text(item.get("why"), 3, 500):
+                errors.append(f"{iw}: why needs 3-500 characters")
+            if "only_if" in item and item["only_if"] not in CHECKLIST_CONDITIONS:
+                errors.append(f"{iw}: only_if must be one of {sorted(CHECKLIST_CONDITIONS)}")
+            if "sources" in item:
+                cited += _sources(item["sources"], f"{iw}.sources", errors, low=1)
+        listed = _sources(c.get("sources"), f"{where}.sources", errors, low=1)
+        listed_urls = {s.get("url") for s in listed}
+        for src in cited:
+            if src.get("url") not in listed_urls:
+                errors.append(f"{where}: item source {src.get('url')} is missing from the checklist's sources")
+
+    latest = None
+    for mig in sorted((root / "supabase" / "migrations").glob("*.sql")):
+        found = PUBLISH_BLOCK.findall(mig.read_text(encoding="utf-8"))
+        if found:
+            latest = (mig, found[-1])
+    if latest is None:
+        errors.append(f"{name}: no migration publishes it (public.publish_readiness_checklists)")
+    else:
+        try:
+            published = json.loads(latest[1])
+        except json.JSONDecodeError as exc:
+            published = None
+            errors.append(f"{latest[0].name}: the published checklist JSON does not parse ({exc})")
+        if published is not None and published != data:
+            errors.append(
+                f"{latest[0].name}: publishes different checklists from {name}; add a migration that "
+                "publishes the changed checklists with a new revision")
+    return errors, overdue
+
+
 def collect(root: Path = ROOT, today: date | None = None) -> tuple[list[str], list[str]]:
     """Returns (errors, overdue) for every fact-bearing file under ``root``."""
     today = today or date.today()
@@ -195,6 +329,10 @@ def collect(root: Path = ROOT, today: date | None = None) -> tuple[list[str], li
         errs, due = check_block(lesson.get("freshness"), where, today)
         errors += errs
         note(where, due)
+
+    errs, due_lists = check_checklists(root, today)
+    errors += errs
+    overdue += due_lists
 
     for path in sorted((root / "content" / "gated_lessons").glob("*.json")):
         where = f"content/gated_lessons/{path.name}"

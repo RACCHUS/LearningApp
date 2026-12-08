@@ -263,6 +263,14 @@ Schools, Manager mode Phase 7 ([`LEARNINGAPP_MANAGER_MODE_SCHOOLS_PLAN_V1_0_2026
 |---|---|---|
 | **J5** | **Teachers asked to help a class (product doc Part 3 row 7).** School records fall under FERPA and COPPA and a school contract; what teachers see must never become a grade book or a discipline tool, and students must not see each other. | §5.5 People gains **Schools** (owners and teachers) and **Your classes** (students), a join screen that lists what teachers see, a class screen in name order without scores and a student screen for the class's courses only, both carrying the purpose line; Admin gains **Schools** for the legal review and each school's signed agreement. Leaving a class, leaving a school's staff and ending a school always work. |
 
+### 1.21 Changes in v1.18 (2026-12-08)
+
+Readiness checklists, step NS-1 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §7, built behind `learning.readiness_checklists` (off).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J6** | **Learners who reach their goal still don't know what to bring to the next step:** the papers for a first job, what a college application asks for, the FAFSA, a scholarship, an apprenticeship (plan §1). Generic advice online is often wrong, out of date or a scam. | [`../library.md`](../library.md) §5.4 gains **Checklists for your next step** on the target detail screen: six lists checked against official pages, each with a freshness label and per-item sources (or **General advice**), suggested by goal type, add or remove any. Ticks stay on the device and never count toward readiness (the P2h rule); nothing on Learn, no reminders, hidden on a child's profile. |
+
 ### 1.22 Changes in v1.19 (2026-12-08)
 
 The *Getting the job* lesson, step NS-2 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §6, built behind `learning.job_search_guide` (off).

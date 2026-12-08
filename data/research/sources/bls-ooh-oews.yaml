@@ -1,0 +1,23 @@
+# Source candidate (next-steps plan NS-0, LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md §3).
+# Not a reuse approval: the runtime policy is data/content_sources.json. Validate: python tool/verify_research.py
+id: bls-ooh-oews
+publisher: U.S. Bureau of Labor Statistics
+resource: Occupational Outlook Handbook and OEWS wage estimates
+canonical_url: https://www.bls.gov/ooh/
+locale: en-US
+subjects:
+- occupations
+- wages
+- outlook
+metadata_checked_at: '2026-12-08'
+license_claim: Public domain, cite BLS; OOH photographs are copyrighted and not used
+license_evidence_locator: https://www.bls.gov/opub/copyright-information.htm
+rights_review_state: verified
+permitted_actions:
+- discover
+- link
+- reference
+format: OOH XML compilation; OEWS Excel; API v2 with key
+recommendation: link_only
+decision_reason: Pay and demand belong to goal-journey step GJ-4; this plan only links
+  the OOH "How to become one" page

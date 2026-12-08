@@ -2,7 +2,7 @@
 
 ## Plan — v1.0 (2026-12-07)
 
-**Status:** Plan only. Nothing is built. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
+**Status:** NS-0 and NS-1 built (2026-12-08, switch `learning.readiness_checklists` off); NS-2 onward not started. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
 
 **What the owner asked (2026-12-07):** "three things we might not be aggregating that we might need to add to our plans: schools, colleges, programs, jobs, companies, scholarships, other things related to that. We probably should also have a resume builder and best tips to job search how to best get there. Might need thorough research for that. A resume builder. Checklist of things likely needed for a job, college, program and so on."
 
@@ -277,8 +277,8 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 
 | Step | What | Size | Depends on |
 |---|---|---|---|
-| **NS-0** | Source records: one `data/research/sources/*.yaml` per source in §3 with its rights state. Confirm every **to verify** in §3 in a real browser, including CareerOneStop's download licence, studentaid.gov reuse, the Credential Engine API, ETPL, and the Scorecard notice | S | — |
-| **NS-1** | Checklist templates (table, RPC, switch), the first six templates in §7.1 checked against their sources, goal-page attachment, ticks on the device, freshness kinds, CI guard. UI rules in `docs/ui/` in the same PR | M | NS-0 for the aid items |
+| **NS-0** ✅ | Source records: one `data/research/sources/*.yaml` per source in §3 with its rights state. Confirm every **to verify** in §3 in a real browser, including CareerOneStop's download licence, studentaid.gov reuse, the Credential Engine API, ETPL, and the Scorecard notice | S | — |
+| **NS-1** ✅ (switch off) | Checklist templates (table, RPC, switch), the first six templates in §7.1 checked against their sources, goal-page attachment, ticks on the device, freshness kinds, CI guard. UI rules in `docs/ui/` in the same PR | M | NS-0 for the aid items |
 | **NS-2** | *Getting the job* lesson with evidence labels and practice items, full-text read of each paper, independent review (D-16) | M | — |
 | **NS-3** | Résumé builder: device storage, one ATS-safe template, PDF, DOCX, text and JSON export and import, delete, shared-device notice, teen tips, hidden for children's profiles, the pgTAP "no server storage" test. Privacy policy sentence (owner's yes) | M–L | — |
 | **NS-4** | From the app: suggested lines from finished courses and readiness; O*NET skill words with the credit line; job-ad comparison on the device | M | NS-3; GJ-2 (goal reason) helps but isn't required |
@@ -322,8 +322,8 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 
 ## 12. Open questions
 
-1. **CareerOneStop download licence:** the downloads appear on data.gov as DOL datasets, but the terms page refused automated reading. NS-0 confirms it in a browser. Until then the certification and licence lists are links only.
-2. **studentaid.gov and ed.gov reuse notices** could not be read. Short facts with a link are fine either way. Copying longer text waits for NS-0.
+1. **Resolved in NS-0 (2026-12-08): CareerOneStop data may be reused with a citation** (its "Cite this website" page, read in a browser). Its Web API takes no new registrations, so downloads are the route. The Scholarship Finder is licensed from Gale and stays a link only. Records: `data/research/sources/careeronestop-*.yaml`.
+2. **studentaid.gov reuse notice** still did not load in a browser on 2026-12-08. The checklists state short facts in our own words with the official link, which needs no reuse grant; the record stays `in_review` (`data/research/sources/studentaid-gov.yaml`).
 3. **Scorecard size and coverage:** whether certificate-level programs are in the field-of-study file (the documentation PDFs were unreadable) and the loaded size. Both are settled in NS-5 before import.
 4. **ETPL and Credential Engine** access and terms, for training programs that Scorecard lacks.
 5. **Apprenticeship.gov** offers no public API we could find. Links are enough for v1.

@@ -15,6 +15,7 @@ import 'package:learning_pwa/services/fast_preference_store.dart';
 import 'package:learning_pwa/services/hive_service.dart';
 import 'package:learning_pwa/services/learning_support/support_session_store.dart';
 import 'package:learning_pwa/services/offline/learning_event_outbox.dart';
+import 'package:learning_pwa/services/readiness_checklist_service.dart';
 import 'package:learning_pwa/services/study_reminder_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -203,6 +204,9 @@ void main() {
       expect(prefixes, contains(ModelCapabilityStore.keyPrefix));
       expect(prefixes, contains(SupportSessionStore.keyPrefix));
       expect(prefixes, contains(GuestProgressAdoption.declinedKeyPrefix));
+      expect(prefixes, contains(ReadinessChecklistStore.keyPrefix));
+      expect(ReadinessChecklistStore.storageKey(_me, 'goal-1'),
+          startsWith('${ReadinessChecklistStore.keyPrefix}$_me'));
       expect(prefixes, contains(LearningEventOutbox.storageKeyForUser('')));
     });
 
