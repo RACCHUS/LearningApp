@@ -2,7 +2,7 @@
 
 ## Plan — v1.0 (2026-12-07)
 
-**Status:** NS-0 and NS-1 built (2026-12-08, switch `learning.readiness_checklists` off); NS-2 onward not started. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
+**Status:** NS-0 and NS-1 built; the readiness checklists are on since 2026-12-08 (texts approved by the owner, migration `20261213280000`). NS-2 (#583) and NS-3 (#585) are built with their switches off. NS-4 onward not started. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
 
 **What the owner asked (2026-12-07):** "three things we might not be aggregating that we might need to add to our plans: schools, colleges, programs, jobs, companies, scholarships, other things related to that. We probably should also have a resume builder and best tips to job search how to best get there. Might need thorough research for that. A resume builder. Checklist of things likely needed for a job, college, program and so on."
 
@@ -278,7 +278,7 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 | Step | What | Size | Depends on |
 |---|---|---|---|
 | **NS-0** ✅ | Source records: one `data/research/sources/*.yaml` per source in §3 with its rights state. Confirm every **to verify** in §3 in a real browser, including CareerOneStop's download licence, studentaid.gov reuse, the Credential Engine API, ETPL, and the Scorecard notice | S | — |
-| **NS-1** ✅ (switch off) | Checklist templates (table, RPC, switch), the first six templates in §7.1 checked against their sources, goal-page attachment, ticks on the device, freshness kinds, CI guard. UI rules in `docs/ui/` in the same PR | M | NS-0 for the aid items |
+| **NS-1** ✅ (on 2026-12-08) | Checklist templates (table, RPC, switch), the first six templates in §7.1 checked against their sources, goal-page attachment, ticks on the device, freshness kinds, CI guard. UI rules in `docs/ui/` in the same PR | M | NS-0 for the aid items |
 | **NS-2** | *Getting the job* lesson with evidence labels and practice items, full-text read of each paper, independent review (D-16) | M | — |
 | **NS-3** | Résumé builder: device storage, one ATS-safe template, PDF, DOCX, text and JSON export and import, delete, shared-device notice, teen tips, hidden for children's profiles, the pgTAP "no server storage" test. Privacy policy sentence (owner's yes) | M–L | — |
 | **NS-4** | From the app: suggested lines from finished courses and readiness; O*NET skill words with the credit line; job-ad comparison on the device | M | NS-3; GJ-2 (goal reason) helps but isn't required |
