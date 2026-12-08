@@ -303,7 +303,10 @@ SELECT is_empty($$
        'private.content_review_evidence.recorded_by', 'private.prompt_golden_runs.recorded_by',
        'private.content_version_decisions.decided_by', 'private.catalog_duplicate_dismissals.dismissed_by',
        'private.product_analytics_eligibility_changes.changed_by',
-       'private.partner_barred.barred_by')$$,
+       'private.partner_barred.barred_by',
+       -- a school's agreement record outlives the people who asked, recorded or ended it
+       'private.school_agreements.requested_by', 'private.school_agreements.recorded_by',
+       'private.school_agreements.ended_by')$$,
   'Every foreign key that keeps a row after its person is deleted has been reviewed');
 SELECT is_empty($$
   SELECT c.table_schema || '.' || c.table_name || '.' || c.column_name

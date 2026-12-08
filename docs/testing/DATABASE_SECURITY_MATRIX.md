@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 158 test files, 4117 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 159 test files, 4263 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -26,7 +26,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Content, lessons & import | 19 | 410 | 11 | 12 | 114 | 26 | 2 |
 | Catalog, taxonomy & versioning | 16 | 331 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
-| People & Manager mode | 3 | 319 | 3 | 0 | 155 | 16 | 3 |
+| People & Manager mode | 4 | 465 | 4 | 0 | 223 | 19 | 3 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
 | Other | 71 | 1799 | 23 | 38 | 488 | 136 | 8 |
 
@@ -140,6 +140,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `marketing_feature_control_foundation_test.sql` | Feature controls & cost | 15 | anon, authenticated | 1 | 4 | 0 | 0 |
 | `manager_mode_groups_orgs_test.sql` | People & Manager mode | 137 | anon, authenticated | 1 | 73 | 6 | 1 |
 | `manager_mode_replies_test.sql` | People & Manager mode | 91 | anon, authenticated | 1 | 37 | 5 | 1 |
+| `manager_mode_schools_test.sql` | People & Manager mode | 146 | anon, authenticated | 1 | 68 | 3 | 0 |
 | `manager_mode_test.sql` | People & Manager mode | 91 | anon, authenticated | 1 | 45 | 5 | 1 |
 | `schema_drift_backfill_test.sql` | Schema integrity | 8 | — | 0 | 0 | 0 | 0 |
 | `ai_managed_free_tier_test.sql` | Other | 29 | anon, authenticated | 3 | 6 | 0 | 0 |
