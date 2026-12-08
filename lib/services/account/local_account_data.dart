@@ -5,6 +5,7 @@ import 'package:learning_pwa/services/fast_preference_store.dart';
 import 'package:learning_pwa/services/hive_service.dart';
 import 'package:learning_pwa/services/people/family_device.dart';
 import 'package:learning_pwa/services/readiness_checklist_service.dart';
+import 'package:learning_pwa/services/resume/resume_store.dart';
 import 'package:learning_pwa/utils/account_owner.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,10 +18,14 @@ class LocalAccountData {
   const LocalAccountData({
     required this.hive,
     this.preferences = SharedPreferences.getInstance,
+    this.resumes = const ResumeStore(),
   });
 
   final HiveService hive;
   final Future<SharedPreferences> Function() preferences;
+
+  /// The résumé kept in this browser (NS-3).
+  final ResumeStore resumes;
 
   static const deviceSettings = {
     'settings',
@@ -60,6 +65,7 @@ class LocalAccountData {
       }
     }
     await hive.clearAccountData(userId);
+    await resumes.clearAccount(userId);
   }
 
   /// Removes only what this device keeps under [userId]'s own keys: for a
@@ -75,6 +81,7 @@ class LocalAccountData {
       }
     }
     await hive.clearAccountData(userId);
+    await resumes.delete(userId);
   }
 
   static bool _isAnothersKey(String key, String userId) =>

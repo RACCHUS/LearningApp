@@ -79,6 +79,17 @@ extension _LibraryBrowseSections on _LibraryScreenState {
             },
           ),
         ),
+      // Résumé (learning.resume_builder, NS-3): only while the switch is on,
+      // never on a child's profile.
+      if (ref.watch(resumeBuilderEnabledProvider))
+        ListTile(
+          key: const Key('library-resume'),
+          leading: const Icon(Icons.description_outlined),
+          title: const Text(ResumeTexts.libraryTitle),
+          subtitle: const Text(ResumeTexts.librarySubtitle),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/resume'),
+        ),
       const SizedBox(height: DesignTokens.space5),
 
       if (_selectedCategory != 'course') ...[
