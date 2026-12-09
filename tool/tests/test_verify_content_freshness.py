@@ -267,13 +267,24 @@ class DirectoryTests(unittest.TestCase):
 
     def test_topic_region_and_ids(self):
         bad = copy.deepcopy(DIRECTORY)
-        bad["sections"][0]["topic"] = "jobs"
+        bad["sections"][0]["topic"] = "pets"  # "jobs" is a topic since NS-9
         bad["sections"][0]["region"] = "Florida"
         bad["sections"][0]["entries"][1]["id"] = "fafsa"
         errors, _ = v.check_directory(self.tree(bad), TODAY)
         self.assertTrue(any("topic must be" in e for e in errors))
         self.assertTrue(any("region must be" in e for e in errors))
         self.assertTrue(any("unique slug" in e for e in errors))
+
+    def test_fallback_line_is_optional_but_checked(self):
+        good = copy.deepcopy(DIRECTORY)
+        good["sections"][0]["topic"] = "jobs"
+        good["sections"][0]["entries"][0]["fallback"] = "If the link doesn't open, search for it on the agency's site."
+        errors, _ = v.check_directory(self.tree(good), TODAY)
+        self.assertEqual(errors, [])
+        bad = copy.deepcopy(DIRECTORY)
+        bad["sections"][0]["entries"][0]["fallback"] = "x"
+        errors, _ = v.check_directory(self.tree(bad), TODAY)
+        self.assertTrue(errors)
 
     def test_entry_links_must_be_listed_sources(self):
         bad = copy.deepcopy(DIRECTORY)
