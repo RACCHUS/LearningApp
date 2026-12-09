@@ -74,6 +74,18 @@ The two CLEP courses were brought under the rule on 2026-12-03 (College Algebra 
 
 Checked in production with read-only queries: all 120 and 150 checks have a recorded review, and every link (124 and 150) is identical to the one in the held-out files. Both diagnostics were then taken on the live site as a guest, with some answers wrong on purpose. Each question carried the name of the concept it tests, and each concept got the score of its own answer (Algebra 4 of 8, Psychology 5 of 8), with no console errors. A signed-in sitting was not taken in production.
 
+**Published on 2026-12-09** (owner: "Yes, publish them") with the *Controlled curriculum ingestion* workflow from main at `aea78d11` (#601):
+
+| Course | Dry run | Publish run | Retired |
+|---|---|---|---|
+| College Algebra `2026-R7` | 48269556709 | 48272832242 | `2026-R6` |
+| Introductory Psychology `2026-R8` | 48270032832 | 48273150060 | `2026-R7` |
+| Prealgebra `OPENSTAX-EB2E29D-R10` | 48269569791 | 48273496265 | `OPENSTAX-EB2E29D-R9` |
+
+Checked in production as a guest with read-only queries. Each course has one published version. Every concept has at least one single-choice check a guest can be asked (67, 64 and 5 concepts). Prealgebra has 10 such checks, and its readiness coverage is `full` (5 of 5 objectives). College Algebra 1e ch. 1 also became `R10` in the repository, because `IMPORT_REVISION` is shared. Nothing in it changed, so it stays published as `R9`.
+
+The new diagnostic selection reached the live web app on 2026-12-09. The release was built from `aea78d11` (`main.dart.js` `af9b1837`), checked on the preview channel `diagnostic-spread`, then cloned to live. On the preview, a guest Prealgebra sitting asked from all five sections before any section repeated. A guest Psychology sitting asked eight concepts from eight different objectives, among them the new *Hypnosis* concept. Both scored each concept separately and logged no console errors.
+
 **College Algebra `2026-R5` published the same day** from main at `276c7070`: dry run 47207229492, publish run 47207681253, `2026-R4` retired. Production was compared with the held-out file by read-only query: 142 checks, all with a recorded review, all 146 concept links identical, the keys and questions of the 89 single-choice checks identical, and a servable check on all 60 concepts.
 
 All 22 new checks were then answered on the live site as a guest, in sittings of 8, 8 and 6. The normal diagnostic does not show them to a guest, so the question list was filtered inside the test browser; nothing on the server changed. Every question and its formulas displayed correctly under the right concept name, every answer was scored as intended (4 of 8, 6 of 8, 5 of 6), and there were no console errors. No signed-in sitting was taken in production.
