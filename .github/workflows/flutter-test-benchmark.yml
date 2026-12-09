@@ -6,6 +6,9 @@ name: Flutter Test Concurrency Benchmark
 # Each trial runs on its own fresh runner, so expect some machine-to-machine
 # noise; compare p50 across several trials, not single runs.
 # Runs on PRs that change the benchmark itself, and on manual dispatch.
+# Dependabot PRs are skipped: they only bump the pinned actions in this
+# file, and re-running the 20-trial matrix on every Dependabot rebase
+# measured nothing new.
 
 on:
   pull_request:
@@ -26,6 +29,7 @@ concurrency:
 jobs:
   trial:
     name: Benchmark flutter test (-j ${{ matrix.concurrency }}, trial ${{ matrix.trial }})
+    if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -94,7 +98,7 @@ jobs:
   summarize:
     name: Summarize concurrency benchmark
     needs: trial
-    if: ${{ always() }}
+    if: ${{ always() && github.event.pull_request.user.login != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
