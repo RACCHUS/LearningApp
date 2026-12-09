@@ -302,7 +302,7 @@ def check_checklists(root: Path, today: date) -> tuple[list[str], list[str]]:
 
 
 DIRECTORY = Path("content") / "pathways" / "pathway_directory.json"
-DIRECTORY_TOPICS = {"paying", "training", "licences"}
+DIRECTORY_TOPICS = {"paying", "training", "licences", "jobs", "school", "business", "hobbies"}
 DIRECTORY_BLOCK = re.compile(
     r"public\.publish_pathway_directory\(\$manifest\$(.*?)\$manifest\$::jsonb\)", re.S)
 
@@ -374,8 +374,10 @@ def check_directory(root: Path, today: date) -> tuple[list[str], list[str]]:
             if not isinstance(entry, dict):
                 errors.append(f"{ew}: must be an object")
                 continue
-            if set(entry) - {"id", "title", "text", "link"}:
-                errors.append(f"{ew}: unknown keys {sorted(set(entry) - {'id', 'title', 'text', 'link'})}")
+            if set(entry) - {"id", "title", "text", "link", "fallback"}:
+                errors.append(f"{ew}: unknown keys {sorted(set(entry) - {'id', 'title', 'text', 'link', 'fallback'})}")
+            if "fallback" in entry and not _text(entry.get("fallback"), 3, 300):
+                errors.append(f"{ew}: fallback needs 3-300 characters")
             eid = entry.get("id")
             if not (isinstance(eid, str) and SLUG.match(eid) and len(eid) <= 60) or eid in ids:
                 errors.append(f"{ew}: id must be a unique slug")

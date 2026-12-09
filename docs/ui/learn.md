@@ -25,6 +25,7 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 │                                                  │
 │  [ I know what I want ]  ( Help me figure it out )│
 │        filled                  tonal             │
+│   Already learned something? Put it to use →     │  ← only while learning.put_it_to_use is on
 │                   For example:                   │
 │  (CLEP College Algebra) (…) (Excel …) (…)        │  ← small buttons
 │                                                  │
@@ -59,6 +60,7 @@ This **is onboarding**. There is no welcome screen, setup wizard, daily-goal pic
   - *"I don't know what I want yet."* One question, "What would help you most?": pass an exam, earn a certification, prepare for a job or career, take a course, learn to read and write, or something else. Exam, certification and course open Library filtered to match (`/library?type=…`), and each is left out when that list would be empty (shown while it can't be checked). "Prepare for a job or career" opens a job search (below, jobs first). The reading answer opens the reading path. More questions can come later if one isn't enough.
   - *"I know my goal, not what I'm missing."* Search for the goal (trusted catalog, only goals with something to study), open it, and take its short check (the existing per-goal diagnostic, "Take Diagnostic") where it has one. The same search finds jobs by title from the O*NET job list that ships with the app, searched on the device, with the O*NET credit line. A job opens its page (`/taxonomy/occupation/<code>`). No match says so and links to Library search.
   - Job pages offer **Start Learning** only on linked goals with something to study. A linked goal with no lessons says "No lessons here yet." and opens the goal's page, where it can still be tracked (2026-12-09, figure-it-out plan FIO-0).
+- **Already learned something? Put it to use →** (v1.26, NS-9; a small text link straight under the two main choices, only while `learning.put_it_to_use` is on and never on a child's profile) → `/put-it-to-use` (see [library.md](library.md)). For people who finished a course, certificate or degree, here or anywhere else. It is small and compact so that on phones the reading card still ends above the bottom bar.
 - **Create your own →** (text link) → custom target/goal creation.
 - **How learning works here →** (text link) → opens Help at a short explainer: how practice, review and the honest knowledge check work. It is a Help topic, not a tour, and never opens by itself.
 - **Reading card** → the pictures path, for people learning to read and write (adults first, kids too). It is part of the zero state, not an add-on. Its rules come from [accessibility/non-reader-research.md](accessibility/non-reader-research.md) (rules 1–5); its look is in [visual/colors.md](visual/colors.md#reading-path) and [visual/text.md](visual/text.md):

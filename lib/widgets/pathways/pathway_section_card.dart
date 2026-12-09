@@ -73,6 +73,11 @@ class PathwaySectionCard extends StatelessWidget {
                         label: Text(e.linkTitle ?? PathwayTexts.officialPage),
                         onPressed: () => _open(context, e.linkUrl!),
                       ),
+                    if (e.fallback != null)
+                      Text(e.fallback!,
+                          key: Key('pathway-fallback-${section.key}-${e.id}'),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                              color: scam ? theme.colorScheme.onErrorContainer : theme.colorScheme.onSurfaceVariant)),
                   ],
                 ),
               ),

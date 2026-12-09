@@ -44,6 +44,7 @@ IconData helpIconForTopic(HelpTopic topic) => switch (topic.id) {
       'mock-exams' => Icons.assignment_turned_in_outlined,
       'completion-retention' => Icons.insights_outlined,
       'daily-study-goal' => Icons.flag_outlined,
+      'put-it-to-use' => Icons.rocket_launch_outlined,
       'motivation' => Icons.emoji_events_outlined,
       'create-learning-goal' => Icons.add_circle_outline_rounded,
       'account-settings' => Icons.settings_outlined,

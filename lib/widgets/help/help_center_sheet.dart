@@ -6,6 +6,8 @@ import 'package:learning_pwa/data/help_visual_guides.dart';
 import 'package:learning_pwa/l10n/app_localizations.dart';
 import 'package:learning_pwa/models/help_topic.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/providers/site_feature_provider.dart';
+import 'package:learning_pwa/services/governance/site_feature_service.dart';
 import 'package:learning_pwa/services/help_search_service.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_topic_view.dart';
@@ -47,6 +49,15 @@ Future<void> showHelpCenter(BuildContext context, {String? initialTopicId}) {
   );
 }
 
+/// Whether the switch a Help topic is about is on (fails closed).
+final helpTopicFeatureEnabledProvider = Provider.family<bool, String>((ref, key) {
+  return isSiteFeatureEnabled(
+    ref.watch(siteFeatureSnapshotProvider).valueOrNull,
+    key,
+    runtimeReady: SiteFeatureRuntime.snapshotEnabled,
+  );
+});
+
 class HelpCenterSheet extends ConsumerStatefulWidget {
   final String? initialTopicId;
 
@@ -64,6 +75,19 @@ class _HelpCenterSheetState extends ConsumerState<HelpCenterSheet> {
   HelpTopic? _selectedTopic;
   // A new visitor can find illustrated Help without knowing how to read.
   bool _pictureMode = true;
+
+  /// Help topics, without those about a switch that is off (or not known).
+  List<HelpTopic> _visibleTopics() {
+    try {
+      return [
+        for (final t in helpTopics)
+          if (t.featureKey == null || ref.watch(helpTopicFeatureEnabledProvider(t.featureKey!))) t,
+      ];
+    } on StateError {
+      // No ProviderScope in isolated tests: switch-gated topics stay hidden.
+      return [for (final t in helpTopics) if (t.featureKey == null) t];
+    }
+  }
 
   @override
   void initState() {
@@ -176,7 +200,8 @@ class _HelpCenterSheetState extends ConsumerState<HelpCenterSheet> {
       );
     }
 
-    final results = _searchService.search(helpTopics, _query);
+    final topics = _visibleTopics();
+    final results = _searchService.search(topics, _query);
     final isSearching = _query.trim().isNotEmpty;
 
     return Column(
@@ -272,7 +297,7 @@ class _HelpCenterSheetState extends ConsumerState<HelpCenterSheet> {
         Expanded(
           child: _pictureMode
               ? HelpVisualDirectory(
-                  topics: helpTopics,
+                  topics: topics,
                   onOpen: _openTopic,
                   onListen: _listenTopic,
                 )

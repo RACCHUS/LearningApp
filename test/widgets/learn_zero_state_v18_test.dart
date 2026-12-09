@@ -8,6 +8,7 @@ import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
+import 'package:learning_pwa/providers/put_it_to_use_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/providers/resume_from_app_provider.dart';
 import 'package:learning_pwa/services/pre_reader_audio_service.dart';
@@ -425,6 +426,31 @@ void main() {
         // the test font is far wider than the app's, so heights differ.
       },
     );
+
+    testWidgets('Put it to use: no link while the switch is off', (tester) async {
+      await pump(tester, router());
+      expect(find.byKey(const Key('zero-put-it-to-use-link')), findsNothing);
+    });
+
+    testWidgets('Put it to use: a small link under the choices, before the reading card on phones',
+        (tester) async {
+      final r = GoRouter(initialLocation: '/learn', routes: [
+        ...router().configuration.routes,
+        GoRoute(path: '/put-it-to-use', builder: (_, __) => const Scaffold(body: Text('put-it-to-use-page'))),
+      ]);
+      await pump(tester, r,
+          size: const Size(375, 732), overrides: [putItToUseEnabledProvider.overrideWithValue(true)]);
+      final link = find.byKey(const Key('zero-put-it-to-use-link'));
+      expect(link, findsOneWidget);
+      expect(find.text('Already learned something? Put it to use →'), findsOneWidget);
+      final choices = tester.getRect(find.byKey(const Key('zero-figure-it-out-btn')));
+      final card = tester.getRect(find.byKey(const Key('pre-reader-entry-card')));
+      expect(tester.getRect(link).top, greaterThan(choices.bottom));
+      expect(tester.getRect(link).bottom, lessThan(card.top));
+      await tester.tap(link);
+      await tester.pumpAndSettle();
+      expect(find.text('put-it-to-use-page'), findsOneWidget);
+    });
 
     testWidgets('phones without examples keep the offer line', (tester) async {
       await pump(tester, router(), size: const Size(375, 732));

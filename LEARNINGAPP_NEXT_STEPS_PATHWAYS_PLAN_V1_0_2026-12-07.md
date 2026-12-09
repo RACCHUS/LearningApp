@@ -2,13 +2,13 @@
 
 ## Plan — v1.0 (2026-12-07)
 
-**Status:** NS-0 to NS-7 built and on. NS-0 to NS-3 since 2026-12-08: the readiness checklists (migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 to NS-7 since 2026-12-08 ("Yes for learner texts", migration `20261213340000`): résumé help from the app (#588, `learning.resume_from_app`); schools and programs from College Scorecard (#589, `content.schools_and_programs`; imported nationally, about 16 MB of database); paying for school (#590) and training & apprenticeships (#591), both behind `content.pathway_directory`. Engineering calls: the official Scorecard host refuses GitHub's runners (HTTP 403), so the one-time import ran from the official files staged on a draft release and checked against their pinned SHA-256; CareerOneStop's bulk downloads refuse automated access (HTTP 403, 2026-12-08), so nothing is imported from CareerOneStop and the occupation page links O*NET OnLine's lists and the official American Job Center finder. NS-8 is not built (decision 7). Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
+**Status:** NS-0 to NS-7 built and on. NS-0 to NS-3 since 2026-12-08: the readiness checklists (migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 to NS-7 since 2026-12-08 ("Yes for learner texts", migration `20261213340000`): résumé help from the app (#588, `learning.resume_from_app`); schools and programs from College Scorecard (#589, `content.schools_and_programs`; imported nationally, about 16 MB of database); paying for school (#590) and training & apprenticeships (#591), both behind `content.pathway_directory`. Engineering calls: the official Scorecard host refuses GitHub's runners (HTTP 403), so the one-time import ran from the official files staged on a draft release and checked against their pinned SHA-256; CareerOneStop's bulk downloads refuse automated access (HTTP 403, 2026-12-08), so nothing is imported from CareerOneStop and the occupation page links O*NET OnLine's lists and the official American Job Center finder. NS-8 is not built (decision 7). NS-9 and NS-10 (*Put it to use* and *What I've learned*, §14, migration `20261213370000`) are built and deployed **off**; their words, the privacy sentence and turning them on wait for the owner (decisions 8–10). Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
 
 **What the owner asked (2026-12-07):** "three things we might not be aggregating that we might need to add to our plans: schools, colleges, programs, jobs, companies, scholarships, other things related to that. We probably should also have a resume builder and best tips to job search how to best get there. Might need thorough research for that. A resume builder. Checklist of things likely needed for a job, college, program and so on."
 
 **Why:** The app is strong at studying and at saying honestly whether someone is ready. [CHOOSING_GOALS_AND_AFTER_LEARNING.md](docs/product/CHOOSING_GOALS_AND_AFTER_LEARNING.md) adds a reason for each goal and a finish line ("You're ready — what's next?"). This plan fills in what is behind that finish line: where to go next (school, program, apprenticeship, licence, job), how to pay for it, what to bring (checklists), how to show what you learned (résumé) and how to get through the door (job search).
 
-**How it fits with what exists:** this plan **extends** step GJ-6 of the goal-journey plan ("Career job-ready kit") and feeds GJ-3 and GJ-5 (exam and licence finish lines). It reuses the career explorer, the CIP/SOC/O*NET taxonomy, the BLS demand import, the licence pathways and their checklist, the official-link directory, and the freshness labels and reports. It adds no fourth navigation destination and nothing to Learn.
+**How it fits with what exists:** this plan **extends** step GJ-6 of the goal-journey plan ("Career job-ready kit") and feeds GJ-3 and GJ-5 (exam and licence finish lines). It reuses the career explorer, the CIP/SOC/O*NET taxonomy, the BLS demand import, the licence pathways and their checklist, the official-link directory, and the freshness labels and reports. It adds no fourth navigation destination. Its only addition to Learn is one small link on the zero state to *Put it to use* (§14, the owner's choice of 2026-12-09).
 
 ---
 
@@ -266,6 +266,8 @@ All default **OFF**, are added to `lib/models/governance/site_feature_keys.dart`
 | `learning.resume_from_app` | NS-4 | **Nothing to gate on the server**: the O*NET words ship with the app and are searched on the device, the job ad is compared in memory, and the study lines use reads the app already makes. Client check only, and only where the résumé builder shows | Low; no cost (a 583 KB file, read only when the card opens) | The three cards are hidden; the builder is as in NS-3 |
 | `content.schools_and_programs` | NS-5 | `get_programs_for_occupation` and `search_programs` check the switch; the staging tables are private | Database size: about 17 MB for the national import (measured in NS-5, under the 40 MB limit); no request cost | Occupation page as today |
 | `content.pathway_directory` | NS-6, NS-7 (aid, training, apprenticeship, licence lists) | `get_pathway_directory` checks the switch | Low | Hidden |
+| `learning.put_it_to_use` | NS-9 | `get_pathway_directory` returns the `jobs`, `school`, `licences`, `business` and `hobbies` topics only while it is on (and only while `content.pathway_directory` is). The rest is links to what exists, gated where it lives | Low; no cost (links and a copyable prompt; nothing is sent to an AI) | No page, no Learn link, no Library row or search result, no Help topic; Library keeps its Next steps list |
+| `learning.learned_items` | NS-10 | `save_learned_item` needs the switch, a signed-in account (not a guest's anonymous sign-in) and not a child's profile; `delete_learned_item` needs only sign-in, so the learner can always remove what they gave us; the table is owner-read-only and has no direct writes | Low privacy risk (titles of what someone learned, at most 50 rows each, removed with the account); no cost | List hidden; saved rows kept until deleted |
 | `content.federal_job_listings` | NS-8 (optional) | An Edge Function checks the switch before calling USAJOBS; the key is held server-side | Needs an owner-registered key; free calls; cached 24 hours | Link to USAJOBS |
 
 Each gated RPC gets a pgTAP test that it refuses while off, for anon, guest and signed-in callers, and that the off path makes no write. Each is walked as a guest and signed in before its switch is turned on.
@@ -287,6 +289,8 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 | **NS-6** ✅ (on) | Paying for school: federal aid entries, the FAFSA, the family's state, finder links, scam box | S–M | NS-0; owner decision 4 |
 | **NS-7** ✅ (on) | Training, apprenticeships, American Job Centers (lookup on the device), certification and licence lists | M | NS-0 |
 | **NS-8** | *(Optional)* federal job listings from USAJOBS for a career goal | M | Owner registers a key |
+| **NS-9** ✅ (deployed off) | *Put it to use*: one page for after learning, six sections, ten new checked directory sections, a fallback line under every link, the AI hand-off (§14) | M | NS-1 to NS-7 |
+| **NS-10** ✅ (deployed off) | *What I've learned*: the learner's own list, account or browser, feeding the page order, the AI words and the résumé (§14) | S–M | NS-9 |
 
 **Recommended order:** NS-0 → NS-1 and NS-2 together → NS-3 → NS-4 → NS-5 → NS-6 → NS-7. Checklists and the guide are cheap, they are checked content, and they serve every goal. The résumé comes next because it uses what learners already finished. The big import comes last because it is the largest and needs NS-0's terms.
 
@@ -318,6 +322,9 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 | 5 | Learner-facing names and texts: "Next steps", "Schools & programs", "Paying for school", "Training & apprenticeships", "Getting the job", "Résumé", and each checklist and lesson text | Approve per batch, as with earlier plans |
 | 6 | Turning each switch on in production | After each is walked as a guest and signed in |
 | 7 | Build NS-8 (USAJOBS listings) at all | Not now. Revisit if someone in the family wants federal work |
+| 8 | The words of *Put it to use* and *What I've learned* (`lib/models/put_to_use/put_to_use_texts.dart`, the Help topic, the ten directory sections in `content/pathways/pathway_directory.json`) | Approve, then turn on |
+| 9 | The privacy policy sentence for *What I've learned* (§14.4) | Approve the wording before `learning.learned_items` goes on |
+| 10 | Turning `learning.put_it_to_use` and `learning.learned_items` on in production | After the owner's yes on 8 and 9; both were walked locally as a guest and signed in |
 
 ---
 
@@ -347,6 +354,39 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 | Too much new surface | All in Library and on the goal page; nothing on Learn; each part behind its own switch |
 
 ---
+
+---
+
+## 14. Put it to use and What I've learned (NS-9, NS-10)
+
+**What the owner asked (2026-12-09):** people who already finished a program, course or certificate, here or elsewhere, couldn't go straight to the résumé, the job guide, the checklists or the school and training finders. The owner chose **"A plus B, no C"**: one page with a row near the top of Library, search and Help words, and tools linking to each other (A), plus a Learn link and a list of what people learned "so people could possibly tell us what they have learnt for future reference an AI or even a non-AI flow could use that info to recommend or guide" (B). Heading: both **Put it to use** and **Use what you learned**, with a description under it. Sections, all in the first build: a job, school (including entrance tests), the licence after passing the exam, starting a business, hobbies and sport (leagues and events, pro and not), and helping someone learn. Trusted official links, each with a guide if the link doesn't work. The list is kept in the account when signed in. Any AI, with example links and an easy-to-copy prompt and link.
+
+### 14.1 Where it shows
+
+`/put-it-to-use`, reached from a Library row under Résumé, a small link on Learn's zero state, a Library search result (résumé, CV, job, interview, college, FAFSA, apprenticeship, licence, certificate, business, LLC, league and similar), and the Help topic *Use what you learned*. While it is on, Library's bottom *Next steps* list is hidden: all of it is on this page. UI rules: `docs/ui/library.md` §5.4, `learn.md` §5.1A, `progress.md` (v1.26, J13–J14).
+
+### 14.2 The sections
+
+Each section page lists what LearningApp already has for it (only where that thing's own switch is on), readiness checklists for its kind of goal (ticks on the device, as on a goal page), the checked directory sections for its topic, and the AI card. Ten new directory sections (revision 1, V3, AI-checked 2026-12-09, check by 2027-06-30, `content/pathways/pathway_directory.json`): `job-sites`, `florida-job-sites`, `entrance-tests`, `florida-school`, `licence-after-exam`, `florida-licences`, `start-a-business`, `florida-business`, `find-your-people`, `florida-hobbies`. Every linked entry has a `fallback` line ("If the link doesn't open, search for … on …"), shown under the link. Five links found dead during the check were replaced with the agency's current page. *Help someone learn* opens People (Manager mode) and shows only while it is on.
+
+### 14.3 What I've learned
+
+Title, kind, where, month finished, and finished / nearly finished / still learning; at most 50. Signed in with an account: `public.learner_learned_items` (owner-read-only RLS, no direct writes, removed with the account), written by `save_learned_item` and removed by `delete_learned_item` (the latter works with the switch off). Guests and anonymous sign-ins: this browser only (`learned_items_v1.` in SharedPreferences, removed by *Delete my account*), with **Move to my account** after logging in. Never on a child's profile. Self-reported: never checked and **never readiness evidence**. It orders the sections (licences and exams put *Get your licence* first, a hobby puts *Your hobby or sport* first), fills the AI words, and **Add to my résumé** copies an item to the device-only résumé for the learner to edit. No analytics.
+
+### 14.4 Privacy policy sentence (for the owner's yes)
+
+Proposed for §2.3, after the résumé builder:
+
+> **What I've learned (when offered)**: if you list what you have learned, here or elsewhere (a title, its kind, where, the month you finished and whether it is finished), we keep it in your account when you are signed in, and only you can read it; as a guest it stays in this browser. We never check it, it never counts toward readiness, and it is not part of analytics. You can delete any item at any time, and deleting your account removes the list. The words offered for talking your plan through with an AI are made on your device: we send nothing to any AI, and what you paste into one is covered by that service's own terms.
+
+### 14.5 Talk it through with an AI
+
+The words are built on the device from the list and the section, shown in full and copied by the learner, with ChatGPT, Gemini, Claude and Microsoft Copilot as examples (Open and Copy link each) and "Or use any other AI you like". LearningApp makes no AI call and sends nothing, so there is no cost and no new data flow. The card warns that AI can be wrong, to check rules, money and deadlines on the official links, never to paste a Social Security number, passwords or ID numbers, and that each AI has its own rules, including age limits.
+
+### 14.6 Overlap
+
+The *Help me figure it out* redesign (another session) helps people who don't know what to learn yet; this page helps people who already learned it. Its "Start from a job" idea should link here rather than build a second set of job tools.
+
 
 ## Sources read for this plan (2026-12-07)
 

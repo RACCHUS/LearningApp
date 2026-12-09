@@ -90,6 +90,17 @@ extension _LibraryBrowseSections on _LibraryScreenState {
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push('/resume'),
         ),
+      // Put it to use (learning.put_it_to_use, NS-9): everything for after
+      // learning, near the top instead of below the catalog.
+      if (ref.watch(putItToUseEnabledProvider))
+        ListTile(
+          key: const Key('library-put-it-to-use'),
+          leading: const Icon(Icons.rocket_launch_outlined),
+          title: const Text(PutToUseTexts.title),
+          subtitle: const Text(PutToUseTexts.libraryRowSubtitle),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/put-it-to-use'),
+        ),
       const SizedBox(height: DesignTokens.space5),
 
       if (_selectedCategory != 'course') ...[
@@ -330,8 +341,9 @@ extension _LibraryBrowseSections on _LibraryScreenState {
         ],
         const SizedBox(height: DesignTokens.space5),
       ],
-      // Next steps (next-steps plan NS-2): hidden while no entry's switch is on.
-      const NextStepsSection(),
+      // Next steps (next-steps plan NS-2): hidden while no entry's switch is
+      // on, and while Put it to use (which holds them all) is on.
+      if (!ref.watch(putItToUseEnabledProvider)) const NextStepsSection(),
       _SectionHeader('More'),
       ListTile(
         title: const Text('Career pathways & official classifications'),

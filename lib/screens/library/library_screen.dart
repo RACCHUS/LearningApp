@@ -17,6 +17,8 @@ import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/providers/resume_provider.dart';
 import 'package:learning_pwa/models/resume/resume_texts.dart';
+import 'package:learning_pwa/models/put_to_use/put_to_use_texts.dart';
+import 'package:learning_pwa/providers/put_it_to_use_provider.dart';
 import 'package:learning_pwa/providers/scope_resolver_provider.dart';
 import 'package:learning_pwa/screens/community/community_lessons_screen.dart';
 import 'package:learning_pwa/screens/home/home_courses_list.dart';
@@ -243,11 +245,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           : targets.where(hasContent).toList();
     }
     final bool showWordsResult = isSearching && _matchesWordPractice(_query);
+    final bool showPutItToUseResult = isSearching &&
+        ref.watch(putItToUseEnabledProvider) &&
+        matchesPutItToUse(_query);
     final int totalSearchResults = targets.length +
         courses.length +
         lessons.length +
         concepts.length +
-        (showWordsResult ? 1 : 0);
+        (showWordsResult ? 1 : 0) +
+        (showPutItToUseResult ? 1 : 0);
     _searchObserver.update(
       query: _query,
       goalOnly: effectiveScoped && activeScope != null,
@@ -409,6 +415,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               concepts: concepts,
               effectiveScoped: effectiveScoped,
               showWordsResult: showWordsResult,
+              showPutItToUseResult: showPutItToUseResult,
               totalSearchResults: totalSearchResults,
             )
           else
@@ -594,6 +601,27 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 }
 
 const _wordPracticeTerms = ['word', 'spell', 'vocab'];
+
+/// Words people type when they want to use what they learned (NS-9). A query
+/// matches when it contains one of them (short ones as a whole word), or is
+/// the start of one (3+ letters).
+const putItToUseTerms = [
+  'resume', 'résumé', 'cv', 'job', 'jobs', 'career', 'interview', 'hiring', 'employ',
+  'school', 'college', 'university', 'admission', 'fafsa', 'scholarship', 'financial aid',
+  'apprentice', 'training', 'licence', 'license', 'licensing', 'certificate', 'certification', 'certified',
+  'business', 'startup', 'llc', 'hobby', 'league', 'club', 'sport', 'next step', 'finished', 'graduat',
+  'put it to use', 'use what',
+];
+
+/// Whether a Library search should offer Put it to use.
+bool matchesPutItToUse(String query) {
+  final q = query.trim().toLowerCase();
+  if (q.length < 2) return false;
+  final words = q.split(RegExp(r'[^a-z0-9é]+')).where((w) => w.isNotEmpty).toSet();
+  return putItToUseTerms.any((term) =>
+      (term.length <= 3 ? words.contains(term) : q.contains(term)) ||
+      (q.length >= 3 && term.startsWith(q)));
+}
 
 bool _matchesWordPractice(String query) {
   final q = query.trim().toLowerCase();
