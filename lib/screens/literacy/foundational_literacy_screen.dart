@@ -14,6 +14,8 @@ import 'package:learning_pwa/widgets/community/before_after_assessment_widget.da
 import 'package:learning_pwa/widgets/community/pilot_outcome_dashboard.dart';
 import 'package:learning_pwa/widgets/community/pilot_progress_card.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
+import 'package:learning_pwa/widgets/literacy/global_narration_controls.dart';
+import 'package:learning_pwa/widgets/literacy/picture_path_speaker.dart';
 import 'package:learning_pwa/widgets/literacy/audio_phonics_widget.dart';
 import 'package:learning_pwa/widgets/literacy/caseworker_setup_dialog.dart';
 import 'package:learning_pwa/widgets/literacy/cvc_blending_widget.dart';
@@ -388,72 +390,72 @@ class _FoundationalLiteracyScreenState
     final onPictures = _activeSection == null;
     final onStartPage = onPictures && !_showMore;
 
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        leading: onStartPage
-            ? IconButton(
-                key: const Key('literacy-home'),
-                tooltip: 'Back to Learn',
-                iconSize: 28,
-                icon: const Icon(Icons.home_rounded),
-                onPressed: () => context.go('/learn'),
-              )
-            : IconButton(
-                key: const Key('literacy-back'),
-                tooltip: 'Back to the pictures',
-                iconSize: 28,
-                icon: const Icon(Icons.arrow_back_rounded),
-                onPressed: _back,
+    return HidesGlobalNarrationControls(
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          leading: onStartPage
+              ? IconButton(
+                  key: const Key('literacy-home'),
+                  tooltip: 'Back to Learn',
+                  iconSize: 28,
+                  icon: const Icon(Icons.home_rounded),
+                  onPressed: () => context.go('/learn'),
+                )
+              : IconButton(
+                  key: const Key('literacy-back'),
+                  tooltip: 'Back to the pictures',
+                  iconSize: 28,
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  onPressed: _back,
+                ),
+          actions: [
+            ScaleTransition(
+              scale: TweenSequence<double>([
+                TweenSequenceItem(tween: Tween(begin: 1, end: 1.18), weight: 1),
+                TweenSequenceItem(tween: Tween(begin: 1.18, end: 1), weight: 1),
+                TweenSequenceItem(tween: Tween(begin: 1, end: 1.18), weight: 1),
+                TweenSequenceItem(tween: Tween(begin: 1.18, end: 1), weight: 1),
+              ]).animate(_pulse),
+              child: PicturePathSpeaker(
+                key: const Key('literacy-hear-again'),
+                filled: true,
+                onHearAgain: _announce,
               ),
-        actions: [
-          ScaleTransition(
-            scale: TweenSequence<double>([
-              TweenSequenceItem(tween: Tween(begin: 1, end: 1.18), weight: 1),
-              TweenSequenceItem(tween: Tween(begin: 1.18, end: 1), weight: 1),
-              TweenSequenceItem(tween: Tween(begin: 1, end: 1.18), weight: 1),
-              TweenSequenceItem(tween: Tween(begin: 1.18, end: 1), weight: 1),
-            ]).animate(_pulse),
-            child: IconButton.filledTonal(
-              key: const Key('literacy-hear-again'),
-              tooltip: 'Hear this again',
-              iconSize: 28,
-              icon: const Icon(Icons.volume_up_rounded),
-              onPressed: _announce,
             ),
-          ),
-          const HelpAction(),
-          IconButton(
-            key: const Key('literacy-helper-menu'),
-            tooltip: 'Helper settings',
-            icon: const Icon(Icons.more_vert_rounded),
-            onPressed: _openHelperMenu,
-          ),
-          const SizedBox(width: DesignTokens.space1),
-        ],
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: onPictures
-                ? _PicturePage(
-                    key: ValueKey(_showMore ? 'more' : 'start'),
-                    tiles: _showMore
-                        ? _moreTiles(profile.track)
-                        : _startTiles(profile.track),
-                    firstIsCarryOn: !_showMore && _carryOn != null,
-                    youth: profile.track == PreReaderTrack.youth,
-                    onOpen: _openTile,
-                    onMore: _showMore ? null : _showMorePage,
-                    onSpeakTile: (tile) => ref
-                        .read(preReaderProvider.notifier)
-                        .speak(tile.spokenName),
-                  )
-                : ListView(
-                    padding: const EdgeInsets.all(DesignTokens.space4),
-                    children: _sectionContent(context),
-                  ),
+            const HelpAction(),
+            IconButton(
+              key: const Key('literacy-helper-menu'),
+              tooltip: 'Helper settings',
+              icon: const Icon(Icons.more_vert_rounded),
+              onPressed: _openHelperMenu,
+            ),
+            const SizedBox(width: DesignTokens.space1),
+          ],
+        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: onPictures
+                  ? _PicturePage(
+                      key: ValueKey(_showMore ? 'more' : 'start'),
+                      tiles: _showMore
+                          ? _moreTiles(profile.track)
+                          : _startTiles(profile.track),
+                      firstIsCarryOn: !_showMore && _carryOn != null,
+                      youth: profile.track == PreReaderTrack.youth,
+                      onOpen: _openTile,
+                      onMore: _showMore ? null : _showMorePage,
+                      onSpeakTile: (tile) => ref
+                          .read(preReaderProvider.notifier)
+                          .speak(tile.spokenName),
+                    )
+                  : ListView(
+                      padding: const EdgeInsets.all(DesignTokens.space4),
+                      children: _sectionContent(context),
+                    ),
+            ),
           ),
         ),
       ),
@@ -731,9 +733,11 @@ class _HubTileButton extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Semantics(
+              container: true,
               button: true,
               label: carryOn ? 'Carry on: ${tile.label}' : tile.label,
               excludeSemantics: true,
+              onTap: onTap,
               child: InkWell(
                 onTap: onTap,
                 child: Padding(

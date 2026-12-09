@@ -8,6 +8,8 @@ import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/theme/reading_path_colors.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
+import 'package:learning_pwa/widgets/literacy/global_narration_controls.dart';
+import 'package:learning_pwa/widgets/literacy/picture_path_speaker.dart';
 
 /// "Who is learning?" — the first screen of the pictures path
 /// (docs/ui/accessibility/non-reader-research.md rules 6–9 and 32).
@@ -75,66 +77,65 @@ class _WhoIsLearningScreenState extends ConsumerState<WhoIsLearningScreen> {
     final theme = Theme.of(context);
     final colors = ReadingPathColors.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          key: const Key('who-back'),
-          tooltip: 'Back',
-          icon: const Icon(Icons.arrow_back_rounded, size: 28),
-          onPressed: () =>
-              context.canPop() ? context.pop() : context.go('/learn'),
-        ),
-        actions: [
-          IconButton(
-            key: const Key('who-hear-again'),
-            tooltip: 'Hear this again',
-            iconSize: 28,
-            icon: const Icon(Icons.volume_up_rounded),
-            onPressed: _askQuestion,
+    return HidesGlobalNarrationControls(
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            key: const Key('who-back'),
+            tooltip: 'Back',
+            icon: const Icon(Icons.arrow_back_rounded, size: 28),
+            onPressed: () =>
+                context.canPop() ? context.pop() : context.go('/learn'),
           ),
-          const HelpAction(),
-          const SizedBox(width: DesignTokens.space1),
-        ],
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Padding(
-              padding: const EdgeInsets.all(DesignTokens.space4),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: _Choice(
-                      key: const Key('pre-reader-adult-card'),
-                      semanticLabel: 'Grown-up',
-                      icons: const [Icons.man_rounded, Icons.woman_rounded],
-                      iconSize: 112,
-                      colors: colors,
-                      onTap: () => _choose(PreReaderTrack.adult),
+          actions: [
+            PicturePathSpeaker(
+              key: const Key('who-hear-again'),
+              onHearAgain: _askQuestion,
+            ),
+            const HelpAction(),
+            const SizedBox(width: DesignTokens.space1),
+          ],
+        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: Padding(
+                padding: const EdgeInsets.all(DesignTokens.space4),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: _Choice(
+                        key: const Key('pre-reader-adult-card'),
+                        semanticLabel: 'Grown-up',
+                        icons: const [Icons.man_rounded, Icons.woman_rounded],
+                        iconSize: 112,
+                        colors: colors,
+                        onTap: () => _choose(PreReaderTrack.adult),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: DesignTokens.space4),
-                  Expanded(
-                    child: _Choice(
-                      key: const Key('pre-reader-youth-card'),
-                      semanticLabel: 'Child',
-                      icons: const [Icons.boy_rounded, Icons.girl_rounded],
-                      iconSize: 78,
-                      colors: colors,
-                      onTap: () => _choose(PreReaderTrack.youth),
+                    const SizedBox(height: DesignTokens.space4),
+                    Expanded(
+                      child: _Choice(
+                        key: const Key('pre-reader-youth-card'),
+                        semanticLabel: 'Child',
+                        icons: const [Icons.boy_rounded, Icons.girl_rounded],
+                        iconSize: 78,
+                        colors: colors,
+                        onTap: () => _choose(PreReaderTrack.youth),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: DesignTokens.space3),
-                  Text(
-                    WhoIsLearningScreen.helperLine,
-                    key: const Key('who-helper-line'),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                    const SizedBox(height: DesignTokens.space3),
+                    Text(
+                      WhoIsLearningScreen.helperLine,
+                      key: const Key('who-helper-line'),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -166,9 +167,13 @@ class _Choice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
+      container: true,
       button: true,
       label: semanticLabel,
       excludeSemantics: true,
+      // Excluding the children drops the InkWell's tap action, so give it
+      // back here, or screen readers and browser tests can't press it.
+      onTap: onTap,
       child: Material(
         color: colors.card,
         shape: RoundedRectangleBorder(

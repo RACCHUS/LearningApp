@@ -131,7 +131,9 @@ def test_guest_navigation_and_explicit_pre_reader_routing(page: Page):
     page.get_by_role("button", name=re.compile("Start with pictures", re.IGNORECASE)).click()
     expect_route(page, "/literacy/who")
     expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
-    expect(page.get_by_role("button", name="Pause spoken guidance")).to_be_attached()
+    # Its own speaker ("Stop" while it talks) replaces the floating
+    # controls, which would cover the pictures here.
+    expect(page.get_by_role("button", name=re.compile(r"^(Stop|Hear this again)$"))).to_be_visible()
     page.get_by_role("button", name="Grown-up", exact=True).click()
     expect_route(page, "/literacy")
     # The start screen keeps Help and offers three pictures plus More.

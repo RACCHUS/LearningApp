@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -227,6 +228,12 @@ void main() {
         find.bySemanticsLabel(PreReaderEntryBanner.startName),
         findsOneWidget,
       );
+      // Its own node with a tap action, or screen readers can't press it.
+      final startNode = tester
+          .getSemantics(find.bySemanticsLabel(PreReaderEntryBanner.startName))
+          .getSemanticsData();
+      expect(startNode.label, PreReaderEntryBanner.startName);
+      expect(startNode.hasAction(SemanticsAction.tap), isTrue);
     });
 
     testWidgets('minHeight lifts the block off the top; 0 keeps it there', (

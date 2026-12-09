@@ -51,11 +51,10 @@ class PreReaderEntryBanner extends ConsumerWidget {
     final profile = ref.watch(preReaderProvider);
 
     void openTrack() {
-      if (profile.enabled) {
-        context.go('/literacy');
-      } else {
-        context.push('/literacy/who');
-      }
+      // `go`, not `push`: the address bar then shows the screen, so the
+      // browser's Back button and a reload both work. Its own back arrow
+      // returns to Learn.
+      context.go(profile.enabled ? '/literacy' : '/literacy/who');
     }
 
     void listen() => ref
@@ -70,9 +69,13 @@ class PreReaderEntryBanner extends ConsumerWidget {
     // Learn it is outlined, so the Continue card's button stays the most
     // noticeable control (§7.1).
     final picture = Semantics(
+      container: true,
       button: true,
       label: profile.enabled ? continueName : startName,
       excludeSemantics: true,
+      // Excluding the children drops the InkWell's tap action, so give it
+      // back here, or screen readers and browser tests can't press it.
+      onTap: openTrack,
       child: SizedBox(
         height: pictureHeight,
         child: Material(

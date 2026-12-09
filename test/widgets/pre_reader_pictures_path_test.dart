@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -133,6 +134,30 @@ void main() {
       await tester.tap(find.byKey(const Key('pre-reader-youth-card')));
       await tester.pumpAndSettle();
       expect(find.byType(FoundationalLiteracyScreen), findsOneWidget);
+    });
+
+    testWidgets('screen readers find each picture as its own button', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pump(tester, initial: '/literacy/who');
+      for (final name in ['Grown-up', 'Child']) {
+        final data = tester
+            .getSemantics(find.bySemanticsLabel(name))
+            .getSemanticsData();
+        expect(data.label, name);
+        expect(data.hasAction(SemanticsAction.tap), isTrue, reason: name);
+      }
+      await tester.tap(find.byKey(const Key('pre-reader-adult-card')));
+      await tester.pumpAndSettle();
+      for (final tile in literacyHubMain[PreReaderTrack.adult]!) {
+        final data = tester
+            .getSemantics(find.bySemanticsLabel(tile.label))
+            .getSemanticsData();
+        expect(data.label, tile.label);
+        expect(data.hasAction(SemanticsAction.tap), isTrue, reason: tile.id);
+      }
+      handle.dispose();
     });
 
     testWidgets('respects "speak by itself" off', (tester) async {
