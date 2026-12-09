@@ -14,7 +14,7 @@ NCES's [IPEDS download directory](https://nces.ed.gov/ipeds/datacenter/DataFiles
 - Parser/uploader: `tool/catalog_official_demand.py`, using Python and the pinned openpyxl 3.1.5.
 - Source verification command: `python tool/catalog_official_demand.py bls --validate`. This makes no database changes.
 - Source-pinned import command: `python tool/catalog_official_demand.py bls --import --confirm-project xzvkdwebtbxlrxagtzlv`. Requires the Learning App URL and a modern `sb_secret_` key in private environment variables. Never use a public client key.
-- One-time GitHub Actions integration: `.github/workflows/catalog-p1-import-bls-once.yml`. Only its exact reviewed merge marker triggers the hosted import.
+- The hosted import ran once, in October 2026, from a one-time GitHub Actions workflow. That workflow was removed on 2026-12-09 after the import was done; to import again, run the source-pinned command above.
 - Unit and database tests: `tool/tests/test_catalog_official_demand.py` and `supabase/tests/catalog_official_demand_test.sql`.
 
 The live imported rows remain invisible to learners and have a source SHA, source URL, release, metric period, unit, geography and taxonomy code. The P1 importer must not mutate existing learning targets, user accounts or courses. Idempotent repeat runs skip duplicate identities, and a different source checksum cannot silently overwrite an existing official release.
