@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/taxonomy/taxonomy.dart';
+import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/taxonomy_provider.dart';
 import 'package:learning_pwa/screens/taxonomy/occupation_detail_screen.dart';
 
@@ -43,7 +44,7 @@ void main() {
     );
 
     // Verify Aligned Learning Targets section
-    expect(find.text('Aligned Learning Targets in App'), findsOneWidget);
+    expect(find.text('Goals you can study here'), findsOneWidget);
     expect(find.text('B.S. in Computer Science'), findsOneWidget);
     expect(find.text('Software Engineer Career Path'), findsOneWidget);
     expect(find.text('Start Learning'), findsAtLeastNWidgets(1));
@@ -86,7 +87,7 @@ void main() {
 
     expect(find.text('Electricians'), findsAtLeastNWidgets(1));
     expect(
-      find.text('No curriculum target currently linked to this occupation.'),
+      find.text('LearningApp has no goals linked to this job yet.'),
       findsOneWidget,
     );
     expect(find.textContaining('Computer Science'), findsNothing);
@@ -151,5 +152,65 @@ void main() {
     expect(find.textContaining("Couldn't load this job."), findsOneWidget);
     expect(find.textContaining('not found'), findsNothing);
     expect(find.text('Try again'), findsOneWidget);
+  });
+
+  testWidgets('a linked goal with no lessons cannot be started from here',
+      (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          occupationByCodeProvider('47-2111')
+              .overrideWith((ref) async => _electricians),
+          targetsForOccupationProvider('47-2111').overrideWith(
+            (ref) async => const [
+              OccupationTargetLink(
+                targetId: 'with-lessons',
+                targetTitle: 'Electrical basics',
+                targetSlug: 'with-lessons',
+              ),
+              OccupationTargetLink(
+                targetId: 'empty',
+                targetTitle: 'Electrician licence',
+                targetSlug: 'empty',
+                fieldRole: 'supporting',
+              ),
+            ],
+          ),
+          cipCrosswalksForOccupationProvider('47-2111')
+              .overrideWith((ref) async => const []),
+          targetIdsWithContentProvider
+              .overrideWith((ref) async => {'with-lessons'}),
+        ],
+        child: const MaterialApp(
+          home: OccupationDetailScreen(occupationCode: '47-2111'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final withLessons = find.byKey(const Key('occupation-goal-with-lessons'));
+    final empty = find.byKey(const Key('occupation-goal-empty'));
+    expect(
+      find.descendant(of: withLessons, matching: find.text('Start Learning')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: empty, matching: find.text('Start Learning')),
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: empty, matching: find.text('Outline')),
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: empty, matching: find.text('No lessons here yet.')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: empty, matching: find.text('Open goal')),
+      findsOneWidget,
+    );
+    expect(find.text('Main goal'), findsOneWidget);
+    expect(find.text('Related goal'), findsOneWidget);
   });
 }

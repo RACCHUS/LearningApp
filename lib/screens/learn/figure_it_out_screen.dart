@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/learning_target.dart';
+import 'package:learning_pwa/models/resume/resume_from_app.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/providers/resume_from_app_provider.dart';
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -17,7 +20,14 @@ import 'package:learning_pwa/widgets/literacy/pre_reader_track_picker_dialog.dar
 /// - "I don't know what I want yet": one question, then Library filtered to
 ///   matching options (or the reading path).
 /// - "I know my goal, not what I'm missing": find the goal, then open it to
-///   take its short check (DiagnosticLaunchBanner) where it has one.
+///   take its short check (DiagnosticLaunchBanner) where it has one. The
+///   search also finds jobs, from the O*NET job list that ships with the app
+///   (searched on the device), and opens the job's page.
+///
+/// FIO-0 (LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md §15): no answer
+/// leads to an empty list. Exam, certification and course answers are hidden
+/// when Library would show nothing for them, and "Prepare for a job or
+/// career" opens the job search instead of a list of career goals.
 class FigureItOutScreen extends ConsumerStatefulWidget {
   const FigureItOutScreen({super.key});
 
@@ -25,7 +35,7 @@ class FigureItOutScreen extends ConsumerStatefulWidget {
   ConsumerState<FigureItOutScreen> createState() => _FigureItOutScreenState();
 }
 
-enum _Branch { unsure, knowGoal }
+enum _Branch { unsure, knowGoal, findJob }
 
 class _FigureItOutScreenState extends ConsumerState<FigureItOutScreen> {
   _Branch? _branch;
@@ -39,7 +49,13 @@ class _FigureItOutScreenState extends ConsumerState<FigureItOutScreen> {
   }
 
   void _back() {
-    if (_branch != null) {
+    if (_branch == _Branch.findJob) {
+      setState(() {
+        _branch = _Branch.unsure;
+        _query = '';
+        _searchController.clear();
+      });
+    } else if (_branch != null) {
       setState(() {
         _branch = null;
         _query = '';
@@ -59,8 +75,12 @@ class _FigureItOutScreenState extends ConsumerState<FigureItOutScreen> {
         onUnsure: () => setState(() => _branch = _Branch.unsure),
         onKnowGoal: () => setState(() => _branch = _Branch.knowGoal),
       ),
-      _Branch.unsure => const _UnsureQuestion(),
-      _Branch.knowGoal => _GoalFinder(
+      _Branch.unsure => _UnsureQuestion(
+        onFindJob: () => setState(() => _branch = _Branch.findJob),
+      ),
+      _Branch.knowGoal || _Branch.findJob => _GoalFinder(
+        key: ValueKey(_branch),
+        jobsFirst: _branch == _Branch.findJob,
         controller: _searchController,
         query: _query,
         onQueryChanged: (value) => setState(() => _query = value.trim()),
@@ -155,9 +175,13 @@ class _StartChoices extends StatelessWidget {
 }
 
 /// The options map onto Library's existing category filters (`?type=`), so
-/// every suggestion is something the Library can actually list.
+/// every suggestion is something the Library can actually list. An option
+/// whose list is known to be empty is left out; while that can't be told
+/// (loading, or the check failed) it stays, as before.
 class _UnsureQuestion extends ConsumerWidget {
-  const _UnsureQuestion();
+  const _UnsureQuestion({required this.onFindJob});
+
+  final VoidCallback onFindJob;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -170,6 +194,16 @@ class _UnsureQuestion extends ConsumerWidget {
         PreReaderTrackPickerDialog.show(context);
       }
     }
+
+    final showExam = _libraryWouldList(
+      ref,
+      types: const [TargetType.standardizedExam, TargetType.licensureExam],
+    );
+    final showCertification = _libraryWouldList(
+      ref,
+      type: TargetType.certification,
+    );
+    final showCourse = _libraryWouldList(ref, type: TargetType.course);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -189,38 +223,44 @@ class _UnsureQuestion extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: DesignTokens.space4),
-        _ChoiceCard(
-          key: const Key('figure-option-exam'),
-          icon: Icons.edit_note_rounded,
-          title: 'Pass an exam',
-          subtitle: 'For example, exams that earn college credit.',
-          onTap: () => context.go('/library?type=exam'),
-        ),
-        const SizedBox(height: DesignTokens.space2),
-        _ChoiceCard(
-          key: const Key('figure-option-certification'),
-          icon: Icons.workspace_premium_outlined,
-          title: 'Earn a certification for work',
-          subtitle: 'Credentials you can show an employer.',
-          onTap: () => context.go('/library?type=certification'),
-        ),
-        const SizedBox(height: DesignTokens.space2),
+        if (showExam) ...[
+          _ChoiceCard(
+            key: const Key('figure-option-exam'),
+            icon: Icons.edit_note_rounded,
+            title: 'Pass an exam',
+            subtitle: 'For example, exams that earn college credit.',
+            onTap: () => context.go('/library?type=exam'),
+          ),
+          const SizedBox(height: DesignTokens.space2),
+        ],
+        if (showCertification) ...[
+          _ChoiceCard(
+            key: const Key('figure-option-certification'),
+            icon: Icons.workspace_premium_outlined,
+            title: 'Earn a certification for work',
+            subtitle: 'Credentials you can show an employer.',
+            onTap: () => context.go('/library?type=certification'),
+          ),
+          const SizedBox(height: DesignTokens.space2),
+        ],
         _ChoiceCard(
           key: const Key('figure-option-career'),
           icon: Icons.work_outline_rounded,
           title: 'Prepare for a job or career',
-          subtitle: 'What a role needs you to know.',
-          onTap: () => context.go('/library?type=career'),
+          subtitle: 'Find the job and see what it takes to get there.',
+          onTap: onFindJob,
         ),
         const SizedBox(height: DesignTokens.space2),
-        _ChoiceCard(
-          key: const Key('figure-option-course'),
-          icon: Icons.menu_book_outlined,
-          title: 'Take a course',
-          subtitle: 'Structured courses, from the basics up.',
-          onTap: () => context.go('/library?type=course'),
-        ),
-        const SizedBox(height: DesignTokens.space2),
+        if (showCourse) ...[
+          _ChoiceCard(
+            key: const Key('figure-option-course'),
+            icon: Icons.menu_book_outlined,
+            title: 'Take a course',
+            subtitle: 'Structured courses, from the basics up.',
+            onTap: () => context.go('/library?type=course'),
+          ),
+          const SizedBox(height: DesignTokens.space2),
+        ],
         _ChoiceCard(
           key: const Key('figure-option-reading'),
           icon: Icons.menu_book_rounded,
@@ -241,12 +281,36 @@ class _UnsureQuestion extends ConsumerWidget {
   }
 }
 
+/// False only when Library's list for this filter is known to be empty: the
+/// same trusted catalog and "has something to study" rule Library uses while
+/// browsing. True while loading or when either check failed.
+bool _libraryWouldList(
+  WidgetRef ref, {
+  TargetType? type,
+  List<TargetType>? types,
+}) {
+  final targets = ref
+      .watch(targetsListProvider((type: type, types: types, search: null)))
+      .valueOrNull;
+  final withContent = ref.watch(targetIdsWithContentProvider).valueOrNull;
+  if (targets == null || withContent == null) return true;
+  return targets.any(
+    (t) =>
+        (types == null || types.contains(t.targetType)) &&
+        CatalogSource.trusted.shows(t, userId: null) &&
+        withContent.contains(t.id),
+  );
+}
+
 class _GoalFinder extends ConsumerWidget {
+  final bool jobsFirst;
   final TextEditingController controller;
   final String query;
   final ValueChanged<String> onQueryChanged;
 
   const _GoalFinder({
+    super.key,
+    required this.jobsFirst,
     required this.controller,
     required this.query,
     required this.onQueryChanged,
@@ -271,16 +335,21 @@ class _GoalFinder extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Which goal?',
+                jobsFirst ? 'Which job?' : 'Which goal?',
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: DesignTokens.space2),
               Text(
-                "Open your goal. If it has a short check, you'll find "
-                "'Take Diagnostic' on its page, and the results show which topics "
-                'need work. Not every goal has a check yet.',
+                jobsFirst
+                    ? "Type a job. Its page shows what the work involves, "
+                          'programs that teach it and the licences or '
+                          'certifications it may need.'
+                    : "Open your goal. If it has a short check, you'll find "
+                          "'Take Diagnostic' on its page, and the results show "
+                          'which topics need work. Not every goal has a check '
+                          'yet. You can also type a job.',
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -297,16 +366,20 @@ class _GoalFinder extends ConsumerWidget {
             autofocus: true,
             textInputAction: TextInputAction.search,
             onChanged: onQueryChanged,
-            decoration: const InputDecoration(
-              labelText: 'Search for your exam, certification or course',
-              prefixIcon: Icon(Icons.search_rounded),
+            decoration: InputDecoration(
+              labelText: jobsFirst
+                  ? 'Search for a job'
+                  : 'Search for your exam, certification, course or job',
+              prefixIcon: const Icon(Icons.search_rounded),
             ),
           ),
         ),
         const SizedBox(height: DesignTokens.space3),
         Semantics(
           container: true,
-          child: searching ? _GoalResults(query: query) : const SizedBox(),
+          child: searching
+              ? _GoalResults(query: query, jobsFirst: jobsFirst)
+              : const SizedBox(),
         ),
       ],
     );
@@ -315,8 +388,9 @@ class _GoalFinder extends ConsumerWidget {
 
 class _GoalResults extends ConsumerWidget {
   final String query;
+  final bool jobsFirst;
 
-  const _GoalResults({required this.query});
+  const _GoalResults({required this.query, required this.jobsFirst});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -325,58 +399,141 @@ class _GoalResults extends ConsumerWidget {
       targetsListProvider((type: null, types: null, search: query)),
     );
     final withContent = ref.watch(targetIdsWithContentProvider).valueOrNull;
+    // Jobs come from the O*NET list that ships with the app, so what the
+    // learner types is searched on the device and never sent anywhere.
+    final jobsAsync = ref.watch(onetJobWordsProvider);
+    final jobs =
+        jobsAsync.valueOrNull?.search(query, limit: jobsFirst ? 8 : 5) ??
+        const <OnetJob>[];
 
-    return targetsAsync.when(
-      loading: () => const Padding(
+    if (targetsAsync.isLoading || jobsAsync.isLoading) {
+      return const Padding(
         padding: EdgeInsets.all(DesignTokens.space4),
         child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    // Same trusted default as Library, and only goals with something to
+    // study when that could be checked.
+    final goals = (targetsAsync.valueOrNull ?? const <LearningTarget>[])
+        .where((t) => CatalogSource.trusted.shows(t, userId: null))
+        .where((t) => withContent == null || withContent.contains(t.id))
+        .take(8)
+        .toList();
+
+    if (goals.isEmpty && jobs.isEmpty) {
+      final failed = targetsAsync.hasError && jobsAsync.hasError;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            failed
+                ? "Couldn't search right now. Try again, or browse Library."
+                : jobsFirst
+                ? 'No jobs match "$query". Try another name for the job, '
+                      'or browse Library.'
+                : 'Nothing matches "$query". Try other words, or browse '
+                      'Library.',
+            style: theme.textTheme.bodyMedium,
+          ),
+          TextButton(
+            key: const Key('figure-goal-browse-link'),
+            onPressed: () => context.go(
+              '/library?search=${Uri.encodeQueryComponent(query)}',
+            ),
+            child: const Text('Search Library →'),
+          ),
+        ],
+      );
+    }
+
+    final goalSection = [
+      if (goals.isNotEmpty) ...[
+        _ResultsHeading(jobsFirst ? 'Goals you can study here' : 'Goals'),
+        for (final target in goals)
+          Card(
+            key: Key('figure-goal-result-${target.id}'),
+            child: ListTile(
+              title: Text(target.title),
+              subtitle: Text(target.targetType.displayName),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push('/target/${target.id}'),
+            ),
+          ),
+      ],
+    ];
+    final jobSection = [
+      if (jobs.isNotEmpty) ...[
+        _ResultsHeading(
+          'Jobs',
+          subtitle:
+              'What the work involves, programs that teach it, and licences '
+              'or certifications it may need.',
+        ),
+        for (final job in jobs)
+          Card(
+            key: Key('figure-job-result-${job.code}'),
+            child: ListTile(
+              leading: const Icon(Icons.work_outline_rounded),
+              title: Text(job.title),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push('/taxonomy/occupation/${job.code}'),
+            ),
+          ),
+        Padding(
+          padding: const EdgeInsets.only(top: DesignTokens.space1),
+          child: Text(
+            jobsAsync.requireValue.credit,
+            key: const Key('figure-onet-credit'),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: jobsFirst
+          ? [...jobSection, ...goalSection]
+          : [...goalSection, ...jobSection],
+    );
+  }
+}
+
+class _ResultsHeading extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+
+  const _ResultsHeading(this.title, {this.subtitle});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(
+        top: DesignTokens.space3,
+        bottom: DesignTokens.space2,
       ),
-      error: (_, __) => Text(
-        "Couldn't search right now. Try again, or browse Library.",
-        style: theme.textTheme.bodyMedium,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          if (subtitle != null)
+            Text(
+              subtitle!,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+        ],
       ),
-      data: (targets) {
-        // Same trusted default as Library, and only goals with something to
-        // study when that could be checked.
-        final shown = targets
-            .where((t) => CatalogSource.trusted.shows(t, userId: null))
-            .where((t) => withContent == null || withContent.contains(t.id))
-            .take(8)
-            .toList();
-        if (shown.isEmpty) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'No goals match "$query". Try other words, or browse Library.',
-                style: theme.textTheme.bodyMedium,
-              ),
-              TextButton(
-                key: const Key('figure-goal-browse-link'),
-                onPressed: () => context.go(
-                  '/library?search=${Uri.encodeQueryComponent(query)}',
-                ),
-                child: const Text('Search Library →'),
-              ),
-            ],
-          );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final target in shown)
-              Card(
-                key: Key('figure-goal-result-${target.id}'),
-                child: ListTile(
-                  title: Text(target.title),
-                  subtitle: Text(target.targetType.displayName),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.push('/target/${target.id}'),
-                ),
-              ),
-          ],
-        );
-      },
     );
   }
 }
