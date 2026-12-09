@@ -1,0 +1,182 @@
+﻿  0 clep-alg-pr-1-1-a      keyed=0 true_options=[0] OK maxsim=0.70
+      NEAR: held-out check (must stay unseen) | Evaluate $\frac{2^{3} \cdot 2^{5}}{2^{6}}$.  <->  Evaluate $16^{3/4} \cdot 2^{-1}$.
+  1 clep-alg-pr-1-1-b      keyed=1 true_options=[1] OK maxsim=0.60
+      NEAR: held-out check (must stay unseen) | Evaluate $27^{-2/3}$.  <->  Evaluate $16^{3/4} \cdot 2^{-1}$.
+  2 clep-alg-pr-1-1-c      keyed=2 true_options=[2] OK maxsim=0.73
+      NEAR: lesson exam item | Compute $\frac{8.4 \times 10^{3}}{2.1 \times 10^{-2}}$ and write the result in scientific notation.  <->  Evaluate the quotient $\frac{4.8 \times 10^8}{1.2 \times 10^{-4}}$ and express the result in proper scientific notation.
+  3 clep-alg-pr-1-1-d      keyed=3 true_options=[3] OK maxsim=0.34
+  4 clep-alg-pr-1-1-e      keyed=0 true_options=[0] OK maxsim=0.60
+      NEAR: held-out check (must stay unseen) | Simplify $(a^{-2}b^{3})^{-1} \cdot a^{5}$ for nonzero $a$ and $b$.  <->  Simplify $\dfrac{(2x^3)^2 \cdot x^{-4}}{4x}$ for $x \neq 0$.
+  5 clep-alg-pr-1-2-a      keyed=1 true_options=[1] OK maxsim=0.82
+      NEAR: held-out check (must stay unseen) | Expand $(5x+2)(5x-2)$.  <->  Expand $(3x - 2)^2$.
+  6 clep-alg-pr-1-2-b      keyed=2 true_options=[2] OK maxsim=0.83
+      NEAR: held-out check (must stay unseen) | Factor completely: $3x^{2}-12x+12$.  <->  Factor completely: $2x^3 - 18x$.
+  7 clep-alg-pr-1-2-c      keyed=3 true_options=[3] OK maxsim=0.69
+      NEAR: held-out check (must stay unseen) | Factor $10x^{2}-11x+3$.  <->  Factor $6x^2 + x - 12$.
+  8 clep-alg-pr-1-2-d      keyed=0 true_options=[0] OK maxsim=0.70
+      NEAR: held-out check (must stay unseen) | Factor $8x^{3}-27$.  <->  Factor $6x^2 + x - 12$.
+  9 clep-alg-pr-1-2-e      keyed=1 true_options=[1] OK maxsim=0.76
+      NEAR: held-out check (must stay unseen) | Simplify $(4x^{2}-3x+7)-(x^{2}+5x-2)$.  <->  Simplify $(x + 4)(x^2 - 2x) - (x^3 - 5x)$.
+ 10 clep-alg-pr-1-3-a      keyed=2 true_options=[2] OK maxsim=0.47
+ 11 clep-alg-pr-1-3-b      keyed=3 true_options=[3] OK maxsim=0.49
+ 12 clep-alg-pr-1-3-c      keyed=0 true_options=[0] OK maxsim=0.88
+      NEAR: held-out check (must stay unseen) | Write $\frac{4}{x-2}-\frac{1}{x+3}$ as a single fraction.  <->  Write $\dfrac{3}{x} - \dfrac{2}{x + 1}$ as a single fraction.
+ 13 clep-alg-pr-1-3-d      keyed=1 true_options=[1] OK maxsim=0.63
+      NEAR: held-out check (must stay unseen) | Simplify $\dfrac{\frac{1}{x}-\frac{1}{3}}{x-3}$.  <->  Simplify the complex fraction $\dfrac{1 + \frac{2}{x}}{1 - \frac{4}{x^2}}$.
+ 14 clep-alg-pr-1-3-e      keyed=2 true_options=[2] OK maxsim=0.53
+      NEAR: held-out check (must stay unseen) | Simplify $\frac{x^{2}-1}{x+3} \cdot \frac{x+3}{(x-1)^{2}}$.  <->  Simplify the complex fraction $\dfrac{1 + \frac{2}{x}}{1 - \frac{4}{x^2}}$.
+ 15 clep-alg-pr-1-4-a      keyed=3 true_options=[3] OK maxsim=0.79
+      NEAR: held-out check (must stay unseen) | Evaluate $-|-4+9| + |-2| \cdot 3$.  <->  Evaluate $|3 - 8| - |{-4}| \cdot |2 - 5|$.
+ 16 clep-alg-pr-1-4-b      keyed=0 true_options=[0] OK maxsim=0.46
+ 17 clep-alg-pr-1-4-c      keyed=1 true_options=[1] OK maxsim=0.83
+      NEAR: held-out check (must stay unseen) | If $x > 5$, which expression equals $|5-x| + x$?  <->  If $x < 3$, which expression is equal to $|x - 3|$?
+ 18 clep-alg-pr-1-4-d      keyed=2 true_options=[2] OK maxsim=0.59
+      NEAR: held-out check (must stay unseen) | Evaluate $|2a-b|$ when $a=-3$ and $b=4$.  <->  Evaluate $\dfrac{|x| - x}{2}$ when $x = -6$.
+ 19 clep-alg-pr-1-4-e      keyed=3 true_options=[3] OK maxsim=0.41
+ 20 clep-alg-pr-1-5-a      keyed=0 true_options=[0] OK maxsim=0.89
+      NEAR: held-out check (must stay unseen) | Evaluate $\log_{3} 81$.  <->  Evaluate $\log_4 8$.
+ 21 clep-alg-pr-1-5-b      keyed=1 true_options=[1] OK maxsim=0.72
+      NEAR: held-out check (must stay unseen) | If $\log_{x} 49 = 2$ and $x > 0$, what is $x$?  <->  If $\log_5 x = 3$, what is $x$?
+ 22 clep-alg-pr-1-5-c      keyed=2 true_options=[2] OK maxsim=0.76
+      NEAR: held-out check (must stay unseen) | For positive $x$ and $y$, which expression equals $\ln\left(\sqrt{x}\,y^{2}\right)$?  <->  For $x, y > 0$, which expression equals $\log_b \left(\dfrac{x^3}{y}\right)$?
+ 23 clep-alg-pr-1-5-d      keyed=3 true_options=[3] OK maxsim=0.81
+      NEAR: held-out check (must stay unseen) | Evaluate $\log_{9} 27$.  <->  Evaluate $\log_4 8$.
+ 24 clep-alg-pr-1-5-e      keyed=0 true_options=[0] OK maxsim=0.73
+      NEAR: held-out check (must stay unseen) | Evaluate $2\log_{5} 10 - \log_{5} 4$.  <->  Evaluate $\log_4 8$.
+ 25 clep-alg-pr-2-1-a      keyed=1 true_options=[1] OK maxsim=0.61
+      NEAR: held-out check (must stay unseen) | Solve $7-2(x+3) = 3x-9$.  <->  Solve $4(x - 2) = 7 - (x + 5)$.
+ 26 clep-alg-pr-2-1-b      keyed=2 true_options=[2] OK maxsim=0.74
+      NEAR: held-out check (must stay unseen) | Solve $\frac{2}{3}x - 1 = \frac{1}{2}x + 2$.  <->  Solve $\dfrac{3x + 1}{2} = 2x - 3$.
+ 27 clep-alg-pr-2-1-c      keyed=3 true_options=[3] OK maxsim=0.67
+      NEAR: held-out check (must stay unseen) | Solve $2(x-1) \ge 5x+7$.  <->  Solve $4(x - 2) = 7 - (x + 5)$.
+ 28 clep-alg-pr-2-1-d      keyed=0 true_options=[0] OK maxsim=0.57
+      NEAR: held-out check (must stay unseen) | A taxi charges 3.50 dollars plus 2.25 dollars per mile. A ride cost 21.50 dollars. How many miles long was the ride?  <->  A plumber charges a 45-dollar call-out fee plus 30 dollars per hour. A bill came to 180 dollars. How many hours did the job take?
+ 29 clep-alg-pr-2-1-e      keyed=1 true_options=[1] OK maxsim=0.45
+ 30 clep-alg-pr-2-2-a      keyed=2 true_options=[2] OK maxsim=0.82
+      NEAR: held-out check (must stay unseen) | Solve $x^{2}-x-20=0$.  <->  Solve $x^2 - 6x - 7 = 0$.
+ 31 clep-alg-pr-2-2-b      keyed=3 true_options=[3] OK maxsim=0.50
+ 32 clep-alg-pr-2-2-c      keyed=0 true_options=[0] OK maxsim=0.82
+      NEAR: held-out check (must stay unseen) | Solve $x^{2}+4x-1=0$.  <->  Solve $x^2 - 6x - 7 = 0$.
+ 33 clep-alg-pr-2-2-d      keyed=1 true_options=[1] OK maxsim=0.73
+      NEAR: held-out check (must stay unseen) | A rocket's height in meters after $t$ seconds is $h(t) = -5t^{2}+40t$. After how many seconds does it reach its greatest height?  <->  A ball's height after $t$ seconds is $h(t) = -16t^2 + 64t + 80$ feet. After how many seconds does it hit the ground?
+ 34 clep-alg-pr-2-2-e      keyed=2 true_options=[2] OK maxsim=0.70
+      NEAR: lesson exam item | For what positive value of $k$ does $x^{2}+kx+9=0$ have exactly one real solution?  <->  For what real value of $k$ does the quadratic equation $x^2 - 6x + k = 0$ have exactly one repeated real solution?
+ 35 clep-alg-pr-2-3-a      keyed=3 true_options=[3] OK maxsim=0.89
+      NEAR: held-out check (must stay unseen) | Solve $\sqrt{2x+3} = x$.  <->  Solve $\sqrt{2x - 1} + 3 = 8$.
+ 36 clep-alg-pr-2-3-b      keyed=0 true_options=[0] OK maxsim=0.84
+      NEAR: held-out check (must stay unseen) | Solve $|5-2x| = 9$.  <->  Solve $|x - 5| = 2x - 1$.
+ 37 clep-alg-pr-2-3-c      keyed=1 true_options=[1] OK maxsim=0.86
+      NEAR: held-out check (must stay unseen) | Solve $\frac{x^{2}}{x-3} = \frac{9}{x-3}$.  <->  Solve $\dfrac{x}{x - 3} + 1 = \dfrac{3}{x - 3}$.
+ 38 clep-alg-pr-2-3-d      keyed=2 true_options=[2] OK maxsim=0.80
+      NEAR: held-out check (must stay unseen) | Solve $|2x+1| = |x-4|$.  <->  Solve $|x - 5| = 2x - 1$.
+ 39 clep-alg-pr-2-3-e      keyed=3 true_options=[3] OK maxsim=0.67
+      NEAR: held-out check (must stay unseen) | Solve $\frac{1}{x} + \frac{1}{2x} = \frac{1}{4}$.  <->  Solve $\dfrac{4}{x - 1} = \dfrac{6}{x + 2}$.
+ 40 clep-alg-pr-2-4-a      keyed=0 true_options=[0] OK maxsim=0.85
+      NEAR: held-out check (must stay unseen) | Solve the system $5x-3y=9$ and $x+3y=9$.  <->  Solve the system $2x + 3y = 12$ and $x - y = 1$.
+ 41 clep-alg-pr-2-4-b      keyed=1 true_options=[1] OK maxsim=0.89
+      NEAR: held-out check (must stay unseen) | How many solutions does the system $2x-4y=6$ and $x-2y=3$ have?  <->  How many solutions does the system $y = 3x - 2$ and $6x - 2y = 4$ have?
+ 42 clep-alg-pr-2-4-c      keyed=2 true_options=[2] OK maxsim=0.91
+      NEAR: held-out check (must stay unseen) | How many solutions does the system $y = -2x+5$ and $4x+2y=3$ have?  <->  How many solutions does the system $y = 3x - 2$ and $6x - 2y = 4$ have?
+ 43 clep-alg-pr-2-4-d      keyed=3 true_options=[3] OK maxsim=0.81
+      NEAR: held-out check (must stay unseen) | Solve the system $x^{2}+y^{2}=25$ and $y = x+1$.  <->  Solve the system $2x + 3y = 12$ and $x - y = 1$.
+ 44 clep-alg-pr-2-4-e      keyed=0 true_options=[0] OK maxsim=0.40
+ 45 clep-alg-pr-2-5-a      keyed=1 true_options=[1] OK maxsim=0.64
+      NEAR: held-out check (must stay unseen) | Solve $4^{x+1} = 8^{x}$.  <->  Solve $3^{2x - 1} = 243$.
+ 46 clep-alg-pr-2-5-b      keyed=2 true_options=[2] OK maxsim=0.80
+      NEAR: held-out check (must stay unseen) | Solve $\log_{3}(2x-1) = 2$.  <->  Solve $3^{2x - 1} = 243$.
+ 47 clep-alg-pr-2-5-c      keyed=3 true_options=[3] OK maxsim=0.57
+      NEAR: held-out check (must stay unseen) | Solve $\ln x + \ln(x-4) = \ln 12$.  <->  Solve $3^{2x - 1} = 243$.
+ 48 clep-alg-pr-2-5-d      keyed=0 true_options=[0] OK maxsim=0.45
+ 49 clep-alg-pr-2-5-e      keyed=1 true_options=[1] OK maxsim=0.70
+      NEAR: held-out check (must stay unseen) | Solve $5e^{x} - 3 = 12$.  <->  Solve $e^{2x} = 7$.
+ 50 clep-alg-pr-3-1-a      keyed=2 true_options=[2] OK maxsim=0.39
+ 51 clep-alg-pr-3-1-b      keyed=3 true_options=[3] OK maxsim=0.87
+      NEAR: held-out check (must stay unseen) | What is the domain of $f(x) = \frac{\sqrt{x+4}}{x-1}$?  <->  What is the domain of $k(x) = \dfrac{1}{\sqrt{x + 5}}$?
+ 52 clep-alg-pr-3-1-c      keyed=0 true_options=[0] OK maxsim=0.83
+      NEAR: held-out check (must stay unseen) | What is the domain of $g(x) = \frac{1}{x^{2}+1}$?  <->  What is the domain of $k(x) = \dfrac{1}{\sqrt{x + 5}}$?
+ 53 clep-alg-pr-3-1-d      keyed=1 true_options=[1] OK maxsim=0.84
+      NEAR: held-out check (must stay unseen) | What is the range of $f(x) = -2|x|+3$?  <->  What is the range of $h(x) = (x - 1)^2 + 4$?
+ 54 clep-alg-pr-3-1-e      keyed=2 true_options=[2] OK maxsim=0.76
+      NEAR: held-out check (must stay unseen) | Which equation does NOT define $y$ as a function of $x$?  <->  Which relation is NOT a function of $x$?
+ 55 clep-alg-pr-3-2-a      keyed=3 true_options=[3] OK maxsim=0.65
+      NEAR: held-out check (must stay unseen) | If $f(x) = 4x+3$ and $g(x) = x^{2}-1$, what is $f(g(x))$?  <->  If $f(x) = 4x + 1$ and $g(x) = 2x - 3$, find $(f - g)(3)$.
+ 56 clep-alg-pr-3-2-b      keyed=0 true_options=[0] OK maxsim=0.58
+      NEAR: held-out check (must stay unseen) | If $f(x) = x^{2}$ and $g(x) = x+6$, solve $f(g(x)) = 49$.  <->  If $f(x) = 4x + 1$ and $g(x) = 2x - 3$, find $(f - g)(3)$.
+ 57 clep-alg-pr-3-2-c      keyed=1 true_options=[1] OK maxsim=0.65
+      NEAR: held-out check (must stay unseen) | If $f(x) = x^{2}+3x$ and $g(x) = 2x-5$, what is $(f-g)(x)$?  <->  Let $f(x) = x^2 - 3x$ and $g(x) = 2x + 1$. Which expression is $(fg)(x)$?
+ 58 clep-alg-pr-3-2-d      keyed=2 true_options=[2] OK maxsim=0.70
+      NEAR: lesson exam item | If $f(x) = \frac{1}{x-3}$ and $g(x) = \sqrt{x}$, what is the domain of $f \circ g$?  <->  If $f(x) = 2x^2 - 1$ and $g(x) = 3x - 4$, what is the value of $(f \circ g)(2)$?
+ 59 clep-alg-pr-3-2-e      keyed=3 true_options=[3] OK maxsim=0.55
+      NEAR: lesson exam item | If $f(x) = 2x-3$, what is $f(f(x))$?  <->  If $f(x) = 2x^2 - 1$ and $g(x) = 3x - 4$, what is the value of $(f \circ g)(2)$?
+ 60 clep-alg-pr-3-3-a      keyed=0 true_options=[0] OK maxsim=0.77
+      NEAR: held-out check (must stay unseen) | What is the $y$-intercept of $f(x) = (2x-1)(x+6)$?  <->  What are the $x$-intercepts of $f(x) = x^3 - 9x$?
+ 61 clep-alg-pr-3-3-b      keyed=1 true_options=[1] OK maxsim=0.92
+      NEAR: held-out check (must stay unseen) | What are the $x$-intercepts of $f(x) = x^{3}-4x^{2}-5x$?  <->  What are the $x$-intercepts of $f(x) = x^3 - 9x$?
+ 62 clep-alg-pr-3-3-c      keyed=2 true_options=[2] OK maxsim=0.52
+      NEAR: held-out check (must stay unseen) | Which function is odd?  <->  Which function's graph is symmetric about the $y$-axis?
+ 63 clep-alg-pr-3-3-d      keyed=0 true_options=[0] OK maxsim=0.94
+      NEAR: held-out check (must stay unseen) | Is $f(x) = x^{2}+x$ even, odd or neither?  <->  Is $f(x) = x^3 - 4x$ even, odd, or neither?
+ 64 clep-alg-pr-3-3-e      keyed=3 true_options=[3] OK maxsim=0.49
+ 65 clep-alg-pr-3-4-a      keyed=0 true_options=[0] OK maxsim=0.39
+ 66 clep-alg-pr-3-4-b      keyed=1 true_options=[1] OK maxsim=0.51
+      NEAR: held-out check (must stay unseen) | Which equation reflects the graph of $y = x^{3}+1$ across the $x$-axis?  <->  Compared with the graph of $y = x^2$, the graph of $y = -3(x - 1)^2$ is:
+ 67 clep-alg-pr-3-4-c      keyed=2 true_options=[2] OK maxsim=0.84
+      NEAR: lesson exam item | The point $(6, -4)$ is on the graph of $y = f(x)$. Which point must be on the graph of $y = f(2x)$?  <->  If the point $(3, 8)$ lies on the graph of $y = f(x)$, what point must lie on the graph of $y = 2f(x - 1) + 3$?
+ 68 clep-alg-pr-3-4-d      keyed=3 true_options=[3] OK maxsim=0.27
+ 69 clep-alg-pr-3-4-e      keyed=0 true_options=[0] OK maxsim=0.45
+ 70 clep-alg-pr-3-5-a      keyed=1 true_options=[1] OK maxsim=0.70
+      NEAR: held-out check (must stay unseen) | What is the inverse of $f(x) = \frac{x-5}{3}$?  <->  Which function is the inverse of $h(x) = \dfrac{3x - 2}{x + 4}$?
+ 71 clep-alg-pr-3-5-b      keyed=2 true_options=[2] OK maxsim=0.69
+      NEAR: held-out check (must stay unseen) | What is the inverse of $f(x) = \log_{2}(x-1)$?  <->  Which function is the inverse of $f(x) = e^{x} + 2$?
+ 72 clep-alg-pr-3-5-c      keyed=3 true_options=[3] OK maxsim=0.41
+ 73 clep-alg-pr-3-5-d      keyed=0 true_options=[0] OK maxsim=0.68
+      NEAR: held-out check (must stay unseen) | If $f(x) = \frac{2x+1}{x-3}$, what is $f^{-1}(5)$?  <->  If $f(x) = 5x - 7$, what is $f^{-1}(8)$?
+ 74 clep-alg-pr-3-5-e      keyed=1 true_options=[1] OK maxsim=0.73
+      NEAR: held-out check (must stay unseen) | What is the inverse of $f(x) = \frac{x}{x+2}$?  <->  Which function is the inverse of $h(x) = \dfrac{3x - 2}{x + 4}$?
+ 75 clep-alg-pr-3-6-a      keyed=2 true_options=[2] OK maxsim=0.88
+      NEAR: held-out check (must stay unseen) | What are the vertical asymptotes of $f(x) = \frac{5}{x^{2}-9x+20}$?  <->  What are the vertical asymptotes of $g(x) = \dfrac{x + 1}{x^2 - x - 6}$?
+ 76 clep-alg-pr-3-6-b      keyed=3 true_options=[3] OK maxsim=0.60
+      NEAR: held-out check (must stay unseen) | Where does $f(x) = \frac{x^{2}-9}{x^{2}+2x-3}$ have a vertical asymptote?  <->  The graph of $f(x) = \dfrac{6x^2 - 1}{3x^2 + 4x}$ has a horizontal asymptote $y = c$. What is $c$?
+ 77 clep-alg-pr-3-6-c      keyed=0 true_options=[0] OK maxsim=0.78
+      NEAR: lesson question | What is the horizontal asymptote of $f(x) = \frac{8-3x}{2x+5}$?  <->  What is the horizontal asymptote of the rational function $f(x) = \frac{4x - 1}{2x + 5}$?
+ 78 clep-alg-pr-3-6-d      keyed=1 true_options=[1] OK maxsim=0.65
+      NEAR: held-out check (must stay unseen) | How many vertical asymptotes does $f(x) = \frac{x}{x^{2}+4}$ have?  <->  What are the vertical asymptotes of $g(x) = \dfrac{x + 1}{x^2 - x - 6}$?
+ 79 clep-alg-pr-3-6-e      keyed=2 true_options=[2] OK maxsim=0.91
+      NEAR: held-out check (must stay unseen) | What is the slant (oblique) asymptote of $f(x) = \frac{2x^{2}-5x+4}{x-2}$?  <->  What is the slant (oblique) asymptote of $f(x) = \dfrac{x^2 + 3x + 1}{x + 1}$?
+ 80 clep-alg-pr-4-1-a      keyed=3 true_options=[3] OK maxsim=0.63
+      NEAR: lesson exam item | Which of the following is a prime number?  <->  Which of the following numbers is an irrational number?
+ 81 clep-alg-pr-4-1-b      keyed=0 true_options=[0] OK maxsim=0.68
+      NEAR: held-out check (must stay unseen) | Which number is irrational?  <->  Which number is prime?
+ 82 clep-alg-pr-4-1-c      keyed=1 true_options=[1] OK maxsim=0.81
+      NEAR: held-out check (must stay unseen) | What is the greatest common divisor of 90 and 150?  <->  What is the greatest common factor of 84 and 120?
+ 83 clep-alg-pr-4-1-d      keyed=2 true_options=[2] OK maxsim=0.58
+      NEAR: lesson question | What is the multiplicative inverse of $-\frac{3}{5}$?  <->  What is the additive inverse of $-8$ in the real number system?
+ 84 clep-alg-pr-4-1-e      keyed=3 true_options=[3] OK maxsim=0.59
+      NEAR: held-out check (must stay unseen) | Which number is divisible by both 4 and 9?  <->  Which number is prime?
+ 85 clep-alg-pr-4-2-a      keyed=0 true_options=[0] OK maxsim=0.54
+      NEAR: held-out check (must stay unseen) | Multiply $(2-5i)(3+i)$.  <->  Simplify $(3 + 2i)(4 - i)$.
+ 86 clep-alg-pr-4-2-b      keyed=1 true_options=[1] OK maxsim=0.81
+      NEAR: held-out check (must stay unseen) | Simplify $i^{14}+i^{15}$.  <->  Simplify $(3 + 2i)(4 - i)$.
+ 87 clep-alg-pr-4-2-c      keyed=2 true_options=[2] OK maxsim=0.88
+      NEAR: held-out check (must stay unseen) | Write $\frac{3+4i}{i}$ in the form $a+bi$.  <->  Write $\dfrac{5}{2 - i}$ in the form $a + bi$.
+ 88 clep-alg-pr-4-2-d      keyed=3 true_options=[3] OK maxsim=0.84
+      NEAR: lesson question | What is the complex conjugate of $-2+7i$?  <->  What is the complex conjugate of the number $7 - 3i$?
+ 89 clep-alg-pr-4-2-e      keyed=0 true_options=[0] OK maxsim=0.62
+      NEAR: held-out check (must stay unseen) | Simplify $\sqrt{-36}+\sqrt{-4}$.  <->  Simplify $(3 + 2i)(4 - i)$.
+ 90 clep-alg-pr-4-3-a      keyed=1 true_options=[1] OK maxsim=0.68
+      NEAR: held-out check (must stay unseen) | In the arithmetic sequence $3, 10, 17, \ldots$, which term is $101$?  <->  In an arithmetic sequence, $a_3 = 11$ and $a_7 = 27$. What is $a_1$?
+ 91 clep-alg-pr-4-3-b      keyed=2 true_options=[2] OK maxsim=0.60
+      NEAR: held-out check (must stay unseen) | An arithmetic series has 12 terms. Its first term is 5 and its last term is 49. What is its sum?  <->  An infinite geometric series has first term 10 and sum 25. What is its common ratio?
+ 92 clep-alg-pr-4-3-c      keyed=3 true_options=[3] OK maxsim=0.48
+ 93 clep-alg-pr-4-3-d      keyed=0 true_options=[0] OK maxsim=0.53
+      NEAR: held-out check (must stay unseen) | Which of these lists could be the start of a geometric sequence?  <->  Find the sum of the first 25 terms of the arithmetic sequence $4, 9, 14, 19, \ldots$
+ 94 clep-alg-pr-4-3-e      keyed=1 true_options=[1] OK maxsim=0.49
+ 95 clep-alg-pr-4-4-a      keyed=2 true_options=[2] OK maxsim=0.34
+ 96 clep-alg-pr-4-4-b      keyed=3 true_options=[3] OK maxsim=0.46
+ 97 clep-alg-pr-4-4-c      keyed=0 true_options=[0] OK maxsim=0.57
+      NEAR: lesson exam item | Five runners race. In how many ways can the first, second and third places be awarded, with no ties?  <->  In a regional track meet with 10 competitors, how many different ways can the 1st, 2nd, and 3rd place medals be awarded?
+ 98 clep-alg-pr-4-4-d      keyed=1 true_options=[1] OK maxsim=0.93
+      NEAR: held-out check (must stay unseen) | What is the coefficient of $x^{2}$ in the expansion of $(x-3)^{4}$?  <->  What is the coefficient of $x^3$ in the expansion of $(x + 2)^5$?
+ 99 clep-alg-pr-4-4-e      keyed=2 true_options=[2] OK maxsim=0.80
+      NEAR: held-out check (must stay unseen) | What is the sum of the coefficients in the expansion of $(2x-1)^{4}$?  <->  What is the coefficient of $x^3$ in the expansion of $(x + 2)^5$?
+mismatches 0

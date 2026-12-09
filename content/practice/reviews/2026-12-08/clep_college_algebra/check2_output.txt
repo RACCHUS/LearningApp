@@ -1,0 +1,18 @@
+﻿sol 2-5-a [2]
+dom Union(Interval(-oo, -4), Interval(4, oo))
+cross [-1/2] 2
+clep-alg-pr-1-1-c keyed 2 true [2] OK
+clep-alg-pr-1-2-d keyed 0 true [0] OK
+clep-alg-pr-1-2-e keyed 1 true [1] OK
+clep-alg-pr-1-5-d keyed 3 true [3] OK
+clep-alg-pr-2-1-d keyed 0 true [0] OK
+clep-alg-pr-2-2-e keyed 2 true [2] OK
+clep-alg-pr-2-5-a keyed 1 true [1] OK
+clep-alg-pr-3-1-b keyed 3 true [3] OK
+clep-alg-pr-3-5-d keyed 0 true [0] OK
+clep-alg-pr-3-6-c keyed 0 true [0] OK
+clep-alg-pr-4-2-d keyed 3 true [3] OK
+clep-alg-pr-4-4-b keyed 3 true [3] OK
+clep-alg-pr-4-4-c keyed 0 true [0] OK
+clep-alg-pr-4-4-d keyed 1 true [1] OK
+mismatches 0

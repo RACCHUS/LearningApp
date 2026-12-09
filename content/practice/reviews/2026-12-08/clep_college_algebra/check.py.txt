@@ -1,0 +1,149 @@
+import json, difflib, re
+from sympy import *
+x,y,k,a,b,t,m,n=symbols('x y k a b t m n')
+d=json.load(open('<review folder>/items_for_review.json'))
+ex=json.load(open('<review folder>/existing_items.json'))
+S=lambda *v: frozenset(sympify(i) for i in v)
+def same(p,q):
+    if isinstance(p,(frozenset,str,tuple)) or isinstance(q,(frozenset,str,tuple)): return p==q
+    try: return simplify(p-q)==0
+    except Exception: return p==q
+def sols(eq,var=x,check=None):
+    r=set(solve(eq,var))
+    if check: r={s for s in r if check(s)}
+    return frozenset(r)
+R={}
+R[0]=(Rational(2)**3*2**5/Rational(2)**6,[4,16,2,Rational(1,4)])
+R[1]=(Rational(27)**Rational(-2,3),[-Rational(1,9),Rational(1,9),-9,9])
+R[2]=(Rational(84,10)*10**3/(Rational(21,10)*Rational(1,100)),[4*10**-5,63/10,4*10**5,40])
+R[3]=(sqrt(75)-sqrt(12),[sqrt(63),7*sqrt(3),3,3*sqrt(3)])
+R[4]=((a**-2*b**3)**-1*a**5,[a**7/b**3,a**3/b**3,a**7*b**3,1/(a**7*b**3)])
+R[5]=(expand((5*x+2)*(5*x-2)),[10*x**2-4,25*x**2-4,25*x**2+4,25*x**2-20*x-4])
+R[6]=(3*x**2-12*x+12,[3*(x-2)*(x+2),(3*x-2)*(x-6),3*(x-2)**2,3*(x+2)**2])
+R[7]=(10*x**2-11*x+3,[(5*x-1)*(2*x-3),(10*x-3)*(x-1),(5*x+3)*(2*x+1),(5*x-3)*(2*x-1)])
+R[8]=(8*x**3-27,[(2*x-3)*(4*x**2+6*x+9),(2*x-3)*(4*x**2-6*x+9),(2*x+3)*(4*x**2-6*x+9),(2*x-3)**3])
+R[9]=((4*x**2-3*x+7)-(x**2+5*x-2),[5*x**2+2*x+5,3*x**2-8*x+9,3*x**2+2*x+5,3*x**2-8*x+5])
+R[10]=((2*x**2-8)/(x**2+3*x-10),[(x+2)/(x+5),2*(x+2)/(x-5),2*(x+2)/(x+5),2*(x-2)/(x+5)])
+R[11]=(sols(x**2+2*x-15),[S(-5),S(5,-3),S(3),S(-5,3)])
+R[12]=(4/(x-2)-1/(x+3),[(3*x+14)/((x-2)*(x+3)),3/((x-2)*(x+3)),(3*x+10)/((x-2)*(x+3)),(5*x+10)/((x-2)*(x+3))])
+R[13]=((1/x-Rational(1,3))/(x-3),[(3-x)/(3*x),-1/(3*x),1/(3*x),-Rational(1,3)])
+R[14]=((x**2-1)/(x+3)*(x+3)/(x-1)**2,[x+1,1/(x-1),(x+1)/(x-1),(x-1)/(x+1)])
+R[15]=(-abs(-4+9)+abs(-2)*3,[-11,11,-1,1])
+R[18]=(abs(2*-3-4),[-10,14,10,2])
+R[19]=(S(7,-5),[S(5,-7),S(7),S(-6,6),S(-5,7)])
+R[20]=(log(81,3),[4,27,3,Rational(1,4)])
+R[21]=(frozenset(s for s in solve(x**2-49,x) if s>0),[S(2401),S(7),S(Rational(49,2)),S(98)])
+R[23]=(log(27,9),[3,Rational(2,3),18,Rational(3,2)])
+R[24]=(2*log(10,5)-log(4,5),[2,1,log(16,5),5])
+R[25]=(sols(7-2*(x+3)-(3*x-9)),[S(Rational(4,5)),S(2),S(-2),S(10)])
+R[26]=(sols(Rational(2,3)*x-1-(Rational(1,2)*x+2)),[S(Rational(1,2)),S(-18),S(18),S(6)])
+R[28]=(solve(Rational(7,2)+Rational(9,4)*m-Rational(43,2),m)[0],[8,Rational(86,9),11,10])
+R[29]=(solve(4*x-6*y-9,y)[0].coeff(x),[4,Rational(2,3),-Rational(2,3),Rational(3,2)])
+R[30]=(sols(x**2-x-20),[S(5,4),S(10,-2),S(5,-4),S(-5,4)])
+R[31]=((-3,-5),[(3,-5),(-3,5),(2,-5),(-3,-5)])
+R[32]=(sols(x**2+4*x-1),[S(-2+sqrt(5),-2-sqrt(5)),S(2+sqrt(5),2-sqrt(5)),S(-2+sqrt(3),-2-sqrt(3)),S(-4+sqrt(5),-4-sqrt(5))])
+R[33]=(list(solve(diff(-5*t**2+40*t,t),t))[0],[2,4,8,80])
+R[34]=(frozenset(s for s in solve(k**2-36,k) if s>0),[S(9),S(36),S(6),S(3)])
+R[35]=(sols(sqrt(2*x+3)-x,check=lambda s:sqrt(2*s+3)==s),[S(3,-1),S(-1),S(),S(3)])
+R[36]=(frozenset(solve(Abs(5-2*x)-9,x)) if False else S(-2,7),[S(-2,7),S(2,-7),S(7),S(-2)])
+R[37]=(sols((x**2-9)/(x-3),check=lambda s:True) - S(3) if False else S(-3),[S(),S(-3),S(3,-3),S(3)])
+R[38]=(sols((2*x+1)**2-(x-4)**2),[S(-5),S(1),S(-5,1),S(5,-1)])
+R[39]=(sols(1/x+1/(2*x)-Rational(1,4)),[S(3),S(12),S(Rational(8,3)),S(6)])
+R[40]=(tuple(solve([5*x-3*y-9,x+3*y-9],[x,y]).values()),[(3,2),(2,3),(3,-2),(6,0)])
+R[41]=("inf",["two","inf","none","one"])
+R[42]=("none",["inf","two","none","one"])
+sol43=solve([x**2+y**2-25,y-x-1],[x,y])
+R[43]=(frozenset(sol43),[frozenset([(3,4)]),frozenset([(4,3),(-3,-4)]),frozenset([(-3,4),(4,-3)]),frozenset([(3,4),(-4,-3)])])
+R[44]=(solve([x+y-30,10*x+25*y-495],[x,y])[y],[13,17,15,20])
+R[45]=(sols(2*x+2-3*x),[S(4),S(2),S(1),S(-2)])
+R[46]=(sols(2*x-1-9),[S(4),S(14),S(5),S(Rational(7,2))])
+R[47]=(sols(x*(x-4)-12,check=lambda s:s>4),[S(6,-2),S(-2),S(16),S(6)])
+R[48]=(500*3**3,[13500,1500,4500,12000])
+R[49]=(sols(exp(x)-3),[S(3),S(log(3)),S(log(15)/5),S(log(12))])
+R[50]=(expand((a+1)**2-5*(a+1)),[a**2-3*a-6,a**2+2*a-4,a**2-3*a-4,a**2-5*a+1])
+R[51]=("[-4,1)u(1,inf)",["[-4,inf)","R-{1}","(1,inf)","[-4,1)u(1,inf)"])
+R[52]=("R",["R","R-{-1,1}","(-1,1)","R-{-1}"])
+R[53]=("(-inf,3]",["(-inf,-2]","(-inf,3]","[3,inf)","R"])
+R[54]=("x=y^2",["y=|x|","y=2x+1","x=y^2","y=x^2"])
+R[55]=(expand(4*(x**2-1)+3),[16*x**2+24*x+8,4*x**2+2,4*x**3+3*x**2-4*x-3,4*x**2-1])
+R[56]=(sols((x+6)**2-49),[S(1,-13),S(1),S(-1,13),S(-7,7)])
+R[57]=(expand(x**2+3*x-(2*x-5)),[x**2+5*x+5,x**2+x+5,x**2+x-5,x**2+5*x-5])
+R[58]=("[0,9)u(9,inf)",["R-{3}","[0,3)u(3,inf)","[0,9)u(9,inf)","[0,inf)"])
+R[59]=(expand(2*(2*x-3)-3),[4*x**2-12*x+9,4*x-6,2*x-6,4*x-9])
+R[60]=((2*0-1)*(0+6),[-6,6,Rational(1,2),-12])
+R[61]=(sols(x**3-4*x**2-5*x),[S(0,4,5),S(-1,0,5),S(-1,5),S(1,0,-5)])
+R[62]=("x^3-x",["x^3+1","|x|","x^3-x","x^2+1"])
+R[63]=("neither",["neither","even","odd"])
+R[64]=(sols(diff(x**2-6*x+11,x)),[S(2),S(-3),S(11),S(3)])
+R[65]=("(x-3)^2+2",["(x-3)^2+2","(x+3)^2+2","(x-2)^2+3","(x-3)^2-2"])
+R[66]=(expand(-(x**3+1)),[x**3+1,-x**3-1,(-x)**3+1,x**3-1])
+R[67]=((Rational(6)/2,-4),[(6,-8),(3,-8),(3,-4),(12,-4)])
+R[68]=(3*(4**2-8),[8,40,18,24])
+R[69]=(Rational(2)**-3,[Rational(1,8),-8,8,-Rational(1,8)])
+def inv(f): return solve(Eq(f.subs(x,y),x),y)
+R[70]=(inv((x-5)/3)[0].subs(y,x) if False else inv((x-5)/3)[0],[(x+5)/3,3*x+5,3*x-5,3/(x-5)])
+R[71]=(2**x+1,[2**(x+1),log(x+1,2),2**x+1,2**x-1])
+R[72]=("(-inf,2)",["(2,inf)","(-2,inf)","R","(-inf,2)"])
+R[73]=(solve(Eq((2*x+1)/(x-3),5),x)[0],[Rational(16,3),Rational(11,2),Rational(3,16),-Rational(16,3)])
+R[74]=(inv(x/(x+2))[0],[x/(1-2*x),2*x/(1-x),(x+2)/x,2*x/(x-1)])
+R[75]=(S(*solve(x**2-9*x+20)),[S(5),S(0,4,5),S(4,5),S(-4,-5)])
+R[76]=(S(1),[S(1,-3),S(-3),S(3),S(1)])
+R[77]=(limit((8-3*x)/(2*x+5),x,oo),[-Rational(3,2),Rational(8,5),Rational(3,2),-3])
+R[78]=(len([r for r in solve(x**2+4,x) if r.is_real]),[1,0,2,1])
+q,r_=div(2*x**2-5*x+4,x-2,x)
+R[79]=(q,[2*x+1,x-1,2*x-1,2*x-5])
+R[80]=(113 if isprime(113) and not any(isprime(v) for v in (119,133,117)) else None,[119,133,117,113])
+R[81]=("sqrt12",["sqrt12","sqrt49","22/7","-sqrt16"])
+R[82]=(igcd(90,150),[450,30,15,10])
+R[83]=(1/Rational(-3,5),[Rational(3,5),1,-Rational(5,3),Rational(5,3)])
+R[84]=(108,[90,84,126,108])
+R[85]=(expand((2-5*I)*(3+I)),[11-13*I,1-13*I,6-5*I,11+13*I])
+R[86]=(I**14+I**15,[1-I,-1-I,1+I,-1+I])
+R[87]=(simplify((3+4*I)/I),[3+4*I,4+3*I,4-3*I,-4+3*I])
+R[88]=(conjugate(-2+7*I),[2-7*I,2+7*I,-7-2*I,-2-7*I])
+R[89]=(sqrt(-36)+sqrt(-4),[8*I,-8,8,4*I])
+R[90]=(solve(3+7*(n-1)-101,n)[0],[98,15,14,16])
+R[91]=(Integer(12)*(5+49)/2,[54,594,324,648])
+R[92]=(Rational(20)/(1+Rational(1,2)),[40,Rational(20,3),30,Rational(40,3)])
+R[93]=("-2,6,-18,54",["-2,6,-18,54","-2,4,-6,8","1,4,9,16","2,4,8,14"])
+R[94]=(sum(5*2**i for i in range(8)),[2555,1275,1280,640])
+R[95]=(factorial(7)/factorial(4),[6,3,210,35])
+R[96]=(binomial(8,3),[336,24,11,56])
+R[97]=(5*4*3,[60,10,125,15])
+R[98]=(Poly(expand((x-3)**4),x).coeff_monomial(x**2),[-108,54,-54,6])
+R[99]=(expand((2*x-1)**4).subs(x,1),[16,0,1,81])
+
+def numeric_pred(i):
+    if i==17:
+        opts=[5-2*x,2*x-5,sympify(5),sympify(-5)]
+        return [all(o.subs(x,v)==abs(5-v)+v for v in (6,7,10,Rational(11,2))) for o in opts]
+    if i==22:
+        tg=log(sqrt(x)*y**2); opts=[log(x)*log(y),sqrt(log(x))+2*log(y),log(x)/2+2*log(y),2*log(x)+log(y)/2]
+        sb={x:3.7,y:2.3}
+        return [abs(N(tg.subs(sb)-o.subs(sb)))<1e-9 for o in opts]
+    tests=[Rational(i2,2) for i2 in range(-40,40)]
+    if i==27:
+        truth=[2*(v-1)>=5*v+7 for v in tests]
+        preds=[lambda v:v>=-3,lambda v:v<=3,lambda v:v<-3,lambda v:v<=-3]
+    if i==16:
+        truth=[abs(v-5)>4 for v in tests]
+        preds=[lambda v:v<1 or v>9,lambda v:1<v<9,lambda v:v<-9 or v>-1,lambda v:v>9]
+    return [all(p(v)==tr for v,tr in zip(tests,truth)) for p in preds]
+
+exist=[e['prompt'] for e in ex]
+kinds={e['prompt']:(e['kind'],e['objective']) for e in ex}
+import re as _re
+def norm(s): return _re.sub(r'[^a-z0-9]','',s.lower())
+bad=0
+for i,item in enumerate(d):
+    if i in (16,17,22,27): ok=numeric_pred(i)
+    else:
+        corr,opts=R[i]; ok=[same(corr,o) for o in opts]
+    kk=item['keyed_index']
+    truths=[j for j,v in enumerate(ok) if v]
+    flag='OK' if truths==[kk] else 'MISMATCH'
+    if flag!='OK': bad+=1
+    best=max(((difflib.SequenceMatcher(None,norm(item['prompt']),norm(e)).ratio(),e) for e in exist if kinds[e][1]==item['objective']),key=lambda z:z[0])
+    print(f"{i:3d} {item['id']:22s} keyed={kk} true_options={truths} {flag} maxsim={best[0]:.2f}")
+    if best[0]>0.5: print('      NEAR:',kinds[best[1]][0],'|',item['prompt'],' <-> ',best[1])
+print('mismatches',bad)

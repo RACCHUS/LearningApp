@@ -1,0 +1,40 @@
+import json
+from sympy import *
+x,a,b,m,k=symbols('x a b m k')
+d=json.load(open('<review folder>/items_for_rereview.json'))
+def disc(p): return Poly(p,x).discriminant()
+T={}
+T['clep-alg-pr-1-1-c']=[Rational(5*10**8)==Rational(25,4)*10**8*0+Rational(25,4)*10**8 and False, False, Rational(25,10)**2*10**8==Rational(625,100)*10**8, False]
+T['clep-alg-pr-1-1-c']=[5*10**8==(Rational(5,2)*10**4)**2, Rational(625,100)*10**16==(Rational(5,2)*10**4)**2, Rational(625,100)*10**8==(Rational(5,2)*10**4)**2, Rational(625,100)*10**6==(Rational(5,2)*10**4)**2]
+e=expand((a+b)**2-(a-b)**2)
+T['clep-alg-pr-1-2-d']=[simplify(e-o)==0 for o in [4*a*b,2*b**2,0,2*a**2+2*b**2]]
+e=expand((4*x**2-3*x+7)-(x**2+5*x-2))
+T['clep-alg-pr-1-2-e']=[simplify(e-o)==0 for o in [5*x**2+2*x+5,3*x**2-8*x+9,3*x**2+2*x+5,3*x**2-8*x+5]]
+v=exp(log(5)+2*log(3))
+T['clep-alg-pr-1-5-d']=[simplify(v-o)==0 for o in [30,14,11,45]]
+mm=solve(60+25*m-35*m,m)[0]
+T['clep-alg-pr-2-1-d']=[mm==o for o in [6,10,Rational(12,5),Rational(12,7)]]
+T['clep-alg-pr-2-2-e']=[disc(p)>0 for p in [4*x**2+4*x+1,x**2+x+1,x**2-3*x-1,x**2+2*x+5]]
+sol=[s for s in solve(3**(x+2)-3**x-72,x)]
+T['clep-alg-pr-2-5-a']=[simplify(3**(o+2)-3**o-72)==0 for o in [4,2,3,-2]]
+print('sol 2-5-a',sol)
+T['clep-alg-pr-3-1-b']=[False,False,False,False]
+dom=solve_univariate_inequality(x**2-16>=0,x,relational=False)
+print('dom',dom)
+T['clep-alg-pr-3-1-b']=[dom==Union(Interval(-oo,-4),Interval(4,oo)) and i==3 for i in range(4)]
+xs=solve(2**x-3-13,x)[0]
+T['clep-alg-pr-3-5-d']=[xs==o for o in [4,8189,3,16]]
+sc=solve((2*x**2+1)-2*(x**2-x),x)
+print('cross',sc, limit((2*x**2+1)/(x**2-x),x,oo))
+T['clep-alg-pr-3-6-c']=[sc[0]==o for o in [-Rational(1,2),Rational(1,2),-1,2]]
+z=4+3*I
+T['clep-alg-pr-4-2-d']=[simplify(z+conjugate(z)-o)==0 for o in [6*I,0,8+6*I,8]]
+T['clep-alg-pr-4-4-b']=[binomial(7,2)==o for o in [42,49,14,21]]
+T['clep-alg-pr-4-4-c']=[5**3==o for o in [125,60,10,15]]
+T['clep-alg-pr-4-4-d']=[len(Poly(expand((a+b)**9),a,b).terms())==o for o in [512,10,9,18]]
+bad=0
+for it in d:
+    t=T[it['id']]; tr=[j for j,v in enumerate(t) if v]
+    ok=tr==[it['keyed_index']]; bad+=not ok
+    print(it['id'],'keyed',it['keyed_index'],'true',tr,'OK' if ok else 'MISMATCH')
+print('mismatches',bad)

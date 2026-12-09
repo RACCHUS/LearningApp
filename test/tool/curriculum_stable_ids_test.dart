@@ -27,16 +27,19 @@ List<LintIssue> _idIssues(Map<String, dynamic> manifest, {String path = 'content
 
 void main() {
   group('College Algebra authored IDs', () {
-    test('committed manifest has 60 simulation + 40 formative unique ids and lints clean', () {
+    test('committed manifest has 60 simulation + 40 formative + 100 practice unique ids and lints clean', () {
       final m = _algebra();
       final sim = [for (final l in _lessons(m)) ...(l['assessment_items'] as List? ?? const [])];
-      final fmt = [for (final l in _lessons(m)) ...(l['questions'] as List? ?? const [])];
+      final questions = [for (final l in _lessons(m)) ...(l['questions'] as List? ?? const [])];
       expect(sim, hasLength(60));
-      expect(fmt, hasLength(40));
-      final ids = [...sim, ...fmt].map((i) => (i as Map)['id']).toList();
-      expect(ids.toSet(), hasLength(100));
+      // 2 formative questions per lesson, then the reviewed practice items
+      // from content/practice/clep_college_algebra.yaml (5 per objective).
+      expect(questions, hasLength(140));
+      final ids = [...sim, ...questions].map((i) => (i as Map)['id']).toList();
+      expect(ids.toSet(), hasLength(200));
       expect(ids.where((id) => (id as String).startsWith('alg-sim-')), hasLength(60));
       expect(ids.where((id) => (id as String).startsWith('alg-fmt-')), hasLength(40));
+      expect(ids.where((id) => (id as String).startsWith('clep-alg-pr-')), hasLength(100));
       expect(_idIssues(m), isEmpty);
     });
 

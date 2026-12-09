@@ -1,0 +1,34 @@
+import json, re
+B='<review folder>/'
+d=json.load(open(B+'explanations_for_review.json'))
+OK_CMDS={'frac','sqrt','times','pm','ln','log','ge','le','ne','circ','binom','infty','left','right','big','bar'}
+def nums(s):
+    return sorted(re.findall(r'\d+(?:\.\d+)?',s))
+def words(s):
+    s=re.sub(r'\$[^$]*\$',' ',s)
+    return re.findall(r'[A-Za-z]{3,}',s)
+bad=0; res=[]
+for it in d:
+    n=it['new_explanation']; o=it['reviewed_explanation']; issues=[]
+    if n.count('$')%2: issues.append('odd $ count')
+    if n.count('{')!=n.count('}'): issues.append('unbalanced braces')
+    if n.count('\\left')!=n.count('\\right'): issues.append('left/right')
+    for c in set(re.findall(r'\\([A-Za-z]+)',n)):
+        if c not in OK_CMDS: issues.append('cmd '+c)
+    if '\\' in re.sub(r'\$[^$]*\$',' ',n): issues.append('backslash outside math')
+    if re.search(r'\$\s*\$',n): issues.append('empty math')
+    # plain-text math left outside $ ?
+    outside=re.sub(r'\$[^$]*\$',' ',n)
+    if re.search(r'[\^=<>*]|\d\s*/\s*\d|\bsqrt\b',outside): issues.append('math outside $: '+outside[:60])
+    # number comparison: new numbers should equal old numbers apart from exponent/fraction re-forms
+    no,nn=nums(o),nums(n)
+    numdiff=sorted(set(no)^set(nn))
+    wo,wn=words(o),words(n)
+    wdiff=sorted(set(wo)^set(wn))
+    if issues: bad+=1
+    res.append((it['id'],issues,numdiff,wdiff))
+    print(it['id'],'ISSUES' if issues else 'ok',issues,'numdiff',numdiff)
+print('items with structural issues:',bad)
+print('--- word-level differences (outside math) ---')
+for i,_,_,w in res:
+    if w: print(i,w)

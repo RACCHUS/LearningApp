@@ -68,6 +68,40 @@ class StableIdInvariantTest(unittest.TestCase):
     def test_wrong_count_rejected(self):
         self.assert_rejected(lambda m: next(lessons(m))["assessment_items"].pop(), "Expected 60 simulation + 40 formative")
 
+    def test_practice_ids_keep_their_own_prefix(self):
+        def mutate(m):
+            next(lessons(m))["questions"].append({"id": "clep-alg-pr-Bad_ID"})
+
+        self.assert_rejected(mutate, "malformed practice id")
+
+    def test_practice_id_cannot_repeat(self):
+        def mutate(m):
+            questions = next(lessons(m))["questions"]
+            questions += [{"id": "clep-alg-pr-1-1-z"}, {"id": "clep-alg-pr-1-1-z"}]
+
+        self.assert_rejected(mutate, "duplicate id")
+
+    def test_only_approved_practice_items_are_copied(self):
+        import tempfile
+
+        from tool.generate_clep_algebra_course import approved_practice_by_objective
+
+        def item(iid, status):
+            return {"id": iid, "objective": "1.1", "prompt": "Evaluate $2^{3}$.",
+                    "response_spec": {"options": ["$8$", "$6$"]}, "scoring_spec": {"correct_index": 0},
+                    "explanation": "2 x 2 x 2 = 8.", "concept_slugs": ["alg-exponent-rules"],
+                    "citation": "original", "review": {"review_status": status}}
+
+        import yaml
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "practice.yaml"
+            path.write_text(yaml.safe_dump({"items": [item("clep-alg-pr-1-1-a", "approved"),
+                                                      item("clep-alg-pr-1-1-b", "rejected")]}), encoding="utf-8")
+            got = approved_practice_by_objective(path)
+        self.assertEqual([q["id"] for q in got["1.1"]], ["clep-alg-pr-1-1-a"])
+        self.assertEqual(got["1.1"][0]["question_text"], "Evaluate $2^{3}$.")
+        self.assertEqual(got["1.1"][0]["correct_answer"], 0)
+
     def test_reordering_preserves_identity(self):
         m = self.fresh()
         before = {i["id"] for l in lessons(m) for i in l["assessment_items"] + l["questions"]}
