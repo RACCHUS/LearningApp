@@ -1,0 +1,632 @@
+[
+ {
+  "id": "clep-psy-pr-1-1-a",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-1-1-b",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-1-1-c",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-1-2-a",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-1-2-b",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-2-1-a",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-2-1-b",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-2-1-c",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-2-1-d",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-2-2-a",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-2-2-b",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-2-2-c",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-3-1-a",
+  "chosen_index": 0,
+  "confidence": "medium",
+  "note": "Option 0 hedged; others clearly false."
+ },
+ {
+  "id": "clep-psy-pr-3-1-b",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-3-1-c",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-3-1-d",
+  "chosen_index": 3,
+  "confidence": "medium",
+  "note": "Option 3 best; stem \"developed to explain\" is slightly loose."
+ },
+ {
+  "id": "clep-psy-pr-3-1-e",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-3-2-a",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-3-2-b",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-3-2-c",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-3-2-d",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": "Shape constancy; size constancy not applicable."
+ },
+ {
+  "id": "clep-psy-pr-4-1-a",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-4-1-b",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-4-1-c",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-4-1-d",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-4-1-e",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-4-1-f",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-4-2-a",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-4-2-b",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-4-2-c",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-4-2-d",
+  "chosen_index": 2,
+  "confidence": "medium",
+  "note": "Activation-synthesis is also a dream theory but says dreams are random neural noise, not storage."
+ },
+ {
+  "id": "clep-psy-pr-4-2-e",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-5-1-a",
+  "chosen_index": 0,
+  "confidence": "medium",
+  "note": "Stem \"once-neutral stimulus ... produce the learned response\" -> CS; option 3 (CR) is the response, not the stimulus."
+ },
+ {
+  "id": "clep-psy-pr-5-1-b",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-5-1-c",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-5-1-d",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-5-2-a",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-5-2-b",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-5-2-c",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-5-2-d",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-6-1-a",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-6-1-b",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-6-1-c",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-6-2-a",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-6-2-b",
+  "chosen_index": 0,
+  "confidence": "medium",
+  "note": "Mental set; functional fixedness is not offered."
+ },
+ {
+  "id": "clep-psy-pr-6-2-c",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-6-2-d",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-1-a",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-1-b",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-1-c",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-1-d",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-1-e",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-1-f",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-2-a",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-2-b",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-2-c",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-2-d",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-7-2-e",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-8-1-a",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-8-1-b",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-8-1-c",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-8-1-d",
+  "chosen_index": 1,
+  "confidence": "medium",
+  "note": "Vision is least developed at birth; taste/smell/hearing are comparatively mature."
+ },
+ {
+  "id": "clep-psy-pr-8-2-a",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-8-2-b",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-8-2-c",
+  "chosen_index": 0,
+  "confidence": "medium",
+  "note": "Warmth/responsiveness and control/demandingness; option 0 acceptable."
+ },
+ {
+  "id": "clep-psy-pr-8-2-d",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-9-1-a",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-9-1-b",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-9-1-c",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-9-1-d",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-9-1-e",
+  "chosen_index": 2,
+  "confidence": "medium",
+  "note": "Horney: basic anxiety from insecure childhood relationships."
+ },
+ {
+  "id": "clep-psy-pr-9-2-a",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-9-2-b",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-9-2-c",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-9-2-d",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-10-1-a",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": "Specific phobia; fear recognised as excessive."
+ },
+ {
+  "id": "clep-psy-pr-10-1-b",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-10-1-c",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-10-1-d",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-10-2-a",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-10-2-b",
+  "chosen_index": 0,
+  "confidence": "medium",
+  "note": "Seasonal pattern is the best fit; the other options do not describe a recurring-season pattern."
+ },
+ {
+  "id": "clep-psy-pr-10-2-c",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-10-2-d",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-11-1-a",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-11-1-b",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-11-1-c",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-11-1-d",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-11-1-e",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-11-2-a",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-11-2-b",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-11-2-c",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-11-2-d",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-11-2-e",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-12-1-a",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-12-1-b",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-12-1-c",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-12-2-a",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-12-2-b",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-12-2-c",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-12-2-d",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-13-1-a",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-13-1-b",
+  "chosen_index": 1,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-13-1-c",
+  "chosen_index": 2,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-13-1-d",
+  "chosen_index": 3,
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "id": "clep-psy-pr-13-1-e",
+  "chosen_index": 0,
+  "confidence": "high",
+  "note": ""
+ }
+]

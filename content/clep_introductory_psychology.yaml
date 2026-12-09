@@ -45,7 +45,7 @@ target:
   slug: clep-introductory-psychology
   title: CLEP Introductory Psychology
   target_type: standardized_exam
-  version_code: 2026-R6
+  version_code: 2026-R7
   version_title: CLEP Introductory Psychology (2026)
   version_description: Covers all 13 topic areas of the College Board's CLEP Introductory Psychology exam. Made by LearningApp, with references to OpenStax Psychology 1e. Not a College Board course.
   volatility_class: V3
@@ -318,6 +318,42 @@ domains:
         concept_slugs:
         - psyc-contemporary-perspectives
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-1-1-a
+        question_text: 'Wilhelm Wundt is often called the founder of psychology as a science mainly because he:'
+        options:
+        - Showed that rewards can shape animal behavior
+        - Opened the first laboratory for psychological experiments
+        - Wrote the first theory of the unconscious mind
+        - Built the first test of general intelligence
+        correct_answer: 1
+        explanation: In 1879 Wundt opened a laboratory in Leipzig for psychological experiments, which made psychology a laboratory science. The unconscious mind was Freud's theme, intelligence tests came from Binet, and shaping behavior with rewards belongs to Thorndike and Skinner.
+        concept_slugs:
+        - psyc-structuralism
+        citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.2: History of Psychology (alignment only; original item)'
+      - id: clep-psy-pr-1-1-b
+        question_text: Which psychologist is most closely linked with founding functionalism in the United States?
+        options:
+        - William James
+        - Wilhelm Wundt
+        - Sigmund Freud
+        - B. F. Skinner
+        correct_answer: 0
+        explanation: William James led functionalism, which asked what the mind is for and how it helps people adapt. Wundt is tied to the study of the structure of experience, Freud to psychoanalysis, and Skinner to behaviorism.
+        concept_slugs:
+        - psyc-functionalism
+        citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.2: History of Psychology (alignment only; original item)'
+      - id: clep-psy-pr-1-1-c
+        question_text: A psychologist explains a student's test anxiety by looking at how her genes, brain chemistry and stress hormones shape her reactions. Which perspective is she using?
+        options:
+        - Behavioral
+        - Biological
+        - Humanistic
+        - Psychodynamic
+        correct_answer: 1
+        explanation: 'The biological perspective explains thoughts and behavior through the body: genes, the nervous system and hormones. A humanistic view would stress growth and self-concept, a psychodynamic view unconscious conflict, and a behavioral view learning history.'
+        concept_slugs:
+        - psyc-contemporary-perspectives
+        citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.3: Contemporary Psychology (alignment only; original item)'
     flashcards:
     - front: What milestone occurred in 1879 that marks the formal birth of scientific psychology?
       back: Wilhelm Wundt founded the first formal experimental psychology laboratory at the University of Leipzig.
@@ -569,6 +605,30 @@ domains:
         concept_slugs:
         - psyc-correlational-research
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-1-2-a
+        question_text: In a study of whether caffeine speeds reaction time, one group drinks regular coffee and another drinks decaf that looks and tastes the same. What is the decaf group?
+        options:
+        - The experimental group
+        - The population
+        - A confounding variable
+        - The control group
+        correct_answer: 3
+        explanation: The decaf group gets everything except the caffeine, so it is the control group that the caffeine group is compared with. The experimental group is the one that drinks regular coffee. The population is everyone the study is meant to describe, and a confounding variable is an uncontrolled factor that could also explain the results.
+        concept_slugs:
+        - psyc-experimental-methodology
+        citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.3: Analyzing Findings (alignment only; original item)'
+      - id: clep-psy-pr-1-2-b
+        question_text: A researcher watches children on a playground from a distance and records how often they share toys, without interacting with them. Which research method is this?
+        options:
+        - A controlled laboratory experiment
+        - A case study
+        - A longitudinal survey
+        - Naturalistic observation
+        correct_answer: 3
+        explanation: Naturalistic observation records behavior where it normally happens, without interfering. It is not an experiment because nothing is manipulated. A case study looks in depth at one person, and a survey asks people questions.
+        concept_slugs:
+        - psyc-correlational-research
+        citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research (alignment only; original item)'
     flashcards:
     - front: What is the key difference between an independent variable and a dependent variable?
       back: The independent variable is manipulated by the experimenter; the dependent variable is the measured outcome that may change in response.
@@ -789,6 +849,54 @@ domains:
         concept_slugs:
         - psyc-neurotransmitters
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-2-1-a
+        question_text: What is the tiny gap between the axon terminal of one neuron and the dendrite of the next called?
+        options:
+        - The myelin sheath
+        - The axon hillock
+        - The synaptic cleft
+        - The node of Ranvier
+        correct_answer: 2
+        explanation: Neurotransmitters cross the synaptic cleft to reach receptors on the next neuron. Nodes of Ranvier are gaps in the myelin along one axon, the myelin sheath insulates the axon, and the axon hillock is where the axon leaves the cell body.
+        concept_slugs:
+        - psyc-neuron-structure
+        citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
+      - id: clep-psy-pr-2-1-b
+        question_text: Which cells support neurons by insulating them, supplying nutrients and clearing away debris, rather than carrying messages themselves?
+        options:
+        - Interneurons
+        - Motor neurons
+        - Glial cells
+        - Sensory neurons
+        correct_answer: 2
+        explanation: Glial cells hold neurons in place, supply nutrients, form myelin and remove waste. Sensory neurons, interneurons and motor neurons all carry messages.
+        concept_slugs:
+        - psyc-neuron-structure
+        citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
+      - id: clep-psy-pr-2-1-c
+        question_text: Which neurotransmitter is the brain's main excitatory chemical messenger and plays a large part in learning and memory?
+        options:
+        - Endorphins
+        - Glutamate
+        - GABA
+        - Serotonin
+        correct_answer: 1
+        explanation: Glutamate makes receiving neurons more likely to fire and is important for learning and memory. GABA is the main inhibitory neurotransmitter, serotonin is linked mainly with mood, sleep and appetite, and endorphins relieve pain.
+        concept_slugs:
+        - psyc-neurotransmitters
+        citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
+      - id: clep-psy-pr-2-1-d
+        question_text: Alzheimer's disease involves the loss of neurons that release which neurotransmitter, which is important for memory and for muscle action?
+        options:
+        - Norepinephrine
+        - GABA
+        - Acetylcholine
+        - Dopamine
+        correct_answer: 2
+        explanation: Acetylcholine carries signals to muscles and supports memory, and the neurons that produce it are lost in Alzheimer's disease. Dopamine loss is linked with Parkinson's disease, norepinephrine with arousal, and GABA with inhibition.
+        concept_slugs:
+        - psyc-neurotransmitters
+        citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
     flashcards:
     - front: What is the resting membrane potential of a typical neuron?
       back: -70 millivolts (mV), maintained by the sodium-potassium pump.
@@ -1020,6 +1128,42 @@ domains:
         concept_slugs:
         - psyc-hemispheric-specialization
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-2-2-a
+        question_text: Damage to both hippocampi most directly impairs which ability?
+        options:
+        - Forming new long-term memories
+        - Seeing colors
+        - Regulating breathing
+        - Hearing speech sounds
+        correct_answer: 0
+        explanation: The hippocampus turns new experiences into lasting memories, so damage to it leaves a person unable to form new long-term memories. Color vision depends on the visual cortex, breathing on the medulla, and hearing on the auditory cortex in the temporal lobe.
+        concept_slugs:
+        - psyc-brain-structures
+        citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
+      - id: clep-psy-pr-2-2-b
+        question_text: Which lobe of the cerebral cortex contains the primary visual cortex?
+        options:
+        - The occipital lobe
+        - The temporal lobe
+        - The parietal lobe
+        - The prefrontal cortex
+        correct_answer: 0
+        explanation: Visual information is processed first in the occipital lobe at the back of the brain. The temporal lobe handles hearing, the parietal lobe touch and body position, and the prefrontal cortex planning and decisions.
+        concept_slugs:
+        - psyc-brain-structures
+        citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
+      - id: clep-psy-pr-2-2-c
+        question_text: Which structure do surgeons cut to create a "split brain" in patients with severe epilepsy?
+        options:
+        - The hippocampus
+        - The reticular formation
+        - The medulla
+        - The corpus callosum
+        correct_answer: 3
+        explanation: The corpus callosum is a thick band of nerve fibers that lets the two hemispheres share information. Cutting it keeps seizures from spreading from one side to the other. The other structures do not link the hemispheres.
+        concept_slugs:
+        - psyc-hemispheric-specialization
+        citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
     flashcards:
     - front: Which brain structure is primary for consolidating new long-term declarative memories?
       back: The hippocampus.
@@ -1218,6 +1362,66 @@ domains:
         concept_slugs:
         - psyc-signal-detection
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-3-1-a
+        question_text: Which statement about subliminal messages is best supported by research?
+        options:
+        - They work only when people notice them consciously
+        - They cannot affect the brain in any way at all
+        - Any effects on behavior are small and short-lived
+        - They reliably make people buy advertised products
+        correct_answer: 2
+        explanation: Subliminal stimuli are below the threshold of conscious awareness. Studies find they can have small, brief effects, such as slightly faster responses, but they do not reliably change buying or other behavior. A message that is noticed consciously is not subliminal at all.
+        concept_slugs:
+        - psyc-sensory-thresholds
+        citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
+      - id: clep-psy-pr-3-1-b
+        question_text: In signal detection theory, what is a "correct rejection"?
+        options:
+        - Saying a signal was present when none was actually there
+        - Saying no signal was present when none was there
+        - Saying a signal was present when one was there
+        - Saying no signal was present when one was there
+        correct_answer: 1
+        explanation: Signal detection theory has four outcomes. A correct rejection is reporting no signal when there was none. Reporting a signal that was there is a hit, missing one that was there is a miss, and reporting one that was not there is a false alarm.
+        concept_slugs:
+        - psyc-signal-detection
+        citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
+      - id: clep-psy-pr-3-1-c
+        question_text: What is the difference between sensation and perception?
+        options:
+        - They are two names for exactly the same process
+        - Sensation detects stimuli; perception organizes and interprets them
+        - Sensation interprets stimuli; perception detects them
+        - Sensation happens in the brain; perception only in the eyes
+        correct_answer: 1
+        explanation: Sensation is the detection of physical energy by sense receptors. Perception is the way the brain organizes and interprets that information into meaningful experience. The two are related but not the same, and perception depends on the brain, not on the eyes alone.
+        concept_slugs:
+        - psyc-sensory-thresholds
+        citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
+      - id: clep-psy-pr-3-1-d
+        question_text: 'Signal detection theory was developed to explain why:'
+        options:
+        - Detecting a faint stimulus depends on both its strength and the observer's decisions
+        - Absolute thresholds are exactly the same for every person
+        - Receptors stop responding to an unchanging stimulus
+        - We perceive whole patterns rather than separate parts
+        correct_answer: 0
+        explanation: Signal detection theory holds that whether we report a faint stimulus depends on how strong it is and on our decision criteria, such as expectations and the costs of mistakes. Thresholds differ between people, receptors adapting to a constant stimulus is sensory adaptation, and seeing wholes is a Gestalt idea.
+        concept_slugs:
+        - psyc-signal-detection
+        citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
+      - id: clep-psy-pr-3-1-e
+        question_text: Which statement about a person's absolute threshold for a tone is accurate?
+        options:
+        - It is the level heard on every single trial
+        - It can shift with alertness, expectations and motivation
+        - It is exactly the same for every person who has normal hearing
+        - It never changes over the course of a lifetime
+        correct_answer: 1
+        explanation: An absolute threshold is the weakest level detected half of the time, and it changes with alertness, expectations, motivation and age. It differs from person to person and is defined at 50 percent of trials, not on every trial.
+        concept_slugs:
+        - psyc-sensory-thresholds
+        citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
     flashcards:
     - front: What is transduction in sensation?
       back: The conversion of environmental physical energy into neural electrical impulses.
@@ -1445,6 +1649,54 @@ domains:
         concept_slugs:
         - psyc-perceptual-organization
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-3-2-a
+        question_text: Which part of the eye changes shape to focus light on the retina for near and far objects?
+        options:
+        - The lens
+        - The iris
+        - The pupil
+        - The optic nerve
+        correct_answer: 0
+        explanation: The lens bends and changes shape to focus light on the retina, a process called accommodation. The iris is the colored muscle that controls the size of the pupil, the pupil is the opening that lets light in, and the optic nerve carries signals to the brain.
+        concept_slugs:
+        - psyc-visual-auditory-systems
+        citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.3: Vision (alignment only; original item)'
+      - id: clep-psy-pr-3-2-b
+        question_text: Which property of a sound wave mainly determines how loud the sound seems?
+        options:
+        - Timbre
+        - Wavelength
+        - Amplitude
+        - Frequency
+        correct_answer: 2
+        explanation: Larger amplitude means a louder sound. Frequency, and the wavelength that goes with it, determines pitch, and timbre is the quality that makes the same note sound different on two instruments.
+        concept_slugs:
+        - psyc-visual-auditory-systems
+        citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.2: Waves and Wavelengths; Section 5.4: Hearing (alignment only; original item)'
+      - id: clep-psy-pr-3-2-c
+        question_text: People see a circle drawn with a small gap as a complete circle. Which Gestalt principle explains this?
+        options:
+        - Similarity
+        - Proximity
+        - Figure-ground
+        - Closure
+        correct_answer: 3
+        explanation: Closure is the tendency to fill in missing parts so that a figure is seen as whole. Similarity groups things that look alike, proximity groups things that are close together, and figure-ground separates an object from its background.
+        concept_slugs:
+        - psyc-perceptual-organization
+        citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.6: Gestalt Principles of Perception (alignment only; original item)'
+      - id: clep-psy-pr-3-2-d
+        question_text: A door seen at an angle casts a trapezoid-shaped image on the retina, yet we still see it as a rectangle. What is this called?
+        options:
+        - Linear perspective
+        - Closure
+        - Shape constancy
+        - Size constancy
+        correct_answer: 2
+        explanation: Shape constancy lets us see an object's true shape even when the image on the retina changes. Size constancy concerns how big an object seems at different distances, linear perspective is a depth cue, and closure fills in gaps in a figure.
+        concept_slugs:
+        - psyc-perceptual-organization
+        citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.3: Vision (alignment only; original item)'
     flashcards:
     - front: What anatomical feature creates the visual blind spot?
       back: The exit point where the optic nerve leaves the retina, which lacks photoreceptors.
@@ -1595,6 +1847,78 @@ domains:
         concept_slugs:
         - psyc-sleep-stages
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-4-1-a
+        question_text: About how long is one cycle of the human circadian rhythm?
+        options:
+        - About 28 days
+        - About 24 hours
+        - About 90 minutes
+        - About 7 days
+        correct_answer: 1
+        explanation: Circadian rhythms, such as the sleep-wake cycle and body temperature, run on a cycle of about 24 hours. About 90 minutes is the length of one cycle through the sleep stages, and a 28-day cycle is far longer than a daily rhythm.
+        concept_slugs:
+        - psyc-circadian-rhythms
+        citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.1: What Is Consciousness? (alignment only; original item)'
+      - id: clep-psy-pr-4-1-b
+        question_text: About how long does one full cycle through the stages of sleep last in adults?
+        options:
+        - About 90 minutes
+        - About 10 minutes
+        - About 4 hours
+        - About 24 hours
+        correct_answer: 0
+        explanation: A sleep cycle, from stage N1 through deep sleep and on to REM, lasts about 90 minutes, so adults complete four or five cycles a night. About 24 hours is the circadian rhythm, not a sleep cycle.
+        concept_slugs:
+        - psyc-sleep-stages
+        citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep (alignment only; original item)'
+      - id: clep-psy-pr-4-1-c
+        question_text: During which stage of sleep do most vivid, story-like dreams occur?
+        options:
+        - Stage N1
+        - Stage N2
+        - Deep stage N3 sleep
+        - REM sleep
+        correct_answer: 3
+        explanation: People woken from REM sleep usually report vivid, story-like dreams. Dreams in non-REM stages are less common and usually shorter and less vivid, and stage N3 is the deepest stage, when people are hardest to wake.
+        concept_slugs:
+        - psyc-sleep-stages
+        citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep (alignment only; original item)'
+      - id: clep-psy-pr-4-1-d
+        question_text: A sudden muscle jerk and a feeling of falling just as you drift off to sleep is most typical of which stage?
+        options:
+        - Stage N3
+        - REM sleep
+        - Stage N2
+        - Stage N1
+        correct_answer: 3
+        explanation: Stage N1 is the light transition from waking to sleep, when hypnic jerks and a sense of falling are common. Stage N3 is deep slow-wave sleep, and during REM sleep the major muscles are nearly paralyzed.
+        concept_slugs:
+        - psyc-sleep-stages
+        citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep (alignment only; original item)'
+      - id: clep-psy-pr-4-1-e
+        question_text: Which group is most likely to have its circadian rhythm disrupted again and again?
+        options:
+        - People who get morning sunlight
+        - Workers on rotating night shifts
+        - People who take 20-minute naps after lunch
+        - Students with a fixed bedtime
+        correct_answer: 1
+        explanation: Rotating shift work keeps changing when a person sleeps and is awake, so the internal clock is out of step with the schedule again and again. A regular bedtime and morning light help keep the rhythm steady, and a short nap after lunch does not shift the clock the way changing shifts does.
+        concept_slugs:
+        - psyc-circadian-rhythms
+        citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.1: What Is Consciousness? (alignment only; original item)'
+      - id: clep-psy-pr-4-1-f
+        question_text: A person is kept from REM sleep for several nights and then allowed to sleep normally. What usually happens?
+        options:
+        - They spend more time than usual in REM sleep
+        - They stop dreaming for several weeks
+        - They skip REM and stay in deep N3 sleep
+        - Their circadian rhythm shifts by a whole day
+        correct_answer: 0
+        explanation: After losing REM sleep, people enter REM sooner and spend more time in it, which is called REM rebound. This suggests the body has a need for REM sleep. Dreaming does not stop, and the circadian rhythm is not shifted by a day.
+        concept_slugs:
+        - psyc-sleep-stages
+        citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep (alignment only; original item)'
     flashcards:
     - front: Which gland releases melatonin in response to signals from the suprachiasmatic nucleus?
       back: The pineal gland.
@@ -1781,6 +2105,66 @@ domains:
         concept_slugs:
         - psyc-psychoactive-drugs
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-4-2-a
+        question_text: What is the most common sleep disorder, involving ongoing trouble falling or staying asleep?
+        options:
+        - Narcolepsy
+        - Sleep apnea
+        - Night terrors
+        - Insomnia
+        correct_answer: 3
+        explanation: Insomnia is the most common sleep disorder. Narcolepsy involves sudden sleep attacks, sleep apnea involves pauses in breathing during sleep, and night terrors are episodes of panic during deep sleep, mostly in children.
+        concept_slugs:
+        - psyc-sleep-disorders-dreams
+        citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.4: Sleep Problems and Disorders (alignment only; original item)'
+      - id: clep-psy-pr-4-2-b
+        question_text: LSD and psilocybin (from some mushrooms) belong to which class of drugs?
+        options:
+        - Hallucinogens
+        - Opioids
+        - CNS depressants
+        - Stimulants
+        correct_answer: 0
+        explanation: Hallucinogens such as LSD and psilocybin change sensory perception and thinking. Opioids relieve pain, depressants slow nervous system activity, and stimulants speed it up.
+        concept_slugs:
+        - psyc-psychoactive-drugs
+        citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.5: Substance Use and Abuse (alignment only; original item)'
+      - id: clep-psy-pr-4-2-c
+        question_text: Heroin, morphine and oxycodone relieve pain and carry a high risk of dependence. Which drug class are they?
+        options:
+        - Hallucinogens
+        - Stimulants
+        - Inhalants
+        - Opioids
+        correct_answer: 3
+        explanation: Opioids act on the same receptors as the body's endorphins, relieving pain and producing euphoria, and they carry a high risk of tolerance and dependence. Hallucinogens change perception, stimulants raise arousal, and inhalants are vapors that are breathed in.
+        concept_slugs:
+        - psyc-psychoactive-drugs
+        citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.5: Substance Use and Abuse (alignment only; original item)'
+      - id: clep-psy-pr-4-2-d
+        question_text: Which view holds that dreaming during sleep helps the brain store and organize information from the day?
+        options:
+        - Freud's wish-fulfillment theory
+        - The activation-synthesis theory
+        - The threat-simulation theory
+        - The memory consolidation view
+        correct_answer: 3
+        explanation: The memory consolidation view links sleep and dreams to sorting and storing the day's experiences. Freud saw dreams as disguised wishes, activation-synthesis sees them as the cortex making sense of random brainstem activity, and the threat-simulation theory sees dreams as rehearsal for dealing with dangers.
+        concept_slugs:
+        - psyc-sleep-disorders-dreams
+        citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep (alignment only; original item)'
+      - id: clep-psy-pr-4-2-e
+        question_text: Which statement about hypnosis is best supported by research?
+        options:
+        - It can make people act against their values
+        - It works equally well on every person
+        - It can lessen felt pain for some people
+        - It reliably recovers accurate early memories
+        correct_answer: 2
+        explanation: Research supports hypnosis as a way to reduce pain for some people. It does not reliably recover accurate memories and can even create false ones, it does not make people act against their strongest values, and people differ greatly in how easily they are hypnotized.
+        concept_slugs:
+        - psyc-sleep-disorders-dreams
+        citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.6: Other States of Consciousness (alignment only; original item)'
     flashcards:
     - front: What is the difference between manifest and latent dream content in Freud's theory?
       back: Manifest content is the remembered storyline; latent content is the underlying, hidden psychological meaning.
@@ -1993,6 +2377,54 @@ domains:
         concept_slugs:
         - psyc-biological-constraints
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-5-1-a
+        question_text: In classical conditioning, what is a once-neutral stimulus called after it comes to produce the learned response?
+        options:
+        - The conditioned stimulus
+        - The unconditioned stimulus
+        - The unconditioned response
+        - The conditioned response
+        correct_answer: 0
+        explanation: After repeated pairing with the unconditioned stimulus, a neutral stimulus becomes a conditioned stimulus that triggers the response by itself. The unconditioned stimulus triggers a response without learning, and the responses are the reactions, not the stimuli.
+        concept_slugs:
+        - psyc-classical-conditioning
+        citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.2: Classical Conditioning (alignment only; original item)'
+      - id: clep-psy-pr-5-1-b
+        question_text: 'During the acquisition phase of classical conditioning, the conditioned response grows stronger as:'
+        options:
+        - The unconditioned stimulus is shown repeatedly on its own
+        - The conditioned stimulus is presented repeatedly alone
+        - The learner is rewarded right after each response
+        - The neutral stimulus is paired again and again with the unconditioned stimulus
+        correct_answer: 3
+        explanation: In acquisition, repeated pairing of the neutral stimulus with the unconditioned stimulus builds the association. Presenting the conditioned stimulus alone leads to extinction, and rewarding a response after it happens is operant conditioning, not classical.
+        concept_slugs:
+        - psyc-classical-conditioning
+        citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.2: Classical Conditioning (alignment only; original item)'
+      - id: clep-psy-pr-5-1-c
+        question_text: 'Ivan Pavlov discovered classical conditioning while he was studying:'
+        options:
+        - Digestion in dogs
+        - Memory in rats
+        - Maze learning in rats
+        - Imitation in children
+        correct_answer: 0
+        explanation: Pavlov was studying digestion and saliva in dogs when he noticed they began to salivate at signals that came before food. Maze learning in rats was studied by Tolman, and imitation in children by Bandura.
+        concept_slugs:
+        - psyc-classical-conditioning
+        citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.2: Classical Conditioning (alignment only; original item)'
+      - id: clep-psy-pr-5-1-d
+        question_text: Raccoons trained to drop coins into a box for food began rubbing the coins together instead, as they would wash food. What does this show?
+        options:
+        - Learned behavior can drift back toward instinctive behavior
+        - Raccoons cannot be trained using reinforcement
+        - Extinction always follows partial reinforcement
+        - Observational learning outweighs reinforcement
+        correct_answer: 0
+        explanation: 'Keller and Marian Breland called this instinctive drift: trained behaviors can slip back toward natural, instinctive behaviors, which limits what conditioning can do. The raccoons had learned the task, so reinforcement did work, and the pattern has nothing to do with extinction or imitation.'
+        concept_slugs:
+        - psyc-biological-constraints
+        citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.1: What Is Learning?; Section 6.2: Classical Conditioning (alignment only; original item)'
     flashcards:
     - front: What is the difference between stimulus generalization and stimulus discrimination?
       back: Generalization is responding similarly to resembling stimuli; discrimination is learning to respond exclusively to the specific CS.
@@ -2200,6 +2632,54 @@ domains:
         concept_slugs:
         - psyc-observational-learning
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-5-2-a
+        question_text: A factory worker is paid 10 dollars for every 20 boxes she packs. Which reinforcement schedule is this?
+        options:
+        - Fixed interval
+        - Variable ratio
+        - Variable interval
+        - Fixed ratio
+        correct_answer: 3
+        explanation: Payment after a set number of responses is a fixed-ratio schedule. Interval schedules depend on time, not the number of responses, and a variable ratio pays off after an unpredictable number of responses.
+        concept_slugs:
+        - psyc-operant-conditioning
+        citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.3: Operant Conditioning (alignment only; original item)'
+      - id: clep-psy-pr-5-2-b
+        question_text: A driver gets a speeding ticket, which makes speeding less likely in the future. Which operant procedure is the ticket?
+        options:
+        - Positive reinforcement
+        - Positive punishment
+        - Negative reinforcement
+        - Negative punishment
+        correct_answer: 1
+        explanation: Something unpleasant is added (positive) and the behavior becomes less likely (punishment), so this is positive punishment. Negative punishment takes away something wanted, and reinforcement of either kind makes a behavior more likely.
+        concept_slugs:
+        - psyc-operant-conditioning
+        citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.3: Operant Conditioning (alignment only; original item)'
+      - id: clep-psy-pr-5-2-c
+        question_text: Who proposed the law of effect, the idea that behaviors followed by satisfying outcomes are more likely to be repeated?
+        options:
+        - Albert Bandura
+        - Edward Thorndike
+        - Ivan Pavlov
+        - John Broadus Watson
+        correct_answer: 1
+        explanation: Edward Thorndike stated the law of effect after watching cats learn to escape puzzle boxes, and Skinner later built operant conditioning on it. Pavlov studied classical conditioning, Watson founded behaviorism, and Bandura studied observational learning.
+        concept_slugs:
+        - psyc-operant-conditioning
+        citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.3: Operant Conditioning (alignment only; original item)'
+      - id: clep-psy-pr-5-2-d
+        question_text: 'Albert Bandura described four conditions for observational learning: attention, retention, reproduction and:'
+        options:
+        - Extinction
+        - Generalization
+        - Motivation
+        - Punishment
+        correct_answer: 2
+        explanation: To learn by watching, a person must pay attention, remember what was seen, be able to reproduce it, and be motivated to do so. Punishment, extinction and generalization are terms from conditioning, not parts of this model.
+        concept_slugs:
+        - psyc-observational-learning
+        citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 6.4: Observational Learning (Modeling) (alignment only; original item)'
     flashcards:
     - front: What is the operational definition of negative reinforcement?
       back: Increasing the frequency of a behavior by removing an aversive stimulus.
@@ -2433,6 +2913,42 @@ domains:
         concept_slugs:
         - psyc-memory-systems-forgetting
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-6-1-a
+        question_text: According to George Miller, about how many items can short-term memory hold at once?
+        options:
+        - About twenty to thirty
+        - There is no practical limit at all
+        - About seven, give or take two
+        - About two or three
+        correct_answer: 2
+        explanation: George Miller's classic estimate is about seven items, plus or minus two. Chunking can stretch this by grouping items. Long-term memory, not short-term memory, has no practical limit.
+        concept_slugs:
+        - psyc-memory-models
+        citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions (alignment only; original item)'
+      - id: clep-psy-pr-6-1-b
+        question_text: Knowing that Paris is the capital of France is an example of which kind of memory?
+        options:
+        - Semantic memory
+        - Episodic memory
+        - Procedural memory
+        - Sensory memory
+        correct_answer: 0
+        explanation: Semantic memory holds general facts and knowledge. Episodic memory holds personal events, such as a trip to Paris, procedural memory holds skills, and sensory memory holds input for only a moment.
+        concept_slugs:
+        - psyc-memory-systems-forgetting
+        citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions (alignment only; original item)'
+      - id: clep-psy-pr-6-1-c
+        question_text: Divers who learned a list of words underwater recalled more of them underwater than on land. What does this show?
+        options:
+        - Forgetting is fastest during the first hour
+        - Recall is better when the setting matches where we learned
+        - Memories are stored only in the hippocampus
+        - Learning underwater is always stronger
+        correct_answer: 1
+        explanation: 'This is context-dependent memory: cues present when we learn help us recall later, so recall is best in the same setting. The divers did not remember better underwater in general; they remembered better where they had learned.'
+        concept_slugs:
+        - psyc-memory-systems-forgetting
+        citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions (alignment only; original item)'
     flashcards:
     - front: What is the difference between proactive and retroactive interference?
       back: Proactive interference occurs when old memories block new ones; retroactive interference occurs when new learning disrupts old memories.
@@ -2649,6 +3165,54 @@ domains:
         concept_slugs:
         - psyc-language-development
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-6-2-a
+        question_text: After being stuck on a puzzle for a long time, a student suddenly sees the whole solution at once. What is this called?
+        options:
+        - An algorithm
+        - Functional fixedness
+        - Trial and error
+        - Insight
+        correct_answer: 3
+        explanation: Insight is a sudden understanding of a problem's solution. An algorithm is a step-by-step procedure, functional fixedness is being unable to see a new use for an object, and trial and error tries one solution after another.
+        concept_slugs:
+        - psyc-problem-solving-biases
+        citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.3: Problem Solving (alignment only; original item)'
+      - id: clep-psy-pr-6-2-b
+        question_text: A student keeps using a method that worked on earlier problems even though a simpler method would solve the new one. What is this?
+        options:
+        - The availability heuristic
+        - Anchoring
+        - A mental set
+        - Insight
+        correct_answer: 2
+        explanation: A mental set is the habit of approaching problems in a way that worked before, which can hide better solutions. The availability heuristic judges likelihood by how easily examples come to mind, and anchoring relies too much on a first number.
+        concept_slugs:
+        - psyc-problem-solving-biases
+        citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.3: Problem Solving (alignment only; original item)'
+      - id: clep-psy-pr-6-2-c
+        question_text: What is the smallest unit of sound in a language that can change a word's meaning, as in "bat" and "pat"?
+        options:
+        - A morpheme
+        - Syntax
+        - Semantics
+        - A phoneme
+        correct_answer: 3
+        explanation: A phoneme is the smallest unit of sound, and swapping /b/ for /p/ changes the word. A morpheme is the smallest unit of meaning, syntax is the rules for ordering words, and semantics is meaning.
+        concept_slugs:
+        - psyc-language-development
+        citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.2: Language (alignment only; original item)'
+      - id: clep-psy-pr-6-2-d
+        question_text: Around six months of age, infants start repeating syllables such as "ba-ba-ba" and "da-da-da". What is this stage called?
+        options:
+        - The one-word stage
+        - Overgeneralization
+        - Babbling
+        - Telegraphic speech
+        correct_answer: 2
+        explanation: Babbling, repeating syllables such as ba-ba, comes before first words. First words, the start of the one-word stage, usually come around the first birthday, and the other options describe later steps in language development.
+        concept_slugs:
+        - psyc-language-development
+        citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.2: Language (alignment only; original item)'
     flashcards:
     - front: What is an algorithm versus a heuristic in problem solving?
       back: An algorithm is a step-by-step rule that guarantees a solution; a heuristic is a fast mental shortcut that is prone to errors.
@@ -2816,6 +3380,78 @@ domains:
         concept_slugs:
         - psyc-hunger-physiology
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-7-1-a
+        question_text: A student reads history books in her spare time because she finds them fascinating, not for grades. What kind of motivation is this?
+        options:
+        - Drive reduction
+        - Instinct
+        - Intrinsic motivation
+        - Extrinsic motivation
+        correct_answer: 2
+        explanation: Intrinsic motivation comes from the activity itself, such as interest or enjoyment. Extrinsic motivation comes from outside rewards such as grades or money, drive reduction is about relieving bodily needs, and an instinct is an unlearned, fixed behavior.
+        concept_slugs:
+        - psyc-motivation-theories
+        citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation (alignment only; original item)'
+      - id: clep-psy-pr-7-1-b
+        question_text: Which need is at the top of Maslow's hierarchy of needs?
+        options:
+        - Safety
+        - Self-actualization
+        - Esteem
+        - Belonging and love
+        correct_answer: 1
+        explanation: Maslow's hierarchy runs from physiological needs through safety, belonging and esteem up to self-actualization, which means fulfilling one's potential. The other options are lower levels.
+        concept_slugs:
+        - psyc-motivation-theories
+        citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation (alignment only; original item)'
+      - id: clep-psy-pr-7-1-c
+        question_text: Which hormone, released by fat cells, signals the brain that the body has enough stored energy and helps reduce appetite?
+        options:
+        - Leptin
+        - Ghrelin
+        - Adrenaline
+        - Melatonin
+        correct_answer: 0
+        explanation: Leptin is made by fat cells and tells the brain that energy stores are sufficient, which reduces appetite. Ghrelin increases hunger, adrenaline prepares the body for action, and melatonin promotes sleep.
+        concept_slugs:
+        - psyc-hunger-physiology
+        citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.2: Hunger and Eating (alignment only; original item)'
+      - id: clep-psy-pr-7-1-d
+        question_text: 'According to arousal theory, people are motivated to:'
+        options:
+        - Win approval from other people
+        - Keep arousal at an optimal level for them
+        - Bring all arousal down to zero
+        - Satisfy only biological needs
+        correct_answer: 1
+        explanation: Arousal theory says each person seeks an optimal level of arousal, so people sometimes raise their arousal, as when they seek excitement, rather than always lowering it. This explains behavior that drive-reduction theory cannot.
+        concept_slugs:
+        - psyc-motivation-theories
+        citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation (alignment only; original item)'
+      - id: clep-psy-pr-7-1-e
+        question_text: Why did instinct theories of human motivation fall out of favor?
+        options:
+        - They relied only on brain-imaging research
+        - Naming a behavior an instinct described it without explaining it
+        - Animals were shown to have no instincts at all
+        - They predicted human behavior far too accurately
+        correct_answer: 1
+        explanation: Early theorists listed thousands of instincts, but calling a behavior an instinct only named it and did not explain it. Animals do have instincts, and these theories came long before brain imaging.
+        concept_slugs:
+        - psyc-motivation-theories
+        citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation (alignment only; original item)'
+      - id: clep-psy-pr-7-1-f
+        question_text: Which eating disorder involves repeated episodes of binge eating followed by purging, often in people of normal weight?
+        options:
+        - Binge-eating disorder
+        - Pica
+        - Bulimia nervosa
+        - Anorexia nervosa
+        correct_answer: 2
+        explanation: Bulimia nervosa involves binge eating followed by purging, such as vomiting, and people with it are often of normal weight. Anorexia involves extreme restriction and very low weight, binge-eating disorder involves bingeing without purging, and pica is eating non-food items.
+        concept_slugs:
+        - psyc-hunger-physiology
+        citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.2: Hunger and Eating (alignment only; original item)'
     flashcards:
     - front: What occurs when the lateral hypothalamus is destroyed in an animal?
       back: The animal starves (aphagia) because the hunger-stimulating center is destroyed.
@@ -2998,6 +3634,66 @@ domains:
         concept_slugs:
         - psyc-stress-gas
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-7-2-a
+        question_text: What does the facial feedback hypothesis propose?
+        options:
+        - Facial expressions differ completely from culture to culture
+        - Facial expressions can influence the emotions we feel
+        - Faces show emotions only after we name them
+        - Emotions cannot be read from people's faces
+        correct_answer: 1
+        explanation: The facial feedback hypothesis says that the expression on our face can affect how we feel; for example, smiling may make us feel a little happier. The hypothesis is about expressions affecting feelings, not about naming emotions, reading faces or cultural differences.
+        concept_slugs:
+        - psyc-emotion-theories
+        citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.4: Emotion (alignment only; original item)'
+      - id: clep-psy-pr-7-2-b
+        question_text: Which part of the Type A behavior pattern is most strongly linked to heart disease?
+        options:
+        - Talking quickly
+        - Hostility
+        - Punctuality
+        - Being organized
+        correct_answer: 1
+        explanation: Later research found that the hostility and anger in the Type A pattern, not the time pressure or competitiveness, are most closely tied to coronary heart disease. Being punctual or organized has not been shown to raise heart risk.
+        concept_slugs:
+        - psyc-stress-gas
+        citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 14.3: Stress and Illness (alignment only; original item)'
+      - id: clep-psy-pr-7-2-c
+        question_text: Facing a hard exam, a student makes a study schedule and joins a study group. Which kind of coping is this?
+        options:
+        - Denial
+        - Displacement
+        - Problem-focused coping
+        - Emotion-focused coping
+        correct_answer: 2
+        explanation: Problem-focused coping tries to change the source of stress, here by preparing for the exam. Emotion-focused coping tries to change how one feels about the situation, and denial and displacement are defense mechanisms.
+        concept_slugs:
+        - psyc-stress-gas
+        citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 14.4: Regulation of Stress (alignment only; original item)'
+      - id: clep-psy-pr-7-2-d
+        question_text: What did research by Richard Lazarus and colleagues suggest about daily hassles, such as traffic jams and lost keys?
+        options:
+        - They matter only for children and teenagers
+        - They always trigger the exhaustion stage
+        - They can predict health problems as well as major life events do
+        - They have no measurable effect on health
+        correct_answer: 2
+        explanation: Lazarus and colleagues found that small, everyday stressors add up and can predict physical and psychological symptoms at least as well as major life changes. They affect adults too, and they do not automatically lead to exhaustion.
+        concept_slugs:
+        - psyc-stress-gas
+        citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 14.2: Stressors (alignment only; original item)'
+      - id: clep-psy-pr-7-2-e
+        question_text: What does a polygraph (lie detector) actually measure?
+        options:
+        - Signs of bodily arousal, such as heart rate and breathing
+        - Brain activity that occurs only when people lie
+        - Changes in facial expression alone
+        - Whether a person's answers are logical
+        correct_answer: 0
+        explanation: A polygraph records signs of arousal such as heart rate, blood pressure, breathing and sweating. Arousal can come from anxiety as well as from lying, which is why polygraph results are often wrong. There is no pattern of brain activity that occurs only during lying.
+        concept_slugs:
+        - psyc-emotion-theories
+        citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.4: Emotion (alignment only; original item)'
     flashcards:
     - front: What are the three stages of Hans Selye's General Adaptation Syndrome?
       back: 1. Alarm reaction, 2. Resistance, 3. Exhaustion.
@@ -3194,6 +3890,54 @@ domains:
         concept_slugs:
         - psyc-prenatal-infant-development
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-8-1-a
+        question_text: 'Substances such as alcohol, nicotine and some viruses that can harm a developing baby before birth are called:'
+        options:
+        - Teratogens
+        - Neurotransmitters
+        - Antibodies
+        - Hormones
+        correct_answer: 0
+        explanation: Teratogens are environmental agents, such as alcohol, nicotine, some drugs and some infections, that can harm prenatal development. Neurotransmitters, antibodies and hormones are normal body chemicals.
+        concept_slugs:
+        - psyc-prenatal-infant-development
+        citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.3: Stages of Development (alignment only; original item)'
+      - id: clep-psy-pr-8-1-b
+        question_text: A child reasons logically about real objects and understands conservation, but struggles with abstract, hypothetical questions. Which Piagetian stage is the child in?
+        options:
+        - Preoperational
+        - Formal operational
+        - Sensorimotor
+        - Concrete operational
+        correct_answer: 3
+        explanation: In the concrete operational stage, from about age 7 to 11, children understand conservation and reason logically about concrete things, but abstract hypothetical reasoning comes later, in the formal operational stage. Preoperational children do not yet understand conservation.
+        concept_slugs:
+        - psyc-cognitive-development-stages
+        citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories (alignment only; original item)'
+      - id: clep-psy-pr-8-1-c
+        question_text: 'Lev Vygotsky argued that children''s thinking develops mainly through:'
+        options:
+        - Social interaction and the tools of their culture
+        - Fixed stages that unfold through maturation alone
+        - Rewards and punishments for correct answers
+        - Reflexes that are present at birth
+        correct_answer: 0
+        explanation: Vygotsky's sociocultural theory holds that children learn through interaction with more skilled people and through cultural tools, especially language. Fixed stages driven by maturation are closer to Piaget's view, and rewards and punishments belong to behaviorism.
+        concept_slugs:
+        - psyc-cognitive-development-stages
+        citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories (alignment only; original item)'
+      - id: clep-psy-pr-8-1-d
+        question_text: Which sense is the least developed at birth?
+        options:
+        - Smell
+        - Vision
+        - Hearing
+        - Taste
+        correct_answer: 1
+        explanation: 'Newborns can hear, and they recognize their mother''s voice and smell, and they prefer sweet tastes. Vision is the least developed sense at birth: newborns see clearly only up to about 8 to 12 inches, and their sight improves over the first months.'
+        concept_slugs:
+        - psyc-prenatal-infant-development
+        citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.3: Stages of Development (alignment only; original item)'
     flashcards:
     - front: What is the key milestone achieved in Piaget's concrete operational stage?
       back: Conservation (understanding volume/mass remain constant across physical transformations).
@@ -3388,6 +4132,54 @@ domains:
         concept_slugs:
         - psyc-psychosocial-moral-development
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-8-2-a
+        question_text: How does Erik Erikson's theory of development differ from Freud's psychosexual theory?
+        options:
+        - It has no stages and focuses on reflexes
+        - It is based only on studies of animals
+        - It covers the whole lifespan and stresses social relationships
+        - It ends at puberty and stresses sexual drives
+        correct_answer: 2
+        explanation: Erikson described eight stages across the whole lifespan, each a social crisis such as trust versus mistrust. Freud's stages end at puberty and center on sexual drives, so the second option describes Freud, not Erikson.
+        concept_slugs:
+        - psyc-psychosocial-moral-development
+        citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories (alignment only; original item)'
+      - id: clep-psy-pr-8-2-b
+        question_text: Konrad Lorenz found that newly hatched geese followed the first moving object they saw, even him. What is this called?
+        options:
+        - Habituation
+        - Accommodation
+        - Secure attachment
+        - Imprinting
+        correct_answer: 3
+        explanation: Imprinting is a rapid form of attachment that happens during a critical period soon after birth or hatching. Habituation is a weaker response to a repeated stimulus, accommodation is Piaget's term for changing a schema, and secure attachment describes infants in the Strange Situation.
+        concept_slugs:
+        - psyc-attachment-parenting
+        citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.3: Stages of Development (alignment only; original item)'
+      - id: clep-psy-pr-8-2-c
+        question_text: Diana Baumrind's parenting styles are defined mainly by combining which two dimensions?
+        options:
+        - Warmth and control
+        - Income and education
+        - Birth order and family size
+        - Praise and punishment schedules
+        correct_answer: 0
+        explanation: Baumrind's styles come from how warm and responsive parents are and how much control and how many demands they use. Authoritative parents are high on both, authoritarian parents high in control and low in warmth, and permissive parents high in warmth and low in control.
+        concept_slugs:
+        - psyc-attachment-parenting
+        citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.3: Stages of Development (alignment only; original item)'
+      - id: clep-psy-pr-8-2-d
+        question_text: How did Lawrence Kohlberg mainly study moral development?
+        options:
+        - By watching whether children obeyed playground rules
+        - By rewarding children for honest behavior
+        - By recording physical signs of guilt after lying
+        - By asking people to reason about moral dilemmas
+        correct_answer: 3
+        explanation: Kohlberg asked people what a character should do in moral dilemmas, such as whether Heinz should steal a drug to save his wife, and classified the reasons they gave. What mattered was the reasoning, not the answer. Watching children play by rules was Piaget's method, not Kohlberg's.
+        concept_slugs:
+        - psyc-psychosocial-moral-development
+        citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 9.2: Lifespan Theories (alignment only; original item)'
     flashcards:
     - front: What did Harry Harlow's study with rhesus monkeys disprove about attachment?
       back: It contradicted the idea that attachment is based merely on who feeds the infant, showing that contact comfort is central.
@@ -3588,6 +4380,66 @@ domains:
         concept_slugs:
         - psyc-humanistic-personality
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-9-1-a
+        question_text: Which criticism is most often made of Freud's psychoanalytic theory?
+        options:
+        - Many of its ideas are hard to test scientifically
+        - It ignores the effects of childhood experience
+        - It relies only on laboratory experiments
+        - It gives far too little weight to the unconscious mind
+        correct_answer: 0
+        explanation: Freud's ideas, such as unconscious conflicts, are hard to test and can explain almost any outcome after the fact. His theory stresses childhood and the unconscious, and it was based on case studies of patients, not laboratory experiments.
+        concept_slugs:
+        - psyc-freudian-psychodynamics
+        citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.2: Freud and the Psychodynamic Perspective (alignment only; original item)'
+      - id: clep-psy-pr-9-1-b
+        question_text: 'Neo-Freudians such as Alfred Adler, Karen Horney and Erik Erikson generally:'
+        options:
+        - Focused only on behavior that can be observed
+        - Returned to introspection to study sensations
+        - Gave more weight to social and cultural influences than to sexual drives
+        - Rejected the idea of an unconscious mind entirely
+        correct_answer: 2
+        explanation: Neo-Freudians kept ideas such as the unconscious and the importance of childhood but stressed social relationships and culture over sexual drives. Focusing only on observable behavior describes behaviorism, and introspection belongs to structuralism.
+        concept_slugs:
+        - psyc-freudian-psychodynamics
+        citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.3: Neo-Freudians: Adler, Erikson, Jung, and Horney (alignment only; original item)'
+      - id: clep-psy-pr-9-1-c
+        question_text: 'Alfred Adler is best known for the idea that people are driven by:'
+        options:
+        - Rewards and punishments from the environment
+        - Striving to overcome feelings of inferiority
+        - A collective unconscious full of archetypes
+        - Conflicts left over from the anal stage
+        correct_answer: 1
+        explanation: Adler proposed that people strive to overcome feelings of inferiority, and he coined the term inferiority complex. The collective unconscious was Jung's idea, psychosexual stages were Freud's, and rewards and punishments belong to behaviorism.
+        concept_slugs:
+        - psyc-freudian-psychodynamics
+        citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.3: Neo-Freudians: Adler, Erikson, Jung, and Horney (alignment only; original item)'
+      - id: clep-psy-pr-9-1-d
+        question_text: 'Humanistic psychologists such as Carl Rogers and Abraham Maslow mainly emphasized:'
+        options:
+        - Unconscious sexual and aggressive conflicts
+        - Learning through rewards and punishments
+        - Inherited traits that are measured by questionnaires
+        - Free will and the drive toward personal growth
+        correct_answer: 3
+        explanation: Humanistic psychology reacted against psychoanalysis and behaviorism by stressing free will, conscious experience and the tendency to grow toward one's potential. Unconscious conflicts are Freud's theme, rewards and punishments belong to behaviorism, and inherited traits to trait theory.
+        concept_slugs:
+        - psyc-humanistic-personality
+        citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.5: Humanistic Approaches (alignment only; original item)'
+      - id: clep-psy-pr-9-1-e
+        question_text: 'Karen Horney disagreed with Freud by arguing that anxiety comes mainly from:'
+        options:
+        - Conditioning by rewards and punishments
+        - Insecure relationships in childhood
+        - A collective unconscious of shared memories
+        - Random activity in the brainstem
+        correct_answer: 1
+        explanation: Horney described basic anxiety, which arises when a child feels isolated and insecure in relationships with parents. She also argued that Freud's views of women reflected culture more than biology. The collective unconscious is Jung's idea.
+        concept_slugs:
+        - psyc-freudian-psychodynamics
+        citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.3: Neo-Freudians: Adler, Erikson, Jung, and Horney (alignment only; original item)'
     flashcards:
     - front: What principle governs the id versus the ego?
       back: The id operates on the pleasure principle; the ego operates on the reality principle.
@@ -3804,6 +4656,54 @@ domains:
         concept_slugs:
         - psyc-social-cognitive-assessment
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-9-2-a
+        question_text: Which two dimensions did Hans Eysenck first use to describe personality?
+        options:
+        - Internal and external locus of control
+        - Extraversion-introversion and neuroticism-stability
+        - Openness and conscientiousness
+        - The id and the superego
+        correct_answer: 1
+        explanation: Eysenck first described personality with two broad dimensions, extraversion versus introversion and neuroticism versus stability, and he later added psychoticism. Openness and conscientiousness are Big Five dimensions, the id and superego are Freud's, and locus of control is Rotter's.
+        concept_slugs:
+        - psyc-big-five-traits
+        citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.7: Trait Theorists (alignment only; original item)'
+      - id: clep-psy-pr-9-2-b
+        question_text: Gordon Allport used which term for a single trait that dominates and shapes a person's whole life?
+        options:
+        - A secondary trait
+        - A source trait
+        - A cardinal trait
+        - A central trait
+        correct_answer: 2
+        explanation: Allport described cardinal traits, which are rare and dominate a whole life. Central traits are the handful of main traits most people have, and secondary traits appear only in some situations. Source traits come from Cattell, not Allport.
+        concept_slugs:
+        - psyc-big-five-traits
+        citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.7: Trait Theorists (alignment only; original item)'
+      - id: clep-psy-pr-9-2-c
+        question_text: Why is the Rorschach inkblot test often criticized?
+        options:
+        - Scoring involves judgment, and its reliability and validity are weak
+        - It asks too many true-false questions
+        - It measures intelligence rather than personality
+        - It cannot be given to adults
+        correct_answer: 0
+        explanation: The Rorschach asks people to describe what they see in inkblots, so scoring depends on the examiner's interpretation, and studies find its reliability and validity weak. True-false questions belong to objective tests such as the MMPI, and the Rorschach is used with both children and adults.
+        concept_slugs:
+        - psyc-social-cognitive-assessment
+        citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.9: Personality Assessment (alignment only; original item)'
+      - id: clep-psy-pr-9-2-d
+        question_text: People rate vague personality descriptions, like those in horoscopes, as very accurate descriptions of themselves. What is this called?
+        options:
+        - The Barnum effect
+        - The self-serving bias
+        - The halo effect
+        - Reciprocal determinism
+        correct_answer: 0
+        explanation: The Barnum effect is the tendency to accept vague statements that fit almost anyone as an accurate personal description. It warns against trusting personality feedback without evidence. The halo effect is letting one good trait color judgments of others, and the self-serving bias concerns explanations for success and failure.
+        concept_slugs:
+        - psyc-social-cognitive-assessment
+        citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 11.9: Personality Assessment (alignment only; original item)'
     flashcards:
     - front: What are the Big Five personality traits in the OCEAN model?
       back: Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism.
@@ -4018,6 +4918,54 @@ domains:
         concept_slugs:
         - psyc-disorder-classification
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-10-1-a
+        question_text: A woman is so afraid of spiders that she will not go into her basement, though she knows the fear is excessive. Which diagnosis fits best?
+        options:
+        - Generalized anxiety disorder
+        - Panic disorder
+        - Obsessive-compulsive disorder
+        - Specific phobia
+        correct_answer: 3
+        explanation: A specific phobia is an intense, irrational fear of a particular object or situation that leads to avoidance. Generalized anxiety disorder involves worry about many things, panic disorder involves sudden panic attacks, and OCD involves obsessions and compulsions.
+        concept_slugs:
+        - psyc-anxiety-ocd-ptsd
+        citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.4: Anxiety Disorders (alignment only; original item)'
+      - id: clep-psy-pr-10-1-b
+        question_text: 'Viewing psychological disorders as illnesses with physical causes that can be diagnosed and treated is called:'
+        options:
+        - The biopsychosocial model
+        - The psychodynamic model
+        - The medical model
+        - The diathesis-stress model
+        correct_answer: 2
+        explanation: The medical model sees psychological disorders as illnesses with physical causes that can be diagnosed, treated and sometimes cured. The diathesis-stress model combines a vulnerability with stress, and the other models also look beyond physical causes.
+        concept_slugs:
+        - psyc-disorder-classification
+        citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.3: Perspectives on Psychological Disorders (alignment only; original item)'
+      - id: clep-psy-pr-10-1-c
+        question_text: Which organization publishes the International Classification of Diseases (ICD), used for diagnosis around the world?
+        options:
+        - The World Health Organization
+        - The American Psychiatric Association
+        - The National Institute of Mental Health
+        - The American Psychological Association
+        correct_answer: 0
+        explanation: The World Health Organization publishes the ICD, which covers all diseases, including mental disorders. The American Psychiatric Association publishes the DSM, the manual used most in the United States.
+        concept_slugs:
+        - psyc-disorder-classification
+        citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.2: Diagnosing and Classifying Psychological Disorders (alignment only; original item)'
+      - id: clep-psy-pr-10-1-d
+        question_text: A person meets the criteria for both major depression and an anxiety disorder at the same time. What do clinicians call this?
+        options:
+        - Comorbidity
+        - Prevalence
+        - Etiology
+        - Prognosis
+        correct_answer: 0
+        explanation: Comorbidity means having two or more disorders at once, and it is common with depression and anxiety. Prevalence is how common a disorder is, etiology is its cause, and prognosis is its likely course.
+        concept_slugs:
+        - psyc-disorder-classification
+        citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.2: Diagnosing and Classifying Psychological Disorders (alignment only; original item)'
     flashcards:
     - front: What is the difference between an obsession and a compulsion?
       back: An obsession is an intrusive anxiety-provoking thought; a compulsion is a repetitive behavior performed to reduce that anxiety.
@@ -4218,6 +5166,54 @@ domains:
         concept_slugs:
         - psyc-schizophrenia-personality
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-10-2-a
+        question_text: Which statement about major depressive disorder in the United States is accurate?
+        options:
+        - It affects fewer than 1 in 1,000 people
+        - Women are diagnosed about twice as often as men
+        - Men are diagnosed about twice as often as women
+        - It is diagnosed only in people over age 60
+        correct_answer: 1
+        explanation: Women are diagnosed with major depression about twice as often as men. Depression is common, affecting several percent of adults each year, and it can begin at any age, often in adolescence or early adulthood.
+        concept_slugs:
+        - psyc-mood-bipolar-disorders
+        citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.7: Mood Disorders (alignment only; original item)'
+      - id: clep-psy-pr-10-2-b
+        question_text: A man's depressive episodes return each winter and lift in the spring. How is this pattern described?
+        options:
+        - A seasonal pattern
+        - Rapid cycling
+        - Psychotic features
+        - A personality disorder
+        correct_answer: 0
+        explanation: Depression that returns at the same time each year, usually winter, has a seasonal pattern, often called seasonal affective disorder. Rapid cycling means four or more mood episodes within a year in bipolar disorder, psychotic features involve losing touch with reality, and a personality disorder is a lasting pattern, not a seasonal one.
+        concept_slugs:
+        - psyc-mood-bipolar-disorders
+        citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.7: Mood Disorders (alignment only; original item)'
+      - id: clep-psy-pr-10-2-c
+        question_text: Which finding about the causes of schizophrenia is best supported by research?
+        options:
+        - It comes from one single gene in every case
+        - It usually begins in early childhood
+        - The risk rises the more closely a person is related to someone who has it
+        - It is caused mainly by cold and distant parenting
+        correct_answer: 2
+        explanation: Twin and family studies show that the risk of schizophrenia rises with genetic closeness to someone who has it, which points to a genetic contribution. Many genes are involved, not one, cold parenting was ruled out as a cause, and symptoms usually begin in late adolescence or early adulthood.
+        concept_slugs:
+        - psyc-schizophrenia-personality
+        citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.8: Schizophrenia (alignment only; original item)'
+      - id: clep-psy-pr-10-2-d
+        question_text: 'Personality disorders are best described as:'
+        options:
+        - Short reactions to a recent stressful event
+        - Episodes of psychosis that come and go
+        - Swings between mania and depression
+        - Lasting, rigid patterns of thinking and behaving that cause problems
+        correct_answer: 3
+        explanation: Personality disorders are long-lasting, inflexible patterns of thinking, feeling and behaving that cause distress or impair functioning. A short reaction to a stressor is not a personality disorder, and swings between mania and depression describe bipolar disorder.
+        concept_slugs:
+        - psyc-schizophrenia-personality
+        citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.10: Personality Disorders (alignment only; original item)'
     flashcards:
     - front: What is the difference between positive and negative symptoms of schizophrenia?
       back: Positive symptoms are additions to normal behavior (hallucinations, delusions); negative symptoms are deficits (flat affect, avolition).
@@ -4407,6 +5403,66 @@ domains:
         concept_slugs:
         - psyc-psychotherapy-modalities
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-11-1-a
+        question_text: In psychoanalysis, a patient keeps arriving late and changes the subject whenever her childhood comes up. What would Freud call this?
+        options:
+        - Catharsis
+        - Resistance
+        - Transference
+        - Free association
+        correct_answer: 1
+        explanation: Resistance is a patient's unconscious avoidance of painful material, such as being late or changing the subject. Transference is directing feelings about important people onto the therapist, free association is saying whatever comes to mind, and catharsis is releasing emotion.
+        concept_slugs:
+        - psyc-psychotherapy-modalities
+        citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
+      - id: clep-psy-pr-11-1-b
+        question_text: Which kind of therapy treats a family as a system and focuses on patterns of interaction rather than on one family member?
+        options:
+        - Family systems therapy
+        - Psychoanalysis
+        - Aversive conditioning
+        - Individual biomedical therapy
+        correct_answer: 0
+        explanation: Family systems therapy looks at how family members' roles and interactions keep a problem going, rather than treating one person alone. Psychoanalysis and aversive conditioning work with an individual, and biomedical therapy uses medication or other physical treatments.
+        concept_slugs:
+        - psyc-psychotherapy-modalities
+        citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.3: Treatment Modalities (alignment only; original item)'
+      - id: clep-psy-pr-11-1-c
+        question_text: What is one advantage of group therapy over individual therapy?
+        options:
+        - Each client gets more time alone with the therapist
+        - There is no need to keep anything confidential
+        - It is the only approach that uses exposure
+        - Members see they are not alone with their problems
+        correct_answer: 3
+        explanation: In group therapy, members learn that others share their problems and can support one another, and it usually costs less. Each person gets less individual time with the therapist, confidentiality still matters, and exposure can be used in individual therapy as well.
+        concept_slugs:
+        - psyc-psychotherapy-modalities
+        citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.3: Treatment Modalities (alignment only; original item)'
+      - id: clep-psy-pr-11-1-d
+        question_text: 'Cognitive-behavioral therapy (CBT) differs from traditional psychoanalysis mainly because CBT:'
+        options:
+        - Relies mainly on interpreting the client's dreams
+        - Works on present thoughts and behaviors with short-term goals
+        - Explores unconscious childhood conflicts over many years of sessions
+        - Avoids giving clients any tasks between sessions
+        correct_answer: 1
+        explanation: CBT focuses on current thoughts and behaviors, sets specific goals, often gives homework, and is usually short-term. Exploring childhood conflicts for years and interpreting dreams describe psychoanalysis.
+        concept_slugs:
+        - psyc-cognitive-behavioral-therapy
+        citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
+      - id: clep-psy-pr-11-1-e
+        question_text: 'Dialectical behavior therapy (DBT), a form of cognitive-behavioral therapy, was developed especially to treat:'
+        options:
+        - Borderline personality disorder
+        - Schizophrenia
+        - Narcolepsy
+        - Specific phobia
+        correct_answer: 0
+        explanation: Marsha Linehan developed DBT for borderline personality disorder. It combines cognitive-behavioral skills with acceptance and mindfulness to help with intense emotions and self-harm. Phobias are usually treated with exposure, and schizophrenia mainly with medication.
+        concept_slugs:
+        - psyc-cognitive-behavioral-therapy
+        citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 15.10: Personality Disorders; Section 16.2: Types of Treatment (alignment only; original item)'
     flashcards:
     - front: What is the core principle behind Joseph Wolpe's systematic desensitization?
       back: 'Counterconditioning: an individual cannot be simultaneously relaxed and terrified (reciprocal inhibition).'
@@ -4576,6 +5632,66 @@ domains:
         concept_slugs:
         - psyc-treatment-efficacy-meta-analysis
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-11-2-a
+        question_text: 'Benzodiazepines such as diazepam (Valium) are prescribed mainly for:'
+        options:
+        - Anxiety
+        - Schizophrenia
+        - Attention deficit disorder
+        - Parkinson's disease
+        correct_answer: 0
+        explanation: Benzodiazepines are anti-anxiety drugs that strengthen the effect of GABA, the brain's main inhibitory neurotransmitter. Schizophrenia is treated with antipsychotics, ADHD often with stimulants, and Parkinson's disease with drugs that raise dopamine.
+        concept_slugs:
+        - psyc-biomedical-pharmacology
+        citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
+      - id: clep-psy-pr-11-2-b
+        question_text: 'Stimulant medications such as methylphenidate (Ritalin) are most commonly used to treat:'
+        options:
+        - Panic disorder
+        - Schizophrenia
+        - ADHD
+        - Insomnia
+        correct_answer: 2
+        explanation: Stimulants such as methylphenidate improve attention and focus in ADHD. They would worsen insomnia and could increase anxiety in panic disorder, and schizophrenia is treated with antipsychotic medication.
+        concept_slugs:
+        - psyc-biomedical-pharmacology
+        citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
+      - id: clep-psy-pr-11-2-c
+        question_text: From the 1950s on, many patients left large psychiatric hospitals to live in the community. What helped make this deinstitutionalization possible?
+        options:
+        - The invention of the prefrontal lobotomy
+        - New laws that required state hospitals to grow larger
+        - The spread of long-term psychoanalysis
+        - New antipsychotic drugs that reduced symptoms
+        correct_answer: 3
+        explanation: Antipsychotic drugs, starting with chlorpromazine in the 1950s, reduced symptoms enough that many patients could live outside hospitals. Lobotomies came earlier and fell out of use, and psychoanalysis was not a treatment for most hospitalized patients.
+        concept_slugs:
+        - psyc-biomedical-pharmacology
+        citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.1: Mental Health Treatment: Past and Present (alignment only; original item)'
+      - id: clep-psy-pr-11-2-d
+        question_text: Why is the prefrontal lobotomy no longer used to treat psychological disorders?
+        options:
+        - It was never performed on human patients
+        - It was too expensive for most hospitals
+        - It worked only on young children
+        - Its harmful effects were severe and permanent
+        correct_answer: 3
+        explanation: The lobotomy cut connections to the frontal lobes and often left people apathetic and unable to plan, with permanent damage. Once antipsychotic medications appeared, it was abandoned. It was performed on tens of thousands of people, mostly adults.
+        concept_slugs:
+        - psyc-biomedical-pharmacology
+        citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.1: Mental Health Treatment: Past and Present (alignment only; original item)'
+      - id: clep-psy-pr-11-2-e
+        question_text: 'In evidence-based practice, a psychologist chooses treatments by combining:'
+        options:
+        - The treatments with the longest history of use
+        - Whatever the client's insurance plan covers
+        - Research evidence, clinical expertise and the client's values
+        - The therapist's theoretical orientation alone
+        correct_answer: 2
+        explanation: Evidence-based practice combines the best research evidence with the clinician's expertise and the client's own characteristics, values and preferences. Choosing only by theoretical orientation, tradition or insurance coverage leaves out the evidence about what works.
+        concept_slugs:
+        - psyc-treatment-efficacy-meta-analysis
+        citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
     flashcards:
     - front: How do SSRIs work at the neuronal synapse?
       back: They block the reuptake of serotonin by the presynaptic neuron, increasing serotonin availability.
@@ -4816,6 +5932,42 @@ domains:
         concept_slugs:
         - psyc-conformity-obedience
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-12-1-a
+        question_text: 'Philip Zimbardo''s Stanford prison study is most often used to illustrate:'
+        options:
+        - How children imitate aggressive adults
+        - How punishment affects learning in laboratory rats
+        - The power of social roles and situations
+        - The accuracy of eyewitness memory
+        correct_answer: 2
+        explanation: Students randomly assigned to be guards or prisoners took on their roles so strongly that the study was stopped early, which is cited as showing the power of roles and situations. The study has also been criticized for its methods. Imitating aggressive adults is Bandura's Bobo doll research.
+        concept_slugs:
+        - psyc-conformity-obedience
+        citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.2: Self-presentation (alignment only; original item)'
+      - id: clep-psy-pr-12-1-b
+        question_text: 'According to the elaboration likelihood model, a persuasive message is most likely to produce lasting attitude change when:'
+        options:
+        - A famous person delivers it very quickly
+        - It is repeated without any arguments
+        - Listeners are distracted while hearing it
+        - Listeners think carefully about strong arguments
+        correct_answer: 3
+        explanation: In the central route to persuasion, people think carefully about the arguments, and strong arguments produce attitude change that lasts. The peripheral route relies on cues such as a celebrity speaker or repetition, which produce weaker, shorter-lived change. Distraction reduces careful processing.
+        concept_slugs:
+        - psyc-attribution-dissonance
+        citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.3: Attitudes and Persuasion (alignment only; original item)'
+      - id: clep-psy-pr-12-1-c
+        question_text: Explaining a friend's bad mood by her recent breakup is what kind of attribution?
+        options:
+        - The self-serving bias
+        - A situational attribution
+        - A dispositional attribution
+        - The fundamental attribution error
+        correct_answer: 1
+        explanation: A situational attribution explains behavior by outside circumstances, here the breakup. A dispositional attribution would blame her personality. The fundamental attribution error is the tendency to make dispositional attributions too often for other people's behavior.
+        concept_slugs:
+        - psyc-attribution-dissonance
+        citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.1: What Is Social Psychology? (alignment only; original item)'
     flashcards:
     - front: What percentage of participants obeyed orders up to the maximum 450 volts in Milgram's baseline experiment?
       back: 65% of participants.
@@ -5020,6 +6172,54 @@ domains:
         concept_slugs:
         - psyc-group-dynamics
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-12-2-a
+        question_text: 'A belief that all members of a group share the same traits is called:'
+        options:
+        - Discrimination
+        - Altruism
+        - Group polarization
+        - A stereotype
+        correct_answer: 3
+        explanation: A stereotype is an overgeneralized belief about a group. Prejudice is a negative attitude, and discrimination is negative action toward group members. Altruism is helping others, and group polarization is a group's views becoming more extreme.
+        concept_slugs:
+        - psyc-prejudice-altruism
+        citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.5: Prejudice and Discrimination (alignment only; original item)'
+      - id: clep-psy-pr-12-2-b
+        question_text: During hard economic times, some people blame an innocent minority group for their problems. What is this called?
+        options:
+        - Deindividuation
+        - Social facilitation
+        - Scapegoating
+        - Social loafing
+        correct_answer: 2
+        explanation: Scapegoating is blaming an innocent group for one's own frustrations or problems, and it can fuel prejudice. Social loafing is reduced effort in groups, deindividuation is losing self-awareness in a crowd, and social facilitation is performing better on easy tasks with an audience.
+        concept_slugs:
+        - psyc-prejudice-altruism
+        citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.5: Prejudice and Discrimination (alignment only; original item)'
+      - id: clep-psy-pr-12-2-c
+        question_text: 'Helping someone at a cost to yourself, without expecting anything in return, is called:'
+        options:
+        - Obedience
+        - Altruism
+        - Reciprocity
+        - Conformity
+        correct_answer: 1
+        explanation: Altruism is helping others with no expectation of reward, even at a cost to oneself. Reciprocity is helping because you expect help in return, conformity is matching a group, and obedience is following an authority's orders.
+        concept_slugs:
+        - psyc-prejudice-altruism
+        citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.7: Prosocial Behavior (alignment only; original item)'
+      - id: clep-psy-pr-12-2-d
+        question_text: What are the unwritten rules that a group expects its members to follow called?
+        options:
+        - Attributions
+        - Social norms
+        - Social roles
+        - Stereotypes
+        correct_answer: 1
+        explanation: Social norms are a group's shared, often unwritten, expectations about behavior, such as facing the door in an elevator. A social role is the set of behaviors expected of a particular position, such as a teacher, and stereotypes and attributions are ways of thinking about people.
+        concept_slugs:
+        - psyc-group-dynamics
+        citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.2: Self-presentation (alignment only; original item)'
     flashcards:
     - front: What is the bystander effect and what drives it?
       back: People are less likely to help when others are present, driven by diffusion of responsibility.
@@ -5241,3 +6441,63 @@ domains:
         concept_slugs:
         - psyc-psychometric-reliability-validity
         citation: OpenStax Psychology 1e, CC BY 4.0
+      - id: clep-psy-pr-13-1-a
+        question_text: 'A correlation coefficient of 0 between two variables means that:'
+        options:
+        - The two variables are exactly the same
+        - One variable causes the other
+        - There is a perfect negative relationship between them
+        - There is no linear relationship between them
+        correct_answer: 3
+        explanation: A correlation of 0 means there is no linear relationship. A perfect negative relationship is -1, identical variables would correlate at +1, and no correlation, whatever its size, proves that one variable causes the other.
+        concept_slugs:
+        - psyc-descriptive-inferential-statistics
+        citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.3: Analyzing Findings (alignment only; original item)'
+      - id: clep-psy-pr-13-1-b
+        question_text: Which statistic describes how spread out a set of scores is around the mean?
+        options:
+        - The median
+        - The mode
+        - The standard deviation
+        - The mean
+        correct_answer: 2
+        explanation: The standard deviation measures how far scores typically fall from the mean. The mean, median and mode describe the center of a distribution, not its spread.
+        concept_slugs:
+        - psyc-descriptive-inferential-statistics
+        citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.5: Measures of Intelligence (alignment only; original item)'
+      - id: clep-psy-pr-13-1-c
+        question_text: What does it mean to say a test has been standardized?
+        options:
+        - All of its questions are equally easy
+        - It uses only multiple-choice questions
+        - Each person takes it twice
+        - It is given and scored the same way, with scores compared to a norm group
+        correct_answer: 3
+        explanation: A standardized test is given and scored the same way for everyone, and each score is compared with the scores of a large norm group. Its questions can vary in difficulty and format, and taking a test twice is a way to check its reliability.
+        concept_slugs:
+        - psyc-psychometric-reliability-validity
+        citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.5: Measures of Intelligence (alignment only; original item)'
+      - id: clep-psy-pr-13-1-d
+        question_text: Charles Spearman proposed that one general ability underlies performance on many kinds of mental tests. What did he call it?
+        options:
+        - Emotional intelligence
+        - Practical intelligence
+        - g, general intelligence
+        - Crystallized intelligence
+        correct_answer: 2
+        explanation: Spearman noticed that people who do well on one kind of mental test tend to do well on others, and he named the shared factor g, for general intelligence. Crystallized intelligence comes from Cattell, emotional intelligence from Salovey, Mayer and Goleman, and practical intelligence from Sternberg.
+        concept_slugs:
+        - psyc-intelligence-theories-measurement
+        citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.4: What Are Intelligence and Creativity? (alignment only; original item)'
+      - id: clep-psy-pr-13-1-e
+        question_text: Robert Sternberg's triarchic theory divides intelligence into which three types?
+        options:
+        - Analytical, creative and practical
+        - Fluid, crystallized and emotional intelligence
+        - Verbal, spatial and musical
+        - Sensorimotor, concrete and formal
+        correct_answer: 0
+        explanation: Sternberg's triarchic theory has analytical intelligence (solving problems), creative intelligence (dealing with new situations) and practical intelligence (everyday know-how). Fluid and crystallized intelligence come from Cattell, Piaget's stages are sensorimotor to formal operational, and verbal, spatial and musical are among Gardner's multiple intelligences.
+        concept_slugs:
+        - psyc-intelligence-theories-measurement
+        citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 7.4: What Are Intelligence and Creativity? (alignment only; original item)'

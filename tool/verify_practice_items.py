@@ -100,6 +100,8 @@ def check_file(path: Path) -> list[str]:
     held_ids = {h.get("id") for h in held}
     held_prompts = {ho._norm(h.get("prompt", "")) for h in held}
     held_math = "\n".join(ho._math_norm(h.get("prompt", "")) for h in held)
+    held_shingles = set().union(*(ho.shingles(h.get("prompt", "")) for h in held))
+    conceptual = longest_keys = 0
 
     for iid, n in Counter(i.get("id") for i in items).items():
         if n > 1:
@@ -129,6 +131,14 @@ def check_file(path: Path) -> list[str]:
         if item.get("interaction_type") == "single_choice":
             keyed_positions[(item.get("scoring_spec") or {}).get("correct_index")] += 1
         problems += [f"{name}: {p}" for p in ho.check_item(item)]
+        # Conceptual items have no oracle: an 8-word run shared with a held-out
+        # check is copying, and the key must not usually be the longest option.
+        if (item.get("verify") or {}).get("conceptual"):
+            conceptual += 1
+            longest_keys += ho.key_is_longest(item)
+            shared = sorted(ho.shingles(item.get("prompt", "")) & held_shingles)
+            if shared:
+                problems.append(f"{name}: {iid} shares '{' '.join(shared[0])}' with a held-out check")
 
         found = by_id.get(iid)
         if not is_approved(item):
@@ -151,6 +161,9 @@ def check_file(path: Path) -> list[str]:
         elif (q.get("scoring_spec") or {}).get("correct_value") != item["scoring_spec"].get("correct_value"):
             problems.append(f"{name}: {iid} key differs from the manifest")
 
+    if conceptual >= 10 and longest_keys / conceptual > ho.MAX_LONGEST_KEY_SHARE:
+        problems.append(f"{name}: the key is the longest option in {longest_keys} of {conceptual} conceptual items "
+                        f"(at most {ho.MAX_LONGEST_KEY_SHARE:.0%})")
     total_choice = sum(keyed_positions.values())
     if total_choice >= 6:
         pos, count = keyed_positions.most_common(1)[0]

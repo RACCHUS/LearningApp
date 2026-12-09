@@ -1,0 +1,41 @@
+import json, sys
+import yaml
+
+YAML = '<repo>/content/practice/clep_introductory_psychology.yaml'
+CHANGED = {'clep-psy-pr-4-1-e', 'clep-psy-pr-4-2-d', 'clep-psy-pr-6-2-d', 'clep-psy-pr-7-2-a',
+           'clep-psy-pr-8-1-d', 'clep-psy-pr-8-2-d', 'clep-psy-pr-10-1-b', 'clep-psy-pr-10-2-b',
+           'clep-psy-pr-11-2-e', 'clep-psy-pr-12-1-c'}
+y = yaml.safe_load(open(YAML, encoding='utf-8'))
+cur = {x['id']: x for x in y['items']}
+old = {x['id']: x for x in json.load(open('keyed_items.json'))}
+print('yaml items:', len(cur), 'pass-1 items:', len(old))
+print('ids equal:', set(cur) == set(old))
+bad = 0
+checked = 0
+moved = 0
+pos = []
+for i, (id_, o) in enumerate(old.items()):
+    c = cur.get(id_)
+    if c is None:
+        print('MISSING', id_); bad += 1; continue
+    opts = c['response_spec']['options']
+    k = c['scoring_spec']['correct_index']
+    pos.append(k)
+    if id_ in CHANGED:
+        continue
+    checked += 1
+    okey = o['options'][o['keyed_index']]
+    if opts[k] != okey:
+        print('KEY TEXT DIFFERS', id_, repr(opts[k]), 'vs', repr(okey)); bad += 1
+    if sorted(opts) != sorted(o['options']):
+        print('OPTION SET DIFFERS', id_); bad += 1
+    if len(set(opts)) != len(opts):
+        print('DUPLICATE OPTIONS', id_); bad += 1
+    if k != o['keyed_index']:
+        moved += 1
+    if c['prompt'] != o['prompt']:
+        print('PROMPT DIFFERS', id_); bad += 1
+print('unchanged items checked:', checked, 'problems:', bad, 'key position moved:', moved)
+from collections import Counter
+print('key position counts (all 105):', sorted(Counter(pos).items()))
+print('RESULT:', 'PASS' if bad == 0 else 'FAIL')

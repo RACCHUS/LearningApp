@@ -1,0 +1,947 @@
+[
+ {
+  "id": "clep-psy-pr-1-1-a",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-1-1-b",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-1-1-c",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-1-2-a",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-1-2-b",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-2-1-a",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-2-1-b",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-2-1-c",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-2-1-d",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-2-2-a",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Same fact as a lesson exam item (6.1) on bilateral hippocampal removal causing anterograde amnesia, but a different objective. Key is the longest option."
+ },
+ {
+  "id": "clep-psy-pr-2-2-b",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-2-2-c",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-3-1-a",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-3-1-b",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-3-1-c",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-3-1-d",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Overlaps lesson exam item \"which factor influences response bias (criterion)\" and the held-out radiologist check; the explanation restates that lesson key. Also option 0 duplicates 3-1-e option 1 (each item cues the other). Consider a more distinct SDT fact. Key is also the longest option."
+ },
+ {
+  "id": "clep-psy-pr-3-1-e",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Explanation states the definition of absolute threshold (50 percent detection), which is the answer to a held-out check (softest tone detected on half the trials). Trim that sentence. Also cues 3-1-d."
+ },
+ {
+  "id": "clep-psy-pr-3-2-a",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-3-2-b",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-3-2-c",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-3-2-d",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-4-1-a",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "4-1-a and 4-1-b share distractors and each explanation gives the other's answer (24 h vs 90 min). Avoid putting both in one exam."
+ },
+ {
+  "id": "clep-psy-pr-4-1-b",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "See 4-1-a: explanation gives the answer to 4-1-a."
+ },
+ {
+  "id": "clep-psy-pr-4-1-c",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-4-1-d",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-4-1-e",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Explanation says a short nap \"helps keep the rhythm stable\", which is loose; say naps do not repeatedly shift the clock."
+ },
+ {
+  "id": "clep-psy-pr-4-1-f",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-4-2-a",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-4-2-b",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-4-2-c",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-4-2-d",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Distractor \"social-cognitive theory of hypnosis\" is not a dream theory (non-functional) and its explanation names the answer to a held-out check (social-cognitive/role theory of hypnosis). Replace with a real dream theory (e.g. threat-simulation) and drop that sentence."
+ },
+ {
+  "id": "clep-psy-pr-4-2-e",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-5-1-a",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-5-1-b",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-5-1-c",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-5-1-d",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-5-2-a",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-5-2-b",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-5-2-c",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-5-2-d",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-6-1-a",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-6-1-b",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-6-1-c",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-6-2-a",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-6-2-b",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-6-2-c",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-6-2-d",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Explanation defines telegraphic speech and overgeneralization, the answers to two held-out checks. Consider trimming."
+ },
+ {
+  "id": "clep-psy-pr-7-1-a",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-7-1-b",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-7-1-c",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Explanation \"Ghrelin increases hunger\" gives the held-out check answer (hormone from the empty stomach that raises hunger). Consider trimming."
+ },
+ {
+  "id": "clep-psy-pr-7-1-d",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-7-1-e",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-7-1-f",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-7-2-a",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Explanation says expressions are recognized across cultures (the held-out Ekman check conclusion). Consider trimming."
+ },
+ {
+  "id": "clep-psy-pr-7-2-b",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-7-2-c",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-7-2-d",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key is the longest option."
+ },
+ {
+  "id": "clep-psy-pr-7-2-e",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-8-1-a",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-8-1-b",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-8-1-c",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-8-1-d",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Stem should say \"at birth\"; vision is the standard answer (medium confidence)."
+ },
+ {
+  "id": "clep-psy-pr-8-2-a",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-8-2-b",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-8-2-c",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Explanation maps \"high on both\" to authoritative, the held-out parenting-style answer. Consider trimming."
+ },
+ {
+  "id": "clep-psy-pr-8-2-d",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key is the longest option."
+ },
+ {
+  "id": "clep-psy-pr-9-1-a",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-9-1-b",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key is the longest option."
+ },
+ {
+  "id": "clep-psy-pr-9-1-c",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-9-1-d",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-9-1-e",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-9-2-a",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-9-2-b",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-9-2-c",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key is the longest option."
+ },
+ {
+  "id": "clep-psy-pr-9-2-d",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-10-1-a",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-10-1-b",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Explanation defines diathesis-stress and biopsychosocial models, the answers to two held-out checks. Consider trimming."
+ },
+ {
+  "id": "clep-psy-pr-10-1-c",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Mirror image of the lesson item on the APA publishing the DSM; different fact, acceptable."
+ },
+ {
+  "id": "clep-psy-pr-10-1-d",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-10-2-a",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-10-2-b",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key \"A seasonal pattern\" echoes \"each winter ... spring\" in the stem; mild giveaway."
+ },
+ {
+  "id": "clep-psy-pr-10-2-c",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key is the longest option."
+ },
+ {
+  "id": "clep-psy-pr-10-2-d",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key is the longest option."
+ },
+ {
+  "id": "clep-psy-pr-11-1-a",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Explanation defines free association (\"saying whatever comes to mind\"), nearly verbatim the held-out check stem. Trim. Transference is also a lesson-item answer."
+ },
+ {
+  "id": "clep-psy-pr-11-1-b",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-11-1-c",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-11-1-d",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-11-1-e",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key is the longest option."
+ },
+ {
+  "id": "clep-psy-pr-11-2-a",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-11-2-b",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-11-2-c",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-11-2-d",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-11-2-e",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key is the longest option. Weak distractors."
+ },
+ {
+  "id": "clep-psy-pr-12-1-a",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-12-1-b",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-12-1-c",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Stem phrase \"rather than by her personality\" cues the answer."
+ },
+ {
+  "id": "clep-psy-pr-12-2-a",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-12-2-b",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Explanation defines deindividuation and social facilitation, answers to two held-out checks. Consider trimming."
+ },
+ {
+  "id": "clep-psy-pr-12-2-c",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-12-2-d",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-13-1-a",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-13-1-b",
+  "blind_index": 1,
+  "keyed_index": 1,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key is the longest option."
+ },
+ {
+  "id": "clep-psy-pr-13-1-c",
+  "blind_index": 2,
+  "keyed_index": 2,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": "Key is the longest option."
+ },
+ {
+  "id": "clep-psy-pr-13-1-d",
+  "blind_index": 3,
+  "keyed_index": 3,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ },
+ {
+  "id": "clep-psy-pr-13-1-e",
+  "blind_index": 0,
+  "keyed_index": 0,
+  "blind_matches_key": true,
+  "verdict": "approved",
+  "reasons": [],
+  "notes": ""
+ }
+]
