@@ -217,7 +217,7 @@ To avoid conflating Monte Carlo simulation studies, adaptive Elo rating research
   1. **Completion is not learning or readiness.** A learner can benefit without finishing, and can finish without being ready for an exam.
   2. **Population boundary**: open-enrolment MOOCs from 2011 to 2015 on the large providers. It does not describe paid courses, video playlists, textbooks or today's course formats.
   3. **Sub-sample size and sampling method were not extracted.**
-- **Applicability**: Companion to external resources (`LEARNINGAPP_EXTERNAL_RESOURCE_COMPANION_PLAN_V1_0_2026-11-25.md` §4): motivates placing an outside course inside a goal plan with early checkpoints. It supports no claim about LearningApp's effect.
+- **Applicability**: Companion to external resources (`docs/history/LEARNINGAPP_EXTERNAL_RESOURCE_COMPANION_PLAN_V1_0_2026-11-25.md` §4): motivates placing an outside course inside a goal plan with early checkpoints. It supports no claim about LearningApp's effect.
 - **Recommended Implementation**: Put the first independent check within the first sections of an outside resource, and report readiness, not completion, as the outcome.
 - **Test Plan**: Companion plan §10 (descriptive only, consented, small groups withheld).
 
@@ -239,6 +239,6 @@ To avoid conflating Monte Carlo simulation studies, adaptive Elo rating research
   2. **Note-taking confound in the 2013 study**: learners could take notes and the tested groups took more, so testing may have affected attention only through note-taking (Welhaf et al.).
   3. **Welhaf et al.'s own limits**: a convenience sample from one university; the restudy groups scored higher on the pretest after exclusions (analyses with and without it as a covariate are reported); learners could not pause, rewind, take notes or ask questions; and the thought probes may have shaped what learners reported.
   4. **Population boundary**: undergraduates watching one lecture in a laboratory. It is not evidence about adults studying a self-chosen course over weeks.
-- **Applicability**: Companion to external resources (`LEARNINGAPP_EXTERNAL_RESOURCE_COMPANION_PLAN_V1_0_2026-11-25.md` §3.1 "After", §4): the check LearningApp offers after a part of an outside video or course.
+- **Applicability**: Companion to external resources (`docs/history/LEARNINGAPP_EXTERNAL_RESOURCE_COMPANION_PLAN_V1_0_2026-11-25.md` §3.1 "After", §4): the check LearningApp offers after a part of an outside video or course.
 - **Recommended Implementation**: Offer the check after a part because it is retrieval practice (`ER-01`) and because it is the only evidence LearningApp can have about outside study. **Do not claim that it keeps attention on the video or improves learning from the video.** Never interrupt or cover the provider's player to ask a question. Keep the optional pre-study diagnostic as a way to skip known material, not as a learning aid (consistent with `ER-10`: no general prequestion spillover, and here no effect of a matched pretest).
 - **Test Plan**: Companion plan §10 (descriptive only): the share of "studied" parts followed by a LearningApp check within 7 days, and the scores on those checks. No attention measure is collected, so no attention claim can be tested or made.

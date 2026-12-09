@@ -225,7 +225,7 @@ Replies to notes with report and block, Manager mode Phase 4 ([`LEARNINGAPP_MANA
 
 ### 1.16 Changes in v1.13 (2026-12-07)
 
-Help when stuck, Phase 6 of [`docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md`](../../product/LEARNING_TOGETHER_AND_MANAGER_MODE.md), built behind `learning.hints` and `learning.return_catch_up` (both default off). Plan: `LEARNINGAPP_HELP_WHEN_STUCK_PLAN_V1_0_2026-12-07.md`.
+Help when stuck, Phase 6 of [`docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md`](../../product/LEARNING_TOGETHER_AND_MANAGER_MODE.md), built behind `learning.hints` and `learning.return_catch_up` (both default off). Plan: `docs/history/LEARNINGAPP_HELP_WHEN_STUCK_PLAN_V1_0_2026-12-07.md`.
 
 | # | Finding | Resolution |
 |---|---|---|
