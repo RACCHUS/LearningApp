@@ -6,7 +6,6 @@ import '../../providers/pre_reader_provider.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/literacy/dmv_exam_simulator_widget.dart';
 import '../../widgets/literacy/ged_bridge_widget.dart';
-import '../../widgets/literacy/pre_reader_track_picker_dialog.dart';
 import '../../widgets/literacy/uscis_civics_simulator_widget.dart';
 
 /// Categories of life milestones on this hub.
@@ -64,13 +63,16 @@ class _LifeMilestonesScreenState extends ConsumerState<LifeMilestonesScreen> {
     switch (_activeCategory) {
       case LifeMilestoneCategory.citizenship:
         audio.speak(
-            'High Stakes Milestones. United States Citizenship. Prepare for the 2025 Civics Test and oral Form N 400 interview.');
+          'High Stakes Milestones. United States Citizenship. Prepare for the 2025 Civics Test and oral Form N 400 interview.',
+        );
       case LifeMilestoneCategory.driverLicense:
         audio.speak(
-            'High Stakes Milestones. Driver\'s License. Practice Florida road signs, intersection right of way, and the Class E exam.');
+          'High Stakes Milestones. Driver\'s License. Practice Florida road signs, intersection right of way, and the Class E exam.',
+        );
       case LifeMilestoneCategory.gedBridge:
         audio.speak(
-            'High Stakes Milestones. GED Reading Bridge. Build reading skills step by step across adult basic education levels 1 through 3.');
+          'High Stakes Milestones. GED Reading Bridge. Build reading skills step by step across adult basic education levels 1 through 3.',
+        );
     }
   }
 
@@ -109,11 +111,12 @@ class _LifeMilestonesScreenState extends ConsumerState<LifeMilestonesScreen> {
           IconButton(
             tooltip: 'Switch track',
             icon: const Icon(Icons.swap_horiz),
-            onPressed: () => PreReaderTrackPickerDialog.show(context),
+            onPressed: () => context.push('/literacy/who'),
           ),
           IconButton(
-            tooltip:
-                profile.autoSpeakScreens ? 'Auto-speak ON' : 'Auto-speak OFF',
+            tooltip: profile.autoSpeakScreens
+                ? 'Auto-speak ON'
+                : 'Auto-speak OFF',
             icon: Icon(
               profile.autoSpeakScreens ? Icons.volume_up : Icons.volume_off,
             ),
@@ -136,21 +139,21 @@ class _LifeMilestonesScreenState extends ConsumerState<LifeMilestonesScreen> {
                 spacing: DesignTokens.space2,
                 runSpacing: DesignTokens.space2,
                 children: [
-                    _buildCategoryChip(
-                      label: '🇺🇸 US Citizenship (2025)',
-                      category: LifeMilestoneCategory.citizenship,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildCategoryChip(
-                      label: '🚗 Florida Driver\'s License',
-                      category: LifeMilestoneCategory.driverLicense,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildCategoryChip(
-                      label: '🎓 GED® Reading Bridge',
-                      category: LifeMilestoneCategory.gedBridge,
-                      colorScheme: colorScheme,
-                    ),
+                  _buildCategoryChip(
+                    label: '🇺🇸 US Citizenship (2025)',
+                    category: LifeMilestoneCategory.citizenship,
+                    colorScheme: colorScheme,
+                  ),
+                  _buildCategoryChip(
+                    label: '🚗 Florida Driver\'s License',
+                    category: LifeMilestoneCategory.driverLicense,
+                    colorScheme: colorScheme,
+                  ),
+                  _buildCategoryChip(
+                    label: '🎓 GED® Reading Bridge',
+                    category: LifeMilestoneCategory.gedBridge,
+                    colorScheme: colorScheme,
+                  ),
                 ],
               ),
               const SizedBox(height: DesignTokens.space4),
@@ -161,8 +164,7 @@ class _LifeMilestonesScreenState extends ConsumerState<LifeMilestonesScreen> {
                   const UscisCivicsSimulatorWidget(),
                 LifeMilestoneCategory.driverLicense =>
                   const DmvExamSimulatorWidget(),
-                LifeMilestoneCategory.gedBridge =>
-                  const GedBridgeWidget(),
+                LifeMilestoneCategory.gedBridge => const GedBridgeWidget(),
               },
 
               const SizedBox(height: DesignTokens.space5),
@@ -176,7 +178,9 @@ class _LifeMilestonesScreenState extends ConsumerState<LifeMilestonesScreen> {
                   decoration: BoxDecoration(
                     color: Colors.amber.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
-                    border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
+                    border: Border.all(
+                      color: Colors.amber.withValues(alpha: 0.3),
+                    ),
                   ),
                   child: Row(
                     children: [
@@ -217,7 +221,9 @@ class _LifeMilestonesScreenState extends ConsumerState<LifeMilestonesScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(DesignTokens.space4),
                   decoration: BoxDecoration(
-                    color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+                    color: colorScheme.surfaceContainerHighest.withValues(
+                      alpha: 0.5,
+                    ),
                     borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
                     border: Border.all(color: colorScheme.outlineVariant),
                   ),
@@ -259,7 +265,9 @@ class _LifeMilestonesScreenState extends ConsumerState<LifeMilestonesScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(DesignTokens.space4),
                   decoration: BoxDecoration(
-                    color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+                    color: colorScheme.surfaceContainerHighest.withValues(
+                      alpha: 0.5,
+                    ),
                     borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
                     border: Border.all(color: colorScheme.outlineVariant),
                   ),

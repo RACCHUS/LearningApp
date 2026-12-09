@@ -6,7 +6,6 @@ import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
-import 'package:learning_pwa/widgets/literacy/pre_reader_track_picker_dialog.dart';
 
 /// "Help me figure it out" from the Learn zero state (docs/ui/learn.md §5.1A).
 ///
@@ -167,7 +166,7 @@ class _UnsureQuestion extends ConsumerWidget {
       if (ref.read(preReaderProvider).enabled) {
         context.go('/literacy');
       } else {
-        PreReaderTrackPickerDialog.show(context);
+        context.push('/literacy/who');
       }
     }
 

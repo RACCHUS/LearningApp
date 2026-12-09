@@ -258,27 +258,41 @@ void main() {
         ),
       );
 
-      // Mode 1: Letters (default)
-      expect(find.text('🔤 Letters (A-Z)'), findsOneWidget);
-      expect(find.text('Sound & Picture'), findsOneWidget);
-      expect(find.text('Finger Tracing'), findsOneWidget);
-
-      // Switch to Mode 2: Word Blending
-      await tester.tap(find.text('🧩 Word Blending'));
       await tester.pumpAndSettle();
+
+      Future<void> open(String tile) async {
+        final finder = find.byKey(Key('literacy-tile-$tile'));
+        if (finder.evaluate().isEmpty) {
+          await tester.tap(find.byKey(const Key('literacy-more')));
+          await tester.pumpAndSettle();
+        }
+        await tester.tap(find.byKey(Key('literacy-tile-$tile')));
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> back() async {
+        await tester.tap(find.byKey(const Key('literacy-back')));
+        await tester.pumpAndSettle();
+      }
+
+      // Mode 1: Letters, with picture buttons for sounds and writing.
+      await open('letters');
+      expect(find.byKey(const Key('literacy-mode-sounds')), findsOneWidget);
+      expect(find.byKey(const Key('literacy-mode-write')), findsOneWidget);
+      await back();
+
+      // Mode 2: Word Blending
+      await open('words');
       expect(find.byType(CvcBlendingWidget), findsOneWidget);
+      await back();
 
-      // Switch to Mode 3: Survival Signs
-      await tester.tap(find.text('🛑 Survival Signs'));
-      await tester.pumpAndSettle();
+      // Mode 3: Survival Signs
+      await open('signs');
       expect(find.byType(SurvivalWordsWidget), findsOneWidget);
+      await back();
 
-      // Switch to Mode 4: My Name & Info
-      final nameChip = find.text('📝 My Name & Info');
-      await tester.ensureVisible(nameChip);
-      await tester.pumpAndSettle();
-      await tester.tap(nameChip);
-      await tester.pumpAndSettle();
+      // Mode 4: My Name & Info (on the More page)
+      await open('my-name');
       expect(find.byType(PersonalIdFormWidget), findsOneWidget);
     });
   });

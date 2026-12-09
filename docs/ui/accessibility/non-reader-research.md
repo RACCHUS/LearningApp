@@ -1,6 +1,6 @@
 # Interfaces for people who can't read: research and rules
 
-**Status:** research, 2026-12-09. The rules near the end are the design proposal for the "learn with pictures" path. They become the current design when it is built; until then [`../learn.md`](../learn.md) §5.1A and [`pre-reader-audit.md`](pre-reader-audit.md) describe what the app does today.
+**Status:** research, 2026-12-09. The owner approved the proposal below ("Yes, build it"), and it was built in UI v1.25 ([decision log](../history/decision-log.md) K2); [`../learn.md`](../learn.md) §5.1A states the resulting rules. The other rules are guidance for the next screens.
 **Why it exists:** the owner saw the reading card on Learn on 2026-12-09 and judged it far too wordy for people who can't read. Our earlier notes ([`pre-reader-audit.md`](pre-reader-audit.md), [`non-reader-help.md`](non-reader-help.md)) were code reviews with no outside sources. This file is the outside evidence.
 **How it was made:** four research passes (text-free designs for adults; voice and spoken prompts; pre-reading children; dignity, tap sizes and helpers), then one write-up. Only sources that were actually opened are cited, and each finding says how strong it is. Sources read only as an abstract or summary are marked as such.
 **Proposed design:** [the mockup](images/non-reader-proposed-design.png) shows the four new screens above today's three.
@@ -197,7 +197,7 @@ The biggest gap is that **no study tested a picture-first smartphone web app wit
 
 The research turns the owner's complaint into a clear direction: **the card's job is not to explain, it is to be recognised and tapped**. Explanation belongs in speech and in a short demo after that first tap, where the browser allows sound and the person has chosen the path. What the research adds to the owner's instinct is that the remaining words have a job too. A few words protect the person's dignity, serve the helper, and give people who read a little a way forward, so the aim is "few words, all of them hearable", not "no words". The adult and child paths should share one simple front door and then split, because their biggest risks differ: **shame for adults, missed taps and puzzling symbols for children**. Because most of this evidence comes from different countries, phones and decades, the cheapest high-value step is to try a short paper or screen mock-up with a handful of real family members before building more.
 
-## What we propose to build first (mockup, 2026-12-09)
+## What we built first (mockup, 2026-12-09; built in v1.25)
 
 The [mockup](images/non-reader-proposed-design.png) applies the rules above to the first four screens. Where it differs from a rule, the reason is given.
 

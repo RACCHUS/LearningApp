@@ -4,10 +4,10 @@ const helpTopics = <HelpTopic>[
   HelpTopic(
     id: 'start-with-pictures',
     category: HelpCategory.gettingStarted,
-    title: 'Start with pictures',
-    summary: 'Begin learning with pictures and spoken instructions.',
+    title: 'Learn with pictures and sound',
+    summary: 'Learn to read and write with pictures and spoken instructions.',
     body:
-        'On Learn home, tap Start with pictures. Next choose Adult or Kids. Then tap Start. Use the separate speaker button to hear these steps without opening the path.',
+        'On Learn home, find the box that says Learn with pictures and sound. Tap the big picture of the book. Then tap the grown-ups or the children, and you are in. The speaker button next to the book says these steps out loud without opening anything.',
     keywords: ['picture help', 'cannot read', 'spoken learning', 'literacy', 'start', 'adult', 'kids'],
     actionLabel: 'Open Learn Home',
     actionRoute: '/learn',
@@ -15,11 +15,11 @@ const helpTopics = <HelpTopic>[
   HelpTopic(
     id: 'choose-adult-kids',
     category: HelpCategory.gettingStarted,
-    title: 'Choose Adult or Kids',
-    summary: 'Choose the picture-based track that suits the learner.',
+    title: 'Choose a grown-up or a child',
+    summary: 'Choose who is learning: a grown-up or a child.',
     body:
-        'First open Start with pictures from Learn home. In the next screen, tap Adult or Kids. After choosing, tap Start. You can change the track later.',
-    keywords: ['adult', 'youth', 'kids', 'track', 'choose', 'pictures'],
+        'After you tap the big book picture on Learn home, the app asks who is learning. Tap the tall figures for a grown-up or the short figures for a child; one tap goes straight in. To change it later, open the menu (three dots) at the top of the pictures screen and choose Change who is learning. On the child path a grown-up types a number first.',
+    keywords: ['adult', 'youth', 'kids', 'child', 'grown-up', 'track', 'choose', 'pictures'],
     actionLabel: 'Open Learn Home',
     actionRoute: '/learn',
   ),
@@ -38,7 +38,7 @@ const helpTopics = <HelpTopic>[
     title: 'Letters and pictures',
     summary: 'Hear letter sounds, choose matching pictures, and practice writing.',
     body:
-        'From Start with pictures, choose your track and enter the literacy hub. Choose Letters. Tap the speaker to hear a sound, then select the matching picture. Finger tracing is a separate activity you can choose.',
+        'On the pictures screen, tap the Aa picture (Letters). Listen to the sound, then tap the picture that starts with it. Use the arrows to go to the letter before or the next letter. The pencil button switches to writing the letter with your finger.',
     keywords: ['letters', 'phonics', 'alphabet', 'sounds', 'writing', 'tracing', 'literacy'],
     actionLabel: 'Open Learn Home',
     actionRoute: '/learn',
@@ -49,7 +49,7 @@ const helpTopics = <HelpTopic>[
     title: 'Learn everyday skills',
     summary: 'Use pictures to explore safety, money, and important life tasks.',
     body:
-        'In the picture-learning hub, choose Life Topics. Tap a picture for a topic such as road signs, food safety, medicine labels, or money. Use its speaker to hear guidance; go Home if you want to choose something else.',
+        'On the pictures screen, tap More, then Life skills. Tap a picture for a topic such as road signs, food safety, medicine labels, or money. Use its speaker to hear guidance; the back arrow returns to the pictures.',
     keywords: ['picture lessons', 'life topics', 'money', 'safety', 'road signs', 'health', 'everyday'],
     actionLabel: 'Open Learn Home',
     actionRoute: '/learn',

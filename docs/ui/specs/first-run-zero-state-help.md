@@ -120,7 +120,7 @@ See the layout in [`../learn.md`](../learn.md) §5.1A (v1.8). Summary: on narrow
 `No account needed, but we suggest you log in so you can keep your work.` A speaker button before it speaks it.
 
 **Reading card:**  
-Title `Learn to read and write`; line `No reading needed. Listen, tap, look.`; filled `Start with pictures`; secondary `Hear how to start`.
+A big book picture button (accessible name `Start with pictures`), a speaker button and one label, `Learn with pictures and sound`. The speaker says `Learn to read and write, one small step at a time. To start, tap the big picture of the book.` (v1.25, K2; [rules](../accessibility/non-reader-research.md)).
 
 The CTA language describes the learner's task instead of exposing the app's information architecture.
 

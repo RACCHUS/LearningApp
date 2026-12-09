@@ -199,17 +199,34 @@ void main() {
       );
     });
 
-    testWidgets('reading card Start is no taller than the main choices', (
-      tester,
-    ) async {
+    testWidgets('reading card: one big picture button, a speaker and one '
+        'short label', (tester) async {
       await pump(tester, router());
-      final main = tester.getSize(
-        find.byKey(const Key('zero-explore-learning-btn')),
-      );
+      final card = find.byKey(const Key('pre-reader-entry-card'));
+      // Research rule 1: no cue labels, no "No reading needed" line.
+      final words = tester
+          .widgetList<Text>(
+            find.descendant(of: card, matching: find.byType(Text)),
+          )
+          .map((t) => t.data)
+          .toList();
+      expect(words, [PreReaderEntryBanner.label]);
+      // The picture is a big target (research rule 28: main choices at
+      // least 64 tall); its colour may not outshout the main button
+      // (test/theme/reading_path_colors_test.dart).
       final start = tester.getSize(
         find.byKey(const Key('pre-reader-open-button')),
       );
-      expect(start.height, lessThanOrEqualTo(main.height));
+      expect(start.height, greaterThanOrEqualTo(64));
+      final speaker = tester.getSize(
+        find.byKey(const Key('pre-reader-listen-button')),
+      );
+      expect(speaker.width, greaterThanOrEqualTo(48));
+      expect(speaker.height, greaterThanOrEqualTo(48));
+      expect(
+        find.bySemanticsLabel(PreReaderEntryBanner.startName),
+        findsOneWidget,
+      );
     });
 
     testWidgets('minHeight lifts the block off the top; 0 keeps it there', (
@@ -525,8 +542,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Learn to read and write'), findsOneWidget);
-    expect(find.text('Start with pictures'), findsOneWidget);
+    expect(find.text(PreReaderEntryBanner.label), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(PreReaderEntryBanner.startName),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('pre-reader-listen-button')), findsOneWidget);
     expect(find.byIcon(Icons.abc_rounded), findsNothing);
     final open = tester.getSize(

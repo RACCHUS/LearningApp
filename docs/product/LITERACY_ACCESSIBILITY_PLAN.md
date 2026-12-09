@@ -81,6 +81,8 @@ All code below is implemented in the active repository, verified with 7/7 passin
   - **`enablePreReaderDefaults()`**: Synchronizes global `AudioSettings` (`autoPlay: true`, `autoReadQuestions: true`).
 
 ### 1.3 Zero-Text Onboarding UI
+> **Replaced 2026-12-09 (UI v1.25):** the card, the Adult/Kids dialog and the hub's first screen were redesigned from outside research. Current rules: [`docs/ui/accessibility/non-reader-research.md`](../ui/accessibility/non-reader-research.md) and `docs/ui/learn.md` §5.1A. The dialog is now the `/literacy/who` screen (`lib/screens/literacy/who_is_learning_screen.dart`). The text below is the original build note.
+
 - **`PreReaderEntryBanner` (`lib/widgets/literacy/pre_reader_entry_banner.dart`)**:
   - Embedded in `lib/widgets/learn/zero_state.dart`.
   - Conforms to the Learn screen's strict single primary button invariant by using an accessible, high-contrast outlined banner with an ear icon.

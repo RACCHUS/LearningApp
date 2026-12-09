@@ -40,17 +40,18 @@ class _LetterTracingCanvasState extends ConsumerState<LetterTracingCanvas>
   @override
   void initState() {
     super.initState();
-    _confettiController =
-        ConfettiController(duration: const Duration(seconds: 1));
+    _confettiController = ConfettiController(
+      duration: const Duration(seconds: 1),
+    );
     _guideAnimController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2000),
     )..repeat();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(preReaderProvider.notifier).speak(
-            'Trace the letter ${widget.letter} with your finger.',
-          );
+      ref
+          .read(preReaderProvider.notifier)
+          .speak('Trace the letter ${widget.letter} with your finger.');
     });
   }
 
@@ -119,9 +120,9 @@ class _LetterTracingCanvasState extends ConsumerState<LetterTracingCanvas>
         _isComplete = true;
       });
       _confettiController.play();
-      ref.read(preReaderProvider.notifier).speak(
-            'Great tracing! That is the letter ${widget.letter}!',
-          );
+      ref
+          .read(preReaderProvider.notifier)
+          .speak('Great tracing! That is the letter ${widget.letter}!');
       widget.onCompleted?.call();
     }
   }
@@ -153,17 +154,23 @@ class _LetterTracingCanvasState extends ConsumerState<LetterTracingCanvas>
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.edit, size: 24),
-                        const SizedBox(width: DesignTokens.space2),
-                        Text(
-                          'Trace Letter ${widget.letter}',
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
+                    // Flexible: on a phone the title and button share the
+                    // width.
+                    Flexible(
+                      child: Row(
+                        children: [
+                          const Icon(Icons.edit, size: 24),
+                          const SizedBox(width: DesignTokens.space2),
+                          Flexible(
+                            child: Text(
+                              'Trace Letter ${widget.letter}',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     IconButton.filledTonal(
                       key: const Key('tracing-reset-btn'),
@@ -186,8 +193,10 @@ class _LetterTracingCanvasState extends ConsumerState<LetterTracingCanvas>
                   ),
                   child: LayoutBuilder(
                     builder: (context, constraints) {
-                      final canvasSize =
-                          Size(constraints.maxWidth, constraints.maxHeight);
+                      final canvasSize = Size(
+                        constraints.maxWidth,
+                        constraints.maxHeight,
+                      );
 
                       return GestureDetector(
                         onPanStart: (details) {
@@ -214,8 +223,9 @@ class _LetterTracingCanvasState extends ConsumerState<LetterTracingCanvas>
                                 drawnStrokes: _drawnStrokes,
                                 animValue: _guideAnimController.value,
                                 primaryColor: colorScheme.primary,
-                                guideColor: colorScheme.primary
-                                    .withValues(alpha: 0.25),
+                                guideColor: colorScheme.primary.withValues(
+                                  alpha: 0.25,
+                                ),
                                 isComplete: _isComplete,
                               ),
                             );
@@ -250,7 +260,7 @@ class _LetterTracingCanvasState extends ConsumerState<LetterTracingCanvas>
             Colors.green,
             Colors.orange,
             Colors.blue,
-            Colors.amber
+            Colors.amber,
           ],
         ),
       ],

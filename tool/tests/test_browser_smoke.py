@@ -126,15 +126,17 @@ def test_guest_navigation_and_explicit_pre_reader_routing(page: Page):
         expect(rail(page, label)).to_have_attribute("aria-current", "true")
         expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
 
-    # Explicit pre-reader entry: a path must be chosen before starting.
+    # Explicit pre-reader entry: the big book picture opens "who is
+    # learning", which speaks its question; one tap on a picture goes in.
     page.get_by_role("button", name=re.compile("Start with pictures", re.IGNORECASE)).click()
-    start = page.get_by_role("button", name=re.compile("Start Learning"))
-    expect(start).to_have_attribute("aria-disabled", "true")
+    expect_route(page, "/literacy/who")
+    expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
     expect(page.get_by_role("button", name="Pause spoken guidance")).to_be_attached()
-    page.get_by_role("button", name=re.compile("Adult Learning")).click()
-    expect(start).not_to_have_attribute("aria-disabled", "true")
-    start.click()
+    page.get_by_role("button", name="Grown-up", exact=True).click()
     expect_route(page, "/literacy")
+    # The start screen keeps Help and offers three pictures plus More.
+    expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
+    expect(page.get_by_role("button", name="More", exact=True)).to_be_visible()
 
     # The choice persists in browser storage across a full reload, Learn
     # offers to continue it, and ordinary navigation is not hijacked.

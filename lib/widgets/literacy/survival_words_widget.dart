@@ -10,11 +10,7 @@ class SurvivalWordsWidget extends ConsumerStatefulWidget {
   final List<SurvivalWordItem>? catalog;
   final VoidCallback? onCompleted;
 
-  const SurvivalWordsWidget({
-    super.key,
-    this.catalog,
-    this.onCompleted,
-  });
+  const SurvivalWordsWidget({super.key, this.catalog, this.onCompleted});
 
   @override
   ConsumerState<SurvivalWordsWidget> createState() =>
@@ -34,8 +30,9 @@ class _SurvivalWordsWidgetState extends ConsumerState<SurvivalWordsWidget> {
   @override
   void initState() {
     super.initState();
-    _confettiController =
-        ConfettiController(duration: const Duration(seconds: 1));
+    _confettiController = ConfettiController(
+      duration: const Duration(seconds: 1),
+    );
   }
 
   @override
@@ -64,31 +61,33 @@ class _SurvivalWordsWidgetState extends ConsumerState<SurvivalWordsWidget> {
       _quizMode = false;
       _selectedItem = null;
     });
-    ref.read(preReaderProvider.notifier).speak(
-          'Tap any sign to hear its name and meaning.',
-        );
+    ref
+        .read(preReaderProvider.notifier)
+        .speak('Tap any sign to hear its name and meaning.');
   }
 
   void _promptQuizItem() {
     final item = _targetQuizItem;
-    ref.read(preReaderProvider.notifier).speak(
-          'Find the sign for: ${item.word}. ${item.meaning}',
-        );
+    ref
+        .read(preReaderProvider.notifier)
+        .speak('Find the sign for: ${item.word}. ${item.meaning}');
   }
 
   void _onQuizChoiceTapped(SurvivalWordItem choice) {
     final isCorrect = choice.word == _targetQuizItem.word;
     if (isCorrect) {
       _confettiController.play();
-      ref.read(preReaderProvider.notifier).speak(
-            'Correct! That is ${choice.word}. ${choice.meaning}',
-          );
+      ref
+          .read(preReaderProvider.notifier)
+          .speak('Correct! That is ${choice.word}. ${choice.meaning}');
       setState(() {
         _activeQuizIndex = (_activeQuizIndex + 1) % _items.length;
       });
       widget.onCompleted?.call();
     } else {
-      ref.read(preReaderProvider.notifier).speak(
+      ref
+          .read(preReaderProvider.notifier)
+          .speak(
             'That is ${choice.word}. Look for ${_targetQuizItem.word}. Try again!',
           );
     }
@@ -96,7 +95,8 @@ class _SurvivalWordsWidgetState extends ConsumerState<SurvivalWordsWidget> {
 
   List<SurvivalWordItem> _generateQuizOptions() {
     final target = _targetQuizItem;
-    final others = _items.where((i) => i.word != target.word).toList()..shuffle();
+    final others = _items.where((i) => i.word != target.word).toList()
+      ..shuffle();
     final options = [target, others[0], others[1]]..shuffle();
     return options;
   }
@@ -125,12 +125,16 @@ class _SurvivalWordsWidgetState extends ConsumerState<SurvivalWordsWidget> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      _quizMode ? 'Find the Sign' : 'Survival Safety Signs',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
+                    // Flexible: on a phone the title and button share 287 px.
+                    Flexible(
+                      child: Text(
+                        _quizMode ? 'Find the Sign' : 'Survival Safety Signs',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
+                    const SizedBox(width: DesignTokens.space2),
                     OutlinedButton.icon(
                       key: const Key('survival-mode-toggle-btn'),
                       icon: Icon(_quizMode ? Icons.grid_view : Icons.quiz),
@@ -152,8 +156,12 @@ class _SurvivalWordsWidgetState extends ConsumerState<SurvivalWordsWidget> {
                   Container(
                     padding: const EdgeInsets.all(DesignTokens.space3),
                     decoration: BoxDecoration(
-                      color: colorScheme.primaryContainer.withValues(alpha: 0.3),
-                      borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+                      color: colorScheme.primaryContainer.withValues(
+                        alpha: 0.3,
+                      ),
+                      borderRadius: BorderRadius.circular(
+                        DesignTokens.radiusMd,
+                      ),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -213,8 +221,12 @@ class _SurvivalWordsWidgetState extends ConsumerState<SurvivalWordsWidget> {
                     Container(
                       padding: const EdgeInsets.all(DesignTokens.space4),
                       decoration: BoxDecoration(
-                        color: _selectedItem!.backgroundColor.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+                        color: _selectedItem!.backgroundColor.withValues(
+                          alpha: 0.1,
+                        ),
+                        borderRadius: BorderRadius.circular(
+                          DesignTokens.radiusLg,
+                        ),
                         border: Border.all(
                           color: _selectedItem!.backgroundColor,
                           width: 2,
@@ -295,10 +307,7 @@ class _SurvivalWordsWidgetState extends ConsumerState<SurvivalWordsWidget> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              item.symbol,
-              style: const TextStyle(fontSize: 28),
-            ),
+            Text(item.symbol, style: const TextStyle(fontSize: 28)),
             const SizedBox(height: DesignTokens.space1),
             Text(
               item.word,

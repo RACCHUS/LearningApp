@@ -106,7 +106,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('help-topic-listen')));
     await tester.pumpAndSettle();
-    expect(speech.lines.last, contains('Then tap Start'));
+    expect(speech.lines.last, contains('Then tap a picture'));
 
     await tester.scrollUntilVisible(
       find.byKey(const Key('help-topic-step-listen-1')),
@@ -116,7 +116,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('help-topic-step-listen-1')));
     await tester.pumpAndSettle();
-    expect(speech.lines.last, contains('Next, choose Adult or Kids'));
+    expect(speech.lines.last, contains('Next, tap the grown-ups or the children'));
 
     await tester.scrollUntilVisible(
       find.byKey(const Key('help-topic-back')),
