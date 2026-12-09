@@ -1,0 +1,458 @@
+# LearningApp — Help me figure it out: an interview that finds what to learn
+
+## Plan — v1.0 draft (2026-12-09)
+
+**Status:** this is a draft for the owner to review. Nothing is built. It replaces Part 2 ("Choosing: start from the reason") and build step GJ-1 of [docs/product/CHOOSING_GOALS_AND_AFTER_LEARNING.md](docs/product/CHOOSING_GOALS_AND_AFTER_LEARNING.md). The rest of that plan stays as it is: the reason on a goal (GJ-2), finish lines (GJ-3, GJ-5, GJ-6), and pay figures (GJ-4).
+
+**What the owner said (2026-12-09).** The owner tried **Help me figure it out** and was not impressed:
+- Learners can be at any point in deciding. Some have no idea at all. Others know the field, the program, the job or a certificate. Some are in a program and don't know what to study. Some just want a skill, a trick or a recipe. "We don't know what part of the decision making process they are in. So we ask questions to help narrow it down."
+- "Just sending them to the catalog without any real idea of what to search seems pointless."
+- An empty catalog is fine, "because the point is the App should have a way to create or find outside resources to direct them to or ingest". What is made can be linked from the page.
+- The help must always be there, "so it can't just disappear when they choose something. They might need help choosing many things."
+- Use **fixed questions**, not AI, "so they don't go down an endless rabbit hole".
+- Ask where they are **right now** in the thing they want to learn.
+- When unsure, they may choose a deeper questionnaire.
+- Use good free outside tools where they exist. Link to them, say how to use them and how to come back: "we don't need to be the authority on this".
+- Report-back is by tapping or picking only. No photos or screenshots, because we don't store those, and no AI. Pasted links are dropped to keep it simple. Search should find what is close.
+- Children and adults who can't read get an interview made for them. It points them first to basic reading, writing and maths. These are prerequisites for most goals, though a few things work without them. Get the non-reader UI session's help with this part.
+
+**Where we are now (live, walked as a guest on 2026-12-09, at phone and desktop width).** Screenshots are in the session notes.
+- The screen asks one question, "What would help you most?", with six answers. Each answer opens Library with that kind of goal filtered.
+- "Prepare for a job or career" and "Earn a certification" both open **empty lists** ("No career goals yet").
+- The trusted catalog behind it holds **9 goals**: 2 CLEP exams and 7 courses.
+- Typing "nurse" under "I know my goal" finds **nothing**. Yet the app has a full Registered Nurses page with 3,913 programs and Florida licences, under Library → More → "Career pathways & official classifications", listed by government code.
+- That nurse page offers **Start Learning** on an "NCLEX-RN Licensure Exam" goal with **no topics**.
+- A field sheet prints "Related fields of study" one letter per line on a phone and shows raw codes.
+
+---
+
+## 1. Summary
+
+1. **An interview, not a filter.** The first question finds where the learner is. One to three fixed questions narrow it down. Then come their starting level and their situation. It ends with a **plan card**: something they can start today, never a bare catalog.
+2. **Six taps at most per run.** Every screen has **Show me what you've got so far** and **Back**. If they answer "Not sure" twice, we stop asking and show the best few options.
+3. **A deeper look is opt-in.** At any "Not sure" they can choose **Help me dig into this (about 10 minutes)**. That leads to a matched deep dive: our own short question set, or a free official tool, with a **hand-off card**.
+4. **Report-back is by tapping only:**
+   - tap what you got;
+   - pick from our list (search finds what is close);
+   - I didn't finish;
+   - it didn't help.
+
+   We store no photos, no pasted links and no free text, and we use no AI.
+5. **Every result ends somewhere.**
+   - **We have it.** Open the goal at the right place.
+   - **We don't have it.** Use an outside resource with our practice tools, or Create your own, or **Ask us to add this**.
+
+   Whatever gets made is linked back from the page the learner ended on.
+6. **Starting level counts.** Every run asks "Where are you with it now?" The answer decides where the plan starts: from the beginning, a short check, the gaps, or a refresh.
+7. **Learners who can't read get a listen-and-tap interview.** We never ask "Can you read?". The result shows the basics (reading, writing, numbers) as step one on a picture path toward their own goal.
+8. **It never goes away.** **Your plans** are saved, and there are several. The way in stays on Learn (in the goal switcher), in Library, on every goal page and on every job page.
+9. **Zero cost and private.** Plans and answers stay on the device. Job search runs on the device from data that ships with the app, like the résumé builder's job words. There are no new accounts, keys or paid services.
+10. **Behind a switch** (`learning.goal_finder`, default OFF). With the switch off, today's screen stays. The dead-end fixes (§9, FIO-0) don't wait for the switch.
+
+---
+
+## 2. Who this is for
+
+| Learner | What they need from the interview |
+|---|---|
+| **Has a job goal** ("I want to be an electrician") | Skip the "what do you like" part. Go straight to what the job takes in their state, what they already have, and what to study first |
+| **Curious, or wants a hobby** ("I want to bake bread", "learn guitar theory") | A quick answer. One or two taps to something small they can start now. No career framing |
+| **Knows the field, not the job** ("something in health") | Two or three jobs or paths in that field, in plain words, with how long each takes to get into |
+| **Knows the program, not where** ("I want an LPN program") | Schools and training near them (College Scorecard, apprenticeships), the licence, and the cost |
+| **In a program, doesn't know what to study** ("nursing school, struggling") | What's giving them trouble, a short check where we have one, and practice on those topics, with their exam date |
+| **Wants a skill or certificate** ("Excel", "food handler card") | Their level, the official exam or credential, and practice here or with an outside course |
+| **Parent choosing for a child** | The child's age, what the child enjoys, the basics first, and no pay figures or outside links on the child's side |
+| **An adult who can't read well** | A listen-and-tap version that never names the problem, with reading, writing and numbers as step one toward their goal |
+| **Has no idea at all** | What they enjoy, what it's for, and their situation. Then about three directions, with an optional deeper look (the Interest Profiler) |
+
+---
+
+## 3. The interview
+
+### 3.1 Shape
+
+```
+Door (read & tap  |  listen & tap)
+  └─ Step 1  Where are you?             1 tap
+     └─ Step 2  Narrow it down          1–3 taps, depends on the answer
+        └─ Step 3  Where are you with it now?   1 tap (+1 optional "what do you already have")
+           └─ Step 4  Your situation    0–2 taps, only what changes the answer
+              └─ Plan card
+```
+
+- **Six taps at most.** A validator in CI checks every path in the question map (§3.8).
+- **Show me what you've got so far** is on every screen after Step 1. It ends the run with the best plan card we can make from the answers given.
+- **Back** always works. **Skip** is on every question after Step 1.
+- **"Not sure" twice → stop.** We show the best two or three options for what they've said so far, plus **Help me dig into this** (§4).
+- **Context jump.** When the interview opens from a goal page or a job page, Step 1 is already answered and Step 2 is pre-filled. "Is this right for me?" starts at Step 3. "What does this lead to?" starts at the job or path step.
+
+### 3.2 The door
+
+- The first screen offers two doors of the same size: **🔊 Listen and tap** and **📖 Read and tap**.
+- The picture path's own entry (the "learn with pictures" card) opens the listen-and-tap version directly.
+- A parent who picks "For my child" and gives an age under about 8 is moved to listen-and-tap for the child's part.
+- We never ask "Can you read?" or show a reading level ([research: shame](#7-learners-who-cant-read-yet)).
+- The exact first screen is the non-reader UI session's call (§7.6).
+
+### 3.3 Step 1: "Which is closest to you?"
+
+| Card | Meaning | Goes to |
+|---|---|---|
+| 🧭 **I have no idea yet** | Nothing chosen | 3.4 A |
+| 🗂️ **I know the area I like** | Field | 3.4 B |
+| 💼 **I know the job I want** | Job | 3.4 C |
+| 🎓 **I know the course, certificate or program** | Credential or program | 3.4 D |
+| 📘 **I'm in a program or class and don't know what to study** | Inside a goal | 3.4 E |
+| ✨ **I just want to learn one thing** (a skill, a trick, a recipe) | One small thing | 3.4 F |
+| 👪 **I'm choosing for someone else** (my child, a family member) | Helper | 3.4 G |
+
+All cards are the same size and in a fixed order. No card leads by looks (goal-journey decision 7).
+
+### 3.4 Step 2: narrowing, by card
+
+Every question is a tap list, so there is no typing except the optional search box in C, D and F. "Not sure" and "Skip" are always there.
+
+**A. I have no idea yet**
+1. **"What do you enjoy?"** Pick up to three from about 12 picture tiles: building and fixing things, computers, caring for people, helping my community, money and business, food and cooking, nature and animals, art, music and making things, science, teaching and kids, driving and machines, sports and fitness, talking and writing.
+   - The tile set is ours, modelled on the BLS student page's interest categories.
+   - Each tile maps to one or two of the six O*NET interest areas (RIASEC) and to our fields (§6.2).
+2. **"What's it for?"** Pick one: earn more or get a job / do better at my job / school or college credit / help my family / just for me (fun, a hobby) / a life test (driving, citizenship).
+3. → Step 3 for the top match. Or show **two or three directions** (a field or a job, each in plain words), and they pick one. Then Step 3.
+   - If they're "Not sure" here, offer the deep dive (§4: the Interest Profiler).
+
+**B. I know the area I like**
+1. **"Which area?"** Pick from the same tiles, or search.
+2. **"What do you want from it?"** A job in it / a skill for my current work / a certificate or licence / a degree / just to enjoy it.
+3. For a job, show two or three jobs in that area that fit what they chose: plain title, what you'd do in one line, and how long it takes to get in (O*NET Job Zone in plain words: "a few months", "1–2 years", "4 years or more"). They pick one, then go to Step 3.
+4. For anything else, show the skills, credentials or courses in that area, then Step 3.
+
+**C. I know the job I want**
+1. **"Which job?"** Search our 900+ jobs by any name people use for them (§6.1), or pick from the area tiles. When nothing is close, show the nearest areas plus **Ask us to add this** (§5.4).
+2. **"What do you need help with?"** Find out what it takes / training or school / the licence or certificate / study for the exam / I'm already in it and want to get better.
+3. → Step 3.
+
+**D. I know the course, certificate or program**
+1. **"Which one?"** Search goals, credentials, licences and program fields (CIP titles in plain words).
+2. **"What do you need?"** Where to take it (schools, training, apprenticeships) / what to study for it / whether it's right for me (what it leads to, how long, what it costs).
+3. → Step 3, or Step 4 (state) for "where to take it".
+
+**E. I'm in a program or class and don't know what to study**
+1. **"Which program or class?"** Search, or **It's not listed**.
+2. **"What's giving you trouble?"** Pick topics from the goal's outline where we have one. For "not listed", the choices are **Add your course outline** (the companion's existing "I'm using this" resource, title only) / **Everything** / **Not sure**.
+3. **"Do you have a test date?"** A date, or no.
+4. → Step 3 (often "I'm close").
+
+**F. I just want to learn one thing**
+1. **"What do you want to learn?"** Search, plus a few picture examples (a recipe, a phone or computer skill, a money skill, a game or sport's rules).
+2. If we have a lesson, open it. That's the whole plan, with no level question unless it's a course.
+3. If we don't, go to the endings in §5.2. This path never asks about jobs or money.
+
+**G. I'm choosing for someone else**
+1. **"Who is it for?"** My child / another adult (a parent, a partner, a friend).
+2. For a child: **"How old?"** (age bands: under 6, 6–8, 9–12, 13–17).
+   - Under 13 follows the child rules (§7.5): no pay figures, no outside links on the child's side, and the basics first where needed.
+   - 13–17 can see everything except pay (next-steps plan rule 9).
+3. Then the helper answers A (what does the person enjoy) on their behalf, or hands the phone over. There's a "Now it's their turn" screen (§7.4).
+4. Another adult: the same as A, worded for "them". The plan card says it can be passed to them, or they can be invited through Manager mode.
+
+### 3.5 Step 3: "Where are you with it now?"
+
+The same five answers, for whatever they landed on:
+
+| Answer | What the plan does |
+|---|---|
+| 🌱 **Brand new** | Starts at the beginning. Shows anything that should come first (§7.2, basics, and the goal's own prerequisites) |
+| 🙂 **I know a little** | Offers **Take a 5-minute check** where the goal has one (the existing diagnostic). Otherwise it starts at the beginning, with **Skip ahead** on the outline |
+| 💪 **I've done some** (classes, work, self-taught) | Short check first where there is one. The plan starts at the gaps |
+| 🎯 **I'm close, I just need to pass or finish** | Readiness and gaps view, the exam date if any, practice on weak topics |
+| 🔁 **I've done it, I want to refresh or go further** | Refresh means spaced review only. Go further means "What does this lead to?" (the next-steps area and finish lines) |
+
+An optional follow-up asks **"Do you already have any of these?"** It is a multi-tap list, shown only for job, credential and program paths: high-school diploma or GED / some college credit / a degree / a certificate or licence in this area / work experience in this.
+- It changes what the plan shows. For example, "some college credit" leads to "You may get credit for what you know: CLEP". "Work experience" points to apprenticeships ahead of degrees.
+- Nothing is checked or verified. It's the learner's own word, kept on the device.
+
+The level the learner gives is a **starting point**, never evidence. Readiness still comes only from the app's own independent checks.
+
+### 3.6 Step 4: the learner's situation
+
+We ask **only** what changes the plan:
+
+| Question | Asked when | Used for |
+|---|---|---|
+| **"Which state?"** | Schools, training, licences | College Scorecard, CareerOneStop lists, licence pathways |
+| **"How much time a week?"** (about 1 hour / 3 / 5 / 10+) | Goals with a study estimate | "About N weeks at your pace" |
+| **"Is there a date?"** | Exams, programs | Goal date (GJ-2 once built); "I'm close" plans |
+| **"A cost limit?"** (free only / under $100 / under $500 / no limit) | Credentials, programs | Hide or flag options above it |
+
+We don't ask about reading comfort. The door they chose already tells us (§3.2).
+
+### 3.7 The plan card
+
+The plan card shows:
+- **What you're aiming for**, in plain words. For a job, this includes what you'd do and how long it takes to get in. It shows typical pay only once GJ-4 is built, and never under 18.
+- **Why this fits**: "You said you like caring for people and want a job within a year."
+- **Your path**, as two to five steps with the first one marked **Start here**. Each step is one of: something in the app (a goal, a course, a lesson, the reading path), a check, a hand-off to an outside site (§4.2), an outside resource with our practice tools, or a next-steps page (schools, training, licence, checklist).
+- **Where you're starting**, from Step 3.
+- Buttons: **Start here** / **Save this plan** / **Change my answers** / **Help me choose something else**.
+
+The plan card follows [recommendation ethics](docs/ui/recommendation-ethics.md) §8: the app suggests and the learner chooses. Nothing is locked, and an override needs no "are you sure?".
+
+When the plan has no step in the app yet, it says so plainly ("We don't have lessons for this yet") and offers the endings in §5.2. It never shows an empty goal as if it could be studied.
+
+### 3.8 Where the questions live
+
+- All questions, answers and labels live in one reviewed file, `content/figure_it_out/question_map.json`. Each answer carries its picture, its spoken label and where it leads.
+- A validator, `tool/verify_figure_it_out.py`, runs in CI. It checks that:
+  - every path is six taps or fewer;
+  - every answer leads somewhere, so there are no dead ends;
+  - every answer has a spoken label and a picture;
+  - every goal, job or field the map names exists;
+  - the child path has no outside links and no pay.
+- Learner-facing text needs the owner's yes before the switch goes on, as with other learner texts.
+
+---
+
+## 4. Going deeper, and going out and coming back
+
+### 4.1 "Help me dig into this"
+
+At any "Not sure", the learner can pick **Show me the best few options** or **Help me dig into this (about 10 minutes)**. The deep dive matches what they're unsure about:
+
+| Unsure about | Deep dive | Run by | In or out |
+|---|---|---|---|
+| What field or job suits me | **O*NET Interest Profiler**: 30 work activities rated on a five-face scale, about 10 minutes, no name stored ([onetinterestprofiler.org](https://onetinterestprofiler.org/), [about](https://www.onetcenter.org/IP.html)) | US Department of Labor | Out (link) |
+| What matters to me in work | Our own six questions: indoors or outdoors, with people or on my own, set hours or flexible, physical or desk, steady or varied, helping people. Labelled "not a test" | Us | In |
+| What a job is really like | The job's page on **My Next Move** ([mynextmove.org](https://www.mynextmove.org/)) or the **Occupational Outlook Handbook** ([bls.gov/ooh](https://www.bls.gov/ooh/)) | Dept. of Labor, BLS | Out |
+| Where to study or train | Our Schools & programs (College Scorecard), plus **CareerOneStop** training finder and **Apprenticeship.gov** | Dept. of Education, Dept. of Labor | In, then out |
+| Which licence in my state | Our licence pathways where we have them, otherwise the **CareerOneStop** licence finder (already linked on job pages) | Dept. of Labor | In, then out |
+| Can I afford it | Our Paying for school page, plus **studentaid.gov** | Dept. of Education | In, then out |
+| What my child might like | **BLS career exploration for students**: 17 picture topics, grade 4 and up ([bls.gov/k12](https://www.bls.gov/k12/students/careers/career-exploration.htm)). The helper does this, not the child | BLS | Out (helper only) |
+| My level | The goal's short check where there is one, otherwise a "Can you do this?" self-checklist built from its outline | Us | In |
+
+**Why we use the Interest Profiler and don't write our own.** It is tested and free. Its licence allows linking, or embedding an unchanged copy. Changing it needs the O*NET Tools Developer Licence, which asks us to "validate" what we build ([licence](https://www.onetcenter.org/license_tools.html)). The next-steps plan already decided "link only" (§3.2 of that plan). Embedding the unchanged Mini-IP widget is a possible later step, but only if its results can be read without changing it. That is unverified.
+
+### 4.2 The hand-off card
+
+Every outside step uses the same card:
+1. **What it is and who runs it.** "Free, from the US Department of Labor. No account needed. LearningApp doesn't run this site."
+2. **What to do there**, in at most three short steps. For example: "Answer the 30 questions. On your results, find your top two interest areas."
+3. **What to bring back.** "Remember your top two. You'll tap them when you come back."
+4. **Go there** opens a new tab. Our tab stays on **I'm back: what did you find?**
+
+Each card carries the freshness label (checked on, checked by, check-by) and joins the monthly official-link check ([CONTENT_FRESHNESS_FOR_LEARNERS.md](docs/product/CONTENT_FRESHNESS_FOR_LEARNERS.md)). The card texts live in the question map and go through the same validator. We aren't the authority on these sites, so the card says what they are and points there.
+
+### 4.3 Coming back: four ways, all by tapping
+
+| Way | Example | Stored |
+|---|---|---|
+| **Tap what you got** | The Interest Profiler's six areas as picture tiles with spoken names. Tap your top one to three | The tapped areas, on the device |
+| **Pick from our list** | After My Next Move: pick the job you liked from our 900+ jobs (search or browse). After the school finder: pick the program field | The picked item's ID, on the device |
+| **I didn't finish** | Saves the place. Next visit: "Want to go back to the Interest Profiler?" | "Pending hand-off" marker, on the device |
+| **It didn't help** | Back to the quick options at the step they left | Nothing |
+
+Not offered: photos, screenshots, pasted links, typed notes, AI reading anything.
+
+**Remembering the hand-off.** The pending hand-off is kept on the device, so it works for visitors and guests. When they come back, by the open tab or a later visit, Learn and the saved plan show "You went to the Interest Profiler. What did you find?" once. They can dismiss it.
+
+**Learners who can't read** aren't sent out. When a helper goes out for them, the helper brings the answer back the same way.
+
+---
+
+## 5. Endings
+
+### 5.1 We have it
+The plan's **Start here** opens the goal at the right point. That is the beginning, the short check, the gaps view, or review, from Step 3. Only goals with real content can be started (FIO-0).
+
+### 5.2 We don't have it (yet)
+
+We offer up to three, in this order:
+1. **Study it from an outside resource, with our help.**
+   - Where the catalog has a reviewed outside resource for it (`ways_to_study_card.dart`, resource recommendations), show it.
+   - Otherwise offer **Add what you're using**: the companion's learner resource, title only, private.
+
+   Either way the companion gives steps, notes, checks where we have them, and reminders. "Studied" stays a self-report.
+2. **Make your own.** Create your own goal, lesson or study set (existing flows). Any AI option there keeps its own switch and rules. The interview itself never calls AI.
+3. **Ask us to add this** (§5.4).
+
+### 5.3 Linking what gets made
+When something is made or brought in for a need, three things follow:
+- an imported course;
+- a lesson from the contribution pipeline;
+- a catalog outside resource.
+
+Each one is **linked from the place the need came from**: the job page, the field sheet, or the question map's answer. The next person with the same answers finds it. A job page lists only goals with content. Others show **Not built yet: ask for it** instead of **Start Learning**.
+
+### 5.4 "Ask us to add this"
+
+- It keeps **only the words they searched for** (at most 120 characters) and the path they came from (for example "job → Registered Nurses → study for the exam"). It keeps no account link for visitors, no device ID and no IP.
+- It is rate-limited like freshness reports (FR-5): per account per day, plus a shared daily cap for visitors.
+- Requests land on the owner's review list. Repeated requests are counted, which feeds the demand-driven ingestion plan's priority score.
+- It is a **server write**, so it gets its own server gate (§8). Until that is built and on, the button says "Not available yet" and offers Make your own.
+- Signed-in learners can also see "Things you asked for" and the answer, reusing the FR-6 report-back pattern.
+
+---
+
+## 6. Data
+
+### 6.1 Finding jobs by any name
+- O*NET 31.0 publishes **Alternate Titles** and **Sample of Reported Titles** for each occupation: "RN" and "staff nurse" both lead to *Registered Nurses*. The licence is CC BY 4.0, already credited in the app.
+- Extend `tool/onet_job_words.py` (or a sibling script) to add them to the device asset `assets/onet/…`. It stays pinned, has a `--check` mode in CI, and is read on the device, so **what a learner types never leaves the device**.
+- Matching is forgiving: it ignores case and punctuation, matches word starts, and allows one typo in longer words. When nothing matches, show the nearest areas (the tiles) and **Ask us to add this**. We never show "No results".
+- **Size budget.** The current job-words asset is 583 KB. Load the alternate titles only when the search opens, and keep the asset under about 1.5 MB, gzipped by hosting. Measure in FIO-1, and trim to the top titles per job if needed.
+
+### 6.2 Matching interests to jobs
+- O*NET's **Interests** file gives every occupation a score on the six interest areas (RIASEC). It is CC BY 4.0 data, not the Interest Profiler tool, so it can be imported and used. Add the top two areas per job to the same device asset.
+- Our ~12 tiles map to interest areas and to our 13 fields in the question map. This lets the interview, and the "tap what you got" report-back, turn picked areas into two or three jobs, sorted by how well they match, then by Job Zone, then by name. The list is **never ranked by pay**.
+
+### 6.3 Already in the app (reused, nothing new to import)
+- O*NET occupations, descriptions and Job Zones.
+- The SOC↔CIP crosswalk.
+- College Scorecard programs.
+- CareerOneStop lists (via O*NET OnLine links).
+- Licence pathways.
+- Readiness checklists.
+- The diagnostic ("short check") on the goals that have one.
+- The companion and its resource records.
+- The pre-reader adult and youth tracks.
+- Next steps: Schools & programs, Paying for school, Training & apprenticeships.
+
+### 6.4 What a goal needs first
+- Add an optional `needs_first` field to catalog manifests, with values from `{reading, writing, numbers}` plus other goal IDs. For example, CLEP College Algebra needs reading, numbers and Prealgebra.
+- The plan card and the goal page show it ("This needs basic reading and maths first"), with **Take a short check** or **Start with the basics**.
+- It is never a lock. Learners can always go ahead.
+
+---
+
+## 7. Learners who can't read yet
+
+This section follows the non-reader UI research in the session notes, "Interfaces for non readers", 2026-12-09, by the non-reader UI session. Rule numbers below refer to that report. Final screen design is that session's call, and its answers to our questions (§7.6) are folded in when they arrive.
+
+### 7.1 Rules we follow
+- **Never name the problem.** Not "can't read", "illiterate", "beginner" or a reading level. In one US hospital study, almost half of patients at or below third-grade reading said they felt ashamed. The door is neutral (rules 2, 31).
+- **Speech out, taps in.** After the first tap, each screen speaks one short instruction once, with the action last ("To choose, tap the picture"). One **hear-it-again** speaker stays in the same place on every screen. No speech recognition and no typing (rules 15, 16).
+- **Two to four big picture choices per screen, all visible without scrolling.** Never menus inside menus. Targets are at least 64 px tall and nearly full width, and about 2 cm on the child path (rules 10, 28).
+- **Few words, all hearable.** Every picture and every visible word speaks when touched. Numbers are fine (rules 17, 25).
+- **Every tap gets a sound and a visible change.** Nothing can break, and every step can be undone (rules 18, 36).
+- **Browser speech needs a first tap.** The door tap unlocks it. After a reload, show a big "tap to hear" speaker (rule 22).
+
+### 7.2 "The basics first, then your goal"
+
+The listen-and-tap interview asks fewer, simpler questions:
+1. **"What do you want to do?"** Three or four big pictures per screen, with a "more" arrow: cook, drive, work with cars, care for people, help my child, read letters and forms, handle money, use a phone or computer, get a job.
+2. **"Is it for you or for a child?"** Two pictures.
+
+The result is a **picture path** with their goal at the end. For example: 🔤 Reading and writing → 🔢 Numbers and money → 🍳 Cooking job.
+- **Start here** opens the pre-reader track that fits: adult (everyday writing, money maths) or youth.
+- **You can also do these now** shows the few goals marked as needing no reading (`needs_first` empty, plus content that works by pictures and sound).
+- **Your goal** is saved in the plan and waits, so it stays in view the whole time.
+
+### 7.3 Things the listen-and-tap interview never does
+- No search box. It's tap only.
+- No outside links for the learner. When a hand-off is needed, the card says "Ask someone to help you with this" and is written for the helper.
+- No pay figures.
+- No "level" question as words. Where it's needed, the answers are pictures: a seedling (new) to a full tree (done it).
+
+### 7.4 Helpers
+- A small text line on the first screen: "Helping someone? Let them choose after this" (rule 32).
+- A **Now it's your turn** hand-over screen after the helper's part (rule 33).
+
+### 7.5 Children
+- The child path (age under 13 in 3.4 G, or the youth track) never leaves the app and never shows pay.
+- Anything outside sits behind a **grown-up gate** with a spoken "Ask a grown-up to help" (rule 34). This matches the next-steps rule that children's profiles get none of the job material.
+- Progress is shown with things, not bars (rule 30).
+
+### 7.6 Questions sent to the non-reader UI session (2026-12-09)
+1. What the interview must reuse from its redesign: screens, widgets, the "who is learning" choice, the speech helper, the picture style.
+2. Whether the first screen should be two equal doors, or whether the picture path's front door should lead into the picture interview.
+3. How many choices per screen, and how to draw "basics first, then your goal".
+4. Anything to forbid beyond §7.3.
+
+---
+
+## 8. Always there: entry points and saved plans
+
+**Your plans**
+- Kept **on the device** (like the résumé), for visitors, guests and signed-in learners.
+- Each plan holds the answers, the plan card, any pending hand-off and its progress (which step is done). A learner can have several, and can rename or delete each one.
+- Shown in Library → Your learning as a **Your plans** row, next to Résumé.
+- Account sync is a possible later step. It needs its own privacy review and isn't in v1.
+
+**Ways in (the switch on)**
+
+| Where | What | UI rule to update |
+|---|---|---|
+| Learn, empty | **Help me figure it out** (as today, the tonal button) | `docs/ui/learn.md` §5.1A |
+| Learn, with goals | Goal switcher: **+ Help me choose something** | `docs/ui/learn.md` (switcher), `navigation.md` (Learn stays "one primary action") |
+| Library | A **Help me choose** card at the top of Discover | `docs/ui/library.md` |
+| Goal page | **Is this right for me?** (starts at Step 3) and **What does this lead to?** | Goal page rules |
+| Job page, field sheet | **Help me choose** (starts at 3.4 C or B, pre-filled) | Career explorer rules |
+| Help (?) | Topic "Choosing what to learn" | `lib/data/help_topics.dart` |
+| Picture path | Its own front door opens the listen-and-tap interview | Non-reader rules |
+
+The UI rules change in the same PR as the code (docs/ui are the current design, not locked).
+
+---
+
+## 9. Build steps
+
+| Step | What | Size | Switch |
+|---|---|---|---|
+| **FIO-0** | **Dead-end fixes, now.** 1. Today's screen hides answers whose Library list would be empty. 2. No **Start Learning** or **Outline** on goals with no topics; show "Not built yet" instead, on job pages and everywhere else. 3. "I know my goal" search also finds jobs (exact and word-start on titles we have) and opens the job page. 4. Fix the field sheet's one-letter-per-line text and hide raw codes | S | None (bug fixes) |
+| **FIO-1** | Data: alternate titles and interest scores in the device asset (§6.1, §6.2), with credit line and `--check`; the tile→interest→field map; `needs_first` in manifests (§6.4); the question map file and validator (§3.8) | M | — |
+| **FIO-2** | The read-and-tap interview: Steps 1–4, the plan card, endings 5.1 and 5.2. Replaces today's screen when the switch is on | M–L | `learning.goal_finder` OFF |
+| **FIO-3** | Your plans on the device, and all the ways in (§8), with the UI rule updates | M | same |
+| **FIO-4** | Deep dives and hand-off cards, the four ways back, the pending hand-off (§4) | M | same |
+| **FIO-5** | Listen-and-tap interview and basics-first picture path (§7), built with the non-reader UI session's components | M–L | same |
+| **FIO-6** | **Ask us to add this** (§5.4): gated RPC, rate limits, owner review list, priority-score feed, report-back for signed-in learners; linking made content back (§5.3) | M | new `content.goal_finder_requests` OFF |
+| **FIO-7** | Friendlier job pages: plain words in place of SOC, CIP and "Job Zone" on the occupation page and explorer list, with codes kept in a details line. Pay appears when GJ-4 lands | M | `learning.goal_finder` |
+| **FIO-8** | Walk with real people before switch-on: two or three family members including someone who can't read well, a parent with a child, and a guest and signed-in walk of every Step 1 card at phone and desktop width | — | Owner's yes to turn on |
+
+Order: FIO-0 first, on its own. Then FIO-1 → FIO-2 → FIO-3 as one usable release. FIO-4 and FIO-5 can run side by side. FIO-6 and FIO-7 come after.
+
+---
+
+## 10. Feature controls, privacy, analytics
+
+- **`learning.goal_finder`** (FLAG-010):
+  - Key and seed row: default OFF, release-ready after FIO-8.
+  - Owner: the app owner.
+  - Safe OFF fallback: today's screen, plus the FIO-0 fixes.
+  - Privacy: answers and plans stay on the device. Cost: zero.
+  - Release evidence: the FIO-8 walk.
+- **There are no server writes in FIO-1 to FIO-5.** The interview reads public catalog data and the device asset. The switch is read through the site-feature snapshot. With the switch off, the code never builds the new screen, so there is no server call to gate.
+- **`content.goal_finder_requests`** (FIO-6) gates the only new server write. It gets a server gate inside the RPC, tests for bypass attempts with the switch off, and visitor and account rate limits.
+- **Analytics.** Optional counts only, for opted-in learners, under the notice's existing kinds:
+  - which Step 1 card;
+  - finished, or stopped at which step;
+  - which ending;
+  - hand-off went or came back.
+
+  Never the search words, never answers about age, state or money. The notice and its version stay unchanged (`AGENTS.md`).
+- **Minors.** Pay is hidden under 18, and the child path follows §7.5.
+- **Freshness.** Every hand-off card and every outside fact carries the freshness label and joins the link check.
+
+---
+
+## 11. Risks
+
+| Risk | Answer |
+|---|---|
+| Endless questions | Six-tap cap checked in CI, **Show me what you've got so far** on every screen, "Not sure" twice stops |
+| Weak matches shown as good ones | Only goals with content can be started; "Not built yet" is said plainly; "Why this fits" uses only the learner's own answers |
+| Sending people away for good | Hand-off cards say what to bring back; the pending hand-off is remembered; outside steps are one step in a plan, not the end |
+| Shaming learners who can't read | Neutral doors, no reading level anywhere, picture path designed with the non-reader research |
+| Outside sites change or vanish | Freshness label, monthly link check, owner review list |
+| Interests taken as a verdict | "Not a test" wording; we suggest directions and the learner picks; the Interest Profiler is the official tool, not ours |
+| Steering towards money | Answers in fixed order and equal size; jobs never sorted by pay; pay hidden under 18 |
+| Big asset slows the first load | Alternate titles loaded only when search opens; size budget in FIO-1 |
+
+---
+
+## 12. Decisions for the owner
+
+1. **Approve the direction** in this plan: fixed interview, deep dives via official free tools, report-back by tapping only, endings, always-there plans.
+2. **Approve the question texts** before switch-on. They live in `content/figure_it_out/question_map.json` (FIO-1).
+3. **Saved plans on the device only** in v1, with no account sync. Recommended.
+4. **"Ask us to add this" for visitors and guests too** (words only, rate-limited), or for signed-in learners only.
+5. **FIO-0 now**, before the rest. Recommended: these are bugs every learner can hit today.
+6. **Pay figures** wait for GJ-4 (BLS wage import with dates). Is GJ-4 next after this?
