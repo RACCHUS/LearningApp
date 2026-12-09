@@ -62,7 +62,7 @@ target:
   slug: clep-college-algebra
   title: CLEP College Algebra
   target_type: standardized_exam
-  version_code: 2026-R5
+  version_code: 2026-R6
   version_title: CLEP College Algebra (2026)
   version_description: Covers all 4 topic areas of the College Board's CLEP College
     Algebra exam. Made by LearningApp, with references to OpenStax College Algebra
@@ -344,6 +344,83 @@ domains:
         concept_slugs:
         - alg-rational-exponents
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-1-1-a
+        question_text: Evaluate $\frac{2^{3} \cdot 2^{5}}{2^{6}}$.
+        options:
+        - $4$
+        - $16$
+        - $2$
+        - $\frac{1}{4}$
+        correct_answer: 0
+        explanation: 'Multiply powers of the same base by adding exponents: $3 + 5
+          = 8$. Divide by subtracting: $8 - 6 = 2$. So the value is $2^{2} = 4$.'
+        concept_slugs:
+        - alg-exponent-rules
+        citation: CLEP College Algebra objective 1.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-1-b
+        question_text: Evaluate $27^{-2/3}$.
+        options:
+        - $-\frac{1}{9}$
+        - $\frac{1}{9}$
+        - $-9$
+        - $9$
+        correct_answer: 1
+        explanation: The cube root of $27$ is $3$, and squaring gives $9$. The negative
+          exponent means the reciprocal, so the value is $\frac{1}{9}$. A negative
+          exponent never makes the value negative.
+        concept_slugs:
+        - alg-rational-exponents
+        citation: CLEP College Algebra objective 1.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-1-c
+        question_text: Compute $(2.5 \times 10^{4})^{2}$ and write the result in scientific
+          notation.
+        options:
+        - $5 \times 10^{8}$
+        - $6.25 \times 10^{16}$
+        - $6.25 \times 10^{8}$
+        - $6.25 \times 10^{6}$
+        correct_answer: 2
+        explanation: 'Square both parts: $2.5^{2} = 6.25$ and $(10^{4})^{2} = 10^{4
+          \times 2} = 10^{8}$. So the result is $6.25 \times 10^{8}$. Squaring a power
+          multiplies the exponents; it does not square them ($10^{16}$) or add $2$
+          ($10^{6}$).'
+        concept_slugs:
+        - alg-scientific-notation
+        citation: CLEP College Algebra objective 1.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-1-d
+        question_text: Simplify $\sqrt{75} - \sqrt{12}$.
+        options:
+        - $\sqrt{63}$
+        - $7\sqrt{3}$
+        - $3$
+        - $3\sqrt{3}$
+        correct_answer: 3
+        explanation: 'Simplify each radical first: $\sqrt{75} = 5\sqrt{3}$ and $\sqrt{12}
+          = 2\sqrt{3}$. They are like terms, so the difference is $3\sqrt{3}$. Square
+          roots cannot be subtracted by subtracting what is under them.'
+        concept_slugs:
+        - alg-rational-exponents
+        citation: CLEP College Algebra objective 1.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-1-e
+        question_text: Simplify $(a^{-2}b^{3})^{-1} \cdot a^{5}$ for nonzero $a$ and
+          $b$.
+        options:
+        - $\frac{a^{7}}{b^{3}}$
+        - $\frac{a^{3}}{b^{3}}$
+        - $a^{7}b^{3}$
+        - $\frac{1}{a^{7}b^{3}}$
+        correct_answer: 0
+        explanation: 'Raising to the power $-1$ flips every exponent''s sign: $a^{2}b^{-3}$.
+          Multiply by $a^{5}$ by adding exponents: $a^{2+5} = a^{7}$. The $b^{-3}$
+          moves to the denominator: $\frac{a^{7}}{b^{3}}$.'
+        concept_slugs:
+        - alg-exponent-rules
+        citation: CLEP College Algebra objective 1.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What does a negative exponent indicate (e.g., a^(-n))?
       back: 'It indicates the reciprocal of the base raised to the positive power:
@@ -594,6 +671,81 @@ domains:
         concept_slugs:
         - alg-special-products
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-1-2-a
+        question_text: Expand $(5x+2)(5x-2)$.
+        options:
+        - $10x^{2}-4$
+        - $25x^{2}-4$
+        - $25x^{2}+4$
+        - $25x^{2}-20x-4$
+        correct_answer: 1
+        explanation: This is a sum times a difference, $(p + q)(p - q) = p^{2} - q^{2}$,
+          with $p = 5x$ and $q = 2$. So the product is $25x^{2} - 4$; the middle terms
+          cancel.
+        concept_slugs:
+        - alg-special-products
+        citation: CLEP College Algebra objective 1.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-2-b
+        question_text: 'Factor completely: $3x^{2}-12x+12$.'
+        options:
+        - $3(x-2)(x+2)$
+        - $(3x-2)(x-6)$
+        - $3(x-2)^{2}$
+        - $3(x+2)^{2}$
+        correct_answer: 2
+        explanation: 'Take out the common factor $3$: $3(x^{2} - 4x + 4)$. The trinomial
+          is a perfect square, $(x - 2)^{2}$, so the result is $3(x - 2)^{2}$.'
+        concept_slugs:
+        - alg-factoring-techniques
+        citation: CLEP College Algebra objective 1.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-2-c
+        question_text: Factor $10x^{2}-11x+3$.
+        options:
+        - $(5x-1)(2x-3)$
+        - $(10x-3)(x-1)$
+        - $(5x+3)(2x+1)$
+        - $(5x-3)(2x-1)$
+        correct_answer: 3
+        explanation: 'Find two numbers whose product is $10 \times 3 = 30$ and whose
+          sum is $-11$: $-5$ and $-6$. Split and group: $10x^{2} - 5x - 6x + 3 = 5x(2x
+          - 1) - 3(2x - 1) = (5x - 3)(2x - 1)$. Check by expanding.'
+        concept_slugs:
+        - alg-factoring-techniques
+        citation: CLEP College Algebra objective 1.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-2-d
+        question_text: Which expression equals $(a+b)^{2}-(a-b)^{2}$ for all $a$ and
+          $b$?
+        options:
+        - $4ab$
+        - $2b^{2}$
+        - $0$
+        - $2a^{2}+2b^{2}$
+        correct_answer: 0
+        explanation: 'Expand both squares: $(a^{2} + 2ab + b^{2}) - (a^{2} - 2ab +
+          b^{2})$. The $a^{2}$ and $b^{2}$ terms cancel, leaving $2ab + 2ab = 4ab$.
+          The middle terms do not cancel, because the second square is subtracted.'
+        concept_slugs:
+        - alg-special-products
+        citation: CLEP College Algebra objective 1.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-2-e
+        question_text: Simplify $(4x^{2}-3x+7)-(x^{2}+5x-2)$.
+        options:
+        - $5x^{2}+2x+5$
+        - $3x^{2}-8x+9$
+        - $3x^{2}+2x+5$
+        - $3x^{2}-8x+5$
+        correct_answer: 1
+        explanation: 'Subtracting a polynomial changes the sign of every one of its
+          terms: $4x^{2} - 3x + 7 - x^{2} - 5x + 2$. Combine like terms: $3x^{2} -
+          8x + 9$.'
+        concept_slugs:
+        - alg-polynomial-arithmetic
+        citation: CLEP College Algebra objective 1.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What is the factored form of the difference of squares a^2 - b^2?
       back: (a - b)(a + b)
@@ -840,6 +992,80 @@ domains:
         concept_slugs:
         - alg-rational-operations
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-1-3-a
+        question_text: Simplify $\frac{2x^{2}-8}{x^{2}+3x-10}$.
+        options:
+        - $\frac{x+2}{x+5}$
+        - $\frac{2(x+2)}{x-5}$
+        - $\frac{2(x+2)}{x+5}$
+        - $\frac{2(x-2)}{x+5}$
+        correct_answer: 2
+        explanation: 'Factor top and bottom: $\frac{2(x - 2)(x + 2)}{(x + 5)(x - 2)}$.
+          Cancel the common factor $x - 2$ to get $\frac{2(x + 2)}{x + 5}$. Keep the
+          factor $2$.'
+        concept_slugs:
+        - alg-rational-operations
+        citation: CLEP College Algebra objective 1.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-3-b
+        question_text: For which values of $x$ is $\frac{x-3}{x^{2}+2x-15}$ undefined?
+        options:
+        - $x = -5$ only
+        - $x = 5$ and $x = -3$
+        - $x = 3$ only
+        - $x = -5$ and $x = 3$
+        correct_answer: 3
+        explanation: The denominator factors as $(x + 5)(x - 3)$, which is $0$ at
+          $x = -5$ and $x = 3$. The factor $x - 3$ cancels when simplifying, but the
+          original expression is still undefined at $x = 3$.
+        concept_slugs:
+        - alg-domain-restrictions
+        citation: CLEP College Algebra objective 1.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-3-c
+        question_text: Write $\frac{4}{x-2}-\frac{1}{x+3}$ as a single fraction.
+        options:
+        - $\frac{3x+14}{(x-2)(x+3)}$
+        - $\frac{3}{(x-2)(x+3)}$
+        - $\frac{3x+10}{(x-2)(x+3)}$
+        - $\frac{5x+10}{(x-2)(x+3)}$
+        correct_answer: 0
+        explanation: 'Use the common denominator $(x - 2)(x + 3)$: $4(x + 3) - (x
+          - 2) = 4x + 12 - x + 2 = 3x + 14$. Subtract the whole second numerator,
+          so $-(x - 2)$ becomes $-x + 2$.'
+        concept_slugs:
+        - alg-rational-operations
+        citation: CLEP College Algebra objective 1.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-3-d
+        question_text: Simplify $\dfrac{\frac{1}{x}-\frac{1}{3}}{x-3}$.
+        options:
+        - $\frac{3-x}{3x}$
+        - $-\frac{1}{3x}$
+        - $\frac{1}{3x}$
+        - $-\frac{1}{3}$
+        correct_answer: 1
+        explanation: 'Combine the top: $\frac{1}{x} - \frac{1}{3} = \frac{3 - x}{3x}$.
+          Dividing by $x - 3$ gives $\frac{3 - x}{3x(x - 3)}$. Since $3 - x = -(x
+          - 3)$, this simplifies to $-\frac{1}{3x}$.'
+        concept_slugs:
+        - alg-complex-fractions
+        citation: CLEP College Algebra objective 1.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-3-e
+        question_text: Simplify $\frac{x^{2}-1}{x+3} \cdot \frac{x+3}{(x-1)^{2}}$.
+        options:
+        - $x+1$
+        - $\frac{1}{x-1}$
+        - $\frac{x+1}{x-1}$
+        - $\frac{x-1}{x+1}$
+        correct_answer: 2
+        explanation: 'Factor $x^{2} - 1 = (x - 1)(x + 1)$. Cancel $x + 3$ and one
+          factor of $x - 1$: what remains is $\frac{x + 1}{x - 1}$.'
+        concept_slugs:
+        - alg-rational-operations
+        citation: CLEP College Algebra objective 1.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: How do you find the domain restrictions of a rational expression?
       back: Set the denominator polynomial equal to zero and solve; the resulting
@@ -1085,6 +1311,78 @@ domains:
         concept_slugs:
         - alg-absolute-value-definition
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-1-4-a
+        question_text: Evaluate $-|-4+9| + |-2| \cdot 3$.
+        options:
+        - $-11$
+        - $11$
+        - $-1$
+        - $1$
+        correct_answer: 3
+        explanation: 'Work inside the bars first: $|-4 + 9| = |5| = 5$, and $|-2|
+          = 2$. Then $-5 + 2 \times 3 = -5 + 6 = 1$. The minus sign outside the bars
+          stays.'
+        concept_slugs:
+        - alg-absolute-value-definition
+        citation: CLEP College Algebra objective 1.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-4-b
+        question_text: Which numbers $x$ are more than 4 units away from 5 on the
+          number line?
+        options:
+        - $x < 1$ or $x > 9$
+        - $1 < x < 9$
+        - $x < -9$ or $x > -1$
+        - $x > 9$ only
+        correct_answer: 0
+        explanation: The distance from $x$ to $5$ is $|x - 5|$, so solve $|x - 5|
+          > 4$. Either $x - 5 > 4$, so $x > 9$, or $x - 5 < -4$, so $x < 1$.
+        concept_slugs:
+        - alg-distance-real-line
+        citation: CLEP College Algebra objective 1.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-4-c
+        question_text: If $x > 5$, which expression equals $|5-x| + x$?
+        options:
+        - $5-2x$
+        - $2x-5$
+        - $5$
+        - $-5$
+        correct_answer: 1
+        explanation: When $x > 5$, $5 - x$ is negative, so $|5 - x| = -(5 - x) = x
+          - 5$. Then $(x - 5) + x = 2x - 5$.
+        concept_slugs:
+        - alg-absolute-value-definition
+        citation: CLEP College Algebra objective 1.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-4-d
+        question_text: Evaluate $|2a-b|$ when $a=-3$ and $b=4$.
+        options:
+        - $-10$
+        - $14$
+        - $10$
+        - $2$
+        correct_answer: 2
+        explanation: 'Substitute: $2(-3) - 4 = -6 - 4 = -10$. The absolute value is
+          $10$.'
+        concept_slugs:
+        - alg-absolute-value-definition
+        citation: CLEP College Algebra objective 1.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-4-e
+        question_text: Which numbers on the real line are exactly 6 units from 1?
+        options:
+        - $5$ and $-7$
+        - $7$ only
+        - $-6$ and $6$
+        - $-5$ and $7$
+        correct_answer: 3
+        explanation: 'The numbers $x$ with $|x - 1| = 6$ are $6$ steps either side
+          of $1$: $1 + 6 = 7$ and $1 - 6 = -5$.'
+        concept_slugs:
+        - alg-distance-real-line
+        citation: CLEP College Algebra objective 1.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What is the piecewise definition of the absolute value function |x|?
       back: '|x| = x when x >= 0, and |x| = -x when x < 0.'
@@ -1333,6 +1631,78 @@ domains:
         concept_slugs:
         - alg-log-properties
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-1-5-a
+        question_text: Evaluate $\log_{3} 81$.
+        options:
+        - $4$
+        - $27$
+        - $3$
+        - $\frac{1}{4}$
+        correct_answer: 0
+        explanation: '$\log_{3} 81$ asks: $3$ to what power gives $81$? Since $3^{4}
+          = 81$, the answer is $4$.'
+        concept_slugs:
+        - alg-log-definition
+        citation: CLEP College Algebra objective 1.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-5-b
+        question_text: If $\log_{x} 49 = 2$ and $x > 0$, what is $x$?
+        options:
+        - $2401$
+        - $7$
+        - $\frac{49}{2}$
+        - $98$
+        correct_answer: 1
+        explanation: In exponential form, $\log_{x} 49 = 2$ means $x^{2} = 49$. The
+          base of a logarithm must be positive, so $x = 7$.
+        concept_slugs:
+        - alg-log-definition
+        citation: CLEP College Algebra objective 1.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-5-c
+        question_text: For positive $x$ and $y$, which expression equals $\ln\left(\sqrt{x}\,y^{2}\right)$?
+        options:
+        - $\ln x \cdot \ln y$
+        - $\sqrt{\ln x} + 2\ln y$
+        - $\frac{1}{2}\ln x + 2\ln y$
+        - $2\ln x + \frac{1}{2}\ln y$
+        correct_answer: 2
+        explanation: 'The product rule turns multiplication into addition: $\ln\sqrt{x}
+          + \ln y^{2}$. Since $\sqrt{x} = x^{1/2}$, the power rule gives $\frac{1}{2}\ln
+          x + 2\ln y$.'
+        concept_slugs:
+        - alg-log-properties
+        citation: CLEP College Algebra objective 1.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-5-d
+        question_text: Evaluate $e^{\ln 5 + 2\ln 3}$.
+        options:
+        - $30$
+        - $14$
+        - $11$
+        - $45$
+        correct_answer: 3
+        explanation: 'Power rule: $2\ln 3 = \ln 9$. Product rule: $\ln 5 + \ln 9 =
+          \ln 45$. Since $e^{\ln u} = u$, the value is $45$. Reading $2\ln 3$ as $\ln
+          6$ gives $30$, and adding instead of multiplying gives $14$.'
+        concept_slugs:
+        - alg-log-properties
+        citation: CLEP College Algebra objective 1.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-1-5-e
+        question_text: Evaluate $2\log_{5} 10 - \log_{5} 4$.
+        options:
+        - $2$
+        - $1$
+        - $\log_{5} 16$
+        - $5$
+        correct_answer: 0
+        explanation: 'Power rule: $2\log_{5} 10 = \log_{5} 100$. Quotient rule: $\log_{5}
+          100 - \log_{5} 4 = \log_{5} 25$. Since $5^{2} = 25$, the value is $2$.'
+        concept_slugs:
+        - alg-log-properties
+        citation: CLEP College Algebra objective 1.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What is the equivalent exponential form of y = log_b(x)?
       back: b^y = x (where b > 0, b != 1, and x > 0).
@@ -1603,6 +1973,82 @@ domains:
         concept_slugs:
         - alg-linear-inequalities
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-2-1-a
+        question_text: Solve $7-2(x+3) = 3x-9$.
+        options:
+        - $x = \frac{4}{5}$
+        - $x = 2$
+        - $x = -2$
+        - $x = 10$
+        correct_answer: 1
+        explanation: 'Distribute the $-2$: $7 - 2x - 6 = 3x - 9$, so $1 - 2x = 3x
+          - 9$. Add $2x$ and $9$: $10 = 5x$, so $x = 2$. Check: $7 - 2(5) = -3$ and
+          $3(2) - 9 = -3$.'
+        concept_slugs:
+        - alg-linear-equations
+        citation: CLEP College Algebra objective 2.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-1-b
+        question_text: Solve $\frac{2}{3}x - 1 = \frac{1}{2}x + 2$.
+        options:
+        - $x = \frac{1}{2}$
+        - $x = -18$
+        - $x = 18$
+        - $x = 6$
+        correct_answer: 2
+        explanation: 'Multiply every term by $6$ to clear fractions: $4x - 6 = 3x
+          + 12$. Then $x = 18$.'
+        concept_slugs:
+        - alg-linear-equations
+        citation: CLEP College Algebra objective 2.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-1-c
+        question_text: Solve $2(x-1) \ge 5x+7$.
+        options:
+        - $x \ge -3$
+        - $x \le 3$
+        - $x < -3$
+        - $x \le -3$
+        correct_answer: 3
+        explanation: 'Distribute: $2x - 2 \ge 5x + 7$. Subtract $5x$ and add $2$:
+          $-3x \ge 9$. Dividing by $-3$ reverses the inequality: $x \le -3$, with
+          $-3$ included.'
+        concept_slugs:
+        - alg-linear-inequalities
+        citation: CLEP College Algebra objective 2.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-1-d
+        question_text: Gym A charges a 60-dollar joining fee plus 25 dollars a month.
+          Gym B has no joining fee and charges 35 dollars a month. After how many
+          months have the two gyms cost the same total?
+        options:
+        - $6$
+        - $10$
+        - $\frac{12}{5}$
+        - $\frac{12}{7}$
+        correct_answer: 0
+        explanation: 'Set the totals equal: $60 + 25m = 35m$. Subtract $25m$: $60
+          = 10m$, so $m = 6$ months. Check: $60 + 150 = 210$ and $35 \times 6 = 210$.
+          Dividing $60$ by one gym''s monthly price alone ($\frac{12}{5}$ or $\frac{12}{7}$)
+          ignores the other gym.'
+        concept_slugs:
+        - alg-linear-models
+        citation: CLEP College Algebra objective 2.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-1-e
+        question_text: What is the slope of the line $4x - 6y = 9$?
+        options:
+        - $4$
+        - $\frac{2}{3}$
+        - $-\frac{2}{3}$
+        - $\frac{3}{2}$
+        correct_answer: 1
+        explanation: 'Solve for $y$: $-6y = -4x + 9$, so $y = \frac{2}{3}x - \frac{3}{2}$.
+          The slope is the coefficient of $x$, $\frac{2}{3}$.'
+        concept_slugs:
+        - alg-linear-models
+        citation: CLEP College Algebra objective 2.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What happens to an inequality sign when both sides are multiplied or
         divided by a negative number?
@@ -1861,6 +2307,81 @@ domains:
         concept_slugs:
         - alg-quadratic-methods
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-2-2-a
+        question_text: Solve $x^{2}-x-20=0$.
+        options:
+        - $x = 5$ or $x = 4$
+        - $x = 10$ or $x = -2$
+        - $x = 5$ or $x = -4$
+        - $x = -5$ or $x = 4$
+        correct_answer: 2
+        explanation: 'Factor: $(x - 5)(x + 4) = 0$, since $-5 \times 4 = -20$ and
+          $-5 + 4 = -1$. So $x = 5$ or $x = -4$.'
+        concept_slugs:
+        - alg-quadratic-methods
+        citation: CLEP College Algebra objective 2.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-2-b
+        question_text: What is the vertex of the parabola $y = 2(x+3)^{2}-5$?
+        options:
+        - $(3, -5)$
+        - $(-3, 5)$
+        - $(2, -5)$
+        - $(-3, -5)$
+        correct_answer: 3
+        explanation: In vertex form $y = a(x - h)^{2} + k$ the vertex is $(h, k)$.
+          Here $x + 3 = x - (-3)$, so $h = -3$ and $k = -5$. The $2$ only changes
+          the width.
+        concept_slugs:
+        - alg-quadratic-methods
+        citation: CLEP College Algebra objective 2.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-2-c
+        question_text: Solve $x^{2}+4x-1=0$.
+        options:
+        - $x = -2 \pm \sqrt{5}$
+        - $x = 2 \pm \sqrt{5}$
+        - $x = -2 \pm \sqrt{3}$
+        - $x = -4 \pm \sqrt{5}$
+        correct_answer: 0
+        explanation: 'The quadratic formula gives $x = \frac{-4 \pm \sqrt{16 + 4}}{2}
+          = \frac{-4 \pm 2\sqrt{5}}{2} = -2 \pm \sqrt{5}$. Completing the square gives
+          the same: $(x + 2)^{2} = 5$.'
+        concept_slugs:
+        - alg-quadratic-methods
+        citation: CLEP College Algebra objective 2.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-2-d
+        question_text: A rocket's height in meters after $t$ seconds is $h(t) = -5t^{2}+40t$.
+          After how many seconds does it reach its greatest height?
+        options:
+        - $2$
+        - $4$
+        - $8$
+        - $80$
+        correct_answer: 1
+        explanation: The vertex is at $t = -\frac{b}{2a} = -\frac{40}{2(-5)} = 4$
+          seconds. The height there is $h(4) = 80$ meters, and the rocket lands at
+          $t = 8$.
+        concept_slugs:
+        - alg-quadratic-projectile-model
+        citation: CLEP College Algebra objective 2.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-2-e
+        question_text: Which equation has two different real solutions?
+        options:
+        - $4x^{2}+4x+1=0$
+        - $x^{2}+x+1=0$
+        - $x^{2}-3x-1=0$
+        - $x^{2}+2x+5=0$
+        correct_answer: 2
+        explanation: 'Compare discriminants $b^{2} - 4ac$: $9 + 4 = 13$ is positive,
+          so $x^{2} - 3x - 1 = 0$ has two different real solutions. The others give
+          $-16$ and $-3$ (no real solutions) and $0$ (one repeated solution).'
+        concept_slugs:
+        - alg-discriminant-nature
+        citation: CLEP College Algebra objective 2.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What is the quadratic formula used to solve ax^2 + bx + c = 0?
       back: x = (-b ± sqrt(b^2 - 4ac)) / (2a)
@@ -2117,6 +2638,79 @@ domains:
         concept_slugs:
         - alg-abs-equations
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-2-3-a
+        question_text: Solve $\sqrt{2x+3} = x$.
+        options:
+        - $x = 3$ or $x = -1$
+        - $x = -1$
+        - No solution
+        - $x = 3$
+        correct_answer: 3
+        explanation: 'Square both sides: $2x + 3 = x^{2}$, so $x^{2} - 2x - 3 = 0$
+          and $x = 3$ or $x = -1$. Check both: $x = 3$ gives $3 = 3$, but $x = -1$
+          gives $1 = -1$, so $-1$ is extraneous.'
+        concept_slugs:
+        - alg-radical-equations
+        citation: CLEP College Algebra objective 2.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-3-b
+        question_text: Solve $|5-2x| = 9$.
+        options:
+        - $x = -2$ or $x = 7$
+        - $x = 2$ or $x = -7$
+        - $x = 7$ only
+        - $x = -2$ only
+        correct_answer: 0
+        explanation: 'Split into two equations: $5 - 2x = 9$ gives $x = -2$, and $5
+          - 2x = -9$ gives $x = 7$. Both check.'
+        concept_slugs:
+        - alg-abs-equations
+        citation: CLEP College Algebra objective 2.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-3-c
+        question_text: Solve $\frac{x^{2}}{x-3} = \frac{9}{x-3}$.
+        options:
+        - No solution
+        - $x = -3$
+        - $x = 3$ or $x = -3$
+        - $x = 3$
+        correct_answer: 1
+        explanation: 'Multiply by $x - 3$: $x^{2} = 9$, so $x = 3$ or $x = -3$. But
+          $x = 3$ makes the denominators $0$, so it is extraneous. Only $x = -3$ works.'
+        concept_slugs:
+        - alg-rational-equations
+        citation: CLEP College Algebra objective 2.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-3-d
+        question_text: Solve $|2x+1| = |x-4|$.
+        options:
+        - $x = -5$ only
+        - $x = 1$ only
+        - $x = -5$ or $x = 1$
+        - $x = 5$ or $x = -1$
+        correct_answer: 2
+        explanation: Either the insides are equal or they are opposites. $2x + 1 =
+          x - 4$ gives $x = -5$. $2x + 1 = -(x - 4)$ gives $3x = 3$, so $x = 1$. Both
+          check.
+        concept_slugs:
+        - alg-abs-equations
+        citation: CLEP College Algebra objective 2.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-3-e
+        question_text: Solve $\frac{1}{x} + \frac{1}{2x} = \frac{1}{4}$.
+        options:
+        - $x = 3$
+        - $x = 12$
+        - $x = \frac{8}{3}$
+        - $x = 6$
+        correct_answer: 3
+        explanation: 'Combine the left side: $\frac{2}{2x} + \frac{1}{2x} = \frac{3}{2x}$.
+          Then $\frac{3}{2x} = \frac{1}{4}$ gives $2x = 12$, so $x = 6$. It does not
+          make any denominator $0$.'
+        concept_slugs:
+        - alg-rational-equations
+        citation: CLEP College Algebra objective 2.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What is an extraneous solution in algebraic equations?
       back: A solution that arises through valid steps (such as squaring both sides)
@@ -2372,6 +2966,81 @@ domains:
         concept_slugs:
         - alg-linear-systems
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-2-4-a
+        question_text: Solve the system $5x-3y=9$ and $x+3y=9$.
+        options:
+        - $(3, 2)$
+        - $(2, 3)$
+        - $(3, -2)$
+        - $(6, 0)$
+        correct_answer: 0
+        explanation: 'Add the equations to eliminate $y$: $6x = 18$, so $x = 3$. Substitute:
+          $3 + 3y = 9$, so $y = 2$. Check: $5(3) - 3(2) = 9$.'
+        concept_slugs:
+        - alg-linear-systems
+        citation: CLEP College Algebra objective 2.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-4-b
+        question_text: How many solutions does the system $2x-4y=6$ and $x-2y=3$ have?
+        options:
+        - Exactly two
+        - Infinitely many
+        - None
+        - Exactly one
+        correct_answer: 1
+        explanation: The first equation is exactly $2$ times the second, so both describe
+          the same line. Every point on that line is a solution.
+        concept_slugs:
+        - alg-system-classification
+        citation: CLEP College Algebra objective 2.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-4-c
+        question_text: How many solutions does the system $y = -2x+5$ and $4x+2y=3$
+          have?
+        options:
+        - Infinitely many
+        - Exactly two
+        - None
+        - Exactly one
+        correct_answer: 2
+        explanation: 'Rewrite the second equation: $y = -2x + \frac{3}{2}$. Both lines
+          have slope $-2$ but different $y$-intercepts ($5$ and $\frac{3}{2}$), so
+          they are parallel and never meet.'
+        concept_slugs:
+        - alg-system-classification
+        citation: CLEP College Algebra objective 2.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-4-d
+        question_text: Solve the system $x^{2}+y^{2}=25$ and $y = x+1$.
+        options:
+        - $(3, 4)$ only
+        - $(4, 3)$ and $(-3, -4)$
+        - $(-3, 4)$ and $(4, -3)$
+        - $(3, 4)$ and $(-4, -3)$
+        correct_answer: 3
+        explanation: 'Substitute $y = x + 1$: $x^{2} + (x + 1)^{2} = 25$, so $2x^{2}
+          + 2x - 24 = 0$ and $x^{2} + x - 12 = 0$. Then $x = 3$ or $x = -4$, and $y
+          = x + 1$ gives $(3, 4)$ and $(-4, -3)$.'
+        concept_slugs:
+        - alg-nonlinear-systems
+        citation: CLEP College Algebra objective 2.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-4-e
+        question_text: A jar holds 30 coins, all dimes and quarters, worth 4.95 dollars
+          in total. How many quarters are in the jar?
+        options:
+        - $13$
+        - $17$
+        - $15$
+        - $20$
+        correct_answer: 0
+        explanation: 'Let $d$ be dimes and $q$ be quarters: $d + q = 30$ and $10d
+          + 25q = 495$ (in cents). Substitute $d = 30 - q$: $300 - 10q + 25q = 495$,
+          so $15q = 195$ and $q = 13$ (with $17$ dimes).'
+        concept_slugs:
+        - alg-linear-systems
+        citation: CLEP College Algebra objective 2.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What characterizes an inconsistent linear system in two variables?
       back: The equations represent parallel lines with the same slope but different
@@ -2627,6 +3296,80 @@ domains:
         concept_slugs:
         - alg-growth-decay-models
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-2-5-a
+        question_text: Solve $3^{x+2} = 3^{x} + 72$.
+        options:
+        - $x = 4$
+        - $x = 2$
+        - $x = 3$
+        - $x = -2$
+        correct_answer: 1
+        explanation: 'Write $3^{x+2}$ as $9 \times 3^{x}$. Then $9 \times 3^{x} -
+          3^{x} = 72$, so $8 \times 3^{x} = 72$ and $3^{x} = 9 = 3^{2}$. So $x = 2$.
+          Check: $3^{4} = 81$ and $3^{2} + 72 = 81$.'
+        concept_slugs:
+        - alg-exponential-equations
+        citation: CLEP College Algebra objective 2.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-5-b
+        question_text: Solve $\log_{3}(2x-1) = 2$.
+        options:
+        - $x = 4$
+        - $x = 14$
+        - $x = 5$
+        - $x = \frac{7}{2}$
+        correct_answer: 2
+        explanation: 'Rewrite in exponential form: $2x - 1 = 3^{2} = 9$. So $2x =
+          10$ and $x = 5$. The argument $2(5) - 1 = 9$ is positive, as it must be.'
+        concept_slugs:
+        - alg-logarithmic-equations
+        citation: CLEP College Algebra objective 2.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-5-c
+        question_text: Solve $\ln x + \ln(x-4) = \ln 12$.
+        options:
+        - $x = 6$ or $x = -2$
+        - $x = -2$
+        - $x = 16$
+        - $x = 6$
+        correct_answer: 3
+        explanation: 'Combine: $\ln\big(x(x - 4)\big) = \ln 12$, so $x^{2} - 4x -
+          12 = 0$ and $x = 6$ or $x = -2$. Logarithms need positive arguments, so
+          $x = -2$ is rejected.'
+        concept_slugs:
+        - alg-logarithmic-equations
+        citation: CLEP College Algebra objective 2.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-5-d
+        question_text: An investment of 500 dollars triples in value every 8 years.
+          If this continues, what is it worth after 24 years?
+        options:
+        - $13{,}500$ dollars
+        - $1{,}500$ dollars
+        - $4{,}500$ dollars
+        - $12{,}000$ dollars
+        correct_answer: 0
+        explanation: 'Twenty-four years is $\frac{24}{8} = 3$ tripling periods: $500
+          \times 3^{3} = 500 \times 27 = 13{,}500$. Each period multiplies the value
+          by $3$; it does not add the same amount.'
+        concept_slugs:
+        - alg-growth-decay-models
+        citation: CLEP College Algebra objective 2.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-2-5-e
+        question_text: Solve $5e^{x} - 3 = 12$.
+        options:
+        - $x = 3$
+        - $x = \ln 3$
+        - $x = \frac{\ln 15}{5}$
+        - $x = \ln 12$
+        correct_answer: 1
+        explanation: 'Isolate the exponential first: $5e^{x} = 15$, so $e^{x} = 3$.
+          Then take the natural logarithm: $x = \ln 3$.'
+        concept_slugs:
+        - alg-exponential-equations
+        citation: CLEP College Algebra objective 2.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: How do you solve an exponential equation with different bases that cannot
         be rewritten as common powers (e.g. 5^x = 12)?
@@ -2889,6 +3632,79 @@ domains:
         concept_slugs:
         - alg-domain-algebraic
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-3-1-a
+        question_text: If $f(x) = x^{2}-5x$, which expression equals $f(a+1)$?
+        options:
+        - $a^{2}-3a-6$
+        - $a^{2}+2a-4$
+        - $a^{2}-3a-4$
+        - $a^{2}-5a+1$
+        correct_answer: 2
+        explanation: 'Replace every $x$ with $a + 1$: $(a + 1)^{2} - 5(a + 1) = a^{2}
+          + 2a + 1 - 5a - 5 = a^{2} - 3a - 4$.'
+        concept_slugs:
+        - alg-function-definition
+        citation: CLEP College Algebra objective 3.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-1-b
+        question_text: What is the domain of $f(x) = \sqrt{x^{2}-16}$?
+        options:
+        - $[4, \infty)$
+        - $[-4, 4]$
+        - All real numbers
+        - $(-\infty, -4] \cup [4, \infty)$
+        correct_answer: 3
+        explanation: The square root needs $x^{2} - 16 \ge 0$, so $x^{2} \ge 16$.
+          That holds when $x \ge 4$ or $x \le -4$. Negative inputs such as $-5$ work
+          too, because $(-5)^{2} = 25$.
+        concept_slugs:
+        - alg-domain-algebraic
+        citation: CLEP College Algebra objective 3.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-1-c
+        question_text: What is the domain of $g(x) = \frac{1}{x^{2}+1}$?
+        options:
+        - All real numbers
+        - All real numbers except $-1$ and $1$
+        - $(-1, 1)$
+        - All real numbers except $-1$
+        correct_answer: 0
+        explanation: The denominator $x^{2} + 1$ is at least $1$ for every real $x$,
+          so it is never $0$. Every real number is allowed. $x^{2} + 1$ is not the
+          same as $x^{2} - 1$.
+        concept_slugs:
+        - alg-domain-algebraic
+        citation: CLEP College Algebra objective 3.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-1-d
+        question_text: What is the range of $f(x) = -2|x|+3$?
+        options:
+        - $(-\infty, -2]$
+        - $(-\infty, 3]$
+        - $[3, \infty)$
+        - $(-\infty, \infty)$
+        correct_answer: 1
+        explanation: $|x|$ is at least $0$, so $-2|x|$ is at most $0$, and $-2|x|
+          + 3$ is at most $3$. It reaches $3$ at $x = 0$ and takes every smaller value.
+        concept_slugs:
+        - alg-range-intervals
+        citation: CLEP College Algebra objective 3.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-1-e
+        question_text: Which equation does NOT define $y$ as a function of $x$?
+        options:
+        - $y = |x|$
+        - $y = 2x+1$
+        - $x = y^{2}$
+        - $y = x^{2}$
+        correct_answer: 2
+        explanation: In $x = y^{2}$, the input $x = 4$ has two outputs, $y = 2$ and
+          $y = -2$, so $y$ is not a function of $x$. In the others each $x$ gives
+          one $y$; repeated outputs are fine.
+        concept_slugs:
+        - alg-function-definition
+        citation: CLEP College Algebra objective 3.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What does the Vertical Line Test determine about a relation's graph?
       back: Whether the graph represents a function (no vertical line may cross the
@@ -3134,6 +3950,79 @@ domains:
         concept_slugs:
         - alg-function-composition
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-3-2-a
+        question_text: If $f(x) = 4x+3$ and $g(x) = x^{2}-1$, what is $f(g(x))$?
+        options:
+        - $16x^{2}+24x+8$
+        - $4x^{2}+2$
+        - $4x^{3}+3x^{2}-4x-3$
+        - $4x^{2}-1$
+        correct_answer: 3
+        explanation: 'Put $g(x)$ into $f$: $4(x^{2} - 1) + 3 = 4x^{2} - 4 + 3 = 4x^{2}
+          - 1$. The order matters: $g(f(x)) = 16x^{2} + 24x + 8$, and the last option
+          is the product $f(x)g(x)$.'
+        concept_slugs:
+        - alg-function-composition
+        citation: CLEP College Algebra objective 3.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-2-b
+        question_text: If $f(x) = x^{2}$ and $g(x) = x+6$, solve $f(g(x)) = 49$.
+        options:
+        - $x = 1$ or $x = -13$
+        - $x = 1$ only
+        - $x = -1$ or $x = 13$
+        - $x = -7$ or $x = 7$
+        correct_answer: 0
+        explanation: '$f(g(x)) = (x + 6)^{2}$. Solve $(x + 6)^{2} = 49$: $x + 6 =
+          7$ or $x + 6 = -7$, so $x = 1$ or $x = -13$. Both square roots count.'
+        concept_slugs:
+        - alg-function-composition
+        citation: CLEP College Algebra objective 3.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-2-c
+        question_text: If $f(x) = x^{2}+3x$ and $g(x) = 2x-5$, what is $(f-g)(x)$?
+        options:
+        - $x^{2}+5x+5$
+        - $x^{2}+x+5$
+        - $x^{2}+x-5$
+        - $x^{2}+5x-5$
+        correct_answer: 1
+        explanation: $(f - g)(x) = x^{2} + 3x - (2x - 5) = x^{2} + 3x - 2x + 5 = x^{2}
+          + x + 5$. Subtract every term of $g$, including the $-5$.
+        concept_slugs:
+        - alg-function-composition
+        citation: CLEP College Algebra objective 3.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-2-d
+        question_text: If $f(x) = \frac{1}{x-3}$ and $g(x) = \sqrt{x}$, what is the
+          domain of $f \circ g$?
+        options:
+        - $(-\infty, 3) \cup (3, \infty)$
+        - $[0, 3) \cup (3, \infty)$
+        - $[0, 9) \cup (9, \infty)$
+        - $[0, \infty)$
+        correct_answer: 2
+        explanation: '$(f \circ g)(x) = \frac{1}{\sqrt{x} - 3}$. Two conditions: $x
+          \ge 0$ so the square root exists, and $\sqrt{x} \ne 3$, so $x \ne 9$.'
+        concept_slugs:
+        - alg-composition-domain
+        citation: CLEP College Algebra objective 3.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-2-e
+        question_text: If $f(x) = 2x-3$, what is $f(f(x))$?
+        options:
+        - $4x^{2}-12x+9$
+        - $4x-6$
+        - $2x-6$
+        - $4x-9$
+        correct_answer: 3
+        explanation: 'Put $f(x)$ into $f$: $2(2x - 3) - 3 = 4x - 6 - 3 = 4x - 9$.
+          Composition is not multiplication: $(2x - 3)^{2} = 4x^{2} - 12x + 9$ is
+          $f(x)$ times $f(x)$.'
+        concept_slugs:
+        - alg-function-composition
+        citation: CLEP College Algebra objective 3.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What does (f o g)(x) represent?
       back: 'f(g(x)): the function f evaluated at the output of function g.'
@@ -3386,6 +4275,77 @@ domains:
         concept_slugs:
         - alg-function-symmetry
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-3-3-a
+        question_text: What is the $y$-intercept of $f(x) = (2x-1)(x+6)$?
+        options:
+        - $-6$
+        - $6$
+        - $\frac{1}{2}$
+        - $-12$
+        correct_answer: 0
+        explanation: The $y$-intercept is $f(0) = (0 - 1)(0 + 6) = -6$. The numbers
+          $\frac{1}{2}$ and $-6$ are where the graph crosses the $x$-axis.
+        concept_slugs:
+        - alg-function-intercepts
+        citation: CLEP College Algebra objective 3.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-3-b
+        question_text: What are the $x$-intercepts of $f(x) = x^{3}-4x^{2}-5x$?
+        options:
+        - $0$, $4$ and $5$
+        - $-1$, $0$ and $5$
+        - $-1$ and $5$ only
+        - $1$, $0$ and $-5$
+        correct_answer: 1
+        explanation: 'Set $f(x) = 0$ and factor: $x(x^{2} - 4x - 5) = x(x - 5)(x +
+          1) = 0$. So $x = 0$, $5$ or $-1$. Do not divide by $x$, or the intercept
+          at $0$ is lost.'
+        concept_slugs:
+        - alg-function-intercepts
+        citation: CLEP College Algebra objective 3.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-3-c
+        question_text: Which function is odd?
+        options:
+        - $f(x) = x^{3}+1$
+        - $f(x) = |x|$
+        - $f(x) = x^{3}-x$
+        - $f(x) = x^{2}+1$
+        correct_answer: 2
+        explanation: 'A function is odd when $f(-x) = -f(x)$. For $x^{3} - x$: $(-x)^{3}
+          - (-x) = -x^{3} + x = -(x^{3} - x)$. The $+1$ in $x^{3} + 1$ breaks the
+          symmetry.'
+        concept_slugs:
+        - alg-function-symmetry
+        citation: CLEP College Algebra objective 3.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-3-d
+        question_text: Is $f(x) = x^{2}+x$ even, odd or neither?
+        options:
+        - Neither
+        - Even
+        - Odd
+        correct_answer: 0
+        explanation: $f(-x) = x^{2} - x$. That is not $f(x) = x^{2} + x$, and it is
+          not $-f(x) = -x^{2} - x$, so the function is neither even nor odd.
+        concept_slugs:
+        - alg-function-symmetry
+        citation: CLEP College Algebra objective 3.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-3-e
+        question_text: At what value of $x$ does $f(x) = x^{2}-6x+11$ reach its minimum?
+        options:
+        - $2$
+        - $-3$
+        - $11$
+        - $3$
+        correct_answer: 3
+        explanation: 'Complete the square: $x^{2} - 6x + 11 = (x - 3)^{2} + 2$. The
+          square is smallest, $0$, at $x = 3$; the minimum value itself is $2$.'
+        concept_slugs:
+        - alg-function-intercepts
+        citation: CLEP College Algebra objective 3.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What algebraic condition defines an even function, and what is its graph
         symmetry?
@@ -3637,6 +4597,83 @@ domains:
         concept_slugs:
         - alg-reflections
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-3-4-a
+        question_text: Which equation moves the graph of $y = x^{2}$ right 3 units
+          and up 2 units?
+        options:
+        - $y = (x-3)^{2}+2$
+        - $y = (x+3)^{2}+2$
+        - $y = (x-2)^{2}+3$
+        - $y = (x-3)^{2}-2$
+        correct_answer: 0
+        explanation: Replacing $x$ with $x - 3$ shifts the graph right $3$, and adding
+          $2$ outside shifts it up $2$. The vertex moves from $(0, 0)$ to $(3, 2)$.
+        concept_slugs:
+        - alg-shifts
+        citation: CLEP College Algebra objective 3.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-4-b
+        question_text: Which equation reflects the graph of $y = x^{3}+1$ across the
+          $x$-axis?
+        options:
+        - $y = x^{3}+1$
+        - $y = -x^{3}-1$
+        - $y = (-x)^{3}+1$
+        - $y = x^{3}-1$
+        correct_answer: 1
+        explanation: 'A reflection across the $x$-axis negates every output: $y =
+          -(x^{3} + 1) = -x^{3} - 1$. Replacing $x$ with $-x$, as in $(-x)^{3} + 1$,
+          reflects across the $y$-axis instead.'
+        concept_slugs:
+        - alg-reflections
+        citation: CLEP College Algebra objective 3.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-4-c
+        question_text: The point $(6, -4)$ is on the graph of $y = f(x)$. Which point
+          must be on the graph of $y = f(2x)$?
+        options:
+        - $(6, -8)$
+        - $(3, -8)$
+        - $(3, -4)$
+        - $(12, -4)$
+        correct_answer: 2
+        explanation: In $y = f(2x)$, the input $2x$ must be $6$ to reach the known
+          point, so $x = 3$. The output is unchanged, $-4$. Multiplying $x$ inside
+          compresses the graph horizontally.
+        concept_slugs:
+        - alg-stretches-compressions
+        citation: CLEP College Algebra objective 3.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-4-d
+        question_text: If $f(x) = x^{2}-2x$ and $g(x) = 3f(x)$, what is $g(4)$?
+        options:
+        - $8$
+        - $40$
+        - $18$
+        - $24$
+        correct_answer: 3
+        explanation: First $f(4) = 16 - 8 = 8$. A vertical stretch by $3$ multiplies
+          every output by $3$, so $g(4) = 24$. Tripling the input instead, $f(12)
+          = 120$, is a different change.
+        concept_slugs:
+        - alg-stretches-compressions
+        citation: CLEP College Algebra objective 3.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-4-e
+        question_text: Let $f(x) = 2^{x}$ and let $g$ be its reflection across the
+          $y$-axis. What is $g(3)$?
+        options:
+        - $\frac{1}{8}$
+        - $-8$
+        - $8$
+        - $-\frac{1}{8}$
+        correct_answer: 0
+        explanation: 'A reflection across the $y$-axis replaces $x$ with $-x$: $g(x)
+          = 2^{-x}$. So $g(3) = 2^{-3} = \frac{1}{8}$.'
+        concept_slugs:
+        - alg-reflections
+        citation: CLEP College Algebra objective 3.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What is the effect of replacing x with (x - h) in f(x) when h > 0?
       back: The graph shifts horizontally to the RIGHT by h units.
@@ -3886,6 +4923,82 @@ domains:
         concept_slugs:
         - alg-inverse-algebraic
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-3-5-a
+        question_text: What is the inverse of $f(x) = \frac{x-5}{3}$?
+        options:
+        - $f^{-1}(x) = \frac{x+5}{3}$
+        - $f^{-1}(x) = 3x+5$
+        - $f^{-1}(x) = 3x-5$
+        - $f^{-1}(x) = \frac{3}{x-5}$
+        correct_answer: 1
+        explanation: 'Write $y = \frac{x - 5}{3}$, swap $x$ and $y$, and solve: $x
+          = \frac{y - 5}{3}$, so $3x = y - 5$ and $y = 3x + 5$. The inverse undoes
+          the steps in reverse order.'
+        concept_slugs:
+        - alg-inverse-algebraic
+        citation: CLEP College Algebra objective 3.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-5-b
+        question_text: What is the inverse of $f(x) = \log_{2}(x-1)$?
+        options:
+        - $f^{-1}(x) = 2^{x+1}$
+        - $f^{-1}(x) = \log_{2}(x+1)$
+        - $f^{-1}(x) = 2^{x}+1$
+        - $f^{-1}(x) = 2^{x}-1$
+        correct_answer: 2
+        explanation: 'Swap $x$ and $y$ in $y = \log_{2}(x - 1)$: $x = \log_{2}(y -
+          1)$. In exponential form, $y - 1 = 2^{x}$, so $y = 2^{x} + 1$. Exponential
+          and logarithmic functions undo each other.'
+        concept_slugs:
+        - alg-inverse-algebraic
+        citation: CLEP College Algebra objective 3.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-5-c
+        question_text: On which interval is $f(x) = (x-2)^{2}$ decreasing, so that
+          $f$ is one-to-one there?
+        options:
+        - $(2, \infty)$
+        - $(-2, \infty)$
+        - $(-\infty, \infty)$
+        - $(-\infty, 2)$
+        correct_answer: 3
+        explanation: The parabola's vertex is at $x = 2$. To its left the graph falls,
+          so $f$ decreases on $(-\infty, 2)$ and passes the horizontal line test there.
+          On all real numbers it is not one-to-one, since $f(1) = f(3)$.
+        concept_slugs:
+        - alg-one-to-one-functions
+        citation: CLEP College Algebra objective 3.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-5-d
+        question_text: If $f(x) = 2^{x}-3$, what is $f^{-1}(13)$?
+        options:
+        - $4$
+        - $8189$
+        - $3$
+        - $16$
+        correct_answer: 0
+        explanation: '$f^{-1}(13)$ is the input that gives output $13$. Solve $2^{x}
+          - 3 = 13$: $2^{x} = 16$, so $x = 4$. Computing $f(13) = 8189$ answers a
+          different question.'
+        concept_slugs:
+        - alg-inverse-algebraic
+        citation: CLEP College Algebra objective 3.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-5-e
+        question_text: What is the inverse of $f(x) = \frac{x}{x+2}$?
+        options:
+        - $f^{-1}(x) = \frac{x}{1-2x}$
+        - $f^{-1}(x) = \frac{2x}{1-x}$
+        - $f^{-1}(x) = \frac{x+2}{x}$
+        - $f^{-1}(x) = \frac{2x}{x-1}$
+        correct_answer: 1
+        explanation: 'Swap and solve: $x = \frac{y}{y + 2}$, so $x(y + 2) = y$ and
+          $xy + 2x = y$. Gather the $y$ terms: $2x = y - xy = y(1 - x)$, so $y = \frac{2x}{1
+          - x}$. The reciprocal $\frac{x + 2}{x}$ is not the inverse.'
+        concept_slugs:
+        - alg-inverse-algebraic
+        citation: CLEP College Algebra objective 3.5; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What does the Horizontal Line Test verify?
       back: Whether a function is one-to-one, which determines if its inverse is also
@@ -4137,6 +5250,85 @@ domains:
         concept_slugs:
         - alg-horizontal-asymptotes
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-3-6-a
+        question_text: What are the vertical asymptotes of $f(x) = \frac{5}{x^{2}-9x+20}$?
+        options:
+        - $x = 5$ only
+        - $x = 0$, $x = 4$ and $x = 5$
+        - $x = 4$ and $x = 5$
+        - $x = -4$ and $x = -5$
+        correct_answer: 2
+        explanation: The denominator factors as $(x - 4)(x - 5)$, which is $0$ at
+          $x = 4$ and $x = 5$, and the numerator $5$ is never $0$. So both are vertical
+          asymptotes.
+        concept_slugs:
+        - alg-vertical-asymptotes
+        citation: CLEP College Algebra objective 3.6; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-6-b
+        question_text: Where does $f(x) = \frac{x^{2}-9}{x^{2}+2x-3}$ have a vertical
+          asymptote?
+        options:
+        - $x = 1$ and $x = -3$
+        - $x = -3$ only
+        - $x = 3$
+        - $x = 1$ only
+        correct_answer: 3
+        explanation: 'Factor: $\frac{(x - 3)(x + 3)}{(x + 3)(x - 1)}$. The factor
+          $x + 3$ cancels, which leaves a hole at $x = -3$, not an asymptote. The
+          only vertical asymptote is $x = 1$.'
+        concept_slugs:
+        - alg-vertical-asymptotes
+        citation: CLEP College Algebra objective 3.6; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-6-c
+        question_text: The graph of $f(x) = \frac{2x^{2}+1}{x^{2}-x}$ has the horizontal
+          asymptote $y = 2$. At what $x$ does the graph cross this line?
+        options:
+        - $x = -\frac{1}{2}$
+        - $x = \frac{1}{2}$
+        - $x = -1$
+        - $x = 2$
+        correct_answer: 0
+        explanation: 'Set $f(x) = 2$: $2x^{2} + 1 = 2(x^{2} - x) = 2x^{2} - 2x$. The
+          $x^{2}$ terms cancel: $1 = -2x$, so $x = -\frac{1}{2}$. A graph can cross
+          its horizontal asymptote; the asymptote only describes the far left and
+          right.'
+        concept_slugs:
+        - alg-horizontal-asymptotes
+        citation: CLEP College Algebra objective 3.6; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-6-d
+        question_text: How many vertical asymptotes does $f(x) = \frac{x}{x^{2}+4}$
+          have?
+        options:
+        - 'One: $x = 0$'
+        - None
+        - 'Two: $x = -2$ and $x = 2$'
+        - 'One: $x = 2$'
+        correct_answer: 1
+        explanation: A vertical asymptote needs a real zero of the denominator. $x^{2}
+          + 4$ is at least $4$ for every real $x$, so it is never $0$ and there are
+          none. $x = 0$ is where the numerator is $0$, an $x$-intercept.
+        concept_slugs:
+        - alg-vertical-asymptotes
+        citation: CLEP College Algebra objective 3.6; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-3-6-e
+        question_text: What is the slant (oblique) asymptote of $f(x) = \frac{2x^{2}-5x+4}{x-2}$?
+        options:
+        - $y = 2x+1$
+        - $y = x-1$
+        - $y = 2x-1$
+        - $y = 2x-5$
+        correct_answer: 2
+        explanation: 'Divide: $2x^{2} - 5x + 4 = (x - 2)(2x - 1) + 2$, so $f(x) =
+          2x - 1 + \frac{2}{x - 2}$. The remainder term goes to $0$, leaving the asymptote
+          $y = 2x - 1$.'
+        concept_slugs:
+        - alg-horizontal-asymptotes
+        citation: CLEP College Algebra objective 3.6; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: How do you distinguish between a vertical asymptote and a hole in a rational
         function?
@@ -4400,6 +5592,82 @@ domains:
         concept_slugs:
         - alg-field-properties
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-4-1-a
+        question_text: Which of the following is a prime number?
+        options:
+        - $119$
+        - $133$
+        - $117$
+        - $113$
+        correct_answer: 3
+        explanation: $113$ has no prime factor up to its square root ($2$, $3$, $5$
+          and $7$ do not divide it), so it is prime. $119 = 7 \times 17$, $133 = 7
+          \times 19$ and $117 = 9 \times 13$.
+        concept_slugs:
+        - alg-divisibility-primes
+        citation: CLEP College Algebra objective 4.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-1-b
+        question_text: Which number is irrational?
+        options:
+        - $\sqrt{12}$
+        - $\sqrt{49}$
+        - $\frac{22}{7}$
+        - $-\sqrt{16}$
+        correct_answer: 0
+        explanation: $\sqrt{12} = 2\sqrt{3}$, and $12$ is not a perfect square, so
+          it is irrational. $\sqrt{49} = 7$ and $-\sqrt{16} = -4$ are integers, and
+          $\frac{22}{7}$ is a fraction, so all three are rational.
+        concept_slugs:
+        - alg-real-number-subsets
+        citation: CLEP College Algebra objective 4.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-1-c
+        question_text: What is the greatest common divisor of 90 and 150?
+        options:
+        - $450$
+        - $30$
+        - $15$
+        - $10$
+        correct_answer: 1
+        explanation: '$90 = 2 \times 3^{2} \times 5$ and $150 = 2 \times 3 \times
+          5^{2}$. Take each shared prime to its lower power: $2 \times 3 \times 5
+          = 30$. The value $450$ is the least common multiple.'
+        concept_slugs:
+        - alg-divisibility-primes
+        citation: CLEP College Algebra objective 4.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-1-d
+        question_text: What is the multiplicative inverse of $-\frac{3}{5}$?
+        options:
+        - $\frac{3}{5}$
+        - $1$
+        - $-\frac{5}{3}$
+        - $\frac{5}{3}$
+        correct_answer: 2
+        explanation: The multiplicative inverse (reciprocal) of $a$ gives $a$ times
+          it $= 1$. $\left(-\frac{3}{5}\right)\left(-\frac{5}{3}\right) = 1$, so it
+          is $-\frac{5}{3}$. The sign stays the same; $\frac{3}{5}$ is the additive
+          inverse.
+        concept_slugs:
+        - alg-field-properties
+        citation: CLEP College Algebra objective 4.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-1-e
+        question_text: Which number is divisible by both 4 and 9?
+        options:
+        - $90$
+        - $84$
+        - $126$
+        - $108$
+        correct_answer: 3
+        explanation: '$4$ and $9$ share no factor, so a number divisible by both is
+          divisible by $36$. $108 = 36 \times 3$. The others fail one test: $90$ and
+          $126$ are not divisible by $4$, and $84$ is not divisible by $9$.'
+        concept_slugs:
+        - alg-divisibility-primes
+        citation: CLEP College Algebra objective 4.1; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What is the difference between a rational and an irrational number?
       back: A rational number can be written as a fraction of integers a/b (terminating
@@ -4646,6 +5914,80 @@ domains:
         concept_slugs:
         - alg-complex-conjugates
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-4-2-a
+        question_text: Multiply $(2-5i)(3+i)$.
+        options:
+        - $11-13i$
+        - $1-13i$
+        - $6-5i$
+        - $11+13i$
+        correct_answer: 0
+        explanation: 'Expand: $6 + 2i - 15i - 5i^{2}$. Since $i^{2} = -1$, $-5i^{2}
+          = 5$. So $6 + 5 - 13i = 11 - 13i$.'
+        concept_slugs:
+        - alg-complex-arithmetic
+        citation: CLEP College Algebra objective 4.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-2-b
+        question_text: Simplify $i^{14}+i^{15}$.
+        options:
+        - $1-i$
+        - $-1-i$
+        - $1+i$
+        - $-1+i$
+        correct_answer: 1
+        explanation: Powers of $i$ repeat every $4$. $14$ leaves remainder $2$, so
+          $i^{14} = i^{2} = -1$. $15$ leaves remainder $3$, so $i^{15} = i^{3} = -i$.
+          The sum is $-1 - i$.
+        concept_slugs:
+        - alg-imaginary-unit
+        citation: CLEP College Algebra objective 4.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-2-c
+        question_text: Write $\frac{3+4i}{i}$ in the form $a+bi$.
+        options:
+        - $3+4i$
+        - $4+3i$
+        - $4-3i$
+        - $-4+3i$
+        correct_answer: 2
+        explanation: 'Multiply top and bottom by $-i$ (the conjugate of $i$): $(3
+          + 4i)(-i) = -3i - 4i^{2} = 4 - 3i$, and $i(-i) = 1$. So the result is $4
+          - 3i$.'
+        concept_slugs:
+        - alg-complex-conjugates
+        citation: CLEP College Algebra objective 4.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-2-d
+        question_text: If $z = 4+3i$ and $\bar{z}$ is its complex conjugate, what
+          is $z + \bar{z}$?
+        options:
+        - $6i$
+        - $0$
+        - $8+6i$
+        - $8$
+        correct_answer: 3
+        explanation: 'The conjugate of $4 + 3i$ is $4 - 3i$. Adding: the imaginary
+          parts cancel and the real parts add, so $z + \bar{z} = 8$, twice the real
+          part.'
+        concept_slugs:
+        - alg-complex-conjugates
+        citation: CLEP College Algebra objective 4.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-2-e
+        question_text: Simplify $\sqrt{-36}+\sqrt{-4}$.
+        options:
+        - $8i$
+        - $-8$
+        - $8$
+        - $4i$
+        correct_answer: 0
+        explanation: $\sqrt{-36} = 6i$ and $\sqrt{-4} = 2i$, so the sum is $8i$. Write
+          each as a multiple of $i$ before combining.
+        concept_slugs:
+        - alg-imaginary-unit
+        citation: CLEP College Algebra objective 4.2; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What is the definition of i and what is i^2?
       back: i = sqrt(-1), and i^2 = -1.
@@ -4899,6 +6241,82 @@ domains:
         concept_slugs:
         - alg-infinite-geometric-series
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-4-3-a
+        question_text: In the arithmetic sequence $3, 10, 17, \ldots$, which term
+          is $101$?
+        options:
+        - The 98th
+        - The 15th
+        - The 14th
+        - The 16th
+        correct_answer: 1
+        explanation: 'The $n$th term is $3 + 7(n - 1)$. Set it equal to $101$: $7(n
+          - 1) = 98$, so $n - 1 = 14$ and $n = 15$.'
+        concept_slugs:
+        - alg-arithmetic-sequences
+        citation: CLEP College Algebra objective 4.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-3-b
+        question_text: An arithmetic series has 12 terms. Its first term is 5 and
+          its last term is 49. What is its sum?
+        options:
+        - $54$
+        - $594$
+        - $324$
+        - $648$
+        correct_answer: 2
+        explanation: 'The sum of an arithmetic series is the number of terms times
+          the average of the first and last terms: $12 \times \frac{5 + 49}{2} = 12
+          \times 27 = 324$.'
+        concept_slugs:
+        - alg-arithmetic-sequences
+        citation: CLEP College Algebra objective 4.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-3-c
+        question_text: Find the sum $20 - 10 + 5 - \cdots$.
+        options:
+        - $40$
+        - $\frac{20}{3}$
+        - $30$
+        - $\frac{40}{3}$
+        correct_answer: 3
+        explanation: The common ratio is $\frac{-10}{20} = -\frac{1}{2}$, and $|r|
+          < 1$, so the sum is $\frac{a}{1 - r} = \frac{20}{3/2} = \frac{40}{3}$. Using
+          $r = \frac{1}{2}$ instead would give $40$.
+        concept_slugs:
+        - alg-infinite-geometric-series
+        citation: CLEP College Algebra objective 4.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-3-d
+        question_text: Which of these lists could be the start of a geometric sequence?
+        options:
+        - $-2, 6, -18, 54$
+        - $-2, 4, -6, 8$
+        - $1, 4, 9, 16$
+        - $2, 4, 8, 14$
+        correct_answer: 0
+        explanation: 'A geometric sequence multiplies by the same ratio each time:
+          $-2, 6, -18, 54$ multiplies by $-3$ at every step. In $2, 4, 8, 14$ the
+          pattern breaks at the last term.'
+        concept_slugs:
+        - alg-infinite-geometric-series
+        citation: CLEP College Algebra objective 4.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-3-e
+        question_text: Find the sum $5 + 10 + 20 + \cdots + 640$.
+        options:
+        - $2555$
+        - $1275$
+        - $1280$
+        - $640$
+        correct_answer: 1
+        explanation: This geometric series has $a = 5$ and $r = 2$, and $640 = 5 \times
+          2^{7}$, so there are $8$ terms. $S = \frac{a(r^{n} - 1)}{r - 1} = 5(256
+          - 1) = 1275$.
+        concept_slugs:
+        - alg-infinite-geometric-series
+        citation: CLEP College Algebra objective 4.3; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What is the formula for the nth term of an arithmetic sequence?
       back: a_n = a_1 + (n - 1)d
@@ -5146,6 +6564,83 @@ domains:
         concept_slugs:
         - alg-combinations
         citation: OpenStax College Algebra 1e, CC BY 4.0
+      - id: clep-alg-pr-4-4-a
+        question_text: Evaluate $\frac{7!}{4!}$.
+        options:
+        - $6$
+        - $3$
+        - $210$
+        - $35$
+        correct_answer: 2
+        explanation: 'Cancel the shared factors: $\frac{7!}{4!} = 7 \times 6 \times
+          5 = 210$. Factorials do not divide like ordinary numbers, so $\frac{7!}{4!}$
+          is not $3!$ or $3$.'
+        concept_slugs:
+        - alg-factorials-permutations
+        citation: CLEP College Algebra objective 4.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-4-b
+        question_text: Seven people meet, and each person shakes hands once with every
+          other person. How many handshakes are there?
+        options:
+        - $42$
+        - $49$
+        - $14$
+        - $21$
+        correct_answer: 3
+        explanation: A handshake is an unordered pair of people, so count $\binom{7}{2}
+          = \frac{7 \times 6}{2} = 21$. Counting $7 \times 6 = 42$ counts each handshake
+          twice, once from each person.
+        concept_slugs:
+        - alg-combinations
+        citation: CLEP College Algebra objective 4.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-4-c
+        question_text: A code is made of 3 letters chosen from A, B, C, D and E. Letters
+          may repeat. How many codes are possible?
+        options:
+        - $125$
+        - $60$
+        - $10$
+        - $15$
+        correct_answer: 0
+        explanation: 'Each of the $3$ positions can be any of the $5$ letters, because
+          repeats are allowed: $5 \times 5 \times 5 = 125$. Without repeats it would
+          be $5 \times 4 \times 3 = 60$.'
+        concept_slugs:
+        - alg-factorials-permutations
+        citation: CLEP College Algebra objective 4.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-4-d
+        question_text: How many terms does the expansion of $(a+b)^{9}$ have after
+          like terms are combined?
+        options:
+        - $512$
+        - $10$
+        - $9$
+        - $18$
+        correct_answer: 1
+        explanation: The expansion of $(a + b)^{n}$ has $n + 1$ terms, from $a^{n}$
+          down to $b^{n}$. For $n = 9$ that is $10$ terms. The value $512 = 2^{9}$
+          is the sum of the coefficients, not the number of terms.
+        concept_slugs:
+        - alg-binomial-theorem
+        citation: CLEP College Algebra objective 4.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
+      - id: clep-alg-pr-4-4-e
+        question_text: What is the sum of the coefficients in the expansion of $(2x-1)^{4}$?
+        options:
+        - $16$
+        - $0$
+        - $1$
+        - $81$
+        correct_answer: 2
+        explanation: 'Setting $x = 1$ adds up all the coefficients: $(2 - 1)^{4} =
+          1$. Ignoring the signs would give $(2 + 1)^{4} = 81$.'
+        concept_slugs:
+        - alg-binomial-theorem
+        citation: CLEP College Algebra objective 4.4; OpenStax College Algebra 1e,
+          CC BY 4.0 (alignment only; original item)
     flashcards:
     - front: What is the key difference between a permutation and a combination?
       back: In a permutation, ORDER MATTERS (P(n, r) = n!/(n-r)!); in a combination,

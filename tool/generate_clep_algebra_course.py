@@ -29,6 +29,11 @@ from tool.curriculum_clep_algebra.formative_lesson_questions import FORMATIVE_QU
 from tool.check_notation import wrap_bare_latex_option
 
 OUTPUT_PATH = ROOT / "content/clep_college_algebra.yaml"
+# Graded practice items (plan v1.2 D-14): written and reviewed in
+# content/practice/, checked by tool/verify_practice_items.py. Only items whose
+# independent review approved them are copied into the lessons.
+PRACTICE_PATH = ROOT / "content/practice/clep_college_algebra.yaml"
+PRACTICE_ID_PATTERN = re.compile(r"^clep-alg-pr-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 ALL_DOMAINS = [
     DOMAIN_01,
@@ -49,6 +54,28 @@ def str_multiline_representer(dumper: yaml.SafeDumper, data: str):
 
 
 CleanYamlDumper.add_representer(str, str_multiline_representer)
+
+
+def approved_practice_by_objective(path: Path = PRACTICE_PATH) -> dict[str, list[dict]]:
+    """Approved practice items as lesson questions, grouped by objective code."""
+    if not path.exists():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out: dict[str, list[dict]] = {}
+    for item in data.get("items") or []:
+        review = item.get("review")
+        if not (isinstance(review, dict) and review.get("review_status") == "approved"):
+            continue
+        out.setdefault(str(item["objective"]), []).append({
+            "id": item["id"],
+            "question_text": item["prompt"],
+            "options": list(item["response_spec"]["options"]),
+            "correct_answer": item["scoring_spec"]["correct_index"],
+            "explanation": item["explanation"],
+            "concept_slugs": list(item["concept_slugs"]),
+            "citation": item["citation"],
+        })
+    return out
 
 
 def build_manifest() -> dict:
@@ -120,7 +147,10 @@ def build_manifest() -> dict:
             # tests, not to all of its objective's; lessons and items unchanged.
             # 2026-R5 (2026-12-03): 22 more held-out checks, for the 11 concepts the
             # diagnostic had no question about; lessons and items unchanged.
-            "version_code": "2026-R5",
+            # 2026-R6 (2026-12-08): 100 graded practice questions, five per
+            # objective (content/practice/clep_college_algebra.yaml), so each
+            # objective has 10 graded items (plan v1.2 D-14).
+            "version_code": "2026-R6",
             "version_title": "CLEP College Algebra (2026)",
             "version_description": "Covers all 4 topic areas of the College Board's CLEP College Algebra exam. Made by LearningApp, with references to OpenStax College Algebra 1e. Not a College Board course.",
             # Content freshness plan: an official exam (V3), re-checked against
@@ -161,6 +191,7 @@ def build_manifest() -> dict:
     }
 
     # Populate formative questions and tag protected simulation assessment items
+    practice = approved_practice_by_objective()
     for d in manifest["domains"]:
         for o in d.get("objectives", []):
             for l in o.get("lessons", []):
@@ -181,6 +212,9 @@ def build_manifest() -> dict:
                     spec = item.get("response_spec") or {}
                     if "options" in spec:
                         spec["options"] = [wrap_bare_latex_option(o) for o in spec["options"]]
+                # Reviewed practice items follow the two lesson questions, copied
+                # exactly as written (each objective has one lesson).
+                l["questions"] = l["questions"] + practice.get(str(o.get("code")), [])
 
                 # Tag all 60 simulation assessment items with explicit bank, protection, and domain metadata
                 for item in l.get("assessment_items", []):
@@ -228,7 +262,8 @@ def validate_manifest_invariants(manifest: dict):
                 assert len(l.get("concept_slugs", [])) > 0, "Lesson missing concept_slugs"
                 assert len(l.get("blocks", [])) >= 5, f"Lesson {l.get('title')} has fewer than 5 instructional blocks"
                 assert len(l.get("terms", [])) >= 4, f"Lesson {l.get('title')} has fewer than 4 terms"
-                assert len(l.get("questions", [])) == 2, f"Lesson {l.get('title')} does not have exactly 2 formative questions"
+                formative = [q for q in l.get("questions", []) if not str(q.get("id", "")).startswith("clep-alg-pr-")]
+                assert len(formative) == 2, f"Lesson {l.get('title')} does not have exactly 2 formative questions"
 
                 items = l.get("assessment_items", [])
                 domain_items += len(items)
@@ -267,7 +302,8 @@ def validate_stable_ids(manifest: dict):
 
     IDs are authored in tool/curriculum_clep_algebra (never only in the YAML),
     use the prefix alg-sim- (simulation) or alg-fmt- (formative), and are
-    immutable: change an ID only when an item's meaning is replaced.
+    immutable: change an ID only when an item's meaning is replaced. Graded
+    practice questions keep their content/practice IDs (clep-alg-pr-).
     """
     seen: dict[str, str] = {}
     counts = {"sim": 0, "fmt": 0}
@@ -278,6 +314,11 @@ def validate_stable_ids(manifest: dict):
                     for itm in l.get(key, []):
                         item_id = itm.get("id")
                         where = f"lesson {l.get('title')!r} {key}"
+                        if key == "questions" and isinstance(item_id, str) and item_id.startswith("clep-alg-pr-"):
+                            assert PRACTICE_ID_PATTERN.match(item_id), f"{where}: malformed practice id {item_id!r}"
+                            assert item_id not in seen, f"{where}: duplicate id {item_id!r} (also in {seen[item_id]})"
+                            seen[item_id] = where
+                            continue
                         assert isinstance(item_id, str) and STABLE_ID_PATTERN.match(item_id), (
                             f"{where}: missing or malformed id {item_id!r}"
                         )

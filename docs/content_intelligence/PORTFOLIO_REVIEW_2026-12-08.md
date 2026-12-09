@@ -58,7 +58,7 @@ All production figures were read on 2026-12-08 with read-only queries, as a visi
 | GED, English language learning, trades, healthcare | Research only | **No action** | Still no source or demand evidence. Healthcare and licensing stay T3 |
 
 Order of the next work:
-1. CLEP College Algebra practice depth (5 → 10 per objective).
+1. CLEP College Algebra practice depth (5 → 10 per objective). **Built 2026-12-08 as version `2026-R6`.** It adds 100 original practice questions, 5 per objective, in `content/practice/clep_college_algebra.yaml`. They passed an independent AI review in three passes: the first approved 86 and rejected 14 as too close to existing items; the second approved all 14 replacements; the third approved the LaTeX rewrite of the explanations. The evidence is in `content/practice/reviews/2026-12-08/clep_college_algebra/`. `tool/generate_clep_algebra_course.py` copies approved items into each lesson's questions.
 2. CLEP Introductory Psychology practice depth (to 10 per objective).
 3. The next portfolio review on 2027-01-08.
 

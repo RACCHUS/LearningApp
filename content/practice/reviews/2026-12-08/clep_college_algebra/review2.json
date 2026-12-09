@@ -1,0 +1,198 @@
+[
+ {
+  "id": "clep-alg-pr-1-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Concept now alg-polynomial-arithmetic matches the item. Not a copy of held-out (x+4)(x^2-2x)-(x^3-5x)."
+ },
+ {
+  "id": "clep-alg-pr-1-5-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-5-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-5-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-6-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Non-blocking: easy; same concept as lesson conjugate question but a different task and answer."
+ },
+ {
+  "id": "clep-alg-pr-4-4-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-4-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Non-blocking: repeats-allowed counting is the multiplication principle, a loose fit for the concept alg-factorials-permutations. Contrasts with held-out no-repeat PIN item but has a different answer."
+ },
+ {
+  "id": "clep-alg-pr-4-4-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Non-blocking: easy recall item."
+ }
+]

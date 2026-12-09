@@ -1,0 +1,1402 @@
+[
+ {
+  "id": "clep-alg-pr-1-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-1-c",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "Near-copy of lesson exam item 4.8e8 / 1.2e-4: same quotient type and the same mantissa quotient (4). Change the structure or numbers."
+ },
+ {
+  "id": "clep-alg-pr-1-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Concept alg-rational-exponents is a poor label for radical simplification; consider a radicals concept. Similar to held-out sqrt72+sqrt50."
+ },
+ {
+  "id": "clep-alg-pr-1-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-2-d",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "Difference of cubes with the same shape as lesson exam item 27x^3 - 64; only the numbers change."
+ },
+ {
+  "id": "clep-alg-pr-1-2-e",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "fail",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Concept alg-factoring-techniques, but the item is plain polynomial subtraction and no factoring is tested. Relabel the concept or replace the item."
+ },
+ {
+  "id": "clep-alg-pr-1-3-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-3-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-3-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Same type as held-out 3/x - 2/(x+1) and lesson 2/(x-3)+5/(x+2)."
+ },
+ {
+  "id": "clep-alg-pr-1-3-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-3-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-4-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-4-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-4-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-4-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-4-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-5-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "log_3 81 is also a piece of a lesson exam item."
+ },
+ {
+  "id": "clep-alg-pr-1-5-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-5-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-1-5-d",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "log_9 27 = 3/2 has the same method and the same answer as held-out check log_4 8 = 3/2. A learner could memorize it."
+ },
+ {
+  "id": "clep-alg-pr-1-5-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-1-d",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "Uses exactly the lesson exam item numbers (3.50 flat plus 2.25 per mile); the same problem with a new total. Also close to the held-out plumber item."
+ },
+ {
+  "id": "clep-alg-pr-2-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-2-e",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "Mirror of lesson exam item x^2 - 6x + k with one repeated root (answer 6 vs 9); trivially changed."
+ },
+ {
+  "id": "clep-alg-pr-2-3-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Close in structure to lesson sqrt(2x+7) - x = 2."
+ },
+ {
+  "id": "clep-alg-pr-2-3-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-3-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-3-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-3-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-4-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-4-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-4-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-4-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-4-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-5-a",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "Same type and bases (4 and 8) as lesson exam item 4^(2x-1) = 8^(x+2); only the exponents change."
+ },
+ {
+  "id": "clep-alg-pr-2-5-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-5-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-2-5-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Tripling variant of held-out bacteria doubling item."
+ },
+ {
+  "id": "clep-alg-pr-2-5-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-1-b",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "Same form as lesson exam item sqrt(x-2)/(x-5); only the constants change."
+ },
+ {
+  "id": "clep-alg-pr-3-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-2-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-3-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-3-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-3-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-3-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-3-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-4-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-4-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-4-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-4-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-4-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-5-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-5-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-5-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-5-d",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "Uses the same function (2x+1)/(x-3) as lesson exam item \"find the inverse\"; this asks for one value of it."
+ },
+ {
+  "id": "clep-alg-pr-3-5-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-6-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-6-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-6-c",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "Same type as lesson question (4x-1)/(2x+5) with the same denominator; trivially changed numerator."
+ },
+ {
+  "id": "clep-alg-pr-3-6-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-3-6-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Same type as held-out slant asymptote item."
+ },
+ {
+  "id": "clep-alg-pr-4-1-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Same type as held-out \"Which number is prime?\"."
+ },
+ {
+  "id": "clep-alg-pr-4-1-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-1-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Same type as held-out GCF of 84 and 120."
+ },
+ {
+  "id": "clep-alg-pr-4-1-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-1-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-2-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-2-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-2-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-2-d",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "Same as lesson question \"complex conjugate of 7 - 3i\" with different numbers."
+ },
+ {
+  "id": "clep-alg-pr-4-2-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-3-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-3-b",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-3-c",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": "Same type as lesson/held-out infinite geometric sums; alternating ratio makes it a variation."
+ },
+ {
+  "id": "clep-alg-pr-4-3-d",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-3-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-4-a",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ },
+ {
+  "id": "clep-alg-pr-4-4-b",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "C(8,3) is the very same value as lesson exam item (binom 8 choose 3); only wrapped in a pizza story."
+ },
+ {
+  "id": "clep-alg-pr-4-4-c",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "Same ordered-selection type as lesson exam item (10 competitors, 3 medals) and held-out club officers, with new numbers."
+ },
+ {
+  "id": "clep-alg-pr-4-4-d",
+  "verdict": "rejected",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "fail",
+   "explanation": "pass"
+  },
+  "notes": "The x^2 coefficient of (x-3)^4 is 54, the same as the third term of held-out (x+3)^4; the sign change does not stop memorization."
+ },
+ {
+  "id": "clep-alg-pr-4-4-e",
+  "verdict": "approved",
+  "checks": {
+   "correct": "pass",
+   "single_answer": "pass",
+   "distractors": "pass",
+   "clear": "pass",
+   "aligned": "pass",
+   "original": "pass",
+   "explanation": "pass"
+  },
+  "notes": ""
+ }
+]

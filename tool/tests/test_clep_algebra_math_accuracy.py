@@ -49,6 +49,11 @@ def _load():
                 for item in lesson.get("assessment_items", []):
                     simulation[item["id"]] = item
                 for question in lesson.get("questions", []):
+                    # Graded practice items (clep-alg-pr-*) are copied from
+                    # content/practice/ and checked there by their own SymPy
+                    # verify blocks (tool/verify_practice_items.py).
+                    if question["id"].startswith("clep-alg-pr-"):
+                        continue
                     formative[question["id"]] = question
     return simulation, formative
 
