@@ -102,7 +102,7 @@ Local hardware is not the production instance. Use these to compare changes agai
 | Lint | Count | Action |
 |---|---|---|
 | `auth_rls_initplan` (WARN) | 123 | **Fixed:** migration `20261201020000` |
-| `multiple_permissive_policies` (WARN) | 91 | Not changed. Merging policies changes how access is expressed, so each table needs its own review. |
+| `multiple_permissive_policies` (WARN) | 91 | **Fixed 2026-12-09** (migration `20261213350000`), reviewed table by table: 26 table/SELECT overlaps. FOR ALL write policies whose rows the read policy already admits were split into INSERT/UPDATE/DELETE. Where two read policies differ, the conditions were merged with OR. Community and educator tables keep a separate anon policy, because anon may not execute `private.is_moderator()`. Access is unchanged. `ana_006_rls_initplan_test.sql` now fails on any new overlap. |
 | `unindexed_foreign_keys` (INFO) | 92 | Not changed. Per plan §10, index only query patterns we can justify; with no traffic there is no evidence yet. |
 | `unused_index` (INFO) | 143 | Not changed. With no traffic every index looks unused; re-check once real usage exists. |
 | `no_primary_key` (INFO) | 4 | Not changed |

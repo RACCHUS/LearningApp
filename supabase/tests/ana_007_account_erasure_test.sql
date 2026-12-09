@@ -76,14 +76,12 @@ INSERT INTO public.curriculum_node_concepts (curriculum_node_id, concept_id) VAL
 INSERT INTO public.user_concept_state (user_id, concept_id) VALUES
  ('a0070000-0000-4000-8000-000000000001', 'a0070000-0000-4000-8000-000000000401');
 
--- Paths, courses, study sets, snapshots, contexts, evidence, skill results.
+-- Paths, courses, study sets, contexts, evidence, skill results.
 INSERT INTO public.career_paths (title, slug, created_by, is_official) VALUES
  ('ana007-private path', 'ana007-private-path', 'a0070000-0000-4000-8000-000000000001', false),
  ('ana007-kept path', 'ana007-kept-path', 'a0070000-0000-4000-8000-000000000001', true);
 INSERT INTO public.courses (user_id, title) VALUES ('a0070000-0000-4000-8000-000000000001', 'ana007-private course');
 INSERT INTO public.study_sets (user_id, title) VALUES ('a0070000-0000-4000-8000-000000000001', 'ana007-private set');
-INSERT INTO public.user_data_snapshots (user_id, snapshot_type, snapshot_data) VALUES
- ('a0070000-0000-4000-8000-000000000001', 'full_reset', '{"note":"ana007-private"}');
 INSERT INTO public.learning_contexts (user_id, label, root_type, root_id) VALUES
  ('a0070000-0000-4000-8000-000000000001', 'ana007-private context', 'lesson', 'ana007');
 INSERT INTO public.learning_events (user_id, event_type, item_type, item_id) VALUES

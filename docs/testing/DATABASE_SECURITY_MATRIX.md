@@ -12,14 +12,14 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 164 test files, 4432 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 164 test files, 4426 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
 | Area | Files | Planned assertions | Files testing `anon` | Files with ≥2 identity switches | Denial checks | Privilege checks | RLS checks |
 |---|---|---|---|---|---|---|---|
 | Analytics, privacy & retention | 4 | 79 | 1 | 3 | 27 | 13 | 0 |
-| Learner progress & events | 10 | 267 | 8 | 8 | 87 | 28 | 0 |
+| Learner progress & events | 10 | 260 | 8 | 8 | 78 | 26 | 0 |
 | Assessment, grading & simulation | 21 | 551 | 5 | 13 | 212 | 71 | 5 |
 | Excel / software-learning uploads & storage | 5 | 0 + 5 no_plan | 1 | 4 | 46 | 32 | 3 |
 | Community, educators & moderation | 6 | 299 | 3 | 4 | 100 | 4 | 0 |
@@ -28,13 +28,14 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 4 | 465 | 4 | 0 | 223 | 19 | 3 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 76 | 1964 | 27 | 42 | 534 | 161 | 8 |
+| Other | 76 | 1965 | 27 | 42 | 534 | 161 | 8 |
 
 ## Files with no security signal
 
 No denial, privilege or RLS check and fewer than two identity switches. These may be integrity, performance or contract tests rather than security tests. Review whether their area needs a negative-path check.
 
-- `ana_006_rls_initplan_test.sql` (Other, 3 assertions)
+- `ana_001a_legacy_progress_repro_test.sql` (Learner progress & events, 5 assertions)
+- `ana_006_rls_initplan_test.sql` (Other, 4 assertions)
 - `assessment_numeric_entry_grading_test.sql` (Assessment, grading & simulation, 14 assertions)
 - `clep_psychology_simulation_test.sql` (Assessment, grading & simulation, 14 assertions)
 - `companion_embeds_activation_test.sql` (Other, 6 assertions)
@@ -59,14 +60,14 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `ana_103_product_privacy_controls_test.sql` | Analytics, privacy & retention | 30 | authenticated | 5 | 7 | 4 | 0 |
 | `ana_103_product_release_latch_test.sql` | Analytics, privacy & retention | 12 | authenticated | 3 | 2 | 0 | 0 |
 | `ana_103_retention_rate_security_test.sql` | Analytics, privacy & retention | 9 | — | 0 | 3 | 3 | 0 |
-| `ana_001a_legacy_progress_repro_test.sql` | Learner progress & events | 7 | — | 0 | 7 | 0 | 0 |
+| `ana_001a_legacy_progress_repro_test.sql` | Learner progress & events | 5 | — | 0 | 0 | 0 | 0 |
 | `ana_001a_progress_contract_red_test.sql` | Learner progress & events | 8 | — | 0 | 1 | 2 | 0 |
 | `ana_001b_learner_progress_rpc_test.sql` | Learner progress & events | 28 | anon, authenticated | 3 | 10 | 6 | 0 |
 | `item_analytics_and_readiness_v2_test.sql` | Learner progress & events | 44 | anon, authenticated | 4 | 6 | 0 | 0 |
 | `learning_events_and_server_scoring_test.sql` | Learner progress & events | 35 | anon, authenticated | 3 | 16 | 0 | 0 |
 | `learning_events_rpc_only_security_test.sql` | Learner progress & events | 20 | anon, authenticated | 2 | 9 | 7 | 0 |
 | `learning_events_strict_rules_test.sql` | Learner progress & events | 29 | anon, authenticated | 2 | 4 | 0 | 0 |
-| `study_progress_and_grants_security_test.sql` | Learner progress & events | 38 | anon, authenticated, service_role | 4 | 14 | 7 | 0 |
+| `study_progress_and_grants_security_test.sql` | Learner progress & events | 33 | anon, authenticated, service_role | 4 | 12 | 5 | 0 |
 | `tel_01b_context_fast_preferences_test.sql` | Learner progress & events | 28 | anon, authenticated | 3 | 8 | 6 | 0 |
 | `user_xp_security_test.sql` | Learner progress & events | 30 | anon, authenticated, service_role | 3 | 12 | 0 | 0 |
 | `assessment_item_grading_test.sql` | Assessment, grading & simulation | 22 | anon, authenticated | 1 | 4 | 3 | 0 |
@@ -144,7 +145,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `manager_mode_test.sql` | People & Manager mode | 91 | anon, authenticated | 1 | 45 | 5 | 1 |
 | `schema_drift_backfill_test.sql` | Schema integrity | 8 | — | 0 | 0 | 0 | 0 |
 | `ai_managed_free_tier_test.sql` | Other | 29 | anon, authenticated | 3 | 6 | 0 | 0 |
-| `ana_006_rls_initplan_test.sql` | Other | 3 | — | 0 | 0 | 0 | 0 |
+| `ana_006_rls_initplan_test.sql` | Other | 4 | — | 0 | 0 | 0 | 0 |
 | `ana_007_account_erasure_test.sql` | Other | 34 | anon, authenticated | 3 | 8 | 1 | 0 |
 | `ana_007_self_service_deletion_test.sql` | Other | 33 | anon, authenticated | 1 | 19 | 4 | 0 |
 | `ana_010_catalog_scope_visibility_test.sql` | Other | 36 | anon, authenticated | 2 | 1 | 2 | 0 |
