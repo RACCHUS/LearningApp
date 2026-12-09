@@ -4,14 +4,30 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/models/learning_target.dart';
+import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
+import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/services/pre_reader_audio_service.dart';
 import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/learn/zero_state.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_entry_banner.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
+
+class _RecordingSpeech extends PreReaderAudioService {
+  final List<String> lines = <String>[];
+
+  @override
+  Future<void> speak(
+    String text, {
+    PreReaderTrack track = PreReaderTrack.adult,
+    double? customRate,
+  }) async {
+    lines.add(text);
+  }
+}
 
 class _Auth extends StateNotifier<AuthState> implements AuthNotifier {
   _Auth(super.state);
@@ -247,6 +263,22 @@ void main() {
       final note = LearnZeroState.guestNote.toLowerCase();
       expect(note, contains('can keep'));
       expect(note, isNot(contains('everywhere')));
+      // It recommends logging in, in the words of the "Log in" button.
+      expect(note, contains('log in'));
+      expect(note, isNot(contains('sign in')));
+    });
+
+    testWidgets('the guest note can be heard, not only read', (tester) async {
+      final speech = _RecordingSpeech();
+      await pump(
+        tester,
+        router(),
+        overrides: [preReaderAudioServiceProvider.overrideWithValue(speech)],
+      );
+      await tester.tap(find.byKey(const Key('zero-guest-note-listen')));
+      await tester.pump();
+      expect(speech.lines, [LearnZeroState.guestNoteSpoken]);
+      expect(LearnZeroState.guestNoteSpoken.toLowerCase(), contains('log in'));
     });
 
     testWidgets('signed-in learners do not see the guest note', (tester) async {
