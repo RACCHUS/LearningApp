@@ -1,6 +1,6 @@
 # Portfolio review 2026-11-30 (ingestion plan v1.2, IN-9)
 
-Decided by Claude (AI agent) under the owner's delegation ("It's all your calls", 2026-11-24). First portfolio review under plan §17. Next review: **2026-12-31** (monthly for active work; demand evidence quarterly, next 2027-02-28). No recurring job is created; the review is run by hand.
+Decided by Claude (AI agent) under the owner's delegation ("It's all your calls", 2026-11-24). First portfolio review under plan §17. Next review: **2026-12-31** (run early on 2026-12-08: [PORTFOLIO_REVIEW_2026-12-08.md](PORTFOLIO_REVIEW_2026-12-08.md)) (monthly for active work; demand evidence quarterly, next 2027-02-28). No recurring job is created; the review is run by hand.
 
 ## 1. Inputs
 
