@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/data/help_topics.dart';
+import 'package:learning_pwa/models/governance/site_feature_keys.dart';
 import 'package:learning_pwa/services/help_search_service.dart';
 
 void main() {
@@ -11,6 +12,17 @@ void main() {
     expect(firstTitle('timer'), 'Study timer & breaks');
     expect(firstTitle('pomodoro'), 'Study timer & breaks');
     expect(firstTitle('break'), 'Study timer & breaks');
+  });
+
+  test('résumé, job, licence and business words find Use what you learned', () {
+    for (final q in ['resume', 'CV', 'licence', 'license', 'start a business', 'apprenticeship', 'league']) {
+      expect(firstTitle(q), 'Use what you learned', reason: q);
+    }
+    expect(service.search(helpTopics, 'resume').map((t) => t.title), contains('Hear, pause, and replay'),
+        reason: 'playback is still found for "resume"');
+    final topic = helpTopics.singleWhere((t) => t.id == 'put-it-to-use');
+    expect(topic.featureKey, SiteFeatureKeys.learningPutItToUse, reason: 'hidden while the switch is off');
+    expect(topic.actionRoute, '/put-it-to-use');
   });
 
   test('goal finds Daily study goal', () {

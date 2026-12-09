@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
+import 'package:learning_pwa/models/put_to_use/put_to_use_texts.dart';
+import 'package:learning_pwa/providers/put_it_to_use_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_center_sheet.dart';
 import 'package:learning_pwa/widgets/learn/example_goals.dart';
@@ -153,6 +155,10 @@ class LearnZeroState extends StatelessWidget {
             style: _mainChoiceStyle,
           ),
         ),
+        // For people who already finished something, here or elsewhere
+        // (learning.put_it_to_use). Right under the two choices, and small,
+        // so the reading card stays on a phone's first screen.
+        const _PutItToUseLink(),
       ];
       extras = [
         const ExampleGoals(),
@@ -232,6 +238,28 @@ class LearnZeroState extends StatelessWidget {
   static final ButtonStyle _mainChoiceStyle = FilledButton.styleFrom(
     minimumSize: const Size.fromHeight(52),
   );
+}
+
+/// "Already learned something? Put it to use →" (NS-9). Hidden while the
+/// switch is off and on a child's profile.
+class _PutItToUseLink extends ConsumerWidget {
+  const _PutItToUseLink();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(putItToUseEnabledProvider)) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: DesignTokens.space1),
+      child: Center(
+        child: TextButton(
+          key: const Key('zero-put-it-to-use-link'),
+          style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+          onPressed: () => context.push('/put-it-to-use'),
+          child: const Text(PutToUseTexts.learnLink, textAlign: TextAlign.center),
+        ),
+      ),
+    );
+  }
 }
 
 /// Two equal-size choices: side by side when there's room, stacked on

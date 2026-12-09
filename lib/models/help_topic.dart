@@ -30,6 +30,10 @@ class HelpTopic {
   final String? actionLabel;
   final String? actionRoute;
 
+  /// A site feature switch this topic is about. While it is off the topic is
+  /// left out of Help, so Help never points at something hidden.
+  final String? featureKey;
+
   const HelpTopic({
     required this.id,
     required this.category,
@@ -39,6 +43,7 @@ class HelpTopic {
     this.keywords = const [],
     this.actionLabel,
     this.actionRoute,
+    this.featureKey,
   });
 
   String get searchableText => [

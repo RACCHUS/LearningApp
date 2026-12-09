@@ -318,3 +318,13 @@ Training & apprenticeships, step NS-7 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_
 | # | Finding | Resolution |
 |---|---|---|
 | **J12** | **A learner who picks a job doesn't know where to train for it, whether apprenticeships exist, or which licenses their state lists** (plan §4.4–§4.5). CareerOneStop's lists can't be downloaded automatically (HTTP 403), and a copied license list would go stale and read like a requirement check. | [`../library.md`](../library.md) §5.4: two `training` directory sections (national finders, then Florida) and, on the occupation page, links built on the device to O*NET OnLine's training, license and certification lists for the job and the learner's state, with the note that the issuer decides what each needs. Nothing is copied or ranked. |
+
+### 1.28 Changes in v1.25 (2026-12-09)
+
+Put it to use and What I've learned, steps NS-9 and NS-10 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §14, behind `learning.put_it_to_use` and `learning.learned_items` (both off). The owner chose this layout ("A plus B, no C") and the sections on 2026-12-09; the words and turning the switches on still need the owner's yes.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **J13** | **People who already finished a course, certificate or degree can't get to the "what now" tools** (walk of 2026-12-09). Next steps sat about eleven phone screens down Library; searching Library for "resume", "school" or "apprenticeship" found nothing; Help's search for "resume" opened audio playback; checklists showed only on a goal page; nothing covered licences after the exam, starting a business or hobbies. | [`../library.md`](../library.md) §5.4: one page, **Put it to use** / **Use what you learned**, reached from a Library row under Résumé, a small Learn link ([`../learn.md`](../learn.md) §5.1A), a Library search result and a Help topic. Six sections with official links, each with a line for when the link doesn't open, and a copyable prompt for any AI. No fourth destination. |
+| **J14** | **The app can't know what someone learned elsewhere**, so it can't point them anywhere useful or fill in their résumé. | **What I've learned**: a private list (account when signed in, browser for guests, never for children), self-reported and never readiness evidence, which orders the sections and feeds the AI prompt and the résumé. One line on Progress ([`../progress.md`](../progress.md)). |
+

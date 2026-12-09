@@ -8,6 +8,7 @@ import 'package:learning_pwa/providers/available_lessons_provider.dart';
 import 'package:learning_pwa/providers/canonical_taxonomy_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
+import 'package:learning_pwa/providers/put_it_to_use_provider.dart';
 import 'package:learning_pwa/providers/resume_provider.dart';
 import 'package:learning_pwa/providers/scope_resolver_provider.dart';
 import 'package:learning_pwa/screens/library/library_screen.dart';
@@ -30,10 +31,11 @@ class _NoTargetsService implements LearningTargetService {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  Widget app({required bool enabled}) => ProviderScope(
+  Widget app({required bool enabled, bool putToUse = false}) => ProviderScope(
     overrides: [
       authProvider.overrideWith((ref) => FakeAuth(GuestMode())),
       resumeBuilderEnabledProvider.overrideWithValue(enabled),
+      putItToUseEnabledProvider.overrideWithValue(putToUse),
       learningContextsProvider.overrideWith(
         (ref) => LearningContextsNotifier.stub(const LearningContextsState()),
       ),
@@ -69,5 +71,33 @@ void main() {
     await tester.pumpWidget(app(enabled: false));
     await settle(tester);
     expect(find.byKey(const Key('library-resume')), findsNothing);
+  });
+
+  testWidgets('Put it to use: no row and no search result while off', (tester) async {
+    await tester.pumpWidget(app(enabled: true));
+    await settle(tester);
+    expect(find.byKey(const Key('library-put-it-to-use')), findsNothing);
+    await tester.enterText(find.byKey(const Key('library-search')), 'resume');
+    await settle(tester);
+    expect(find.byKey(const Key('library-search-put-it-to-use')), findsNothing);
+  });
+
+  testWidgets('Put it to use: a row near the top, and a result for job words', (tester) async {
+    await tester.pumpWidget(app(enabled: true, putToUse: true));
+    await settle(tester);
+    expect(find.byKey(const Key('library-put-it-to-use')), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.byKey(const Key('library-put-it-to-use'))).dy,
+      greaterThan(tester.getTopLeft(find.byKey(const Key('library-resume'))).dy),
+      reason: 'right under the Résumé row',
+    );
+    expect(find.byKey(const Key('library-next-steps')), findsNothing,
+        reason: 'the bottom Next steps list is inside Put it to use now');
+    await tester.enterText(find.byKey(const Key('library-search')), 'resume');
+    await settle(tester);
+    expect(find.byKey(const Key('library-search-put-it-to-use')), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('library-search')), 'photosynthesis');
+    await settle(tester);
+    expect(find.byKey(const Key('library-search-put-it-to-use')), findsNothing);
   });
 }

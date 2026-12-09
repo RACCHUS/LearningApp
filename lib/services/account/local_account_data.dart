@@ -4,6 +4,7 @@ import 'package:learning_pwa/services/account/guest_progress_adoption.dart';
 import 'package:learning_pwa/services/fast_preference_store.dart';
 import 'package:learning_pwa/services/hive_service.dart';
 import 'package:learning_pwa/services/people/family_device.dart';
+import 'package:learning_pwa/services/put_to_use/learned_item_store.dart';
 import 'package:learning_pwa/services/readiness_checklist_service.dart';
 import 'package:learning_pwa/services/resume/resume_store.dart';
 import 'package:learning_pwa/utils/account_owner.dart';
@@ -47,6 +48,7 @@ class LocalAccountData {
     'learning.backfill.v1.',
     'device_local_avatar_v2_',
     ReadinessChecklistStore.keyPrefix,
+    DeviceLearnedItemStore.keyPrefix,
     GuestProgressAdoption.declinedKeyPrefix,
     FamilyDevice.keyPrefix,
   ];

@@ -281,3 +281,11 @@ Browser-only, per account; nothing uploaded. Gates `learning.avatar_customizer`,
 - Résumé gate: that file; Hive `lib/services/resume/resume_store.dart` (cleared by `local_account_data.dart`); screen `/resume`; `resume_export.dart`; words `resume_texts.dart`.
 <!-- map-ref path="supabase/tests/resume_builder_device_only_test.sql" role="test" -->
 - Tests: that file (no server storage), `test/**/resume/`, avatar service test, `profile_display_name_test.dart`.
+
+## Put it to use {#put-to-use}
+
+One page for after learning (NS-9) and the learner's own list (NS-10). Gates `learning.put_it_to_use`, `learning.learned_items` (OFF; never on children's profiles).
+<!-- map-ref path="lib/providers/put_it_to_use_provider.dart" role="owner" -->
+- Gates and list: that file; stores `lib/services/put_to_use/learned_item_store.dart`; screens `/put-it-to-use(/:door)`; words `put_to_use_texts.dart`. Server: `20261213370000_put_it_to_use.sql`; directory topics in `content/pathways/`.
+<!-- map-ref path="supabase/tests/put_it_to_use_test.sql" role="test" -->
+- Tests: that file, `test/**/put_to_use/`.

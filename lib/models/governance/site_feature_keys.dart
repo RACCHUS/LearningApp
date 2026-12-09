@@ -84,6 +84,8 @@ abstract final class SiteFeatureKeys {
   static const String learningJobSearchGuide = 'learning.job_search_guide';
   static const String learningResumeBuilder = 'learning.resume_builder';
   static const String learningResumeFromApp = 'learning.resume_from_app';
+  static const String learningPutItToUse = 'learning.put_it_to_use';
+  static const String learningLearnedItems = 'learning.learned_items';
 
   static const Set<String> all = {
     telFast,
@@ -151,6 +153,8 @@ abstract final class SiteFeatureKeys {
     learningJobSearchGuide,
     learningResumeBuilder,
     learningResumeFromApp,
+    learningPutItToUse,
+    learningLearnedItems,
     contentSchoolsAndPrograms,
     contentPathwayDirectory,
   };

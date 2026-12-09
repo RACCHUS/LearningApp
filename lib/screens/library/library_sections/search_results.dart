@@ -16,6 +16,7 @@ extension _LibrarySearchResults on _LibraryScreenState {
     required List<KnowledgeConcept> concepts,
     required bool effectiveScoped,
     required bool showWordsResult,
+    required bool showPutItToUseResult,
     required int totalSearchResults,
   }) {
     return [
@@ -50,6 +51,15 @@ extension _LibrarySearchResults on _LibraryScreenState {
           ],
         ),
       ] else ...[
+        if (showPutItToUseResult)
+          ListTile(
+            key: const Key('library-search-put-it-to-use'),
+            leading: const Icon(Icons.rocket_launch_outlined),
+            title: const Text(PutToUseTexts.title),
+            subtitle: const Text(PutToUseTexts.libraryRowSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/put-it-to-use'),
+          ),
         if (showWordsResult)
           ListTile(
             key: const Key('library-search-words'),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:learning_pwa/widgets/put_to_use/learned_items_card.dart';
 import 'package:learning_pwa/widgets/analytics/analytics_opt_in_card.dart';
 import 'package:learning_pwa/widgets/people/people_progress_card.dart';
 import 'package:learning_pwa/models/retrieval_state.dart';
@@ -99,6 +100,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
           const SizedBox(height: DesignTokens.space4),
           const AnalyticsOptInCard(),
           const PeopleProgressCard(),
+          const LearnedItemsProgressLine(),
 
           if (_selectedTab == 0) ...[
             // CURRENT CONTEXT VIEW

@@ -72,6 +72,8 @@ import 'package:learning_pwa/screens/pathways/schools_programs_screen.dart'
     deferred as schools_programs;
 import 'package:learning_pwa/screens/pathways/pathway_topic_screen.dart'
     deferred as pathway_topic;
+import 'package:learning_pwa/screens/put_to_use/put_it_to_use_screen.dart'
+    deferred as put_it_to_use;
 import 'package:learning_pwa/models/pathways/pathway_texts.dart';
 import 'package:learning_pwa/screens/settings/product_analytics_privacy_screen.dart'
     deferred as product_analytics_privacy;
@@ -739,6 +741,24 @@ final routerProvider = Provider<GoRouter>((ref) {
             title: PathwayTexts.trainingTitle,
             intro: PathwayTexts.trainingIntro,
           ),
+        ),
+      ),
+      // Put it to use (learning.put_it_to_use, NS-9). Empty while the switch
+      // is off or on a child's profile.
+      GoRoute(
+        path: '/put-it-to-use',
+        name: 'put-it-to-use',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: put_it_to_use.loadLibrary,
+          builder: () => put_it_to_use.PutItToUseScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/put-it-to-use/:door',
+        name: 'put-it-to-use-door',
+        builder: (context, state) => DeferredLoaderWidget(
+          loader: put_it_to_use.loadLibrary,
+          builder: () => put_it_to_use.PutToUseDoorScreen(doorId: state.pathParameters['door']!),
         ),
       ),
       // Paying for school (content.pathway_directory, NS-6). Empty while

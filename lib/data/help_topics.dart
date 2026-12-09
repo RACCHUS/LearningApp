@@ -1,3 +1,4 @@
+import 'package:learning_pwa/models/governance/site_feature_keys.dart';
 import 'package:learning_pwa/models/help_topic.dart';
 
 const helpTopics = <HelpTopic>[
@@ -30,7 +31,9 @@ const helpTopics = <HelpTopic>[
     summary: 'Listen to instructions and control the sound.',
     body:
         'Tap the speaker to hear instructions. Use the playback controls to Pause, Resume, Restart, or Stop. Restart repeats the full instruction. If your device cannot resume at the exact word, playback may start again.',
-    keywords: ['listen', 'speaker', 'audio', 'pause', 'resume', 'replay', 'restart', 'stop'],
+    // Not 'resume': people typing it are mostly looking for a résumé (Use
+    // what you learned); the body still finds this topic for it.
+    keywords: ['listen', 'speaker', 'audio', 'pause', 'replay', 'restart', 'stop'],
   ),
   HelpTopic(
     id: 'letters-and-pictures',
@@ -236,5 +239,21 @@ const helpTopics = <HelpTopic>[
     keywords: ['sign in', 'login', 'account', 'settings', 'notifications', 'theme'],
     actionLabel: 'Open Settings',
     actionRoute: '/settings',
+  ),
+  HelpTopic(
+    id: 'put-it-to-use',
+    category: HelpCategory.goalsAndMotivation,
+    title: 'Use what you learned',
+    summary: 'Finished a course, certificate or degree? Find a job, school, licence, business help or your hobby.',
+    body:
+        'Open Put it to use from Learn or from the top of Library. It has your résumé, job-search tips, checklists, tests to get into school, schools and programs, paying for school, what to do after you pass a licence exam, how to start a business, and where to find clubs, leagues and events. Each official link says what to do if it does not open. You can also list what you have learned, here or anywhere else, and copy ready-made words to talk your plan through with any AI.',
+    keywords: [
+      'resume', 'résumé', 'cv', 'job', 'career', 'interview', 'school', 'college', 'fafsa', 'apprenticeship',
+      'training', 'licence', 'license', 'certificate', 'certification', 'degree', 'finished', 'graduated',
+      'business', 'hobby', 'sport', 'league', 'next step', 'what now', 'ai', 'chatgpt',
+    ],
+    actionLabel: 'Open Put it to use',
+    actionRoute: '/put-it-to-use',
+    featureKey: SiteFeatureKeys.learningPutItToUse,
   ),
 ];

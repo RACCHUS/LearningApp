@@ -1,13 +1,23 @@
 /// A section of the pathway directory (`get_pathway_directory`, migration
 /// 20261213320000): short, checked facts with official links.
 class PathwayEntry {
-  const PathwayEntry({required this.id, required this.title, required this.text, this.linkTitle, this.linkUrl});
+  const PathwayEntry({
+    required this.id,
+    required this.title,
+    required this.text,
+    this.linkTitle,
+    this.linkUrl,
+    this.fallback,
+  });
 
   final String id;
   final String title;
   final String text;
   final String? linkTitle;
   final String? linkUrl;
+
+  /// What to do when the link doesn't open ("search for ... on ..."), or null.
+  final String? fallback;
 
   static PathwayEntry? fromJson(Object? json) {
     if (json is! Map || json['id'] is! String || json['title'] is! String || json['text'] is! String) {
@@ -29,6 +39,9 @@ class PathwayEntry {
       text: json['text'] as String,
       linkTitle: title,
       linkUrl: url,
+      fallback: json['fallback'] is String && (json['fallback'] as String).trim().isNotEmpty
+          ? (json['fallback'] as String).trim()
+          : null,
     );
   }
 }
