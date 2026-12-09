@@ -6,6 +6,7 @@ import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
+import 'package:learning_pwa/providers/resume_from_app_provider.dart';
 import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/learn/zero_state.dart';
@@ -49,6 +50,15 @@ LearningTarget _goal(
   updatedAt: DateTime(2026, 12, 6),
 );
 
+/// A small stand-in for the O*NET job words file.
+const _jobsJson = '''
+{"release": "O*NET 31.0", "credit": "test", "skills": ["Speaking"],
+ "jobs": [
+  {"code": "29-1141.00", "title": "Registered Nurses", "skills": [0], "tasks": []},
+  {"code": "47-2111.00", "title": "Electricians", "skills": [0], "tasks": []}
+ ]}
+''';
+
 /// Guest with no example goals unless a test says otherwise.
 List<Override> _base({
   AuthState? auth,
@@ -56,6 +66,30 @@ List<Override> _base({
 }) => [
   authProvider.overrideWith((ref) => _Auth(auth ?? AuthInitial())),
   goalsWithContentProvider.overrideWith((ref) async => examples),
+  onetJobWordsLoaderProvider.overrideWithValue(() async => _jobsJson),
+];
+
+/// Library has one CLEP exam with lessons and an empty certification; no
+/// courses.
+List<Override> _catalog() => [
+  targetsListProvider.overrideWith((ref, args) async {
+    final all = [
+      _goal('clep-algebra', 'CLEP College Algebra'),
+      _goal(
+        'empty-cert',
+        'Cert with nothing yet',
+        type: TargetType.certification,
+      ),
+    ];
+    return all.where((t) {
+      final q = args.search?.toLowerCase();
+      if (q != null && !t.title.toLowerCase().contains(q)) return false;
+      if (args.types != null) return args.types!.contains(t.targetType);
+      if (args.type != null) return t.targetType == args.type;
+      return true;
+    }).toList();
+  }),
+  targetIdsWithContentProvider.overrideWith((ref) async => {'clep-algebra'}),
 ];
 
 /// Learn zero state v1.8 (docs/ui/learn.md §5.1A) and the optional
@@ -398,7 +432,11 @@ void main() {
     testWidgets('"I don\'t know" leads to Library filtered by the answer', (
       tester,
     ) async {
-      await pump(tester, router(initial: '/figure-it-out'));
+      await pump(
+        tester,
+        router(initial: '/figure-it-out'),
+        overrides: _catalog(),
+      );
       await tester.tap(find.byKey(const Key('figure-unsure-choice')));
       await tester.pumpAndSettle();
       expect(find.text('What would help you most?'), findsOneWidget);
@@ -408,10 +446,128 @@ void main() {
       expect(find.text('Library type=exam'), findsOneWidget);
     });
 
+    testWidgets('answers whose Library list would be empty are hidden', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        router(initial: '/figure-it-out'),
+        overrides: _catalog(),
+      );
+      await tester.tap(find.byKey(const Key('figure-unsure-choice')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('figure-option-exam')), findsOneWidget);
+      expect(
+        find.byKey(const Key('figure-option-certification')),
+        findsNothing,
+      );
+      expect(find.byKey(const Key('figure-option-course')), findsNothing);
+      expect(find.byKey(const Key('figure-option-career')), findsOneWidget);
+    });
+
+    testWidgets('answers stay while the catalog cannot be checked', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        router(initial: '/figure-it-out'),
+        overrides: [
+          targetsListProvider.overrideWith((ref, args) async => const []),
+          targetIdsWithContentProvider.overrideWith((ref) async => null),
+        ],
+      );
+      await tester.tap(find.byKey(const Key('figure-unsure-choice')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('figure-option-exam')), findsOneWidget);
+      expect(
+        find.byKey(const Key('figure-option-certification')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('figure-option-course')), findsOneWidget);
+    });
+
+    testWidgets('"Prepare for a job" searches jobs and opens the job page', (
+      tester,
+    ) async {
+      final r = GoRouter(
+        initialLocation: '/figure-it-out',
+        routes: [
+          GoRoute(
+            path: '/figure-it-out',
+            builder: (context, state) => const FigureItOutScreen(),
+          ),
+          GoRoute(
+            path: '/taxonomy/occupation/:code',
+            builder: (context, state) =>
+                Scaffold(body: Text('Job ${state.pathParameters['code']}')),
+          ),
+        ],
+      );
+      await pump(tester, r, overrides: _catalog());
+      await tester.tap(find.byKey(const Key('figure-unsure-choice')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('figure-option-career')));
+      await tester.pumpAndSettle();
+      expect(find.text('Which job?'), findsOneWidget);
+
+      await tester.enterText(
+        find.byKey(const Key('figure-goal-search')),
+        'nurse',
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Registered Nurses'), findsOneWidget);
+      expect(find.text('Electricians'), findsNothing);
+      expect(find.byKey(const Key('figure-onet-credit')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('figure-job-result-29-1141.00')));
+      await tester.pumpAndSettle();
+      expect(find.text('Job 29-1141.00'), findsOneWidget);
+    });
+
+    testWidgets('Back from the job search returns to the question', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        router(initial: '/figure-it-out'),
+        overrides: _catalog(),
+      );
+      await tester.tap(find.byKey(const Key('figure-unsure-choice')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('figure-option-career')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('figure-back-button')));
+      await tester.pumpAndSettle();
+      expect(find.text('What would help you most?'), findsOneWidget);
+    });
+
+    testWidgets('a search with no match says so and links to Library', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        router(initial: '/figure-it-out'),
+        overrides: _catalog(),
+      );
+      await tester.tap(find.byKey(const Key('figure-know-goal-choice')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('figure-goal-search')),
+        'zzzz',
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Nothing matches "zzzz"'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('figure-goal-browse-link')));
+      await tester.pumpAndSettle();
+      expect(find.text('Library search=zzzz'), findsOneWidget);
+    });
+
     testWidgets('Back returns to the first question, then leaves', (
       tester,
     ) async {
-      await pump(tester, router());
+      await pump(tester, router(), overrides: _catalog());
       await tester.tap(find.byKey(const Key('zero-figure-it-out-btn')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('figure-unsure-choice')));
@@ -473,6 +629,8 @@ void main() {
       expect(find.text('CLEP College Algebra'), findsOneWidget);
       expect(find.text('Algebra with nothing yet'), findsNothing);
       expect(find.text('My algebra'), findsNothing);
+      // No job title holds "algebra", so no Jobs heading.
+      expect(find.text('Jobs'), findsNothing);
 
       await tester.tap(
         find.byKey(const Key('figure-goal-result-clep-algebra')),

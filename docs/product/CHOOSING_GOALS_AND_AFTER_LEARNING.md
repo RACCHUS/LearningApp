@@ -21,6 +21,8 @@
 
 ## Part 2. Choosing: start from the reason
 
+> **Replaced on 2026-12-09** by [LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md](../../LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md). That plan is a fixed-question interview that first finds where the learner is in deciding, then asks about their starting level, and is always reachable. "What's it for?" survives as one of its questions. The text below is kept for history.
+
 Inside **Help me figure it out**, the "I don't know what I want yet" branch asks **"What's it for?"** first, with big picture cards that also work on the reading path (pictures plus spoken labels):
 
 | Card | Follow-up (at most two) | What the shortlist leans on |
@@ -89,7 +91,7 @@ A **"You're ready — what's next?"** screen appears when the existing readiness
 
 | Step | What | Size | Status |
 |---|---|---|---|
-| **GJ-1** | "What's it for?" plus follow-ups and shortlist cards in Help me figure it out; update `docs/ui/learn.md` §5.1A in the same PR | M | Not started |
+| **GJ-1** | Replaced by the Help me figure it out plan (FIO-0 to FIO-8), [LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md](../../LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md) | — | Replaced 2026-12-09 |
 | **GJ-2** | Reason and optional date on the goal (learning context), shown on the goal page and in the switcher | S–M | Not started |
 | **GJ-3** | Exam finish line: book, checklist, "how did it go?", keep fresh. Mostly joins readiness and the stored official links | M | Not started |
 | **GJ-4** | Pay and demand data: import the yearly release with dates and checks, and show it on career and goal cards | M | Not started (needs FR-1 of the freshness plan) |
