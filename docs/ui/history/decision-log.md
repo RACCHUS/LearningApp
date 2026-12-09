@@ -289,7 +289,7 @@ Résumé builder, step NS-3 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-
 
 ### 1.24 Changes in v1.21 (2026-12-08)
 
-Résumé help from the app, step NS-4 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §5.2, built behind `learning.resume_from_app` (off).
+Résumé help from the app, step NS-4 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §5.2, behind `learning.resume_from_app`. The owner approved the texts and it was turned on on 2026-12-08 ("Yes for learner texts"; migration `20261213340000`).
 
 | # | Finding | Resolution |
 |---|---|---|
@@ -297,7 +297,7 @@ Résumé help from the app, step NS-4 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_
 
 ### 1.25 Changes in v1.22 (2026-12-08)
 
-Schools & programs, step NS-5 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §4.2, built behind `content.schools_and_programs` (off).
+Schools & programs, step NS-5 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §4.2, behind `content.schools_and_programs`. The owner approved the texts and it was turned on on 2026-12-08 ("Yes for learner texts"; migration `20261213340000`).
 
 | # | Finding | Resolution |
 |---|---|---|
@@ -305,7 +305,7 @@ Schools & programs, step NS-5 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_202
 
 ### 1.26 Changes in v1.23 (2026-12-08)
 
-Paying for school, step NS-6 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §4.3, built behind `content.pathway_directory` (off).
+Paying for school, step NS-6 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §4.3, behind `content.pathway_directory`. The owner approved the texts and it was turned on on 2026-12-08 ("Yes for learner texts"; migration `20261213340000`).
 
 | # | Finding | Resolution |
 |---|---|---|
@@ -313,7 +313,7 @@ Paying for school, step NS-6 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026
 
 ### 1.27 Changes in v1.24 (2026-12-08)
 
-Training & apprenticeships, step NS-7 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §4.4–§4.5, built behind `content.pathway_directory` (off).
+Training & apprenticeships, step NS-7 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §4.4–§4.5, behind `content.pathway_directory`. The owner approved the texts and it was turned on on 2026-12-08 ("Yes for learner texts"; migration `20261213340000`).
 
 | # | Finding | Resolution |
 |---|---|---|
