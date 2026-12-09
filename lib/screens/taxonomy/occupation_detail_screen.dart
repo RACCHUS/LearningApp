@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../models/learning_context.dart';
 import '../../models/taxonomy/taxonomy.dart';
 import '../../providers/learning_context_provider.dart';
+import '../../providers/learning_target_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/pathways/program_card.dart';
@@ -177,16 +178,19 @@ class OccupationDetailScreen extends ConsumerWidget {
                 const Divider(),
                 const SizedBox(height: DesignTokens.space3),
 
-                // Aligned Learning Targets Section
+                // Goals linked to this job. A goal with no lessons yet can't
+                // be started from here (FIO-0): it says so and opens the
+                // goal's page, where it can still be tracked.
                 Text(
-                  'Aligned Learning Targets in App',
+                  'Goals you can study here',
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Curricula and certifications preparing for this career pathway:',
+                  'Exams, certifications and courses in LearningApp that '
+                  'prepare you for this job:',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -221,7 +225,7 @@ class OccupationDetailScreen extends ConsumerWidget {
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
-                                  'No curriculum target currently linked to this occupation.',
+                                  'LearningApp has no goals linked to this job yet.',
                                   style: TextStyle(color: theme.disabledColor),
                                 ),
                               ),
@@ -231,9 +235,14 @@ class OccupationDetailScreen extends ConsumerWidget {
                       );
                     }
 
+                    final contentIds =
+                        ref.watch(targetIdsWithContentProvider).valueOrNull;
                     return Column(
                       children: targets.map((target) {
+                        final hasLessons = contentIds == null ||
+                            contentIds.contains(target.targetId);
                         return Card(
+                          key: Key('occupation-goal-${target.targetId}'),
                           margin: const EdgeInsets.only(bottom: 12),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -282,8 +291,8 @@ class OccupationDetailScreen extends ConsumerWidget {
                                       ),
                                       child: Text(
                                         target.isPrimary
-                                            ? 'Primary Alignment'
-                                            : 'Supporting Alignment',
+                                            ? 'Main goal'
+                                            : 'Related goal',
                                         style: TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w600,
@@ -297,6 +306,34 @@ class OccupationDetailScreen extends ConsumerWidget {
                                   ],
                                 ),
                                 const SizedBox(height: 12),
+                                if (!hasLessons)
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          'No lessons here yet.',
+                                          key: Key(
+                                            'occupation-goal-no-lessons-'
+                                            '${target.targetId}',
+                                          ),
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(
+                                            color: theme.colorScheme
+                                                .onSurfaceVariant,
+                                          ),
+                                        ),
+                                      ),
+                                      OutlinedButton.icon(
+                                        onPressed: () => context.push(
+                                            '/target/${target.targetId}'),
+                                        icon: const Icon(
+                                            Icons.chevron_right_rounded,
+                                            size: 16),
+                                        label: const Text('Open goal'),
+                                      ),
+                                    ],
+                                  )
+                                else
                                 Row(
                                   children: [
                                     Expanded(
