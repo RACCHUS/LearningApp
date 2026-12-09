@@ -66,6 +66,11 @@ Order of the next work:
    - after the notes, 10 items were revised and key positions reshuffled, and the second pass reviewed those 10 and checked that the shuffle moved no key.
 
    The evidence is in `content/practice/reviews/2026-12-09/clep_introductory_psychology/`. `tool/generate_clep_psychology_course.py` copies approved items into each lesson's questions after the two formative ones. `tool/verify_practice_items.py` now also checks conceptual items for 8-word runs shared with held-out checks and for the key being the longest option in more than 40% of items.
+
+   **Published 2026-12-09** with *Controlled curriculum ingestion* from main at `be046300` (RACCHUS/LearningApp#598): dry run 48245132354, then publish run 48245269872 with the held-out file, retiring `2026-R6`. Read-only checks in production:
+   - `2026-R7` is the only published version;
+   - every one of the 25 objectives has 10 graded practice items and 6 held-out checks;
+   - the version's 155 lesson questions match the committed manifest, with the same text, keys and option counts (hash `522eb642…`).
 3. The next portfolio review on 2027-01-08.
 
 ## 4. Sources and adapters
