@@ -1,5 +1,7 @@
 # LearningApp — Companion to External Resources (Path C)
 
+> **Archived 2026-12-09.** Every work package, EX-0 to EX-10, is built and live, with the follow-up release of 2026-11-30 (#454, #455); see §8.1. The status line below is from the day the plan was accepted. Still waiting on the owner, as listed in §8.1 under "What is left after that release": catalog depth (outlines for resources whose publishers refuse automated reading), the extension's store listings, the Apple Shortcut, and native apps or a Safari extension. Current switches and code owners: `docs/engineering/CODEBASE_MAP.md`.
+
 ## Implementation Plan — v1.0 (proposed, 2026-11-25)
 
 **Status:** accepted by the owner 2026-11-25 ("Start EX-0"). EX-0 is done (§8.1). No learner-facing feature is built yet.

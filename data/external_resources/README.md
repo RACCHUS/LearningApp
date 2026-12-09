@@ -1,6 +1,6 @@
 # Outside-resource catalog
 
-Reviewed, public, link-only records of resources that stay outside LearningApp: courses, videos, books (companion plan v1.0, `LEARNINGAPP_EXTERNAL_RESOURCE_COMPANION_PLAN_V1_0_2026-11-25.md`, §3.3 to §3.5 and §7.2). Maps from a resource to a target's objectives are in `data/resource_maps/`.
+Reviewed, public, link-only records of resources that stay outside LearningApp: courses, videos, books (companion plan v1.0, `docs/history/LEARNINGAPP_EXTERNAL_RESOURCE_COMPANION_PLAN_V1_0_2026-11-25.md`, §3.3 to §3.5 and §7.2). Maps from a resource to a target's objectives are in `data/resource_maps/`.
 
 Check: `python tool/verify_external_resources.py` (CI).
 
