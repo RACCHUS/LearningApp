@@ -26,6 +26,14 @@ DOMAIN_06 = {
                     "citation": "OpenStax Psychology 1e, Section 8.1",
                 },
                 {
+                    "slug": "psyc-levels-of-processing",
+                    "name": "Levels of Processing",
+                    "short_definition": "Craik and Lockhart's idea that deeper, meaning-based (semantic) encoding produces more durable memories than shallow encoding of appearance or sound.",
+                    "description": "The self-reference effect, relating information to oneself, is an especially deep form of encoding.",
+                    "citation": "OpenStax Psychology 1e, Section 8.1",
+                    "prerequisites": ["psyc-memory-models"],
+                },
+                {
                     "slug": "psyc-memory-systems-forgetting",
                     "name": "Explicit vs. Implicit Memory and Interference",
                     "short_definition": "Subsystems of long-term memory (episodic, semantic, procedural) and forgetting mechanisms (proactive/retroactive interference and amnesia).",
@@ -43,6 +51,7 @@ DOMAIN_06 = {
                     "concept_slugs": [
                         "psyc-memory-models",
                         "psyc-memory-systems-forgetting",
+                        "psyc-levels-of-processing",
                     ],
                     "citation": "OpenStax Psychology 1e, Chapter 8: Memory",
                     "blocks": [
@@ -226,6 +235,11 @@ DOMAIN_06 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "According to the levels-of-processing view, which kind of encoding is remembered best?",
+                    "back": "Deep, semantic encoding of meaning, rather than shallow encoding of how something looks or sounds.",
+                    "concept_slugs": ["psyc-levels-of-processing"],
+                },
                 {
                     "front": "What is the difference between proactive and retroactive interference?",
                     "back": "Proactive interference occurs when old memories block new ones; retroactive interference occurs when new learning disrupts old memories.",

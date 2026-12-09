@@ -248,6 +248,14 @@ DOMAIN_12 = {
                     "citation": "OpenStax Psychology 1e, Section 12.4",
                 },
                 {
+                    "slug": "psyc-deindividuation",
+                    "name": "Deindividuation",
+                    "short_definition": "Loss of self-awareness and sense of personal responsibility in a group, especially under anonymity and high arousal, which weakens normal restraints on behavior.",
+                    "description": "Deindividuation helps explain crowd violence and online harassment; making people identifiable reduces it.",
+                    "citation": "OpenStax Psychology 1e, Section 12.4",
+                    "prerequisites": ["psyc-group-dynamics"],
+                },
+                {
                     "slug": "psyc-prejudice-altruism",
                     "name": "Prejudice, Ingroup Bias, and the Bystander Effect",
                     "short_definition": "Social relations spanning stereotypes, ingroup/outgroup bias, scapegoating, and the bystander effect via diffusion of responsibility.",
@@ -265,6 +273,7 @@ DOMAIN_12 = {
                     "concept_slugs": [
                         "psyc-group-dynamics",
                         "psyc-prejudice-altruism",
+                        "psyc-deindividuation",
                     ],
                     "citation": "OpenStax Psychology 1e, Section 12.4, 12.5, & 12.6",
                     "blocks": [
@@ -424,6 +433,11 @@ DOMAIN_12 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "What is deindividuation, and what conditions encourage it?",
+                    "back": "Losing self-awareness and personal responsibility in a group; anonymity and high arousal encourage it.",
+                    "concept_slugs": ["psyc-deindividuation"],
+                },
                 {
                     "front": "What is the bystander effect and what drives it?",
                     "back": "People are less likely to help when others are present, driven by diffusion of responsibility.",

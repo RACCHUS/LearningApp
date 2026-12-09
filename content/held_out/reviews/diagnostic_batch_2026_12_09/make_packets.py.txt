@@ -1,0 +1,86 @@
+"""Blind review packets for the 2026-12-09 diagnostic/content batch."""
+import importlib
+import json
+import random
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path.cwd()
+OUT = Path(sys.argv[1])
+OUT.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(ROOT / "tool"))
+
+NEW_PRE = ["pa1e-ho-6-2-g", "pa1e-ho-6-2-h", "pa1e-ho-6-3-g", "pa1e-ho-6-4-g", "pa1e-ho-6-5-g"]
+NEW_ALG = ["clepalg-ho-2-1-i", "clepalg-ho-3-1-g", "clepalg-ho-3-6-i", "clepalg-ho-4-1-g", "clepalg-ho-4-2-g"]
+RELINKED = ["clepalg-ho-1-3-a", "clepalg-ho-2-1-d", "clepalg-ho-3-1-a", "clepalg-ho-3-1-f", "clepalg-ho-3-6-e",
+            "clepalg-ho-4-1-f", "clepalg-ho-4-2-e", "clepalg-ho-4-2-f",
+            "cleppsy-ho-1-1-c", "cleppsy-ho-1-2-a", "cleppsy-ho-1-2-d", "cleppsy-ho-1-2-e", "cleppsy-ho-1-2-f",
+            "cleppsy-ho-3-1-f", "cleppsy-ho-4-2-c", "cleppsy-ho-6-1-c", "cleppsy-ho-7-1-e", "cleppsy-ho-7-2-f",
+            "cleppsy-ho-11-2-f", "cleppsy-ho-12-2-b"]
+NEW_CONCEPTS = {
+    "alg-simplifying-rational-expressions", "alg-line-through-two-points", "alg-function-evaluation",
+    "alg-rational-intercepts", "alg-remainders", "alg-complex-quadratic-solutions", "alg-complex-modulus",
+    "psyc-gestalt", "psyc-operational-definitions", "psyc-research-ethics", "psyc-sampling",
+    "psyc-developmental-designs", "psyc-top-down-processing", "psyc-hypnosis", "psyc-levels-of-processing",
+    "psyc-set-point", "psyc-universal-expressions", "psyc-evidence-based-treatment", "psyc-deindividuation",
+}
+
+
+def items(path):
+    return {i["id"]: i for i in yaml.safe_load((ROOT / path).read_text(encoding="utf-8"))["items"]}
+
+
+pre = items("content/held_out/open_openstax_prealgebra_1e_ch6.yaml")
+alg = items("content/held_out/clep_college_algebra.yaml")
+psy = items("content/held_out/clep_introductory_psychology.yaml")
+every = {**pre, **alg, **psy}
+
+rng = random.Random(20261209)
+
+# Packet A: solve blind.
+solve = []
+for iid in NEW_PRE + NEW_ALG:
+    i = every[iid]
+    solve.append({"id": iid, "prompt": i["prompt"], "options": (i.get("response_spec") or {}).get("options"), "interaction_type": i["interaction_type"]})
+rng.shuffle(solve)
+(OUT / "solve_packet.json").write_text(json.dumps(solve, indent=1, ensure_ascii=False), encoding="utf-8")
+(OUT / "keys_private.json").write_text(json.dumps(
+    {iid: every[iid]["scoring_spec"]["correct_index"] for iid in NEW_PRE + NEW_ALG}, indent=1), encoding="utf-8")
+
+# Packet B: concepts of each affected objective, and the checks to place.
+objectives = {}
+for pkg, mods in [("curriculum_clep_algebra", ["domain_01_algebraic_operations", "domain_02_equations_and_inequalities",
+                                               "domain_03_functions_and_properties", "domain_04_number_systems_and_operations"]),
+                  ("curriculum_clep_psychology", ["domain_01_history_methods", "domain_03_sensation", "domain_04_consciousness",
+                                                  "domain_06_cognition", "domain_07_motivation", "domain_11_treatment", "domain_12_social"])]:
+    course = "algebra" if "algebra" in pkg else "psychology"
+    for m in mods:
+        mod = importlib.import_module(f"{pkg}.{m}")
+        domain = [v for k, v in vars(mod).items() if k.startswith("DOMAIN")][0]
+        for o in domain["objectives"]:
+            objectives[(course, o["code"])] = {
+                "course": course, "objective": o["code"], "title": o["title"],
+                "concepts": [{"slug": c["slug"], "name": c["name"], "short_definition": c["short_definition"],
+                              "description": c.get("description", "")} for c in o["concepts"]],
+                "new_flashcards": [{"front": f["front"], "back": f["back"], "concept_slugs": f["concept_slugs"]}
+                                   for f in o.get("flashcards", []) if set(f["concept_slugs"]) & NEW_CONCEPTS],
+            }
+place = []
+used = set()
+for iid in RELINKED + NEW_ALG:
+    i = every[iid]
+    course = "algebra" if iid.startswith("clepalg") else "psychology"
+    used.add((course, i["objective"]))
+    place.append({"id": iid, "course": course, "objective": i["objective"], "prompt": i["prompt"],
+                  "options": (i.get("response_spec") or {}).get("options"), "interaction_type": i["interaction_type"]})
+rng.shuffle(place)
+(OUT / "concept_packet.json").write_text(json.dumps({
+    "objectives": [objectives[k] for k in sorted(used, key=lambda k: (k[0], [int(p) for p in k[1].split(".")]))],
+    "new_concepts": sorted(NEW_CONCEPTS),
+    "checks": place,
+}, indent=1, ensure_ascii=False), encoding="utf-8")
+(OUT / "links_private.json").write_text(json.dumps(
+    {iid: every[iid]["concepts"] for iid in RELINKED + NEW_ALG}, indent=1), encoding="utf-8")
+print(len(solve), len(place), len(used))

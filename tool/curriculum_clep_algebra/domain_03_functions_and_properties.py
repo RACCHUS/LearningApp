@@ -36,6 +36,14 @@ DOMAIN_03 = {
                     "citation": "OpenStax College Algebra 1e, Section 3.1",
                 },
                 {
+                    "slug": "alg-function-evaluation",
+                    "name": "Evaluating Functions and Solving f(x) = c",
+                    "short_definition": "Substituting an input into a function's formula to find f(a), and working backwards to find the inputs x for which f(x) equals a given value.",
+                    "description": "Evaluate by replacing every x with the input in parentheses, so the whole negative number is squared and gives a positive result; to solve f(x) = c, set the formula equal to c, solve for x and check the domain.",
+                    "citation": "OpenStax College Algebra 1e, Section 3.1",
+                    "prerequisites": ["alg-function-definition"],
+                },
+                {
                     "slug": "alg-domain-algebraic",
                     "name": "Algebraic Determination of Domain",
                     "short_definition": "Finding all real numbers for which a function's formula is mathematically defined.",
@@ -62,6 +70,7 @@ DOMAIN_03 = {
                         "alg-function-definition",
                         "alg-domain-algebraic",
                         "alg-range-intervals",
+                        "alg-function-evaluation",
                     ],
                     "citation": "OpenStax College Algebra 1e, Sections 3.1 & 3.2",
                     "terms": [
@@ -201,6 +210,11 @@ DOMAIN_03 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "What is the difference between evaluating f(a) and solving f(x) = a?",
+                    "back": "Evaluating substitutes the input a for x to get an output; solving sets the formula equal to the output a and finds every x that produces it.",
+                    "concept_slugs": ["alg-function-evaluation"],
+                },
                 {
                     "front": "What does the Vertical Line Test determine about a relation's graph?",
                     "back": "Whether the graph represents a function (no vertical line may cross the curve more than once).",
@@ -1026,6 +1040,14 @@ DOMAIN_03 = {
                     "citation": "OpenStax College Algebra 1e, Section 5.6",
                 },
                 {
+                    "slug": "alg-rational-intercepts",
+                    "name": "Intercepts of Rational Functions",
+                    "short_definition": "The x-intercepts of a rational function are the zeros of its numerator that are not zeros of its denominator; the y-intercept is r(0) when 0 is in the domain.",
+                    "description": "Reduce first: a factor shared by numerator and denominator gives a hole in the graph, not an intercept.",
+                    "citation": "OpenStax College Algebra 1e, Section 5.6",
+                    "prerequisites": ["alg-vertical-asymptotes"],
+                },
+                {
                     "slug": "alg-horizontal-asymptotes",
                     "name": "Horizontal and Slant Asymptotes",
                     "short_definition": "Horizontal lines y = L describing end behavior as x -> ±infinity based on numerator and denominator degrees.",
@@ -1052,6 +1074,7 @@ DOMAIN_03 = {
                         "alg-vertical-asymptotes",
                         "alg-horizontal-asymptotes",
                         "alg-rational-end-behavior",
+                        "alg-rational-intercepts",
                     ],
                     "citation": "OpenStax College Algebra 1e, Section 5.6",
                     "terms": [
@@ -1192,6 +1215,11 @@ DOMAIN_03 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "Where are the x-intercepts of a rational function?",
+                    "back": "At the zeros of the numerator that are not also zeros of the denominator (a shared zero gives a hole instead).",
+                    "concept_slugs": ["alg-rational-intercepts"],
+                },
                 {
                     "front": "How do you distinguish between a vertical asymptote and a hole in a rational function?",
                     "back": "A hole occurs where a common factor cancels from both numerator and denominator; a vertical asymptote occurs where a denominator factor does not cancel.",

@@ -193,6 +193,14 @@ DOMAIN_04 = {
                     "citation": "OpenStax Psychology 1e, Section 4.5 & 4.6",
                     "prerequisites": ["psyc-sleep-disorders-dreams"],
                 },
+                {
+                    "slug": "psyc-hypnosis",
+                    "name": "Hypnosis",
+                    "short_definition": "A state of focused attention and heightened suggestibility, explained either as divided consciousness (dissociation theory) or as people acting out the role of a hypnotized person (social-cognitive theory).",
+                    "description": "Hypnosis can reduce the experience of pain, but it does not reliably recover accurate memories and can create false ones.",
+                    "citation": "OpenStax Psychology 1e, Section 4.6",
+                    "prerequisites": ["psyc-sleep-disorders-dreams"],
+                },
             ],
             "lessons": [
                 {
@@ -203,6 +211,7 @@ DOMAIN_04 = {
                     "concept_slugs": [
                         "psyc-sleep-disorders-dreams",
                         "psyc-psychoactive-drugs",
+                        "psyc-hypnosis",
                     ],
                     "citation": "OpenStax Psychology 1e, Section 4.3, 4.4, 4.5, & 4.6",
                     "blocks": [
@@ -353,6 +362,11 @@ DOMAIN_04 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "What are the two main explanations of hypnosis?",
+                    "back": "Dissociation theory: consciousness divides into separate streams. Social-cognitive theory: people act out the expected role of a hypnotized person.",
+                    "concept_slugs": ["psyc-hypnosis"],
+                },
                 {
                     "front": "What is the difference between manifest and latent dream content in Freud's theory?",
                     "back": "Manifest content is the remembered storyline; latent content is the underlying, hidden psychological meaning.",

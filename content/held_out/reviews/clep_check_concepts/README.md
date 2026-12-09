@@ -19,7 +19,7 @@ Four algebra checks name two concepts because they cannot be answered without bo
 - Psychology: Gestalt psychology (`1-1-c`), top-down processing (`3-1-f`), hypnosis (`4-2-c`), levels of processing (`6-1-c`) and deindividuation (`12-2-b`) have no concept of their own.
 - Algebra: evaluating a function (`3-1-a`, `3-1-f`), the line through two points (`2-1-d`) and an x-intercept of a rational function (`3-6-e`).
 
-A learner who misses one of these is told to reinforce the nearest concept, which is only roughly right. Fixing that means adding concepts to the courses.
+A learner who misses one of these is told to reinforce the nearest concept, which is only roughly right. Fixing that means adding concepts to the courses. **Done 2026-12-09:** 19 new concepts, and all 20 checks moved to them. A blind review rated each move a good fit; see `../diagnostic_batch_2026_12_09/`.
 
 Neither reviewer found a wrong key or a question with two right answers.
 

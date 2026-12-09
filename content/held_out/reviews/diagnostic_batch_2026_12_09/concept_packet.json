@@ -1,0 +1,931 @@
+{
+ "objectives": [
+  {
+   "course": "algebra",
+   "objective": "1.3",
+   "title": "Simplify, combine, and determine domain restrictions for rational expressions",
+   "concepts": [
+    {
+     "slug": "alg-domain-restrictions",
+     "name": "Domain Restrictions of Rational Expressions",
+     "short_definition": "Identification of real values that cause denominators to equal zero.",
+     "description": "Division by zero is undefined. The domain of a rational expression P(x)/Q(x) consists of all real numbers except values where Q(x) = 0."
+    },
+    {
+     "slug": "alg-rational-operations",
+     "name": "Arithmetic Operations on Rational Expressions",
+     "short_definition": "Multiplication, division, and addition/subtraction using common denominators.",
+     "description": "Multiplication multiplies numerators and denominators; division multiplies by the reciprocal; addition requires finding the Least Common Denominator (LCD)."
+    },
+    {
+     "slug": "alg-simplifying-rational-expressions",
+     "name": "Simplifying Rational Expressions",
+     "short_definition": "Reducing a rational expression to lowest terms by factoring the numerator and denominator completely and dividing out common factors.",
+     "description": "Only common factors cancel, never common terms; values that made the original denominator zero stay excluded from the simplified expression."
+    },
+    {
+     "slug": "alg-complex-fractions",
+     "name": "Simplification of Complex Rational Fractions",
+     "short_definition": "Methods for simplifying fractions containing rational expressions in numerator and denominator.",
+     "description": "Simplified either by multiplying entire fraction by the LCD of all inner denominators, or by combining numerator and denominator into single fractions and dividing."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "When simplifying a rational expression, what may be cancelled, and what must still be excluded?",
+     "back": "Only common factors of the fully factored numerator and denominator cancel, never terms; any x that made the original denominator zero is still excluded.",
+     "concept_slugs": [
+      "alg-simplifying-rational-expressions"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "algebra",
+   "objective": "2.1",
+   "title": "Solve linear equations, formulate real-world linear models, and solve linear inequalities",
+   "concepts": [
+    {
+     "slug": "alg-linear-equations",
+     "name": "Solving Linear Equations in One Variable",
+     "short_definition": "Algebraic methods for solving equations of the form ax + b = c using inverse operations.",
+     "description": "Clearing denominators with the LCD, expanding parentheses with the distributive property, collecting like terms, and isolating the variable."
+    },
+    {
+     "slug": "alg-linear-models",
+     "name": "Linear Applications and Rate Models",
+     "short_definition": "Translating verbal descriptions into linear equations y = mx + b where m represents constant rate of change and b represents initial value.",
+     "description": "Formulating models for cost, revenue, distance-rate-time, and mixture problems."
+    },
+    {
+     "slug": "alg-line-through-two-points",
+     "name": "Equation of a Line Through Two Points",
+     "short_definition": "Finding the slope m = (y2 - y1)/(x2 - x1) from two points, then substituting one point into point-slope form y - y1 = m(x - x1).",
+     "description": "The result can be rewritten in slope-intercept form y = mx + b; checking that the other point satisfies the equation catches arithmetic slips."
+    },
+    {
+     "slug": "alg-linear-inequalities",
+     "name": "Linear Inequalities and Interval Notation",
+     "short_definition": "Solving single and compound linear inequalities and representing solution sets in interval notation.",
+     "description": "Remembering to reverse inequality direction when multiplying or dividing by a negative number. Representing solutions using parentheses and brackets."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "How do you write the equation of the line through two given points?",
+     "back": "Compute the slope m = (y2 - y1)/(x2 - x1), then use point-slope form y - y1 = m(x - x1) with either point.",
+     "concept_slugs": [
+      "alg-line-through-two-points"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "algebra",
+   "objective": "3.1",
+   "title": "Evaluate functions and determine their algebraic domain and range in interval notation",
+   "concepts": [
+    {
+     "slug": "alg-function-definition",
+     "name": "Definition of a Function",
+     "short_definition": "A relation pairing each input x in the domain with exactly one output y in the range.",
+     "description": "Verified graphically using the Vertical Line Test: no vertical line may intersect the graph in more than one point."
+    },
+    {
+     "slug": "alg-function-evaluation",
+     "name": "Evaluating Functions and Solving f(x) = c",
+     "short_definition": "Substituting an input into a function's formula to find f(a), and working backwards to find the inputs x for which f(x) equals a given value.",
+     "description": "Evaluate by replacing every x with the input in parentheses, so a negative input is squared as a negative number; to solve f(x) = c, set the formula equal to c, solve for x and check the domain."
+    },
+    {
+     "slug": "alg-domain-algebraic",
+     "name": "Algebraic Determination of Domain",
+     "short_definition": "Finding all real numbers for which a function's formula is mathematically defined.",
+     "description": "Rules: Denominators cannot equal zero; radicands of even roots must be non-negative (>= 0); arguments of logarithms must be strictly positive (> 0)."
+    },
+    {
+     "slug": "alg-range-intervals",
+     "name": "Determination of Range",
+     "short_definition": "The set of all possible resulting output values y produced by a function across its domain.",
+     "description": "Determined by examining graph behavior, vertices of parabolas, or inverse function domains."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "What is the difference between evaluating f(a) and solving f(x) = a?",
+     "back": "Evaluating substitutes the input a for x to get an output; solving sets the formula equal to the output a and finds every x that produces it.",
+     "concept_slugs": [
+      "alg-function-evaluation"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "algebra",
+   "objective": "3.6",
+   "title": "Analyze rational functions, identify vertical and horizontal asymptotes, and evaluate end behavior",
+   "concepts": [
+    {
+     "slug": "alg-vertical-asymptotes",
+     "name": "Vertical Asymptotes and Removable Discontinuities",
+     "short_definition": "Vertical lines x = c where function values approach ±infinity; holes occur where numerator and denominator share a canceled zero.",
+     "description": "After simplifying, real zeros of the denominator correspond to vertical asymptotes x = c."
+    },
+    {
+     "slug": "alg-rational-intercepts",
+     "name": "Intercepts of Rational Functions",
+     "short_definition": "The x-intercepts of a rational function are the zeros of its numerator that are not zeros of its denominator; the y-intercept is r(0) when 0 is in the domain.",
+     "description": "Reduce first: a factor shared by numerator and denominator gives a hole in the graph, not an intercept."
+    },
+    {
+     "slug": "alg-horizontal-asymptotes",
+     "name": "Horizontal and Slant Asymptotes",
+     "short_definition": "Horizontal lines y = L describing end behavior as x -> ±infinity based on numerator and denominator degrees.",
+     "description": "Rules: deg(num) < deg(den) => y = 0; deg(num) = deg(den) => y = an/bd; deg(num) = deg(den) + 1 => slant asymptote found by polynomial division."
+    },
+    {
+     "slug": "alg-rational-end-behavior",
+     "name": "End Behavior of Rational Functions",
+     "short_definition": "Analysis of function values as x approaches positive or negative infinity.",
+     "description": "Governed entirely by the ratio of leading terms of the numerator and denominator polynomials."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "Where are the x-intercepts of a rational function?",
+     "back": "At the zeros of the numerator that are not also zeros of the denominator (a shared zero gives a hole instead).",
+     "concept_slugs": [
+      "alg-rational-intercepts"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "algebra",
+   "objective": "4.1",
+   "title": "Classify real numbers, apply field axioms, and analyze divisibility and prime factorizations",
+   "concepts": [
+    {
+     "slug": "alg-real-number-subsets",
+     "name": "Subsets of the Real Numbers",
+     "short_definition": "Classification into natural numbers, whole numbers, integers, rational numbers, and irrational numbers.",
+     "description": "Rational numbers can be written as a/b (terminating or repeating decimals); irrational numbers cannot be expressed as fractions (non-terminating, non-repeating)."
+    },
+    {
+     "slug": "alg-field-properties",
+     "name": "Field Axioms and Algebraic Properties",
+     "short_definition": "Commutative, associative, distributive, identity, and inverse properties for addition and multiplication.",
+     "description": "The foundational operational axioms of algebra governing real number arithmetic."
+    },
+    {
+     "slug": "alg-divisibility-primes",
+     "name": "Divisibility and Prime Factorization",
+     "short_definition": "The Fundamental Theorem of Arithmetic and prime factor decomposition.",
+     "description": "Every integer greater than 1 factors uniquely into a product of prime powers, used to find GCF and LCM."
+    },
+    {
+     "slug": "alg-remainders",
+     "name": "Remainders and Modular Arithmetic",
+     "short_definition": "Finding the remainder r in a = qn + r with 0 <= r < n, and working with remainders directly, since the remainder of a sum or product depends only on the remainders of its parts.",
+     "description": "Large powers can be reduced step by step: replace each partial result by its remainder, which often reveals a repeating cycle."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "Why can you replace numbers by their remainders when finding the remainder of a large product or power?",
+     "back": "Because the remainder of a product or sum on division by n equals the remainder of the product or sum of the individual remainders.",
+     "concept_slugs": [
+      "alg-remainders"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "algebra",
+   "objective": "4.2",
+   "title": "Perform complex number arithmetic, simplify powers of i, and apply complex conjugates",
+   "concepts": [
+    {
+     "slug": "alg-imaginary-unit",
+     "name": "The Imaginary Unit and Powers of i",
+     "short_definition": "Definition i = sqrt(-1) such that i^2 = -1, exhibiting a 4-step cyclic pattern.",
+     "description": "Powers repeat every 4: i^1 = i, i^2 = -1, i^3 = -i, i^4 = 1. Evaluated by computing exponent mod 4."
+    },
+    {
+     "slug": "alg-complex-quadratic-solutions",
+     "name": "Quadratic Equations with Complex Solutions",
+     "short_definition": "When the discriminant b^2 - 4ac is negative, the quadratic formula gives two non-real solutions that are complex conjugates.",
+     "description": "Rewrite the square root of a negative number as i times the square root of its absolute value, then simplify to the form a + bi and a - bi."
+    },
+    {
+     "slug": "alg-complex-arithmetic",
+     "name": "Complex Arithmetic Operations",
+     "short_definition": "Addition, subtraction, and multiplication of complex numbers in standard form a + bi.",
+     "description": "Combine real parts and imaginary parts; multiply using FOIL and simplify i^2 to -1."
+    },
+    {
+     "slug": "alg-complex-conjugates",
+     "name": "Complex Conjugates and Division",
+     "short_definition": "The complex conjugate of a + bi is a - bi, with product (a + bi)(a - bi) = a^2 + b^2.",
+     "description": "Division of complex numbers is performed by multiplying numerator and denominator by the conjugate of the denominator."
+    },
+    {
+     "slug": "alg-complex-modulus",
+     "name": "Modulus of a Complex Number",
+     "short_definition": "The distance of a + bi from 0 in the complex plane, |a + bi| = sqrt(a^2 + b^2).",
+     "description": "The square of the modulus equals the product of the number and its conjugate, (a + bi)(a - bi) = a^2 + b^2."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "What is the modulus of a complex number a + bi, and what does it measure?",
+     "back": "sqrt(a^2 + b^2): the number's distance from 0 in the complex plane.",
+     "concept_slugs": [
+      "alg-complex-modulus"
+     ]
+    },
+    {
+     "front": "What solutions does a quadratic equation with a negative discriminant have?",
+     "back": "Two non-real complex solutions that are conjugates of each other, a + bi and a - bi.",
+     "concept_slugs": [
+      "alg-complex-quadratic-solutions"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "psychology",
+   "objective": "1.1",
+   "title": "Analyze historical foundations, foundational schools of thought, and contemporary perspectives",
+   "concepts": [
+    {
+     "slug": "psyc-structuralism",
+     "name": "Structuralism",
+     "short_definition": "Early school of thought, named and systematized by Titchener from Wundt's laboratory methods, using systematic introspection to isolate the basic elements of conscious experience.",
+     "description": "Structuralism sought to map the adult human mind by breaking conscious experience down into basic sensation and perception elements through rigorous introspection."
+    },
+    {
+     "slug": "psyc-functionalism",
+     "name": "Functionalism",
+     "short_definition": "Early school of thought influenced by William James and Charles Darwin examining how mental and behavioral processes function to enable adaptation.",
+     "description": "Functionalism focused on the practical adaptive utility of consciousness, habits, and mental operations in organisms navigating their environments."
+    },
+    {
+     "slug": "psyc-contemporary-perspectives",
+     "name": "Contemporary Psychological Perspectives",
+     "short_definition": "Modern frameworks including biological, cognitive, behavioral, psychodynamic, humanistic, social-cultural, and evolutionary approaches to understanding behavior.",
+     "description": "Contemporary psychology utilizes multiple complementary levels of analysis (the biopsychosocial model) rather than a single unifying school of thought."
+    },
+    {
+     "slug": "psyc-gestalt",
+     "name": "Gestalt Psychology",
+     "short_definition": "School founded by Wertheimer, Koffka and Kohler holding that perception is organized into wholes that differ from the sum of their sensory parts.",
+     "description": "Gestalt psychologists opposed structuralism's breakdown of experience into elements; their principles of perceptual organization, such as figure-ground, proximity, similarity and closure, are still used."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "What was Gestalt psychology's central claim, and which school did it oppose?",
+     "back": "That a perceived whole is different from the sum of its parts; it opposed structuralism's analysis of experience into separate elements.",
+     "concept_slugs": [
+      "psyc-gestalt"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "psychology",
+   "objective": "1.2",
+   "title": "Evaluate scientific research designs, variables, and ethical standards in psychological inquiry",
+   "concepts": [
+    {
+     "slug": "psyc-experimental-methodology",
+     "name": "Experimental Methodology and Control",
+     "short_definition": "Scientific research design establishing cause-and-effect relationships by manipulating independent variables while controlling confounding variables.",
+     "description": "Experiments require random assignment to experimental and control conditions to isolate the causal impact of the independent variable on the dependent variable."
+    },
+    {
+     "slug": "psyc-correlational-research",
+     "name": "Correlational Research and Directionality",
+     "short_definition": "Statistical assessment measuring the strength and direction of the relationship between two variables, ranging from -1.0 to +1.0.",
+     "description": "Correlations demonstrate co-variation but never prove direct causality due to directionality problems and potential third-variable confounders."
+    },
+    {
+     "slug": "psyc-operational-definitions",
+     "name": "Operational Definitions and Variables",
+     "short_definition": "Stating exactly how a variable will be measured or manipulated in a study, so that other researchers can replicate it.",
+     "description": "An operational definition turns an abstract construct such as anxiety into an observable procedure or count. The independent variable is manipulated; the dependent variable is measured."
+    },
+    {
+     "slug": "psyc-research-ethics",
+     "name": "Research Ethics and Institutional Review",
+     "short_definition": "Protections for research participants: approval by an Institutional Review Board (IRB) before the study, informed consent, minimal risk, confidentiality and debriefing.",
+     "description": "Deception is allowed only when needed and must be followed by debriefing. Research with animals is overseen by an Institutional Animal Care and Use Committee (IACUC)."
+    },
+    {
+     "slug": "psyc-sampling",
+     "name": "Sampling and Generalization",
+     "short_definition": "Choosing participants so results generalize: in a random sample every member of the population has an equal chance of being chosen, which makes the sample representative.",
+     "description": "Convenience samples and self-selected volunteers can bias results. Random sampling decides who is studied; random assignment decides which condition each participant gets."
+    },
+    {
+     "slug": "psyc-developmental-designs",
+     "name": "Longitudinal and Cross-Sectional Designs",
+     "short_definition": "Longitudinal studies follow the same people over time; cross-sectional studies compare different age groups at a single time.",
+     "description": "Longitudinal designs show change within individuals but take years and lose participants; cross-sectional designs are quicker but mix age differences with generation (cohort) differences."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "What is the main weakness of a cross-sectional design compared with a longitudinal one?",
+     "back": "It compares different people of different ages, so age differences are mixed up with generation (cohort) differences.",
+     "concept_slugs": [
+      "psyc-developmental-designs"
+     ]
+    },
+    {
+     "front": "How does random sampling differ from random assignment?",
+     "back": "Random sampling chooses who takes part, so results generalize to the population; random assignment places participants in conditions, so groups start out equivalent.",
+     "concept_slugs": [
+      "psyc-sampling"
+     ]
+    },
+    {
+     "front": "What must happen before research with human participants begins, and what must participants give?",
+     "back": "An Institutional Review Board (IRB) must approve the plan, and participants must give informed consent.",
+     "concept_slugs": [
+      "psyc-research-ethics"
+     ]
+    },
+    {
+     "front": "What is an operational definition, and why do studies need one?",
+     "back": "A precise statement of how a variable is measured or manipulated; it makes the study replicable and its results comparable.",
+     "concept_slugs": [
+      "psyc-operational-definitions"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "psychology",
+   "objective": "3.1",
+   "title": "Analyze sensory transduction, psychophysical thresholds, and signal detection theory",
+   "concepts": [
+    {
+     "slug": "psyc-sensory-thresholds",
+     "name": "Psychophysical Thresholds and Transduction",
+     "short_definition": "Conversion of environmental physical energy into neural electrical impulses, governed by absolute thresholds and Weber's law.",
+     "description": "Transduction converts physical wavelengths, sound waves, and chemical molecules into neural signals evaluated through absolute and difference thresholds."
+    },
+    {
+     "slug": "psyc-signal-detection",
+     "name": "Signal Detection Theory and Sensory Adaptation",
+     "short_definition": "Framework quantifying the detection of faint sensory stimuli amid background noise as a function of sensitivity and decision bias.",
+     "description": "Decisions yield four outcomes: hits, misses, false alarms, and correct rejections, mediated by psychological readiness and sensory adaptation."
+    },
+    {
+     "slug": "psyc-top-down-processing",
+     "name": "Bottom-Up and Top-Down Processing",
+     "short_definition": "Bottom-up processing builds a perception from sensory input; top-down processing uses knowledge, expectations and context to interpret that input.",
+     "description": "Top-down processing explains why context lets us read unclear text or hear words in noise, and also why expectations can make us misperceive."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "How does top-down processing differ from bottom-up processing?",
+     "back": "Bottom-up starts from the raw sensory input; top-down uses prior knowledge, expectations and context to interpret it.",
+     "concept_slugs": [
+      "psyc-top-down-processing"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "psychology",
+   "objective": "4.2",
+   "title": "Evaluate sleep disorders, theories of dreaming, hypnosis, and psychoactive drugs",
+   "concepts": [
+    {
+     "slug": "psyc-sleep-disorders-dreams",
+     "name": "Sleep Pathology and Dream Theories",
+     "short_definition": "Clinical sleep disorders (narcolepsy, sleep apnea, insomnia) and theoretical explanations of dream function (Freud vs. activation-synthesis).",
+     "description": "Pathology includes narcoleptic cataplexy and obstructive sleep apnea; dream models contrast Freud's latent wish fulfillment with Hobson's neurobiological synthesis."
+    },
+    {
+     "slug": "psyc-psychoactive-drugs",
+     "name": "Psychoactive Drugs and Altered Consciousness",
+     "short_definition": "Pharmacological classes of consciousness-altering substances (depressants, stimulants, hallucinogens, opioids) and dependence mechanisms.",
+     "description": "Depressants enhance GABA inhibition; stimulants elevate monoamines; tolerance and withdrawal characterize physical dependence alongside psychological craving."
+    },
+    {
+     "slug": "psyc-hypnosis",
+     "name": "Hypnosis",
+     "short_definition": "A state of focused attention and heightened suggestibility, explained either as divided consciousness (dissociation theory) or as people acting out the role of a hypnotized person (social-cognitive theory).",
+     "description": "Hypnosis can reduce the experience of pain, but it does not reliably recover accurate memories and can create false ones."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "What are the two main explanations of hypnosis?",
+     "back": "Dissociation theory: consciousness divides into separate streams. Social-cognitive theory: people act out the expected role of a hypnotized person.",
+     "concept_slugs": [
+      "psyc-hypnosis"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "psychology",
+   "objective": "6.1",
+   "title": "Analyze memory architecture, encoding strategies, storage systems, and forgetting mechanisms",
+   "concepts": [
+    {
+     "slug": "psyc-memory-models",
+     "name": "Atkinson-Shiffrin Model and Working Memory",
+     "short_definition": "Three-stage memory processing model comprising sensory registers, short-term/working memory, and permanent long-term storage.",
+     "description": "Information passes through iconic/echoic sensory registers into working memory (Baddeley's phonological loop, visuospatial sketchpad, central executive) before LTM encoding."
+    },
+    {
+     "slug": "psyc-levels-of-processing",
+     "name": "Levels of Processing",
+     "short_definition": "Craik and Lockhart's idea that deeper, meaning-based (semantic) encoding produces more durable memories than shallow encoding of appearance or sound.",
+     "description": "The self-reference effect, relating information to oneself, is an especially deep form of encoding."
+    },
+    {
+     "slug": "psyc-memory-systems-forgetting",
+     "name": "Explicit vs. Implicit Memory and Interference",
+     "short_definition": "Subsystems of long-term memory (episodic, semantic, procedural) and forgetting mechanisms (proactive/retroactive interference and amnesia).",
+     "description": "Explicit memory requires hippocampus/cortex; implicit memory relies on cerebellum/basal ganglia. Forgetting is driven by interference and constructive distortion."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "According to the levels-of-processing view, which kind of encoding is remembered best?",
+     "back": "Deep, semantic encoding of meaning, rather than shallow encoding of how something looks or sounds.",
+     "concept_slugs": [
+      "psyc-levels-of-processing"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "psychology",
+   "objective": "7.1",
+   "title": "Analyze motivational theories, homeostasis, hunger mechanisms, and incentive systems",
+   "concepts": [
+    {
+     "slug": "psyc-motivation-theories",
+     "name": "Theories of Motivation and Arousal",
+     "short_definition": "Frameworks explaining behavioral drive, including Hull's drive-reduction, homeostasis, and the Yerkes-Dodson arousal law.",
+     "description": "Drive-reduction restores biological homeostasis; optimal arousal dictates that intermediate arousal maximizes complex cognitive task performance."
+    },
+    {
+     "slug": "psyc-hunger-physiology",
+     "name": "Hypothalamic Hunger Regulation and Incentives",
+     "short_definition": "Biological appetite mechanisms mediated by lateral (hunger) and ventromedial (satiety) hypothalamic centers and intrinsic incentives.",
+     "description": "In the classic dual-center model, the lateral hypothalamus stimulates hunger while the ventromedial hypothalamus signals satiety; modern research adds hypothalamic networks and appetite hormones such as ghrelin and leptin. Intrinsic motivation can be undermined by the overjustification effect."
+    },
+    {
+     "slug": "psyc-set-point",
+     "name": "Set-Point Theory of Weight",
+     "short_definition": "The idea that the body defends a stable weight range by adjusting hunger and metabolic rate when weight moves away from it.",
+     "description": "After weight loss, a slower metabolism and stronger hunger push weight back toward the set point, one reason diets often fail in the long run."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "What does set-point theory say happens when a person's weight falls below their usual range?",
+     "back": "Hunger rises and metabolism slows, pushing weight back toward the set point.",
+     "concept_slugs": [
+      "psyc-set-point"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "psychology",
+   "objective": "7.2",
+   "title": "Analyze theories of emotion, cognitive appraisal, and Selye's General Adaptation Syndrome",
+   "concepts": [
+    {
+     "slug": "psyc-emotion-theories",
+     "name": "Theories of Emotion and Cognitive Appraisal",
+     "short_definition": "Classical emotion models (James-Lange, Cannon-Bard, Schachter-Singer two-factor, Zajonc/LeDoux, Lazarus) detailing the sequence of arousal and cognition.",
+     "description": "James-Lange posits arousal precedes emotion; Cannon-Bard posits simultaneous occurrence; Schachter-Singer requires cognitive labeling of physiological arousal."
+    },
+    {
+     "slug": "psyc-universal-expressions",
+     "name": "Universal Facial Expressions",
+     "short_definition": "Evidence that a small set of basic emotions are expressed and recognized in the face in similar ways across cultures.",
+     "description": "Cultures share these expressions but differ in display rules, the norms about when an emotion may be shown."
+    },
+    {
+     "slug": "psyc-stress-gas",
+     "name": "Stress Response and General Adaptation Syndrome",
+     "short_definition": "Hans Selye's three-stage biological response to chronic physical or psychological stressors: alarm, resistance, and exhaustion.",
+     "description": "Prolonged resistance drains energy reserves through chronic cortisol elevation, culminating in exhaustion, immunosuppression, and cardiovascular strain."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "What do cultures share about facial expressions of emotion, and what differs?",
+     "back": "The basic expressions are shared and recognized across cultures; display rules about when to show them differ.",
+     "concept_slugs": [
+      "psyc-universal-expressions"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "psychology",
+   "objective": "11.2",
+   "title": "Analyze biomedical therapies, psychopharmacology, brain stimulation, and treatment efficacy",
+   "concepts": [
+    {
+     "slug": "psyc-biomedical-pharmacology",
+     "name": "Psychopharmacology and Biomedical Therapies",
+     "short_definition": "Pharmacological mechanisms of antipsychotics, SSRI antidepressants, mood-stabilizing lithium, and ECT brain stimulation.",
+     "description": "Antipsychotics block dopamine receptors; SSRIs block serotonin reuptake; lithium stabilizes bipolar cycling; ECT delivers controlled seizures for severe depression."
+    },
+    {
+     "slug": "psyc-treatment-efficacy-meta-analysis",
+     "name": "Evaluating Treatment Outcomes and Therapeutic Alliance",
+     "short_definition": "Empirical evaluation of psychotherapy efficacy through meta-analysis and the foundational role of the therapeutic alliance.",
+     "description": "Meta-analyses demonstrate that psychotherapy is substantially more effective than no treatment; common factors such as empathy, hope, and the therapeutic alliance are among the best-supported predictors of outcome."
+    },
+    {
+     "slug": "psyc-evidence-based-treatment",
+     "name": "Evidence-Based Treatment Choice",
+     "short_definition": "Choosing the treatment with the strongest research support for a particular disorder, since therapies differ in how well they work for different problems.",
+     "description": "Exposure-based cognitive-behavioral therapies have strong support for anxiety disorders, including exposure and response prevention for obsessive-compulsive disorder."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "Which kind of therapy has strong research support for anxiety disorders?",
+     "back": "Exposure-based cognitive-behavioral therapy, which has people face what they fear while preventing avoidance.",
+     "concept_slugs": [
+      "psyc-evidence-based-treatment"
+     ]
+    }
+   ]
+  },
+  {
+   "course": "psychology",
+   "objective": "12.2",
+   "title": "Analyze group dynamics, deindividuation, prejudice, and bystander intervention",
+   "concepts": [
+    {
+     "slug": "psyc-group-dynamics",
+     "name": "Group Polarization, Groupthink, and Social Loafing",
+     "short_definition": "Collective social phenomena altering individual performance (social facilitation/loafing) and group decisions (polarization/groupthink).",
+     "description": "Social loafing reduces individual effort in unmonitored groups; groupthink prioritizes consensus over critical appraisal, risking catastrophic errors."
+    },
+    {
+     "slug": "psyc-deindividuation",
+     "name": "Deindividuation",
+     "short_definition": "Loss of self-awareness and sense of personal responsibility in a group, especially under anonymity and high arousal, which weakens normal restraints on behavior.",
+     "description": "Deindividuation helps explain crowd violence and online harassment; making people identifiable reduces it."
+    },
+    {
+     "slug": "psyc-prejudice-altruism",
+     "name": "Prejudice, Ingroup Bias, and the Bystander Effect",
+     "short_definition": "Social relations spanning stereotypes, ingroup/outgroup bias, scapegoating, and the bystander effect via diffusion of responsibility.",
+     "description": "Darley and Latané showed that the likelihood of any one person intervening in an emergency falls as the number of bystanders rises, owing to pluralistic ignorance and diffused responsibility."
+    }
+   ],
+   "new_flashcards": [
+    {
+     "front": "What is deindividuation, and what conditions encourage it?",
+     "back": "Losing self-awareness and personal responsibility in a group; anonymity and high arousal encourage it.",
+     "concept_slugs": [
+      "psyc-deindividuation"
+     ]
+    }
+   ]
+  }
+ ],
+ "new_concepts": [
+  "alg-complex-modulus",
+  "alg-complex-quadratic-solutions",
+  "alg-function-evaluation",
+  "alg-line-through-two-points",
+  "alg-rational-intercepts",
+  "alg-remainders",
+  "alg-simplifying-rational-expressions",
+  "psyc-deindividuation",
+  "psyc-developmental-designs",
+  "psyc-evidence-based-treatment",
+  "psyc-gestalt",
+  "psyc-hypnosis",
+  "psyc-levels-of-processing",
+  "psyc-operational-definitions",
+  "psyc-research-ethics",
+  "psyc-sampling",
+  "psyc-set-point",
+  "psyc-top-down-processing",
+  "psyc-universal-expressions"
+ ],
+ "checks": [
+  {
+   "id": "cleppsy-ho-4-2-c",
+   "course": "psychology",
+   "objective": "4.2",
+   "prompt": "Which view holds that hypnotized people are acting out the social role of a hypnotized person, guided by expectations, rather than entering a special altered state?",
+   "options": [
+    "The dissociation (hidden observer) theory of hypnosis",
+    "The social-cognitive (role) theory of hypnosis",
+    "The activation-synthesis theory",
+    "The psychoanalytic theory of dreams"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "clepalg-ho-2-1-d",
+   "course": "algebra",
+   "objective": "2.1",
+   "prompt": "A line passes through $(-2, 7)$ and $(4, -5)$. Which is its equation?",
+   "options": [
+    "$y = -\\frac{1}{2}x + 6$",
+    "$y = 2x + 11$",
+    "$y = -2x + 3$",
+    "$y = -2x - 5$"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "cleppsy-ho-1-2-f",
+   "course": "psychology",
+   "objective": "1.2",
+   "prompt": "A researcher tests the same 200 people every five years from age 20 to age 60 to see how their vocabulary changes. Which design is this?",
+   "options": [
+    "Cross-sectional",
+    "Longitudinal",
+    "Case study",
+    "Experimental"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "cleppsy-ho-7-1-e",
+   "course": "psychology",
+   "objective": "7.1",
+   "prompt": "After a strict diet, a person's metabolism slows and her weight drifts back toward its earlier level. Which theory best fits this pattern?",
+   "options": [
+    "Set-point theory",
+    "Incentive theory",
+    "The James-Lange theory",
+    "The overjustification effect"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "clepalg-ho-3-1-f",
+   "course": "algebra",
+   "objective": "3.1",
+   "prompt": "For $f(x) = \\dfrac{x + 3}{x - 2}$, find the value of $x$ for which $f(x) = 2$.",
+   "options": null,
+   "interaction_type": "numeric_entry"
+  },
+  {
+   "id": "clepalg-ho-3-1-a",
+   "course": "algebra",
+   "objective": "3.1",
+   "prompt": "If $p(x) = 3x^2 - x + 4$, find $p(-2)$.",
+   "options": null,
+   "interaction_type": "numeric_entry"
+  },
+  {
+   "id": "cleppsy-ho-12-2-b",
+   "course": "psychology",
+   "objective": "12.2",
+   "prompt": "Masked fans in a large, excited crowd smash property that none of them would damage on their own. Which concept best explains this?",
+   "options": [
+    "Social facilitation",
+    "Group polarization",
+    "Deindividuation",
+    "Cognitive dissonance"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "cleppsy-ho-7-2-f",
+   "course": "psychology",
+   "objective": "7.2",
+   "prompt": "Paul Ekman found that people in an isolated New Guinea community, with little contact with outsiders, recognized photographed facial expressions of basic emotions. What does this support?",
+   "options": [
+    "All emotional expressions are learned from culture",
+    "Some basic emotional expressions are universal",
+    "Emotions are caused only by facial movements",
+    "Rules for showing emotion are the same everywhere"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "clepalg-ho-3-1-g",
+   "course": "algebra",
+   "objective": "3.1",
+   "prompt": "If $g(x) = 2x^2 - 3x$, what is $g(-3)$?",
+   "options": [
+    "$27$",
+    "$9$",
+    "$-9$",
+    "$45$"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "cleppsy-ho-1-2-a",
+   "course": "psychology",
+   "objective": "1.2",
+   "prompt": "A researcher studying aggression in preschoolers decides to measure it as the number of times each child pushes or hits another child during a 20-minute recess. What has the researcher created?",
+   "options": [
+    "The independent variable of the study",
+    "A confounding variable",
+    "An operational definition of aggression",
+    "The study's hypothesis"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "cleppsy-ho-6-1-c",
+   "course": "psychology",
+   "objective": "6.1",
+   "prompt": "Students asked whether each word describes them later recall more of the words than students asked whether each word is printed in capital letters. Which idea explains this?",
+   "options": [
+    "Visual encoding is always stronger than encoding by meaning",
+    "Deeper, meaning-based processing produces more lasting memories",
+    "Words at the end of a list are recalled best",
+    "The capital letters caused retroactive interference"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "clepalg-ho-3-6-e",
+   "course": "algebra",
+   "objective": "3.6",
+   "prompt": "What is the $x$-coordinate of the $x$-intercept of $r(x) = \\dfrac{2x - 8}{x + 3}$?",
+   "options": null,
+   "interaction_type": "numeric_entry"
+  },
+  {
+   "id": "clepalg-ho-1-3-a",
+   "course": "algebra",
+   "objective": "1.3",
+   "prompt": "Simplify $\\dfrac{x^2 - 9}{x^2 + x - 6}$ for the values of $x$ where it is defined.",
+   "options": [
+    "$\\frac{x + 3}{x - 2}$",
+    "$\\frac{x - 3}{x - 2}$",
+    "$\\frac{-9}{x - 6}$",
+    "$\\frac{x - 3}{x + 2}$"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "cleppsy-ho-1-2-d",
+   "course": "psychology",
+   "objective": "1.2",
+   "prompt": "Before a university study with human participants can begin, which body reviews the plan to judge whether risks are justified and consent procedures are adequate?",
+   "options": [
+    "The national office of the American Psychological Association",
+    "The institution's review board (IRB)",
+    "The participants' family doctors",
+    "The journal that will publish the results"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "cleppsy-ho-1-2-e",
+   "course": "psychology",
+   "objective": "1.2",
+   "prompt": "A researcher wants results that apply to all adults in a country, so she selects participants from a national list in a way that gives every adult an equal chance of being chosen. What does this procedure accomplish?",
+   "options": [
+    "Random assignment, which supports conclusions about cause",
+    "Naturalistic observation, which avoids changing behavior",
+    "A case study, which gives a deep view of a few people",
+    "Random sampling, which supports generalizing to the population"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "cleppsy-ho-3-1-f",
+   "course": "psychology",
+   "objective": "3.1",
+   "prompt": "A reader correctly reads a sloppily handwritten word because the rest of the sentence makes its meaning easy to predict. Which kind of processing does this show?",
+   "options": [
+    "Bottom-up processing",
+    "Sensory transduction",
+    "Sensory adaptation",
+    "Top-down processing"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "cleppsy-ho-11-2-f",
+   "course": "psychology",
+   "objective": "11.2",
+   "prompt": "Which psychological treatment has the strongest research support for obsessive-compulsive disorder?",
+   "options": [
+    "Exposure and response prevention",
+    "Free association and dream analysis",
+    "Nondirective person-centered listening",
+    "Token economy reward programs"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "cleppsy-ho-1-1-c",
+   "course": "psychology",
+   "objective": "1.1",
+   "prompt": "Max Wertheimer noted that two lights flashed one after the other at the right interval are seen as a single light moving between them. What broad conclusion did Gestalt psychologists draw from observations like this?",
+   "options": [
+    "Perception is organized into wholes that differ from the sum of the sensations",
+    "Conscious experience is best studied by breaking it into its elementary sensations",
+    "Motion perception is learned only through reinforcement in childhood",
+    "Illusions of movement are caused by unconscious emotional conflicts"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "clepalg-ho-4-1-f",
+   "course": "algebra",
+   "objective": "4.1",
+   "prompt": "What is the remainder when $2^{10}$ is divided by 7?",
+   "options": null,
+   "interaction_type": "numeric_entry"
+  },
+  {
+   "id": "clepalg-ho-2-1-i",
+   "course": "algebra",
+   "objective": "2.1",
+   "prompt": "A taxi charges a flat fee of $\\text{\\textdollar}3.50$ plus $\\text{\\textdollar}2.25$ per mile. A ride costs $\\text{\\textdollar}21.50$. How many miles long was the ride?",
+   "options": [
+    "About 9.6 miles",
+    "About 11.1 miles",
+    "8 miles",
+    "40.5 miles"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "clepalg-ho-4-1-g",
+   "course": "algebra",
+   "objective": "4.1",
+   "prompt": "What is the remainder when $3^{20}$ is divided by 4?",
+   "options": [
+    "$3$",
+    "$0$",
+    "$2$",
+    "$1$"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "clepalg-ho-3-6-i",
+   "course": "algebra",
+   "objective": "3.6",
+   "prompt": "The graph of $r(x) = \\dfrac{x^2 - 4}{x^2 - x - 2}$ crosses the $x$-axis at exactly one point. What is its $x$-coordinate?",
+   "options": [
+    "$x = 2$",
+    "$x = -2$",
+    "$x = -1$",
+    "$x = 1$"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "clepalg-ho-4-2-e",
+   "course": "algebra",
+   "objective": "4.2",
+   "prompt": "Solve $x^2 + 4x + 13 = 0$.",
+   "options": [
+    "$x = -2 \\pm 3i$",
+    "$x = 2 \\pm 3i$",
+    "$x = -2 \\pm 6i$",
+    "$x = -4 \\pm 3i$"
+   ],
+   "interaction_type": "single_choice"
+  },
+  {
+   "id": "clepalg-ho-4-2-f",
+   "course": "algebra",
+   "objective": "4.2",
+   "prompt": "What is the modulus $|z|$ of $z = 6 - 8i$, its distance from 0 in the complex plane?",
+   "options": null,
+   "interaction_type": "numeric_entry"
+  },
+  {
+   "id": "clepalg-ho-4-2-g",
+   "course": "algebra",
+   "objective": "4.2",
+   "prompt": "What is the modulus $|{-5 + 12i}|$?",
+   "options": [
+    "$7$",
+    "$\\sqrt{119}$",
+    "$13$",
+    "$17$"
+   ],
+   "interaction_type": "single_choice"
+  }
+ ]
+}

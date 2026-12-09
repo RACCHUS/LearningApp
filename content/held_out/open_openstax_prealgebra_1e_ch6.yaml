@@ -715,3 +715,158 @@ items:
     reviewed_on: '2026-11-24'
     review_status: approved
     rights_review_status: approved
+- id: pa1e-ho-6-2-g
+  objective: '6.2'
+  interaction_type: single_choice
+  prompt: A quiz has 40 questions, and Ana answers 34 of them correctly. What percent of the questions did she answer correctly?
+  response_spec:
+    options:
+    - 34%
+    - 8.5%
+    - 15%
+    - 85%
+  scoring_spec:
+    correct_index: 3
+  explanation: 'Percent = part ÷ whole × 100 = 34 ÷ 40 × 100 = 85%. 34% uses the count as if it were a percent, 8.5% misplaces the decimal, and 15% is the share she missed.'
+  difficulty: beginner
+  cognitive_level: application
+  citation: Prealgebra (OpenStax 1e), Section 6.2, https://openstax.org/books/prealgebra/pages/6-2-solve-general-applications-of-percent (alignment only; original item)
+  verify:
+    expression: Rational(34, 40) * 100
+    options:
+    - '34'
+    - Rational(17, 2)
+    - '15'
+    - '85'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/held_out/reviews/diagnostic_batch_2026_12_09/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: pa1e-ho-6-2-h
+  objective: '6.2'
+  interaction_type: single_choice
+  prompt: 60 is 120% of what number?
+  response_spec:
+    options:
+    - '72'
+    - '50'
+    - '48'
+    - '500'
+  scoring_spec:
+    correct_index: 1
+  explanation: 'Translate to 60 = 1.2 × n, so n = 60 ÷ 1.2 = 50. 72 is 120% of 60 (the wrong way round), 48 is 80% of 60, and 500 divides by 0.12.'
+  difficulty: intermediate
+  cognitive_level: application
+  citation: Prealgebra (OpenStax 1e), Section 6.2, https://openstax.org/books/prealgebra/pages/6-2-solve-general-applications-of-percent (alignment only; original item)
+  verify:
+    expression: 60 / Rational(120, 100)
+    options:
+    - '72'
+    - '50'
+    - '48'
+    - '500'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/held_out/reviews/diagnostic_batch_2026_12_09/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: pa1e-ho-6-3-g
+  objective: '6.3'
+  interaction_type: single_choice
+  prompt: A real estate agent earns $\text{\textdollar}7{,}500$ in commission for selling a $\text{\textdollar}250{,}000$ house. What is the commission rate?
+  response_spec:
+    options:
+    - 0.03%
+    - 30%
+    - 3%
+    - $33\tfrac{1}{3}$%
+  scoring_spec:
+    correct_index: 2
+  explanation: 'Commission rate = commission ÷ sale price = 7,500 ÷ 250,000 = 0.03 = 3%. 0.03% forgets to multiply by 100, 30% misplaces the decimal, and $33\tfrac{1}{3}$% divides the price by the commission.'
+  difficulty: intermediate
+  cognitive_level: application
+  citation: Prealgebra (OpenStax 1e), Section 6.3, https://openstax.org/books/prealgebra/pages/6-3-solve-sales-tax-commission-and-discount-applications (alignment only; original item)
+  verify:
+    expression: Rational(7500, 250000) * 100
+    options:
+    - Rational(3, 100)
+    - '30'
+    - '3'
+    - Rational(100, 3)
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/held_out/reviews/diagnostic_batch_2026_12_09/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: pa1e-ho-6-4-g
+  objective: '6.4'
+  interaction_type: single_choice
+  prompt: How many years does it take $\text{\textdollar}800$ to earn $\text{\textdollar}96$ in simple interest at 4% per year?
+  response_spec:
+    options:
+    - 3 years
+    - 0.3 years
+    - 12 years
+    - 24 years
+  scoring_spec:
+    correct_index: 0
+  explanation: 'From $I = Prt$, $t = \dfrac{I}{Pr} = \dfrac{96}{800 \times 0.04} = \dfrac{96}{32} = 3$ years. 12 is 96 ÷ 8, 24 is 96 ÷ 4, and 0.3 misplaces the decimal.'
+  difficulty: intermediate
+  cognitive_level: application
+  citation: Prealgebra (OpenStax 1e), Section 6.4, https://openstax.org/books/prealgebra/pages/6-4-solve-simple-interest-applications (alignment only; original item)
+  verify:
+    expression: 96 / (800 * Rational(4, 100))
+    options:
+    - '3'
+    - Rational(3, 10)
+    - '12'
+    - '24'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/held_out/reviews/diagnostic_batch_2026_12_09/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: pa1e-ho-6-5-g
+  objective: '6.5'
+  interaction_type: single_choice
+  prompt: An 18-ounce box of rice costs $\text{\textdollar}4.50$. At the same price per ounce, what does a 32-ounce box cost?
+  response_spec:
+    options:
+    - $\text{\textdollar}18.50$
+    - $\text{\textdollar}128$
+    - $\text{\textdollar}9$
+    - $\text{\textdollar}8$
+  scoring_spec:
+    correct_index: 3
+  explanation: 'Set up $\dfrac{4.50}{18} = \dfrac{x}{32}$, so $18x = 144$ and $x = 8$ dollars. 18.50 adds the 14 extra ounces as dollars, 128 inverts the ratio, and 9 rounds 32 ÷ 18 to 2.'
+  difficulty: intermediate
+  cognitive_level: application
+  citation: Prealgebra (OpenStax 1e), Section 6.5, https://openstax.org/books/prealgebra/pages/6-5-solve-proportions-and-their-applications (alignment only; original item)
+  verify:
+    expression: Rational(9, 2) * Rational(32, 18)
+    options:
+    - Rational(37, 2)
+    - '128'
+    - '9'
+    - '8'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md); separate model from the author; answered blind with its own SymPy check before it was given the key; searched the course lessons, items and checks for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/held_out/reviews/diagnostic_batch_2026_12_09/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved

@@ -22,6 +22,12 @@ class DiagnosticUnavailableException implements Exception {
   String toString() => message;
 }
 
+/// Puts a list in a new order in place. Tests pass one that keeps the order.
+typedef DiagnosticShuffle = void Function<T>(List<T> list);
+
+void _randomShuffle<T>(List<T> list) => list.shuffle(_random);
+final _random = math.Random();
+
 /// Builds diagnostic pre-assessments exclusively from canonical, published
 /// v2 assessment content.
 ///
@@ -38,6 +44,7 @@ class DiagnosticAssessmentService {
   final SavedStudySetService _studySetService;
   final ExamEvaluationService _evaluationService;
   final AssessmentGradingService _gradingService;
+  final DiagnosticShuffle _shuffle;
 
   DiagnosticAssessmentService({
     SupabaseClient? supabase,
@@ -45,7 +52,9 @@ class DiagnosticAssessmentService {
     SavedStudySetService? studySetService,
     ExamEvaluationService? evaluationService,
     AssessmentGradingService? gradingService,
+    DiagnosticShuffle? shuffle,
   })  : _supabase = supabase ?? Supabase.instance.client,
+        _shuffle = shuffle ?? _randomShuffle,
         _gradingService =
             gradingService ?? AssessmentGradingService(supabase: supabase),
         _evidenceService = evidenceService ??
@@ -144,7 +153,13 @@ class DiagnosticAssessmentService {
     for (final entry in snapshot.items) {
       (answered.contains(entry.item.id) ? old : fresh).add(entry);
     }
-    if (old.isEmpty) return _selectRepresentativeItems(fresh, count);
+    if (old.isEmpty) {
+      return _selectRepresentativeItems(
+        fresh,
+        count,
+        snapshot.objectivesByConcept,
+      );
+    }
 
     Set<String> objectives(DiagnosticAssessmentItem entry) => {
       for (final concept in entry.concepts)
@@ -158,7 +173,11 @@ class DiagnosticAssessmentService {
 
     final selected = <DiagnosticAssessmentItem>[];
     // In the order of a first sitting, so that its questions are matched first.
-    for (final earlier in _selectRepresentativeItems(old, old.length)) {
+    for (final earlier in _selectRepresentativeItems(
+      old,
+      old.length,
+      snapshot.objectivesByConcept,
+    )) {
       if (selected.length == count) break;
       final where = objectives(earlier);
       for (final entry in fresh) {
@@ -174,6 +193,7 @@ class DiagnosticAssessmentService {
       _selectRepresentativeItems(
         from.where((entry) => !selected.contains(entry)).toList(),
         count - selected.length,
+        snapshot.objectivesByConcept,
       ),
     );
     final covered = {for (final e in selected) e.primaryConcept.conceptId};
@@ -687,42 +707,62 @@ class DiagnosticAssessmentService {
     );
   }
 
+  /// Spreads a sitting over the course: one question per objective, then a
+  /// different concept of each objective, and only then second questions of
+  /// a concept. Objectives, concepts and questions are taken in a new order
+  /// each sitting, so a course with more concepts than a sitting holds is
+  /// sampled across sittings and learners instead of always the same ones.
   List<DiagnosticAssessmentItem> _selectRepresentativeItems(
     List<DiagnosticAssessmentItem> candidates,
     int count,
+    Map<String, Set<String>> objectivesByConcept,
   ) {
-    final buckets = <String, List<DiagnosticAssessmentItem>>{};
+    // objective -> concept -> questions.
+    final byObjective = <String, Map<String, List<DiagnosticAssessmentItem>>>{};
     for (final item in candidates) {
-      buckets
-          .putIfAbsent(item.primaryConcept.conceptId, () => [])
+      final conceptId = item.primaryConcept.conceptId;
+      final objectives = (objectivesByConcept[conceptId] ?? const <String>{})
+          .toList()
+        ..sort();
+      // A concept under several objectives counts once, under the first.
+      final objective = objectives.isEmpty ? '' : objectives.first;
+      byObjective
+          .putIfAbsent(objective, () => {})
+          .putIfAbsent(conceptId, () => [])
           .add(item);
     }
 
-    final conceptIds = buckets.keys.toList()..sort();
-    final selected = <DiagnosticAssessmentItem>[];
-    final selectedIds = <String>{};
-
-    while (selected.length < count) {
-      var addedThisRound = false;
-      for (final conceptId in conceptIds) {
-        final bucket = buckets[conceptId]!;
-        DiagnosticAssessmentItem? next;
-        for (final candidate in bucket) {
-          if (!selectedIds.contains(candidate.item.id)) {
-            next = candidate;
-            break;
-          }
-        }
-        if (next == null) continue;
-        selected.add(next);
-        selectedIds.add(next.item.id);
-        addedThisRound = true;
-        if (selected.length == count) break;
-      }
-      if (!addedThisRound) break;
+    final rotations = <List<List<DiagnosticAssessmentItem>>>[];
+    final objectiveIds = byObjective.keys.toList()..sort();
+    _shuffle(objectiveIds);
+    for (final objective in objectiveIds) {
+      final concepts = byObjective[objective]!;
+      final conceptIds = concepts.keys.toList()..sort();
+      _shuffle(conceptIds);
+      rotations.add([
+        for (final conceptId in conceptIds) _shuffled(concepts[conceptId]!),
+      ]);
     }
 
+    final selected = <DiagnosticAssessmentItem>[];
+    while (selected.length < count && rotations.isNotEmpty) {
+      for (final rotation in [...rotations]) {
+        if (selected.length == count) break;
+        // Take the next question of the objective's next concept, then move
+        // that concept to the back of the objective's rotation.
+        final questions = rotation.removeAt(0);
+        selected.add(questions.removeAt(0));
+        if (questions.isNotEmpty) rotation.add(questions);
+        if (rotation.isEmpty) rotations.remove(rotation);
+      }
+    }
     return selected;
+  }
+
+  List<T> _shuffled<T>(List<T> list) {
+    final copy = [...list];
+    _shuffle(copy);
+    return copy;
   }
 
   bool _isSupportedDiagnosticItem(AssessmentItem item) {

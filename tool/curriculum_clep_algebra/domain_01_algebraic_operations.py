@@ -442,6 +442,14 @@ DOMAIN_01 = {
                     "prerequisites": ["alg-domain-restrictions"],
                 },
                 {
+                    "slug": "alg-simplifying-rational-expressions",
+                    "name": "Simplifying Rational Expressions",
+                    "short_definition": "Reducing a rational expression to lowest terms by factoring the numerator and denominator completely and dividing out common factors.",
+                    "description": "Only common factors cancel, never common terms; values that made the original denominator zero stay excluded from the simplified expression.",
+                    "citation": "OpenStax College Algebra 1e, Section 1.6",
+                    "prerequisites": ["alg-domain-restrictions"],
+                },
+                {
                     "slug": "alg-complex-fractions",
                     "name": "Simplification of Complex Rational Fractions",
                     "short_definition": "Methods for simplifying fractions containing rational expressions in numerator and denominator.",
@@ -460,6 +468,7 @@ DOMAIN_01 = {
                         "alg-domain-restrictions",
                         "alg-rational-operations",
                         "alg-complex-fractions",
+                        "alg-simplifying-rational-expressions",
                     ],
                     "citation": "OpenStax College Algebra 1e, Section 1.6",
                     "terms": [
@@ -596,6 +605,11 @@ DOMAIN_01 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "When simplifying a rational expression, what may be cancelled, and what must still be excluded?",
+                    "back": "Only common factors of the fully factored numerator and denominator cancel, never terms; any x that made the original denominator zero is still excluded.",
+                    "concept_slugs": ["alg-simplifying-rational-expressions"],
+                },
                 {
                     "front": "How do you find the domain restrictions of a rational expression?",
                     "back": "Set the denominator polynomial equal to zero and solve; the resulting roots are excluded from the domain.",

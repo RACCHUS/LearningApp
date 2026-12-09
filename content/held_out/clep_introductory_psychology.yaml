@@ -34,9 +34,14 @@ objective_concepts:
   - psyc-structuralism
   - psyc-functionalism
   - psyc-contemporary-perspectives
+  - psyc-gestalt
   '1.2':
   - psyc-experimental-methodology
   - psyc-correlational-research
+  - psyc-operational-definitions
+  - psyc-research-ethics
+  - psyc-sampling
+  - psyc-developmental-designs
   '2.1':
   - psyc-neuron-structure
   - psyc-neurotransmitters
@@ -46,6 +51,7 @@ objective_concepts:
   '3.1':
   - psyc-sensory-thresholds
   - psyc-signal-detection
+  - psyc-top-down-processing
   '3.2':
   - psyc-visual-auditory-systems
   - psyc-perceptual-organization
@@ -55,6 +61,7 @@ objective_concepts:
   '4.2':
   - psyc-sleep-disorders-dreams
   - psyc-psychoactive-drugs
+  - psyc-hypnosis
   '5.1':
   - psyc-classical-conditioning
   - psyc-biological-constraints
@@ -64,15 +71,18 @@ objective_concepts:
   '6.1':
   - psyc-memory-models
   - psyc-memory-systems-forgetting
+  - psyc-levels-of-processing
   '6.2':
   - psyc-problem-solving-biases
   - psyc-language-development
   '7.1':
   - psyc-motivation-theories
   - psyc-hunger-physiology
+  - psyc-set-point
   '7.2':
   - psyc-emotion-theories
   - psyc-stress-gas
+  - psyc-universal-expressions
   '8.1':
   - psyc-prenatal-infant-development
   - psyc-cognitive-development-stages
@@ -97,12 +107,14 @@ objective_concepts:
   '11.2':
   - psyc-biomedical-pharmacology
   - psyc-treatment-efficacy-meta-analysis
+  - psyc-evidence-based-treatment
   '12.1':
   - psyc-attribution-dissonance
   - psyc-conformity-obedience
   '12.2':
   - psyc-group-dynamics
   - psyc-prejudice-altruism
+  - psyc-deindividuation
   '13.1':
   - psyc-descriptive-inferential-statistics
   - psyc-psychometric-reliability-validity
@@ -169,7 +181,7 @@ items:
 - id: cleppsy-ho-1-1-c
   objective: '1.1'
   concepts:
-  - psyc-structuralism
+  - psyc-gestalt
   citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.2: History of Psychology; Section 1.3: Contemporary Psychology (alignment only; original item)'
   interaction_type: single_choice
   prompt: Max Wertheimer noted that two lights flashed one after the other at the right interval are seen as a single light moving between them. What broad conclusion did Gestalt psychologists draw from observations like this?
@@ -285,7 +297,7 @@ items:
 - id: cleppsy-ho-1-2-a
   objective: '1.2'
   concepts:
-  - psyc-experimental-methodology
+  - psyc-operational-definitions
   citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research; Section 2.3: Analyzing Findings; Section 2.4: Ethics (alignment only; original item)'
   interaction_type: single_choice
   prompt: A researcher studying aggression in preschoolers decides to measure it as the number of times each child pushes or hits another child during a 20-minute recess. What has the researcher created?
@@ -372,7 +384,7 @@ items:
 - id: cleppsy-ho-1-2-d
   objective: '1.2'
   concepts:
-  - psyc-experimental-methodology
+  - psyc-research-ethics
   citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research; Section 2.3: Analyzing Findings; Section 2.4: Ethics (alignment only; original item)'
   interaction_type: single_choice
   prompt: Before a university study with human participants can begin, which body reviews the plan to judge whether risks are justified and consent procedures are adequate?
@@ -401,7 +413,7 @@ items:
 - id: cleppsy-ho-1-2-e
   objective: '1.2'
   concepts:
-  - psyc-experimental-methodology
+  - psyc-sampling
   citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research; Section 2.3: Analyzing Findings; Section 2.4: Ethics (alignment only; original item)'
   interaction_type: single_choice
   prompt: A researcher wants results that apply to all adults in a country, so she selects participants from a national list in a way that gives every adult an equal chance of being chosen. What does this procedure accomplish?
@@ -430,7 +442,7 @@ items:
 - id: cleppsy-ho-1-2-f
   objective: '1.2'
   concepts:
-  - psyc-correlational-research
+  - psyc-developmental-designs
   citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research; Section 2.3: Analyzing Findings; Section 2.4: Ethics (alignment only; original item)'
   interaction_type: single_choice
   prompt: A researcher tests the same 200 people every five years from age 20 to age 60 to see how their vocabulary changes. Which design is this?
@@ -952,7 +964,7 @@ items:
 - id: cleppsy-ho-3-1-f
   objective: '3.1'
   concepts:
-  - psyc-signal-detection
+  - psyc-top-down-processing
   citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
   interaction_type: single_choice
   prompt: A reader correctly reads a sloppily handwritten word because the rest of the sentence makes its meaning easy to predict. Which kind of processing does this show?
@@ -1387,7 +1399,7 @@ items:
 - id: cleppsy-ho-4-2-c
   objective: '4.2'
   concepts:
-  - psyc-psychoactive-drugs
+  - psyc-hypnosis
   citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.3: Stages of Sleep; Section 4.4: Sleep Problems and Disorders; Section 4.5: Substance Use and Abuse; Section 4.6: Other States of Consciousness (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which view holds that hypnotized people are acting out the social role of a hypnotized person, guided by expectations, rather than entering a special altered state?
@@ -1909,7 +1921,7 @@ items:
 - id: cleppsy-ho-6-1-c
   objective: '6.1'
   concepts:
-  - psyc-memory-models
+  - psyc-levels-of-processing
   citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions; Section 8.2: Parts of the Brain Involved with Memory; Section 8.3: Problems with Memory (alignment only; original item)'
   interaction_type: single_choice
   prompt: Students asked whether each word describes them later recall more of the words than students asked whether each word is printed in capital letters. Which idea explains this?
@@ -2315,7 +2327,7 @@ items:
 - id: cleppsy-ho-7-1-e
   objective: '7.1'
   concepts:
-  - psyc-hunger-physiology
+  - psyc-set-point
   citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.1: Motivation; Section 10.2: Hunger and Eating (alignment only; original item)'
   interaction_type: single_choice
   prompt: After a strict diet, a person's metabolism slows and her weight drifts back toward its earlier level. Which theory best fits this pattern?
@@ -2518,7 +2530,7 @@ items:
 - id: cleppsy-ho-7-2-f
   objective: '7.2'
   concepts:
-  - psyc-emotion-theories
+  - psyc-universal-expressions
   citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.4: Emotion; Section 14.1: What Is Stress? (alignment only; original item)'
   interaction_type: single_choice
   prompt: Paul Ekman found that people in an isolated New Guinea community, with little contact with outsiders, recognized photographed facial expressions of basic emotions. What does this support?
@@ -3910,7 +3922,7 @@ items:
 - id: cleppsy-ho-11-2-f
   objective: '11.2'
   concepts:
-  - psyc-treatment-efficacy-meta-analysis
+  - psyc-evidence-based-treatment
   citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
   interaction_type: single_choice
   prompt: Which psychological treatment has the strongest research support for obsessive-compulsive disorder?
@@ -4142,7 +4154,7 @@ items:
 - id: cleppsy-ho-12-2-b
   objective: '12.2'
   concepts:
-  - psyc-group-dynamics
+  - psyc-deindividuation
   citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.4: Conformity, Compliance, and Obedience; Section 12.5: Prejudice and Discrimination; Section 12.6: Aggression; Section 12.7: Prosocial Behavior (alignment only; original item)'
   interaction_type: single_choice
   prompt: Masked fans in a large, excited crowd smash property that none of them would damage on their own. Which concept best explains this?

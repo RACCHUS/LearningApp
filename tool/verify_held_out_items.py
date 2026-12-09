@@ -743,10 +743,9 @@ DIAGNOSTIC_MIN_ITEMS_PER_CONCEPT = 2
 # Targets known to fall short, each with why. An open gap, not an exemption:
 # a target listed here that does reach the diagnostic fails the check, so the
 # list cannot go stale.
-KNOWN_DIAGNOSTIC_GAPS: dict[str, str] = {
-    "open-openstax-prealgebra-1e": "5 single-choice items; the rest are numeric entry, which the "
-                                   "diagnostic does not serve (found 2026-12-03, not yet fixed)",
-}
+# Prealgebra was listed here until 2026-12-09, when it gained five single-choice
+# checks (10 on all 5 concepts).
+KNOWN_DIAGNOSTIC_GAPS: dict[str, str] = {}
 
 
 def is_protected(item: dict) -> bool:

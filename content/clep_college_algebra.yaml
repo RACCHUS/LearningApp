@@ -62,7 +62,7 @@ target:
   slug: clep-college-algebra
   title: CLEP College Algebra
   target_type: standardized_exam
-  version_code: 2026-R6
+  version_code: 2026-R7
   version_title: CLEP College Algebra (2026)
   version_description: Covers all 4 topic areas of the College Board's CLEP College
     Algebra exam. Made by LearningApp, with references to OpenStax College Algebra
@@ -785,6 +785,15 @@ domains:
       citation: OpenStax College Algebra 1e, Section 1.6
       prerequisites:
       - alg-domain-restrictions
+    - slug: alg-simplifying-rational-expressions
+      name: Simplifying Rational Expressions
+      short_definition: Reducing a rational expression to lowest terms by factoring
+        the numerator and denominator completely and dividing out common factors.
+      description: Only common factors cancel, never common terms; values that made
+        the original denominator zero stay excluded from the simplified expression.
+      citation: OpenStax College Algebra 1e, Section 1.6
+      prerequisites:
+      - alg-domain-restrictions
     - slug: alg-complex-fractions
       name: Simplification of Complex Rational Fractions
       short_definition: Methods for simplifying fractions containing rational expressions
@@ -809,6 +818,7 @@ domains:
       - alg-domain-restrictions
       - alg-rational-operations
       - alg-complex-fractions
+      - alg-simplifying-rational-expressions
       citation: OpenStax College Algebra 1e, Section 1.6
       terms:
       - term: Rational Expression
@@ -1067,6 +1077,12 @@ domains:
         citation: CLEP College Algebra objective 1.3; OpenStax College Algebra 1e,
           CC BY 4.0 (alignment only; original item)
     flashcards:
+    - front: When simplifying a rational expression, what may be cancelled, and what
+        must still be excluded?
+      back: Only common factors of the fully factored numerator and denominator cancel,
+        never terms; any x that made the original denominator zero is still excluded.
+      concept_slugs:
+      - alg-simplifying-rational-expressions
     - front: How do you find the domain restrictions of a rational expression?
       back: Set the denominator polynomial equal to zero and solve; the resulting
         roots are excluded from the domain.
@@ -1755,6 +1771,16 @@ domains:
       citation: OpenStax College Algebra 1e, Section 2.3
       prerequisites:
       - alg-linear-equations
+    - slug: alg-line-through-two-points
+      name: Equation of a Line Through Two Points
+      short_definition: Finding the slope $m = \frac{y_2 - y_1}{x_2 - x_1}$ from two
+        points, then substituting one point into point-slope form $y - y_1 = m(x -
+        x_1)$.
+      description: The result can be rewritten in slope-intercept form $y = mx + b$;
+        checking that the other point satisfies the equation catches arithmetic slips.
+      citation: OpenStax College Algebra 1e, Section 2.2
+      prerequisites:
+      - alg-linear-equations
     - slug: alg-linear-inequalities
       name: Linear Inequalities and Interval Notation
       short_definition: Solving single and compound linear inequalities and representing
@@ -1779,6 +1805,7 @@ domains:
       - alg-linear-equations
       - alg-linear-models
       - alg-linear-inequalities
+      - alg-line-through-two-points
       citation: OpenStax College Algebra 1e, Sections 2.2, 2.3, & 2.7
       terms:
       - term: Linear Equation
@@ -2050,6 +2077,11 @@ domains:
         citation: CLEP College Algebra objective 2.1; OpenStax College Algebra 1e,
           CC BY 4.0 (alignment only; original item)
     flashcards:
+    - front: How do you write the equation of the line through two given points?
+      back: Compute the slope $m = \frac{y_2 - y_1}{x_2 - x_1}$, then use point-slope
+        form $y - y_1 = m(x - x_1)$ with either point.
+      concept_slugs:
+      - alg-line-through-two-points
     - front: What happens to an inequality sign when both sides are multiplied or
         divided by a negative number?
       back: The direction of the inequality sign is reversed (< becomes >, <= becomes
@@ -3415,6 +3447,16 @@ domains:
       description: 'Verified graphically using the Vertical Line Test: no vertical
         line may intersect the graph in more than one point.'
       citation: OpenStax College Algebra 1e, Section 3.1
+    - slug: alg-function-evaluation
+      name: Evaluating Functions and Solving f(x) = c
+      short_definition: Substituting an input into a function's formula to find f(a),
+        and working backwards to find the inputs x for which f(x) equals a given value.
+      description: Evaluate by replacing every x with the input in parentheses, so
+        the whole negative number is squared and gives a positive result; to solve
+        f(x) = c, set the formula equal to c, solve for x and check the domain.
+      citation: OpenStax College Algebra 1e, Section 3.1
+      prerequisites:
+      - alg-function-definition
     - slug: alg-domain-algebraic
       name: Algebraic Determination of Domain
       short_definition: Finding all real numbers for which a function's formula is
@@ -3448,6 +3490,7 @@ domains:
       - alg-function-definition
       - alg-domain-algebraic
       - alg-range-intervals
+      - alg-function-evaluation
       citation: OpenStax College Algebra 1e, Sections 3.1 & 3.2
       terms:
       - term: Function
@@ -3706,6 +3749,11 @@ domains:
         citation: CLEP College Algebra objective 3.1; OpenStax College Algebra 1e,
           CC BY 4.0 (alignment only; original item)
     flashcards:
+    - front: What is the difference between evaluating f(a) and solving f(x) = a?
+      back: Evaluating substitutes the input a for x to get an output; solving sets
+        the formula equal to the output a and finds every x that produces it.
+      concept_slugs:
+      - alg-function-evaluation
     - front: What does the Vertical Line Test determine about a relation's graph?
       back: Whether the graph represents a function (no vertical line may cross the
         curve more than once).
@@ -5030,6 +5078,16 @@ domains:
       description: After simplifying, real zeros of the denominator correspond to
         vertical asymptotes x = c.
       citation: OpenStax College Algebra 1e, Section 5.6
+    - slug: alg-rational-intercepts
+      name: Intercepts of Rational Functions
+      short_definition: The x-intercepts of a rational function are the zeros of its
+        numerator that are not zeros of its denominator; the y-intercept is r(0) when
+        0 is in the domain.
+      description: 'Reduce first: a factor shared by numerator and denominator gives
+        a hole in the graph, not an intercept.'
+      citation: OpenStax College Algebra 1e, Section 5.6
+      prerequisites:
+      - alg-vertical-asymptotes
     - slug: alg-horizontal-asymptotes
       name: Horizontal and Slant Asymptotes
       short_definition: Horizontal lines y = L describing end behavior as x -> ±infinity
@@ -5062,6 +5120,7 @@ domains:
       - alg-vertical-asymptotes
       - alg-horizontal-asymptotes
       - alg-rational-end-behavior
+      - alg-rational-intercepts
       citation: OpenStax College Algebra 1e, Section 5.6
       terms:
       - term: Vertical Asymptote
@@ -5330,6 +5389,11 @@ domains:
         citation: CLEP College Algebra objective 3.6; OpenStax College Algebra 1e,
           CC BY 4.0 (alignment only; original item)
     flashcards:
+    - front: Where are the x-intercepts of a rational function?
+      back: At the zeros of the numerator that are not also zeros of the denominator
+        (a shared zero gives a hole instead).
+      concept_slugs:
+      - alg-rational-intercepts
     - front: How do you distinguish between a vertical asymptote and a hole in a rational
         function?
       back: A hole occurs where a common factor cancels from both numerator and denominator;
@@ -5393,6 +5457,17 @@ domains:
         in OpenStax College Algebra 1e
       prerequisites:
       - alg-real-number-subsets
+    - slug: alg-remainders
+      name: Remainders and Modular Arithmetic
+      short_definition: Finding the remainder $r$ in $a = qn + r$ with $0 \le r <
+        n$, and working with remainders directly, since the remainder of a sum or
+        product depends only on the remainders of its parts.
+      description: 'Large powers can be reduced step by step: replace each partial
+        result by its remainder, which often reveals a repeating cycle.'
+      citation: Original LearningApp content; remainders and modular arithmetic are
+        not covered in OpenStax College Algebra 1e
+      prerequisites:
+      - alg-divisibility-primes
     lessons:
     - title: Real Number System and Fundamental Properties
       description: Classification of real numbers (rational vs. irrational), field
@@ -5407,6 +5482,7 @@ domains:
       - alg-real-number-subsets
       - alg-field-properties
       - alg-divisibility-primes
+      - alg-remainders
       citation: OpenStax College Algebra 1e, Section 1.1
       terms:
       - term: Rational Number
@@ -5669,6 +5745,12 @@ domains:
         citation: CLEP College Algebra objective 4.1; OpenStax College Algebra 1e,
           CC BY 4.0 (alignment only; original item)
     flashcards:
+    - front: Why can you replace numbers by their remainders when finding the remainder
+        of a large product or power?
+      back: Because the remainder of a product or sum on division by n equals the
+        remainder of the product or sum of the individual remainders.
+      concept_slugs:
+      - alg-remainders
     - front: What is the difference between a rational and an irrational number?
       back: A rational number can be written as a fraction of integers a/b (terminating
         or repeating decimal); an irrational number cannot (non-terminating, non-repeating
@@ -5701,6 +5783,15 @@ domains:
       description: 'Powers repeat every 4: i^1 = i, i^2 = -1, i^3 = -i, i^4 = 1. Evaluated
         by computing exponent mod 4.'
       citation: OpenStax College Algebra 1e, Section 2.4
+    - slug: alg-complex-quadratic-solutions
+      name: Quadratic Equations with Complex Solutions
+      short_definition: When the discriminant $b^2 - 4ac$ is negative, the quadratic
+        formula gives two non-real solutions that are complex conjugates.
+      description: Rewrite the square root of a negative number as i times the square
+        root of its absolute value, then simplify to the form $a + bi$ and $a - bi$.
+      citation: OpenStax College Algebra 1e, Section 2.5
+      prerequisites:
+      - alg-imaginary-unit
     - slug: alg-complex-arithmetic
       name: Complex Arithmetic Operations
       short_definition: Addition, subtraction, and multiplication of complex numbers
@@ -5719,6 +5810,15 @@ domains:
       citation: OpenStax College Algebra 1e, Section 2.4
       prerequisites:
       - alg-complex-arithmetic
+    - slug: alg-complex-modulus
+      name: Modulus of a Complex Number
+      short_definition: The distance of $a + bi$ from 0 in the complex plane, $|a
+        + bi| = \sqrt{a^2 + b^2}$.
+      description: The square of the modulus equals the product of the number and
+        its conjugate, $(a + bi)(a - bi) = a^2 + b^2$.
+      citation: OpenStax Precalculus 1e, Section 8.5
+      prerequisites:
+      - alg-complex-conjugates
     lessons:
     - title: Complex Numbers and Imaginary Arithmetic
       description: Operations with the imaginary unit i, cyclical powers of i, complex
@@ -5733,6 +5833,8 @@ domains:
       - alg-imaginary-unit
       - alg-complex-arithmetic
       - alg-complex-conjugates
+      - alg-complex-quadratic-solutions
+      - alg-complex-modulus
       citation: OpenStax College Algebra 1e, Section 2.4
       terms:
       - term: Imaginary Unit i
@@ -5989,6 +6091,16 @@ domains:
         citation: CLEP College Algebra objective 4.2; OpenStax College Algebra 1e,
           CC BY 4.0 (alignment only; original item)
     flashcards:
+    - front: What is the modulus of a complex number $a + bi$, and what does it measure?
+      back: '$\sqrt{a^2 + b^2}$: the number''s distance from 0 in the complex plane.'
+      concept_slugs:
+      - alg-complex-modulus
+    - front: What solutions does a quadratic equation with a negative discriminant
+        have?
+      back: Two non-real complex solutions that are conjugates of each other, $a +
+        bi$ and $a - bi$.
+      concept_slugs:
+      - alg-complex-quadratic-solutions
     - front: What is the definition of i and what is i^2?
       back: i = sqrt(-1), and i^2 = -1.
       concept_slugs:

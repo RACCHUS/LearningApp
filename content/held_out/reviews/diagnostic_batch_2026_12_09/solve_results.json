@@ -1,0 +1,145 @@
+[
+ {
+  "id": "pa1e-ho-6-2-h",
+  "chosen_index": 1,
+  "computed": "50",
+  "sympy_check": "60/Rational(120,100)=50",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "",
+  "verdict": "approve",
+  "notes": "Exactly one correct option; no defensible distractor. Generic textbook-style problem, no sign of verbatim copying."
+ },
+ {
+  "id": "pa1e-ho-6-2-g",
+  "chosen_index": 3,
+  "computed": "85%",
+  "sympy_check": "Rational(34,40)*100=85",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "",
+  "verdict": "approve",
+  "notes": "Exactly one correct option; no defensible distractor. Generic textbook-style problem, no sign of verbatim copying."
+ },
+ {
+  "id": "pa1e-ho-6-4-g",
+  "chosen_index": 0,
+  "computed": "3 years",
+  "sympy_check": "96/(800*Rational(4,100))=3",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "",
+  "verdict": "approve",
+  "notes": "Exactly one correct option; no defensible distractor. Generic textbook-style problem, no sign of verbatim copying."
+ },
+ {
+  "id": "clepalg-ho-3-6-i",
+  "chosen_index": 1,
+  "computed": "x=-2",
+  "sympy_check": "cancel(r)=(x+2)/(x+1); solve numerator -> [-2]; x=2 is a hole",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "Same function appears in manifest item alg-sim-rational-function-asymptotes-and-holes (asks asymptotes/holes, not x-intercept). Different task; not a copy.",
+  "verdict": "approve",
+  "notes": "Wording is clear; the hole at x=2 is the intended trap, and -2 is the only intercept."
+ },
+ {
+  "id": "pa1e-ho-6-3-g",
+  "chosen_index": 2,
+  "computed": "3%",
+  "sympy_check": "9000/300000*100=3",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "",
+  "verdict": "approve",
+  "notes": "Exactly one correct option; no defensible distractor. Generic textbook-style problem, no sign of verbatim copying."
+ },
+ {
+  "id": "clepalg-ho-4-1-g",
+  "chosen_index": 3,
+  "computed": "1",
+  "sympy_check": "pow(3,20,4)=1",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "",
+  "verdict": "approve",
+  "notes": "Exactly one correct option; no defensible distractor. Generic textbook-style problem, no sign of verbatim copying."
+ },
+ {
+  "id": "clepalg-ho-4-2-g",
+  "chosen_index": 2,
+  "computed": "13",
+  "sympy_check": "sqrt(25+144)=13",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "",
+  "verdict": "approve",
+  "notes": "Exactly one correct option; no defensible distractor. Generic textbook-style problem, no sign of verbatim copying."
+ },
+ {
+  "id": "clepalg-ho-3-1-g",
+  "chosen_index": 0,
+  "computed": "27",
+  "sympy_check": "2*9+9=27",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "",
+  "verdict": "approve",
+  "notes": "Exactly one correct option; no defensible distractor. Generic textbook-style problem, no sign of verbatim copying."
+ },
+ {
+  "id": "clepalg-ho-2-1-i",
+  "chosen_index": 2,
+  "computed": "8 miles",
+  "sympy_check": "(21.5-3.5)/2.25=8",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "Manifest rideshare item alg-sim-rideshare-linear-budget-inequality uses $3.50 + $2.25/mile, but it is an inequality with a $26 budget. Different task; not a copy, though the rates overlap.",
+  "verdict": "approve",
+  "notes": "Unique answer 8; distractors 9.6, 11.1 and 40.5 are not defensible."
+ },
+ {
+  "id": "pa1e-ho-6-5-g",
+  "chosen_index": 3,
+  "computed": "$8",
+  "sympy_check": "4.5/18*32=8",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "",
+  "verdict": "approve",
+  "notes": "Exactly one correct option; no defensible distractor. Generic textbook-style problem, no sign of verbatim copying."
+ },
+ {
+  "id": "clepalg-ho-2-1-i-v2",
+  "chosen_index": 2,
+  "computed": "8 miles",
+  "sympy_check": "(18.25-4.25)/1.75=8; distractors 18.25/1.75=10.43, 22.5/1.75=12.86, 14*1.75=24.5 are wrong-method results",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "None. 4.25, 1.75 and 18.25 do not appear in the manifest or lessons as a taxi or linear-cost item.",
+  "verdict": "approve",
+  "notes": "Exactly one correct option."
+ },
+ {
+  "id": "clepalg-ho-3-6-i-v2",
+  "chosen_index": 1,
+  "computed": "x = -1",
+  "sympy_check": "cancel(r)=(x+1)/(x+3); solve numerator -> [-1]; x=1 is a hole",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "None. Manifest line ~2569 solves x^2+2x-3=0, a different task; the function itself does not appear.",
+  "verdict": "approve",
+  "notes": "x=1 is the hole trap; x=-3 is the vertical asymptote."
+ },
+ {
+  "id": "pa1e-ho-6-3-g-v2",
+  "chosen_index": 2,
+  "computed": "3%",
+  "sympy_check": "Rational(7500,250000)*100=3; distractor 250000/7500=100/3 gives 33 1/3%",
+  "single_best_answer": true,
+  "clarity_issues": "",
+  "copy_found": "None. $7,500 appears in the prealgebra manifest only in a loan-interest item (Hang borrowed $7,500), a different task; $250,000 and 'commission rate' with these numbers do not appear.",
+  "verdict": "approve",
+  "notes": "Exactly one correct option."
+ }
+]
