@@ -64,7 +64,7 @@ effort:
   size: S
   reason: One original lesson, ten practice questions, six held-out checks and a self-checked task; no engine change
   operator_minutes: null
-recommendation: create
-notes: Software learning plan Phase 3, first slice. Chosen because the plan names Word next, not because its priority
+recommendation: improve
+notes: Published as WORD-PILOT-3; kept in the 2026-12-08 portfolio review (docs/content_intelligence/PORTFOLIO_REVIEW_2026-12-08.md). Software learning plan Phase 3, first slice. Chosen because the plan names Word next, not because its priority
   score is usable (35% of the weight is known). Validation is a self-checked rubric and held-out checks; no file is
   uploaded or machine-checked, so the task awards nothing.
