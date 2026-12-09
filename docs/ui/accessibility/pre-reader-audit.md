@@ -2,6 +2,8 @@
 
 *Moved on 2026-12-06 from `docs/product/PRE_READER_UX_AUDIT_20261110.md`; older documents may still cite that path.*
 
+*Outside research with sources, and the rules that follow from it, is in [`non-reader-research.md`](non-reader-research.md) (2026-12-09). This file is a code review.*
+
 Scope: current Flutter Learn home, pre-reader entry/setup, literacy hub,
 picture directory, practical life skills, milestones, and shared speech
 navigation. This is a source-level review with regression tests; it is **not**

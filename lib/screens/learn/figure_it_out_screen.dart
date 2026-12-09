@@ -9,7 +9,6 @@ import 'package:learning_pwa/providers/resume_from_app_provider.dart';
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
-import 'package:learning_pwa/widgets/literacy/pre_reader_track_picker_dialog.dart';
 
 /// "Help me figure it out" from the Learn zero state (docs/ui/learn.md §5.1A).
 ///
@@ -191,7 +190,7 @@ class _UnsureQuestion extends ConsumerWidget {
       if (ref.read(preReaderProvider).enabled) {
         context.go('/literacy');
       } else {
-        PreReaderTrackPickerDialog.show(context);
+        context.push('/literacy/who');
       }
     }
 
@@ -265,7 +264,8 @@ class _UnsureQuestion extends ConsumerWidget {
           key: const Key('figure-option-reading'),
           icon: Icons.menu_book_rounded,
           title: 'Learn to read and write',
-          subtitle: 'No reading needed. Listen, tap, look.',
+          // Never name the problem (non-reader research rule 2).
+          subtitle: 'Learn with pictures and sound',
           onTap: openReadingPath,
         ),
         const SizedBox(height: DesignTokens.space2),

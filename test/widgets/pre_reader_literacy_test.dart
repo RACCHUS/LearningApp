@@ -9,9 +9,7 @@ import 'package:learning_pwa/services/pre_reader_audio_service.dart';
 import 'package:learning_pwa/theme/app_theme.dart';
 import 'package:learning_pwa/widgets/literacy/audio_phonics_widget.dart';
 import 'package:learning_pwa/widgets/literacy/letter_tracing_canvas.dart';
-import 'package:learning_pwa/widgets/literacy/pre_reader_entry_banner.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_picture_grid_widget.dart';
-import 'package:learning_pwa/widgets/literacy/pre_reader_track_picker_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../test_helpers/platform_channel_fakes.dart';
@@ -85,75 +83,8 @@ void main() {
     });
   });
 
-  group('PreReaderEntryBanner Widget', () {
-    testWidgets('renders welcoming audio-first card with high contrast',
-        (tester) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: AppTheme.lightTheme(),
-            home: const Scaffold(
-              body: PreReaderEntryBanner(),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const Key('pre-reader-entry-card')), findsOneWidget);
-      expect(find.text('Learn to read and write'), findsOneWidget);
-      expect(find.byKey(const Key('pre-reader-listen-button')), findsOneWidget);
-      expect(find.byKey(const Key('pre-reader-open-button')), findsOneWidget);
-    });
-
-    testWidgets('tapping opens PreReaderTrackPickerDialog when disabled',
-        (tester) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: AppTheme.lightTheme(),
-            home: const Scaffold(
-              body: PreReaderEntryBanner(),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.byKey(const Key('pre-reader-open-button')));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Choose Your Learning Path'), findsOneWidget);
-      expect(find.byKey(const Key('pre-reader-adult-card')), findsOneWidget);
-      expect(find.byKey(const Key('pre-reader-youth-card')), findsOneWidget);
-    });
-  });
-
-  group('PreReaderTrackPickerDialog', () {
-    testWidgets('allows choosing between adult and youth tracks',
-        (tester) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: AppTheme.lightTheme(),
-            home: const Scaffold(
-              body: PreReaderTrackPickerDialog(),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('Adult Learning'), findsOneWidget);
-      expect(find.text('Youth & Early Learning'), findsOneWidget);
-
-      // Select youth track
-      await tester.tap(find.byKey(const Key('pre-reader-youth-card')));
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const Key('pre-reader-start-btn')), findsOneWidget);
-    });
-  });
+  // The entry card, "who is learning" and the start screen are covered in
+  // pre_reader_pictures_path_test.dart.
 
   group('AudioPhonicsWidget', () {
     testWidgets('renders target letter, listen button, and track anchors',
@@ -333,7 +264,7 @@ void main() {
       );
     });
 
-    testWidgets('FoundationalLiteracyScreen eliminates bottom banner clutter and renders Life Topics picture grid',
+    testWidgets('Life skills opens the picture grid from the More page',
         (tester) async {
       final fakeAudio = _FakePreReaderAudioService();
 
@@ -349,28 +280,24 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Invariant: Banners that clutter the letter screen are NOT present
+      // Invariant: banners that cluttered the letter screen are not present.
       expect(find.text('High-Stakes US Life Goals'), findsNothing);
       expect(find.text('Everyday Life & Survival Domains'), findsNothing);
 
-      // Replay instruction button exists in AppBar
-      final replayBtn = find.byTooltip('Hear page instructions');
-      expect(replayBtn, findsOneWidget);
-      await tester.tap(replayBtn);
+      // One "hear it again" speaker in the app bar.
+      fakeAudio.spoken.clear();
+      await tester.tap(find.byKey(const Key('literacy-hear-again')));
       await tester.pumpAndSettle();
-      expect(fakeAudio.spoken.isNotEmpty, isTrue);
+      expect(fakeAudio.spoken, [FoundationalLiteracyScreen.startPrompt]);
 
-      // Non-reader visual catalog tab is present
-      final topicsChip = find.widgetWithText(ChoiceChip, '🌟 Life Topics');
-      expect(topicsChip, findsOneWidget);
-      await tester.ensureVisible(topicsChip);
-      await tester.tap(topicsChip);
+      await tester.tap(find.byKey(const Key('literacy-more')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('literacy-tile-life-skills')));
       await tester.pumpAndSettle();
 
-      // Renders PreReaderPictureGridWidget
       expect(find.byType(PreReaderPictureGridWidget), findsOneWidget);
       expect(
-        fakeAudio.spoken.any((s) => s.contains('Life Topics. Tap any picture card to explore')),
+        fakeAudio.spoken.any((s) => s.startsWith('Life skills.')),
         isTrue,
       );
     });

@@ -61,19 +61,19 @@ HelpVisualGuide helpVisualGuideFor(HelpTopic topic) {
         icon: Icons.image_outlined,
         steps: [
           HelpVisualStep(
-            icon: Icons.image_outlined,
-            label: 'Tap Start with pictures',
-            spokenInstruction: 'First, on Learn home, tap the large Start with pictures button.',
+            icon: Icons.menu_book_rounded,
+            label: 'Tap the book',
+            spokenInstruction: 'First, on Learn home, tap the big picture of the book.',
           ),
           HelpVisualStep(
             icon: Icons.people_outline_rounded,
-            label: 'Choose Adult or Kids',
-            spokenInstruction: 'Next, choose Adult or Kids using the picture options.',
+            label: 'Grown-up or child',
+            spokenInstruction: 'Next, tap the grown-ups or the children.',
           ),
           HelpVisualStep(
-            icon: Icons.play_circle_outline,
-            label: 'Tap Start',
-            spokenInstruction: 'Then tap Start to begin learning with pictures and sound.',
+            icon: Icons.touch_app_outlined,
+            label: 'Tap a picture',
+            spokenInstruction: 'Then tap a picture to start learning.',
           ),
         ],
       );
@@ -82,19 +82,19 @@ HelpVisualGuide helpVisualGuideFor(HelpTopic topic) {
         icon: Icons.people_outline_rounded,
         steps: [
           HelpVisualStep(
-            icon: Icons.image_outlined,
-            label: 'Open picture learning',
-            spokenInstruction: 'First tap Start with pictures on the Learn home screen.',
+            icon: Icons.menu_book_rounded,
+            label: 'Tap the book',
+            spokenInstruction: 'First tap the big picture of the book on Learn home.',
           ),
           HelpVisualStep(
             icon: Icons.people_outline_rounded,
-            label: 'Choose your track',
-            spokenInstruction: 'Select the Adult picture or the Kids picture. Nothing starts until you choose.',
+            label: 'Grown-up or child',
+            spokenInstruction: 'Tap the tall figures for a grown-up, or the short figures for a child.',
           ),
           HelpVisualStep(
-            icon: Icons.play_circle_outline,
-            label: 'Start learning',
-            spokenInstruction: 'Tap Start to begin. You can switch between Adult and Kids later.',
+            icon: Icons.more_vert_rounded,
+            label: 'Change it later',
+            spokenInstruction: 'To change it later, a helper opens the three dots menu at the top.',
           ),
         ],
       );
@@ -126,7 +126,7 @@ HelpVisualGuide helpVisualGuideFor(HelpTopic topic) {
           HelpVisualStep(
             icon: Icons.image_outlined,
             label: 'Open Letters',
-            spokenInstruction: 'Enter picture learning and choose Letters.',
+            spokenInstruction: 'On the pictures screen, tap the big letters A.',
           ),
           HelpVisualStep(
             icon: Icons.hearing_outlined,
@@ -136,7 +136,7 @@ HelpVisualGuide helpVisualGuideFor(HelpTopic topic) {
           HelpVisualStep(
             icon: Icons.touch_app_outlined,
             label: 'Choose or trace',
-            spokenInstruction: 'Tap the matching picture, or choose the separate finger-tracing activity.',
+            spokenInstruction: 'Tap the matching picture. To write the letter with your finger, tap the pencil.',
           ),
         ],
       );
@@ -146,8 +146,8 @@ HelpVisualGuide helpVisualGuideFor(HelpTopic topic) {
         steps: [
           HelpVisualStep(
             icon: Icons.image_outlined,
-            label: 'Open Life Topics',
-            spokenInstruction: 'Inside picture learning, choose Life Topics.',
+            label: 'Open Life skills',
+            spokenInstruction: 'On the pictures screen, tap More, then tap the car picture.',
           ),
           HelpVisualStep(
             icon: Icons.touch_app_outlined,
@@ -157,7 +157,7 @@ HelpVisualGuide helpVisualGuideFor(HelpTopic topic) {
           HelpVisualStep(
             icon: Icons.volume_up_rounded,
             label: 'Listen and practice',
-            spokenInstruction: 'Tap the speaker to hear guidance. Use Home to return when you are done.',
+            spokenInstruction: 'Tap the speaker to hear guidance. Use the back arrow when you are done.',
           ),
         ],
       );

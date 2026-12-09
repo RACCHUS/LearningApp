@@ -6,7 +6,6 @@ import '../../providers/pre_reader_provider.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/literacy/currency_atm_widget.dart';
 import '../../widgets/literacy/food_safety_widget.dart';
-import '../../widgets/literacy/pre_reader_track_picker_dialog.dart';
 import '../../widgets/literacy/rx_and_first_aid_widget.dart';
 import '../../widgets/literacy/workplace_safety_widget.dart';
 
@@ -60,16 +59,20 @@ class _LifeDomainsScreenState extends ConsumerState<LifeDomainsScreen> {
     switch (_activeCategory) {
       case LifeDomainCategory.workplaceSafety:
         audio.speak(
-            'Workplace Safety. Personal protective equipment, chemical hazard pictograms, and lockout tagout rules.');
+          'Workplace Safety. Personal protective equipment, chemical hazard pictograms, and lockout tagout rules.',
+        );
       case LifeDomainCategory.foodSafety:
         audio.speak(
-            'Food Safety. FDA temperature danger zone, color-coded cutting boards, allergens, and 20-second handwashing.');
+          'Food Safety. FDA temperature danger zone, color-coded cutting boards, allergens, and 20-second handwashing.',
+        );
       case LifeDomainCategory.healthcareFirstAid:
         audio.speak(
-            'Healthcare and First Aid. Read prescription bottle labels, pharmacist guidance, and cool running water burn care.');
+          'Healthcare and First Aid. Read prescription bottle labels, pharmacist guidance, and cool running water burn care.',
+        );
       case LifeDomainCategory.financialAtm:
         audio.speak(
-            'Cash and ATM Survival. US coins, paper bills, and step-by-step cash machine practice.');
+          'Cash and ATM Survival. US coins, paper bills, and step-by-step cash machine practice.',
+        );
     }
   }
 
@@ -108,11 +111,12 @@ class _LifeDomainsScreenState extends ConsumerState<LifeDomainsScreen> {
           IconButton(
             tooltip: 'Switch track',
             icon: const Icon(Icons.swap_horiz),
-            onPressed: () => PreReaderTrackPickerDialog.show(context),
+            onPressed: () => context.push('/literacy/who'),
           ),
           IconButton(
-            tooltip:
-                profile.autoSpeakScreens ? 'Auto-speak ON' : 'Auto-speak OFF',
+            tooltip: profile.autoSpeakScreens
+                ? 'Auto-speak ON'
+                : 'Auto-speak OFF',
             icon: Icon(
               profile.autoSpeakScreens ? Icons.volume_up : Icons.volume_off,
             ),
@@ -135,26 +139,26 @@ class _LifeDomainsScreenState extends ConsumerState<LifeDomainsScreen> {
                 spacing: DesignTokens.space2,
                 runSpacing: DesignTokens.space2,
                 children: [
-                    _buildCategoryChip(
-                      label: '🦺 Workplace Safety (OSHA)',
-                      category: LifeDomainCategory.workplaceSafety,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildCategoryChip(
-                      label: '🍳 Food Safety (FDA)',
-                      category: LifeDomainCategory.foodSafety,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildCategoryChip(
-                      label: '💊 Health & First Aid',
-                      category: LifeDomainCategory.healthcareFirstAid,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildCategoryChip(
-                      label: '💵 Cash & ATM Practice',
-                      category: LifeDomainCategory.financialAtm,
-                      colorScheme: colorScheme,
-                    ),
+                  _buildCategoryChip(
+                    label: '🦺 Workplace Safety (OSHA)',
+                    category: LifeDomainCategory.workplaceSafety,
+                    colorScheme: colorScheme,
+                  ),
+                  _buildCategoryChip(
+                    label: '🍳 Food Safety (FDA)',
+                    category: LifeDomainCategory.foodSafety,
+                    colorScheme: colorScheme,
+                  ),
+                  _buildCategoryChip(
+                    label: '💊 Health & First Aid',
+                    category: LifeDomainCategory.healthcareFirstAid,
+                    colorScheme: colorScheme,
+                  ),
+                  _buildCategoryChip(
+                    label: '💵 Cash & ATM Practice',
+                    category: LifeDomainCategory.financialAtm,
+                    colorScheme: colorScheme,
+                  ),
                 ],
               ),
               const SizedBox(height: DesignTokens.space4),
@@ -163,12 +167,10 @@ class _LifeDomainsScreenState extends ConsumerState<LifeDomainsScreen> {
               switch (_activeCategory) {
                 LifeDomainCategory.workplaceSafety =>
                   const WorkplaceSafetyWidget(),
-                LifeDomainCategory.foodSafety =>
-                  const FoodSafetyWidget(),
+                LifeDomainCategory.foodSafety => const FoodSafetyWidget(),
                 LifeDomainCategory.healthcareFirstAid =>
                   const RxAndFirstAidWidget(),
-                LifeDomainCategory.financialAtm =>
-                  const CurrencyAtmWidget(),
+                LifeDomainCategory.financialAtm => const CurrencyAtmWidget(),
               },
 
               const SizedBox(height: DesignTokens.space5),

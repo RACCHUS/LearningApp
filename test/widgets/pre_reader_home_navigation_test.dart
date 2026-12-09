@@ -6,6 +6,7 @@ import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/screens/literacy/who_is_learning_screen.dart';
 import 'package:learning_pwa/services/pre_reader_audio_service.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_entry_banner.dart';
 import 'package:learning_pwa/widgets/learn/zero_state.dart';
@@ -78,6 +79,10 @@ void main() {
               const Scaffold(body: Center(child: Text('Library destination'))),
         ),
         GoRoute(
+          path: '/literacy/who',
+          builder: (context, state) => const WhoIsLearningScreen(),
+        ),
+        GoRoute(
           path: '/literacy',
           builder: (context, state) =>
               const Scaffold(body: Center(child: Text('Literacy destination'))),
@@ -102,34 +107,24 @@ void main() {
     await tester.tapAt(corner); // Background is not a navigation target.
     await tester.pumpAndSettle();
     expect(find.text('Regular home section'), findsOneWidget);
-    expect(find.text('Choose Your Learning Path'), findsNothing);
+    expect(find.byType(WhoIsLearningScreen), findsNothing);
 
+    // The card never speaks by itself; its speaker does, and never navigates.
+    expect(audio.spoken, isEmpty);
     await tester.tap(find.byKey(const Key('pre-reader-listen-button')));
     await tester.pumpAndSettle();
     expect(find.text('Regular home section'), findsOneWidget);
-    expect(find.text('Choose Your Learning Path'), findsNothing);
-    expect(audio.spoken.last, contains('First tap'));
-    expect(audio.spoken.last, contains('Adult or Kids'));
+    expect(find.byType(WhoIsLearningScreen), findsNothing);
+    expect(audio.spoken.last, PreReaderEntryBanner.entryInstructions);
 
     await tester.tap(find.byKey(const Key('pre-reader-open-button')));
     await tester.pumpAndSettle();
-    expect(find.text('Choose Your Learning Path'), findsOneWidget);
+    expect(find.byType(WhoIsLearningScreen), findsOneWidget);
+    // The question is spoken as the screen opens.
+    expect(audio.spoken.last, WhoIsLearningScreen.question);
 
-    final start = tester.widget<FilledButton>(
-      find.byKey(const Key('pre-reader-start-btn')),
-    );
-    expect(start.onPressed, isNull); // Must choose Adult or Kids explicitly.
-
+    // One tap on a picture goes straight in: no separate Start button.
     await tester.tap(find.byKey(const Key('pre-reader-youth-card')));
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<FilledButton>(find.byKey(const Key('pre-reader-start-btn')))
-          .onPressed,
-      isNotNull,
-    );
-
-    await tester.tap(find.byKey(const Key('pre-reader-start-btn')));
     await tester.pumpAndSettle();
     expect(find.text('Literacy destination'), findsOneWidget);
   });

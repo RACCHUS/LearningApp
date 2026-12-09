@@ -252,30 +252,31 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Navigate to Stories tab
-      final storiesChip = find.widgetWithText(ChoiceChip, '📖 Stories');
-      expect(storiesChip, findsOneWidget);
-      await tester.ensureVisible(storiesChip);
-      await tester.tap(storiesChip);
-      await tester.pumpAndSettle();
+      Future<void> openFromMore(String tile) async {
+        await tester.tap(find.byKey(const Key('literacy-more')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(Key('literacy-tile-$tile')));
+        await tester.pumpAndSettle();
+      }
 
+      // Stories (on the adult More page)
+      await openFromMore('stories');
       expect(find.byType(KaraokeStoryReaderWidget), findsOneWidget);
-      expect(fakeAudio.spoken.any((s) => s.contains('Connected Stories')), isTrue);
-
-      // Navigate to Placement Check tab
-      final diagChip = find.widgetWithText(ChoiceChip, '🎯 Placement Check');
-      expect(diagChip, findsOneWidget);
-      await tester.ensureVisible(diagChip);
-      await tester.tap(diagChip);
+      expect(fakeAudio.spoken.any((s) => s.startsWith('Stories.')), isTrue);
+      await tester.tap(find.byKey(const Key('literacy-back')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('literacy-back')));
       await tester.pumpAndSettle();
 
+      // Placement check
+      await openFromMore('check');
       expect(find.byType(OralDiagnosticWidget), findsOneWidget);
-      expect(fakeAudio.spoken.any((s) => s.contains('Placement Check')), isTrue);
+      expect(fakeAudio.spoken.any((s) => s.startsWith('Quick check.')), isTrue);
 
-      // Tap caseworker action button in AppBar
-      final caseworkerBtn = find.byKey(const Key('literacy-caseworker-btn'));
-      expect(caseworkerBtn, findsOneWidget);
-      await tester.tap(caseworkerBtn);
+      // Helper setup sits in the helper menu (adult path: no grown-up check).
+      await tester.tap(find.byKey(const Key('literacy-helper-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('literacy-caseworker-btn')));
       await tester.pumpAndSettle();
 
       expect(find.byType(CaseworkerSetupDialog), findsOneWidget);

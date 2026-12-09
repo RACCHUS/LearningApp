@@ -6,6 +6,7 @@ import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/models/put_to_use/put_to_use_texts.dart';
 import 'package:learning_pwa/providers/put_it_to_use_provider.dart';
+import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_center_sheet.dart';
 import 'package:learning_pwa/widgets/learn/example_goals.dart';
@@ -47,9 +48,16 @@ class LearnZeroState extends StatelessWidget {
 
   /// Shown to guests only. Guest progress reaches an account when the
   /// learner logs in and says yes (`GuestAdoptionPrompt`), so this says they
-  /// *can* keep it, not that logging in keeps it by itself.
+  /// *can* keep it, not that logging in keeps it by itself. "Log in" matches
+  /// the button at the top right ([AccountActions]).
   static const String guestNote =
-      'No account needed. If you log in later, you can keep what you did.';
+      'No account needed, but we suggest you log in so you can keep your work.';
+
+  /// [guestNote] as speech, for people who can't read it. It also says where
+  /// the button is.
+  static const String guestNoteSpoken =
+      "You don't need an account. But we suggest you log in, so you can "
+      'keep your work. The log in button is at the top of the screen.';
 
   @override
   Widget build(BuildContext context) {
@@ -308,15 +316,31 @@ class _GuestNote extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final theme = Theme.of(context);
+    final color = theme.colorScheme.onSurfaceVariant;
     return Padding(
-      padding: const EdgeInsets.only(top: DesignTokens.space4),
-      child: Text(
-        LearnZeroState.guestNote,
+      padding: const EdgeInsets.only(top: DesignTokens.space3),
+      child: Row(
         key: const Key('zero-guest-note'),
-        style: theme.textTheme.bodySmall?.copyWith(
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-        textAlign: TextAlign.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          // People who can't read hear it instead (docs/ui/learn.md §5.1A).
+          IconButton(
+            key: const Key('zero-guest-note-listen'),
+            tooltip: 'Hear this',
+            color: color,
+            icon: const Icon(Icons.volume_up_rounded),
+            onPressed: () => ref
+                .read(preReaderProvider.notifier)
+                .speak(LearnZeroState.guestNoteSpoken),
+          ),
+          Flexible(
+            child: Text(
+              LearnZeroState.guestNote,
+              style: theme.textTheme.bodySmall?.copyWith(color: color),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
       ),
     );
   }

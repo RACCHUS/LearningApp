@@ -363,7 +363,7 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 
 ### 14.1 Where it shows
 
-`/put-it-to-use`, reached from a Library row under Résumé, a small link on Learn's zero state, a Library search result (résumé, CV, job, interview, college, FAFSA, apprenticeship, licence, certificate, business, LLC, league and similar), and the Help topic *Use what you learned*. While it is on, Library's bottom *Next steps* list is hidden: all of it is on this page. UI rules: `docs/ui/library.md` §5.4, `learn.md` §5.1A, `progress.md` (v1.25, J13–J14).
+`/put-it-to-use`, reached from a Library row under Résumé, a small link on Learn's zero state, a Library search result (résumé, CV, job, interview, college, FAFSA, apprenticeship, licence, certificate, business, LLC, league and similar), and the Help topic *Use what you learned*. While it is on, Library's bottom *Next steps* list is hidden: all of it is on this page. UI rules: `docs/ui/library.md` §5.4, `learn.md` §5.1A, `progress.md` (v1.26, J13–J14).
 
 ### 14.2 The sections
 

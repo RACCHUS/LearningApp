@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_pwa/widgets/literacy/pre_reader_entry_banner.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
@@ -53,7 +54,7 @@ void main() {
     expect(find.text('Help me figure it out'), findsOneWidget);
     expect(find.text('Create your own →'), findsOneWidget);
     expect(find.text('How learning works here →'), findsOneWidget);
-    expect(find.text('Learn to read and write'), findsOneWidget);
+    expect(find.text(PreReaderEntryBanner.label), findsOneWidget);
     expect(find.text('Set Your Daily Goal'), findsNothing);
 
     final prefs = await SharedPreferences.getInstance();

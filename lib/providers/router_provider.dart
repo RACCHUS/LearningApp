@@ -107,6 +107,7 @@ import 'package:learning_pwa/screens/taxonomy/occupation_detail_screen.dart'
 import 'package:learning_pwa/screens/literacy/foundational_literacy_screen.dart';
 import 'package:learning_pwa/screens/literacy/life_milestones_screen.dart';
 import 'package:learning_pwa/screens/literacy/life_domains_screen.dart';
+import 'package:learning_pwa/screens/literacy/who_is_learning_screen.dart';
 import 'package:learning_pwa/screens/simulation/simulation_screen.dart'
     deferred as simulation_screen;
 import 'package:learning_pwa/models/learning_context.dart';
@@ -410,6 +411,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Legacy home surface, replaced by /learn. Kept only as a redirect
       // target so existing deep links and bookmarks keep working.
       GoRoute(path: '/', name: 'home', redirect: (context, state) => '/learn'),
+
+      // The pictures path's first screen: who is learning (grown-up or child).
+      GoRoute(
+        path: '/literacy/who',
+        name: 'literacy-who',
+        builder: (context, state) => const WhoIsLearningScreen(),
+      ),
 
       // Foundational literacy route for pre-readers
       GoRoute(
