@@ -7,9 +7,12 @@ Produces the comprehensive, 10-element compliant curriculum manifest with:
 - 10 structural elements per lesson (Title, Objective, Terms, Exposition, Case, Schema, Misconceptions, Check, Rationales, Citation)
 - Complete 95-question Haladyna-compliant assessment simulation pool matching official domain quotas
 - Flashcards for spaced retrieval practice
+- Reviewed practice questions from content/practice/clep_introductory_psychology.yaml
+  (approved items only), appended to each objective's lesson questions
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -36,6 +39,8 @@ from tool.curriculum_clep_psychology.formative_lesson_questions import FORMATIVE
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_PATH = ROOT / "content/clep_introductory_psychology.yaml"
+PRACTICE_PATH = ROOT / "content/practice/clep_introductory_psychology.yaml"
+PRACTICE_ID_PATTERN = re.compile(r"^clep-psy-pr-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 ALL_DOMAINS = [
     DOMAIN_01,
@@ -65,6 +70,35 @@ def str_multiline_representer(dumper: yaml.SafeDumper, data: str):
 
 
 CleanYamlDumper.add_representer(str, str_multiline_representer)
+
+
+def is_practice(question: dict) -> bool:
+    """A reviewed practice question (content/practice/), not a formative one."""
+    return bool(PRACTICE_ID_PATTERN.match(str(question.get("id", ""))))
+
+
+def approved_practice_by_objective(path: Path = PRACTICE_PATH) -> dict[str, list[dict]]:
+    """Approved practice items as lesson questions, grouped by objective code."""
+    if not path.exists():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out: dict[str, list[dict]] = {}
+    for item in data.get("items") or []:
+        review = item.get("review")
+        if not (isinstance(review, dict) and review.get("review_status") == "approved"):
+            continue
+        if not PRACTICE_ID_PATTERN.match(str(item.get("id", ""))):
+            raise ValueError(f"practice item id {item.get('id')!r} must start with clep-psy-pr-")
+        out.setdefault(str(item["objective"]), []).append({
+            "id": item["id"],
+            "question_text": item["prompt"],
+            "options": list(item["response_spec"]["options"]),
+            "correct_answer": item["scoring_spec"]["correct_index"],
+            "explanation": item["explanation"],
+            "concept_slugs": list(item["concept_slugs"]),
+            "citation": item["citation"],
+        })
+    return out
 
 
 def build_manifest() -> dict:
@@ -135,7 +169,10 @@ def build_manifest() -> dict:
             # "psychometrically grounded"; lessons and items unchanged.
             # 2026-R6 (2026-12-03): each held-out check is linked to the concept it
             # tests, not to all of its objective's; lessons and items unchanged.
-            "version_code": "2026-R6",
+            # 2026-R7 (2026-12-09): 105 AI-reviewed practice questions
+            # (content/practice/clep_introductory_psychology.yaml) bring every
+            # objective to 10 graded questions; nothing else changed.
+            "version_code": "2026-R7",
             "version_title": "CLEP Introductory Psychology (2026)",
             "version_description": "Covers all 13 topic areas of the College Board's CLEP Introductory Psychology exam. Made by LearningApp, with references to OpenStax Psychology 1e. Not a College Board course.",
             # Content freshness plan: an official exam (V3), re-checked against
@@ -186,6 +223,7 @@ def build_manifest() -> dict:
         "domains": ALL_DOMAINS,
     }
 
+    practice = approved_practice_by_objective()
     # Populate formative questions and tag protected simulation assessment items
     for d in manifest["domains"]:
         for o in d.get("objectives", []):
@@ -198,6 +236,9 @@ def build_manifest() -> dict:
                 # Attach 2 formative check-for-understanding questions per lesson
                 title = l.get("title", "")
                 l["questions"] = FORMATIVE_QUESTIONS_BY_LESSON.get(title, [])
+                # Then the objective's reviewed practice questions (one lesson per
+                # objective), so each objective reaches 10 graded questions.
+                l["questions"] = l["questions"] + practice.get(str(o.get("code")), [])
 
                 # Tag all 95 simulation assessment items with explicit bank and protection metadata
                 for item in l.get("assessment_items", []):
@@ -272,7 +313,7 @@ def validate_manifest_invariants(manifest: dict):
     for d in domains:
         for obj in d.get("objectives", []):
             for les in obj.get("lessons", []):
-                q_list = les.get("questions", [])
+                q_list = [q for q in les.get("questions", []) if not is_practice(q)]
                 assert len(q_list) == 2, f"Lesson '{les.get('title')}' expected 2 formative questions, got {len(q_list)}"
                 total_formative_questions += len(q_list)
 

@@ -1,0 +1,15 @@
+yaml items: 105 pass-1 items: 105
+ids equal: True
+unchanged items checked: 95 problems: 0 key position moved: 72
+key position counts (all 105): [(0, 27), (1, 26), (2, 26), (3, 26)]
+RESULT: PASS
+clep-psy-pr-4-1-e True True True
+clep-psy-pr-4-2-d True True True
+clep-psy-pr-6-2-d True True True
+clep-psy-pr-7-2-a True True True
+clep-psy-pr-8-1-d True True True
+clep-psy-pr-8-2-d True True True
+clep-psy-pr-10-1-b True True True
+clep-psy-pr-10-2-b True True True
+clep-psy-pr-11-2-e True True True
+clep-psy-pr-12-1-c True True True

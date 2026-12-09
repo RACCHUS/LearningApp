@@ -77,6 +77,26 @@ class PracticeTests(unittest.TestCase):
         problems = self.check(data, self.manifest([self.as_question(it)]))
         self.assertTrue(any(f"{it['id']} is in the manifest but isn't approved" in p for p in problems))
 
+    def conceptual_file(self):
+        data = yaml.safe_load((v.PRACTICE / "word_fundamentals.yaml").read_text(encoding="utf-8"))
+        held = v.held_out_for(str(data.get("target_slug", "")))
+        return data, held
+
+    def test_a_conceptual_item_sharing_held_out_wording_fails(self):
+        data, held = self.conceptual_file()
+        it = next(i for i in data["items"] if (i.get("verify") or {}).get("conceptual"))
+        it["prompt"] = "In this case, " + held[0]["prompt"]
+        self.assertTrue(any(f"{it['id']} shares" in p and "held-out check" in p for p in self.check(data)))
+
+    def test_conceptual_keys_must_not_usually_be_the_longest_option(self):
+        data, _ = self.conceptual_file()
+        for it in data["items"]:
+            if (it.get("verify") or {}).get("conceptual"):
+                opts = it["response_spec"]["options"]
+                k = it["scoring_spec"]["correct_index"]
+                opts[k] = opts[k] + " " + "x" * max(len(o) for o in opts)
+        self.assertTrue(any("the key is the longest option" in p for p in self.check(data)))
+
     def test_too_few_graded_items_fails(self):
         data = copy.deepcopy(XL)
         data["items"] = []

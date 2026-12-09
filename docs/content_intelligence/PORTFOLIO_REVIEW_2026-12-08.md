@@ -61,7 +61,11 @@ Order of the next work:
 1. CLEP College Algebra practice depth (5 → 10 per objective). **Built 2026-12-08 as version `2026-R6`.** It adds 100 original practice questions, 5 per objective, in `content/practice/clep_college_algebra.yaml`. They passed an independent AI review in three passes: the first approved 86 and rejected 14 as too close to existing items; the second approved all 14 replacements; the third approved the LaTeX rewrite of the explanations. The evidence is in `content/practice/reviews/2026-12-08/clep_college_algebra/`. `tool/generate_clep_algebra_course.py` copies approved items into each lesson's questions. **Published 2026-12-09** with *Controlled curriculum ingestion* from main at `dd5865c6` (RACCHUS/LearningApp#596): dry run 48236961620, publish run 48237103330 with the held-out file, and `2026-R5` retired. Read-only checks in production:
    - every one of the 20 objectives has 10 graded practice items and 6–10 held-out checks;
    - the version's 140 lesson questions match the committed manifest, with the same text, keys and option counts (hash `aad17172…`).
-2. CLEP Introductory Psychology practice depth (to 10 per objective).
+2. CLEP Introductory Psychology practice depth (to 10 per objective). **Built 2026-12-09 as version `2026-R7`.** It adds 105 original conceptual practice questions, 2–6 per objective as needed, in `content/practice/clep_introductory_psychology.yaml`. Each carries a `key_rationale` and cites the OpenStax 1e section it aligns with. The review was an independent AI review in two passes:
+   - the first pass answered all 105 blind, matched every key and approved them all, with notes;
+   - after the notes, 10 items were revised and key positions reshuffled, and the second pass reviewed those 10 and checked that the shuffle moved no key.
+
+   The evidence is in `content/practice/reviews/2026-12-09/clep_introductory_psychology/`. `tool/generate_clep_psychology_course.py` copies approved items into each lesson's questions after the two formative ones. `tool/verify_practice_items.py` now also checks conceptual items for 8-word runs shared with held-out checks and for the key being the longest option in more than 40% of items.
 3. The next portfolio review on 2027-01-08.
 
 ## 4. Sources and adapters

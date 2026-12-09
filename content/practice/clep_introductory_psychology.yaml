@@ -1,0 +1,3818 @@
+# Original practice questions for CLEP Introductory Psychology.
+#
+# Ingestion plan v1.2 §8.6 / D-14: at least 10 practice questions per
+# objective. These are ORIGINAL items written for LearningApp (not copied from
+# any source); the College Board outline and OpenStax Psychology 1e are cited
+# for alignment only. They are lesson practice: never reuse one as a held-out
+# check (content/held_out/).
+#
+# Status: AI-drafted (Claude Opus 5.5, 2026-12-09), enough per objective to
+# bring every objective to 10 graded items (portfolio review 2026-12-08).
+# Conceptual items have no oracle: verify.key_rationale says why the key is
+# the single best answer, and the independent reviewer answers them blind.
+# tool/generate_clep_psychology_course.py copies approved items into each
+# lesson's `questions` (tool/verify_practice_items.py checks they match).
+target_slug: clep-introductory-psychology
+manifest: content/clep_introductory_psychology.yaml
+min_practice_per_objective: 10
+author_ref: ai-drafted-by-claude
+ai_drafted: true
+items:
+- id: clep-psy-pr-1-1-a
+  objective: '1.1'
+  concept_slugs:
+  - psyc-structuralism
+  citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 1.2: History of Psychology (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Wilhelm Wundt is often called the founder of psychology as a science mainly because he:'
+  response_spec:
+    options:
+    - Showed that rewards can shape animal behavior
+    - Opened the first laboratory for psychological experiments
+    - Wrote the first theory of the unconscious mind
+    - Built the first test of general intelligence
+  scoring_spec:
+    correct_index: 1
+  explanation: In 1879 Wundt opened a laboratory in Leipzig for psychological experiments, which made
+    psychology a laboratory science. The unconscious mind was Freud's theme, intelligence tests came from
+    Binet, and shaping behavior with rewards belongs to Thorndike and Skinner.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Wundt set up the first laboratory devoted to psychological experiments, in Leipzig
+      in 1879, which is why he is credited with founding scientific psychology.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-1-1-b
+  objective: '1.1'
+  concept_slugs:
+  - psyc-functionalism
+  citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 1.2: History of Psychology (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which psychologist is most closely linked with founding functionalism in the United States?
+  response_spec:
+    options:
+    - William James
+    - Wilhelm Wundt
+    - Sigmund Freud
+    - B. F. Skinner
+  scoring_spec:
+    correct_index: 0
+  explanation: William James led functionalism, which asked what the mind is for and how it helps people
+    adapt. Wundt is tied to the study of the structure of experience, Freud to psychoanalysis, and Skinner
+    to behaviorism.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: William James, author of Principles of Psychology, is the central figure of American
+      functionalism.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-1-1-c
+  objective: '1.1'
+  concept_slugs:
+  - psyc-contemporary-perspectives
+  citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 1.3: Contemporary Psychology (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A psychologist explains a student's test anxiety by looking at how her genes, brain chemistry
+    and stress hormones shape her reactions. Which perspective is she using?
+  response_spec:
+    options:
+    - Behavioral
+    - Biological
+    - Humanistic
+    - Psychodynamic
+  scoring_spec:
+    correct_index: 1
+  explanation: 'The biological perspective explains thoughts and behavior through the body: genes, the
+    nervous system and hormones. A humanistic view would stress growth and self-concept, a psychodynamic
+    view unconscious conflict, and a behavioral view learning history.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Explaining behavior through genes, brain chemistry and hormones is the defining feature
+      of the biological perspective.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-1-2-a
+  objective: '1.2'
+  concept_slugs:
+  - psyc-experimental-methodology
+  citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 2.3: Analyzing Findings (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: In a study of whether caffeine speeds reaction time, one group drinks regular coffee and another
+    drinks decaf that looks and tastes the same. What is the decaf group?
+  response_spec:
+    options:
+    - The experimental group
+    - The population
+    - A confounding variable
+    - The control group
+  scoring_spec:
+    correct_index: 3
+  explanation: The decaf group gets everything except the caffeine, so it is the control group that the
+    caffeine group is compared with. The experimental group is the one that drinks regular coffee. The
+    population is everyone the study is meant to describe, and a confounding variable is an uncontrolled
+    factor that could also explain the results.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The group that does not receive the factor being tested, here caffeine, serves as the
+      comparison, which is the control group.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-1-2-b
+  objective: '1.2'
+  concept_slugs:
+  - psyc-correlational-research
+  citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 2.2: Approaches to Research (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A researcher watches children on a playground from a distance and records how often they share
+    toys, without interacting with them. Which research method is this?
+  response_spec:
+    options:
+    - A controlled laboratory experiment
+    - A case study
+    - A longitudinal survey
+    - Naturalistic observation
+  scoring_spec:
+    correct_index: 3
+  explanation: Naturalistic observation records behavior where it normally happens, without interfering.
+    It is not an experiment because nothing is manipulated. A case study looks in depth at one person,
+    and a survey asks people questions.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Recording behavior in its usual setting without intervening is naturalistic observation.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-2-1-a
+  objective: '2.1'
+  concept_slugs:
+  - psyc-neuron-structure
+  citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What is the tiny gap between the axon terminal of one neuron and the dendrite of the next called?
+  response_spec:
+    options:
+    - The myelin sheath
+    - The axon hillock
+    - The synaptic cleft
+    - The node of Ranvier
+  scoring_spec:
+    correct_index: 2
+  explanation: Neurotransmitters cross the synaptic cleft to reach receptors on the next neuron. Nodes
+    of Ranvier are gaps in the myelin along one axon, the myelin sheath insulates the axon, and the axon
+    hillock is where the axon leaves the cell body.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Neurotransmitters cross the synaptic cleft, the small space between the sending and
+      receiving neurons.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-2-1-b
+  objective: '2.1'
+  concept_slugs:
+  - psyc-neuron-structure
+  citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which cells support neurons by insulating them, supplying nutrients and clearing away debris,
+    rather than carrying messages themselves?
+  response_spec:
+    options:
+    - Interneurons
+    - Motor neurons
+    - Glial cells
+    - Sensory neurons
+  scoring_spec:
+    correct_index: 2
+  explanation: Glial cells hold neurons in place, supply nutrients, form myelin and remove waste. Sensory
+    neurons, interneurons and motor neurons all carry messages.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Glial cells are the support cells of the nervous system; the other options are all
+      types of message-carrying neurons.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-2-1-c
+  objective: '2.1'
+  concept_slugs:
+  - psyc-neurotransmitters
+  citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which neurotransmitter is the brain's main excitatory chemical messenger and plays a large part
+    in learning and memory?
+  response_spec:
+    options:
+    - Endorphins
+    - Glutamate
+    - GABA
+    - Serotonin
+  scoring_spec:
+    correct_index: 1
+  explanation: Glutamate makes receiving neurons more likely to fire and is important for learning and
+    memory. GABA is the main inhibitory neurotransmitter, serotonin is linked mainly with mood, sleep
+    and appetite, and endorphins relieve pain.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Glutamate is the most common excitatory neurotransmitter and is central to learning
+      and memory.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-2-1-d
+  objective: '2.1'
+  concept_slugs:
+  - psyc-neurotransmitters
+  citation: 'CLEP Introductory Psychology objective 2.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 3.2: Cells of the Nervous System (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Alzheimer's disease involves the loss of neurons that release which neurotransmitter, which
+    is important for memory and for muscle action?
+  response_spec:
+    options:
+    - Norepinephrine
+    - GABA
+    - Acetylcholine
+    - Dopamine
+  scoring_spec:
+    correct_index: 2
+  explanation: Acetylcholine carries signals to muscles and supports memory, and the neurons that produce
+    it are lost in Alzheimer's disease. Dopamine loss is linked with Parkinson's disease, norepinephrine
+    with arousal, and GABA with inhibition.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Loss of acetylcholine-producing neurons is a well-established feature of Alzheimer's
+      disease; acetylcholine also activates muscles.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-2-2-a
+  objective: '2.2'
+  concept_slugs:
+  - psyc-brain-structures
+  citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Damage to both hippocampi most directly impairs which ability?
+  response_spec:
+    options:
+    - Forming new long-term memories
+    - Seeing colors
+    - Regulating breathing
+    - Hearing speech sounds
+  scoring_spec:
+    correct_index: 0
+  explanation: The hippocampus turns new experiences into lasting memories, so damage to it leaves a person
+    unable to form new long-term memories. Color vision depends on the visual cortex, breathing on the
+    medulla, and hearing on the auditory cortex in the temporal lobe.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The hippocampus is needed to form new long-term declarative memories; the other functions
+      depend on other brain areas.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-2-2-b
+  objective: '2.2'
+  concept_slugs:
+  - psyc-brain-structures
+  citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which lobe of the cerebral cortex contains the primary visual cortex?
+  response_spec:
+    options:
+    - The occipital lobe
+    - The temporal lobe
+    - The parietal lobe
+    - The prefrontal cortex
+  scoring_spec:
+    correct_index: 0
+  explanation: Visual information is processed first in the occipital lobe at the back of the brain. The
+    temporal lobe handles hearing, the parietal lobe touch and body position, and the prefrontal cortex
+    planning and decisions.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The primary visual cortex lies in the occipital lobe at the back of the brain.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-2-2-c
+  objective: '2.2'
+  concept_slugs:
+  - psyc-hemispheric-specialization
+  citation: 'CLEP Introductory Psychology objective 2.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 3.4: The Brain and Spinal Cord (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which structure do surgeons cut to create a "split brain" in patients with severe epilepsy?
+  response_spec:
+    options:
+    - The hippocampus
+    - The reticular formation
+    - The medulla
+    - The corpus callosum
+  scoring_spec:
+    correct_index: 3
+  explanation: The corpus callosum is a thick band of nerve fibers that lets the two hemispheres share
+    information. Cutting it keeps seizures from spreading from one side to the other. The other structures
+    do not link the hemispheres.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The corpus callosum is the band of fibers connecting the two hemispheres; cutting it
+      separates them.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-3-1-a
+  objective: '3.1'
+  concept_slugs:
+  - psyc-sensory-thresholds
+  citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which statement about subliminal messages is best supported by research?
+  response_spec:
+    options:
+    - They work only when people notice them consciously
+    - They cannot affect the brain in any way at all
+    - Any effects on behavior are small and short-lived
+    - They reliably make people buy advertised products
+  scoring_spec:
+    correct_index: 2
+  explanation: Subliminal stimuli are below the threshold of conscious awareness. Studies find they can
+    have small, brief effects, such as slightly faster responses, but they do not reliably change buying
+    or other behavior. A message that is noticed consciously is not subliminal at all.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Research finds that stimuli below the threshold of awareness can have at most small,
+      brief effects, not reliable control of behavior.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-3-1-b
+  objective: '3.1'
+  concept_slugs:
+  - psyc-signal-detection
+  citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: In signal detection theory, what is a "correct rejection"?
+  response_spec:
+    options:
+    - Saying a signal was present when none was actually there
+    - Saying no signal was present when none was there
+    - Saying a signal was present when one was there
+    - Saying no signal was present when one was there
+  scoring_spec:
+    correct_index: 1
+  explanation: Signal detection theory has four outcomes. A correct rejection is reporting no signal when
+    there was none. Reporting a signal that was there is a hit, missing one that was there is a miss,
+    and reporting one that was not there is a false alarm.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: 'A correct rejection is the correct ''no'' response: no signal was present and the
+      observer reported none.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-3-1-c
+  objective: '3.1'
+  concept_slugs:
+  - psyc-sensory-thresholds
+  citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What is the difference between sensation and perception?
+  response_spec:
+    options:
+    - They are two names for exactly the same process
+    - Sensation detects stimuli; perception organizes and interprets them
+    - Sensation interprets stimuli; perception detects them
+    - Sensation happens in the brain; perception only in the eyes
+  scoring_spec:
+    correct_index: 1
+  explanation: Sensation is the detection of physical energy by sense receptors. Perception is the way
+    the brain organizes and interprets that information into meaningful experience. The two are related
+    but not the same, and perception depends on the brain, not on the eyes alone.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Sensation is receptors detecting physical energy; perception is the brain organizing
+      and interpreting that information.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-3-1-d
+  objective: '3.1'
+  concept_slugs:
+  - psyc-signal-detection
+  citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Signal detection theory was developed to explain why:'
+  response_spec:
+    options:
+    - Detecting a faint stimulus depends on both its strength and the observer's decisions
+    - Absolute thresholds are exactly the same for every person
+    - Receptors stop responding to an unchanging stimulus
+    - We perceive whole patterns rather than separate parts
+  scoring_spec:
+    correct_index: 0
+  explanation: Signal detection theory holds that whether we report a faint stimulus depends on how strong
+    it is and on our decision criteria, such as expectations and the costs of mistakes. Thresholds differ
+    between people, receptors adapting to a constant stimulus is sensory adaptation, and seeing wholes
+    is a Gestalt idea.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Signal detection theory separates sensitivity to the stimulus from the observer's response
+      criterion (expectations, motivation, costs of errors).
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-3-1-e
+  objective: '3.1'
+  concept_slugs:
+  - psyc-sensory-thresholds
+  citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which statement about a person's absolute threshold for a tone is accurate?
+  response_spec:
+    options:
+    - It is the level heard on every single trial
+    - It can shift with alertness, expectations and motivation
+    - It is exactly the same for every person who has normal hearing
+    - It never changes over the course of a lifetime
+  scoring_spec:
+    correct_index: 1
+  explanation: An absolute threshold is the weakest level detected half of the time, and it changes with
+    alertness, expectations, motivation and age. It differs from person to person and is defined at 50
+    percent of trials, not on every trial.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: 'Absolute thresholds are not fixed: they vary with the person''s state, expectations
+      and motivation, and they change across the lifespan.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-3-2-a
+  objective: '3.2'
+  concept_slugs:
+  - psyc-visual-auditory-systems
+  citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 5.3: Vision (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which part of the eye changes shape to focus light on the retina for near and far objects?
+  response_spec:
+    options:
+    - The lens
+    - The iris
+    - The pupil
+    - The optic nerve
+  scoring_spec:
+    correct_index: 0
+  explanation: The lens bends and changes shape to focus light on the retina, a process called accommodation.
+    The iris is the colored muscle that controls the size of the pupil, the pupil is the opening that
+    lets light in, and the optic nerve carries signals to the brain.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The lens changes its curvature (accommodation) to focus images on the retina.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-3-2-b
+  objective: '3.2'
+  concept_slugs:
+  - psyc-visual-auditory-systems
+  citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 5.2: Waves and Wavelengths; Section 5.4: Hearing (alignment only; original
+    item)'
+  interaction_type: single_choice
+  prompt: Which property of a sound wave mainly determines how loud the sound seems?
+  response_spec:
+    options:
+    - Timbre
+    - Wavelength
+    - Amplitude
+    - Frequency
+  scoring_spec:
+    correct_index: 2
+  explanation: Larger amplitude means a louder sound. Frequency, and the wavelength that goes with it,
+    determines pitch, and timbre is the quality that makes the same note sound different on two instruments.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Loudness corresponds to the amplitude (height) of the sound wave.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-3-2-c
+  objective: '3.2'
+  concept_slugs:
+  - psyc-perceptual-organization
+  citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 5.6: Gestalt Principles of Perception (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: People see a circle drawn with a small gap as a complete circle. Which Gestalt principle explains
+    this?
+  response_spec:
+    options:
+    - Similarity
+    - Proximity
+    - Figure-ground
+    - Closure
+  scoring_spec:
+    correct_index: 3
+  explanation: Closure is the tendency to fill in missing parts so that a figure is seen as whole. Similarity
+    groups things that look alike, proximity groups things that are close together, and figure-ground
+    separates an object from its background.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Closure is the tendency to fill in gaps and see incomplete figures as whole.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-3-2-d
+  objective: '3.2'
+  concept_slugs:
+  - psyc-perceptual-organization
+  citation: 'CLEP Introductory Psychology objective 3.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 5.3: Vision (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A door seen at an angle casts a trapezoid-shaped image on the retina, yet we still see it as
+    a rectangle. What is this called?
+  response_spec:
+    options:
+    - Linear perspective
+    - Closure
+    - Shape constancy
+    - Size constancy
+  scoring_spec:
+    correct_index: 2
+  explanation: Shape constancy lets us see an object's true shape even when the image on the retina changes.
+    Size constancy concerns how big an object seems at different distances, linear perspective is a depth
+    cue, and closure fills in gaps in a figure.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Perceiving an object's shape as unchanged despite a changing retinal image is shape
+      constancy.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-1-a
+  objective: '4.1'
+  concept_slugs:
+  - psyc-circadian-rhythms
+  citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.1: What Is Consciousness? (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: About how long is one cycle of the human circadian rhythm?
+  response_spec:
+    options:
+    - About 28 days
+    - About 24 hours
+    - About 90 minutes
+    - About 7 days
+  scoring_spec:
+    correct_index: 1
+  explanation: Circadian rhythms, such as the sleep-wake cycle and body temperature, run on a cycle of
+    about 24 hours. About 90 minutes is the length of one cycle through the sleep stages, and a 28-day
+    cycle is far longer than a daily rhythm.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: 'Circadian means ''about a day'': the rhythm runs on a cycle of roughly 24 hours.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-1-b
+  objective: '4.1'
+  concept_slugs:
+  - psyc-sleep-stages
+  citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.3: Stages of Sleep (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: About how long does one full cycle through the stages of sleep last in adults?
+  response_spec:
+    options:
+    - About 90 minutes
+    - About 10 minutes
+    - About 4 hours
+    - About 24 hours
+  scoring_spec:
+    correct_index: 0
+  explanation: A sleep cycle, from stage N1 through deep sleep and on to REM, lasts about 90 minutes,
+    so adults complete four or five cycles a night. About 24 hours is the circadian rhythm, not a sleep
+    cycle.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Adults cycle through non-REM and REM sleep roughly every 90 minutes, several times
+      a night.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-1-c
+  objective: '4.1'
+  concept_slugs:
+  - psyc-sleep-stages
+  citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.3: Stages of Sleep (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: During which stage of sleep do most vivid, story-like dreams occur?
+  response_spec:
+    options:
+    - Stage N1
+    - Stage N2
+    - Deep stage N3 sleep
+    - REM sleep
+  scoring_spec:
+    correct_index: 3
+  explanation: People woken from REM sleep usually report vivid, story-like dreams. Dreams in non-REM
+    stages are less common and usually shorter and less vivid, and stage N3 is the deepest stage, when
+    people are hardest to wake.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Vivid, narrative dreams are reported most often on waking from REM sleep.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-1-d
+  objective: '4.1'
+  concept_slugs:
+  - psyc-sleep-stages
+  citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.3: Stages of Sleep (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A sudden muscle jerk and a feeling of falling just as you drift off to sleep is most typical
+    of which stage?
+  response_spec:
+    options:
+    - Stage N3
+    - REM sleep
+    - Stage N2
+    - Stage N1
+  scoring_spec:
+    correct_index: 3
+  explanation: Stage N1 is the light transition from waking to sleep, when hypnic jerks and a sense of
+    falling are common. Stage N3 is deep slow-wave sleep, and during REM sleep the major muscles are nearly
+    paralyzed.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Hypnic jerks happen during the transition from waking to sleep, which is stage N1.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-1-e
+  objective: '4.1'
+  concept_slugs:
+  - psyc-circadian-rhythms
+  citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.1: What Is Consciousness? (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which group is most likely to have its circadian rhythm disrupted again and again?
+  response_spec:
+    options:
+    - People who get morning sunlight
+    - Workers on rotating night shifts
+    - People who take 20-minute naps after lunch
+    - Students with a fixed bedtime
+  scoring_spec:
+    correct_index: 1
+  explanation: Rotating shift work keeps changing when a person sleeps and is awake, so the internal clock
+    is out of step with the schedule again and again. A regular bedtime and morning light help keep the
+    rhythm steady, and a short nap after lunch does not shift the clock the way changing shifts does.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Rotating night shifts force repeated changes in the sleep-wake schedule, which repeatedly
+      disrupts the circadian rhythm.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-1-f
+  objective: '4.1'
+  concept_slugs:
+  - psyc-sleep-stages
+  citation: 'CLEP Introductory Psychology objective 4.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.3: Stages of Sleep (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A person is kept from REM sleep for several nights and then allowed to sleep normally. What
+    usually happens?
+  response_spec:
+    options:
+    - They spend more time than usual in REM sleep
+    - They stop dreaming for several weeks
+    - They skip REM and stay in deep N3 sleep
+    - Their circadian rhythm shifts by a whole day
+  scoring_spec:
+    correct_index: 0
+  explanation: After losing REM sleep, people enter REM sooner and spend more time in it, which is called
+    REM rebound. This suggests the body has a need for REM sleep. Dreaming does not stop, and the circadian
+    rhythm is not shifted by a day.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: After REM deprivation, the body makes up for it with extra REM sleep, a pattern called
+      REM rebound.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-2-a
+  objective: '4.2'
+  concept_slugs:
+  - psyc-sleep-disorders-dreams
+  citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.4: Sleep Problems and Disorders (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What is the most common sleep disorder, involving ongoing trouble falling or staying asleep?
+  response_spec:
+    options:
+    - Narcolepsy
+    - Sleep apnea
+    - Night terrors
+    - Insomnia
+  scoring_spec:
+    correct_index: 3
+  explanation: Insomnia is the most common sleep disorder. Narcolepsy involves sudden sleep attacks, sleep
+    apnea involves pauses in breathing during sleep, and night terrors are episodes of panic during deep
+    sleep, mostly in children.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Insomnia, persistent difficulty falling or staying asleep, is the most common sleep
+      disorder.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-2-b
+  objective: '4.2'
+  concept_slugs:
+  - psyc-psychoactive-drugs
+  citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.5: Substance Use and Abuse (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: LSD and psilocybin (from some mushrooms) belong to which class of drugs?
+  response_spec:
+    options:
+    - Hallucinogens
+    - Opioids
+    - CNS depressants
+    - Stimulants
+  scoring_spec:
+    correct_index: 0
+  explanation: Hallucinogens such as LSD and psilocybin change sensory perception and thinking. Opioids
+    relieve pain, depressants slow nervous system activity, and stimulants speed it up.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: LSD and psilocybin change perception and are classed as hallucinogens.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-2-c
+  objective: '4.2'
+  concept_slugs:
+  - psyc-psychoactive-drugs
+  citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.5: Substance Use and Abuse (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Heroin, morphine and oxycodone relieve pain and carry a high risk of dependence. Which drug
+    class are they?
+  response_spec:
+    options:
+    - Hallucinogens
+    - Stimulants
+    - Inhalants
+    - Opioids
+  scoring_spec:
+    correct_index: 3
+  explanation: Opioids act on the same receptors as the body's endorphins, relieving pain and producing
+    euphoria, and they carry a high risk of tolerance and dependence. Hallucinogens change perception,
+    stimulants raise arousal, and inhalants are vapors that are breathed in.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Heroin, morphine and oxycodone are opioids, which act on the body's opioid receptors
+      to relieve pain.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-2-d
+  objective: '4.2'
+  concept_slugs:
+  - psyc-sleep-disorders-dreams
+  citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.3: Stages of Sleep (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which view holds that dreaming during sleep helps the brain store and organize information from
+    the day?
+  response_spec:
+    options:
+    - Freud's wish-fulfillment theory
+    - The activation-synthesis theory
+    - The threat-simulation theory
+    - The memory consolidation view
+  scoring_spec:
+    correct_index: 3
+  explanation: The memory consolidation view links sleep and dreams to sorting and storing the day's experiences.
+    Freud saw dreams as disguised wishes, activation-synthesis sees them as the cortex making sense of
+    random brainstem activity, and the threat-simulation theory sees dreams as rehearsal for dealing with
+    dangers.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The information-processing or memory consolidation view links sleep and dreaming to
+      storing and organizing memories.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-4-2-e
+  objective: '4.2'
+  concept_slugs:
+  - psyc-sleep-disorders-dreams
+  citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 4.6: Other States of Consciousness (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which statement about hypnosis is best supported by research?
+  response_spec:
+    options:
+    - It can make people act against their values
+    - It works equally well on every person
+    - It can lessen felt pain for some people
+    - It reliably recovers accurate early memories
+  scoring_spec:
+    correct_index: 2
+  explanation: Research supports hypnosis as a way to reduce pain for some people. It does not reliably
+    recover accurate memories and can even create false ones, it does not make people act against their
+    strongest values, and people differ greatly in how easily they are hypnotized.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Hypnosis has research support as a way of reducing pain for some people; claims about
+      accurate memory recovery and loss of control are not supported.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-5-1-a
+  objective: '5.1'
+  concept_slugs:
+  - psyc-classical-conditioning
+  citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 6.2: Classical Conditioning (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: In classical conditioning, what is a once-neutral stimulus called after it comes to produce
+    the learned response?
+  response_spec:
+    options:
+    - The conditioned stimulus
+    - The unconditioned stimulus
+    - The unconditioned response
+    - The conditioned response
+  scoring_spec:
+    correct_index: 0
+  explanation: After repeated pairing with the unconditioned stimulus, a neutral stimulus becomes a conditioned
+    stimulus that triggers the response by itself. The unconditioned stimulus triggers a response without
+    learning, and the responses are the reactions, not the stimuli.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: A neutral stimulus that has been paired with the UCS until it triggers the response
+      on its own is the conditioned stimulus.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-5-1-b
+  objective: '5.1'
+  concept_slugs:
+  - psyc-classical-conditioning
+  citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 6.2: Classical Conditioning (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'During the acquisition phase of classical conditioning, the conditioned response grows stronger
+    as:'
+  response_spec:
+    options:
+    - The unconditioned stimulus is shown repeatedly on its own
+    - The conditioned stimulus is presented repeatedly alone
+    - The learner is rewarded right after each response
+    - The neutral stimulus is paired again and again with the unconditioned stimulus
+  scoring_spec:
+    correct_index: 3
+  explanation: In acquisition, repeated pairing of the neutral stimulus with the unconditioned stimulus
+    builds the association. Presenting the conditioned stimulus alone leads to extinction, and rewarding
+    a response after it happens is operant conditioning, not classical.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Acquisition is the learning phase in which repeated pairing of the neutral stimulus
+      with the UCS builds the conditioned response.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-5-1-c
+  objective: '5.1'
+  concept_slugs:
+  - psyc-classical-conditioning
+  citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 6.2: Classical Conditioning (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Ivan Pavlov discovered classical conditioning while he was studying:'
+  response_spec:
+    options:
+    - Digestion in dogs
+    - Memory in rats
+    - Maze learning in rats
+    - Imitation in children
+  scoring_spec:
+    correct_index: 0
+  explanation: Pavlov was studying digestion and saliva in dogs when he noticed they began to salivate
+    at signals that came before food. Maze learning in rats was studied by Tolman, and imitation in children
+    by Bandura.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Pavlov was a physiologist studying digestion in dogs when he noticed they salivated
+      before food arrived.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-5-1-d
+  objective: '5.1'
+  concept_slugs:
+  - psyc-biological-constraints
+  citation: 'CLEP Introductory Psychology objective 5.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 6.1: What Is Learning?; Section 6.2: Classical Conditioning (alignment only;
+    original item)'
+  interaction_type: single_choice
+  prompt: Raccoons trained to drop coins into a box for food began rubbing the coins together instead,
+    as they would wash food. What does this show?
+  response_spec:
+    options:
+    - Learned behavior can drift back toward instinctive behavior
+    - Raccoons cannot be trained using reinforcement
+    - Extinction always follows partial reinforcement
+    - Observational learning outweighs reinforcement
+  scoring_spec:
+    correct_index: 0
+  explanation: 'Keller and Marian Breland called this instinctive drift: trained behaviors can slip back
+    toward natural, instinctive behaviors, which limits what conditioning can do. The raccoons had learned
+    the task, so reinforcement did work, and the pattern has nothing to do with extinction or imitation.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: 'The Brelands called this instinctive drift: learned behaviors slide back toward biologically
+      natural ones, a biological constraint on learning.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-5-2-a
+  objective: '5.2'
+  concept_slugs:
+  - psyc-operant-conditioning
+  citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 6.3: Operant Conditioning (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A factory worker is paid 10 dollars for every 20 boxes she packs. Which reinforcement schedule
+    is this?
+  response_spec:
+    options:
+    - Fixed interval
+    - Variable ratio
+    - Variable interval
+    - Fixed ratio
+  scoring_spec:
+    correct_index: 3
+  explanation: Payment after a set number of responses is a fixed-ratio schedule. Interval schedules depend
+    on time, not the number of responses, and a variable ratio pays off after an unpredictable number
+    of responses.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Reinforcement after a set number of responses (every 20 boxes) is a fixed-ratio schedule.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-5-2-b
+  objective: '5.2'
+  concept_slugs:
+  - psyc-operant-conditioning
+  citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 6.3: Operant Conditioning (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A driver gets a speeding ticket, which makes speeding less likely in the future. Which operant
+    procedure is the ticket?
+  response_spec:
+    options:
+    - Positive reinforcement
+    - Positive punishment
+    - Negative reinforcement
+    - Negative punishment
+  scoring_spec:
+    correct_index: 1
+  explanation: Something unpleasant is added (positive) and the behavior becomes less likely (punishment),
+    so this is positive punishment. Negative punishment takes away something wanted, and reinforcement
+    of either kind makes a behavior more likely.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Adding something unpleasant (a fine) to make a behavior less likely is positive punishment.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-5-2-c
+  objective: '5.2'
+  concept_slugs:
+  - psyc-operant-conditioning
+  citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 6.3: Operant Conditioning (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Who proposed the law of effect, the idea that behaviors followed by satisfying outcomes are
+    more likely to be repeated?
+  response_spec:
+    options:
+    - Albert Bandura
+    - Edward Thorndike
+    - Ivan Pavlov
+    - John Broadus Watson
+  scoring_spec:
+    correct_index: 1
+  explanation: Edward Thorndike stated the law of effect after watching cats learn to escape puzzle boxes,
+    and Skinner later built operant conditioning on it. Pavlov studied classical conditioning, Watson
+    founded behaviorism, and Bandura studied observational learning.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Thorndike stated the law of effect from his puzzle-box studies with cats.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-5-2-d
+  objective: '5.2'
+  concept_slugs:
+  - psyc-observational-learning
+  citation: 'CLEP Introductory Psychology objective 5.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 6.4: Observational Learning (Modeling) (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Albert Bandura described four conditions for observational learning: attention, retention,
+    reproduction and:'
+  response_spec:
+    options:
+    - Extinction
+    - Generalization
+    - Motivation
+    - Punishment
+  scoring_spec:
+    correct_index: 2
+  explanation: To learn by watching, a person must pay attention, remember what was seen, be able to reproduce
+    it, and be motivated to do so. Punishment, extinction and generalization are terms from conditioning,
+    not parts of this model.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Bandura's four processes are attention, retention, reproduction and motivation.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-6-1-a
+  objective: '6.1'
+  concept_slugs:
+  - psyc-memory-models
+  citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 8.1: How Memory Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: According to George Miller, about how many items can short-term memory hold at once?
+  response_spec:
+    options:
+    - About twenty to thirty
+    - There is no practical limit at all
+    - About seven, give or take two
+    - About two or three
+  scoring_spec:
+    correct_index: 2
+  explanation: George Miller's classic estimate is about seven items, plus or minus two. Chunking can
+    stretch this by grouping items. Long-term memory, not short-term memory, has no practical limit.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Miller's classic estimate of short-term memory capacity is seven plus or minus two
+      items.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-6-1-b
+  objective: '6.1'
+  concept_slugs:
+  - psyc-memory-systems-forgetting
+  citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 8.1: How Memory Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Knowing that Paris is the capital of France is an example of which kind of memory?
+  response_spec:
+    options:
+    - Semantic memory
+    - Episodic memory
+    - Procedural memory
+    - Sensory memory
+  scoring_spec:
+    correct_index: 0
+  explanation: Semantic memory holds general facts and knowledge. Episodic memory holds personal events,
+    such as a trip to Paris, procedural memory holds skills, and sensory memory holds input for only a
+    moment.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: General facts and knowledge not tied to a personal event are semantic memory.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-6-1-c
+  objective: '6.1'
+  concept_slugs:
+  - psyc-memory-systems-forgetting
+  citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 8.1: How Memory Functions (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Divers who learned a list of words underwater recalled more of them underwater than on land.
+    What does this show?
+  response_spec:
+    options:
+    - Forgetting is fastest during the first hour
+    - Recall is better when the setting matches where we learned
+    - Memories are stored only in the hippocampus
+    - Learning underwater is always stronger
+  scoring_spec:
+    correct_index: 1
+  explanation: 'This is context-dependent memory: cues present when we learn help us recall later, so
+    recall is best in the same setting. The divers did not remember better underwater in general; they
+    remembered better where they had learned.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: 'This is context-dependent memory: retrieval is easier when the retrieval context matches
+      the encoding context.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-6-2-a
+  objective: '6.2'
+  concept_slugs:
+  - psyc-problem-solving-biases
+  citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 7.3: Problem Solving (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: After being stuck on a puzzle for a long time, a student suddenly sees the whole solution at
+    once. What is this called?
+  response_spec:
+    options:
+    - An algorithm
+    - Functional fixedness
+    - Trial and error
+    - Insight
+  scoring_spec:
+    correct_index: 3
+  explanation: Insight is a sudden understanding of a problem's solution. An algorithm is a step-by-step
+    procedure, functional fixedness is being unable to see a new use for an object, and trial and error
+    tries one solution after another.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: A sudden understanding of how to solve a problem is insight.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-6-2-b
+  objective: '6.2'
+  concept_slugs:
+  - psyc-problem-solving-biases
+  citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 7.3: Problem Solving (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A student keeps using a method that worked on earlier problems even though a simpler method
+    would solve the new one. What is this?
+  response_spec:
+    options:
+    - The availability heuristic
+    - Anchoring
+    - A mental set
+    - Insight
+  scoring_spec:
+    correct_index: 2
+  explanation: A mental set is the habit of approaching problems in a way that worked before, which can
+    hide better solutions. The availability heuristic judges likelihood by how easily examples come to
+    mind, and anchoring relies too much on a first number.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Persisting with an approach that worked before, even when it no longer fits, is a mental
+      set.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-6-2-c
+  objective: '6.2'
+  concept_slugs:
+  - psyc-language-development
+  citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 7.2: Language (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What is the smallest unit of sound in a language that can change a word's meaning, as in "bat"
+    and "pat"?
+  response_spec:
+    options:
+    - A morpheme
+    - Syntax
+    - Semantics
+    - A phoneme
+  scoring_spec:
+    correct_index: 3
+  explanation: A phoneme is the smallest unit of sound, and swapping /b/ for /p/ changes the word. A morpheme
+    is the smallest unit of meaning, syntax is the rules for ordering words, and semantics is meaning.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Phonemes are the basic sound units of a language; changing one changes the word.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-6-2-d
+  objective: '6.2'
+  concept_slugs:
+  - psyc-language-development
+  citation: 'CLEP Introductory Psychology objective 6.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 7.2: Language (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Around six months of age, infants start repeating syllables such as "ba-ba-ba" and "da-da-da".
+    What is this stage called?
+  response_spec:
+    options:
+    - The one-word stage
+    - Overgeneralization
+    - Babbling
+    - Telegraphic speech
+  scoring_spec:
+    correct_index: 2
+  explanation: Babbling, repeating syllables such as ba-ba, comes before first words. First words, the
+    start of the one-word stage, usually come around the first birthday, and the other options describe
+    later steps in language development.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Repeating consonant-vowel syllables before real words appear is babbling.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-1-a
+  objective: '7.1'
+  concept_slugs:
+  - psyc-motivation-theories
+  citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 10.1: Motivation (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A student reads history books in her spare time because she finds them fascinating, not for
+    grades. What kind of motivation is this?
+  response_spec:
+    options:
+    - Drive reduction
+    - Instinct
+    - Intrinsic motivation
+    - Extrinsic motivation
+  scoring_spec:
+    correct_index: 2
+  explanation: Intrinsic motivation comes from the activity itself, such as interest or enjoyment. Extrinsic
+    motivation comes from outside rewards such as grades or money, drive reduction is about relieving
+    bodily needs, and an instinct is an unlearned, fixed behavior.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Doing something for its own enjoyment, not for outside rewards, is intrinsic motivation.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-1-b
+  objective: '7.1'
+  concept_slugs:
+  - psyc-motivation-theories
+  citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 10.1: Motivation (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which need is at the top of Maslow's hierarchy of needs?
+  response_spec:
+    options:
+    - Safety
+    - Self-actualization
+    - Esteem
+    - Belonging and love
+  scoring_spec:
+    correct_index: 1
+  explanation: Maslow's hierarchy runs from physiological needs through safety, belonging and esteem up
+    to self-actualization, which means fulfilling one's potential. The other options are lower levels.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Maslow placed self-actualization, fulfilling one's potential, at the top of the hierarchy.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-1-c
+  objective: '7.1'
+  concept_slugs:
+  - psyc-hunger-physiology
+  citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 10.2: Hunger and Eating (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which hormone, released by fat cells, signals the brain that the body has enough stored energy
+    and helps reduce appetite?
+  response_spec:
+    options:
+    - Leptin
+    - Ghrelin
+    - Adrenaline
+    - Melatonin
+  scoring_spec:
+    correct_index: 0
+  explanation: Leptin is made by fat cells and tells the brain that energy stores are sufficient, which
+    reduces appetite. Ghrelin increases hunger, adrenaline prepares the body for action, and melatonin
+    promotes sleep.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Leptin is secreted by fat cells and signals satiety to the hypothalamus.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-1-d
+  objective: '7.1'
+  concept_slugs:
+  - psyc-motivation-theories
+  citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 10.1: Motivation (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'According to arousal theory, people are motivated to:'
+  response_spec:
+    options:
+    - Win approval from other people
+    - Keep arousal at an optimal level for them
+    - Bring all arousal down to zero
+    - Satisfy only biological needs
+  scoring_spec:
+    correct_index: 1
+  explanation: Arousal theory says each person seeks an optimal level of arousal, so people sometimes
+    raise their arousal, as when they seek excitement, rather than always lowering it. This explains behavior
+    that drive-reduction theory cannot.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Arousal theory says people seek an optimal level of arousal, sometimes increasing it,
+      not just reducing it.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-1-e
+  objective: '7.1'
+  concept_slugs:
+  - psyc-motivation-theories
+  citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 10.1: Motivation (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Why did instinct theories of human motivation fall out of favor?
+  response_spec:
+    options:
+    - They relied only on brain-imaging research
+    - Naming a behavior an instinct described it without explaining it
+    - Animals were shown to have no instincts at all
+    - They predicted human behavior far too accurately
+  scoring_spec:
+    correct_index: 1
+  explanation: Early theorists listed thousands of instincts, but calling a behavior an instinct only
+    named it and did not explain it. Animals do have instincts, and these theories came long before brain
+    imaging.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Critics noted that instinct theories simply labeled behaviors as instincts, which describes
+      rather than explains them.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-1-f
+  objective: '7.1'
+  concept_slugs:
+  - psyc-hunger-physiology
+  citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 10.2: Hunger and Eating (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which eating disorder involves repeated episodes of binge eating followed by purging, often
+    in people of normal weight?
+  response_spec:
+    options:
+    - Binge-eating disorder
+    - Pica
+    - Bulimia nervosa
+    - Anorexia nervosa
+  scoring_spec:
+    correct_index: 2
+  explanation: Bulimia nervosa involves binge eating followed by purging, such as vomiting, and people
+    with it are often of normal weight. Anorexia involves extreme restriction and very low weight, binge-eating
+    disorder involves bingeing without purging, and pica is eating non-food items.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Bingeing followed by compensatory purging is the defining pattern of bulimia nervosa.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-2-a
+  objective: '7.2'
+  concept_slugs:
+  - psyc-emotion-theories
+  citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 10.4: Emotion (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What does the facial feedback hypothesis propose?
+  response_spec:
+    options:
+    - Facial expressions differ completely from culture to culture
+    - Facial expressions can influence the emotions we feel
+    - Faces show emotions only after we name them
+    - Emotions cannot be read from people's faces
+  scoring_spec:
+    correct_index: 1
+  explanation: The facial feedback hypothesis says that the expression on our face can affect how we feel;
+    for example, smiling may make us feel a little happier. The hypothesis is about expressions affecting
+    feelings, not about naming emotions, reading faces or cultural differences.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The facial feedback hypothesis holds that feedback from facial muscles can intensify
+      or change emotional experience.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-2-b
+  objective: '7.2'
+  concept_slugs:
+  - psyc-stress-gas
+  citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 14.3: Stress and Illness (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which part of the Type A behavior pattern is most strongly linked to heart disease?
+  response_spec:
+    options:
+    - Talking quickly
+    - Hostility
+    - Punctuality
+    - Being organized
+  scoring_spec:
+    correct_index: 1
+  explanation: Later research found that the hostility and anger in the Type A pattern, not the time pressure
+    or competitiveness, are most closely tied to coronary heart disease. Being punctual or organized has
+    not been shown to raise heart risk.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Research on Type A behavior found that hostility, rather than the whole pattern, best
+      predicts coronary heart disease.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-2-c
+  objective: '7.2'
+  concept_slugs:
+  - psyc-stress-gas
+  citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 14.4: Regulation of Stress (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Facing a hard exam, a student makes a study schedule and joins a study group. Which kind of
+    coping is this?
+  response_spec:
+    options:
+    - Denial
+    - Displacement
+    - Problem-focused coping
+    - Emotion-focused coping
+  scoring_spec:
+    correct_index: 2
+  explanation: Problem-focused coping tries to change the source of stress, here by preparing for the
+    exam. Emotion-focused coping tries to change how one feels about the situation, and denial and displacement
+    are defense mechanisms.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Taking action to change the stressful situation itself is problem-focused coping.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-2-d
+  objective: '7.2'
+  concept_slugs:
+  - psyc-stress-gas
+  citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 14.2: Stressors (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What did research by Richard Lazarus and colleagues suggest about daily hassles, such as traffic
+    jams and lost keys?
+  response_spec:
+    options:
+    - They matter only for children and teenagers
+    - They always trigger the exhaustion stage
+    - They can predict health problems as well as major life events do
+    - They have no measurable effect on health
+  scoring_spec:
+    correct_index: 2
+  explanation: Lazarus and colleagues found that small, everyday stressors add up and can predict physical
+    and psychological symptoms at least as well as major life changes. They affect adults too, and they
+    do not automatically lead to exhaustion.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Lazarus's group found that the accumulation of daily hassles predicted health outcomes
+      at least as well as major life events.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-7-2-e
+  objective: '7.2'
+  concept_slugs:
+  - psyc-emotion-theories
+  citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 10.4: Emotion (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What does a polygraph (lie detector) actually measure?
+  response_spec:
+    options:
+    - Signs of bodily arousal, such as heart rate and breathing
+    - Brain activity that occurs only when people lie
+    - Changes in facial expression alone
+    - Whether a person's answers are logical
+  scoring_spec:
+    correct_index: 0
+  explanation: A polygraph records signs of arousal such as heart rate, blood pressure, breathing and
+    sweating. Arousal can come from anxiety as well as from lying, which is why polygraph results are
+    often wrong. There is no pattern of brain activity that occurs only during lying.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: A polygraph records physiological arousal (heart rate, breathing, skin conductance),
+      not deception itself.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-8-1-a
+  objective: '8.1'
+  concept_slugs:
+  - psyc-prenatal-infant-development
+  citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 9.3: Stages of Development (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Substances such as alcohol, nicotine and some viruses that can harm a developing baby before
+    birth are called:'
+  response_spec:
+    options:
+    - Teratogens
+    - Neurotransmitters
+    - Antibodies
+    - Hormones
+  scoring_spec:
+    correct_index: 0
+  explanation: Teratogens are environmental agents, such as alcohol, nicotine, some drugs and some infections,
+    that can harm prenatal development. Neurotransmitters, antibodies and hormones are normal body chemicals.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Environmental agents that cause harm during prenatal development are teratogens.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-8-1-b
+  objective: '8.1'
+  concept_slugs:
+  - psyc-cognitive-development-stages
+  citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 9.2: Lifespan Theories (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A child reasons logically about real objects and understands conservation, but struggles with
+    abstract, hypothetical questions. Which Piagetian stage is the child in?
+  response_spec:
+    options:
+    - Preoperational
+    - Formal operational
+    - Sensorimotor
+    - Concrete operational
+  scoring_spec:
+    correct_index: 3
+  explanation: In the concrete operational stage, from about age 7 to 11, children understand conservation
+    and reason logically about concrete things, but abstract hypothetical reasoning comes later, in the
+    formal operational stage. Preoperational children do not yet understand conservation.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Logical thinking about concrete objects, including conservation, without abstract reasoning
+      marks the concrete operational stage.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-8-1-c
+  objective: '8.1'
+  concept_slugs:
+  - psyc-cognitive-development-stages
+  citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 9.2: Lifespan Theories (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Lev Vygotsky argued that children''s thinking develops mainly through:'
+  response_spec:
+    options:
+    - Social interaction and the tools of their culture
+    - Fixed stages that unfold through maturation alone
+    - Rewards and punishments for correct answers
+    - Reflexes that are present at birth
+  scoring_spec:
+    correct_index: 0
+  explanation: Vygotsky's sociocultural theory holds that children learn through interaction with more
+    skilled people and through cultural tools, especially language. Fixed stages driven by maturation
+    are closer to Piaget's view, and rewards and punishments belong to behaviorism.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Vygotsky's sociocultural theory stresses learning through interaction with others and
+      cultural tools such as language.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-8-1-d
+  objective: '8.1'
+  concept_slugs:
+  - psyc-prenatal-infant-development
+  citation: 'CLEP Introductory Psychology objective 8.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 9.3: Stages of Development (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which sense is the least developed at birth?
+  response_spec:
+    options:
+    - Smell
+    - Vision
+    - Hearing
+    - Taste
+  scoring_spec:
+    correct_index: 1
+  explanation: 'Newborns can hear, and they recognize their mother''s voice and smell, and they prefer
+    sweet tastes. Vision is the least developed sense at birth: newborns see clearly only up to about
+    8 to 12 inches, and their sight improves over the first months.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Newborns can hear, taste and smell well, but vision is the least developed sense at
+      birth.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-8-2-a
+  objective: '8.2'
+  concept_slugs:
+  - psyc-psychosocial-moral-development
+  citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 9.2: Lifespan Theories (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: How does Erik Erikson's theory of development differ from Freud's psychosexual theory?
+  response_spec:
+    options:
+    - It has no stages and focuses on reflexes
+    - It is based only on studies of animals
+    - It covers the whole lifespan and stresses social relationships
+    - It ends at puberty and stresses sexual drives
+  scoring_spec:
+    correct_index: 2
+  explanation: Erikson described eight stages across the whole lifespan, each a social crisis such as
+    trust versus mistrust. Freud's stages end at puberty and center on sexual drives, so the second option
+    describes Freud, not Erikson.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Erikson extended development across the lifespan and emphasized social and relationship
+      crises rather than sexual drives.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-8-2-b
+  objective: '8.2'
+  concept_slugs:
+  - psyc-attachment-parenting
+  citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 9.3: Stages of Development (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Konrad Lorenz found that newly hatched geese followed the first moving object they saw, even
+    him. What is this called?
+  response_spec:
+    options:
+    - Habituation
+    - Accommodation
+    - Secure attachment
+    - Imprinting
+  scoring_spec:
+    correct_index: 3
+  explanation: Imprinting is a rapid form of attachment that happens during a critical period soon after
+    birth or hatching. Habituation is a weaker response to a repeated stimulus, accommodation is Piaget's
+    term for changing a schema, and secure attachment describes infants in the Strange Situation.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Lorenz's goslings showed imprinting, rapid attachment to the first moving object during
+      a critical period.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-8-2-c
+  objective: '8.2'
+  concept_slugs:
+  - psyc-attachment-parenting
+  citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 9.3: Stages of Development (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Diana Baumrind's parenting styles are defined mainly by combining which two dimensions?
+  response_spec:
+    options:
+    - Warmth and control
+    - Income and education
+    - Birth order and family size
+    - Praise and punishment schedules
+  scoring_spec:
+    correct_index: 0
+  explanation: Baumrind's styles come from how warm and responsive parents are and how much control and
+    how many demands they use. Authoritative parents are high on both, authoritarian parents high in control
+    and low in warmth, and permissive parents high in warmth and low in control.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Baumrind's styles combine responsiveness (warmth) with demandingness (control).
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-8-2-d
+  objective: '8.2'
+  concept_slugs:
+  - psyc-psychosocial-moral-development
+  citation: 'CLEP Introductory Psychology objective 8.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 9.2: Lifespan Theories (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: How did Lawrence Kohlberg mainly study moral development?
+  response_spec:
+    options:
+    - By watching whether children obeyed playground rules
+    - By rewarding children for honest behavior
+    - By recording physical signs of guilt after lying
+    - By asking people to reason about moral dilemmas
+  scoring_spec:
+    correct_index: 3
+  explanation: Kohlberg asked people what a character should do in moral dilemmas, such as whether Heinz
+    should steal a drug to save his wife, and classified the reasons they gave. What mattered was the
+    reasoning, not the answer. Watching children play by rules was Piaget's method, not Kohlberg's.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Kohlberg presented moral dilemmas, most famously the Heinz dilemma, and classified
+      the reasoning people gave.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-9-1-a
+  objective: '9.1'
+  concept_slugs:
+  - psyc-freudian-psychodynamics
+  citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 11.2: Freud and the Psychodynamic Perspective (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which criticism is most often made of Freud's psychoanalytic theory?
+  response_spec:
+    options:
+    - Many of its ideas are hard to test scientifically
+    - It ignores the effects of childhood experience
+    - It relies only on laboratory experiments
+    - It gives far too little weight to the unconscious mind
+  scoring_spec:
+    correct_index: 0
+  explanation: Freud's ideas, such as unconscious conflicts, are hard to test and can explain almost any
+    outcome after the fact. His theory stresses childhood and the unconscious, and it was based on case
+    studies of patients, not laboratory experiments.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The central criticism of psychoanalysis is that its key concepts are difficult to test
+      or falsify.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-9-1-b
+  objective: '9.1'
+  concept_slugs:
+  - psyc-freudian-psychodynamics
+  citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 11.3: Neo-Freudians: Adler, Erikson, Jung, and Horney (alignment only; original
+    item)'
+  interaction_type: single_choice
+  prompt: 'Neo-Freudians such as Alfred Adler, Karen Horney and Erik Erikson generally:'
+  response_spec:
+    options:
+    - Focused only on behavior that can be observed
+    - Returned to introspection to study sensations
+    - Gave more weight to social and cultural influences than to sexual drives
+    - Rejected the idea of an unconscious mind entirely
+  scoring_spec:
+    correct_index: 2
+  explanation: Neo-Freudians kept ideas such as the unconscious and the importance of childhood but stressed
+    social relationships and culture over sexual drives. Focusing only on observable behavior describes
+    behaviorism, and introspection belongs to structuralism.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The neo-Freudians kept the psychodynamic framework but shifted emphasis toward social
+      relationships and culture.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-9-1-c
+  objective: '9.1'
+  concept_slugs:
+  - psyc-freudian-psychodynamics
+  citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 11.3: Neo-Freudians: Adler, Erikson, Jung, and Horney (alignment only; original
+    item)'
+  interaction_type: single_choice
+  prompt: 'Alfred Adler is best known for the idea that people are driven by:'
+  response_spec:
+    options:
+    - Rewards and punishments from the environment
+    - Striving to overcome feelings of inferiority
+    - A collective unconscious full of archetypes
+    - Conflicts left over from the anal stage
+  scoring_spec:
+    correct_index: 1
+  explanation: Adler proposed that people strive to overcome feelings of inferiority, and he coined the
+    term inferiority complex. The collective unconscious was Jung's idea, psychosexual stages were Freud's,
+    and rewards and punishments belong to behaviorism.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Adler's individual psychology centers on striving for superiority to overcome feelings
+      of inferiority.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-9-1-d
+  objective: '9.1'
+  concept_slugs:
+  - psyc-humanistic-personality
+  citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 11.5: Humanistic Approaches (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Humanistic psychologists such as Carl Rogers and Abraham Maslow mainly emphasized:'
+  response_spec:
+    options:
+    - Unconscious sexual and aggressive conflicts
+    - Learning through rewards and punishments
+    - Inherited traits that are measured by questionnaires
+    - Free will and the drive toward personal growth
+  scoring_spec:
+    correct_index: 3
+  explanation: Humanistic psychology reacted against psychoanalysis and behaviorism by stressing free
+    will, conscious experience and the tendency to grow toward one's potential. Unconscious conflicts
+    are Freud's theme, rewards and punishments belong to behaviorism, and inherited traits to trait theory.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The humanistic perspective stresses free will, conscious choice and the tendency toward
+      growth and self-actualization.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-9-1-e
+  objective: '9.1'
+  concept_slugs:
+  - psyc-freudian-psychodynamics
+  citation: 'CLEP Introductory Psychology objective 9.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 11.3: Neo-Freudians: Adler, Erikson, Jung, and Horney (alignment only; original
+    item)'
+  interaction_type: single_choice
+  prompt: 'Karen Horney disagreed with Freud by arguing that anxiety comes mainly from:'
+  response_spec:
+    options:
+    - Conditioning by rewards and punishments
+    - Insecure relationships in childhood
+    - A collective unconscious of shared memories
+    - Random activity in the brainstem
+  scoring_spec:
+    correct_index: 1
+  explanation: Horney described basic anxiety, which arises when a child feels isolated and insecure in
+    relationships with parents. She also argued that Freud's views of women reflected culture more than
+    biology. The collective unconscious is Jung's idea.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Horney traced 'basic anxiety' to a child's feelings of isolation and insecurity in
+      relationships, not to sexual drives.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-9-2-a
+  objective: '9.2'
+  concept_slugs:
+  - psyc-big-five-traits
+  citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 11.7: Trait Theorists (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which two dimensions did Hans Eysenck first use to describe personality?
+  response_spec:
+    options:
+    - Internal and external locus of control
+    - Extraversion-introversion and neuroticism-stability
+    - Openness and conscientiousness
+    - The id and the superego
+  scoring_spec:
+    correct_index: 1
+  explanation: Eysenck first described personality with two broad dimensions, extraversion versus introversion
+    and neuroticism versus stability, and he later added psychoticism. Openness and conscientiousness
+    are Big Five dimensions, the id and superego are Freud's, and locus of control is Rotter's.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: 'Eysenck''s original model had two dimensions: extraversion versus introversion and
+      neuroticism versus emotional stability.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-9-2-b
+  objective: '9.2'
+  concept_slugs:
+  - psyc-big-five-traits
+  citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 11.7: Trait Theorists (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Gordon Allport used which term for a single trait that dominates and shapes a person's whole
+    life?
+  response_spec:
+    options:
+    - A secondary trait
+    - A source trait
+    - A cardinal trait
+    - A central trait
+  scoring_spec:
+    correct_index: 2
+  explanation: Allport described cardinal traits, which are rare and dominate a whole life. Central traits
+    are the handful of main traits most people have, and secondary traits appear only in some situations.
+    Source traits come from Cattell, not Allport.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: In Allport's scheme, a cardinal trait is a rare, dominant trait that defines a whole
+      life.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-9-2-c
+  objective: '9.2'
+  concept_slugs:
+  - psyc-social-cognitive-assessment
+  citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 11.9: Personality Assessment (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Why is the Rorschach inkblot test often criticized?
+  response_spec:
+    options:
+    - Scoring involves judgment, and its reliability and validity are weak
+    - It asks too many true-false questions
+    - It measures intelligence rather than personality
+    - It cannot be given to adults
+  scoring_spec:
+    correct_index: 0
+  explanation: The Rorschach asks people to describe what they see in inkblots, so scoring depends on
+    the examiner's interpretation, and studies find its reliability and validity weak. True-false questions
+    belong to objective tests such as the MMPI, and the Rorschach is used with both children and adults.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Projective tests like the Rorschach depend on the examiner's interpretation, and research
+      finds weak reliability and validity.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-9-2-d
+  objective: '9.2'
+  concept_slugs:
+  - psyc-social-cognitive-assessment
+  citation: 'CLEP Introductory Psychology objective 9.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 11.9: Personality Assessment (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: People rate vague personality descriptions, like those in horoscopes, as very accurate descriptions
+    of themselves. What is this called?
+  response_spec:
+    options:
+    - The Barnum effect
+    - The self-serving bias
+    - The halo effect
+    - Reciprocal determinism
+  scoring_spec:
+    correct_index: 0
+  explanation: The Barnum effect is the tendency to accept vague statements that fit almost anyone as
+    an accurate personal description. It warns against trusting personality feedback without evidence.
+    The halo effect is letting one good trait color judgments of others, and the self-serving bias concerns
+    explanations for success and failure.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Accepting vague, general descriptions as personally accurate is the Barnum (Forer)
+      effect.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-10-1-a
+  objective: '10.1'
+  concept_slugs:
+  - psyc-anxiety-ocd-ptsd
+  citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 15.4: Anxiety Disorders (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A woman is so afraid of spiders that she will not go into her basement, though she knows the
+    fear is excessive. Which diagnosis fits best?
+  response_spec:
+    options:
+    - Generalized anxiety disorder
+    - Panic disorder
+    - Obsessive-compulsive disorder
+    - Specific phobia
+  scoring_spec:
+    correct_index: 3
+  explanation: A specific phobia is an intense, irrational fear of a particular object or situation that
+    leads to avoidance. Generalized anxiety disorder involves worry about many things, panic disorder
+    involves sudden panic attacks, and OCD involves obsessions and compulsions.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: An intense, excessive fear of a particular object that leads to avoidance is a specific
+      phobia.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-10-1-b
+  objective: '10.1'
+  concept_slugs:
+  - psyc-disorder-classification
+  citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 15.3: Perspectives on Psychological Disorders (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Viewing psychological disorders as illnesses with physical causes that can be diagnosed and
+    treated is called:'
+  response_spec:
+    options:
+    - The biopsychosocial model
+    - The psychodynamic model
+    - The medical model
+    - The diathesis-stress model
+  scoring_spec:
+    correct_index: 2
+  explanation: The medical model sees psychological disorders as illnesses with physical causes that can
+    be diagnosed, treated and sometimes cured. The diathesis-stress model combines a vulnerability with
+    stress, and the other models also look beyond physical causes.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The medical model treats disorders as diseases with biological causes to be diagnosed
+      and treated.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-10-1-c
+  objective: '10.1'
+  concept_slugs:
+  - psyc-disorder-classification
+  citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 15.2: Diagnosing and Classifying Psychological Disorders (alignment only; original
+    item)'
+  interaction_type: single_choice
+  prompt: Which organization publishes the International Classification of Diseases (ICD), used for diagnosis
+    around the world?
+  response_spec:
+    options:
+    - The World Health Organization
+    - The American Psychiatric Association
+    - The National Institute of Mental Health
+    - The American Psychological Association
+  scoring_spec:
+    correct_index: 0
+  explanation: The World Health Organization publishes the ICD, which covers all diseases, including mental
+    disorders. The American Psychiatric Association publishes the DSM, the manual used most in the United
+    States.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The ICD is published by the World Health Organization; the American Psychiatric Association
+      publishes the DSM.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-10-1-d
+  objective: '10.1'
+  concept_slugs:
+  - psyc-disorder-classification
+  citation: 'CLEP Introductory Psychology objective 10.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 15.2: Diagnosing and Classifying Psychological Disorders (alignment only; original
+    item)'
+  interaction_type: single_choice
+  prompt: A person meets the criteria for both major depression and an anxiety disorder at the same time.
+    What do clinicians call this?
+  response_spec:
+    options:
+    - Comorbidity
+    - Prevalence
+    - Etiology
+    - Prognosis
+  scoring_spec:
+    correct_index: 0
+  explanation: Comorbidity means having two or more disorders at once, and it is common with depression
+    and anxiety. Prevalence is how common a disorder is, etiology is its cause, and prognosis is its likely
+    course.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Having two or more disorders at the same time is comorbidity.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-10-2-a
+  objective: '10.2'
+  concept_slugs:
+  - psyc-mood-bipolar-disorders
+  citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 15.7: Mood Disorders (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which statement about major depressive disorder in the United States is accurate?
+  response_spec:
+    options:
+    - It affects fewer than 1 in 1,000 people
+    - Women are diagnosed about twice as often as men
+    - Men are diagnosed about twice as often as women
+    - It is diagnosed only in people over age 60
+  scoring_spec:
+    correct_index: 1
+  explanation: Women are diagnosed with major depression about twice as often as men. Depression is common,
+    affecting several percent of adults each year, and it can begin at any age, often in adolescence or
+    early adulthood.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Major depression is diagnosed in women about twice as often as in men, and it is one
+      of the most common disorders.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-10-2-b
+  objective: '10.2'
+  concept_slugs:
+  - psyc-mood-bipolar-disorders
+  citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 15.7: Mood Disorders (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: A man's depressive episodes return each winter and lift in the spring. How is this pattern described?
+  response_spec:
+    options:
+    - A seasonal pattern
+    - Rapid cycling
+    - Psychotic features
+    - A personality disorder
+  scoring_spec:
+    correct_index: 0
+  explanation: Depression that returns at the same time each year, usually winter, has a seasonal pattern,
+    often called seasonal affective disorder. Rapid cycling means four or more mood episodes within a
+    year in bipolar disorder, psychotic features involve losing touch with reality, and a personality
+    disorder is a lasting pattern, not a seasonal one.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Depressive episodes that reliably begin and end at certain times of year have a seasonal
+      pattern (seasonal affective disorder).
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-10-2-c
+  objective: '10.2'
+  concept_slugs:
+  - psyc-schizophrenia-personality
+  citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 15.8: Schizophrenia (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which finding about the causes of schizophrenia is best supported by research?
+  response_spec:
+    options:
+    - It comes from one single gene in every case
+    - It usually begins in early childhood
+    - The risk rises the more closely a person is related to someone who has it
+    - It is caused mainly by cold and distant parenting
+  scoring_spec:
+    correct_index: 2
+  explanation: Twin and family studies show that the risk of schizophrenia rises with genetic closeness
+    to someone who has it, which points to a genetic contribution. Many genes are involved, not one, cold
+    parenting was ruled out as a cause, and symptoms usually begin in late adolescence or early adulthood.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Family and twin studies show risk increases with genetic relatedness to an affected
+      person.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-10-2-d
+  objective: '10.2'
+  concept_slugs:
+  - psyc-schizophrenia-personality
+  citation: 'CLEP Introductory Psychology objective 10.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 15.10: Personality Disorders (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Personality disorders are best described as:'
+  response_spec:
+    options:
+    - Short reactions to a recent stressful event
+    - Episodes of psychosis that come and go
+    - Swings between mania and depression
+    - Lasting, rigid patterns of thinking and behaving that cause problems
+  scoring_spec:
+    correct_index: 3
+  explanation: Personality disorders are long-lasting, inflexible patterns of thinking, feeling and behaving
+    that cause distress or impair functioning. A short reaction to a stressor is not a personality disorder,
+    and swings between mania and depression describe bipolar disorder.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Personality disorders are enduring, inflexible patterns of inner experience and behavior
+      that cause distress or impairment.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-11-1-a
+  objective: '11.1'
+  concept_slugs:
+  - psyc-psychotherapy-modalities
+  citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: In psychoanalysis, a patient keeps arriving late and changes the subject whenever her childhood
+    comes up. What would Freud call this?
+  response_spec:
+    options:
+    - Catharsis
+    - Resistance
+    - Transference
+    - Free association
+  scoring_spec:
+    correct_index: 1
+  explanation: Resistance is a patient's unconscious avoidance of painful material, such as being late
+    or changing the subject. Transference is directing feelings about important people onto the therapist,
+    free association is saying whatever comes to mind, and catharsis is releasing emotion.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Blocking or avoiding anxiety-provoking material in therapy is what psychoanalysts call
+      resistance.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-11-1-b
+  objective: '11.1'
+  concept_slugs:
+  - psyc-psychotherapy-modalities
+  citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 16.3: Treatment Modalities (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which kind of therapy treats a family as a system and focuses on patterns of interaction rather
+    than on one family member?
+  response_spec:
+    options:
+    - Family systems therapy
+    - Psychoanalysis
+    - Aversive conditioning
+    - Individual biomedical therapy
+  scoring_spec:
+    correct_index: 0
+  explanation: Family systems therapy looks at how family members' roles and interactions keep a problem
+    going, rather than treating one person alone. Psychoanalysis and aversive conditioning work with an
+    individual, and biomedical therapy uses medication or other physical treatments.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Family systems therapy views problems as arising from interaction patterns within the
+      family system.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-11-1-c
+  objective: '11.1'
+  concept_slugs:
+  - psyc-psychotherapy-modalities
+  citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 16.3: Treatment Modalities (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What is one advantage of group therapy over individual therapy?
+  response_spec:
+    options:
+    - Each client gets more time alone with the therapist
+    - There is no need to keep anything confidential
+    - It is the only approach that uses exposure
+    - Members see they are not alone with their problems
+  scoring_spec:
+    correct_index: 3
+  explanation: In group therapy, members learn that others share their problems and can support one another,
+    and it usually costs less. Each person gets less individual time with the therapist, confidentiality
+    still matters, and exposure can be used in individual therapy as well.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: A key benefit of group therapy is support and the realization that others share similar
+      problems.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-11-1-d
+  objective: '11.1'
+  concept_slugs:
+  - psyc-cognitive-behavioral-therapy
+  citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Cognitive-behavioral therapy (CBT) differs from traditional psychoanalysis mainly because CBT:'
+  response_spec:
+    options:
+    - Relies mainly on interpreting the client's dreams
+    - Works on present thoughts and behaviors with short-term goals
+    - Explores unconscious childhood conflicts over many years of sessions
+    - Avoids giving clients any tasks between sessions
+  scoring_spec:
+    correct_index: 1
+  explanation: CBT focuses on current thoughts and behaviors, sets specific goals, often gives homework,
+    and is usually short-term. Exploring childhood conflicts for years and interpreting dreams describe
+    psychoanalysis.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: CBT is structured, present-focused and usually short-term; psychoanalysis is long-term
+      and focused on unconscious, past conflicts.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-11-1-e
+  objective: '11.1'
+  concept_slugs:
+  - psyc-cognitive-behavioral-therapy
+  citation: 'CLEP Introductory Psychology objective 11.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 15.10: Personality Disorders; Section 16.2: Types of Treatment (alignment only;
+    original item)'
+  interaction_type: single_choice
+  prompt: 'Dialectical behavior therapy (DBT), a form of cognitive-behavioral therapy, was developed especially
+    to treat:'
+  response_spec:
+    options:
+    - Borderline personality disorder
+    - Schizophrenia
+    - Narcolepsy
+    - Specific phobia
+  scoring_spec:
+    correct_index: 0
+  explanation: Marsha Linehan developed DBT for borderline personality disorder. It combines cognitive-behavioral
+    skills with acceptance and mindfulness to help with intense emotions and self-harm. Phobias are usually
+    treated with exposure, and schizophrenia mainly with medication.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Marsha Linehan developed DBT for people with borderline personality disorder and chronic
+      self-harm.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-11-2-a
+  objective: '11.2'
+  concept_slugs:
+  - psyc-biomedical-pharmacology
+  citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Benzodiazepines such as diazepam (Valium) are prescribed mainly for:'
+  response_spec:
+    options:
+    - Anxiety
+    - Schizophrenia
+    - Attention deficit disorder
+    - Parkinson's disease
+  scoring_spec:
+    correct_index: 0
+  explanation: Benzodiazepines are anti-anxiety drugs that strengthen the effect of GABA, the brain's
+    main inhibitory neurotransmitter. Schizophrenia is treated with antipsychotics, ADHD often with stimulants,
+    and Parkinson's disease with drugs that raise dopamine.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Benzodiazepines are anti-anxiety medications that enhance GABA's calming effect.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-11-2-b
+  objective: '11.2'
+  concept_slugs:
+  - psyc-biomedical-pharmacology
+  citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Stimulant medications such as methylphenidate (Ritalin) are most commonly used to treat:'
+  response_spec:
+    options:
+    - Panic disorder
+    - Schizophrenia
+    - ADHD
+    - Insomnia
+  scoring_spec:
+    correct_index: 2
+  explanation: Stimulants such as methylphenidate improve attention and focus in ADHD. They would worsen
+    insomnia and could increase anxiety in panic disorder, and schizophrenia is treated with antipsychotic
+    medication.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Methylphenidate and other stimulants are standard medications for attention-deficit/hyperactivity
+      disorder.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-11-2-c
+  objective: '11.2'
+  concept_slugs:
+  - psyc-biomedical-pharmacology
+  citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 16.1: Mental Health Treatment: Past and Present (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: From the 1950s on, many patients left large psychiatric hospitals to live in the community.
+    What helped make this deinstitutionalization possible?
+  response_spec:
+    options:
+    - The invention of the prefrontal lobotomy
+    - New laws that required state hospitals to grow larger
+    - The spread of long-term psychoanalysis
+    - New antipsychotic drugs that reduced symptoms
+  scoring_spec:
+    correct_index: 3
+  explanation: Antipsychotic drugs, starting with chlorpromazine in the 1950s, reduced symptoms enough
+    that many patients could live outside hospitals. Lobotomies came earlier and fell out of use, and
+    psychoanalysis was not a treatment for most hospitalized patients.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The introduction of antipsychotic medications such as chlorpromazine in the 1950s allowed
+      many patients to be treated outside hospitals.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-11-2-d
+  objective: '11.2'
+  concept_slugs:
+  - psyc-biomedical-pharmacology
+  citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 16.1: Mental Health Treatment: Past and Present (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Why is the prefrontal lobotomy no longer used to treat psychological disorders?
+  response_spec:
+    options:
+    - It was never performed on human patients
+    - It was too expensive for most hospitals
+    - It worked only on young children
+    - Its harmful effects were severe and permanent
+  scoring_spec:
+    correct_index: 3
+  explanation: The lobotomy cut connections to the frontal lobes and often left people apathetic and unable
+    to plan, with permanent damage. Once antipsychotic medications appeared, it was abandoned. It was
+    performed on tens of thousands of people, mostly adults.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Lobotomy caused severe, irreversible damage such as apathy and loss of planning ability,
+      and safer medications replaced it.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-11-2-e
+  objective: '11.2'
+  concept_slugs:
+  - psyc-treatment-efficacy-meta-analysis
+  citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'In evidence-based practice, a psychologist chooses treatments by combining:'
+  response_spec:
+    options:
+    - The treatments with the longest history of use
+    - Whatever the client's insurance plan covers
+    - Research evidence, clinical expertise and the client's values
+    - The therapist's theoretical orientation alone
+  scoring_spec:
+    correct_index: 2
+  explanation: Evidence-based practice combines the best research evidence with the clinician's expertise
+    and the client's own characteristics, values and preferences. Choosing only by theoretical orientation,
+    tradition or insurance coverage leaves out the evidence about what works.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The APA defines evidence-based practice as integrating the best research with clinical
+      expertise and patient characteristics, culture and preferences.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-12-1-a
+  objective: '12.1'
+  concept_slugs:
+  - psyc-conformity-obedience
+  citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 12.2: Self-presentation (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Philip Zimbardo''s Stanford prison study is most often used to illustrate:'
+  response_spec:
+    options:
+    - How children imitate aggressive adults
+    - How punishment affects learning in laboratory rats
+    - The power of social roles and situations
+    - The accuracy of eyewitness memory
+  scoring_spec:
+    correct_index: 2
+  explanation: Students randomly assigned to be guards or prisoners took on their roles so strongly that
+    the study was stopped early, which is cited as showing the power of roles and situations. The study
+    has also been criticized for its methods. Imitating aggressive adults is Bandura's Bobo doll research.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The Stanford prison study is cited for how assigned social roles and situational pressures
+      can change behavior.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-12-1-b
+  objective: '12.1'
+  concept_slugs:
+  - psyc-attribution-dissonance
+  citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 12.3: Attitudes and Persuasion (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'According to the elaboration likelihood model, a persuasive message is most likely to produce
+    lasting attitude change when:'
+  response_spec:
+    options:
+    - A famous person delivers it very quickly
+    - It is repeated without any arguments
+    - Listeners are distracted while hearing it
+    - Listeners think carefully about strong arguments
+  scoring_spec:
+    correct_index: 3
+  explanation: In the central route to persuasion, people think carefully about the arguments, and strong
+    arguments produce attitude change that lasts. The peripheral route relies on cues such as a celebrity
+    speaker or repetition, which produce weaker, shorter-lived change. Distraction reduces careful processing.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: 'Lasting change comes through the central route: careful processing of strong arguments.'
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-12-1-c
+  objective: '12.1'
+  concept_slugs:
+  - psyc-attribution-dissonance
+  citation: 'CLEP Introductory Psychology objective 12.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 12.1: What Is Social Psychology? (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Explaining a friend's bad mood by her recent breakup is what kind of attribution?
+  response_spec:
+    options:
+    - The self-serving bias
+    - A situational attribution
+    - A dispositional attribution
+    - The fundamental attribution error
+  scoring_spec:
+    correct_index: 1
+  explanation: A situational attribution explains behavior by outside circumstances, here the breakup.
+    A dispositional attribution would blame her personality. The fundamental attribution error is the
+    tendency to make dispositional attributions too often for other people's behavior.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Explaining behavior by outside circumstances (a breakup) is a situational, or external,
+      attribution.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-12-2-a
+  objective: '12.2'
+  concept_slugs:
+  - psyc-prejudice-altruism
+  citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 12.5: Prejudice and Discrimination (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'A belief that all members of a group share the same traits is called:'
+  response_spec:
+    options:
+    - Discrimination
+    - Altruism
+    - Group polarization
+    - A stereotype
+  scoring_spec:
+    correct_index: 3
+  explanation: A stereotype is an overgeneralized belief about a group. Prejudice is a negative attitude,
+    and discrimination is negative action toward group members. Altruism is helping others, and group
+    polarization is a group's views becoming more extreme.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: A generalized belief about the traits of a group's members is a stereotype.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-12-2-b
+  objective: '12.2'
+  concept_slugs:
+  - psyc-prejudice-altruism
+  citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 12.5: Prejudice and Discrimination (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: During hard economic times, some people blame an innocent minority group for their problems.
+    What is this called?
+  response_spec:
+    options:
+    - Deindividuation
+    - Social facilitation
+    - Scapegoating
+    - Social loafing
+  scoring_spec:
+    correct_index: 2
+  explanation: Scapegoating is blaming an innocent group for one's own frustrations or problems, and it
+    can fuel prejudice. Social loafing is reduced effort in groups, deindividuation is losing self-awareness
+    in a crowd, and social facilitation is performing better on easy tasks with an audience.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Displacing frustration and blame onto a weaker, innocent group is scapegoating.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-12-2-c
+  objective: '12.2'
+  concept_slugs:
+  - psyc-prejudice-altruism
+  citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 12.7: Prosocial Behavior (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'Helping someone at a cost to yourself, without expecting anything in return, is called:'
+  response_spec:
+    options:
+    - Obedience
+    - Altruism
+    - Reciprocity
+    - Conformity
+  scoring_spec:
+    correct_index: 1
+  explanation: Altruism is helping others with no expectation of reward, even at a cost to oneself. Reciprocity
+    is helping because you expect help in return, conformity is matching a group, and obedience is following
+    an authority's orders.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Selfless helping with no expectation of reward is altruism.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-12-2-d
+  objective: '12.2'
+  concept_slugs:
+  - psyc-group-dynamics
+  citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 12.2: Self-presentation (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What are the unwritten rules that a group expects its members to follow called?
+  response_spec:
+    options:
+    - Attributions
+    - Social norms
+    - Social roles
+    - Stereotypes
+  scoring_spec:
+    correct_index: 1
+  explanation: Social norms are a group's shared, often unwritten, expectations about behavior, such as
+    facing the door in an elevator. A social role is the set of behaviors expected of a particular position,
+    such as a teacher, and stereotypes and attributions are ways of thinking about people.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Shared expectations about how members should behave are social norms.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-13-1-a
+  objective: '13.1'
+  concept_slugs:
+  - psyc-descriptive-inferential-statistics
+  citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 2.3: Analyzing Findings (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: 'A correlation coefficient of 0 between two variables means that:'
+  response_spec:
+    options:
+    - The two variables are exactly the same
+    - One variable causes the other
+    - There is a perfect negative relationship between them
+    - There is no linear relationship between them
+  scoring_spec:
+    correct_index: 3
+  explanation: A correlation of 0 means there is no linear relationship. A perfect negative relationship
+    is -1, identical variables would correlate at +1, and no correlation, whatever its size, proves that
+    one variable causes the other.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: r = 0 indicates no linear association; it says nothing about identity or causation.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-13-1-b
+  objective: '13.1'
+  concept_slugs:
+  - psyc-descriptive-inferential-statistics
+  citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 7.5: Measures of Intelligence (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Which statistic describes how spread out a set of scores is around the mean?
+  response_spec:
+    options:
+    - The median
+    - The mode
+    - The standard deviation
+    - The mean
+  scoring_spec:
+    correct_index: 2
+  explanation: The standard deviation measures how far scores typically fall from the mean. The mean,
+    median and mode describe the center of a distribution, not its spread.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: The standard deviation is a measure of variability; the other options are measures
+      of central tendency.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-13-1-c
+  objective: '13.1'
+  concept_slugs:
+  - psyc-psychometric-reliability-validity
+  citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 7.5: Measures of Intelligence (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: What does it mean to say a test has been standardized?
+  response_spec:
+    options:
+    - All of its questions are equally easy
+    - It uses only multiple-choice questions
+    - Each person takes it twice
+    - It is given and scored the same way, with scores compared to a norm group
+  scoring_spec:
+    correct_index: 3
+  explanation: A standardized test is given and scored the same way for everyone, and each score is compared
+    with the scores of a large norm group. Its questions can vary in difficulty and format, and taking
+    a test twice is a way to check its reliability.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Standardization means uniform procedures for giving and scoring a test and comparison
+      with a pretested norm group.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-13-1-d
+  objective: '13.1'
+  concept_slugs:
+  - psyc-intelligence-theories-measurement
+  citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 7.4: What Are Intelligence and Creativity? (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Charles Spearman proposed that one general ability underlies performance on many kinds of mental
+    tests. What did he call it?
+  response_spec:
+    options:
+    - Emotional intelligence
+    - Practical intelligence
+    - g, general intelligence
+    - Crystallized intelligence
+  scoring_spec:
+    correct_index: 2
+  explanation: Spearman noticed that people who do well on one kind of mental test tend to do well on
+    others, and he named the shared factor g, for general intelligence. Crystallized intelligence comes
+    from Cattell, emotional intelligence from Salovey, Mayer and Goleman, and practical intelligence from
+    Sternberg.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Spearman's 'g' is a general intelligence factor shared across different mental tests.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved
+- id: clep-psy-pr-13-1-e
+  objective: '13.1'
+  concept_slugs:
+  - psyc-intelligence-theories-measurement
+  citation: 'CLEP Introductory Psychology objective 13.1 (College Board outline, reference only); OpenStax
+    Psychology 1e, Section 7.4: What Are Intelligence and Creativity? (alignment only; original item)'
+  interaction_type: single_choice
+  prompt: Robert Sternberg's triarchic theory divides intelligence into which three types?
+  response_spec:
+    options:
+    - Analytical, creative and practical
+    - Fluid, crystallized and emotional intelligence
+    - Verbal, spatial and musical
+    - Sensorimotor, concrete and formal
+  scoring_spec:
+    correct_index: 0
+  explanation: Sternberg's triarchic theory has analytical intelligence (solving problems), creative intelligence
+    (dealing with new situations) and practical intelligence (everyday know-how). Fluid and crystallized
+    intelligence come from Cattell, Piaget's stages are sensorimotor to formal operational, and verbal,
+    spatial and musical are among Gardner's multiple intelligences.
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    conceptual: true
+    key_rationale: Sternberg's triarchic theory names analytical, creative and practical intelligence.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md), conceptual items: separate
+      model from the author; answered every item blind from a copy with no keys or explanations, saved
+      those answers, then checked each key against mainstream sources; scanned the lessons and held-out
+      prompts for copies. Rights: original item, OpenStax cited for alignment only. Evidence: content/practice/reviews/2026-12-09/clep_introductory_psychology/'
+    reviewed_on: '2026-12-09'
+    review_status: approved
+    rights_review_status: approved

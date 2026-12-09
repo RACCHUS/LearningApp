@@ -421,6 +421,10 @@ jobs:
         run: |
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_clep_psychology_citations.py' -v
 
+      - name: CLEP Psychology reviewed practice reaches the lessons
+        run: |
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_generate_clep_psychology_practice.py' -v
+
       - name: Validate demand research and source discovery files (plan v1.2 §4-§5)
         run: |
           "$CI_TEST_PYTHON" tool/verify_research.py
