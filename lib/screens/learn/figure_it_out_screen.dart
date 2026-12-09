@@ -264,7 +264,8 @@ class _UnsureQuestion extends ConsumerWidget {
           key: const Key('figure-option-reading'),
           icon: Icons.menu_book_rounded,
           title: 'Learn to read and write',
-          subtitle: 'No reading needed. Listen, tap, look.',
+          // Never name the problem (non-reader research rule 2).
+          subtitle: 'Learn with pictures and sound',
           onTap: openReadingPath,
         ),
         const SizedBox(height: DesignTokens.space2),
