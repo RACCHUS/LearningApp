@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 164 test files, 4429 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 164 test files, 4432 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -24,7 +24,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Excel / software-learning uploads & storage | 5 | 0 + 5 no_plan | 1 | 4 | 46 | 32 | 3 |
 | Community, educators & moderation | 6 | 299 | 3 | 4 | 100 | 4 | 0 |
 | Content, lessons & import | 19 | 410 | 11 | 12 | 114 | 26 | 2 |
-| Catalog, taxonomy & versioning | 16 | 332 | 6 | 4 | 80 | 52 | 13 |
+| Catalog, taxonomy & versioning | 16 | 335 | 6 | 4 | 80 | 52 | 13 |
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 4 | 465 | 4 | 0 | 223 | 19 | 3 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
@@ -132,7 +132,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `cip_internal_field_bootstrap_test.sql` | Catalog, taxonomy & versioning | 30 | — | 0 | 6 | 4 | 0 |
 | `learning_target_catalog_provenance.sql` | Catalog, taxonomy & versioning | 10 | anon, authenticated | 2 | 4 | 0 | 0 |
 | `target_version_immutability.sql` | Catalog, taxonomy & versioning | 17 | authenticated | 1 | 11 | 0 | 0 |
-| `taxonomy_crosswalk_test.sql` | Catalog, taxonomy & versioning | 29 | anon | 0 | 1 | 2 | 1 |
+| `taxonomy_crosswalk_test.sql` | Catalog, taxonomy & versioning | 32 | anon | 0 | 1 | 2 | 1 |
 | `taxonomy_view_security_test.sql` | Catalog, taxonomy & versioning | 15 | anon, authenticated | 0 | 6 | 10 | 1 |
 | `version_governance_test.sql` | Catalog, taxonomy & versioning | 44 | — | 13 | 14 | 0 | 0 |
 | `versioned_api_schema_and_scope_resolver_test.sql` | Catalog, taxonomy & versioning | 20 | anon, authenticated | 2 | 2 | 0 | 0 |

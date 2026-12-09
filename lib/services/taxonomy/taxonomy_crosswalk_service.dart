@@ -349,64 +349,104 @@ class TaxonomyCrosswalkService {
     }
   }
 
+  /// CIP-to-SOC rows read from the base crosswalk tables (public read).
+  ///
+  /// `v_field_occupation_mappings` has no CIP title column and repeats each
+  /// row once per linked field, so the CIP lists below read the mapping table
+  /// and embed the CIP node (code + title) and the occupation node instead.
+  static const cipOccupationMappingSelect =
+      'mapping_kind, '
+      'classification:external_classification_nodes!inner(code,title,system), '
+      'occupation:occupation_nodes!inner(id,code,title,level,job_zone)';
+
+  /// Official CIP titles end with a full stop ("Registered Nursing/Registered
+  /// Nurse."); drop it for display.
+  static String cipDisplayTitle(String? title) {
+    final trimmed = (title ?? '').trim();
+    return trimmed.endsWith('.')
+        ? trimmed.substring(0, trimmed.length - 1)
+        : trimmed;
+  }
+
+  /// CIP programs crosswalked to [occupationCode] (an SOC or O*NET code).
+  ///
+  /// With a live client an empty answer stays empty and a failed request is
+  /// rethrown: the occupation page must never show the offline sample
+  /// programs (Computer Science) for an unrelated occupation.
   Future<List<CipProgramCrosswalk>> getCipCrosswalksForOccupation(String occupationCode) async {
     final client = _supabase;
     if (client == null) return TaxonomyCrosswalkFallbacks.cipCrosswalks(occupationCode);
     try {
       final baseSoc = occupationCode.split('.').first;
       final res = await client
-          .from('v_field_occupation_mappings')
-          .select('classification_code, classification_title, mapping_kind')
-          .or('occupation_code.eq.$occupationCode,occupation_code.eq.$baseSoc');
+          .from('external_classification_occupation_mappings')
+          .select(cipOccupationMappingSelect)
+          .inFilter('occupation.code', {occupationCode, baseSoc}.toList())
+          .eq('classification.system', 'cip');
 
-      final list = (res as List<dynamic>)
-          .map((e) => CipProgramCrosswalk(
-                code: e['classification_code'] as String? ?? '',
-                title: e['classification_title'] as String? ?? '',
-                mappingKind: e['mapping_kind'] as String? ?? 'official_qualitative',
-              ))
-          .where((c) => c.code.isNotEmpty)
-          .fold<Map<String, CipProgramCrosswalk>>({}, (map, item) {
-            map[item.code] = item;
-            return map;
-          })
-          .values
-          .toList();
-
-      return list.isNotEmpty ? list : TaxonomyCrosswalkFallbacks.cipCrosswalks(occupationCode);
+      final byCode = <String, CipProgramCrosswalk>{};
+      for (final row in (res as List<dynamic>).cast<Map<String, dynamic>>()) {
+        final cip = row['classification'] as Map<String, dynamic>?;
+        final code = cip?['code'] as String? ?? '';
+        if (code.isEmpty) continue;
+        byCode.putIfAbsent(
+          code,
+          () => CipProgramCrosswalk(
+            code: code,
+            title: cipDisplayTitle(cip?['title'] as String?),
+            mappingKind: row['mapping_kind'] as String? ?? 'official_qualitative',
+          ),
+        );
+      }
+      return byCode.values.toList()..sort((a, b) => a.code.compareTo(b.code));
     } catch (e) {
       debugPrint('⚠️ Remote getCipCrosswalksForOccupation failed for $occupationCode: $e');
-      return TaxonomyCrosswalkFallbacks.cipCrosswalks(occupationCode);
+      rethrow;
     }
   }
 
+  /// Occupations crosswalked to the CIP program [cipCode].
+  ///
+  /// Same contract as [getCipCrosswalksForOccupation]: no offline samples
+  /// once a live client is present.
   Future<List<TargetCrosswalkOccupation>> getOccupationsForCip(String cipCode) async {
     final client = _supabase;
     if (client == null) return TaxonomyCrosswalkFallbacks.occupationsForCip(cipCode);
     try {
       final res = await client
-          .from('v_field_occupation_mappings')
-          .select('occupation_id, occupation_code, occupation_title, mapping_kind, classification_code, classification_title')
-          .eq('classification_code', cipCode);
+          .from('external_classification_occupation_mappings')
+          .select(cipOccupationMappingSelect)
+          .eq('classification.code', cipCode)
+          .eq('classification.system', 'cip');
 
-      final list = (res as List<dynamic>)
-          .map((e) => TargetCrosswalkOccupation(
-                occupationId: e['occupation_id'] as String? ?? '',
-                occupationCode: e['occupation_code'] as String? ?? '',
-                occupationTitle: e['occupation_title'] as String? ?? '',
-                occupationLevel: 'detailed_occupation',
-                fieldId: '',
-                fieldName: '',
-                fieldRole: 'primary',
-                mappingKind: e['mapping_kind'] as String? ?? 'official_qualitative',
-                classificationCode: e['classification_code'] as String?,
-                classificationTitle: e['classification_title'] as String?,
-              ))
-          .toList();
-      return list.isNotEmpty ? list : TaxonomyCrosswalkFallbacks.occupationsForCip(cipCode);
+      final byCode = <String, TargetCrosswalkOccupation>{};
+      for (final row in (res as List<dynamic>).cast<Map<String, dynamic>>()) {
+        final occ = row['occupation'] as Map<String, dynamic>?;
+        final cip = row['classification'] as Map<String, dynamic>?;
+        final code = occ?['code'] as String? ?? '';
+        if (code.isEmpty) continue;
+        byCode.putIfAbsent(
+          code,
+          () => TargetCrosswalkOccupation(
+            occupationId: occ?['id'] as String? ?? '',
+            occupationCode: code,
+            occupationTitle: occ?['title'] as String? ?? '',
+            occupationLevel: occ?['level'] as String? ?? 'detailed_occupation',
+            jobZone: (occ?['job_zone'] as num?)?.toInt(),
+            fieldId: '',
+            fieldName: '',
+            fieldRole: 'primary',
+            mappingKind: row['mapping_kind'] as String? ?? 'official_qualitative',
+            classificationCode: cip?['code'] as String?,
+            classificationTitle: cipDisplayTitle(cip?['title'] as String?),
+          ),
+        );
+      }
+      return byCode.values.toList()
+        ..sort((a, b) => a.occupationCode.compareTo(b.occupationCode));
     } catch (e) {
       debugPrint('⚠️ Remote getOccupationsForCip failed for $cipCode: $e');
-      return TaxonomyCrosswalkFallbacks.occupationsForCip(cipCode);
+      rethrow;
     }
   }
 

@@ -322,15 +322,9 @@ abstract final class TaxonomyCrosswalkFallbacks {
         ),
       ];
     }
-    return const [
-      CipProgramCrosswalk(
-        code: '11.0701',
-        title: 'Computer Science',
-        definition:
-            'A program that focuses on computer theory, computing problems and solutions, algorithms, and software design.',
-        mappingKind: 'official_qualitative',
-      ),
-    ];
+    // Offline samples cover only the sample computing occupations; any
+    // other occupation has no recorded crosswalk.
+    return const [];
   }
 
   static List<TargetCrosswalkOccupation> occupationsForCip(String cipCode) {
@@ -350,6 +344,7 @@ abstract final class TaxonomyCrosswalkFallbacks {
         ),
       ];
     }
+    if (!cipCode.startsWith('11.0701')) return const [];
     return const [
       TargetCrosswalkOccupation(
         occupationId: 'occ-15-1252',

@@ -370,7 +370,10 @@ class OccupationDetailScreen extends ConsumerWidget {
                       child: CircularProgressIndicator(),
                     ),
                   ),
-                  error: (e, _) => Text('Error loading CIP crosswalks: $e'),
+                  error: (_, _) => Text(
+                    "Couldn't load the programs for this job. Try again later.",
+                    style: TextStyle(color: theme.colorScheme.error),
+                  ),
                   data: (cipPrograms) {
                     if (cipPrograms.isEmpty) {
                       return Card(
