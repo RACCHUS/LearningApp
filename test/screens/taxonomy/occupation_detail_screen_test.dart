@@ -19,8 +19,13 @@ void main() {
   testWidgets('OccupationDetailScreen renders occupation details and crosswalks',
       (tester) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(
+      ProviderScope(
+        overrides: [
+          // Offline sample goals; the lessons check can't run without a
+          // backend, so it reports "unknown" and every goal can be started.
+          targetIdsWithContentProvider.overrideWith((ref) async => null),
+        ],
+        child: const MaterialApp(
           home: OccupationDetailScreen(occupationCode: '15-1252'),
         ),
       ),

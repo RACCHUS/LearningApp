@@ -567,7 +567,7 @@ void main() {
     testWidgets('Back returns to the first question, then leaves', (
       tester,
     ) async {
-      await pump(tester, router());
+      await pump(tester, router(), overrides: _catalog());
       await tester.tap(find.byKey(const Key('zero-figure-it-out-btn')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('figure-unsure-choice')));
