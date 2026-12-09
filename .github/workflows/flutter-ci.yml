@@ -100,7 +100,7 @@ jobs:
         with:
           deno-version: v2.x
 
-      - name: Test study-reminder dispatch, the push worker, free-AI Gemini handling, and type-check the Edge Functions (no network or secrets)
+      - name: Test study-reminder dispatch, the push worker, free-AI Gemini and Claude handling, and type-check the Edge Functions (no network or secrets)
         run: |
           deno test supabase/functions/send-study-reminders/dispatch_test.ts
           deno test --allow-read test/web/push_sw_test.js
@@ -108,6 +108,8 @@ jobs:
           deno test --allow-read test/web/connect_assistant_test.js
           deno check supabase/functions/send-study-reminders/index.ts
           deno test supabase/functions/managed-ai-generate/gemini_test.ts
+          deno test '--allow-env=ANTHROPIC_*' supabase/functions/managed-ai-generate/claude_test.ts
+          deno test supabase/functions/managed-ai-generate/providers_test.ts
           deno test --allow-read supabase/functions/_shared/
           deno check supabase/functions/managed-ai-generate/index.ts
 

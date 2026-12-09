@@ -10,6 +10,10 @@ enum ManagedAiFailure {
   /// This learner used their free requests for today.
   userLimit,
 
+  /// Claude has used this credit cycle's spend allowance (or Anthropic's
+  /// credit ran out) and no other provider could answer.
+  budget,
+
   /// Asked too fast; a short wait fixes it.
   rateLimited,
 
@@ -25,13 +29,17 @@ enum ManagedAiFailure {
   static ManagedAiFailure fromCode(String? code) => switch (code) {
     'paused' => paused,
     'user_limit' => userLimit,
+    'budget' => budget,
     'rate_limited' => rateLimited,
     'blocked' => blocked,
     'provider_busy' || 'empty_reply' || 'network' => temporary,
     _ => unavailable,
   };
 
-  String get message => switch (this) {
+  String get message => describe();
+
+  /// The learner-facing text. [resumesOn] is a formatted date, when known.
+  String describe({String? resumesOn}) => switch (this) {
     paused =>
       "Free AI has used up today's shared allowance, so it's turned off "
           'until the allowance resets. You can still copy the prompt into any '
@@ -39,6 +47,10 @@ enum ManagedAiFailure {
     userLimit =>
       "You've used your free AI requests for today. Copy and paste still "
           'works with any AI chat.',
+    budget =>
+      "Free AI has used this month's allowance. It comes back "
+          '${resumesOn == null ? 'next month' : 'on $resumesOn'}. Copy and '
+          'paste with any AI chat still works.',
     rateLimited => 'Free AI is busy. Wait a minute and try again.',
     unavailable =>
       "Free AI isn't available right now. Copy the prompt into any AI chat "
@@ -52,10 +64,13 @@ enum ManagedAiFailure {
 }
 
 class ManagedAiException implements Exception {
-  const ManagedAiException(this.failure, {this.retryAfter});
+  const ManagedAiException(this.failure, {this.retryAfter, this.resumesAt});
 
   final ManagedAiFailure failure;
   final Duration? retryAfter;
+
+  /// When the allowance comes back, for [ManagedAiFailure.budget].
+  final DateTime? resumesAt;
 
   @override
   String toString() => 'ManagedAiException(${failure.name})';
@@ -67,6 +82,7 @@ class ManagedAiStatus {
     this.paused = false,
     this.remainingToday = 0,
     this.dailyLimit = 0,
+    this.claude = false,
   });
 
   static const off = ManagedAiStatus(enabled: false);
@@ -79,6 +95,7 @@ class ManagedAiStatus {
       paused: raw['paused'] == true,
       remainingToday: n(raw['remaining_today']),
       dailyLimit: n(raw['daily_limit']),
+      claude: raw['claude'] == true,
     );
   }
 
@@ -87,21 +104,54 @@ class ManagedAiStatus {
   final int remainingToday;
   final int dailyLimit;
 
+  /// Claude (Anthropic) may answer (`ai.managed_claude`), so the first-use
+  /// notice names it.
+  final bool claude;
+
   ManagedAiStatus copyWith({bool? paused, int? remainingToday}) =>
       ManagedAiStatus(
         enabled: enabled,
         paused: paused ?? this.paused,
         remainingToday: remainingToday ?? this.remainingToday,
         dailyLimit: dailyLimit,
+        claude: claude,
       );
 }
 
-/// Talks to the server. The Gemini key never leaves the Edge Function.
+/// One free-AI reply and who wrote it.
+typedef ManagedAiReply = ({
+  String text,
+  int? remainingToday,
+  String? provider,
+  String? model,
+});
+
+/// Learner-facing name of the AI that wrote a reply, for example
+/// "Claude Sonnet 5.5 (Anthropic)". Null when unknown.
+String? managedAiAuthorLabel(String? provider, String? model) {
+  switch (provider) {
+    case 'claude':
+      final m = RegExp(
+        r'^claude-([a-z]+)-(\d+)(?:-(\d+))?$',
+      ).firstMatch(model ?? '');
+      if (m == null) return 'Claude (Anthropic)';
+      final family = '${m[1]![0].toUpperCase()}${m[1]!.substring(1)}';
+      final version = m[3] == null ? m[2]! : '${m[2]}.${m[3]}';
+      return 'Claude $family $version (Anthropic)';
+    case 'gemini':
+      return 'Gemini (Google)';
+    default:
+      return null;
+  }
+}
+
+/// Talks to the server. Provider keys never leave the Edge Function.
 abstract class ManagedAiApi {
   Future<ManagedAiStatus> status();
 
-  /// Returns the reply text and how many requests the learner has left.
-  Future<({String text, int? remainingToday})> generate(String prompt);
+  /// Returns the reply text, how many requests the learner has left, and
+  /// which provider and model wrote it.
+  Future<ManagedAiReply> generate(String prompt);
 }
 
 class SupabaseManagedAiApi implements ManagedAiApi {
@@ -120,7 +170,7 @@ class SupabaseManagedAiApi implements ManagedAiApi {
   }
 
   @override
-  Future<({String text, int? remainingToday})> generate(String prompt) async {
+  Future<ManagedAiReply> generate(String prompt) async {
     try {
       final res = await _client.functions.invoke(
         'managed-ai-generate',
@@ -132,14 +182,23 @@ class SupabaseManagedAiApi implements ManagedAiApi {
         throw const ManagedAiException(ManagedAiFailure.temporary);
       }
       final left = data['remaining_today'];
-      return (text: text, remainingToday: left is num ? left.toInt() : null);
+      final provider = data['provider'];
+      final model = data['model'];
+      return (
+        text: text,
+        remainingToday: left is num ? left.toInt() : null,
+        provider: provider is String ? provider : null,
+        model: model is String ? model : null,
+      );
     } on FunctionException catch (e) {
       final details = e.details;
       final code = details is Map ? '${details['code']}' : null;
       final retry = details is Map ? details['retry_after'] : null;
+      final resumes = details is Map ? details['resumes_at'] : null;
       throw ManagedAiException(
         ManagedAiFailure.fromCode(code),
         retryAfter: retry is num ? Duration(seconds: retry.toInt()) : null,
+        resumesAt: resumes is String ? DateTime.tryParse(resumes) : null,
       );
     } on ManagedAiException {
       rethrow;

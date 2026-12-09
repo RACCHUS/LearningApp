@@ -1,6 +1,6 @@
 # Claude for free AI: plan (v0.2, 2026-12-09)
 
-Status: **plan, waiting for owner answers (end of this page). Nothing built yet.**
+Status: **built 2026-12-09, switch OFF.** Owner answers: $80 ceiling, Claude first, plan renews on the 24th (app cycle starts on the 25th, UTC). The key is set as a Supabase secret. Turning `ai.managed_claude` ON in production still needs the owner's yes. The runbook is in `docs/product/MANAGED_AI_FREE_TIER.md` (Claude section).
 v0.2: paid from the owner's Claude Max monthly API credits (below).
 
 ## Paying with Claude Max API credits (checked 2026-12-09)

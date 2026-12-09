@@ -455,20 +455,27 @@ class _ManualGenerationV2ScreenState
     }
   }
 
-  /// Free AI on LearningApp's own free Gemini allowance. The reply goes
-  /// through the same checks as a pasted one.
+  /// Free AI on LearningApp's own allowance (Claude and/or Gemini). The
+  /// reply goes through the same checks as a pasted one.
   Future<void> _askFreeAi(ManualJobSession s) async {
     final controller = ref.read(managedAiProvider.notifier);
+    final claude = ref.read(managedAiProvider).status.claude;
     if (!ref.read(managedAiProvider).adultConfirmed) {
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
           key: const Key('manual_v2_free_ai_confirm'),
           title: const Text('Before you use free AI'),
-          content: const Text(
-            "Free AI uses Google's Gemini. Google only allows people 18 or "
-            'older to use it. Google may have people review prompts on its '
-            "free plan, so don't put personal details in your topic or ideas.",
+          content: Text(
+            claude
+                ? "Free AI uses Anthropic's Claude, and Google's Gemini when "
+                      "Claude's allowance is used up. It's for people 18 or "
+                      "older. Your topic and ideas are sent to the AI to write "
+                      "the lesson, so don't put personal details in them."
+                : "Free AI uses Google's Gemini. Google only allows people 18 "
+                      'or older to use it. Google may have people review '
+                      "prompts on its free plan, so don't put personal details "
+                      'in your topic or ideas.',
           ),
           actions: [
             TextButton(
@@ -496,9 +503,19 @@ class _ManualGenerationV2ScreenState
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(e.failure.message)));
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              e.failure.describe(resumesOn: _formatResume(e.resumesAt)),
+            ),
+          ),
+        );
     }
   }
+
+  String? _formatResume(DateTime? at) => at == null
+      ? null
+      : MaterialLocalizations.of(context).formatMediumDate(at.toLocal());
 
   Widget _freeAiSection(ManualJobSession s, ThemeData theme) {
     if (!ref.watch(managedAiEnabledProvider)) return const SizedBox.shrink();
@@ -513,7 +530,9 @@ class _ManualGenerationV2ScreenState
             liveRegion: true,
             child: Text(
               m.status.paused
-                  ? ManagedAiFailure.paused.message
+                  ? (m.stoppedBy ?? ManagedAiFailure.paused).describe(
+                      resumesOn: _formatResume(m.resumesAt),
+                    )
                   : ManagedAiFailure.userLimit.message,
             ),
           ),
@@ -537,12 +556,19 @@ class _ManualGenerationV2ScreenState
         ),
         const SizedBox(height: 4),
         Text(
-          "Uses LearningApp's free Gemini allowance: "
-          '${m.status.remainingToday} left for you today. It turns off when '
-          "the free allowance is used up. Don't include personal details.",
+          "Uses LearningApp's free ${m.status.claude ? 'AI' : 'Gemini'} "
+          'allowance: ${m.status.remainingToday} left for you today. It turns '
+          "off when the free allowance is used up. Don't include personal "
+          'details.',
           key: const Key('manual_v2_free_ai_note'),
           style: theme.textTheme.bodySmall,
         ),
+        if (m.lastAuthor case final author?)
+          Text(
+            'Last reply written by $author.',
+            key: const Key('manual_v2_free_ai_author'),
+            style: theme.textTheme.bodySmall,
+          ),
         const SizedBox(height: 8),
       ],
     );

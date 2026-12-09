@@ -391,6 +391,52 @@ void main() {
       expect(find.byKey(const Key('manual_v2_copy_prompt')), findsOneWidget);
     });
 
+    testWidgets('with Claude on, the notice names Anthropic and the reply its '
+        'author', (tester) async {
+      final api = _FakeManagedApi(
+        const ManagedAiStatus(enabled: true, remainingToday: 5, claude: true),
+        reply: replyFor,
+        provider: 'claude',
+        model: 'claude-sonnet-5-5',
+      );
+      await plan(tester, enabled: true, api: api);
+      expect(find.textContaining("free AI allowance: 5 left"), findsOneWidget);
+      await tester.tap(find.byKey(const Key('manual_v2_free_ai')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining("Anthropic's Claude"), findsOneWidget);
+      expect(find.textContaining("It's for people 18 or older"), findsOneWidget);
+      await tester.tap(find.byKey(const Key('manual_v2_free_ai_confirm_yes')));
+      await tester.pumpAndSettle();
+      expect(api.generated, 1);
+      expect(
+        find.text('Last reply written by Claude Sonnet 5.5 (Anthropic).'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('when the monthly allowance is used up it says when it '
+        'returns', (tester) async {
+      final api = _FakeManagedApi(
+        const ManagedAiStatus(enabled: true, remainingToday: 5, claude: true),
+        failure: ManagedAiFailure.budget,
+        resumesAt: DateTime.utc(2027, 1, 25, 12),
+      );
+      SharedPreferences.setMockInitialValues({
+        'managed_ai_adult_confirmed_v1': true,
+      });
+      await plan(tester, enabled: true, api: api);
+      await tester.tap(find.byKey(const Key('manual_v2_free_ai')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('manual_v2_free_ai')), findsNothing);
+      expect(find.byKey(const Key('manual_v2_free_ai_off')), findsOneWidget);
+      expect(
+        find.textContaining("used this month's allowance. It comes back on "),
+        findsWidgets,
+      );
+      expect(find.textContaining('comes back on Mon, Jan 25'), findsWidgets);
+      expect(find.byKey(const Key('manual_v2_copy_prompt')), findsOneWidget);
+    });
+
     testWidgets('already paused: the learner is told before asking', (
       tester,
     ) async {
@@ -827,7 +873,8 @@ void main() {
         title: '6.1 Understand Percent',
         text: 'Percents prealgebra math',
         tags: ['percent change'],
-        url: 'https://openstax.org/books/prealgebra/pages/6-1-understand-percent',
+        url:
+            'https://openstax.org/books/prealgebra/pages/6-1-understand-percent',
         credit: 'OpenStax Prealgebra · CC BY 4.0',
       );
       await pump(
@@ -843,7 +890,10 @@ void main() {
       );
       await plan(tester, 'Percent change');
       expect(find.text('Free open content covers this'), findsOneWidget);
-      expect(find.textContaining('OpenStax Prealgebra · CC BY 4.0'), findsOneWidget);
+      expect(
+        find.textContaining('OpenStax Prealgebra · CC BY 4.0'),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('manual_v2_copy_prompt')), findsNothing);
 
       await tester.tap(find.text('6.1 Understand Percent'));
@@ -973,11 +1023,21 @@ class _FakeClient implements LlmClient {
 }
 
 class _FakeManagedApi implements ManagedAiApi {
-  _FakeManagedApi(this._status, {this.reply, this.failure});
+  _FakeManagedApi(
+    this._status, {
+    this.reply,
+    this.failure,
+    this.resumesAt,
+    this.provider,
+    this.model,
+  });
 
   final ManagedAiStatus _status;
   final String Function(String prompt)? reply;
   final ManagedAiFailure? failure;
+  final DateTime? resumesAt;
+  final String? provider;
+  final String? model;
   int generated = 0;
   int _left = -1;
 
@@ -985,11 +1045,18 @@ class _FakeManagedApi implements ManagedAiApi {
   Future<ManagedAiStatus> status() async => _status;
 
   @override
-  Future<({String text, int? remainingToday})> generate(String prompt) async {
+  Future<ManagedAiReply> generate(String prompt) async {
     generated++;
-    if (failure != null) throw ManagedAiException(failure!);
+    if (failure != null) {
+      throw ManagedAiException(failure!, resumesAt: resumesAt);
+    }
     if (_left < 0) _left = _status.remainingToday;
     _left--;
-    return (text: reply!(prompt), remainingToday: _left);
+    return (
+      text: reply!(prompt),
+      remainingToday: _left,
+      provider: provider,
+      model: model,
+    );
   }
 }

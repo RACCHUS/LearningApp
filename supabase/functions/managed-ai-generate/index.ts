@@ -1,21 +1,30 @@
-// managed-ai-generate: free AI lesson generation on LearningApp's own
-// free-tier Gemini key, for signed-in learners, while the free allowance
-// lasts (feature switch ai.managed, OFF by default).
+// managed-ai-generate: free AI lesson generation for signed-in learners, on
+// LearningApp's own provider keys, while the allowance lasts. Providers:
+//   * Claude (Anthropic), paid from the owner's Claude Max API credit within
+//     a spend ceiling per credit cycle (switch ai.managed_claude, OFF by
+//     default; docs/product/CLAUDE_MANAGED_AI_PLAN.md);
+//   * Gemini on a free-tier key (no billing, so Google caps spend at $0).
+// Order: private.ai_claude_settings.provider_order (Claude first by default).
 //
-// Required secret (supabase secrets set ...):
-//   GEMINI_API_KEY  - from a Google AI Studio project WITHOUT billing, so the
-//                     provider itself caps spending at $0.
-// Optional: GEMINI_MODEL (default gemini-flash-latest).
+// Secrets (supabase secrets set ...), each optional; a provider without its
+// key is skipped:
+//   ANTHROPIC_API_KEY - Console key in the LearningApp workspace
+//                       (set with tool/set_anthropic_secret.ps1).
+//   GEMINI_API_KEY    - Google AI Studio project WITHOUT billing.
+// Optional: GEMINI_MODEL (default gemini-flash-latest), ANTHROPIC_BASE_URL
+// (local tests against a stub only).
 // SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are provided
 // by the platform.
 //
 // Every call is admitted in SQL first (public.ai_managed_admit): switch on,
-// not paused, under the shared and per-learner daily caps. With the switch
-// OFF nothing reaches Gemini. When Gemini says its daily quota is used up,
-// generation pauses for everyone until the next Pacific midnight.
-// Prompts and replies are never stored or logged.
+// not paused, under the shared and per-learner daily caps. A Claude call is
+// also reserved against the spend ceiling (public.ai_claude_reserve) and
+// settled with its real usage afterwards. With the switches OFF nothing
+// reaches a provider. Prompts and replies are never stored or logged.
 import { createClient } from 'jsr:@supabase/supabase-js@2.49.4';
-import { generateWithGemini, MAX_PROMPT_CHARS } from './gemini.ts';
+import { DEFAULT_MODEL as DEFAULT_GEMINI_MODEL, generateWithGemini, MAX_PROMPT_CHARS } from './gemini.ts';
+import { generateWithClaude } from './claude.ts';
+import { runProviders } from './providers.ts';
 import { isOutsideClientToken } from '../_shared/outside_client.ts';
 
 const cors = {
@@ -77,32 +86,44 @@ Deno.serve(async (req) => {
     if (error) console.error('ai_managed_refund failed', error.code);
   };
 
-  const apiKey = Deno.env.get('GEMINI_API_KEY');
-  if (!apiKey) {
-    await refund();
-    return reply(503, { code: 'not_configured' });
-  }
-
-  const result = await generateWithGemini(prompt, {
-    apiKey,
-    model: Deno.env.get('GEMINI_MODEL') ?? undefined,
+  const geminiKey = Deno.env.get('GEMINI_API_KEY') || undefined;
+  const geminiModel = Deno.env.get('GEMINI_MODEL') || DEFAULT_GEMINI_MODEL;
+  const claudeKey = Deno.env.get('ANTHROPIC_API_KEY') || undefined;
+  const outcome = await runProviders({
+    rpc: async (fn, args) => {
+      const { data, error } = await admin.rpc(fn, args);
+      return { data, error: error ? { code: error.code } : null };
+    },
+    userId,
+    prompt,
+    claudeKey,
+    geminiKey,
+    geminiModel,
+    callClaude: (text, options) =>
+      generateWithClaude(text, {
+        apiKey: claudeKey!,
+        baseURL: Deno.env.get('ANTHROPIC_BASE_URL') || undefined,
+        ...options,
+      }),
+    callGemini: (text) => generateWithGemini(text, { apiKey: geminiKey!, model: geminiModel }),
   });
 
-  if (result.ok) {
+  if (outcome.ok) {
     // Counts only: no prompt, reply or user id in logs.
-    console.log('managed ai', { ok: true });
-    return reply(200, { text: result.text, remaining_today: admit.remaining_today });
+    console.log('managed ai', { ok: true, provider: outcome.provider });
+    return reply(200, {
+      text: outcome.text,
+      provider: outcome.provider,
+      model: outcome.model,
+      remaining_today: admit.remaining_today,
+    });
   }
 
-  console.log('managed ai', { ok: false, code: result.code });
-  if (result.code === 'daily_quota') {
-    const { data: until } = await admin.rpc('ai_managed_record_quota_stop');
-    return reply(429, { code: 'paused', resumes_at: until ?? null });
-  }
-  await refund();
-  if (result.code === 'rate_limited') {
-    return reply(429, { code: 'rate_limited', retry_after: result.retryAfterSeconds ?? null });
-  }
-  const status = result.code === 'misconfigured' ? 503 : 502;
-  return reply(status, { code: result.code });
+  console.log('managed ai', { ok: false, code: outcome.code });
+  if (outcome.refund) await refund();
+  return reply(outcome.status, {
+    code: outcome.code,
+    resumes_at: outcome.resumesAt ?? null,
+    retry_after: outcome.retryAfter ?? null,
+  });
 });
