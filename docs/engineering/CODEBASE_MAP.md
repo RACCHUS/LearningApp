@@ -242,7 +242,7 @@ Read to understand; no refactor proposals.
 
 ## Outside-resource companion {#companion}
 
-Gates `content.learner_resources`, `.companion_capture` (`add_resource_screen.dart`), `.companion_embeds`, `.companion_extension` (`extension/`), `.resource_recommendations` (`ways_to_study_card.dart`), `.resource_nominations`. Plan: `LEARNINGAPP_EXTERNAL_RESOURCE_COMPANION_PLAN_V1_0_2026-11-25.md`. "Studied" is self-report, never readiness.
+Gates `content.learner_resources`, `.companion_capture` (`add_resource_screen.dart`), `.companion_embeds`, `.companion_extension` (`extension/`), `.resource_recommendations` (`ways_to_study_card.dart`), `.resource_nominations`. Plan (archived): `docs/history/LEARNINGAPP_EXTERNAL_RESOURCE_COMPANION_PLAN_*`. "Studied" is self-report, never readiness.
 <!-- map-ref path="lib/screens/companion/learner_resource_screen.dart" role="owner" -->
 - Owner: that screen; gaps `goal_gaps_screen.dart`; outline `resource_outline_screen.dart`; steps `companion_screen.dart`, float `floating_companion.dart`; card `learner_resources_card.dart`; `outside_study_widgets.dart`; storage `learner_resource_store.dart`.
 <!-- map-ref path="supabase/migrations/20261125030000_learner_external_resources.sql" role="contract" -->

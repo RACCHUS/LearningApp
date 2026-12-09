@@ -7,9 +7,11 @@ import 'package:learning_pwa/services/governance/site_feature_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// `ai.managed`: free AI on LearningApp's own free-tier Gemini key. The
-/// client only decides whether to show the button; the server admits each
-/// request (switch, pause, caps) before anything reaches Gemini.
+/// `ai.managed`: free AI on LearningApp's own provider keys (Claude on the
+/// owner's Max API credit when `ai.managed_claude` is on, and/or a free-tier
+/// Gemini key). The client only decides whether to show the button; the
+/// server admits each request (switches, pauses, caps, spend ceiling) before
+/// anything reaches a provider.
 final managedAiEnabledProvider = Provider<bool>((ref) {
   return isSiteFeatureEnabled(
     ref.watch(siteFeatureSnapshotProvider).valueOrNull,
@@ -28,14 +30,25 @@ class ManagedAiState {
     this.loaded = false,
     this.busy = false,
     this.adultConfirmed = false,
+    this.stoppedBy,
+    this.resumesAt,
+    this.lastAuthor,
   });
 
   final ManagedAiStatus status;
   final bool loaded;
   final bool busy;
 
-  /// The learner confirmed they are 18 or older (Gemini API terms).
+  /// The learner confirmed they are 18 or older (provider terms).
   final bool adultConfirmed;
+
+  /// Why free AI stopped for now ([ManagedAiFailure.paused] or
+  /// [ManagedAiFailure.budget]), and when it comes back, if known.
+  final ManagedAiFailure? stoppedBy;
+  final DateTime? resumesAt;
+
+  /// Who wrote the last reply, for example "Claude Sonnet 5.5 (Anthropic)".
+  final String? lastAuthor;
 
   bool get outOfRequests => status.enabled && status.remainingToday <= 0;
   bool get ready =>
@@ -46,11 +59,17 @@ class ManagedAiState {
     bool? loaded,
     bool? busy,
     bool? adultConfirmed,
+    ManagedAiFailure? stoppedBy,
+    DateTime? resumesAt,
+    String? lastAuthor,
   }) => ManagedAiState(
     status: status ?? this.status,
     loaded: loaded ?? this.loaded,
     busy: busy ?? this.busy,
     adultConfirmed: adultConfirmed ?? this.adultConfirmed,
+    stoppedBy: stoppedBy ?? this.stoppedBy,
+    resumesAt: resumesAt ?? this.resumesAt,
+    lastAuthor: lastAuthor ?? this.lastAuthor,
   );
 }
 
@@ -89,7 +108,7 @@ class ManagedAiController extends StateNotifier<ManagedAiState> {
     if (!state.ready || !state.adultConfirmed) {
       throw ManagedAiException(
         state.status.paused
-            ? ManagedAiFailure.paused
+            ? state.stoppedBy ?? ManagedAiFailure.paused
             : state.outOfRequests
             ? ManagedAiFailure.userLimit
             : ManagedAiFailure.unavailable,
@@ -101,11 +120,14 @@ class ManagedAiController extends StateNotifier<ManagedAiState> {
       for (var attempt = 1; ; attempt++) {
         try {
           final result = await api.generate(prompt);
-          if (mounted && result.remainingToday != null) {
+          if (mounted) {
             state = state.copyWith(
-              status: state.status.copyWith(
-                remainingToday: result.remainingToday,
-              ),
+              status: result.remainingToday == null
+                  ? null
+                  : state.status.copyWith(
+                      remainingToday: result.remainingToday,
+                    ),
+              lastAuthor: managedAiAuthorLabel(result.provider, result.model),
             );
           }
           return result.text;
@@ -113,8 +135,11 @@ class ManagedAiController extends StateNotifier<ManagedAiState> {
           if (!mounted) rethrow;
           switch (e.failure) {
             case ManagedAiFailure.paused:
+            case ManagedAiFailure.budget:
               state = state.copyWith(
                 status: state.status.copyWith(paused: true),
+                stoppedBy: e.failure,
+                resumesAt: e.resumesAt,
               );
               rethrow;
             case ManagedAiFailure.userLimit:

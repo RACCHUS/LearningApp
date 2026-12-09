@@ -1,5 +1,7 @@
 # LearningApp — Help when stuck (Phase 6)
 
+> **Archived 2026-12-09.** Built and live: hints and the catch-up after a break, both switches (`learning.hints`, `learning.return_catch_up`) ON in production since 2026-12-07 (migration `20261213190000`). Current UI rules live in `docs/ui/`; code owners in `docs/engineering/CODEBASE_MAP.md`. The migration `20261213160000_help_when_stuck.sql` cites this plan by file name.
+
 ## Implementation Plan — v1.0 (2026-12-07)
 
 **Scope:** Phase 6 of `docs/product/LEARNING_TOGETHER_AND_MANAGER_MODE.md` (Part 3), also listed in `LEARNINGAPP_MANAGER_MODE_IMPLEMENTATION_PLAN_V1_0_2026-12-06.md` §12: **hints on practice items** and **a gentle catch-up after a break**. The reasons are in the same doc, Part 1 (1.2 "Where a struggling learner still feels judged", 1.3 "What is missing").
