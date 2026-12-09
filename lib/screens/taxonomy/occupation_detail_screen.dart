@@ -9,6 +9,7 @@ import '../../theme/design_tokens.dart';
 import '../../widgets/pathways/program_card.dart';
 import '../../widgets/pathways/training_for_occupation_section.dart';
 import '../../widgets/taxonomy/cip_detail_sheet.dart';
+import '../../widgets/error_retry_view.dart';
 
 /// Comprehensive Occupation Detail View
 /// Displays BLS SOC and O*NET labor market classifications, Job Zone requirements,
@@ -36,14 +37,10 @@ class OccupationDetailScreen extends ConsumerWidget {
       ),
       body: occAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Text(
-              'Failed to load occupation: $err',
-              style: TextStyle(color: theme.colorScheme.error),
-            ),
-          ),
+        error: (_, _) => ErrorRetryView(
+          message: "Couldn't load this job. Check your connection and try again.",
+          onRetry: () =>
+              ref.invalidate(occupationByCodeProvider(occupationCode)),
         ),
         data: (occ) {
           if (occ == null) {
@@ -203,7 +200,12 @@ class OccupationDetailScreen extends ConsumerWidget {
                       child: CircularProgressIndicator(),
                     ),
                   ),
-                  error: (e, _) => Text('Error loading targets: $e'),
+                  error: (_, _) => ErrorRetryView(
+                    compact: true,
+                    message: "Couldn't load the learning goals for this job.",
+                    onRetry: () => ref.invalidate(
+                        targetsForOccupationProvider(occupationCode)),
+                  ),
                   data: (targets) {
                     if (targets.isEmpty) {
                       return Card(
@@ -370,9 +372,11 @@ class OccupationDetailScreen extends ConsumerWidget {
                       child: CircularProgressIndicator(),
                     ),
                   ),
-                  error: (_, _) => Text(
-                    "Couldn't load the programs for this job. Try again later.",
-                    style: TextStyle(color: theme.colorScheme.error),
+                  error: (_, _) => ErrorRetryView(
+                    compact: true,
+                    message: "Couldn't load the programs for this job.",
+                    onRetry: () => ref.invalidate(
+                        cipCrosswalksForOccupationProvider(occupationCode)),
                   ),
                   data: (cipPrograms) {
                     if (cipPrograms.isEmpty) {

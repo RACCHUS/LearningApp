@@ -7,6 +7,7 @@ import '../../providers/verified_destinations_provider.dart';
 import '../../theme/design_tokens.dart';
 import '../analytics/official_link.dart';
 import '../targets/create_target_dialog.dart';
+import '../error_retry_view.dart';
 
 /// Modal bottom sheet allowing learners to interactively explore licensing pathways,
 /// select their qualification route, track required steps with a self-reported
@@ -67,11 +68,8 @@ class _PathwayPreparationSheetState
 
     return pathwayAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, _) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(DesignTokens.space4),
-          child: Text('Could not load regulator steps: $error'),
-        ),
+      error: (_, _) => const ErrorRetryView(
+        message: "Couldn't load the regulator's steps.",
       ),
       data: (reviewed) {
         if (reviewed == null) {
@@ -92,8 +90,8 @@ class _PathwayPreparationSheetState
 
         return readinessAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => Center(
-            child: Text('Readiness state unavailable: $error'),
+          error: (_, _) => const ErrorRetryView(
+            message: "Couldn't load your progress on these steps.",
           ),
           data: (readinessState) {
             final applicableSteps = PathwayTreeParser.extractApplicableSteps(

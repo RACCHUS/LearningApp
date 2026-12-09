@@ -11,6 +11,7 @@ import '../../theme/design_tokens.dart';
 import '../../widgets/taxonomy/cip_detail_sheet.dart';
 import '../../widgets/taxonomy/field_hierarchy_tile.dart';
 import '../../widgets/taxonomy/pathway_preparation_sheet.dart';
+import '../../widgets/error_retry_view.dart';
 
 /// Primary Interactive Taxonomy & Career Pathway Explorer
 /// Allows learners to browse and discover:
@@ -235,7 +236,10 @@ class _TaxonomyExplorerScreenState
         Expanded(
           child: occupationsAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (err, _) => Center(child: Text('Error loading occupations: $err')),
+            error: (_, _) => ErrorRetryView(
+              message: "Couldn't load careers.",
+              onRetry: () => ref.invalidate(occupationNodesProvider(null)),
+            ),
             data: (allOccupations) {
               var list = allOccupations;
               if (_selectedJobZone != null) {
@@ -373,7 +377,11 @@ class _TaxonomyExplorerScreenState
 
     return cipNodesAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, _) => Center(child: Text('Error loading CIP programs: $err')),
+      error: (_, _) => ErrorRetryView(
+        message: "Couldn't load programs.",
+        onRetry: () =>
+            ref.invalidate(externalClassificationNodesProvider(null)),
+      ),
       data: (nodes) {
         if (nodes.isEmpty) {
           return const Center(child: Text('No CIP programs available.'));
@@ -468,7 +476,10 @@ class _TaxonomyExplorerScreenState
 
     return clustersAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, _) => Center(child: Text('Error loading clusters: $err')),
+      error: (_, _) => ErrorRetryView(
+        message: "Couldn't load disciplines.",
+        onRetry: () => ref.invalidate(catalogClustersProvider),
+      ),
       data: (clusters) {
         return ListView.separated(
           padding: const EdgeInsets.all(DesignTokens.space4),
@@ -524,9 +535,14 @@ class _TaxonomyExplorerScreenState
               padding: EdgeInsets.all(16.0),
               child: Center(child: CircularProgressIndicator()),
             ),
-            error: (e, _) => Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Text('Failed to load fields: $e'),
+            error: (_, _) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: ErrorRetryView(
+                compact: true,
+                message: "Couldn't load fields.",
+                onRetry: () =>
+                    ref.invalidate(canonicalFieldsProvider(cluster.slug)),
+              ),
             ),
             data: (fields) {
               if (fields.isEmpty) {
@@ -570,11 +586,9 @@ class _TaxonomyExplorerScreenState
     final destinationsAsync = ref.watch(verifiedDestinationsProvider);
     return destinationsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, _) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text('Could not load reviewed destinations: $error'),
-        ),
+      error: (_, _) => ErrorRetryView(
+        message: "Couldn't load reviewed destinations.",
+        onRetry: () => ref.invalidate(verifiedDestinationsProvider),
       ),
       data: (destinations) => ListView(
         padding: const EdgeInsets.all(DesignTokens.space4),
@@ -733,8 +747,8 @@ class _TaxonomyExplorerScreenState
                 Expanded(child: resources.when(
                   loading: () => const Center(
                     child: CircularProgressIndicator()),
-                  error: (error, _) => Center(
-                    child: Text('Could not load issuer resources: $error')),
+                  error: (_, _) => const ErrorRetryView(
+                    message: "Couldn't load issuer resources."),
                   data: (links) => links.isEmpty
                       ? const Center(child: Text(
                           'No reviewed preparation links yet.'))
@@ -800,7 +814,10 @@ class _TaxonomyExplorerScreenState
           ),
         Expanded(child: searchAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, _) => Center(child: Text('Search error: $err')),
+      error: (_, _) => ErrorRetryView(
+        message: "Search isn't working right now.",
+        onRetry: () => ref.invalidate(taxonomySearchProvider(_searchQuery)),
+      ),
       data: (results) {
         if (results.isEmpty && matched.isNotEmpty) {
           return const SizedBox.shrink();

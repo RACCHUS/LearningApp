@@ -23,6 +23,10 @@ class ErrorRetryView extends StatelessWidget {
   /// Optional icon shown above the message.
   final IconData icon;
 
+  /// One line (small icon, message, text button) for an error inside a card
+  /// or list section, instead of the full centred panel.
+  final bool compact;
+
   const ErrorRetryView({
     super.key,
     this.message = 'Something went wrong.',
@@ -31,6 +35,7 @@ class ErrorRetryView extends StatelessWidget {
     this.onRetry,
     this.retryLabel = 'Try again',
     this.icon = Icons.error_outline,
+    this.compact = false,
   });
 
   @override
@@ -38,6 +43,30 @@ class ErrorRetryView extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
+
+    if (compact) {
+      return Semantics(
+        liveRegion: true,
+        container: true,
+        label: 'Error: $message',
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(
+            children: [
+              Icon(icon, size: 20, color: colorScheme.error),
+              const SizedBox(width: 8),
+              Expanded(
+                child: ExcludeSemantics(
+                  child: Text(message, style: textTheme.bodyMedium),
+                ),
+              ),
+              if (onRetry != null)
+                TextButton(onPressed: onRetry, child: Text(retryLabel)),
+            ],
+          ),
+        ),
+      );
+    }
 
     return Center(
       child: SingleChildScrollView(

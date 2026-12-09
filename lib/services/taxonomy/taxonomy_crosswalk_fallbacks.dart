@@ -375,6 +375,8 @@ abstract final class TaxonomyCrosswalkFallbacks {
         ),
       ];
     }
+    // Offline samples cover only the sample computing occupations.
+    if (!occupationCode.startsWith('15-1252')) return const [];
     return const [
       OccupationTargetLink(
         targetId: 'target-bs-cs',
