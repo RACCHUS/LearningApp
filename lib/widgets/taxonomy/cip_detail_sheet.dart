@@ -242,10 +242,10 @@ class CipDetailSheet extends ConsumerWidget {
                         padding: EdgeInsets.all(24.0),
                         child: Center(child: CircularProgressIndicator()),
                       ),
-                      error: (err, _) => Padding(
+                      error: (_, _) => Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Text(
-                          'Error loading crosswalked occupations: $err',
+                          "Couldn't load the jobs for this program. Try again later.",
                           style: TextStyle(color: theme.colorScheme.error),
                         ),
                       ),

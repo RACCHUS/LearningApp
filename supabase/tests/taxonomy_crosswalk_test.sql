@@ -15,7 +15,7 @@
 begin;
 create extension if not exists pgtap;
 
-select plan(29);
+select plan(32);
 
 -- ----------------------------------------------------------------------------
 -- Test 1: Verify all 48 CIP 2-digit Series Exist in external_classification_nodes
@@ -330,6 +330,46 @@ select ok(
   not has_function_privilege('anon', 'public.finalize_official_taxonomy_import(uuid)', 'EXECUTE'),
   'anon does not have EXECUTE privilege on finalize_official_taxonomy_import'
 );
+
+-- ----------------------------------------------------------------------------
+-- Test 19: CIP programs per occupation read the crosswalk base tables
+-- The occupation page and the CIP sheet embed external_classification_nodes
+-- and occupation_nodes from external_classification_occupation_mappings
+-- (PostgREST needs these foreign keys). v_field_occupation_mappings has no
+-- CIP title column, so the app must not read titles from it.
+-- ----------------------------------------------------------------------------
+select fk_ok(
+  'public', 'external_classification_occupation_mappings', 'classification_node_id',
+  'public', 'external_classification_nodes', 'id',
+  'Crosswalk rows link to their CIP node (embedded for code and title)'
+);
+
+select fk_ok(
+  'public', 'external_classification_occupation_mappings', 'occupation_id',
+  'public', 'occupation_nodes', 'id',
+  'Crosswalk rows link to their occupation node (embedded for code and title)'
+);
+
+set role anon;
+
+select ok(
+  exists(
+    select 1
+    from public.external_classification_occupation_mappings ecom
+    join public.external_classification_nodes ecn on ecn.id = ecom.classification_node_id
+    join public.occupation_nodes ocn on ocn.id = ecom.occupation_id
+    where ocn.code = '15-1252'
+      and ecn.system = 'cip'
+      and ecn.code is not null
+      and coalesce(ecn.title, '') <> ''
+      and ocn.level is not null
+      and ecom.mapping_kind is not null
+      and (ocn.job_zone is null or ocn.job_zone between 1 and 5)
+  ),
+  'Anon role reads CIP code and title for 15-1252 through the crosswalk table'
+);
+
+reset role;
 
 select * from finish();
 rollback;
