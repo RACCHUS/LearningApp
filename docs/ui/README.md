@@ -39,6 +39,7 @@ These files sit in subfolders here. They are not part of the v1.7 baseline text 
 | Text and control contrast, light and dark themes | [accessibility/contrast-audit.md](accessibility/contrast-audit.md) | Audit; `test/theme/contrast_audit_test.dart` enforces it |
 | Tap targets, screen-reader labels, 200% text, phone width | [accessibility/learning-support-review.md](accessibility/learning-support-review.md) | Review of the learning-support screens, with the repeatable test method |
 | Learners who can't yet read, picture and spoken navigation | [accessibility/pre-reader-audit.md](accessibility/pre-reader-audit.md) | Usability audit and fixes, 2026-11-10 |
+| Designing for people who can't read (adults and young children): pictures, speech, text, tap sizes, dignity | [accessibility/non-reader-research.md](accessibility/non-reader-research.md) | Research with sources, and the rules that follow, 2026-12-09 |
 | Help for learners who can't yet read (pictures, audio) | [accessibility/non-reader-help.md](accessibility/non-reader-help.md) | Build note and what still needs checking, 2026-11-10 |
 | A new study feature (breaks, feedback, review prompts) and the research behind it | [background/learning-ui-research.md](background/learning-ui-research.md) | Research summary with suggestions, not rules; [`../learning_science/README.md`](../learning_science/README.md) §2.2 corrects some claims |
 
