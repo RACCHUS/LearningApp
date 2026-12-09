@@ -341,10 +341,27 @@ Each one is **linked from the place the need came from**: the job page, the fiel
   - works on a phone, captions and transcript, reading level;
   - how current it is (freshness).
 
+  - **whether it pays the official exam or credential fee.** This counts above every other measure, because it saves the learner real money. Today that's Modern States for CLEP (§6.4).
   Pay, partnerships and popularity are not measures. The existing test that forbids a "boost" field stays, and covers our own content too.
 - **Every entry says why:** "covers about 100% · free · no sign-in · has practice · checked 26 Nov 2026 by AI".
 - **Working alongside.** Choosing an outside course starts the companion for that goal: our checks, spaced review and readiness, all honest about what we can't see.
 - **When the list is empty or weak** (nothing covers at least half the goal), the order is the §5.2 order: what we have, ingest, create. The learner can always **Add what you're using**.
+
+### 6.4 CLEP: Modern States first, for every CLEP exam
+
+Checked on Modern States' own FAQ, 2026-12-09 ([faq](https://modernstates.org/faq/)):
+- Modern States is a nonprofit. It offers **32 free courses, one for each CLEP exam**, taught by college professors, with free digital textbooks and materials.
+- A learner who **passes the course** (a 75% quiz average and at least 75% on the course's final exam, with retakes allowed) gets a **voucher that pays the CLEP exam fee**. The fee is $97 per College Board ([register](https://clep.collegeboard.org/register-for-an-exam)). The voucher is single-use and for that exam only.
+- **Not covered:** the test centre's or remote proctor's own administration fee, which the learner pays separately. We say so plainly.
+- It needs a free account, and the learner must be 13 or older.
+
+**In the app:**
+- Every CLEP goal and directory entry lists **Modern States: free course, and it pays your exam fee** first.
+  - The why line: "free course · pays the $97 CLEP fee when you pass it · test centre fee not covered · free sign-up, 13+ · checked …".
+  - Our own lessons and practice come next, scored as usual.
+- **Working alongside:** choosing Modern States starts the companion for that CLEP goal. Our checks and readiness tell the learner when they're ready, and the voucher pays when they book. This is the CLEP finish line in goal-journey GJ-3: book it, with the voucher step shown.
+- **Catalog work:** add a reviewed Modern States record and an approved coverage map for each CLEP goal we carry. Today only College Algebra has a Modern States record, and it isn't mapped, so it doesn't show. The fee, the 75% rule and the age go into the record with their source, a checked-on date and a check-by date, and join the link check.
+- **Teenagers 13–17** can see it. The child path (under 13) doesn't show it.
 
 ### 6.3 Where it shows
 - The interview's plan card: **Start here** is the top of the list (§5.1).
@@ -601,7 +618,7 @@ The UI rules change in the same PR as the code (docs/ui are the current design, 
 | **FIO-5** | The book picture answer and speaker on the interview; the picture-only "What do you want to do?" and "basics first, then your goal" inside the pictures path (§13), on the non-reader redesign's widgets once its branch is merged | M–L | same |
 | **FIO-6** | **Ask us to add this** (§5.4): gated RPC, rate limits, owner review list, priority-score feed, report-back for signed-in learners; linking made content back (§5.3) | M | new `content.goal_finder_requests` OFF |
 | **FIO-7** | Friendlier job pages: plain words in place of SOC, CIP and "Job Zone" on the occupation page and explorer list, with codes kept in a details line. Pay appears when GJ-4 lands | M | `learning.goal_finder` |
-| **FIO-9** | **Best free ways** (§6): one ranked list on the goal page and plan card, with our lessons scored alongside outside courses, near the top; paid resources removed from the list; the "why" line; "no boost field" test extended to our own content | M | new `content.free_first_ranking` OFF (the current card stays when off) |
+| **FIO-9** | **Best free ways** (§6), starting with Modern States first on every CLEP goal (§6.4): one ranked list on the goal page and plan card, with our lessons scored alongside outside courses, near the top; paid resources removed from the list; the "why" line; "no boost field" test extended to our own content | M | new `content.free_first_ranking` OFF (the current card stays when off) |
 | **FIO-10** | **Topic directory** (§7), in waves: jobs and programs (already imported), then life tests and school, then skills, hobbies and sports. Files under `data/directory/`, validator in CI, gaps on the owner's review list | L (content, ongoing) | `learning.goal_finder` |
 | **FIO-11** | **Our own checks** (§10): the ORVIS-based quick interest quiz, the basics check, the self-check list from an outline; fallback when an outside site is down | M | `learning.goal_finder` |
 | **FIO-12** | **Ask an AI chat** (§9): the fixed prompt, three links, the paste-back reader for the fixed headings, the "not checked" plan card, routes to the companion, Create and nominations. Adults only | M | new `learning.ai_chat_handoff` OFF |
