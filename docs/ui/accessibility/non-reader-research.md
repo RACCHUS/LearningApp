@@ -1,6 +1,6 @@
 # Interfaces for people who can't read: research and rules
 
-**Status:** research, 2026-12-09. The owner approved the proposal below ("Yes, build it"), and it was built in UI v1.25 ([decision log](../history/decision-log.md) K2); [`../learn.md`](../learn.md) §5.1A states the resulting rules. The other rules are guidance for the next screens.
+**Status:** research, 2026-12-09. The owner approved the proposal below ("Yes, build it"), and it was built in UI v1.25 ([decision log](../history/decision-log.md) M2); [`../learn.md`](../learn.md) §5.1A states the resulting rules. The other rules are guidance for the next screens.
 **Why it exists:** the owner saw the reading card on Learn on 2026-12-09 and judged it far too wordy for people who can't read. Our earlier notes ([`pre-reader-audit.md`](pre-reader-audit.md), [`non-reader-help.md`](non-reader-help.md)) were code reviews with no outside sources. This file is the outside evidence.
 **How it was made:** four research passes (text-free designs for adults; voice and spoken prompts; pre-reading children; dignity, tap sizes and helpers), then one write-up. Only sources that were actually opened are cited, and each finding says how strong it is. Sources read only as an abstract or summary are marked as such.
 **Proposed design:** [the mockup](images/non-reader-proposed-design.png) shows the four new screens above today's three.

@@ -3,7 +3,7 @@
 **Version:** 1.2 (reviewed and revised)  
 **Date:** November 7, 2026  
 **Project:** RACCHUS/LearningApp  
-**Status:** Proposed design — **not approved for implementation until Phase 0 audit exits**  
+**Status:** Approved and in progress. Phase 0 is closed, Phases 1–2 (the Excel workbook check) are live since 2026-12-02, and Phase 3 is under way (Word, PowerPoint and Google Sheets published); see the disposition table under "Update 2026-12-02" below and [docs/product/SOFTWARE_LEARNING_PHASE3.md](docs/product/SOFTWARE_LEARNING_PHASE3.md). Until 2026-12-09 this line read "Proposed design — not approved for implementation until Phase 0 audit exits".  
 **Scope of this revision:** Document-level review only. The GitHub repository, live database, `record_events` corrective PR, and architecture lock have **not** been verified as part of this revision.
 
 ### Implementation status and PR #188 merge boundary (2026-11-10)

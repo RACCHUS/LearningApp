@@ -532,7 +532,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                           child: CircularProgressIndicator(),
                         ),
                       ),
-                      error: (err, _) => Text('Error loading targets: $err'),
+                      error: (_, _) => const Text("Couldn't load the goals in this area."),
                     ),
                     const SizedBox(height: DesignTokens.space4),
                     Text(
@@ -553,31 +553,16 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                             ),
                           );
                         }
+                        // Name and description only: the field's code and
+                        // kind squeezed the name to one letter per line on
+                        // phones, and they mean nothing to a learner (FIO-0).
                         return Column(
                           children: fields.map((f) => ListTile(
+                            key: Key('library-field-${f.slug}'),
                             dense: true,
-                            leading: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.primaryContainer,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Text(
-                                f.slug.toUpperCase(),
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: theme.colorScheme.onPrimaryContainer,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
                             title: Text(f.name),
                             subtitle: f.description != null ? Text(f.description!, maxLines: 2, overflow: TextOverflow.ellipsis) : null,
-                            trailing: Text(
-                              f.fieldKind.toUpperCase(),
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: theme.colorScheme.outline,
-                              ),
-                            ),
+                            trailing: const Icon(Icons.search_rounded),
                             onTap: () {
                               Navigator.pop(modalContext);
                               setState(() {
@@ -595,7 +580,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                           child: CircularProgressIndicator(),
                         ),
                       ),
-                      error: (err, _) => Text('Error loading fields: $err'),
+                      error: (_, _) => const Text("Couldn't load the related fields."),
                     ),
                   ],
                 );

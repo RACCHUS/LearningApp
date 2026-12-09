@@ -393,32 +393,4 @@ class AppTheme {
       ),
     );
   }
-
-  // ============== LEGACY CONSTANTS (use DesignTokens instead) ==============
-  @Deprecated('Use DesignTokens.space1 instead')
-  static const double spacing4 = 4;
-  @Deprecated('Use DesignTokens.space2 instead')
-  static const double spacing8 = 8;
-  @Deprecated('Use DesignTokens.space3 instead')
-  static const double spacing12 = 12;
-  @Deprecated('Use DesignTokens.space4 instead')
-  static const double spacing16 = 16;
-  @Deprecated('Use DesignTokens.space5 instead')
-  static const double spacing24 = 24;
-  @Deprecated('Use DesignTokens.space6 instead')
-  static const double spacing32 = 32;
-
-  @Deprecated('Use DesignTokens.breakpointMobile instead')
-  static const double mobileBreakpoint = 600;
-  @Deprecated('Use DesignTokens.breakpointTablet instead')
-  static const double tabletBreakpoint = 900;
-  
-  @Deprecated('Use DesignTokens.maxContentWidth instead')
-  static const double maxContentWidth = 1200;
-  @Deprecated('Use DesignTokens.radiusLg instead')
-  static const double cardRadius = 16;
-  @Deprecated('Use DesignTokens.radiusMd instead')
-  static const double buttonRadius = 12;
-  @Deprecated('Use DesignTokens.radiusMd instead')
-  static const double inputRadius = 12;
 }
