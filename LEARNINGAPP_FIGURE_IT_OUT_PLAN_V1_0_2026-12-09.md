@@ -48,7 +48,10 @@
 
    Whatever gets made is linked back from the page the learner ended on.
 6. **Starting level counts.** Every run asks "Where are you with it now?" The answer decides where the plan starts: from the beginning, a short check, the gaps, or a refresh.
-7. **Learners who can't read get a listen-and-tap interview.** We never ask "Can you read?". The result shows the basics (reading, writing, numbers) as step one on a picture path toward their own goal.
+7. **Learners who can't read have a way in that never names the problem.**
+   - The interview has a speaker that reads it aloud, and a **book picture** answer that leads into the pictures path.
+   - Inside the pictures path, a short picture-only "What do you want to do?" puts the basics (reading, writing, numbers) first, with their own goal next to it (§13).
+   - We never ask "Can you read?".
 8. **It never goes away.** **Your plans** are saved, and there are several. The way in stays on Learn (in the goal switcher), in Library, on every goal page and on every job page.
 9. **Zero cost and private.** Plans and answers stay on the device. Job search runs on the device from data that ships with the app, like the résumé builder's job words. There are no new accounts, keys or paid services.
 10. **The best free way first, never straight to our course** (§6).
@@ -75,7 +78,7 @@
 | **In a program, doesn't know what to study** ("nursing school, struggling") | What's giving them trouble, a short check where we have one, and practice on those topics, with their exam date |
 | **Wants a skill or certificate** ("Excel", "food handler card") | Their level, the official exam or credential, and practice here or with an outside course |
 | **Parent choosing for a child** | The child's age, what the child enjoys, the basics first, and no pay figures or outside links on the child's side |
-| **An adult who can't read well** | A listen-and-tap version that never names the problem, with reading, writing and numbers as step one toward their goal |
+| **An adult who can't read well** | One tap on the book picture (or the Learn card) into the pictures path; a picture-only "What do you want to do?"; the basics first with their goal beside it; nothing that names the problem |
 | **Has no idea at all** | What they enjoy, what it's for, and their situation. Then about three directions, with an optional deeper look (the Interest Profiler) |
 
 ---
@@ -85,8 +88,7 @@
 ### 3.1 Shape
 
 ```
-Door (read & tap  |  listen & tap)
-  └─ Step 1  Where are you?             1 tap
+Step 1  Where are you?             1 tap
      └─ Step 2  Narrow it down          1–3 taps, depends on the answer
         └─ Step 3  Where are you with it now?   1 tap (+1 optional "what do you already have")
            └─ Step 4  Your situation    0–2 taps, only what changes the answer
@@ -101,11 +103,12 @@ Door (read & tap  |  listen & tap)
 
 ### 3.2 The door
 
-- The first screen offers two doors of the same size: **🔊 Listen and tap** and **📖 Read and tap**.
-- The picture path's own entry (the "learn with pictures" card) opens the listen-and-tap version directly.
-- A parent who picks "For my child" and gives an age under about 8 is moved to listen-and-tap for the child's part.
+Set by the non-reader UI session (its note of 2026-12-09, §13.6).
+- **No "Listen and tap" / "Read and tap" doors.** A choice labelled in words is itself a reading test. Offering a "listen" door to everyone also puts the "can't read" choice in front of other people.
+- **A speaker button** in the app bar, in the same place as everywhere else, reads the question and its options aloud. This serves people who read a little. It never speaks by itself on this screen, because readers share it.
+- **The book picture** (the same open book as the Learn card) is one of the Step 1 answers, labelled "Learn to read and write". Tapping it leaves the interview for the pictures path (`/literacy/who`, or `/literacy` if a track is already chosen).
+- **The pictures path's own front door** (the Learn card) never leads into this interview. Its own picture-only questions live inside the pictures path (§13.2).
 - We never ask "Can you read?" or show a reading level ([research: shame](#13-learners-who-cant-read-yet)).
-- The exact first screen is the non-reader UI session's call (§13.6).
 
 ### 3.3 Step 1: "Which is closest to you?"
 
@@ -118,6 +121,7 @@ Door (read & tap  |  listen & tap)
 | 📘 **I'm in a program or class and don't know what to study** | Inside a goal | 3.4 E |
 | ✨ **I just want to learn one thing** (a skill, a trick, a recipe) | One small thing | 3.4 F |
 | 👪 **I'm choosing for someone else** (my child, a family member) | Helper | 3.4 G |
+| 📖 **Learn to read and write** (the book picture) | Basics | The pictures path (`/literacy/who`) |
 
 All cards are the same size and in a fixed order. No card leads by looks (goal-journey decision 7).
 
@@ -410,7 +414,7 @@ The interview can only lead people to things it knows about. The **topic directo
 For anything not in the directory, or anything the learner wants more on, we offer **Ask an AI chat about this**.
 - Three buttons: **ChatGPT**, **Gemini**, **Claude**. Each opens the service's own site in a new tab.
 - We never call AI ourselves, and we send nothing to those services. The learner copies a ready prompt and pastes it there.
-- **Adults only** (the learner confirms they are 18 or older, as the free-AI feature already does). It's never shown on the listen-and-tap path or the child path.
+- **Adults only** (the learner confirms they are 18 or older, as the free-AI feature already does). It's never shown in the pictures path or on the child path.
 
 **The prompt** is fixed text with the learner's topic and their own answers (level, time, state if given) filled in. It asks the chat to answer under fixed headings:
 1. **What it is**, in two sentences.
@@ -448,7 +452,7 @@ Every step of the interview works with no outside site. Outside tools are option
 | Check | What it is |
 |---|---|
 | What matters to me in work | Our six questions (§4.1) |
-| The basics: reading, writing, numbers | A short listen-and-tap check made from the reading path's adult and youth tracks, plus the Prealgebra short check for numbers. Never called a test, never shows a reading level |
+| The basics: reading, writing, numbers | A short picture-and-sound check inside the pictures path, made from the reading path's adult and youth tracks, plus the Prealgebra short check for numbers. Never called a test, never shows a reading level |
 | My level in a goal | The existing short check (diagnostic), or a "Can you do this?" list built from the goal's outline |
 
 **When an outside site fails:**
@@ -511,47 +515,53 @@ Every step of the interview works with no outside site. Outside tools are option
 
 ## 13. Learners who can't read yet
 
-This section follows the non-reader UI research in the session notes, "Interfaces for non readers", 2026-12-09, by the non-reader UI session. Rule numbers below refer to that report. Final screen design is that session's call, and its answers to our questions (§13.6) are folded in when they arrive.
+This section follows the non-reader UI research in the session notes, "Interfaces for non readers", 2026-12-09, by the non-reader UI session. Rule numbers below refer to that report. Final screen design is that session's call. Its answers (§13.6) are folded in below.
 
 ### 13.1 Rules we follow
 - **Never name the problem.** Not "can't read", "illiterate", "beginner" or a reading level. In one US hospital study, almost half of patients at or below third-grade reading said they felt ashamed. The door is neutral (rules 2, 31).
 - **Speech out, taps in.** After the first tap, each screen speaks one short instruction once, with the action last ("To choose, tap the picture"). One **hear-it-again** speaker stays in the same place on every screen. No speech recognition and no typing (rules 15, 16).
-- **Two to four big picture choices per screen, all visible without scrolling.** Never menus inside menus. Targets are at least 64 px tall and nearly full width, and about 2 cm on the child path (rules 10, 28).
+- **At most three big picture choices per page plus More, all visible without scrolling.** Never menus inside menus. Targets are at least 64 px tall and nearly full width, and about 2 cm on the child path (rules 10, 28).
 - **Few words, all hearable.** Every picture and every visible word speaks when touched. Numbers are fine (rules 17, 25).
 - **Every tap gets a sound and a visible change.** Nothing can break, and every step can be undone (rules 18, 36).
-- **Browser speech needs a first tap.** The door tap unlocks it. After a reload, show a big "tap to hear" speaker (rule 22).
+- **Browser speech needs a first tap.** The tap into the pictures path unlocks it. After a reload, show a big "tap to hear" speaker (rule 22).
 
-### 13.2 "The basics first, then your goal"
+### 13.2 "The basics first, then your goal" (inside the pictures path)
 
-The listen-and-tap interview asks fewer, simpler questions:
-1. **"What do you want to do?"** Three or four big pictures per screen, with a "more" arrow: cook, drive, work with cars, care for people, help my child, read letters and forms, handle money, use a phone or computer, get a job.
-2. **"Is it for you or for a child?"** Two pictures.
+The non-reader UI session's design, which reuses what it built (`WhoIsLearningScreen` at `/literacy/who`, `FoundationalLiteracyScreen` at `/literacy`, `LiteracyHubTile`, `GrownUpGate`, `preReaderProvider.speak`):
+- **Who is it for** is already answered by `/literacy/who` (grown-up or child). Never ask again; read `preReaderProvider.track`.
+- **"What do you want to do?"** is a page in the pictures path, reached from the start screen's More page or as a tile. Never a separate door.
+  - At most **three pictures per page plus More**. It's spoken once on arrival: "What do you want to do? Tap a picture."
+  - Every tile has a corner speaker that names it without opening it.
+  - Adult examples, page 1: drive (car), money (cash), health (medicine). More: cook (pan), care for people (hands and heart), help my child (adult and child), read letters and forms (envelope), work safety (vest).
+  - **The child path skips this question** and goes straight to the basics.
+- **The basics first, then your goal.** After a goal picture, one page shows two pictures side by side, the basics (book, "Aa") and the goal, joined by a big arrow. It's spoken: "First letters and sounds, then driving. To start, tap the book."
+  - The book is the primary tile, but the goal tile stays tappable. The goal is never locked (Direct Access Rule).
+  - Where a goal works without reading, the voice says so and the goal tile is primary instead.
+- **The result is the start screen**, not a text plan card. The chosen goal shows as **Carry on**, with the basics first. Numbers are fine ("1 of 3").
+- **Pictures and sizes:** Material icons (no emoji, which pull about 430 KB of fonts on web), in the reading path's paper colours, in big rounded tiles. One short label under each picture for helpers. Main tiles at least 64 px tall, child tiles at least 120 px (about 2 cm). No scrolling on a 375×667 phone.
 
-The result is a **picture path** with their goal at the end. For example: 🔤 Reading and writing → 🔢 Numbers and money → 🍳 Cooking job.
-- **Start here** opens the pre-reader track that fits: adult (everyday writing, money maths) or youth.
-- **You can also do these now** shows the few goals marked as needing no reading (`needs_first` empty, plus content that works by pictures and sound).
-- **Your goal** is saved in the plan and waits, so it stays in view the whole time.
-
-### 13.3 Things the listen-and-tap interview never does
-- No search box. It's tap only.
-- No outside links for the learner. When a hand-off is needed, the card says "Ask someone to help you with this" and is written for the helper.
-- No pay figures.
-- No "level" question as words. Where it's needed, the answers are pictures: a seedling (new) to a full tree (done it).
+### 13.3 Never in the pictures path
+- No search box, no free text, no typing. Choose from pictures only.
+- No outside links on the child path at all. On the adult path, only through the helper menu, with a spoken "This opens another website. Ask your helper."
+- No "can you read?", no reading level, no "beginner", anywhere.
+- No more than three choices per page; no scrolling, swiping, long-press or double-tap.
+- No speech on open on any screen readers share. Speech on open only inside the pictures path, after a tap.
+- No text-only result, and no "didn't help" form with words. Feedback is by picture taps (thumbs up or down, with speech), if at all.
+- No AI-chat hand-off, no pay figures.
+- **Not a gate:** the pictures path stays one tap from Learn without answering anything.
 
 ### 13.4 Helpers
-- A small text line on the first screen: "Helping someone? Let them choose after this" (rule 32).
-- A **Now it's your turn** hand-over screen after the helper's part (rule 33).
+- The helper line "Helping someone? Let them choose." sits on `/literacy/who` (rule 32).
+- A **Now it's your turn** hand-over moment after any helper part (rule 33).
 
 ### 13.5 Children
-- The child path (age under 13 in 3.4 G, or the youth track) never leaves the app and never shows pay.
-- Anything outside sits behind a **grown-up gate** with a spoken "Ask a grown-up to help" (rule 34). This matches the next-steps rule that children's profiles get none of the job material.
+- The child path never leaves the app and never shows pay.
+- Anything outside sits behind `GrownUpGate` (spoken "Ask a grown-up to help", then typing a number written in words). This matches the next-steps rule that children's profiles get none of the job material.
 - Progress is shown with things, not bars (rule 30).
 
-### 13.6 Questions sent to the non-reader UI session (2026-12-09)
-1. What the interview must reuse from its redesign: screens, widgets, the "who is learning" choice, the speech helper, the picture style.
-2. Whether the first screen should be two equal doors, or whether the picture path's front door should lead into the picture interview.
-3. How many choices per screen, and how to draw "basics first, then your goal".
-4. Anything to forbid beyond §13.3.
+### 13.6 Source of these rules
+- The non-reader UI session's note of 2026-12-09 (session notes, `figure-it-out/NON-READER-INPUT.md`).
+- Its research, `docs/ui/accessibility/non-reader-research.md`, with 37 rules. That file is on branch `claude/non-reader-ui-472b37` and not merged yet. **FIO-5 waits for that branch to merge**, then builds on its widgets.
 
 ---
 
@@ -573,7 +583,7 @@ The result is a **picture path** with their goal at the end. For example: 🔤 R
 | Goal page | **Is this right for me?** (starts at Step 3) and **What does this lead to?** | Goal page rules |
 | Job page, field sheet | **Help me choose** (starts at 3.4 C or B, pre-filled) | Career explorer rules |
 | Help (?) | Topic "Choosing what to learn" | `lib/data/help_topics.dart` |
-| Picture path | Its own front door opens the listen-and-tap interview | Non-reader rules |
+| Pictures path | A **What do you want to do?** tile or More page inside it (never a door into the text interview) | Non-reader rules |
 
 The UI rules change in the same PR as the code (docs/ui are the current design, not locked).
 
@@ -588,7 +598,7 @@ The UI rules change in the same PR as the code (docs/ui are the current design, 
 | **FIO-2** | The read-and-tap interview: Steps 1–4, the plan card, endings 5.1 and 5.2. Replaces today's screen when the switch is on | M–L | `learning.goal_finder` OFF |
 | **FIO-3** | Your plans on the device, and all the ways in (§14), with the UI rule updates | M | same |
 | **FIO-4** | Deep dives and hand-off cards, the four ways back, the pending hand-off (§4) | M | same |
-| **FIO-5** | Listen-and-tap interview and basics-first picture path (§13), built with the non-reader UI session's components | M–L | same |
+| **FIO-5** | The book picture answer and speaker on the interview; the picture-only "What do you want to do?" and "basics first, then your goal" inside the pictures path (§13), on the non-reader redesign's widgets once its branch is merged | M–L | same |
 | **FIO-6** | **Ask us to add this** (§5.4): gated RPC, rate limits, owner review list, priority-score feed, report-back for signed-in learners; linking made content back (§5.3) | M | new `content.goal_finder_requests` OFF |
 | **FIO-7** | Friendlier job pages: plain words in place of SOC, CIP and "Job Zone" on the occupation page and explorer list, with codes kept in a details line. Pay appears when GJ-4 lands | M | `learning.goal_finder` |
 | **FIO-9** | **Best free ways** (§6): one ranked list on the goal page and plan card, with our lessons scored alongside outside courses, near the top; paid resources removed from the list; the "why" line; "no boost field" test extended to our own content | M | new `content.free_first_ranking` OFF (the current card stays when off) |
