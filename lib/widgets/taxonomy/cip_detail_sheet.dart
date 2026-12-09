@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../models/taxonomy/taxonomy.dart';
 import '../../providers/taxonomy_provider.dart';
+import '../error_retry_view.dart';
 
 /// Modal bottom sheet displaying detailed NCES CIP 2020 instructional program
 /// information and its authoritative crosswalked labor occupations.
@@ -242,12 +243,11 @@ class CipDetailSheet extends ConsumerWidget {
                         padding: EdgeInsets.all(24.0),
                         child: Center(child: CircularProgressIndicator()),
                       ),
-                      error: (_, _) => Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Text(
-                          "Couldn't load the jobs for this program. Try again later.",
-                          style: TextStyle(color: theme.colorScheme.error),
-                        ),
+                      error: (_, _) => ErrorRetryView(
+                        compact: true,
+                        message: "Couldn't load the jobs for this program.",
+                        onRetry: () => ref.invalidate(
+                            occupationsForCipProvider(cipNode.code)),
                       ),
                       data: (occupations) {
                         if (occupations.isEmpty) {

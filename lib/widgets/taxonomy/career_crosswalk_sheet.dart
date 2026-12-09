@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/taxonomy/taxonomy.dart';
 import '../../providers/taxonomy_provider.dart';
+import '../error_retry_view.dart';
 
 /// Modal bottom sheet or embedded surface displaying authoritative
 /// educational-to-labor-market crosswalk connections for a learning target.
@@ -153,17 +154,10 @@ class CareerCrosswalkSheet extends ConsumerWidget {
               Expanded(
                 child: crosswalkAsync.when(
                   loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (err, stack) => Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Text(
-                        'Unable to load career crosswalk pathways: $err',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.error,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
+                  error: (_, _) => ErrorRetryView(
+                    message: "Couldn't load the jobs for this goal.",
+                    onRetry: () => ref.invalidate(
+                        targetCrosswalkOccupationsProvider(targetId)),
                   ),
                   data: (occupations) {
                     if (occupations.isEmpty) {

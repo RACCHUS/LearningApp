@@ -5,6 +5,13 @@ import 'taxonomy_crosswalk_fallbacks.dart';
 
 /// Taxonomy Crosswalk Service
 ///
+/// Offline samples ([TaxonomyCrosswalkFallbacks]) are served only when there
+/// is no Supabase client. With a live client, the lookups behind the explorer
+/// and occupation pages return an empty answer as empty (or null) and rethrow
+/// a failed request, so screens show "none recorded" or a retry message
+/// instead of sample data that looks real (an Electricians page once listed
+/// "B.S. in Computer Science" as an aligned goal, and a 400 hid behind it).
+///
 /// Provides access to the Dual-Layer Learning Ontology:
 ///   1. Catalog Clusters (Presentation layer)
 ///   2. Canonical Fields (Internal plane)
@@ -46,7 +53,7 @@ class TaxonomyCrosswalkService {
           .toList();
     } catch (e) {
       debugPrint('⚠️ Remote catalog_clusters fetch failed: $e');
-      return TaxonomyCrosswalkFallbacks.catalogClusters();
+      rethrow;
     }
   }
 
@@ -95,7 +102,7 @@ class TaxonomyCrosswalkService {
           .toList();
     } catch (e) {
       debugPrint('⚠️ Remote fields fetch failed: $e');
-      return TaxonomyCrosswalkFallbacks.fields(clusterSlug: clusterSlug);
+      rethrow;
     }
   }
 
@@ -151,7 +158,7 @@ class TaxonomyCrosswalkService {
       return CanonicalField.fromJson(res);
     } catch (e) {
       debugPrint('⚠️ Remote field fetch failed for $slug: $e');
-      return null;
+      rethrow;
     }
   }
 
@@ -185,23 +192,12 @@ class TaxonomyCrosswalkService {
       }
 
       final response = await query.order('code', ascending: true);
-      final list = (response as List<dynamic>)
+      return (response as List<dynamic>)
           .map((e) => ExternalClassificationNode.fromJson(e as Map<String, dynamic>))
           .toList();
-      return list.isNotEmpty
-          ? list
-          : TaxonomyCrosswalkFallbacks.externalClassificationNodes(
-              system: system,
-              version: version,
-              parentId: parentId,
-            );
     } catch (e) {
       debugPrint('⚠️ Remote external_classification_nodes fetch failed: $e');
-      return TaxonomyCrosswalkFallbacks.externalClassificationNodes(
-        system: system,
-        version: version,
-        parentId: parentId,
-      );
+      rethrow;
     }
   }
 
@@ -227,17 +223,10 @@ class TaxonomyCrosswalkService {
           .eq('version', version)
           .eq('code', code)
           .maybeSingle();
-      if (res != null) {
-        return ExternalClassificationNode.fromJson(res);
-      }
-      return TaxonomyCrosswalkFallbacks.externalClassificationNodes(system: system, version: version)
-          .cast<ExternalClassificationNode?>()
-          .firstWhere((n) => n?.code == code, orElse: () => null);
+      return res == null ? null : ExternalClassificationNode.fromJson(res);
     } catch (e) {
       debugPrint('⚠️ Remote getExternalClassificationByCode failed for $code: $e');
-      return TaxonomyCrosswalkFallbacks.externalClassificationNodes(system: system, version: version)
-          .cast<ExternalClassificationNode?>()
-          .firstWhere((n) => n?.code == code, orElse: () => null);
+      rethrow;
     }
   }
 
@@ -270,7 +259,7 @@ class TaxonomyCrosswalkService {
           .toList();
     } catch (e) {
       debugPrint('⚠️ Remote occupation_nodes fetch failed: $e');
-      return TaxonomyCrosswalkFallbacks.occupationNodes();
+      rethrow;
     }
   }
 
@@ -293,7 +282,7 @@ class TaxonomyCrosswalkService {
       return OccupationNode.fromJson(res);
     } catch (e) {
       debugPrint('⚠️ Remote occupation by code failed for $code: $e');
-      return null;
+      rethrow;
     }
   }
 
@@ -327,7 +316,7 @@ class TaxonomyCrosswalkService {
           .toList();
     } catch (e) {
       debugPrint('⚠️ Remote getTargetOccupations failed for $targetId: $e');
-      return TaxonomyCrosswalkFallbacks.targetOccupations(targetId);
+      rethrow;
     }
   }
 
@@ -469,10 +458,10 @@ class TaxonomyCrosswalkService {
           .values
           .toList();
 
-      return list.isNotEmpty ? list : TaxonomyCrosswalkFallbacks.targetsForOccupation(occupationCode);
+      return list;
     } catch (e) {
       debugPrint('⚠️ Remote getTargetsForOccupation failed for $occupationCode: $e');
-      return TaxonomyCrosswalkFallbacks.targetsForOccupation(occupationCode);
+      rethrow;
     }
   }
 
