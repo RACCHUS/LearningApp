@@ -32,11 +32,17 @@ insert into public.lesson_blocks (lesson_id, block_type, sort_order, content) va
 update public.target_versions set status = 'review_ready' where target_id = 'd5000000-0000-4000-8000-000000000100';
 update public.target_versions set status = 'published' where id = 'd5000000-0000-4000-8000-000000000101';
 
--- Six learners answered R1's checks: 6 x (4 answered, 3 correct).
-insert into public.user_progress (user_id, lesson_id, questions_answered, correct_count)
-select ('d5000000-0000-4000-8000-0000000000' || lpad(i::text, 2, '0'))::uuid,
-       'd5000000-0000-4000-8000-000000000201', 4, 3
-from generate_series(3, 8) i;
+-- Six learners answered R1's checks: 6 x (4 answered, 3 correct), from the
+-- server-graded answer log (20261213350000).
+insert into public.assessment_items (id, lesson_id, interaction_type, prompt)
+select ('d5000000-0000-4000-8000-00000000030' || k)::uuid, 'd5000000-0000-4000-8000-000000000201',
+       'single_choice', 'Check ' || k
+from generate_series(1, 4) k;
+insert into private.item_response_log (item_id, user_id, score, responded_at)
+select ('d5000000-0000-4000-8000-00000000030' || k)::uuid,
+       ('d5000000-0000-4000-8000-0000000000' || lpad(i::text, 2, '0'))::uuid,
+       case when k = 4 then 0 else 1 end, now()
+from generate_series(3, 8) i, generate_series(1, 4) k;
 -- A volunteer accuracy concern on R1.
 insert into private.content_review_evidence (lesson_id, aspect, outcome, reviewer_kind)
 values ('d5000000-0000-4000-8000-000000000201', 'accuracy', 'concern', 'volunteer');

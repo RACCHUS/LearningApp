@@ -76,7 +76,7 @@ final lessonLastStudiedProvider =
 
 /// Provider for individual lesson progress (0.0 to 1.0)
 /// 
-/// Fetches from Supabase user_progress table
+/// Signed in: the latest `learner_activity_progress` row for the lesson.
 final lessonProgressProvider =
     FutureProvider.family<double, String>((ref, lessonId) async {
   final userId = Supabase.instance.client.auth.currentUser?.id;

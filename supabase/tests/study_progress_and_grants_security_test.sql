@@ -1,8 +1,9 @@
--- pgTAP test for study_progress security_invoker view, Data API grants, lesson_texts visibility, and skill assessment RLS
+-- pgTAP test for Data API grants, lesson_texts visibility, and skill assessment RLS.
+-- The study_progress view and its user_progress table were retired in 20261213350000.
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(38);
+select plan(33);
 
 -- 1. Create synthetic test users in auth.users and public.users
 insert into auth.users (id, email) values
@@ -15,7 +16,7 @@ insert into public.users (id, email, display_name, show_on_leaderboards) values
  ('cc111111-0000-4000-8000-000000000002', 'learner2@example.invalid', 'Learner Two', true)
 on conflict (id) do nothing;
 
--- 2. Insert test course, lessons (public & private), lesson_texts, skill, and progress via service_role
+-- 2. Insert test course, lessons (public & private), lesson_texts and skill via service_role
 set local role service_role;
 insert into public.courses (id, title, description, user_id) values
  ('c0000000-0000-0000-0000-000000000001', 'Test Course', 'Course Description', 'cc111111-0000-4000-8000-000000000001')
@@ -29,11 +30,6 @@ on conflict (id) do nothing;
 insert into public.lesson_texts (id, lesson_id, text) values
  ('ee000000-0000-0000-0000-000000000001', 'b0000000-0000-0000-0000-000000000001', 'Public Supplementary Text'),
  ('ee000000-0000-0000-0000-000000000002', 'b0000000-0000-0000-0000-000000000002', 'Private Confidential Text')
-on conflict (id) do nothing;
-
-insert into public.user_progress (id, user_id, lesson_id, date, questions_answered, correct_count, lesson_completed) values
- ('d0000000-0000-0000-0000-000000000001', 'cc111111-0000-4000-8000-000000000001', 'b0000000-0000-0000-0000-000000000001', current_date, 5, 5, true),
- ('d0000000-0000-0000-0000-000000000002', 'cc111111-0000-4000-8000-000000000002', 'b0000000-0000-0000-0000-000000000001', current_date, 10, 8, true)
 on conflict (id) do nothing;
 
 insert into public.skills (id, name, slug, category, description) values
@@ -71,14 +67,6 @@ select ok(
   not has_table_privilege('anon', 'public.user_skill_stats', 'SELECT'),
   'anon role has no SELECT privilege on user_skill_stats'
 );
-select ok(
-  not has_table_privilege('anon', 'public.study_progress', 'SELECT'),
-  'anon role has no SELECT privilege on study_progress'
-);
-select ok(
-  has_table_privilege('authenticated', 'public.study_progress', 'SELECT'),
-  'authenticated role has SELECT privilege on study_progress'
-);
 
 -- 4. Test anon role permissions & lesson_texts visibility
 set local role anon;
@@ -99,14 +87,7 @@ select lives_ok(
   'Anon can SELECT from public.assessment_questions'
 );
 
--- Anon CANNOT read private progress view or private user tables (42501 permission denied)
-select throws_ok(
-  $$ select * from public.study_progress $$,
-  '42501',
-  null,
-  'Anon cannot SELECT from public.study_progress view'
-);
-
+-- Anon CANNOT read private user tables (42501 permission denied)
 select throws_ok(
   $$ select * from public.assessment_attempts $$,
   '42501',
@@ -164,20 +145,6 @@ end $$;
 select lives_ok(
   $$ select count(*) from public.skills $$,
   'Authenticated can SELECT from public.skills'
-);
-
--- User 1 CAN read own study_progress
-select is(
-  (select count(*)::integer from public.study_progress where user_id = 'cc111111-0000-4000-8000-000000000001'),
-  1,
-  'User 1 can see own record in study_progress'
-);
-
--- P1 SECURITY VERIFICATION: User 1 CANNOT see User 2 progress through study_progress view (security_invoker = true)
-select is(
-  (select count(*)::integer from public.study_progress where user_id = 'cc111111-0000-4000-8000-000000000002'),
-  0,
-  'User 1 cannot see User 2 records in study_progress view (security_invoker enforced)'
 );
 
 -- User 1 cannot directly INSERT into user_skill_stats (privilege revoked, strictly server-side trigger)

@@ -13,7 +13,7 @@ Kinds: **progress** = what the learner did (presentation); **evidence** = graded
 |---|---|---|---|---|
 | `private.learner_progress_events` → `public.learner_activity_progress` | progress | `ProgressSyncService` → `record_learner_progress` (definer RPC; browser has SELECT only on the projection). Fed by `StudyNotifier`, `toggleLessonCompletion`, the lesson active-time tracker, offline queue | `dashboardProgressProvider`, `lessonProgressProvider`, `lessonLastStudiedProvider`, `next_action_provider`, `target_readiness_provider`, `ProgressSyncService` (remote projection) | **Canonical.** Owner-only RLS read verified |
 | Hive progress box | local | Same writers, before sync | `continueLearningSuggestionProvider` (resume position), `dailyGoalProgressProvider` (this-device time today) | Local cache; never merged into remote totals |
-| `public.user_progress` (legacy) | progress | **None** | **None** | Obsolete. See F4 |
+| `public.user_progress` (legacy) | progress | **None** | **None** | **Retired** 2026-12-09 (migration `20261213350000`), with `user_data_snapshots` and the `study_progress` view. See F4 |
 | `public.course_progress` | progress | `CourseService.getCourseProgress` (creates `not_started` row on view); `updateCourseProgress` has **no callers** | `CourseService`, `career_path_service`, `home_courses_list` | Status never advances. See F2 |
 | `public.course_lessons` | content | Course owners | `dashboardProgressProvider` (course completion), `CourseService` | Course KPI source from ANA-004 |
 | `public.learning_events` | evidence | `record_events` (definer; direct INSERT revoked by ANA-008) via `learning_event_outbox`, `spaced_repetition_service`, `concept_evidence_service` | Server RPCs (readiness, FSRS) | Authoritative evidence stream |
@@ -26,7 +26,7 @@ Kinds: **progress** = what the learner did (presentation); **evidence** = graded
 | `public.user_xp`, `xp_events`, `user_achievements` | progress (motivation) | `claim_activity_xp` (server; browser SELECT only) | `xp_service` | Gated by `learning.xp_achievements` |
 | `public.study_set_progress` | progress | `saved_study_set_service` (direct insert/update; granted) | `studySetProvider` | OK |
 | `analytics.product_events` | product | `record_product_events` (consent, eligibility, release latch) | Admin overview RPC | No eligible accounts, so 0 rows |
-| `private.progress_resets` (+ marks, projection backup, items) | reset safety | `reset_my_progress` (definer) | `list_my_progress_resets`, `revert_my_reset` | ANA-011; `user_data_snapshots` is no longer written |
+| `private.progress_resets` (+ marks, projection backup, items) | reset safety | `reset_my_progress` (definer) | `list_my_progress_resets`, `revert_my_reset` | ANA-011; `user_data_snapshots` was retired in `20261213350000` |
 
 ## 2. One authoritative source per KPI
 
@@ -53,7 +53,7 @@ Completion is **not** learning evidence. Readiness and mastery never read comple
 
 **F3 — Deleting an account leaves its profile data.** `public.users` has no foreign key to `auth.users`, and no trigger deletes it. Deleting an auth user (verified locally) leaves `public.users` and everything cascading from it: courses, study sets, `course_progress`, `user_skill_stats`, snapshots and more. The app has no self-service account deletion today. Belongs to **ANA-007** (erasure paths). **Fixed by ANA-007** (`20261202040000`): see [ANA_007_ELIGIBILITY_AND_ERASURE.md](ANA_007_ELIGIBILITY_AND_ERASURE.md).
 
-**F4 — `user_progress` is obsolete.** Since ANA-011 it has no readers or writers, and it has 0 rows. It can be retired with owner-approved obsolescence (AGENTS.md: legacy parity).
+**F4 — `user_progress` is obsolete.** Since ANA-011 it has no readers or writers, and it has 0 rows. It can be retired with owner-approved obsolescence (AGENTS.md: legacy parity). **Retired 2026-12-09** (owner: "Do this"; migration `20261213350000`), together with `user_data_snapshots` and the `study_progress` view; both tables had 0 rows in production. The two reports that still read it, `private.version_evidence` and `get_prompt_pack_signals`, now read server-graded answers (`private.item_response_log` via `assessment_items.lesson_id`) and lesson activity (`learner_activity_progress`).
 
 **F5 — Two study-time figures, by design.** The goal ring is this device's local day; the Progress tab is the server's cross-device total. They can differ and are labelled that way. Do not reconcile them by summing.
 

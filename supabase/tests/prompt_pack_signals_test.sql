@@ -46,14 +46,22 @@ insert into public.user_curriculum_resources (user_id, curriculum_node_id, lesso
 select ('cf000000-0000-4000-8000-00000000000' || i)::uuid, 'cf000000-0000-4000-8000-000000000021',
        ('cf000000-0000-4000-8000-00000000020' || i)::uuid
 from generate_series(3, 8) i;
-insert into public.user_progress (user_id, lesson_id, date, questions_answered, correct_count)
-select ('cf000000-0000-4000-8000-00000000000' || i)::uuid,
-       ('cf000000-0000-4000-8000-00000000020' || i)::uuid, current_date - 2, 3, 2
+-- Use = activity on the AI lesson (canonical projection, 20261213350000).
+insert into public.learner_activity_progress
+  (user_id, content_kind, content_id, version_key, reporting_date_utc, completed, active_seconds)
+select ('cf000000-0000-4000-8000-00000000000' || i)::uuid, 'legacy_lesson',
+       'cf000000-0000-4000-8000-00000000020' || i, 'unversioned', current_date - 2, true, 300
 from generate_series(3, 8) i;
-insert into public.user_progress (user_id, lesson_id, date, questions_answered, correct_count)
-select ('cf000000-0000-4000-8000-00000000000' || i)::uuid,
-       'cf000000-0000-4000-8000-000000000101', current_date, 4, 3
-from generate_series(3, 8) i;
+-- Later checks = server-graded answers on the published lesson: 3 of 4 right.
+insert into public.assessment_items (id, lesson_id, interaction_type, prompt)
+select ('cf000000-0000-4000-8000-00000000030' || k)::uuid, 'cf000000-0000-4000-8000-000000000101',
+       'single_choice', 'Check ' || k
+from generate_series(1, 4) k;
+insert into private.item_response_log (item_id, user_id, score, responded_at)
+select ('cf000000-0000-4000-8000-00000000030' || k)::uuid,
+       ('cf000000-0000-4000-8000-00000000000' || i)::uuid,
+       case when k = 4 then 0 else 1 end, now()
+from generate_series(3, 8) i, generate_series(1, 4) k;
 
 -- Consent scope.
 select is((select scope from analytics.prompt_quality_consents
