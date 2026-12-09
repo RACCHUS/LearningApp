@@ -1,18 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/models/learning_target.dart';
+import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
+import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/providers/resume_from_app_provider.dart';
+import 'package:learning_pwa/services/pre_reader_audio_service.dart';
 import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/learn/zero_state.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_entry_banner.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
+
+class _RecordingSpeech extends PreReaderAudioService {
+  final List<String> lines = <String>[];
+
+  @override
+  Future<void> speak(
+    String text, {
+    PreReaderTrack track = PreReaderTrack.adult,
+    double? customRate,
+  }) async {
+    lines.add(text);
+  }
+}
 
 class _Auth extends StateNotifier<AuthState> implements AuthNotifier {
   _Auth(super.state);
@@ -217,17 +234,40 @@ void main() {
       );
     });
 
-    testWidgets('reading card Start is no taller than the main choices', (
-      tester,
-    ) async {
+    testWidgets('reading card: one big picture button, a speaker and one '
+        'short label', (tester) async {
       await pump(tester, router());
-      final main = tester.getSize(
-        find.byKey(const Key('zero-explore-learning-btn')),
-      );
+      final card = find.byKey(const Key('pre-reader-entry-card'));
+      // Research rule 1: no cue labels, no "No reading needed" line.
+      final words = tester
+          .widgetList<Text>(
+            find.descendant(of: card, matching: find.byType(Text)),
+          )
+          .map((t) => t.data)
+          .toList();
+      expect(words, [PreReaderEntryBanner.label]);
+      // The picture is a big target (research rule 28: main choices at
+      // least 64 tall); its colour may not outshout the main button
+      // (test/theme/reading_path_colors_test.dart).
       final start = tester.getSize(
         find.byKey(const Key('pre-reader-open-button')),
       );
-      expect(start.height, lessThanOrEqualTo(main.height));
+      expect(start.height, greaterThanOrEqualTo(64));
+      final speaker = tester.getSize(
+        find.byKey(const Key('pre-reader-listen-button')),
+      );
+      expect(speaker.width, greaterThanOrEqualTo(48));
+      expect(speaker.height, greaterThanOrEqualTo(48));
+      expect(
+        find.bySemanticsLabel(PreReaderEntryBanner.startName),
+        findsOneWidget,
+      );
+      // Its own node with a tap action, or screen readers can't press it.
+      final startNode = tester
+          .getSemantics(find.bySemanticsLabel(PreReaderEntryBanner.startName))
+          .getSemanticsData();
+      expect(startNode.label, PreReaderEntryBanner.startName);
+      expect(startNode.hasAction(SemanticsAction.tap), isTrue);
     });
 
     testWidgets('minHeight lifts the block off the top; 0 keeps it there', (
@@ -281,6 +321,22 @@ void main() {
       final note = LearnZeroState.guestNote.toLowerCase();
       expect(note, contains('can keep'));
       expect(note, isNot(contains('everywhere')));
+      // It recommends logging in, in the words of the "Log in" button.
+      expect(note, contains('log in'));
+      expect(note, isNot(contains('sign in')));
+    });
+
+    testWidgets('the guest note can be heard, not only read', (tester) async {
+      final speech = _RecordingSpeech();
+      await pump(
+        tester,
+        router(),
+        overrides: [preReaderAudioServiceProvider.overrideWithValue(speech)],
+      );
+      await tester.tap(find.byKey(const Key('zero-guest-note-listen')));
+      await tester.pump();
+      expect(speech.lines, [LearnZeroState.guestNoteSpoken]);
+      expect(LearnZeroState.guestNoteSpoken.toLowerCase(), contains('log in'));
     });
 
     testWidgets('signed-in learners do not see the guest note', (tester) async {
@@ -651,8 +707,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Learn to read and write'), findsOneWidget);
-    expect(find.text('Start with pictures'), findsOneWidget);
+    expect(find.text(PreReaderEntryBanner.label), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(PreReaderEntryBanner.startName),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('pre-reader-listen-button')), findsOneWidget);
     expect(find.byIcon(Icons.abc_rounded), findsNothing);
     final open = tester.getSize(

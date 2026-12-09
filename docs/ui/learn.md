@@ -10,7 +10,7 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 
 #### A. Zero state (no contexts) — also the first-run experience (F1)
 
-*(Revised in v1.8, 2026-12-06 — see [history/decision-log.md](history/decision-log.md) entries I1, I5 and I7. Built in `lib/widgets/learn/zero_state.dart`, `lib/screens/learn/figure_it_out_screen.dart` and `lib/widgets/literacy/pre_reader_entry_banner.dart`.)*
+*(Revised in v1.8, 2026-12-06 — see [history/decision-log.md](history/decision-log.md) entries I1, I5 and I7; reading card and guest note revised in v1.25, M1 and M2. Built in `lib/widgets/learn/zero_state.dart`, `lib/screens/learn/figure_it_out_screen.dart` and `lib/widgets/literacy/pre_reader_entry_banner.dart`.)*
 
 ```
 ┌──────────────────────────────────────────────────┐
@@ -31,13 +31,13 @@ Content column is **max 720dp wide, centred**. This is a doing screen, not a das
 │   Create your own →    How learning works here → │
 │                                                  │
 │  ┌────────────────────────────────────────────┐  │
-│  │ 📖  Learn to read and write                │  │  ← reading card, own look
-│  │     No reading needed. Listen, tap, look.  │  │
-│  │  [ Start with pictures ]                   │  │
-│  │  ( 🔊 Hear how to start )                  │  │
+│  │ ┌──────────────────────────────┐ ┌──────┐  │  │  ← reading card, own look
+│  │ │        📖  →   (Start)        │ │  🔊  │  │  │
+│  │ └──────────────────────────────┘ └──────┘  │  │
+│  │ Learn with pictures and sound              │  │
 │  └────────────────────────────────────────────┘  │
-│   No account needed. If you log in later, you    │  ← guests only
-│              can keep what you did.              │
+│ 🔊 No account needed, but we suggest you log in  │  ← guests only
+│          so you can keep your work.              │
 └──────────────────────────────────────────────────┘
 ```
 
@@ -46,9 +46,9 @@ In five seconds a first-time visitor should know what is different here, what is
 - **Value line** (body large): how learning works here, in one line. Every part must be true for every goal; don't promise a short check, because not every goal has one.
 - **Offer line**: names what the app offers, so "something" means something. On phones (<600dp) it gives way to the examples when there are any: they say the same thing in less room.
 - **For example:** up to four real goals as small outlined buttons (not `ActionChip`, which Flutter web announces as a checkbox), one each for an exam, a certification, a course and a career. They come from trusted goals that have something to study, first by title (`lib/widgets/learn/example_goals.dart`). They are examples to pick, not recommendations: no ranking or personalisation. A button opens the goal's page, and nothing starts until the learner chooses there. The row is hidden while loading, on error, or when there are none.
-- **Guest note** (guests only, a footer under the reading card so it never pushes the card down): "No account needed. If you log in later, you can keep what you did." It says *can*: a guest's progress reaches an account only if the learner says yes when they log in (§5.1D), so the note must not say logging in keeps it by itself.
+- **Guest note** (guests only, a footer under the reading card so it never pushes the card down): "No account needed, but we suggest you log in so you can keep your work." It recommends logging in (owner, 2026-12-09, M1) and uses "log in" because that is what the button at the top right says. It says *can*: a guest's progress reaches an account only if the learner says yes when they log in (§5.1D), so the note must not say logging in keeps it by itself. A speaker button before it speaks it, and says where the Log in button is, for people who can't read it.
 - **App name**: in the expanded side rail; on screens without the rail (<900dp), as a small line above the title.
-- **Phones (<600dp): the reading card comes straight after the two main choices**, then the examples and links. People who can't read can't read "scroll down", so **Start with pictures** must be on screen without scrolling; the Playwright walk checks it ends above the bottom bar at 375×812 and 375×667. Wider screens keep the order shown above.
+- **Phones (<600dp): the reading card comes straight after the two main choices**, then the examples and links. People who can't read can't read "scroll down", so the card's book picture (**Start with pictures** to screen readers) must be on screen without scrolling; the Playwright walk checks it ends above the bottom bar at 375×812 and 375×667. Wider screens keep the order shown above.
 
  On tablets and desktops (≥600dp) the whole block sits a little above the middle of the visible area instead of at the top with an empty screen below; phones keep it at the top.
 
@@ -61,10 +61,13 @@ This **is onboarding**. There is no welcome screen, setup wizard, daily-goal pic
   - Job pages offer **Start Learning** only on linked goals with something to study. A linked goal with no lessons says "No lessons here yet." and opens the goal's page, where it can still be tracked (2026-12-09, figure-it-out plan FIO-0).
 - **Create your own →** (text link) → custom target/goal creation.
 - **How learning works here →** (text link) → opens Help at a short explainer: how practice, review and the honest knowledge check work. It is a Help topic, not a tour, and never opens by itself.
-- **Reading card** → the path for people learning to read and write (adults first, kids too). It is part of the zero state, not an add-on. Its look is in [visual/colors.md](visual/colors.md#reading-path) and [visual/text.md](visual/text.md):
-  - Title "Learn to read and write" in sentence case. No divider label: people who can't read can't read a label, and adults with low literacy avoid words like "accessible track".
-  - **Start with pictures** is the card's filled button; **Hear how to start** is secondary. The spoken steps tell people to tap the picture button, so it must be the loudest thing in the card — but not louder than the main choices above: it is no taller than they are (52dp) and, in the dark theme, no brighter.
-  - Icon: an open book or a pencil and page, not a child's ABC block.
+- **Reading card** → the pictures path, for people learning to read and write (adults first, kids too). It is part of the zero state, not an add-on. Its rules come from [accessibility/non-reader-research.md](accessibility/non-reader-research.md) (rules 1–5); its look is in [visual/colors.md](visual/colors.md#reading-path) and [visual/text.md](visual/text.md):
+  - **Three things only:** a big picture button (open book and arrow, 88dp tall; its accessible name is "Start with pictures", or "Continue with pictures" once a path is chosen), a speaker button (at least 48dp) and one short label, "Learn with pictures and sound". No cue labels and no "No reading needed" line: people who can't read listen rather than read, and words that name the problem embarrass adults in front of others.
+  - The speaker says what the card is and what to tap, action last ("…To start, tap the big picture of the book."). **The card never speaks by itself:** readers share this screen, and browsers block sound before the first tap.
+  - Only the picture button opens the path; the card background and the speaker never do.
+  - The picture is big, but its colour stands out from the card no more than the main button stands out from the page ([visual/colors.md](visual/colors.md#reading-path)), so readers still see the main choices first.
+  - Icon: an open book, not a child's ABC block.
+- **The pictures path** behind the card ([accessibility/non-reader-research.md](accessibility/non-reader-research.md), "What we propose to build first"): `/literacy/who` asks who is learning (two big pictures, grown-ups and children, spoken question, one tap goes in, one helper line); `/literacy` is the start screen (three big pictures, "Carry on" first when coming back, then "More"; one spoken prompt as it opens; app bar: Home or Back, one "hear it again" speaker (it turns into Stop while speech plays; the floating narration controls are hidden on these two screens because they would cover the pictures), Help, and a helper menu that asks a grown-up to type a number first on the child path). Every activity the old chips offered is on one of the two picture pages.
 - `[?]` opens searchable Help (§5.8). Required on zero-state and active Learn.
 - `[Account]` renders `AccountActions` — avatar with Profile/Settings menu when signed in; "Log in" + Settings icon when signed out/guest. Help sits immediately to its left.
 - The old `/onboarding` URL redirects to `/learn`; no first-run preference gate remains.
@@ -111,7 +114,7 @@ That is the entire viewport. Anything not in that diagram does not appear on Lea
 - **Outside resource step** (`OutsideStepCard`, companion EX-4): under the Continue card, the next part of an outside book or course the learner added to this goal. An offer beside the app's own next step, never instead of it.
 - **Fast recommendation** (`SecondaryFastRecommendationCard`, RESUME-01): when Fast mode would pick a different lesson than the one being resumed.
 - **A suggestion from People** (`SuggestionLine`, v1.9, J1): one quiet line under the Continue card, "Mum suggests: Fractions" with **Open**, only while `people.assignments_in_learn` is on. Never more than one; see §5.2.0.
-- **Reading entry**: a compact card, last on the screen — book icon, "Learn to read and write" and a speaker on one line, a full-width outlined **Start with pictures** (or **Continue with pictures**) button below. It is outlined, not filled, so the Continue card's button stays the most noticeable control. People who can't read must always be able to find it, even after they've started something else.
+- **Reading entry**: the compact reading card, last on the screen — the same book picture button (56dp, outlined, not filled), speaker and label as on the zero state. It is outlined so the Continue card's button stays the most noticeable control. People who can't read must always be able to find it, even after they've started something else.
 
 **The same layout serves non-lesson contexts unchanged** (B2) — only the payload differs, and the orientation line collapses when there are no breadcrumbs:
 

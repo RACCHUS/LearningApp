@@ -53,18 +53,8 @@ class PreReaderNotifier extends StateNotifier<PreReaderProfile> {
     // Synchronize global audio defaults for pre-reader accessibility
     await _audioService.enablePreReaderDefaults(track: track);
 
-    // Give spoken welcome feedback
-    if (track == PreReaderTrack.youth) {
-      await _audioService.speak(
-        'Welcome! You are ready to learn sounds, letters, and fun words!',
-        track: track,
-      );
-    } else {
-      await _audioService.speak(
-        'Welcome! We will start step-by-step with letter sounds and writing.',
-        track: track,
-      );
-    }
+    // No spoken welcome here: the start screen speaks its own short prompt
+    // as it opens, and two speeches in a row cut each other off.
   }
 
   Future<void> disable() async {

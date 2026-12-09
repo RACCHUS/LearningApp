@@ -4,16 +4,19 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/theme/reading_path_colors.dart';
-import 'package:learning_pwa/widgets/literacy/pre_reader_track_picker_dialog.dart';
 
-/// The "Learn to read and write" path on Learn (docs/ui/learn.md §5.1A).
+/// The pictures path's door on Learn (docs/ui/learn.md §5.1A,
+/// docs/ui/accessibility/non-reader-research.md rules 1–5).
+///
+/// One big picture button (Start), one speaker, one short label. People who
+/// can't read hear the card instead of reading it; the label is for helpers
+/// and people who read a little. Nothing here names a problem ("no reading
+/// needed" singled people out), and the card never speaks by itself: readers
+/// share this screen, and browsers block sound before the first tap.
 ///
 /// It has its own paper look ([ReadingPathColors]) because it is a separate
-/// path, not more of the same app. Words are in sentence case and avoid
-/// labels like "accessible" (docs/ui/visual/text.md).
-///
-/// Only the explicit Start button navigates; tapping the card background or
-/// the listen button must never open this path.
+/// path. Only the picture button navigates; the card background and the
+/// speaker never open the path.
 ///
 /// [compact] is the smaller version shown on active Learn under the review
 /// prompt (§5.1B), so the path stays findable after a learner has started
@@ -23,16 +26,23 @@ class PreReaderEntryBanner extends ConsumerWidget {
 
   const PreReaderEntryBanner({super.key, this.compact = false});
 
-  static const String entryInstructions =
-      'Want to learn with pictures and spoken instructions? '
-      'First tap the big Start with pictures button in this box. '
-      'Next choose Adult or Kids. Then press the Start button. '
-      'You can tap the speaker to hear these steps again.';
+  /// The one line of text on the card.
+  static const String label = 'Learn with pictures and sound';
 
+  /// What the speaker says before the path has been chosen. One or two
+  /// short sentences, the action last (research rule 4).
+  static const String entryInstructions =
+      'Learn to read and write, one small step at a time. '
+      'To start, tap the big picture of the book.';
+
+  /// What the speaker says once a path has been chosen on this device.
   static const String continueInstructions =
-      'You have already chosen your learning path. '
-      'Tap the big picture button to continue learning. '
-      'Tap the speaker to hear these instructions again.';
+      'To carry on learning to read and write, '
+      'tap the big picture of the book.';
+
+  /// Accessible names of the picture button (screen readers, browser tests).
+  static const String startName = 'Start with pictures';
+  static const String continueName = 'Continue with pictures';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -41,224 +51,126 @@ class PreReaderEntryBanner extends ConsumerWidget {
     final profile = ref.watch(preReaderProvider);
 
     void openTrack() {
-      if (profile.enabled) {
-        context.go('/literacy');
-      } else {
-        PreReaderTrackPickerDialog.show(context);
-      }
+      // `go`, not `push`: the address bar then shows the screen, so the
+      // browser's Back button and a reload both work. Its own back arrow
+      // returns to Learn.
+      context.go(profile.enabled ? '/literacy' : '/literacy/who');
     }
 
     void listen() => ref
         .read(preReaderProvider.notifier)
         .speak(profile.enabled ? continueInstructions : entryInstructions);
 
-    final title = profile.enabled
-        ? 'Keep reading and writing'
-        : 'Learn to read and write';
+    final pictureHeight = compact ? 56.0 : 88.0;
+    final iconSize = compact ? 32.0 : 52.0;
+    final radius = BorderRadius.circular(compact ? 14 : 16);
 
-    final decoration = BoxDecoration(
-      color: colors.card,
-      borderRadius: BorderRadius.circular(DesignTokens.radiusXl),
-      border: Border.all(color: colors.border, width: 2),
-    );
-
-    final startStyle = FilledButton.styleFrom(
-      backgroundColor: colors.button,
-      foregroundColor: colors.onButton,
-    );
-
-    final startLabel = profile.enabled
-        ? 'Continue with pictures'
-        : 'Start with pictures';
-
-    if (compact) {
-      return Container(
-        key: const Key('pre-reader-entry-card'),
-        decoration: decoration,
-        padding: const EdgeInsets.fromLTRB(
-          DesignTokens.space3,
-          DesignTokens.space1,
-          DesignTokens.space2,
-          DesignTokens.space3,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
+    // The picture is the Start button. On full Learn it is filled; on active
+    // Learn it is outlined, so the Continue card's button stays the most
+    // noticeable control (§7.1).
+    final picture = Semantics(
+      container: true,
+      button: true,
+      label: profile.enabled ? continueName : startName,
+      excludeSemantics: true,
+      // Excluding the children drops the InkWell's tap action, so give it
+      // back here, or screen readers and browser tests can't press it.
+      onTap: openTrack,
+      child: SizedBox(
+        height: pictureHeight,
+        child: Material(
+          color: compact ? Colors.transparent : colors.button,
+          shape: RoundedRectangleBorder(
+            borderRadius: radius,
+            side: compact
+                ? BorderSide(color: colors.border, width: 1.5)
+                : BorderSide.none,
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            key: const Key('pre-reader-open-button'),
+            onTap: openTrack,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                // Material icons, not emoji: emoji make Flutter web download
+                // ~430 KB of fallback fonts on the very first screen. An open
+                // book suits adults and kids; an ABC block reads as a
+                // children's app.
                 Icon(
                   Icons.menu_book_rounded,
-                  size: 28,
-                  color: colors.text,
-                  semanticLabel: 'Book',
+                  size: iconSize,
+                  color: compact ? colors.text : colors.onButton,
                 ),
-                const SizedBox(width: DesignTokens.space3),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: colors.text,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  key: const Key('pre-reader-listen-button'),
-                  tooltip: 'Hear how to start',
-                  onPressed: listen,
-                  color: colors.text,
-                  icon: const Icon(Icons.volume_up_rounded),
+                const SizedBox(width: DesignTokens.space2),
+                Icon(
+                  Icons.arrow_forward_rounded,
+                  size: iconSize * 0.62,
+                  color: compact ? colors.text : colors.onButton,
                 ),
               ],
             ),
-            Padding(
-              padding: const EdgeInsets.only(right: DesignTokens.space1),
-              // Outlined here, not filled: on active Learn the Continue card's
-              // button must stay the most noticeable control (§7.1).
-              child: OutlinedButton.icon(
-                key: const Key('pre-reader-open-button'),
-                onPressed: openTrack,
-                icon: const Icon(Icons.touch_app_rounded),
-                label: Text(startLabel),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                  foregroundColor: colors.text,
-                  side: BorderSide(color: colors.border, width: 1.5),
-                  textStyle: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
-      );
-    }
+      ),
+    );
+
+    final speaker = SizedBox(
+      width: compact ? 56 : 64,
+      height: pictureHeight,
+      child: OutlinedButton(
+        key: const Key('pre-reader-listen-button'),
+        onPressed: listen,
+        style: OutlinedButton.styleFrom(
+          padding: EdgeInsets.zero,
+          foregroundColor: colors.text,
+          side: BorderSide(color: colors.border, width: 1.5),
+          shape: RoundedRectangleBorder(borderRadius: radius),
+        ),
+        child: Tooltip(
+          message: 'Hear this',
+          child: Icon(Icons.volume_up_rounded, size: compact ? 28 : 34),
+        ),
+      ),
+    );
 
     return Container(
       key: const Key('pre-reader-entry-card'),
-      decoration: decoration,
-      padding: const EdgeInsets.all(DesignTokens.space4),
+      decoration: BoxDecoration(
+        color: colors.card,
+        borderRadius: BorderRadius.circular(DesignTokens.radiusXl),
+        border: Border.all(color: colors.border, width: 2),
+      ),
+      padding: EdgeInsets.all(
+        compact ? DesignTokens.space2 : DesignTokens.space3,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Container(
-                width: 64,
-                height: 64,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: colors.button,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                // Material icons, not emoji: emoji make Flutter web download
-                // ~430 KB of Noto fallback fonts on the very first screen.
-                // An open book suits adults and kids; an ABC block reads as
-                // a children's app.
-                child: Icon(
-                  Icons.menu_book_rounded,
-                  size: 40,
-                  color: colors.onButton,
-                  semanticLabel: 'Book',
-                ),
-              ),
-              const SizedBox(width: DesignTokens.space3),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: colors.text,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    _PictureCues(
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: colors.mutedText,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              Expanded(child: picture),
+              const SizedBox(width: DesignTokens.space2),
+              speaker,
             ],
           ),
-          const SizedBox(height: DesignTokens.space3),
-          Text(
-            profile.enabled
-                ? 'Use pictures and sound to keep learning.'
-                : 'No reading needed. Listen, tap, look.',
-            style: theme.textTheme.bodyMedium?.copyWith(color: colors.text),
-          ),
-          const SizedBox(height: DesignTokens.space3),
-          // The spoken steps say "tap the big Start with pictures button",
-          // so it is the loudest control in the card, but no taller than the
-          // main choices above it (52): the card must not outshout them.
-          FilledButton.icon(
-            key: const Key('pre-reader-open-button'),
-            onPressed: openTrack,
-            icon: const Icon(Icons.touch_app_rounded, size: 24),
-            label: Text(startLabel),
-            style: startStyle.copyWith(
-              minimumSize: const WidgetStatePropertyAll(Size.fromHeight(52)),
-              textStyle: const WidgetStatePropertyAll(
-                TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-              ),
-            ),
-          ),
           const SizedBox(height: DesignTokens.space2),
-          OutlinedButton.icon(
-            key: const Key('pre-reader-listen-button'),
-            onPressed: listen,
-            icon: const Icon(Icons.volume_up_rounded, size: 24),
-            label: const Text('Hear how to start'),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size.fromHeight(48),
-              foregroundColor: colors.text,
-              side: BorderSide(color: colors.border, width: 1.5),
-              textStyle: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-              ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            child: Text(
+              label,
+              style:
+                  (compact
+                          ? theme.textTheme.bodyMedium
+                          : theme.textTheme.titleSmall)
+                      ?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: colors.text,
+                      ),
             ),
           ),
         ],
       ),
-    );
-  }
-}
-
-/// "Listen • Tap • Pictures" with an icon before each word.
-class _PictureCues extends StatelessWidget {
-  final TextStyle? style;
-
-  const _PictureCues({this.style});
-
-  @override
-  Widget build(BuildContext context) {
-    final size = (style?.fontSize ?? 14) + 4;
-    final color = style?.color;
-    Widget cue(IconData icon, String word) => Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: size, color: color),
-        const SizedBox(width: 4),
-        Text(word, style: style),
-      ],
-    );
-    return Wrap(
-      spacing: 10,
-      runSpacing: 4,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        cue(Icons.hearing_rounded, 'Listen'),
-        Text('•', style: style),
-        cue(Icons.touch_app_rounded, 'Tap'),
-        Text('•', style: style),
-        cue(Icons.image_outlined, 'Pictures'),
-      ],
     );
   }
 }

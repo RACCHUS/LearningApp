@@ -126,15 +126,19 @@ def test_guest_navigation_and_explicit_pre_reader_routing(page: Page):
         expect(rail(page, label)).to_have_attribute("aria-current", "true")
         expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
 
-    # Explicit pre-reader entry: a path must be chosen before starting.
+    # Explicit pre-reader entry: the big book picture opens "who is
+    # learning", which speaks its question; one tap on a picture goes in.
     page.get_by_role("button", name=re.compile("Start with pictures", re.IGNORECASE)).click()
-    start = page.get_by_role("button", name=re.compile("Start Learning"))
-    expect(start).to_have_attribute("aria-disabled", "true")
-    expect(page.get_by_role("button", name="Pause spoken guidance")).to_be_attached()
-    page.get_by_role("button", name=re.compile("Adult Learning")).click()
-    expect(start).not_to_have_attribute("aria-disabled", "true")
-    start.click()
+    expect_route(page, "/literacy/who")
+    expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
+    # Its own speaker ("Stop" while it talks) replaces the floating
+    # controls, which would cover the pictures here.
+    expect(page.get_by_role("button", name=re.compile(r"^(Stop|Hear this again)$"))).to_be_visible()
+    page.get_by_role("button", name="Grown-up", exact=True).click()
     expect_route(page, "/literacy")
+    # The start screen keeps Help and offers three pictures plus More.
+    expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
+    expect(page.get_by_role("button", name="More", exact=True)).to_be_visible()
 
     # The choice persists in browser storage across a full reload, Learn
     # offers to continue it, and ordinary navigation is not hijacked.
@@ -215,3 +219,27 @@ def test_guest_deep_link_to_practice_exam_requires_registration(page: Page):
     expect(announced(page, re.compile("only once, so it needs an account"))).to_be_visible()
     expect(page.get_by_role("button", name=re.compile(r"^Sign In .{1,3} Register"))).to_be_visible()
     expect(page.get_by_role("button", name=re.compile(r"\b(Start|Begin)\b.*(exam|simulation|attempt)", re.I))).to_have_count(0)
+
+
+@pytest.mark.parametrize("height", [812, 667])
+def test_guest_phone_sees_the_reading_card_without_scrolling(page: Page, height: int):
+    """docs/ui/learn.md §5.1A: people who can't read can't read "scroll
+    down", so on a phone the book picture must be on screen above the bottom
+    navigation, and the pictures that follow must fit without scrolling."""
+    page.set_viewport_size({"width": 375, "height": height})
+    open_app(page)
+    book = page.get_by_role("button", name="Start with pictures", exact=True)
+    expect(book).to_be_visible()
+    nav_top = page.get_by_role("tab", name=re.compile(r"^Learn\b")).bounding_box()["y"]
+    box = book.bounding_box()
+    assert box["height"] >= 64, box
+    assert box["y"] + box["height"] <= nav_top, (box, nav_top)
+
+    book.click()
+    expect_route(page, "/literacy/who")
+    page.get_by_role("button", name="Grown-up", exact=True).click()
+    expect_route(page, "/literacy")
+    more = page.get_by_role("button", name="More", exact=True)
+    expect(more).to_be_visible()
+    box = more.bounding_box()
+    assert box["y"] + box["height"] <= height, (box, height)

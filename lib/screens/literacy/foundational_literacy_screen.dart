@@ -1,26 +1,31 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
-import 'package:learning_pwa/widgets/help/spoken_help_entry.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/phonics_item.dart';
 import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
-import 'package:learning_pwa/theme/design_tokens.dart';
-import 'package:learning_pwa/widgets/literacy/audio_phonics_widget.dart';
-import 'package:learning_pwa/widgets/literacy/cvc_blending_widget.dart';
-import 'package:learning_pwa/widgets/literacy/letter_tracing_canvas.dart';
-import 'package:learning_pwa/widgets/literacy/personal_id_form_widget.dart';
-import 'package:learning_pwa/widgets/literacy/pre_reader_track_picker_dialog.dart';
-import 'package:learning_pwa/widgets/literacy/survival_words_widget.dart';
-import 'package:learning_pwa/widgets/literacy/karaoke_story_reader_widget.dart';
-import 'package:learning_pwa/widgets/literacy/oral_diagnostic_widget.dart';
-import 'package:learning_pwa/widgets/literacy/caseworker_setup_dialog.dart';
-import 'package:learning_pwa/widgets/literacy/pre_reader_picture_grid_widget.dart';
 import 'package:learning_pwa/services/community/field_pilot_service.dart';
 import 'package:learning_pwa/services/community/outcome_assessment_service.dart';
-import 'package:learning_pwa/widgets/community/pilot_progress_card.dart';
+import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/theme/reading_path_colors.dart';
 import 'package:learning_pwa/widgets/community/before_after_assessment_widget.dart';
 import 'package:learning_pwa/widgets/community/pilot_outcome_dashboard.dart';
+import 'package:learning_pwa/widgets/community/pilot_progress_card.dart';
+import 'package:learning_pwa/widgets/help/help_action.dart';
+import 'package:learning_pwa/widgets/literacy/global_narration_controls.dart';
+import 'package:learning_pwa/widgets/literacy/picture_path_speaker.dart';
+import 'package:learning_pwa/widgets/literacy/audio_phonics_widget.dart';
+import 'package:learning_pwa/widgets/literacy/caseworker_setup_dialog.dart';
+import 'package:learning_pwa/widgets/literacy/cvc_blending_widget.dart';
+import 'package:learning_pwa/widgets/literacy/karaoke_story_reader_widget.dart';
+import 'package:learning_pwa/widgets/literacy/letter_tracing_canvas.dart';
+import 'package:learning_pwa/widgets/literacy/oral_diagnostic_widget.dart';
+import 'package:learning_pwa/widgets/literacy/personal_id_form_widget.dart';
+import 'package:learning_pwa/widgets/literacy/pre_reader_picture_grid_widget.dart';
+import 'package:learning_pwa/widgets/literacy/survival_words_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum LiteracyHubSection {
   letters,
@@ -33,6 +38,119 @@ enum LiteracyHubSection {
   pilot,
 }
 
+/// One big picture on the start screen. [subTab] 1 opens Letters at finger
+/// tracing ("Draw").
+class LiteracyHubTile {
+  final String id;
+  final LiteracyHubSection section;
+  final int subTab;
+  final String label;
+  final String spokenName;
+  final IconData? icon;
+  final String? glyph;
+
+  const LiteracyHubTile({
+    required this.id,
+    required this.section,
+    required this.label,
+    required this.spokenName,
+    this.subTab = 0,
+    this.icon,
+    this.glyph,
+  });
+}
+
+const _letters = LiteracyHubTile(
+  id: 'letters',
+  section: LiteracyHubSection.letters,
+  label: 'Letters',
+  spokenName: 'Letters and their sounds.',
+  glyph: 'Aa',
+);
+const _draw = LiteracyHubTile(
+  id: 'draw',
+  section: LiteracyHubSection.letters,
+  subTab: 1,
+  label: 'Draw',
+  spokenName: 'Draw letters with your finger.',
+  icon: Icons.draw_rounded,
+);
+const _words = LiteracyHubTile(
+  id: 'words',
+  section: LiteracyHubSection.blending,
+  label: 'Words',
+  spokenName: 'Put sounds together to make words.',
+  glyph: 'c·a·t',
+);
+const _signs = LiteracyHubTile(
+  id: 'signs',
+  section: LiteracyHubSection.survival,
+  label: 'Signs',
+  spokenName: 'Signs you see every day, like exit and stop.',
+  icon: Icons.signpost_rounded,
+);
+const _myName = LiteracyHubTile(
+  id: 'my-name',
+  section: LiteracyHubSection.personalId,
+  label: 'My name',
+  spokenName: 'Write your name, address and phone number.',
+  icon: Icons.badge_rounded,
+);
+const _stories = LiteracyHubTile(
+  id: 'stories',
+  section: LiteracyHubSection.stories,
+  label: 'Stories',
+  spokenName: 'Short stories, read out loud.',
+  icon: Icons.auto_stories_rounded,
+);
+const _lifeSkills = LiteracyHubTile(
+  id: 'life-skills',
+  section: LiteracyHubSection.topics,
+  label: 'Life skills',
+  spokenName: 'Driving, money, health and safety.',
+  icon: Icons.directions_car_rounded,
+);
+const _check = LiteracyHubTile(
+  id: 'check',
+  section: LiteracyHubSection.diagnostic,
+  label: 'Quick check',
+  spokenName: 'Three picture questions to find where to start.',
+  icon: Icons.flag_rounded,
+);
+
+/// The start screen's three pictures and the "More" page, per track
+/// (docs/ui/accessibility/non-reader-research.md rule 10): at most three big
+/// choices first, everything else one tap away. Every tile is in one of the
+/// two lists, so nothing the old chips offered is lost.
+const Map<PreReaderTrack, List<LiteracyHubTile>> literacyHubMain = {
+  PreReaderTrack.adult: [_letters, _words, _signs],
+  PreReaderTrack.youth: [_letters, _draw, _stories],
+};
+const Map<PreReaderTrack, List<LiteracyHubTile>> literacyHubMore = {
+  PreReaderTrack.adult: [_draw, _myName, _stories, _lifeSkills, _check],
+  PreReaderTrack.youth: [_words, _signs, _myName, _lifeSkills, _check],
+};
+const List<LiteracyHubTile> _allTiles = [
+  _letters,
+  _draw,
+  _words,
+  _signs,
+  _myName,
+  _stories,
+  _lifeSkills,
+  _check,
+];
+
+/// The pictures path's start screen and its activities
+/// (docs/ui/accessibility/non-reader-research.md, "What we propose to build
+/// first").
+///
+/// Start page: three big pictures ("Carry on" first when coming back), then
+/// "More". It speaks one short prompt as it opens. The app bar holds the
+/// same four things on every page: Home or Back, one "hear it again"
+/// speaker, Help, and a helper menu (behind a grown-up check on the child
+/// path). Opening an activity swaps the pictures for it; Back returns to the
+/// pictures.
 class FoundationalLiteracyScreen extends ConsumerStatefulWidget {
   final LiteracyHubSection? initialSection;
   final FieldPilotService? pilotService;
@@ -45,379 +163,869 @@ class FoundationalLiteracyScreen extends ConsumerStatefulWidget {
     this.outcomeService,
   });
 
+  static const String lastTileKey = 'pre_reader_last_tile';
+
+  static const String startPrompt = 'Pick what to learn. Tap a picture.';
+  static const String startPromptYouth = 'Pick a game. Tap a picture.';
+  static const String carryOnPrompt =
+      'To carry on, tap the big picture. '
+      'To pick something else, tap another picture.';
+
   @override
   ConsumerState<FoundationalLiteracyScreen> createState() =>
       _FoundationalLiteracyScreenState();
 }
 
 class _FoundationalLiteracyScreenState
-    extends ConsumerState<FoundationalLiteracyScreen> {
+    extends ConsumerState<FoundationalLiteracyScreen>
+    with SingleTickerProviderStateMixin {
   late final FieldPilotService _pilotService;
   late final OutcomeAssessmentService _outcomeService;
-  LiteracyHubSection _activeSection = LiteracyHubSection.letters;
+  late final AnimationController _pulse;
+
+  /// Null on the picture pages.
+  LiteracyHubSection? _activeSection;
+  bool _showMore = false;
+  LiteracyHubTile? _carryOn;
   int _activeItemIndex = 0;
-  int _activeLetterSubTab = 0; // 0: Sound & Picture, 1: Finger Tracing
+  int _activeLetterSubTab = 0; // 0: sounds and pictures, 1: finger tracing
 
   @override
   void initState() {
     super.initState();
     _pilotService = widget.pilotService ?? FieldPilotService();
     _outcomeService = widget.outcomeService ?? OutcomeAssessmentService();
-    if (widget.initialSection != null) {
-      _activeSection = widget.initialSection!;
-    }
+    _activeSection = widget.initialSection;
+    // The speaker pulses as a page opens: a visual pointer that still works
+    // when sound is off or the browser blocked it (rules 22–23).
+    _pulse = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1800),
+    );
+    _loadCarryOn();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && ref.read(preReaderProvider).autoSpeakScreens) {
-        _announceCurrentActivity();
+      if (!mounted) return;
+      _pulse.forward(from: 0);
+      if (ref.read(preReaderProvider).autoSpeakScreens) _announce();
+    });
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  Future<void> _loadCarryOn() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final id = prefs.getString(FoundationalLiteracyScreen.lastTileKey);
+      final tile = _allTiles.where((t) => t.id == id).firstOrNull;
+      if (mounted && tile != null) setState(() => _carryOn = tile);
+    } catch (_) {
+      // No saved place; the start page shows Letters first.
+    }
+  }
+
+  Future<void> _saveCarryOn(LiteracyHubTile tile) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(FoundationalLiteracyScreen.lastTileKey, tile.id);
+    } catch (_) {}
+  }
+
+  PreReaderTrack get _track => ref.read(preReaderProvider).track;
+
+  /// The start page's pictures: "Carry on" (if any) and then the track's
+  /// main pictures without it, three in all.
+  List<LiteracyHubTile> _startTiles(PreReaderTrack track) {
+    final main = literacyHubMain[track]!;
+    final carryOn = _carryOn;
+    if (carryOn == null) return main;
+    return [carryOn, ...main.where((t) => t.id != carryOn.id)].take(3).toList();
+  }
+
+  /// Everything not on the start page.
+  List<LiteracyHubTile> _moreTiles(PreReaderTrack track) {
+    final shown = _startTiles(track).map((t) => t.id).toSet();
+    return _allTiles.where((t) => !shown.contains(t.id)).toList();
+  }
+
+  /// One short instruction per page, action last, in one pattern
+  /// (rules 15–16).
+  String _currentInstruction() {
+    final section = _activeSection;
+    if (section == null) {
+      if (_showMore) return FoundationalLiteracyScreen.startPrompt;
+      if (_carryOn != null) return FoundationalLiteracyScreen.carryOnPrompt;
+      return _track == PreReaderTrack.youth
+          ? FoundationalLiteracyScreen.startPromptYouth
+          : FoundationalLiteracyScreen.startPrompt;
+    }
+    switch (section) {
+      case LiteracyHubSection.letters:
+        final letter = foundationalPhonicsCatalog[_activeItemIndex].letter;
+        return _activeLetterSubTab == 0
+            ? 'Letter $letter. Listen to the sound, '
+                  'then tap the picture that starts with it.'
+            : 'Letter $letter. To write it, follow the dot with your finger.';
+      case LiteracyHubSection.blending:
+        return 'Words. Tap each sound to hear it, '
+            'then put the sounds together.';
+      case LiteracyHubSection.survival:
+        return 'Signs. To hear what a sign says, tap it.';
+      case LiteracyHubSection.personalId:
+        return 'My name. Practice writing your name, address and phone number.';
+      case LiteracyHubSection.stories:
+        return 'Stories. To hear a line, tap the play button.';
+      case LiteracyHubSection.diagnostic:
+        return 'Quick check. Answer three picture questions '
+            'to find where to start.';
+      case LiteracyHubSection.topics:
+        return 'Life skills. To learn about driving, money, health or safety, '
+            'tap a picture.';
+      case LiteracyHubSection.pilot:
+        return 'Field pilot. Practice and see how much you have learned.';
+    }
+  }
+
+  void _announce() =>
+      ref.read(preReaderProvider.notifier).speak(_currentInstruction());
+
+  /// The letter activities (sounds and tracing) speak their own prompt as
+  /// they open and when the letter changes; speaking ours too would cut it
+  /// off. "Hear this again" still says ours.
+  bool get _activitySpeaksItself =>
+      _activeSection == LiteracyHubSection.letters;
+
+  void _afterPageChange() {
+    _pulse.forward(from: 0);
+    if (ref.read(preReaderProvider).autoSpeakScreens &&
+        !_activitySpeaksItself) {
+      _announce();
+    }
+  }
+
+  void _openTile(LiteracyHubTile tile) {
+    setState(() {
+      _activeSection = tile.section;
+      if (tile.section == LiteracyHubSection.letters) {
+        _activeLetterSubTab = tile.subTab;
       }
     });
+    _saveCarryOn(tile);
+    _carryOn = tile;
+    _afterPageChange();
   }
 
-  void _announceCurrentActivity() {
-    final notifier = ref.read(preReaderProvider.notifier);
-    switch (_activeSection) {
-      case LiteracyHubSection.letters:
-        final item = foundationalPhonicsCatalog[_activeItemIndex];
-        if (_activeLetterSubTab == 0) {
-          notifier.speak(
-            'Letter ${item.letter}. Sound matching. Tap the picture that matches the sound.',
-          );
-        } else {
-          notifier.speak(
-            'Letter ${item.letter}. Finger tracing. Follow the glowing dot to write the letter.',
-          );
-        }
-        break;
-      case LiteracyHubSection.blending:
-        notifier.speak(
-          'Word Blending. Tap each sound card to hear the letters, then blend them together.',
-        );
-        break;
-      case LiteracyHubSection.survival:
-        notifier.speak(
-          'Survival Safety Signs. Learn to recognize EXIT, RESTROOM, STOP, and emergency signs.',
-        );
-        break;
-      case LiteracyHubSection.personalId:
-        notifier.speak(
-          'My Name and Info. Practice writing and orally spelling your own personal information.',
-        );
-        break;
-      case LiteracyHubSection.stories:
-        notifier.speak(
-          'Connected Stories. Read along line by line with karaoke highlighting, or tap any word to hear it pronounced.',
-        );
-        break;
-      case LiteracyHubSection.diagnostic:
-        notifier.speak(
-          'Placement Check. Answer three quick visual questions to find your personalized starting point.',
-        );
-        break;
-      case LiteracyHubSection.topics:
-        notifier.speak(
-          'Life Topics. Tap any picture card to explore citizenship, driver rules, safety, and money skills.',
-        );
-        break;
-      case LiteracyHubSection.pilot:
-        notifier.speak(
-          'Field Pilot and Learning Gain. Practice vocational skills and evaluate your measured improvement.',
-        );
-        break;
-    }
-  }
-
-  void _switchSection(LiteracyHubSection section) {
+  void _back() {
     setState(() {
-      _activeSection = section;
+      if (_activeSection != null) {
+        _activeSection = null;
+      } else {
+        _showMore = false;
+      }
     });
-    if (ref.read(preReaderProvider).autoSpeakScreens) {
-      _announceCurrentActivity();
+    _afterPageChange();
+  }
+
+  void _showMorePage() {
+    setState(() => _showMore = true);
+    _afterPageChange();
+  }
+
+  Future<void> _openHelperMenu() async {
+    if (_track == PreReaderTrack.youth) {
+      final ok = await GrownUpGate.check(context, ref);
+      if (!ok || !mounted) return;
     }
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) => Consumer(
+        builder: (context, ref, _) {
+          final autoSpeak = ref.watch(preReaderProvider).autoSpeakScreens;
+          return SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  key: const Key('literacy-change-who'),
+                  leading: const Icon(Icons.people_alt_rounded),
+                  title: const Text('Change who is learning'),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    context.push('/literacy/who');
+                  },
+                ),
+                SwitchListTile(
+                  key: const Key('literacy-auto-speak'),
+                  secondary: const Icon(Icons.record_voice_over_rounded),
+                  title: const Text('Speak each screen by itself'),
+                  value: autoSpeak,
+                  onChanged: (_) =>
+                      ref.read(preReaderProvider.notifier).toggleAutoSpeak(),
+                ),
+                ListTile(
+                  key: const Key('literacy-caseworker-btn'),
+                  leading: const Icon(Icons.admin_panel_settings_outlined),
+                  title: const Text('Helper setup (shared device)'),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    CaseworkerSetupDialog.show(context);
+                  },
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
     final profile = ref.watch(preReaderProvider);
-    final activeItem = foundationalPhonicsCatalog[_activeItemIndex];
+    final onPictures = _activeSection == null;
+    final onStartPage = onPictures && !_showMore;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Row(
-          children: [
-            Text(
-              profile.track == PreReaderTrack.youth ? '🎒' : '💼',
-              style: const TextStyle(fontSize: 22),
-            ),
-            const SizedBox(width: DesignTokens.space2),
-            Text(
-              profile.track == PreReaderTrack.youth
-                  ? 'Youth Phonics & ABCs'
-                  : 'Foundational Literacy',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
+    return HidesGlobalNarrationControls(
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          leading: onStartPage
+              ? IconButton(
+                  key: const Key('literacy-home'),
+                  tooltip: 'Back to Learn',
+                  iconSize: 28,
+                  icon: const Icon(Icons.home_rounded),
+                  onPressed: () => context.go('/learn'),
+                )
+              : IconButton(
+                  key: const Key('literacy-back'),
+                  tooltip: 'Back to the pictures',
+                  iconSize: 28,
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  onPressed: _back,
+                ),
+          actions: [
+            ScaleTransition(
+              scale: TweenSequence<double>([
+                TweenSequenceItem(tween: Tween(begin: 1, end: 1.18), weight: 1),
+                TweenSequenceItem(tween: Tween(begin: 1.18, end: 1), weight: 1),
+                TweenSequenceItem(tween: Tween(begin: 1, end: 1.18), weight: 1),
+                TweenSequenceItem(tween: Tween(begin: 1.18, end: 1), weight: 1),
+              ]).animate(_pulse),
+              child: PicturePathSpeaker(
+                key: const Key('literacy-hear-again'),
+                filled: true,
+                onHearAgain: _announce,
               ),
             ),
+            const HelpAction(),
+            IconButton(
+              key: const Key('literacy-helper-menu'),
+              tooltip: 'Helper settings',
+              icon: const Icon(Icons.more_vert_rounded),
+              onPressed: _openHelperMenu,
+            ),
+            const SizedBox(width: DesignTokens.space1),
           ],
         ),
-        actions: [
-          IconButton(
-            key: const Key('literacy-home'),
-            tooltip: 'Return to Learn home',
-            icon: const Icon(Icons.home_rounded, size: 28),
-            onPressed: () => context.go('/learn'),
-          ),
-          IconButton(
-            key: const Key('literacy-caseworker-btn'),
-            tooltip: 'Caseworker & Tutor Setup',
-            icon: const Icon(Icons.admin_panel_settings_outlined),
-            onPressed: () => CaseworkerSetupDialog.show(context),
-          ),
-          IconButton(
-            tooltip: 'Switch between Adult and Youth tracks',
-            icon: const Icon(Icons.swap_horiz),
-            onPressed: () => PreReaderTrackPickerDialog.show(context),
-          ),
-          IconButton(
-            tooltip: 'Hear page instructions',
-            icon: const Icon(Icons.volume_up, size: 26),
-            onPressed: _announceCurrentActivity,
-          ),
-          IconButton(
-            tooltip:
-                profile.autoSpeakScreens ? 'Auto-speak ON' : 'Auto-speak OFF',
-            icon: Icon(
-              profile.autoSpeakScreens ? Icons.volume_up : Icons.volume_off,
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: onPictures
+                  ? _PicturePage(
+                      key: ValueKey(_showMore ? 'more' : 'start'),
+                      tiles: _showMore
+                          ? _moreTiles(profile.track)
+                          : _startTiles(profile.track),
+                      firstIsCarryOn: !_showMore && _carryOn != null,
+                      youth: profile.track == PreReaderTrack.youth,
+                      onOpen: _openTile,
+                      onMore: _showMore ? null : _showMorePage,
+                      onSpeakTile: (tile) => ref
+                          .read(preReaderProvider.notifier)
+                          .speak(tile.spokenName),
+                    )
+                  : ListView(
+                      padding: const EdgeInsets.all(DesignTokens.space4),
+                      children: _sectionContent(context),
+                    ),
             ),
-            onPressed: () {
-              ref.read(preReaderProvider.notifier).toggleAutoSpeak();
-            },
-          ),
-        ],
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: ListView(
-            padding: const EdgeInsets.all(DesignTokens.space4),
-            children: [
-              const SpokenHelpEntry(),
-              const SizedBox(height: DesignTokens.space3),
-              // Top Category Navigation Bar
-              Wrap(
-                spacing: DesignTokens.space2,
-                runSpacing: DesignTokens.space2,
-                children: [
-                    _buildHubNavChip(
-                      label: '🔤 Letters (A-Z)',
-                      section: LiteracyHubSection.letters,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildHubNavChip(
-                      label: '🧩 Word Blending',
-                      section: LiteracyHubSection.blending,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildHubNavChip(
-                      label: '🛑 Survival Signs',
-                      section: LiteracyHubSection.survival,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildHubNavChip(
-                      label: '📝 My Name & Info',
-                      section: LiteracyHubSection.personalId,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildHubNavChip(
-                      label: '📖 Stories',
-                      section: LiteracyHubSection.stories,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildHubNavChip(
-                      label: '🎯 Placement Check',
-                      section: LiteracyHubSection.diagnostic,
-                      colorScheme: colorScheme,
-                    ),
-                    _buildHubNavChip(
-                      label: '🌟 Life Topics',
-                      section: LiteracyHubSection.topics,
-                      colorScheme: colorScheme,
-                    ),
-                    // LiteracyHubSection.pilot has no chip: it is a tool for
-                    // running a pilot, not a lesson (PARKED_FEATURES.md).
-                ],
-              ),
-              const SizedBox(height: DesignTokens.space4),
-
-              // Content according to active section
-              if (_activeSection == LiteracyHubSection.letters) ...[
-                // Letter Carousel selector (all 26 letters A-Z)
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: foundationalPhonicsCatalog
-                        .asMap()
-                        .entries
-                        .map((entry) {
-                      final index = entry.key;
-                      final item = entry.value;
-                      final isSelected = index == _activeItemIndex;
-
-                      return Padding(
-                        padding:
-                            const EdgeInsets.only(right: DesignTokens.space2),
-                        child: FilterChip(
-                          selected: isSelected,
-                          label: Text(
-                            item.letter,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: isSelected
-                                  ? colorScheme.onPrimary
-                                  : colorScheme.onSurface,
-                            ),
-                          ),
-                          selectedColor: colorScheme.primary,
-                          onSelected: (_) {
-                            setState(() {
-                              _activeItemIndex = index;
-                            });
-                            _announceCurrentActivity();
-                          },
-                        ),
-                      );
-                    }).toList(),
-                  ),
-                ),
-                const SizedBox(height: DesignTokens.space3),
-
-                // Sub-activity selector tabs (Sound & Picture vs Finger Tracing)
-                SegmentedButton<int>(
-                  segments: const [
-                    ButtonSegment<int>(
-                      value: 0,
-                      icon: Icon(Icons.hearing),
-                      label: Text('Sound & Picture'),
-                    ),
-                    ButtonSegment<int>(
-                      value: 1,
-                      icon: Icon(Icons.edit),
-                      label: Text('Finger Tracing'),
-                    ),
-                  ],
-                  selected: {_activeLetterSubTab},
-                  onSelectionChanged: (set) {
-                    setState(() {
-                      _activeLetterSubTab = set.first;
-                    });
-                    _announceCurrentActivity();
-                  },
-                ),
-                const SizedBox(height: DesignTokens.space4),
-
-                if (_activeLetterSubTab == 0)
-                  AudioPhonicsWidget(
-                    key: ValueKey('phonics-${activeItem.letter}'),
-                    item: activeItem,
-                    onCompleted: () {
-                      if (_activeItemIndex <
-                          foundationalPhonicsCatalog.length - 1) {
-                        final completedIndex = _activeItemIndex;
-                        Future.delayed(const Duration(seconds: 2), () {
-                          // Never jump the learner to a different letter after
-                          // they have switched activity or made another choice.
-                          if (!mounted ||
-                              _activeSection != LiteracyHubSection.letters ||
-                              _activeLetterSubTab != 0 ||
-                              _activeItemIndex != completedIndex) {
-                            return;
-                          }
-                          setState(() => _activeItemIndex++);
-                          if (ref.read(preReaderProvider).autoSpeakScreens) {
-                            _announceCurrentActivity();
-                          }
-                        });
-                      }
-                    },
-                  )
-                else
-                  LetterTracingCanvas(
-                    key: ValueKey('tracing-${activeItem.letter}'),
-                    letter: activeItem.letter,
-                  ),
-              ] else if (_activeSection == LiteracyHubSection.blending) ...[
-                const CvcBlendingWidget(),
-              ] else if (_activeSection == LiteracyHubSection.survival) ...[
-                const SurvivalWordsWidget(),
-              ] else if (_activeSection == LiteracyHubSection.personalId) ...[
-                const PersonalIdFormWidget(),
-              ] else if (_activeSection == LiteracyHubSection.stories) ...[
-                const KaraokeStoryReaderWidget(),
-              ] else if (_activeSection == LiteracyHubSection.diagnostic) ...[
-                const OralDiagnosticWidget(),
-              ] else if (_activeSection == LiteracyHubSection.topics) ...[
-                const PreReaderPictureGridWidget(),
-              ] else if (_activeSection == LiteracyHubSection.pilot) ...[
-                PilotProgressCard(
-                  cohort: _pilotService.getAvailableCohorts().first,
-                  onContinueSession: () async {
-                    await _pilotService.startSession(
-                      participantId: 'learner_pilot_active',
-                      cohortId: _pilotService.getAvailableCohorts().first.id,
-                    );
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Pilot session started! Audio guidance enabled.')),
-                      );
-                    }
-                  },
-                  onTakeAssessment: () {
-                    // Triggers inline assessment view
-                  },
-                ),
-                const SizedBox(height: DesignTokens.space3),
-                BeforeAfterAssessmentWidget(
-                  assessmentService: _outcomeService,
-                  participantId: 'learner_pilot_active',
-                  cohortId: _pilotService.getAvailableCohorts().first.id,
-                  topic: 'Florida Road Signs & Right-of-Way Rules',
-                ),
-                const SizedBox(height: DesignTokens.space3),
-                PilotOutcomeDashboard(
-                  assessmentService: _outcomeService,
-                ),
-              ],
-            ],
           ),
         ),
       ),
     );
   }
 
-  Widget _buildHubNavChip({
-    required String label,
-    required LiteracyHubSection section,
-    required ColorScheme colorScheme,
-  }) {
-    final isSelected = _activeSection == section;
-    return ChoiceChip(
-      selected: isSelected,
-      showCheckmark: false,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      label: Text(
-        label,
-        softWrap: false,
-        overflow: TextOverflow.visible,
-        style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.bold,
-          color: isSelected ? colorScheme.onPrimary : colorScheme.onSurface,
-        ),
+  List<Widget> _sectionContent(BuildContext context) {
+    final activeItem = foundationalPhonicsCatalog[_activeItemIndex];
+    switch (_activeSection!) {
+      case LiteracyHubSection.letters:
+        return [
+          _LetterStepper(
+            letter: activeItem.letter,
+            canGoBack: _activeItemIndex > 0,
+            canGoForward:
+                _activeItemIndex < foundationalPhonicsCatalog.length - 1,
+            onStep: (delta) {
+              setState(() => _activeItemIndex += delta);
+              if (!_activitySpeaksItself) _announce();
+            },
+          ),
+          const SizedBox(height: DesignTokens.space3),
+          _LetterModeToggle(
+            selected: _activeLetterSubTab,
+            onSelected: (mode) {
+              setState(() => _activeLetterSubTab = mode);
+            },
+          ),
+          const SizedBox(height: DesignTokens.space4),
+          if (_activeLetterSubTab == 0)
+            AudioPhonicsWidget(
+              key: ValueKey('phonics-${activeItem.letter}'),
+              item: activeItem,
+              onCompleted: () {
+                if (_activeItemIndex < foundationalPhonicsCatalog.length - 1) {
+                  final completedIndex = _activeItemIndex;
+                  Future.delayed(const Duration(seconds: 2), () {
+                    // Never jump the learner to a different letter after
+                    // they have switched activity or made another choice.
+                    if (!mounted ||
+                        _activeSection != LiteracyHubSection.letters ||
+                        _activeLetterSubTab != 0 ||
+                        _activeItemIndex != completedIndex) {
+                      return;
+                    }
+                    setState(() => _activeItemIndex++);
+                  });
+                }
+              },
+            )
+          else
+            LetterTracingCanvas(
+              key: ValueKey('tracing-${activeItem.letter}'),
+              letter: activeItem.letter,
+            ),
+        ];
+      case LiteracyHubSection.blending:
+        return const [CvcBlendingWidget()];
+      case LiteracyHubSection.survival:
+        return const [SurvivalWordsWidget()];
+      case LiteracyHubSection.personalId:
+        return const [PersonalIdFormWidget()];
+      case LiteracyHubSection.stories:
+        return const [KaraokeStoryReaderWidget()];
+      case LiteracyHubSection.diagnostic:
+        return const [OralDiagnosticWidget()];
+      case LiteracyHubSection.topics:
+        return const [PreReaderPictureGridWidget()];
+      case LiteracyHubSection.pilot:
+        // No picture leads here: it is a tool for running a pilot, not a
+        // lesson (PARKED_FEATURES.md). Only `?section=` links open it.
+        return [
+          PilotProgressCard(
+            cohort: _pilotService.getAvailableCohorts().first,
+            onContinueSession: () async {
+              await _pilotService.startSession(
+                participantId: 'learner_pilot_active',
+                cohortId: _pilotService.getAvailableCohorts().first.id,
+              );
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Pilot session started. Audio guidance on.'),
+                  ),
+                );
+              }
+            },
+            onTakeAssessment: () {},
+          ),
+          const SizedBox(height: DesignTokens.space3),
+          BeforeAfterAssessmentWidget(
+            assessmentService: _outcomeService,
+            participantId: 'learner_pilot_active',
+            cohortId: _pilotService.getAvailableCohorts().first.id,
+            topic: 'Florida Road Signs & Right-of-Way Rules',
+          ),
+          const SizedBox(height: DesignTokens.space3),
+          PilotOutcomeDashboard(assessmentService: _outcomeService),
+        ];
+    }
+  }
+}
+
+/// A page of big pictures with nothing to scroll on a phone: up to three
+/// tiles (the first one wide) and a "More" button, or the "More" page.
+class _PicturePage extends StatelessWidget {
+  final List<LiteracyHubTile> tiles;
+  final bool firstIsCarryOn;
+  final bool youth;
+  final ValueChanged<LiteracyHubTile> onOpen;
+  final VoidCallback? onMore;
+  final ValueChanged<LiteracyHubTile> onSpeakTile;
+
+  const _PicturePage({
+    super.key,
+    required this.tiles,
+    required this.firstIsCarryOn,
+    required this.youth,
+    required this.onOpen,
+    required this.onMore,
+    required this.onSpeakTile,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ReadingPathColors.of(context);
+
+    Widget tile(LiteracyHubTile t, {bool carryOn = false}) => _HubTileButton(
+      key: Key(carryOn ? 'literacy-tile-carry-on' : 'literacy-tile-${t.id}'),
+      tile: t,
+      carryOn: carryOn,
+      colors: colors,
+      big: youth,
+      onTap: () => onOpen(t),
+      onSpeak: () => onSpeakTile(
+        carryOn
+            ? LiteracyHubTile(
+                id: t.id,
+                section: t.section,
+                label: t.label,
+                spokenName: 'Carry on. ${t.spokenName}',
+              )
+            : t,
       ),
-      selectedColor: colorScheme.primary,
-      onSelected: (_) => _switchSection(section),
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = DesignTokens.space3;
+        final rows = <Widget>[];
+        if (onMore != null && tiles.isNotEmpty) {
+          // Start page: one wide picture, then two side by side.
+          rows.add(
+            Expanded(
+              flex: 5,
+              child: tile(tiles.first, carryOn: firstIsCarryOn),
+            ),
+          );
+          if (tiles.length > 1) {
+            rows.add(const SizedBox(height: gap));
+            rows.add(
+              Expanded(
+                flex: 4,
+                child: Row(
+                  children: [
+                    for (var i = 1; i < tiles.length; i++) ...[
+                      if (i > 1) const SizedBox(width: gap),
+                      Expanded(child: tile(tiles[i])),
+                    ],
+                  ],
+                ),
+              ),
+            );
+          }
+          rows.add(const SizedBox(height: gap));
+          rows.add(
+            SizedBox(
+              height: 64,
+              child: OutlinedButton.icon(
+                key: const Key('literacy-more'),
+                onPressed: onMore,
+                icon: const Icon(Icons.apps_rounded, size: 30),
+                label: const Text('More'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: colors.text,
+                  side: BorderSide(color: colors.border, width: 1.5),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+          );
+        } else {
+          // "More" page: pairs of pictures.
+          for (var i = 0; i < tiles.length; i += 2) {
+            if (i > 0) rows.add(const SizedBox(height: gap));
+            rows.add(
+              Expanded(
+                child: Row(
+                  children: [
+                    Expanded(child: tile(tiles[i])),
+                    const SizedBox(width: gap),
+                    Expanded(
+                      child: i + 1 < tiles.length
+                          ? tile(tiles[i + 1])
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+        }
+        return Padding(
+          padding: const EdgeInsets.all(DesignTokens.space4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: rows,
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _HubTileButton extends StatelessWidget {
+  final LiteracyHubTile tile;
+  final bool carryOn;
+  final bool big;
+  final ReadingPathColors colors;
+  final VoidCallback onTap;
+  final VoidCallback onSpeak;
+
+  const _HubTileButton({
+    super.key,
+    required this.tile,
+    required this.carryOn,
+    required this.big,
+    required this.colors,
+    required this.onTap,
+    required this.onSpeak,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final pictureSize = big ? 64.0 : 52.0;
+    final picture = tile.glyph != null
+        ? Text(
+            tile.glyph!,
+            maxLines: 1,
+            style: TextStyle(
+              fontFamily: 'Georgia',
+              fontFamilyFallback: const ['serif'],
+              fontSize: pictureSize * (tile.glyph!.length > 2 ? 0.62 : 0.9),
+              fontWeight: FontWeight.w800,
+              color: colors.text,
+            ),
+          )
+        : Icon(tile.icon, size: pictureSize, color: colors.text);
+
+    return Material(
+      color: colors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(DesignTokens.radiusXl),
+        side: BorderSide(color: colors.border, width: 2),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Semantics(
+              container: true,
+              button: true,
+              label: carryOn ? 'Carry on: ${tile.label}' : tile.label,
+              excludeSemantics: true,
+              onTap: onTap,
+              child: InkWell(
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.all(DesignTokens.space2),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (carryOn) ...[
+                                Icon(
+                                  Icons.play_circle_rounded,
+                                  size: pictureSize,
+                                  color: colors.text,
+                                ),
+                                const SizedBox(width: DesignTokens.space2),
+                              ],
+                              picture,
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: DesignTokens.space1),
+                      // A short label for helpers and people who read a
+                      // little; never the only way to know the tile.
+                      Text(
+                        carryOn ? 'Carry on' : tile.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: colors.text,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: IconButton(
+              key: Key('literacy-tile-speak-${carryOn ? 'carry-on' : tile.id}'),
+              tooltip: 'Hear what this is',
+              color: colors.text,
+              icon: const Icon(Icons.volume_up_rounded),
+              onPressed: onSpeak,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The current letter with big back and next arrows, instead of an A–Z strip
+/// that runs off the side of the screen (rule 12).
+class _LetterStepper extends StatelessWidget {
+  final String letter;
+  final bool canGoBack;
+  final bool canGoForward;
+  final ValueChanged<int> onStep;
+
+  const _LetterStepper({
+    required this.letter,
+    required this.canGoBack,
+    required this.canGoForward,
+    required this.onStep,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ReadingPathColors.of(context);
+    final arrowStyle = IconButton.styleFrom(
+      minimumSize: const Size(64, 64),
+      foregroundColor: colors.text,
+      side: BorderSide(color: colors.border, width: 1.5),
+    );
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton.outlined(
+          key: const Key('literacy-letter-previous'),
+          tooltip: 'Letter before',
+          iconSize: 34,
+          style: arrowStyle,
+          onPressed: canGoBack ? () => onStep(-1) : null,
+          icon: const Icon(Icons.arrow_back_rounded),
+        ),
+        SizedBox(
+          width: 120,
+          child: Text(
+            '$letter${letter.toLowerCase()}',
+            key: const Key('literacy-current-letter'),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: 'Georgia',
+              fontFamilyFallback: const ['serif'],
+              fontSize: 52,
+              fontWeight: FontWeight.w800,
+              color: colors.text,
+            ),
+          ),
+        ),
+        IconButton.outlined(
+          key: const Key('literacy-letter-next'),
+          tooltip: 'Next letter',
+          iconSize: 34,
+          style: arrowStyle,
+          onPressed: canGoForward ? () => onStep(1) : null,
+          icon: const Icon(Icons.arrow_forward_rounded),
+        ),
+      ],
+    );
+  }
+}
+
+/// Two picture buttons: hear the sound (ear) or write it (pencil).
+class _LetterModeToggle extends StatelessWidget {
+  final int selected;
+  final ValueChanged<int> onSelected;
+
+  const _LetterModeToggle({required this.selected, required this.onSelected});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ReadingPathColors.of(context);
+    Widget mode(int value, IconData icon, String label, Key key) {
+      final on = selected == value;
+      return Expanded(
+        child: SizedBox(
+          height: 64,
+          child: Semantics(
+            selected: on,
+            child: OutlinedButton.icon(
+              key: key,
+              onPressed: () => onSelected(value),
+              icon: Icon(icon, size: 30),
+              label: Text(label),
+              style: OutlinedButton.styleFrom(
+                backgroundColor: on ? colors.button : null,
+                foregroundColor: on ? colors.onButton : colors.text,
+                side: BorderSide(color: colors.border, width: on ? 2 : 1.5),
+                textStyle: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Row(
+      children: [
+        mode(
+          0,
+          Icons.hearing_rounded,
+          'Sounds',
+          const Key('literacy-mode-sounds'),
+        ),
+        const SizedBox(width: DesignTokens.space3),
+        mode(1, Icons.draw_rounded, 'Write', const Key('literacy-mode-write')),
+      ],
+    );
+  }
+}
+
+/// Keeps a child out of grown-up settings (research rule 34): it says "Ask a
+/// grown-up to help" and asks for a number written in words, which needs
+/// reading. A simple sum would not stop a six-year-old.
+class GrownUpGate extends ConsumerStatefulWidget {
+  final int answer;
+
+  const GrownUpGate({super.key, required this.answer});
+
+  static const List<String> _tens = [
+    '',
+    '',
+    'twenty',
+    'thirty',
+    'forty',
+    'fifty',
+    'sixty',
+    'seventy',
+    'eighty',
+    'ninety',
+  ];
+  static const List<String> _ones = [
+    '',
+    'one',
+    'two',
+    'three',
+    'four',
+    'five',
+    'six',
+    'seven',
+    'eight',
+    'nine',
+  ];
+
+  /// 21–99 in words, avoiding round tens ("forty-seven").
+  static String words(int n) => '${_tens[n ~/ 10]}-${_ones[n % 10]}';
+
+  static Future<bool> check(
+    BuildContext context,
+    WidgetRef ref, {
+    Random? random,
+  }) async {
+    final rng = random ?? Random();
+    var n = 21 + rng.nextInt(79);
+    if (n % 10 == 0) n += 1;
+    ref
+        .read(preReaderProvider.notifier)
+        .speak('These settings are for grown-ups. Ask a grown-up to help.');
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (_) => GrownUpGate(answer: n),
+    );
+    return ok ?? false;
+  }
+
+  @override
+  ConsumerState<GrownUpGate> createState() => _GrownUpGateState();
+}
+
+class _GrownUpGateState extends ConsumerState<GrownUpGate> {
+  final _controller = TextEditingController();
+  bool _wrong = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (int.tryParse(_controller.text.trim()) == widget.answer) {
+      Navigator.of(context).pop(true);
+    } else {
+      setState(() => _wrong = true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      key: const Key('grown-up-gate'),
+      title: const Text('For grown-ups'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Type this number in digits: ${GrownUpGate.words(widget.answer)}',
+          ),
+          const SizedBox(height: DesignTokens.space3),
+          TextField(
+            key: const Key('grown-up-gate-input'),
+            controller: _controller,
+            keyboardType: TextInputType.number,
+            autofocus: true,
+            onSubmitted: (_) => _submit(),
+            decoration: InputDecoration(
+              labelText: 'Number',
+              errorText: _wrong ? 'That is not the number.' : null,
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          key: const Key('grown-up-gate-ok'),
+          onPressed: _submit,
+          child: const Text('OK'),
+        ),
+      ],
     );
   }
 }

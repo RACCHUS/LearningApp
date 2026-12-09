@@ -495,13 +495,25 @@ class AudioService {
 
   Future<void> _stopPlayback() async {
     if (_flutterTts == null) return;
-    
+    final speaking = _speakCompleter;
+
     try {
       await _flutterTts!.stop();
     } catch (e) {
       if (kDebugMode) {
         print('TTS stop error: $e');
       }
+    }
+
+    // On the web, flutter_tts ignores speak() until the browser reports that
+    // the cancelled line has ended, so a line spoken straight after stop()
+    // was dropped (tap a speaker, then a picture while it still talks: the
+    // next screen stayed silent). Wait briefly for that report.
+    if (kIsWeb && speaking != null && !speaking.isCompleted) {
+      await speaking.future.timeout(
+        const Duration(milliseconds: 500),
+        onTimeout: () {},
+      );
     }
   }
 
