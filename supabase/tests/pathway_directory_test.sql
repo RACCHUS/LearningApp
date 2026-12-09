@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(28);
+select plan(29);
 
 create function pg_temp.as_visitor() returns void language sql as $$
   select set_config('request.jwt.claims', '{"role":"anon"}', true);
@@ -20,11 +20,16 @@ insert into auth.users (id, email, is_anonymous) values
 on conflict (id) do nothing;
 
 -- The switch, the content and who may call what.
-select is((select enabled or release_ready from private.site_feature_controls
-            where feature_key = 'content.pathway_directory'), false,
-  'the pathway directory switch is seeded off');
-select ok(not (select (public.get_site_feature_snapshot() -> 'content.pathway_directory' ->> 'enabled')::boolean),
-  'the public snapshot reports it off');
+select ok((select enabled and release_ready from private.site_feature_controls
+            where feature_key = 'content.pathway_directory'),
+  'the switch is on (seeded off by 20261213320000, on since 20261213340000)');
+select is((select count(*)::int from private.site_feature_change_audit as a
+             join private.site_feature_controls as c using (feature_key)
+            where a.feature_key = 'content.pathway_directory' and a.new_revision = c.revision
+              and a.reason like '%migration 20261213340000%'), 1,
+  'turning it on was recorded once');
+select ok((select (public.get_site_feature_snapshot() -> 'content.pathway_directory' ->> 'enabled')::boolean),
+  'the public snapshot reports it on');
 select is((select array_agg(section_key order by position) from private.pathway_directory_versions
             where publication_status = 'published'),
   array['federal-aid', 'florida-aid', 'aid-finders', 'aid-scam-rules', 'training-finders', 'florida-training'],
@@ -57,7 +62,9 @@ select throws_ok($$insert into private.pathway_directory_versions
           '[{"title": "A source", "url": "https://example.org/"}]')$$,
   '23514', null, 'an entry link needs a url');
 
--- Off: nothing, for everyone.
+-- Off: nothing, for everyone (turned off here for these checks).
+update private.site_feature_controls set enabled = false, release_ready = false
+ where feature_key = 'content.pathway_directory';
 select pg_temp.as_visitor();
 set local role anon;
 select is(public.get_pathway_directory('paying'), '[]'::jsonb, 'off: a visitor gets nothing');

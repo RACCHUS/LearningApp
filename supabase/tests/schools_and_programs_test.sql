@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(41);
+select plan(42);
 
 create function pg_temp.as_visitor() returns void language sql as $$
   select set_config('request.jwt.claims', '{"role":"anon"}', true);
@@ -27,11 +27,16 @@ insert into private.manager_age_statements (user_id, birth_year, birth_month) va
    extract(year from now())::int - 15, extract(month from now())::int);
 
 -- The switch, and who may call what.
-select is((select enabled or release_ready from private.site_feature_controls
-            where feature_key = 'content.schools_and_programs'), false,
-  'the schools and programs switch is seeded off');
-select ok(not (select (public.get_site_feature_snapshot() -> 'content.schools_and_programs' ->> 'enabled')::boolean),
-  'the public snapshot reports it off');
+select ok((select enabled and release_ready from private.site_feature_controls
+            where feature_key = 'content.schools_and_programs'),
+  'the switch is on (seeded off by 20261213310000, on since 20261213340000)');
+select is((select count(*)::int from private.site_feature_change_audit as a
+             join private.site_feature_controls as c using (feature_key)
+            where a.feature_key = 'content.schools_and_programs' and a.new_revision = c.revision
+              and a.reason like '%migration 20261213340000%'), 1,
+  'turning it on was recorded once');
+select ok((select (public.get_site_feature_snapshot() -> 'content.schools_and_programs' ->> 'enabled')::boolean),
+  'the public snapshot reports it on');
 select ok(not has_table_privilege('anon', 'private.scorecard_programs', 'select'), 'visitors cannot read programs');
 select ok(not has_table_privilege('authenticated', 'private.scorecard_schools', 'select'), 'learners cannot read schools');
 select ok(has_function_privilege('anon', 'public.get_programs_for_occupation(text, text, integer, integer, integer)', 'execute'),
@@ -102,7 +107,9 @@ insert into public.external_classification_occupation_mappings (classification_n
 values ('cf500000-0000-4000-8000-0000000000c1', 'cf500000-0000-4000-8000-0000000000b1', 'cf500000-0000-4000-8000-0000000000a1'),
        ('cf500000-0000-4000-8000-0000000000c2', 'cf500000-0000-4000-8000-0000000000b1', 'cf500000-0000-4000-8000-0000000000a1');
 
--- Off: nothing, for everyone.
+-- Off: nothing, for everyone (turned off here for these checks).
+update private.site_feature_controls set enabled = false, release_ready = false
+ where feature_key = 'content.schools_and_programs';
 select pg_temp.as_visitor();
 set local role anon;
 select is((public.get_programs_for_occupation('99-1141.00')->>'total')::int, 0, 'off: a visitor gets no programs');
