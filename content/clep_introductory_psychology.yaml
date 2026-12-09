@@ -45,7 +45,7 @@ target:
   slug: clep-introductory-psychology
   title: CLEP Introductory Psychology
   target_type: standardized_exam
-  version_code: 2026-R7
+  version_code: 2026-R8
   version_title: CLEP Introductory Psychology (2026)
   version_description: Covers all 13 topic areas of the College Board's CLEP Introductory Psychology exam. Made by LearningApp, with references to OpenStax Psychology 1e. Not a College Board course.
   volatility_class: V3
@@ -125,6 +125,13 @@ domains:
       citation: OpenStax Psychology 1e, Section 1.3
       prerequisites:
       - psyc-functionalism
+    - slug: psyc-gestalt
+      name: Gestalt Psychology
+      short_definition: School founded by Wertheimer, Koffka and Kohler holding that perception is organized into wholes that differ from the sum of their sensory parts.
+      description: Gestalt psychologists opposed structuralism's breakdown of experience into elements; their principles of perceptual organization, such as figure-ground, proximity, similarity and closure, are still used.
+      citation: OpenStax Psychology 1e, Sections 1.2 and 5.6
+      prerequisites:
+      - psyc-structuralism
     lessons:
     - title: Historical Foundations and Modern Perspectives in Psychology
       description: From Wundt's 1879 Leipzig laboratory and James's functionalism to the modern biopsychosocial model.
@@ -138,6 +145,7 @@ domains:
       - psyc-structuralism
       - psyc-functionalism
       - psyc-contemporary-perspectives
+      - psyc-gestalt
       citation: OpenStax Psychology 1e, Section 1.2 & 1.3
       blocks:
       - sort_order: 1
@@ -355,6 +363,10 @@ domains:
         - psyc-contemporary-perspectives
         citation: 'CLEP Introductory Psychology objective 1.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 1.3: Contemporary Psychology (alignment only; original item)'
     flashcards:
+    - front: What was Gestalt psychology's central claim, and which school did it oppose?
+      back: That a perceived whole is different from the sum of its parts; it opposed structuralism's analysis of experience into separate elements.
+      concept_slugs:
+      - psyc-gestalt
     - front: What milestone occurred in 1879 that marks the formal birth of scientific psychology?
       back: Wilhelm Wundt founded the first formal experimental psychology laboratory at the University of Leipzig.
       concept_slugs:
@@ -382,6 +394,34 @@ domains:
       citation: OpenStax Psychology 1e, Chapter 2
       prerequisites:
       - psyc-experimental-methodology
+    - slug: psyc-operational-definitions
+      name: Operational Definitions and Variables
+      short_definition: Stating exactly how a variable will be measured or manipulated in a study, so that other researchers can replicate it.
+      description: An operational definition turns an abstract construct such as anxiety into an observable procedure or count. The independent variable is manipulated; the dependent variable is measured.
+      citation: OpenStax Psychology 1e, Section 2.3
+      prerequisites:
+      - psyc-experimental-methodology
+    - slug: psyc-research-ethics
+      name: Research Ethics and Institutional Review
+      short_definition: 'Protections for research participants: approval by an Institutional Review Board (IRB) before the study, informed consent, risks justified by the expected benefits, confidentiality and debriefing.'
+      description: Deception is allowed only when needed and must be followed by debriefing. Research with animals is overseen by an Institutional Animal Care and Use Committee (IACUC).
+      citation: OpenStax Psychology 1e, Section 2.4
+      prerequisites:
+      - psyc-experimental-methodology
+    - slug: psyc-sampling
+      name: Sampling and Generalization
+      short_definition: 'Choosing participants so results generalize: in a random sample every member of the population has an equal chance of being chosen, which makes a representative sample likely.'
+      description: Convenience samples and self-selected volunteers can bias results. Random sampling decides who is studied; random assignment decides which condition each participant gets.
+      citation: OpenStax Psychology 1e, Section 2.3
+      prerequisites:
+      - psyc-experimental-methodology
+    - slug: psyc-developmental-designs
+      name: Longitudinal and Cross-Sectional Designs
+      short_definition: Longitudinal studies follow the same people over time; cross-sectional studies compare different age groups at a single time.
+      description: Longitudinal designs show change within individuals but take years and lose participants; cross-sectional designs are quicker but mix age differences with generation (cohort) differences.
+      citation: OpenStax Psychology 1e, Section 2.2
+      prerequisites:
+      - psyc-correlational-research
     lessons:
     - title: 'Scientific Methods: Experiments, Correlations, and Ethical Standards'
       description: Experimental control, variables, random assignment, placebo effects, correlation coefficients, and institutional review board mandates.
@@ -395,6 +435,10 @@ domains:
       concept_slugs:
       - psyc-experimental-methodology
       - psyc-correlational-research
+      - psyc-operational-definitions
+      - psyc-research-ethics
+      - psyc-sampling
+      - psyc-developmental-designs
       citation: 'OpenStax Psychology 1e, Chapter 2: Psychological Research'
       blocks:
       - sort_order: 1
@@ -630,6 +674,22 @@ domains:
         - psyc-correlational-research
         citation: 'CLEP Introductory Psychology objective 1.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 2.2: Approaches to Research (alignment only; original item)'
     flashcards:
+    - front: What is the main weakness of a cross-sectional design compared with a longitudinal one?
+      back: It compares different people of different ages, so age differences are mixed up with generation (cohort) differences.
+      concept_slugs:
+      - psyc-developmental-designs
+    - front: How does random sampling differ from random assignment?
+      back: Random sampling chooses who takes part, so results generalize to the population; random assignment places participants in conditions, so groups start out equivalent.
+      concept_slugs:
+      - psyc-sampling
+    - front: What must happen before research with human participants begins, and what must participants give?
+      back: An Institutional Review Board (IRB) must approve the plan, and participants must give informed consent.
+      concept_slugs:
+      - psyc-research-ethics
+    - front: What is an operational definition, and why do studies need one?
+      back: A precise statement of how a variable is measured or manipulated; it makes the study replicable and its results comparable.
+      concept_slugs:
+      - psyc-operational-definitions
     - front: What is the key difference between an independent variable and a dependent variable?
       back: The independent variable is manipulated by the experimenter; the dependent variable is the measured outcome that may change in response.
       concept_slugs:
@@ -1200,6 +1260,13 @@ domains:
       citation: OpenStax Psychology 1e, Section 5.1
       prerequisites:
       - psyc-sensory-thresholds
+    - slug: psyc-top-down-processing
+      name: Bottom-Up and Top-Down Processing
+      short_definition: Bottom-up processing builds a perception from sensory input; top-down processing uses knowledge, expectations and context to interpret that input.
+      description: Top-down processing explains why context lets us read unclear text or hear words in noise, and also why expectations can make us misperceive.
+      citation: OpenStax Psychology 1e, Section 5.1
+      prerequisites:
+      - psyc-sensory-thresholds
     lessons:
     - title: Sensory Reception, Transduction, and Thresholds
       description: 'Principles of psychophysics: absolute thresholds, Weber''s law, signal detection matrices, and sensory adaptation.'
@@ -1213,6 +1280,7 @@ domains:
       concept_slugs:
       - psyc-sensory-thresholds
       - psyc-signal-detection
+      - psyc-top-down-processing
       citation: 'OpenStax Psychology 1e, Section 5.1: Sensation versus Perception'
       blocks:
       - sort_order: 1
@@ -1423,6 +1491,10 @@ domains:
         - psyc-sensory-thresholds
         citation: 'CLEP Introductory Psychology objective 3.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 5.1: Sensation versus Perception (alignment only; original item)'
     flashcards:
+    - front: How does top-down processing differ from bottom-up processing?
+      back: Bottom-up starts from the raw sensory input; top-down uses prior knowledge, expectations and context to interpret it.
+      concept_slugs:
+      - psyc-top-down-processing
     - front: What is transduction in sensation?
       back: The conversion of environmental physical energy into neural electrical impulses.
       concept_slugs:
@@ -1947,6 +2019,13 @@ domains:
       citation: OpenStax Psychology 1e, Section 4.5 & 4.6
       prerequisites:
       - psyc-sleep-disorders-dreams
+    - slug: psyc-hypnosis
+      name: Hypnosis
+      short_definition: A state of focused attention and heightened suggestibility, explained either as divided consciousness (dissociation theory) or as people acting out the role of a hypnotized person (social-cognitive theory).
+      description: Hypnosis can reduce the experience of pain, but it does not reliably recover accurate memories and can create false ones.
+      citation: OpenStax Psychology 1e, Section 4.6
+      prerequisites:
+      - psyc-sleep-disorders-dreams
     lessons:
     - title: Sleep Disorders, Theories of Dreaming, and Psychoactive Drugs
       description: Insomnia, narcolepsy, sleep apnea, Hobson's activation-synthesis, hypnosis dissociation, and psychoactive substance categories.
@@ -1961,6 +2040,7 @@ domains:
       concept_slugs:
       - psyc-sleep-disorders-dreams
       - psyc-psychoactive-drugs
+      - psyc-hypnosis
       citation: OpenStax Psychology 1e, Section 4.3, 4.4, 4.5, & 4.6
       blocks:
       - sort_order: 1
@@ -2166,6 +2246,10 @@ domains:
         - psyc-sleep-disorders-dreams
         citation: 'CLEP Introductory Psychology objective 4.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 4.6: Other States of Consciousness (alignment only; original item)'
     flashcards:
+    - front: What are the two main explanations of hypnosis?
+      back: 'Dissociation theory: consciousness divides into separate streams. Social-cognitive theory: people act out the expected role of a hypnotized person.'
+      concept_slugs:
+      - psyc-hypnosis
     - front: What is the difference between manifest and latent dream content in Freud's theory?
       back: Manifest content is the remembered storyline; latent content is the underlying, hidden psychological meaning.
       concept_slugs:
@@ -2709,6 +2793,13 @@ domains:
       short_definition: Three-stage memory processing model comprising sensory registers, short-term/working memory, and permanent long-term storage.
       description: Information passes through iconic/echoic sensory registers into working memory (Baddeley's phonological loop, visuospatial sketchpad, central executive) before LTM encoding.
       citation: OpenStax Psychology 1e, Section 8.1
+    - slug: psyc-levels-of-processing
+      name: Levels of Processing
+      short_definition: Craik and Lockhart's idea that deeper, meaning-based (semantic) encoding produces more durable memories than shallow encoding of appearance or sound.
+      description: The self-reference effect, relating information to oneself, is an especially deep form of encoding.
+      citation: OpenStax Psychology 1e, Section 8.1
+      prerequisites:
+      - psyc-memory-models
     - slug: psyc-memory-systems-forgetting
       name: Explicit vs. Implicit Memory and Interference
       short_definition: Subsystems of long-term memory (episodic, semantic, procedural) and forgetting mechanisms (proactive/retroactive interference and amnesia).
@@ -2730,6 +2821,7 @@ domains:
       concept_slugs:
       - psyc-memory-models
       - psyc-memory-systems-forgetting
+      - psyc-levels-of-processing
       citation: 'OpenStax Psychology 1e, Chapter 8: Memory'
       blocks:
       - sort_order: 1
@@ -2950,6 +3042,10 @@ domains:
         - psyc-memory-systems-forgetting
         citation: 'CLEP Introductory Psychology objective 6.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 8.1: How Memory Functions (alignment only; original item)'
     flashcards:
+    - front: According to the levels-of-processing view, which kind of encoding is remembered best?
+      back: Deep, semantic encoding of meaning, rather than shallow encoding of how something looks or sounds.
+      concept_slugs:
+      - psyc-levels-of-processing
     - front: What is the difference between proactive and retroactive interference?
       back: Proactive interference occurs when old memories block new ones; retroactive interference occurs when new learning disrupts old memories.
       concept_slugs:
@@ -3249,6 +3345,13 @@ domains:
       citation: OpenStax Psychology 1e, Section 10.2
       prerequisites:
       - psyc-motivation-theories
+    - slug: psyc-set-point
+      name: Set-Point Theory of Weight
+      short_definition: The idea that the body defends a stable weight range by adjusting hunger and metabolic rate when weight moves away from it.
+      description: After weight loss, a slower metabolism and stronger hunger push weight back toward the set point, one reason diets often fail in the long run.
+      citation: OpenStax Psychology 1e, Section 10.2
+      prerequisites:
+      - psyc-hunger-physiology
     lessons:
     - title: Theories of Motivation and Motivational Drives
       description: Drive-reduction, Yerkes-Dodson law, Maslow's hierarchy, hypothalamic hunger centers, and the overjustification effect.
@@ -3263,6 +3366,7 @@ domains:
       concept_slugs:
       - psyc-motivation-theories
       - psyc-hunger-physiology
+      - psyc-set-point
       citation: OpenStax Psychology 1e, Section 10.1 & 10.2
       blocks:
       - sort_order: 1
@@ -3453,6 +3557,10 @@ domains:
         - psyc-hunger-physiology
         citation: 'CLEP Introductory Psychology objective 7.1 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.2: Hunger and Eating (alignment only; original item)'
     flashcards:
+    - front: What does set-point theory say happens when a person's weight falls below their usual range?
+      back: Hunger rises and metabolism slows, pushing weight back toward the set point.
+      concept_slugs:
+      - psyc-set-point
     - front: What occurs when the lateral hypothalamus is destroyed in an animal?
       back: The animal starves (aphagia) because the hunger-stimulating center is destroyed.
       concept_slugs:
@@ -3473,6 +3581,13 @@ domains:
       short_definition: Classical emotion models (James-Lange, Cannon-Bard, Schachter-Singer two-factor, Zajonc/LeDoux, Lazarus) detailing the sequence of arousal and cognition.
       description: James-Lange posits arousal precedes emotion; Cannon-Bard posits simultaneous occurrence; Schachter-Singer requires cognitive labeling of physiological arousal.
       citation: OpenStax Psychology 1e, Section 10.4
+    - slug: psyc-universal-expressions
+      name: Universal Facial Expressions
+      short_definition: Evidence that a small set of basic emotions are expressed and recognized in the face in similar ways across cultures.
+      description: Cultures share these expressions but differ in display rules, the norms about when an emotion may be shown.
+      citation: OpenStax Psychology 1e, Section 10.4
+      prerequisites:
+      - psyc-emotion-theories
     - slug: psyc-stress-gas
       name: Stress Response and General Adaptation Syndrome
       short_definition: 'Hans Selye''s three-stage biological response to chronic physical or psychological stressors: alarm, resistance, and exhaustion.'
@@ -3495,6 +3610,7 @@ domains:
       concept_slugs:
       - psyc-emotion-theories
       - psyc-stress-gas
+      - psyc-universal-expressions
       citation: OpenStax Psychology 1e, Section 10.4 & Chapter 14
       blocks:
       - sort_order: 1
@@ -3695,6 +3811,10 @@ domains:
         - psyc-emotion-theories
         citation: 'CLEP Introductory Psychology objective 7.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 10.4: Emotion (alignment only; original item)'
     flashcards:
+    - front: What do cultures share about facial expressions of emotion, and what differs?
+      back: The basic expressions are shared and recognized across cultures; display rules about when to show them differ.
+      concept_slugs:
+      - psyc-universal-expressions
     - front: What are the three stages of Hans Selye's General Adaptation Syndrome?
       back: 1. Alarm reaction, 2. Resistance, 3. Exhaustion.
       concept_slugs:
@@ -5491,6 +5611,13 @@ domains:
       citation: OpenStax Psychology 1e, Section 16.2
       prerequisites:
       - psyc-biomedical-pharmacology
+    - slug: psyc-evidence-based-treatment
+      name: Evidence-Based Treatment Choice
+      short_definition: Choosing the treatment with the strongest research support for a particular disorder, since therapies differ in how well they work for different problems.
+      description: 'Matching is disorder by disorder: for example, exposure-based cognitive-behavioral therapies have strong support for anxiety disorders, including exposure and response prevention for obsessive-compulsive disorder, while combined medication and psychotherapy is often recommended for severe depression.'
+      citation: OpenStax Psychology 1e, Section 16.2
+      prerequisites:
+      - psyc-treatment-efficacy-meta-analysis
     lessons:
     - title: Biomedical Therapies, Psychopharmacology, and Treatment Outcomes
       description: Antipsychotics, SSRIs, lithium, electroconvulsive therapy (ECT), tardive dyskinesia, and meta-analytic evidence for psychotherapy.
@@ -5506,6 +5633,7 @@ domains:
       concept_slugs:
       - psyc-biomedical-pharmacology
       - psyc-treatment-efficacy-meta-analysis
+      - psyc-evidence-based-treatment
       citation: OpenStax Psychology 1e, Section 16.2
       blocks:
       - sort_order: 1
@@ -5693,6 +5821,10 @@ domains:
         - psyc-treatment-efficacy-meta-analysis
         citation: 'CLEP Introductory Psychology objective 11.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 16.2: Types of Treatment (alignment only; original item)'
     flashcards:
+    - front: Which kind of therapy has strong research support for anxiety disorders?
+      back: Exposure-based cognitive-behavioral therapy, which has people face what they fear while preventing avoidance.
+      concept_slugs:
+      - psyc-evidence-based-treatment
     - front: How do SSRIs work at the neuronal synapse?
       back: They block the reuptake of serotonin by the presynaptic neuron, increasing serotonin availability.
       concept_slugs:
@@ -5989,6 +6121,13 @@ domains:
       short_definition: Collective social phenomena altering individual performance (social facilitation/loafing) and group decisions (polarization/groupthink).
       description: Social loafing reduces individual effort in unmonitored groups; groupthink prioritizes consensus over critical appraisal, risking catastrophic errors.
       citation: OpenStax Psychology 1e, Section 12.4
+    - slug: psyc-deindividuation
+      name: Deindividuation
+      short_definition: Loss of self-awareness and sense of personal responsibility in a group, especially under anonymity and high arousal, which weakens normal restraints on behavior.
+      description: Deindividuation helps explain crowd violence and online harassment; making people identifiable reduces it.
+      citation: OpenStax Psychology 1e, Section 12.4
+      prerequisites:
+      - psyc-group-dynamics
     - slug: psyc-prejudice-altruism
       name: Prejudice, Ingroup Bias, and the Bystander Effect
       short_definition: Social relations spanning stereotypes, ingroup/outgroup bias, scapegoating, and the bystander effect via diffusion of responsibility.
@@ -6011,6 +6150,7 @@ domains:
       concept_slugs:
       - psyc-group-dynamics
       - psyc-prejudice-altruism
+      - psyc-deindividuation
       citation: OpenStax Psychology 1e, Section 12.4, 12.5, & 12.6
       blocks:
       - sort_order: 1
@@ -6221,6 +6361,10 @@ domains:
         - psyc-group-dynamics
         citation: 'CLEP Introductory Psychology objective 12.2 (College Board outline, reference only); OpenStax Psychology 1e, Section 12.2: Self-presentation (alignment only; original item)'
     flashcards:
+    - front: What is deindividuation, and what conditions encourage it?
+      back: Losing self-awareness and personal responsibility in a group; anonymity and high arousal encourage it.
+      concept_slugs:
+      - psyc-deindividuation
     - front: What is the bystander effect and what drives it?
       back: People are less likely to help when others are present, driven by diffusion of responsibility.
       concept_slugs:

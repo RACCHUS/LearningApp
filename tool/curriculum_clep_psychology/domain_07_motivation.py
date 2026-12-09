@@ -33,6 +33,14 @@ DOMAIN_07 = {
                     "citation": "OpenStax Psychology 1e, Section 10.2",
                     "prerequisites": ["psyc-motivation-theories"],
                 },
+                {
+                    "slug": "psyc-set-point",
+                    "name": "Set-Point Theory of Weight",
+                    "short_definition": "The idea that the body defends a stable weight range by adjusting hunger and metabolic rate when weight moves away from it.",
+                    "description": "After weight loss, a slower metabolism and stronger hunger push weight back toward the set point, one reason diets often fail in the long run.",
+                    "citation": "OpenStax Psychology 1e, Section 10.2",
+                    "prerequisites": ["psyc-hunger-physiology"],
+                },
             ],
             "lessons": [
                 {
@@ -43,6 +51,7 @@ DOMAIN_07 = {
                     "concept_slugs": [
                         "psyc-motivation-theories",
                         "psyc-hunger-physiology",
+                        "psyc-set-point",
                     ],
                     "citation": "OpenStax Psychology 1e, Section 10.1 & 10.2",
                     "blocks": [
@@ -156,6 +165,11 @@ DOMAIN_07 = {
             ],
             "flashcards": [
                 {
+                    "front": "What does set-point theory say happens when a person's weight falls below their usual range?",
+                    "back": "Hunger rises and metabolism slows, pushing weight back toward the set point.",
+                    "concept_slugs": ["psyc-set-point"],
+                },
+                {
                     "front": "What occurs when the lateral hypothalamus is destroyed in an animal?",
                     "back": "The animal starves (aphagia) because the hunger-stimulating center is destroyed.",
                     "concept_slugs": ["psyc-hunger-physiology"],
@@ -183,6 +197,14 @@ DOMAIN_07 = {
                     "citation": "OpenStax Psychology 1e, Section 10.4",
                 },
                 {
+                    "slug": "psyc-universal-expressions",
+                    "name": "Universal Facial Expressions",
+                    "short_definition": "Evidence that a small set of basic emotions are expressed and recognized in the face in similar ways across cultures.",
+                    "description": "Cultures share these expressions but differ in display rules, the norms about when an emotion may be shown.",
+                    "citation": "OpenStax Psychology 1e, Section 10.4",
+                    "prerequisites": ["psyc-emotion-theories"],
+                },
+                {
                     "slug": "psyc-stress-gas",
                     "name": "Stress Response and General Adaptation Syndrome",
                     "short_definition": "Hans Selye's three-stage biological response to chronic physical or psychological stressors: alarm, resistance, and exhaustion.",
@@ -200,6 +222,7 @@ DOMAIN_07 = {
                     "concept_slugs": [
                         "psyc-emotion-theories",
                         "psyc-stress-gas",
+                        "psyc-universal-expressions",
                     ],
                     "citation": "OpenStax Psychology 1e, Section 10.4 & Chapter 14",
                     "blocks": [
@@ -340,6 +363,11 @@ DOMAIN_07 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "What do cultures share about facial expressions of emotion, and what differs?",
+                    "back": "The basic expressions are shared and recognized across cultures; display rules about when to show them differ.",
+                    "concept_slugs": ["psyc-universal-expressions"],
+                },
                 {
                     "front": "What are the three stages of Hans Selye's General Adaptation Syndrome?",
                     "back": "1. Alarm reaction, 2. Resistance, 3. Exhaustion.",

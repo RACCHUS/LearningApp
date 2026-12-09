@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/assessment/diagnostic_assessment.dart';
 import 'package:learning_pwa/models/assessment_item.dart';
@@ -346,6 +348,7 @@ void main() {
         ]);
       final items = await DiagnosticAssessmentService(
         supabase: fake,
+        shuffle: _keepOrder,
       ).generatePreAssessment(
         targetId: 'target-1',
         targetVersionId: 'version-1',
@@ -354,8 +357,10 @@ void main() {
       return [for (final entry in items) entry.item.id];
     }
 
-    test('a first sitting is as before', () async {
-      expect(await ask([]), ['c1-a', 'c2-a', 'c3-a']);
+    test('a first sitting asks each objective before a second concept of one',
+        () async {
+      // node-1 holds concepts 1 and 2, node-2 holds concept 3.
+      expect(await ask([]), ['c1-a', 'c3-a', 'c2-a']);
     });
 
     test('asks a question like an earlier one of the same objective first, and '
@@ -382,7 +387,42 @@ void main() {
     });
 
     test('a signed-out visitor has no earlier answers to read', () async {
-      expect(await ask(['c1-a'], user: null), ['c1-a', 'c2-a', 'c3-a']);
+      expect(await ask(['c1-a'], user: null), ['c1-a', 'c3-a', 'c2-a']);
+    });
+  });
+
+  group('a course larger than one sitting', () {
+    Future<List<String>> sit(DiagnosticShuffle shuffle) async {
+      final items = await DiagnosticAssessmentService(
+        supabase: _wideCourseClient(),
+        shuffle: shuffle,
+      ).generatePreAssessment(targetId: 'target-1', targetVersionId: 'version-1');
+      return [for (final entry in items) entry.primaryConcept.conceptId];
+    }
+
+    String objective(String conceptId) => conceptId.split('-')[1];
+
+    test('one sitting asks eight different objectives', () async {
+      final concepts = await sit(_keepOrder);
+      expect(concepts, hasLength(8));
+      expect(concepts.map(objective).toSet(), hasLength(8));
+    });
+
+    test('sittings sample the whole course, not the same eight concepts',
+        () async {
+      final seen = <String>{};
+      final sittings = <String>{};
+      for (var seed = 0; seed < 20; seed++) {
+        final random = math.Random(seed);
+        final concepts = await sit(<T>(List<T> list) => list.shuffle(random));
+        expect(concepts.map(objective).toSet(), hasLength(8),
+            reason: 'every sitting still spreads over objectives');
+        seen.addAll(concepts);
+        sittings.add((concepts.toList()..sort()).join(','));
+      }
+      // 20 concepts in the course; 8 per sitting.
+      expect(seen.length, greaterThan(16));
+      expect(sittings.length, greaterThan(10));
     });
   });
 
@@ -448,6 +488,61 @@ void main() {
       isFalse,
     );
   });
+}
+
+void _keepOrder<T>(List<T> list) {}
+
+/// Ten objectives, two concepts each, two questions per concept.
+FakeSupabaseClient _wideCourseClient() {
+  String concept(int o, int c) => 'concept-$o-$c';
+  return FakeSupabaseClient()
+    ..setTableData('target_versions', [
+      {'id': 'version-1', 'target_id': 'target-1', 'status': 'published'},
+    ])
+    ..setTableData('curriculum_nodes', [
+      for (var o = 0; o < 10; o++)
+        {'id': 'node-$o', 'target_version_id': 'version-1'},
+    ])
+    ..setTableData('curriculum_node_concepts', [
+      for (var o = 0; o < 10; o++)
+        for (var c = 0; c < 2; c++)
+          {
+            'curriculum_node_id': 'node-$o',
+            'concept_id': concept(o, c),
+            'weight': 1.0,
+            'relevance': 'core',
+          },
+    ])
+    ..setTableData('assessment_items', [
+      for (var o = 0; o < 10; o++)
+        for (var c = 0; c < 2; c++)
+          for (var q = 0; q < 2; q++)
+            {
+              'id': 'item-$o-$c-$q',
+              'origin_target_version_id': 'version-1',
+              'interaction_type': 'single_choice',
+              'prompt': 'Question $o-$c-$q',
+              'response_spec': {
+                'options': ['A', 'B'],
+              },
+              'difficulty': 'beginner',
+            },
+    ])
+    ..setTableData('assessment_item_concepts', [
+      for (var o = 0; o < 10; o++)
+        for (var c = 0; c < 2; c++)
+          for (var q = 0; q < 2; q++)
+            {
+              'assessment_item_id': 'item-$o-$c-$q',
+              'concept_id': concept(o, c),
+              'role': 'primary',
+              'weight': 1.0,
+            },
+    ])
+    ..setTableData('knowledge_concepts', [
+      for (var o = 0; o < 10; o++)
+        for (var c = 0; c < 2; c++) {'id': concept(o, c), 'name': concept(o, c)},
+    ]);
 }
 
 const _signedIn = User(

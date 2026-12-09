@@ -150,7 +150,10 @@ def build_manifest() -> dict:
             # 2026-R6 (2026-12-08): 100 graded practice questions, five per
             # objective (content/practice/clep_college_algebra.yaml), so each
             # objective has 10 graded items (plan v1.2 D-14).
-            "version_code": "2026-R6",
+            # 2026-R7 (2026-12-09): seven new concepts for the 8 held-out checks
+            # that fit none of their objective's concepts, each with a flashcard;
+            # the checks link to them (content/held_out/reviews/diagnostic_batch_2026_12_09/).
+            "version_code": "2026-R7",
             "version_title": "CLEP College Algebra (2026)",
             "version_description": "Covers all 4 topic areas of the College Board's CLEP College Algebra exam. Made by LearningApp, with references to OpenStax College Algebra 1e. Not a College Board course.",
             # Content freshness plan: an official exam (V3), re-checked against

@@ -41,6 +41,14 @@ DOMAIN_01 = {
                     "citation": "OpenStax Psychology 1e, Section 1.3",
                     "prerequisites": ["psyc-functionalism"],
                 },
+                {
+                    "slug": "psyc-gestalt",
+                    "name": "Gestalt Psychology",
+                    "short_definition": "School founded by Wertheimer, Koffka and Kohler holding that perception is organized into wholes that differ from the sum of their sensory parts.",
+                    "description": "Gestalt psychologists opposed structuralism's breakdown of experience into elements; their principles of perceptual organization, such as figure-ground, proximity, similarity and closure, are still used.",
+                    "citation": "OpenStax Psychology 1e, Sections 1.2 and 5.6",
+                    "prerequisites": ["psyc-structuralism"],
+                },
             ],
             "lessons": [
                 {
@@ -52,6 +60,7 @@ DOMAIN_01 = {
                         "psyc-structuralism",
                         "psyc-functionalism",
                         "psyc-contemporary-perspectives",
+                        "psyc-gestalt",
                     ],
                     "citation": "OpenStax Psychology 1e, Section 1.2 & 1.3",
                     "blocks": [
@@ -237,6 +246,11 @@ DOMAIN_01 = {
             ],
             "flashcards": [
                 {
+                    "front": "What was Gestalt psychology's central claim, and which school did it oppose?",
+                    "back": "That a perceived whole is different from the sum of its parts; it opposed structuralism's analysis of experience into separate elements.",
+                    "concept_slugs": ["psyc-gestalt"],
+                },
+                {
                     "front": "What milestone occurred in 1879 that marks the formal birth of scientific psychology?",
                     "back": "Wilhelm Wundt founded the first formal experimental psychology laboratory at the University of Leipzig.",
                     "concept_slugs": ["psyc-structuralism"],
@@ -271,6 +285,38 @@ DOMAIN_01 = {
                     "citation": "OpenStax Psychology 1e, Chapter 2",
                     "prerequisites": ["psyc-experimental-methodology"],
                 },
+                {
+                    "slug": "psyc-operational-definitions",
+                    "name": "Operational Definitions and Variables",
+                    "short_definition": "Stating exactly how a variable will be measured or manipulated in a study, so that other researchers can replicate it.",
+                    "description": "An operational definition turns an abstract construct such as anxiety into an observable procedure or count. The independent variable is manipulated; the dependent variable is measured.",
+                    "citation": "OpenStax Psychology 1e, Section 2.3",
+                    "prerequisites": ["psyc-experimental-methodology"],
+                },
+                {
+                    "slug": "psyc-research-ethics",
+                    "name": "Research Ethics and Institutional Review",
+                    "short_definition": "Protections for research participants: approval by an Institutional Review Board (IRB) before the study, informed consent, risks justified by the expected benefits, confidentiality and debriefing.",
+                    "description": "Deception is allowed only when needed and must be followed by debriefing. Research with animals is overseen by an Institutional Animal Care and Use Committee (IACUC).",
+                    "citation": "OpenStax Psychology 1e, Section 2.4",
+                    "prerequisites": ["psyc-experimental-methodology"],
+                },
+                {
+                    "slug": "psyc-sampling",
+                    "name": "Sampling and Generalization",
+                    "short_definition": "Choosing participants so results generalize: in a random sample every member of the population has an equal chance of being chosen, which makes a representative sample likely.",
+                    "description": "Convenience samples and self-selected volunteers can bias results. Random sampling decides who is studied; random assignment decides which condition each participant gets.",
+                    "citation": "OpenStax Psychology 1e, Section 2.3",
+                    "prerequisites": ["psyc-experimental-methodology"],
+                },
+                {
+                    "slug": "psyc-developmental-designs",
+                    "name": "Longitudinal and Cross-Sectional Designs",
+                    "short_definition": "Longitudinal studies follow the same people over time; cross-sectional studies compare different age groups at a single time.",
+                    "description": "Longitudinal designs show change within individuals but take years and lose participants; cross-sectional designs are quicker but mix age differences with generation (cohort) differences.",
+                    "citation": "OpenStax Psychology 1e, Section 2.2",
+                    "prerequisites": ["psyc-correlational-research"],
+                },
             ],
             "lessons": [
                 {
@@ -281,6 +327,10 @@ DOMAIN_01 = {
                     "concept_slugs": [
                         "psyc-experimental-methodology",
                         "psyc-correlational-research",
+                        "psyc-operational-definitions",
+                        "psyc-research-ethics",
+                        "psyc-sampling",
+                        "psyc-developmental-designs",
                     ],
                     "citation": "OpenStax Psychology 1e, Chapter 2: Psychological Research",
                     "blocks": [
@@ -482,6 +532,26 @@ DOMAIN_01 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "What is the main weakness of a cross-sectional design compared with a longitudinal one?",
+                    "back": "It compares different people of different ages, so age differences are mixed up with generation (cohort) differences.",
+                    "concept_slugs": ["psyc-developmental-designs"],
+                },
+                {
+                    "front": "How does random sampling differ from random assignment?",
+                    "back": "Random sampling chooses who takes part, so results generalize to the population; random assignment places participants in conditions, so groups start out equivalent.",
+                    "concept_slugs": ["psyc-sampling"],
+                },
+                {
+                    "front": "What must happen before research with human participants begins, and what must participants give?",
+                    "back": "An Institutional Review Board (IRB) must approve the plan, and participants must give informed consent.",
+                    "concept_slugs": ["psyc-research-ethics"],
+                },
+                {
+                    "front": "What is an operational definition, and why do studies need one?",
+                    "back": "A precise statement of how a variable is measured or manipulated; it makes the study replicable and its results comparable.",
+                    "concept_slugs": ["psyc-operational-definitions"],
+                },
                 {
                     "front": "What is the key difference between an independent variable and a dependent variable?",
                     "back": "The independent variable is manipulated by the experimenter; the dependent variable is the measured outcome that may change in response.",

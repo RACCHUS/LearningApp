@@ -216,6 +216,14 @@ DOMAIN_11 = {
                     "citation": "OpenStax Psychology 1e, Section 16.2",
                     "prerequisites": ["psyc-biomedical-pharmacology"],
                 },
+                {
+                    "slug": "psyc-evidence-based-treatment",
+                    "name": "Evidence-Based Treatment Choice",
+                    "short_definition": "Choosing the treatment with the strongest research support for a particular disorder, since therapies differ in how well they work for different problems.",
+                    "description": "Matching is disorder by disorder: for example, exposure-based cognitive-behavioral therapies have strong support for anxiety disorders, including exposure and response prevention for obsessive-compulsive disorder, while combined medication and psychotherapy is often recommended for severe depression.",
+                    "citation": "OpenStax Psychology 1e, Section 16.2",
+                    "prerequisites": ["psyc-treatment-efficacy-meta-analysis"],
+                },
             ],
             "lessons": [
                 {
@@ -226,6 +234,7 @@ DOMAIN_11 = {
                     "concept_slugs": [
                         "psyc-biomedical-pharmacology",
                         "psyc-treatment-efficacy-meta-analysis",
+                        "psyc-evidence-based-treatment",
                     ],
                     "citation": "OpenStax Psychology 1e, Section 16.2",
                     "blocks": [
@@ -368,6 +377,11 @@ DOMAIN_11 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "Which kind of therapy has strong research support for anxiety disorders?",
+                    "back": "Exposure-based cognitive-behavioral therapy, which has people face what they fear while preventing avoidance.",
+                    "concept_slugs": ["psyc-evidence-based-treatment"],
+                },
                 {
                     "front": "How do SSRIs work at the neuronal synapse?",
                     "back": "They block the reuptake of serotonin by the presynaptic neuron, increasing serotonin availability.",

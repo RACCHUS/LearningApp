@@ -172,7 +172,10 @@ def build_manifest() -> dict:
             # 2026-R7 (2026-12-09): 105 AI-reviewed practice questions
             # (content/practice/clep_introductory_psychology.yaml) bring every
             # objective to 10 graded questions; nothing else changed.
-            "version_code": "2026-R7",
+            # 2026-R8 (2026-12-09): twelve new concepts for the 12 held-out checks
+            # that fit none of their objective's concepts, each with a flashcard;
+            # the checks link to them (content/held_out/reviews/diagnostic_batch_2026_12_09/).
+            "version_code": "2026-R8",
             "version_title": "CLEP Introductory Psychology (2026)",
             "version_description": "Covers all 13 topic areas of the College Board's CLEP Introductory Psychology exam. Made by LearningApp, with references to OpenStax Psychology 1e. Not a College Board course.",
             # Content freshness plan: an official exam (V3), re-checked against

@@ -43,6 +43,14 @@ DOMAIN_02 = {
                     "prerequisites": ["alg-linear-equations"],
                 },
                 {
+                    "slug": "alg-line-through-two-points",
+                    "name": "Equation of a Line Through Two Points",
+                    "short_definition": "Finding the slope $m = \\frac{y_2 - y_1}{x_2 - x_1}$ from two points, then substituting one point into point-slope form $y - y_1 = m(x - x_1)$.",
+                    "description": "The result can be rewritten in slope-intercept form $y = mx + b$; checking that the other point satisfies the equation catches arithmetic slips.",
+                    "citation": "OpenStax College Algebra 1e, Section 2.2",
+                    "prerequisites": ["alg-linear-equations"],
+                },
+                {
                     "slug": "alg-linear-inequalities",
                     "name": "Linear Inequalities and Interval Notation",
                     "short_definition": "Solving single and compound linear inequalities and representing solution sets in interval notation.",
@@ -61,6 +69,7 @@ DOMAIN_02 = {
                         "alg-linear-equations",
                         "alg-linear-models",
                         "alg-linear-inequalities",
+                        "alg-line-through-two-points",
                     ],
                     "citation": "OpenStax College Algebra 1e, Sections 2.2, 2.3, & 2.7",
                     "terms": [
@@ -205,6 +214,11 @@ DOMAIN_02 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "How do you write the equation of the line through two given points?",
+                    "back": "Compute the slope $m = \\frac{y_2 - y_1}{x_2 - x_1}$, then use point-slope form $y - y_1 = m(x - x_1)$ with either point.",
+                    "concept_slugs": ["alg-line-through-two-points"],
+                },
                 {
                     "front": "What happens to an inequality sign when both sides are multiplied or divided by a negative number?",
                     "back": "The direction of the inequality sign is reversed (< becomes >, <= becomes >=).",

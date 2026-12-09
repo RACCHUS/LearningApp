@@ -33,6 +33,14 @@ DOMAIN_03 = {
                     "citation": "OpenStax Psychology 1e, Section 5.1",
                     "prerequisites": ["psyc-sensory-thresholds"],
                 },
+                {
+                    "slug": "psyc-top-down-processing",
+                    "name": "Bottom-Up and Top-Down Processing",
+                    "short_definition": "Bottom-up processing builds a perception from sensory input; top-down processing uses knowledge, expectations and context to interpret that input.",
+                    "description": "Top-down processing explains why context lets us read unclear text or hear words in noise, and also why expectations can make us misperceive.",
+                    "citation": "OpenStax Psychology 1e, Section 5.1",
+                    "prerequisites": ["psyc-sensory-thresholds"],
+                },
             ],
             "lessons": [
                 {
@@ -43,6 +51,7 @@ DOMAIN_03 = {
                     "concept_slugs": [
                         "psyc-sensory-thresholds",
                         "psyc-signal-detection",
+                        "psyc-top-down-processing",
                     ],
                     "citation": "OpenStax Psychology 1e, Section 5.1: Sensation versus Perception",
                     "blocks": [
@@ -188,6 +197,11 @@ DOMAIN_03 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "How does top-down processing differ from bottom-up processing?",
+                    "back": "Bottom-up starts from the raw sensory input; top-down uses prior knowledge, expectations and context to interpret it.",
+                    "concept_slugs": ["psyc-top-down-processing"],
+                },
                 {
                     "front": "What is transduction in sensation?",
                     "back": "The conversion of environmental physical energy into neural electrical impulses.",

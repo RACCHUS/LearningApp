@@ -49,6 +49,14 @@ DOMAIN_04 = {
                     "citation": "Original LearningApp content; divisibility and primes are not covered in OpenStax College Algebra 1e",
                     "prerequisites": ["alg-real-number-subsets"],
                 },
+                {
+                    "slug": "alg-remainders",
+                    "name": "Remainders and Modular Arithmetic",
+                    "short_definition": "Finding the remainder $r$ in $a = qn + r$ with $0 \\le r < n$, and working with remainders directly, since the remainder of a sum or product depends only on the remainders of its parts.",
+                    "description": "Large powers can be reduced step by step: replace each partial result by its remainder, which often reveals a repeating cycle.",
+                    "citation": "Original LearningApp content; remainders and modular arithmetic are not covered in OpenStax College Algebra 1e",
+                    "prerequisites": ["alg-divisibility-primes"],
+                },
             ],
             "lessons": [
                 {
@@ -60,6 +68,7 @@ DOMAIN_04 = {
                         "alg-real-number-subsets",
                         "alg-field-properties",
                         "alg-divisibility-primes",
+                        "alg-remainders",
                     ],
                     "citation": "OpenStax College Algebra 1e, Section 1.1",
                     "terms": [
@@ -205,6 +214,11 @@ DOMAIN_04 = {
             ],
             "flashcards": [
                 {
+                    "front": "Why can you replace numbers by their remainders when finding the remainder of a large product or power?",
+                    "back": "Because the remainder of a product or sum on division by n equals the remainder of the product or sum of the individual remainders.",
+                    "concept_slugs": ["alg-remainders"],
+                },
+                {
                     "front": "What is the difference between a rational and an irrational number?",
                     "back": "A rational number can be written as a fraction of integers a/b (terminating or repeating decimal); an irrational number cannot (non-terminating, non-repeating decimal).",
                     "concept_slugs": ["alg-real-number-subsets"],
@@ -237,6 +251,14 @@ DOMAIN_04 = {
                     "citation": "OpenStax College Algebra 1e, Section 2.4",
                 },
                 {
+                    "slug": "alg-complex-quadratic-solutions",
+                    "name": "Quadratic Equations with Complex Solutions",
+                    "short_definition": "When the discriminant $b^2 - 4ac$ is negative, the quadratic formula gives two non-real solutions that are complex conjugates.",
+                    "description": "Rewrite the square root of a negative number as i times the square root of its absolute value, then simplify to the form $a + bi$ and $a - bi$.",
+                    "citation": "OpenStax College Algebra 1e, Section 2.5",
+                    "prerequisites": ["alg-imaginary-unit"],
+                },
+                {
                     "slug": "alg-complex-arithmetic",
                     "name": "Complex Arithmetic Operations",
                     "short_definition": "Addition, subtraction, and multiplication of complex numbers in standard form a + bi.",
@@ -252,6 +274,14 @@ DOMAIN_04 = {
                     "citation": "OpenStax College Algebra 1e, Section 2.4",
                     "prerequisites": ["alg-complex-arithmetic"],
                 },
+                {
+                    "slug": "alg-complex-modulus",
+                    "name": "Modulus of a Complex Number",
+                    "short_definition": "The distance of $a + bi$ from 0 in the complex plane, $|a + bi| = \\sqrt{a^2 + b^2}$.",
+                    "description": "The square of the modulus equals the product of the number and its conjugate, $(a + bi)(a - bi) = a^2 + b^2$.",
+                    "citation": "OpenStax Precalculus 1e, Section 8.5",
+                    "prerequisites": ["alg-complex-conjugates"],
+                },
             ],
             "lessons": [
                 {
@@ -263,6 +293,8 @@ DOMAIN_04 = {
                         "alg-imaginary-unit",
                         "alg-complex-arithmetic",
                         "alg-complex-conjugates",
+                        "alg-complex-quadratic-solutions",
+                        "alg-complex-modulus",
                     ],
                     "citation": "OpenStax College Algebra 1e, Section 2.4",
                     "terms": [
@@ -404,6 +436,16 @@ DOMAIN_04 = {
                 }
             ],
             "flashcards": [
+                {
+                    "front": "What is the modulus of a complex number $a + bi$, and what does it measure?",
+                    "back": "$\\sqrt{a^2 + b^2}$: the number's distance from 0 in the complex plane.",
+                    "concept_slugs": ["alg-complex-modulus"],
+                },
+                {
+                    "front": "What solutions does a quadratic equation with a negative discriminant have?",
+                    "back": "Two non-real complex solutions that are conjugates of each other, $a + bi$ and $a - bi$.",
+                    "concept_slugs": ["alg-complex-quadratic-solutions"],
+                },
                 {
                     "front": "What is the definition of i and what is i^2?",
                     "back": "i = sqrt(-1), and i^2 = -1.",
