@@ -34,26 +34,40 @@ class ContentDateActions extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final (i, d) in ahead.indexed)
-            Wrap(
+            Column(
               key: Key('$keyPrefix-date-$i'),
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: DesignTokens.space1,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.event_outlined, size: 16, color: theme.colorScheme.onSurfaceVariant),
-                Text('${DeadlineReminder.dateLabel(d.date)} · ${d.title}',
-                    style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
-                if (canRemind)
-                  TextButton.icon(
-                    key: Key('$keyPrefix-remind-$i'),
-                    icon: const Icon(Icons.notifications_none, size: 16),
-                    label: const Text(DateToolsTexts.remindMe),
-                    onPressed: () => showDeadlineReminderDialog(context, ref, title: d.title, dueOn: d.date),
-                  ),
-                TextButton.icon(
-                  key: Key('$keyPrefix-calendar-$i'),
-                  icon: const Icon(Icons.edit_calendar_outlined, size: 16),
-                  label: const Text(DateToolsTexts.addToCalendar),
-                  onPressed: () => saveDateToCalendar(context, ref, title: d.title, date: d.date),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1, right: DesignTokens.space1),
+                      child: Icon(Icons.event_outlined, size: 16, color: theme.colorScheme.onSurfaceVariant),
+                    ),
+                    Expanded(
+                      child: Text('${DeadlineReminder.dateLabel(d.date)} · ${d.title}',
+                          style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
+                    ),
+                  ],
+                ),
+                Wrap(
+                  spacing: DesignTokens.space1,
+                  children: [
+                    if (canRemind)
+                      TextButton.icon(
+                        key: Key('$keyPrefix-remind-$i'),
+                        icon: const Icon(Icons.notifications_none, size: 16),
+                        label: const Text(DateToolsTexts.remindMe),
+                        onPressed: () => showDeadlineReminderDialog(context, ref, title: d.title, dueOn: d.date),
+                      ),
+                    TextButton.icon(
+                      key: Key('$keyPrefix-calendar-$i'),
+                      icon: const Icon(Icons.edit_calendar_outlined, size: 16),
+                      label: const Text(DateToolsTexts.addToCalendar),
+                      onPressed: () => saveDateToCalendar(context, ref, title: d.title, date: d.date),
+                    ),
+                  ],
                 ),
               ],
             ),
