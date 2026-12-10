@@ -21,6 +21,26 @@ class AudioPhonicsWidget extends ConsumerStatefulWidget {
 
   const AudioPhonicsWidget({super.key, required this.item, this.onCompleted});
 
+  /// The goal, action last.
+  static String goalFor(PhonicsItem item) =>
+      'Tap the picture that starts with ${item.letter}.';
+
+  /// What the activity says as it opens (also spoken by the "Watch how"
+  /// demo, so the two stay the same).
+  static String promptFor(PhonicsItem item) =>
+      'The letter ${item.letter} makes the "${item.phonemeSound}" sound. '
+      '${goalFor(item)}';
+
+  /// What it says when the learner taps the right picture: plain words for
+  /// grown-ups (research rule 21).
+  static String praiseFor(
+    PhonicsItem item,
+    PhonicsAnchor anchor, {
+    required bool youth,
+  }) => youth
+      ? 'Yes! ${anchor.label} starts with ${item.letter}!'
+      : "That's right. ${anchor.label} starts with ${item.letter}.";
+
   @override
   ConsumerState<AudioPhonicsWidget> createState() => _AudioPhonicsWidgetState();
 }
@@ -70,12 +90,9 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget>
 
   bool get _youth => ref.read(preReaderProvider).track == PreReaderTrack.youth;
 
-  /// The goal, action last.
-  String get _goal => 'Tap the picture that starts with ${widget.item.letter}.';
+  String get _goal => AudioPhonicsWidget.goalFor(widget.item);
 
-  String get _prompt =>
-      'The letter ${widget.item.letter} makes the '
-      '"${widget.item.phonemeSound}" sound. $_goal';
+  String get _prompt => AudioPhonicsWidget.promptFor(widget.item);
 
   String get _hint =>
       'Say the name of each picture, and listen for '
@@ -95,7 +112,6 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget>
       return;
     }
     final sounds = ref.read(picturePathSoundsProvider);
-    final letter = widget.item.letter;
     setState(() => _selectedLabel = anchor.label);
 
     if (anchor.isCorrect) {
@@ -105,9 +121,7 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget>
       if (_youth) _confettiController.play();
       speakHighlighted(
         anchor.label,
-        _youth
-            ? 'Yes! ${anchor.label} starts with $letter!'
-            : 'That\'s right. ${anchor.label} starts with $letter.',
+        AudioPhonicsWidget.praiseFor(widget.item, anchor, youth: _youth),
       );
       widget.onCompleted?.call();
       return;

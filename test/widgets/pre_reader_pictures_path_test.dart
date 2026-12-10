@@ -129,8 +129,8 @@ void main() {
   }
 
   group('who is learning', () {
-    testWidgets('speaks its question, shows no words but the helper line, '
-        'and one tap chooses', (tester) async {
+    testWidgets('speaks its question, shows no words but the helper line '
+        'and Watch how, and one tap chooses', (tester) async {
       await pump(tester, initial: '/literacy/who');
       expect(speech.spoken.first, WhoIsLearningScreen.question);
 
@@ -139,7 +139,8 @@ void main() {
           .map((t) => t.data)
           .whereType<String>()
           .toList();
-      expect(texts, [WhoIsLearningScreen.helperLine]);
+      // Two words on the "Watch how" picture button, like More (rule 35).
+      expect(texts, ['Watch how', WhoIsLearningScreen.helperLine]);
       expect(find.byKey(const Key('help-action')), findsOneWidget);
 
       // Grown-up pictures are taller than the children's.

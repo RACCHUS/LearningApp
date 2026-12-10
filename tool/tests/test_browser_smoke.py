@@ -329,6 +329,53 @@ def test_pictures_path_tap_to_hear_on_a_fresh_visit(page: Page, size: tuple[int,
     expect(speaker).to_have_count(0)
 
 
+@pytest.mark.parametrize("size", [(375, 667), (1280, 800)], ids=["phone", "desktop"])
+def test_pictures_path_watch_how_demo(page: Page, size: tuple[int, int]):
+    """docs/ui/learn.md §5.1A, "Watch how" (research rule 35): a short demo
+    offered on "who is learning", never on Learn home. The tap that opens it
+    lets it speak the screens' own lines; Skip stops it and goes back. After
+    a reload straight onto it, it says nothing until its play button is
+    tapped."""
+    width, height = size
+    page.set_viewport_size({"width": width, "height": height})
+    page.context.add_init_script(_FRESH_VISIT_SOUND_RULES)
+    open_app(page)
+    expect(page.get_by_role("button", name="Watch how", exact=True)).to_have_count(0)
+    page.get_by_role("button", name="Start with pictures", exact=True).click()
+    expect_route(page, "/literacy/who")
+    watch = page.get_by_role("button", name="Watch how", exact=True)
+    expect(watch).to_be_visible()
+    box = watch.bounding_box()
+    assert box["height"] >= 48 and box["y"] + box["height"] <= height, (box, height)
+
+    page.evaluate("window.__spoken = []")
+    watch.click()
+    skip = page.get_by_role("button", name="Skip", exact=True)
+    expect(skip).to_be_visible()
+    expect(announced(page, re.compile(r"^Watch how: a grown-up taps the book"))).to_be_visible()
+    page.wait_for_function("window.__spoken.some(t => t.startsWith('Learn to read and write'))")
+    page.wait_for_function(
+        "window.__spoken.some(t => t.startsWith('Who is learning?'))", timeout=15_000
+    )
+    skip.click()
+    expect(page.get_by_role("button", name="Grown-up", exact=True)).to_be_visible()
+    expect_route(page, "/literacy/who")
+    # Nothing more from the demo once it is skipped.
+    spoken = page.evaluate("window.__spoken.length")
+    page.wait_for_timeout(2_000)
+    assert page.evaluate("window.__spoken.length") == spoken
+
+    # A reload straight onto the demo: no tap yet, so nothing is spoken
+    # until the play button is tapped.
+    open_app(page, "/literacy/watch", reload=True)
+    play = page.get_by_role("button", name="Play", exact=True)
+    expect(play).to_be_visible()
+    page.wait_for_timeout(1_000)
+    assert page.evaluate("window.__spoken") == []
+    play.click()
+    page.wait_for_function("window.__spoken.some(t => t.startsWith('Learn to read and write'))")
+
+
 def test_browser_back_right_after_opening_the_pictures_path_keeps_learn(page: Page):
     """Learn opens the pictures path with go(), which replaces the app shell.
     A browser Back while the new screen was still appearing used to mount a

@@ -5,6 +5,7 @@ import 'package:learning_pwa/models/learning_context.dart';
 import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/screens/literacy/watch_how_screen.dart';
 import 'package:learning_pwa/services/picture_path_sounds/picture_path_sounds.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/theme/reading_path_colors.dart';
@@ -18,10 +19,11 @@ import 'package:learning_pwa/widgets/literacy/picture_path_speaker.dart';
 ///
 /// Two big pictures, grown-ups and children, and no words for the learner:
 /// the screen speaks its question when it opens (the tap that opened it has
-/// already let the browser play sound). One tap on a picture goes straight
-/// in; there is no separate Start button. The one line of text is for a
+/// already let the browser play sound). One tap on a picture chooses;
+/// there is no separate OK button. The one line of text is for a
 /// helper. The choice can be changed later from the start screen's helper
-/// menu.
+/// menu. A "Watch how" button under the pictures opens a short
+/// demonstration (rule 35).
 ///
 /// After the choice comes the hand-over (research rule 33): "Now it's your
 /// turn", shown and said, with one big hand for the learner to tap. Helpers
@@ -42,6 +44,19 @@ class WhoIsLearningScreen extends ConsumerStatefulWidget {
   static const String handOver = "Now it's your turn. Tap the hand.";
   static const String handOverHelperLine =
       'Helping someone? Give them the phone now.';
+
+  /// The two pictures, shared with the "Watch how" demo: tall figures for
+  /// grown-ups, short ones for children.
+  static const List<IconData> adultIcons = [
+    Icons.man_rounded,
+    Icons.woman_rounded,
+  ];
+  static const List<IconData> childIcons = [
+    Icons.boy_rounded,
+    Icons.girl_rounded,
+  ];
+  static const double adultIconSize = 112;
+  static const double childIconSize = 78;
 
   @override
   ConsumerState<WhoIsLearningScreen> createState() =>
@@ -186,7 +201,7 @@ class _WhoIsLearningScreenState extends ConsumerState<WhoIsLearningScreen>
                 child: Padding(
                   padding: const EdgeInsets.all(DesignTokens.space4),
                   child: _handingOver
-                      ? _HandOver(
+                      ? WhoIsLearningHandOver(
                           colors: colors,
                           glow: spokenTarget == _handTarget,
                           onTap: _start,
@@ -200,14 +215,11 @@ class _WhoIsLearningScreenState extends ConsumerState<WhoIsLearningScreen>
                             Expanded(
                               child: PicturePathGlow(
                                 on: spokenTarget == _questionTarget,
-                                child: _Choice(
+                                child: WhoIsLearningPicture(
                                   key: const Key('pre-reader-adult-card'),
                                   semanticLabel: 'Grown-up',
-                                  icons: const [
-                                    Icons.man_rounded,
-                                    Icons.woman_rounded,
-                                  ],
-                                  iconSize: 112,
+                                  icons: WhoIsLearningScreen.adultIcons,
+                                  iconSize: WhoIsLearningScreen.adultIconSize,
                                   colors: colors,
                                   onTap: () => _choose(PreReaderTrack.adult),
                                 ),
@@ -217,20 +229,52 @@ class _WhoIsLearningScreenState extends ConsumerState<WhoIsLearningScreen>
                             Expanded(
                               child: PicturePathGlow(
                                 on: spokenTarget == _questionTarget,
-                                child: _Choice(
+                                child: WhoIsLearningPicture(
                                   key: const Key('pre-reader-youth-card'),
                                   semanticLabel: 'Child',
-                                  icons: const [
-                                    Icons.boy_rounded,
-                                    Icons.girl_rounded,
-                                  ],
-                                  iconSize: 78,
+                                  icons: WhoIsLearningScreen.childIcons,
+                                  iconSize: WhoIsLearningScreen.childIconSize,
                                   colors: colors,
                                   onTap: () => _choose(PreReaderTrack.youth),
                                 ),
                               ),
                             ),
-                            const SizedBox(height: DesignTokens.space2),
+                            const SizedBox(height: DesignTokens.space3),
+                            // Rule 35: a short demonstration, never played by
+                            // itself. A video picture and two words, like the
+                            // start screen's More button.
+                            SizedBox(
+                              height: 56,
+                              child: OutlinedButton.icon(
+                                key: const Key('who-watch-how'),
+                                onPressed: () {
+                                  ref.read(picturePathSoundsProvider).tap();
+                                  context.push(WatchHowScreen.path);
+                                },
+                                icon: const Icon(
+                                  Icons.smart_display_rounded,
+                                  size: 30,
+                                ),
+                                label: const Text(WatchHowScreen.label),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: colors.text,
+                                  side: BorderSide(
+                                    color: colors.border,
+                                    width: 1.5,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(
+                                      DesignTokens.radiusLg,
+                                    ),
+                                  ),
+                                  textStyle: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: DesignTokens.space1),
                             _helperText(theme, WhoIsLearningScreen.helperLine),
                           ],
                         ),
@@ -246,15 +290,15 @@ class _WhoIsLearningScreenState extends ConsumerState<WhoIsLearningScreen>
 
 /// One big picture choice. Tall figures stand for grown-ups and short ones
 /// for children, standing on the same floor line, so size alone tells them
-/// apart.
-class _Choice extends StatelessWidget {
+/// apart. Public so the "Watch how" demo can show the real pictures.
+class WhoIsLearningPicture extends StatelessWidget {
   final String semanticLabel;
   final List<IconData> icons;
   final double iconSize;
   final ReadingPathColors colors;
   final VoidCallback onTap;
 
-  const _Choice({
+  const WhoIsLearningPicture({
     super.key,
     required this.semanticLabel,
     required this.icons,
@@ -302,9 +346,10 @@ class _Choice extends StatelessWidget {
 }
 
 /// The hand-over page: "Now it's your turn" in big words for the helper and
-/// a big hand for the learner, who makes the next tap.
-class _HandOver extends StatelessWidget {
-  const _HandOver({
+/// a big hand for the learner, who makes the next tap. Public so the
+/// "Watch how" demo can show it.
+class WhoIsLearningHandOver extends StatelessWidget {
+  const WhoIsLearningHandOver({
     required this.colors,
     required this.glow,
     required this.onTap,
