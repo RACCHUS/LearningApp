@@ -243,3 +243,78 @@ def test_guest_phone_sees_the_reading_card_without_scrolling(page: Page, height:
     expect(more).to_be_visible()
     box = more.bounding_box()
     assert box["y"] + box["height"] <= height, (box, height)
+
+
+# Chromium counts Playwright's own page scripts as a user gesture, so
+# navigator.userActivation is always "active" under test. This stands in for
+# the browser rule (active only after a real tap, click or key, and not
+# carried into a new page) and records what the page asks the browser to say.
+_FRESH_VISIT_SOUND_RULES = """
+(() => {
+  let active = false;
+  const mark = (e) => { if (e.isTrusted) active = true; };
+  for (const t of ["pointerdown", "mousedown", "keydown", "touchend"]) {
+    window.addEventListener(t, mark, true);
+  }
+  const activation = {
+    get hasBeenActive() { return active; },
+    get isActive() { return active; },
+  };
+  Object.defineProperty(Navigator.prototype, "userActivation", {
+    get: () => activation, configurable: true,
+  });
+  window.__spoken = [];
+  const synth = window.speechSynthesis;
+  if (synth) {
+    const speak = synth.speak.bind(synth);
+    synth.speak = (utterance) => { window.__spoken.push(utterance.text); return speak(utterance); };
+  }
+})();
+"""
+
+
+@pytest.mark.parametrize("size", [(375, 667), (1280, 800)], ids=["phone", "desktop"])
+def test_pictures_path_tap_to_hear_on_a_fresh_visit(page: Page, size: tuple[int, int]):
+    """docs/ui/learn.md §5.1E: browsers block sound until the first tap, so
+    a fresh visit on the pictures path shows one big "Tap to hear" speaker.
+    It must not push the Continue card or the book picture off a phone's
+    screen, and one tap speaks a short line and hides it."""
+    width, height = size
+    page.set_viewport_size({"width": width, "height": height})
+    page.context.add_init_script(_FRESH_VISIT_SOUND_RULES)
+    open_app(page)
+    # Before the pictures path is chosen, readers never see it.
+    expect(page.get_by_role("button", name="Tap to hear", exact=True)).to_have_count(0)
+    page.get_by_role("button", name="Start with pictures", exact=True).click()
+    page.get_by_role("button", name="Grown-up", exact=True).click()
+    expect_route(page, "/literacy")
+
+    open_app(page, "/learn", reload=True)  # a new page: no tap yet
+    speaker = page.get_by_role("button", name="Tap to hear", exact=True)
+    expect(speaker).to_be_visible()
+    assert speaker.bounding_box()["height"] >= 64
+    book = page.get_by_role("button", name="Continue with pictures", exact=True)
+    primary = page.get_by_role("button", name=re.compile(r"^(Start|Continue|Resume)$"))
+    expect(book).to_be_visible()
+    expect(primary).to_be_visible()
+    if width < 600:
+        nav_top = page.get_by_role("tab", name=re.compile(r"^Learn\b")).bounding_box()["y"]
+        for target in (primary, book):
+            box = target.bounding_box()
+            assert box["y"] + box["height"] <= nav_top, (box, nav_top)
+
+    speaker.click()
+    expect(speaker).to_have_count(0)
+    page.wait_for_function("window.__spoken.some(t => t.startsWith('Sound is on.'))")
+    # Leaving Learn and coming back in the same visit doesn't bring it back.
+    def nav(label: str):
+        if width < 600:
+            return page.get_by_role("tab", name=re.compile(rf"^{label}\b"))
+        return rail(page, label)
+
+    nav("Library").click()
+    expect_route(page, "/library")
+    nav("Learn").click()
+    expect_route(page, "/learn")
+    expect(page.get_by_role("button", name="Continue with pictures", exact=True)).to_be_visible()
+    expect(speaker).to_have_count(0)

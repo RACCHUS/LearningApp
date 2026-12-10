@@ -10,6 +10,7 @@ import 'package:learning_pwa/services/taxonomy/taxonomy_crosswalk_service.dart';
 import 'package:learning_pwa/widgets/help/help_center_sheet.dart';
 import 'package:learning_pwa/widgets/learn/continue_card.dart';
 import 'package:learning_pwa/widgets/literacy/pre_permission_dialog.dart';
+import 'package:learning_pwa/widgets/literacy/pre_reader_entry_banner.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_picture_grid_widget.dart';
 import 'package:learning_pwa/widgets/literacy/pwa_audio_unlock_banner.dart';
 
@@ -198,60 +199,214 @@ void main() {
     });
   });
 
-  group('Phase 5: PWA Web Audio Autoplay Unlock Banner', () {
-    testWidgets('PwaAudioUnlockBanner does not render when pre-reader is disabled',
-        (tester) async {
-      await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
-            home: Scaffold(
-              body: PwaAudioUnlockBanner(),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
+  group(
+    'Phase 5: tap-to-hear speaker on Learn (sound blocked until a tap)',
+    () {
+      tearDown(() => PwaAudioUnlockBanner.unlockedThisVisit = false);
 
-      expect(find.byKey(const Key('pwa-audio-unlock-button')), findsNothing);
-    });
-
-    testWidgets('PwaAudioUnlockBanner renders when enabled and unlocks audio upon user gesture',
-        (tester) async {
-      final fakeAudio = _FakePreReaderAudioService();
-
-      await tester.pumpWidget(
-        ProviderScope(
+      Widget banner({
+        required bool enabled,
+        bool activated = false,
+        _FakePreReaderAudioService? audio,
+        bool disableAnimations = false,
+        bool? readingCardCompact,
+      }) {
+        final fake = audio ?? _FakePreReaderAudioService();
+        bool hasBeenActivated() => activated;
+        return ProviderScope(
           overrides: [
-            preReaderAudioServiceProvider.overrideWithValue(fakeAudio),
-            preReaderProvider.overrideWith((ref) => PreReaderNotifier(
-                  initialProfile: const PreReaderProfile(
-                    enabled: true,
-                    track: PreReaderTrack.adult,
-                    autoSpeakScreens: true,
-                  ),
-                )),
+            preReaderAudioServiceProvider.overrideWithValue(fake),
+            preReaderProvider.overrideWith(
+              (ref) => PreReaderNotifier(
+                audioService: fake,
+                initialProfile: PreReaderProfile(
+                  enabled: enabled,
+                  track: PreReaderTrack.adult,
+                  autoSpeakScreens: true,
+                ),
+              ),
+            ),
           ],
-          child: const MaterialApp(
-            home: Scaffold(
-              body: PwaAudioUnlockBanner(),
+          child: MaterialApp(
+            home: MediaQuery(
+              data: MediaQueryData(
+                size: const Size(375, 667),
+                disableAnimations: disableAnimations,
+              ),
+              child: Scaffold(
+                body: ListView(
+                  children: [
+                    if (readingCardCompact == null)
+                      PwaAudioUnlockBanner(hasBeenActivated: hasBeenActivated)
+                    else
+                      PreReaderEntryBanner(
+                        compact: readingCardCompact,
+                        hasBeenActivated: hasBeenActivated,
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
-        ),
+        );
+      }
+
+      final speaker = find.byKey(const Key('pwa-audio-unlock-button'));
+
+      testWidgets('hidden when the pictures path is off', (tester) async {
+        await tester.pumpWidget(banner(enabled: false));
+        await tester.pumpAndSettle();
+        expect(speaker, findsNothing);
+      });
+
+      testWidgets('hidden once the page has had a tap (sound already works)', (
+        tester,
+      ) async {
+        await tester.pumpWidget(banner(enabled: true, activated: true));
+        await tester.pumpAndSettle();
+        expect(speaker, findsNothing);
+      });
+
+      testWidgets('outside a browser nothing blocks sound, so it never shows', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              preReaderProvider.overrideWith(
+                (ref) => PreReaderNotifier(
+                  audioService: _FakePreReaderAudioService(),
+                  initialProfile: const PreReaderProfile(enabled: true),
+                ),
+              ),
+            ],
+            child: const MaterialApp(
+              home: Scaffold(body: PwaAudioUnlockBanner()),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(speaker, findsNothing);
+      });
+
+      testWidgets('one big speaker, three words, nothing naming the problem', (
+        tester,
+      ) async {
+        await tester.pumpWidget(banner(enabled: true));
+        await tester.pumpAndSettle();
+
+        expect(speaker, findsOneWidget);
+        expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
+        expect(find.text(PwaAudioUnlockBanner.label), findsOneWidget);
+        expect(PwaAudioUnlockBanner.label.split(' '), hasLength(3));
+        for (final wordy in [
+          'Voice Guidance',
+          'browser',
+          'Unlocks',
+          'Listen',
+        ]) {
+          expect(find.textContaining(wordy), findsNothing, reason: wordy);
+        }
+
+        // The whole strip is the target: at least 64dp tall, and short enough
+        // that the Continue card and reading card keep their place on phones.
+        final size = tester.getSize(speaker);
+        expect(size.height, greaterThanOrEqualTo(64));
+        expect(size.height, lessThanOrEqualTo(80));
+        expect(
+          tester.getSize(find.byIcon(Icons.volume_up_rounded)).height,
+          greaterThanOrEqualTo(32),
+        );
+
+        // Screen readers and browser tests find it by the same three words.
+        expect(
+          find.bySemanticsLabel(PwaAudioUnlockBanner.label),
+          findsOneWidget,
+        );
+      });
+
+      testWidgets('a tap turns sound on, speaks one short line, then hides', (
+        tester,
+      ) async {
+        final audio = _FakePreReaderAudioService();
+        await tester.pumpWidget(banner(enabled: true, audio: audio));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text(PwaAudioUnlockBanner.label));
+        await tester.pumpAndSettle();
+
+        expect(speaker, findsNothing);
+        expect(audio.spoken, contains('enabled_defaults'));
+        expect(audio.spoken, contains(PwaAudioUnlockBanner.unlockedLine));
+        expect(
+          PwaAudioUnlockBanner.unlockedLine.split(' ').length,
+          lessThanOrEqualTo(10),
+        );
+        // Rebuilt later in the same visit (back to Learn), it stays away.
+        await tester.pumpWidget(banner(enabled: true, audio: audio));
+        await tester.pumpAndSettle();
+        expect(speaker, findsNothing);
+      });
+
+      testWidgets('pulses a few times, then stops; still with reduced motion', (
+        tester,
+      ) async {
+        await tester.pumpWidget(banner(enabled: true));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 700));
+        expect(tester.hasRunningAnimations, isTrue);
+        // pumpAndSettle only returns once the pulse has stopped.
+        await tester.pumpAndSettle();
+        expect(tester.hasRunningAnimations, isFalse);
+
+        await tester.pumpWidget(Container());
+        await tester.pumpWidget(banner(enabled: true, disableAnimations: true));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 700));
+        expect(tester.hasRunningAnimations, isFalse);
+      });
+
+      testWidgets(
+        'zero state: the reading card speaker pulses instead, and its tap '
+        'turns sound on',
+        (tester) async {
+          final audio = _FakePreReaderAudioService();
+          await tester.pumpWidget(
+            banner(enabled: true, audio: audio, readingCardCompact: false),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 700));
+          expect(tester.hasRunningAnimations, isTrue);
+          await tester.pumpAndSettle();
+
+          final cardSpeaker = find.byKey(const Key('pre-reader-listen-button'));
+          expect(tester.getSize(cardSpeaker).width, greaterThanOrEqualTo(64));
+          await tester.tap(cardSpeaker);
+          await tester.pumpAndSettle();
+          expect(audio.spoken, contains(PreReaderEntryBanner.continueInstructions));
+          expect(audio.spoken, contains('enabled_defaults'));
+          expect(PwaAudioUnlockBanner.unlockedThisVisit, isTrue);
+        },
       );
-      await tester.pumpAndSettle();
 
-      final unlockButton = find.byKey(const Key('pwa-audio-unlock-button'));
-      expect(unlockButton, findsOneWidget);
-
-      await tester.tap(unlockButton);
-      await tester.pumpAndSettle();
-
-      // Banner should disappear after unlocking
-      expect(find.byKey(const Key('pwa-audio-unlock-button')), findsNothing);
-      expect(fakeAudio.spoken, contains('enabled_defaults'));
-      expect(fakeAudio.spoken.any((s) => s.contains('Voice guidance is now active')), isTrue);
-    });
-  });
+      testWidgets('the card speaker stays still once sound works, and on '
+          'active Learn', (tester) async {
+        for (final (activated, compact) in [(true, false), (false, true)]) {
+          await tester.pumpWidget(Container());
+          await tester.pumpWidget(
+            banner(
+              enabled: true,
+              activated: activated,
+              readingCardCompact: compact,
+            ),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 700));
+          expect(tester.hasRunningAnimations, isFalse, reason: '$compact');
+        }
+      });
+    },
+  );
 
   group('Phase 5: Audio Help Button & Continue Card Audio Readout', () {
     testWidgets('HelpCenterSheet includes audio guide button that pronounces help instructions',
