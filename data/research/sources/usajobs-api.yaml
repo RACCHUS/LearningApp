@@ -8,7 +8,7 @@ locale: en-US
 subjects:
 - job-listings
 - federal-jobs
-metadata_checked_at: '2026-12-08'
+metadata_checked_at: '2026-12-10'
 license_claim: 'Public Data under an open licence: may be copied, stored, adapted
   and redistributed; attribution encouraged; no implied OPM endorsement'
 license_evidence_locator: https://developer.usajobs.gov/guides/terms-of-service
@@ -18,8 +18,7 @@ permitted_actions:
 - link
 - reference
 format: REST API, key and User-Agent required
-recommendation: defer
-defer_reason: low_current_priority
-revisit_trigger: The owner asks for federal job listings (plan NS-8) and registers
-  a key
-decision_reason: Optional later slice; v1 links to USAJOBS
+recommendation: link_only
+decision_reason: 'Owner 2026-12-10: build NS-8 with its switch off until they register
+  a key. Listings are fetched live by the usajobs-search function and shown with a link
+  to each posting; nothing is stored'

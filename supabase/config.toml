@@ -370,3 +370,11 @@ verify_jwt = false
 # (public.mcp_personal_call) checks the switches, session and approval again.
 [functions.mcp-personal]
 verify_jwt = false
+
+# usajobs-search lists open federal jobs (next steps NS-8). Guests may ask too
+# and this project's publishable keys are not JWTs, so the platform JWT check
+# is off. It returns public USAJOBS postings only, stores nothing, never uses
+# the privileged key, and refuses every request while `content.federal_jobs`
+# is OFF (checked in the public switch snapshot on each call).
+[functions.usajobs-search]
+verify_jwt = false

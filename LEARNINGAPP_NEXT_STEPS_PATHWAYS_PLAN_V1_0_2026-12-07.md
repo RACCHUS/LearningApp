@@ -2,7 +2,7 @@
 
 ## Plan — v1.0 (2026-12-07)
 
-**Status:** NS-0 to NS-7 built and on. NS-0 to NS-3 since 2026-12-08: the readiness checklists (migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 to NS-7 since 2026-12-08 ("Yes for learner texts", migration `20261213340000`): résumé help from the app (#588, `learning.resume_from_app`); schools and programs from College Scorecard (#589, `content.schools_and_programs`; imported nationally, about 16 MB of database); paying for school (#590) and training & apprenticeships (#591), both behind `content.pathway_directory`. Engineering calls: the official Scorecard host refuses GitHub's runners (HTTP 403), so the one-time import ran from the official files staged on a draft release and checked against their pinned SHA-256; CareerOneStop's bulk downloads refuse automated access (HTTP 403, 2026-12-08), so nothing is imported from CareerOneStop and the occupation page links O*NET OnLine's lists and the official American Job Center finder. NS-8 is to be built with its switch off until the owner registers a USAJOBS key (decision 7, 2026-12-10). NS-9 and NS-10 (*Put it to use* and *What I've learned*, §14, migration `20261213370000`) are **on since 2026-12-10** (migration `20261213380000`): the owner approved the words and the privacy sentence and said "Turn on" (decisions 8–10); the sentence is in the privacy policy §2.1. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
+**Status:** NS-0 to NS-7 built and on. NS-0 to NS-3 since 2026-12-08: the readiness checklists (migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 to NS-7 since 2026-12-08 ("Yes for learner texts", migration `20261213340000`): résumé help from the app (#588, `learning.resume_from_app`); schools and programs from College Scorecard (#589, `content.schools_and_programs`; imported nationally, about 16 MB of database); paying for school (#590) and training & apprenticeships (#591), both behind `content.pathway_directory`. Engineering calls: the official Scorecard host refuses GitHub's runners (HTTP 403), so the one-time import ran from the official files staged on a draft release and checked against their pinned SHA-256; CareerOneStop's bulk downloads refuse automated access (HTTP 403, 2026-12-08), so nothing is imported from CareerOneStop and the occupation page links O*NET OnLine's lists and the official American Job Center finder. NS-8 (federal jobs from USAJOBS) and date reminders are **built, switches off** (§15, migration `20261213390000`): NS-8 waits for the owner's free USAJOBS key (decision 7, setup in `docs/deployment/USAJOBS_FEDERAL_JOBS.md`); both wait for the owner's yes on their words and privacy sentences (decisions 11–13). NS-9 and NS-10 (*Put it to use* and *What I've learned*, §14, migration `20261213370000`) are **on since 2026-12-10** (migration `20261213380000`): the owner approved the words and the privacy sentence and said "Turn on" (decisions 8–10); the sentence is in the privacy policy §2.1. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
 
 **What the owner asked (2026-12-07):** "three things we might not be aggregating that we might need to add to our plans: schools, colleges, programs, jobs, companies, scholarships, other things related to that. We probably should also have a resume builder and best tips to job search how to best get there. Might need thorough research for that. A resume builder. Checklist of things likely needed for a job, college, program and so on."
 
@@ -268,7 +268,8 @@ All default **OFF**, are added to `lib/models/governance/site_feature_keys.dart`
 | `content.pathway_directory` | NS-6, NS-7 (aid, training, apprenticeship, licence lists) | `get_pathway_directory` checks the switch | Low | Hidden |
 | `learning.put_it_to_use` | NS-9 | `get_pathway_directory` returns the `jobs`, `school`, `licences`, `business` and `hobbies` topics only while it is on (and only while `content.pathway_directory` is). The rest is links to what exists, gated where it lives | Low; no cost (links and a copyable prompt; nothing is sent to an AI) | No page, no Learn link, no Library row or search result, no Help topic; Library keeps its Next steps list |
 | `learning.learned_items` | NS-10 | `save_learned_item` needs the switch, a signed-in account (not a guest's anonymous sign-in) and not a child's profile; `delete_learned_item` needs only sign-in, so the learner can always remove what they gave us; the table is owner-read-only and has no direct writes | Low privacy risk (titles of what someone learned, at most 50 rows each, removed with the account); no cost | List hidden; saved rows kept until deleted |
-| `content.federal_job_listings` | NS-8 (optional) | An Edge Function checks the switch before calling USAJOBS; the key is held server-side | Needs an owner-registered key; free calls; cached 24 hours | Link to USAJOBS |
+| `content.federal_jobs` | NS-8 | The `usajobs-search` Edge Function reads the public switch snapshot on every call and refuses (503) while off, before USAJOBS is contacted; the key is a server secret | Needs the owner's free key; free calls; answers cached 30 minutes per function instance; nothing stored | Section hidden; the occupation page as before |
+| `learning.deadline_reminders` | Date reminders (§15.2) | `save_deadline_reminder` needs this switch **and** `learning.study_reminders`, an account (not a guest) and not a child's profile; `claim_due_deadline_reminders` sends nothing unless both are on; `delete_deadline_reminder` always works; owner-read-only table, no direct writes | Low privacy risk (a short title and a date, at most 20, removed 30 days after the date and with the account); no cost (the existing push sender) | Section hidden; saved dates kept until deleted or expired, nothing sent |
 
 Each gated RPC gets a pgTAP test that it refuses while off, for anon, guest and signed-in callers, and that the off path makes no write. Each is walked as a guest and signed in before its switch is turned on.
 
@@ -288,7 +289,7 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 | **NS-5** ✅ (on) | College Scorecard import (measure size first), "Programs that lead here", Library entry, freshness and credit | L | NS-0 |
 | **NS-6** ✅ (on) | Paying for school: federal aid entries, the FAFSA, the family's state, finder links, scam box | S–M | NS-0; owner decision 4 |
 | **NS-7** ✅ (on) | Training, apprenticeships, American Job Centers (lookup on the device), certification and licence lists | M | NS-0 |
-| **NS-8** | *(Optional)* federal job listings from USAJOBS for a career goal | M | Owner registers a key |
+| **NS-8** ✅ (built, off) | Federal jobs from USAJOBS on the occupation page (§15.1) | M | Owner registers a key; owner's yes on the words |
 | **NS-9** ✅ (on 2026-12-10) | *Put it to use*: one page for after learning, six sections, ten new checked directory sections, a fallback line under every link, the AI hand-off (§14) | M | NS-1 to NS-7 |
 | **NS-10** ✅ (on 2026-12-10) | *What I've learned*: the learner's own list, account or browser, feeding the page order, the AI words and the résumé (§14) | S–M | NS-9 |
 
@@ -325,18 +326,21 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 | 8 | The words of *Put it to use* and *What I've learned* (`lib/models/put_to_use/put_to_use_texts.dart`, the Help topic, the ten directory sections in `content/pathways/pathway_directory.json`) | Approve, then turn on **Approved 2026-12-10.** |
 | 9 | The privacy policy sentence for *What I've learned* (§14.4) | Approve the wording before `learning.learned_items` goes on **Approved 2026-12-10.** |
 | 10 | Turning `learning.put_it_to_use` and `learning.learned_items` on in production | After the owner's yes on 8 and 9; both were walked locally as a guest and signed in **Approved 2026-12-10.** |
+| 11 | The words of *Federal jobs* and *Dates to remember* (`lib/models/pathways/federal_jobs.dart`, `lib/widgets/reminders/deadline_reminders_section.dart`, the notification text in `supabase/functions/send-study-reminders/dispatch.ts`, the new training entry) | Approve |
+| 12 | The privacy policy sentences in §15.3 | Approve the wording before either switch goes on |
+| 13 | Turning `learning.deadline_reminders` on, and `content.federal_jobs` once the key is set | After 11 and 12, and a walk as a guest and signed in |
 
 ---
 
 ## 12. Open questions
 
 1. **Resolved in NS-0 (2026-12-08): CareerOneStop data may be reused with a citation** (its "Cite this website" page, read in a browser). Its Web API takes no new registrations, so downloads are the route. The Scholarship Finder is licensed from Gale and stays a link only. Records: `data/research/sources/careeronestop-*.yaml`.
-2. **studentaid.gov reuse notice** still did not load in a browser on 2026-12-08. The checklists state short facts in our own words with the official link, which needs no reuse grant; the record stays `in_review` (`data/research/sources/studentaid-gov.yaml`).
+2. **Resolved (2026-12-10): studentaid.gov** loaded in a browser on the retry. Its content is a U.S. government work in the public domain; we still state short facts in our own words with the official link, which is easier to read and date (`data/research/sources/studentaid-gov.yaml`, `verified`).
 3. **Scorecard size and coverage:** whether certificate-level programs are in the field-of-study file (the documentation PDFs were unreadable) and the loaded size. Both are settled in NS-5 before import.
-4. **ETPL and Credential Engine** access and terms, for training programs that Scorecard lacks.
+4. **Resolved (2026-12-10), the recommended terms:** state ETPL lists differ in format and terms, so nothing is copied; *Training & apprenticeships* links the national **TrainingProviderResults.gov** finder (programs approved for job-training funds, with completion and job results), with a fallback line (`trainingproviderresults-gov.yaml`). Credential Engine allows reuse, but credentialfinder.org showed a bot-check page in a real browser, so nothing links to it yet (`credential-engine-registry.yaml`).
 5. **Apprenticeship.gov** offers no public API we could find. Links are enough for v1.
 6. **Resolved (2026-12-07): licence pathways now stay visible when overdue.** Migration `20261213240000_license_pathways_stay_visible_when_overdue.sql` (being built in another session at the owner's request) recreates the read policy without the 180-day clause. Overdue pathways stay visible with the freshness note, as freshness decision 2 requires. Publishing a new revision still needs a source check from the last 180 days. The reused licence checklist follows the same rule.
-7. **Reminders for personal deadlines** (FAFSA, applications): useful, but they are notifications, so they wait for a separate decision under the study-reminders switch.
+7. **Resolved (2026-12-10): reminders for personal dates** are built opt-in, behind their own switch and the study-reminders switch (§15.2).
 
 ---
 
@@ -387,6 +391,36 @@ The words are built on the device from the list and the section, shown in full a
 
 The *Help me figure it out* redesign (another session) helps people who don't know what to learn yet; this page helps people who already learned it. Its "Start from a job" idea should link here rather than build a second set of job tools.
 
+
+---
+
+## 15. Federal jobs (NS-8) and date reminders (built 2026-12-10, switches off)
+
+**What the owner said (2026-12-10):** "We can build NS-8 but leave off because I don't have a free USAJOBS key yet just note that so I can set up in the future … Reminders are opt-in of course so we could have that optional reminders."
+
+### 15.1 Federal jobs (`content.federal_jobs`)
+
+The occupation page gets a **Federal jobs** section under *Training, certifications and licenses*: up to five open postings that anyone may apply to (USAJOBS `WhoMayApply=public`) for the occupation's title, each with its agency, place and closing date and opening on usajobs.gov, then **See all on USAJOBS**. No pay figures (teenagers see the page too). When the function is off, not set up, or USAJOBS can't be reached, the section says the list isn't available and keeps the link. Hidden on a child's profile.
+
+The `usajobs-search` Edge Function (`supabase/functions/usajobs-search/`) takes only a career name, checks the switch in the public snapshot, calls USAJOBS with the owner's key and the three headers USAJOBS asks for, keeps only links to usajobs.gov, and stores and logs nothing about the search. It uses no privileged key. Setup for the owner: [`docs/deployment/USAJOBS_FEDERAL_JOBS.md`](docs/deployment/USAJOBS_FEDERAL_JOBS.md).
+
+### 15.2 Date reminders (`learning.deadline_reminders`)
+
+Settings › Reminders (titled *Study reminders* until this is on) gets **Dates to remember**: a title (2–80 characters), a date up to three years ahead, and which days before to be reminded (on the day, 1 day, 3 days, 1 week, 2 weeks, 30 days; 1 week and 1 day by default). Reminders go out at 9 a.m. in the browser's time zone through the same web-push sender and browser subscription as study reminders, so they need study reminders on for this browser. The notification never names the date ("A date you saved in LearningApp is coming up"), so nothing personal shows on a lock screen. At most 20 dates; a date is removed 30 days after it passes. *Put it to use* links it from the job, school and licence sections. Accounts only (not guests, not children's profiles).
+
+### 15.3 Privacy policy sentences (need the owner's yes)
+
+In §2.1, after *What I've learned*:
+
+> **Dates to remember (when offered)**: if you add a date you want to be reminded of, we keep its title, the date, the days you chose and your time zone in your account, only you can read it, and we use it only to send your reminders. A date is deleted 30 days after it passes, when you delete it, or with your account. The reminder itself doesn't say which date it is.
+
+Also in §2.1:
+
+> **USAJOBS (when offered)**: to show open federal jobs for a career, the app sends the career's name, and nothing about you, to USAJOBS, the U.S. Office of Personnel Management's job site. Applying happens on USAJOBS under its own terms.
+
+### 15.4 Sources
+
+USAJOBS [authentication](https://developer.usajobs.gov/guides/authentication) and [search API](https://developer.usajobs.gov/api-reference/get-api-search) (read 2026-12-10); [TrainingProviderResults.gov](https://www.trainingproviderresults.gov/); [studentaid.gov](https://studentaid.gov/) notices; [Credential Engine terms](https://credentialengine.org/terms-of-use).
 
 ## Sources read for this plan (2026-12-07)
 
