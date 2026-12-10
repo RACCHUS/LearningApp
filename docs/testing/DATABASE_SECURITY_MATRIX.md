@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 169 test files, 4602 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 169 test files, 4605 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -28,7 +28,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 4 | 465 | 4 | 0 | 223 | 19 | 3 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 81 | 2141 | 29 | 45 | 585 | 171 | 9 |
+| Other | 81 | 2144 | 29 | 45 | 585 | 171 | 9 |
 
 ## Files with no security signal
 
@@ -180,7 +180,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `coverage_matrix_test.sql` | Other | 13 | — | 0 | 2 | 2 | 0 |
 | `curriculum_freshness_test.sql` | Other | 14 | authenticated | 1 | 8 | 2 | 0 |
 | `curriculum_lesson_tags_test.sql` | Other | 8 | — | 0 | 5 | 2 | 0 |
-| `date_tools_test.sql` | Other | 28 | authenticated | 1 | 12 | 0 | 0 |
+| `date_tools_test.sql` | Other | 30 | authenticated | 1 | 12 | 0 | 0 |
 | `device_avatar_customizer_flag_test.sql` | Other | 3 | — | 0 | 0 | 0 | 0 |
 | `external_resource_nominations_test.sql` | Other | 30 | authenticated | 8 | 14 | 4 | 1 |
 | `federal_jobs_and_deadline_reminders_test.sql` | Other | 39 | authenticated | 2 | 13 | 5 | 1 |
@@ -206,7 +206,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `operating_cost_entry_test.sql` | Other | 31 | anon, authenticated | 2 | 18 | 0 | 0 |
 | `paid_acquisition_guard_test.sql` | Other | 22 | anon, authenticated | 1 | 4 | 0 | 0 |
 | `parametric_practice_test.sql` | Other | 33 | authenticated | 5 | 6 | 4 | 0 |
-| `pathway_directory_test.sql` | Other | 29 | anon, authenticated | 2 | 8 | 5 | 0 |
+| `pathway_directory_test.sql` | Other | 30 | anon, authenticated | 2 | 8 | 5 | 0 |
 | `performance_task_lesson_blocks_test.sql` | Other | 14 | service_role | 0 | 9 | 0 | 0 |
 | `prompt_pack_signals_test.sql` | Other | 20 | authenticated | 6 | 8 | 1 | 0 |
 | `prompt_quality_telemetry_test.sql` | Other | 27 | authenticated | 7 | 11 | 2 | 0 |

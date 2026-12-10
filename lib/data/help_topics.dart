@@ -286,7 +286,7 @@ const helpTopics = <HelpTopic>[
     title: 'Dates to remember',
     summary: 'Get a reminder before a deadline, or add it to your own calendar.',
     body:
-        "Next to some checked dates, like the FAFSA deadline, you can tap Add to calendar to save a calendar file on your device, or Remind me to get a notification from LearningApp (you need to be logged in and have reminders on). You pick which days before to hear about it, up to 3 months ahead. A licence or certificate in What I've learned has Remind me to renew, which can repeat every 1 to 4 years. Your dates are in Settings › Reminders. Always check the real date on the official site.",
+        "Next to some checked dates, like the FAFSA deadline, you can tap Add to calendar to save a calendar file on your device, or Remind me to get a notification from LearningApp (you need to be logged in and have reminders on). You pick which days before to hear about it, up to 3 months ahead. A licence or certificate in What I've learned has Remind me to renew, which can repeat every 1 to 4 years. Your dates are in Settings › Reminders; without reminders there, you can still add any date to your calendar. Always check the real date on the official site.",
     keywords: [
       'deadline', 'date', 'reminder', 'remind', 'calendar', 'ics', 'fafsa', 'renew', 'renewal', 'licence',
       'license', 'certificate', 'expire', 'notification',

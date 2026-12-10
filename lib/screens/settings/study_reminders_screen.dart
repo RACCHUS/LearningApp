@@ -24,7 +24,7 @@ class StudyRemindersScreen extends ConsumerWidget {
       ),
       body: ListView(
         padding: const EdgeInsets.all(DesignTokens.space4),
-        children: [_body(context, ref)],
+        children: [_body(context, ref), const CalendarDatesCard()],
       ),
     );
   }

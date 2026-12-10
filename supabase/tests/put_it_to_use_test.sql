@@ -41,8 +41,8 @@ update private.site_feature_controls set enabled = false, release_ready = false
  where feature_key in ('learning.put_it_to_use', 'learning.learned_items');
 
 -- The directory: ten new sections, each with an AI check, behind the switch.
-select is((select count(*)::int from private.pathway_directory_versions where publication_status = 'published'), 16,
-  'sixteen sections are published');
+select is((select count(*)::int from private.pathway_directory_versions where publication_status = 'published'), 18,
+  'eighteen sections are published (two state FAFSA deadline sections since 20261213420000)');
 select is((select array_agg(section_key order by position) from private.pathway_directory_versions
             where publication_status = 'published' and topic not in ('paying', 'training')),
   array['job-sites', 'florida-job-sites', 'entrance-tests', 'florida-school', 'licence-after-exam',
@@ -74,8 +74,8 @@ select throws_ok($$insert into private.pathway_directory_versions
 select pg_temp.as_visitor();
 set local role anon;
 select is(public.get_pathway_directory('jobs'), '[]'::jsonb, 'off: a visitor gets no job sites');
-select is(jsonb_array_length(public.get_pathway_directory()), 6, 'off: the whole directory is the six it was');
-select is(jsonb_array_length(public.get_pathway_directory('paying')), 4, 'off: paying for school is unchanged');
+select is(jsonb_array_length(public.get_pathway_directory()), 8, 'off: the whole directory is the paying and training sections');
+select is(jsonb_array_length(public.get_pathway_directory('paying')), 6, 'off: paying for school is unchanged');
 select throws_ok($$select public.get_pathway_directory('pets')$$, '22023', 'unknown_topic', 'an unknown topic is refused');
 reset role;
 
@@ -84,7 +84,7 @@ update private.site_feature_controls set enabled = true, release_ready = true
 
 select pg_temp.as_visitor();
 set local role anon;
-select is(jsonb_array_length(public.get_pathway_directory()), 16, 'on: a visitor sees all sixteen');
+select is(jsonb_array_length(public.get_pathway_directory()), 18, 'on: a visitor sees all eighteen');
 select is(jsonb_array_length(public.get_pathway_directory('jobs')), 2, 'on: two job sections');
 select is(jsonb_array_length(public.get_pathway_directory('school')), 2, 'on: two school sections');
 select is(jsonb_array_length(public.get_pathway_directory('licences')), 2, 'on: two licence sections');

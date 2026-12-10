@@ -144,7 +144,7 @@ Gate `learning.study_reminders`. Owner setup: `docs/deployment/STUDY_REMINDERS_W
 - Owner: it and `study_reminder_service.dart`; interop `notifications/web_push_web.dart`; handler `web/push_sw.js`; sender `supabase/functions/send-study-reminders/`.
 <!-- map-ref path="supabase/tests/study_reminders_web_push_test.sql" role="test" -->
 - Tests: that file, `dispatch_test.ts`, `study_reminders_screen_test`, `study_reminder_service_test`.
-- Dates (`learning.deadline_reminders` ON, `learning.date_tools` OFF): `deadline_reminders_section.dart`, `content_date_actions.dart`; pgTAP `federal_jobs_and_deadline_reminders_test`, `date_tools_test`.
+- Dates (`learning.deadline_reminders`, `learning.date_tools` ON): `deadline_reminders_section.dart`, `content_date_actions.dart`; pgTAP `federal_jobs_and_deadline_reminders_test`, `date_tools_test`.
 
 ## Question scratchpad {#scratchpad}
 

@@ -1,5 +1,5 @@
--- Date tools (next steps plan §16), behind learning.date_tools (OFF until the
--- owner approves the words and the privacy sentence). Owner 2026-12-10:
+-- Date tools (next steps plan §16), behind learning.date_tools (seeded OFF
+-- here; 20261213430000 turns it on after the owner's yes). Owner 2026-12-10:
 -- "Do 1 2 and 3 together" ("Remind me" on dated facts, Add to calendar,
 -- repeating renewal reminders), "Yes go, do it all".
 --
@@ -10,12 +10,16 @@
 --    Dates are public content; the buttons that use them are app-side and
 --    hidden while the switch is off. Add to calendar makes a file on the
 --    device and sends nothing.
+-- 2b. Unchanged directory sections take their position from the manifest, so
+--    new sections slot in where the manifest puts them (positions only).
 -- 3. Date reminders gain a repeat (every 1 to 4 years, for licence and
 --    certificate renewals) and longer lead times (60 and 90 days). Both are
 --    refused unless learning.date_tools is on. A repeating date moves to its
 --    next occurrence the day after it passes, instead of being deleted.
 -- 4. The directory and the checklists are published again (federal-aid and
---    florida-aid revision 2, the FAFSA checklist revision 2).
+--    florida-aid revision 2, the FAFSA checklist revision 2), with two new
+--    sections of every state's FAFSA date for 2027-28 aid (owner 2026-12-10:
+--    "Aid dates for states other than Florida should be there").
 
 -- 1. The switch ------------------------------------------------------------------------
 INSERT INTO private.site_feature_controls
@@ -165,6 +169,97 @@ BEGIN
 END;
 $$;
 REVOKE ALL ON FUNCTION private.readiness_checklist_items_valid(jsonb) FROM PUBLIC, anon, authenticated;
+
+-- 2b. Display order follows the manifest ---------------------------------------------------
+-- A section keeps the position it was first published at, so new sections
+-- tied with older ones (the state deadlines with the aid finders and the scam
+-- rules, which must come last). The position is not content: a published row
+-- may now change its position and nothing else, and publishing sets every
+-- unchanged section's position from the manifest.
+CREATE OR REPLACE FUNCTION private.pathway_directory_versions_guard()
+RETURNS trigger LANGUAGE plpgsql SET search_path = ''
+AS $$
+BEGIN
+  IF TG_OP = 'DELETE' THEN
+    RAISE EXCEPTION 'Pathway directory revisions are kept; retire them instead' USING ERRCODE = '42501';
+  END IF;
+  IF OLD.publication_status = 'published' AND NEW.publication_status = 'published'
+     AND (to_jsonb(NEW) - 'position') IS NOT DISTINCT FROM (to_jsonb(OLD) - 'position') THEN
+    RETURN NEW;
+  END IF;
+  IF OLD.publication_status = 'retired'
+     OR NEW.publication_status <> 'retired'
+     OR (to_jsonb(NEW) - 'publication_status' - 'retired_at')
+        IS DISTINCT FROM (to_jsonb(OLD) - 'publication_status' - 'retired_at') THEN
+    RAISE EXCEPTION 'A published directory section can only be retired; publish a new revision to change it'
+      USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION private.pathway_directory_versions_guard() FROM PUBLIC, anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.publish_pathway_directory(p_manifest jsonb)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''
+AS $$
+DECLARE
+  s jsonb;
+  v_position integer := 0;
+  v_check jsonb := p_manifest->'check';
+  v_existing private.pathway_directory_versions%ROWTYPE;
+  v_id uuid;
+  v_published integer := 0;
+  v_unchanged integer := 0;
+BEGIN
+  IF p_manifest IS NULL OR (p_manifest->>'schema_version') IS DISTINCT FROM '1'
+     OR jsonb_typeof(p_manifest->'sections') IS DISTINCT FROM 'array'
+     OR jsonb_typeof(v_check) IS DISTINCT FROM 'object' THEN
+    RAISE EXCEPTION 'Not a pathway directory manifest' USING ERRCODE = '22023';
+  END IF;
+  FOR s IN SELECT value FROM jsonb_array_elements(p_manifest->'sections') LOOP
+    v_position := v_position + 1;
+    SELECT * INTO v_existing FROM private.pathway_directory_versions d
+     WHERE d.section_key = s->>'key' AND d.revision = (s->>'revision')::integer;
+    IF FOUND THEN
+      IF v_existing.title IS DISTINCT FROM s->>'title'
+         OR v_existing.summary IS DISTINCT FROM s->>'summary'
+         OR v_existing.entries IS DISTINCT FROM s->'entries'
+         OR v_existing.sources IS DISTINCT FROM s->'sources' THEN
+        RAISE EXCEPTION 'Section % revision % is already published with different content; publish a new revision',
+          s->>'key', s->>'revision' USING ERRCODE = '22023';
+      END IF;
+      -- The manifest's order is the display order, for unchanged sections too.
+      IF v_existing.publication_status = 'published' AND v_existing.position <> v_position THEN
+        UPDATE private.pathway_directory_versions SET position = v_position WHERE id = v_existing.id;
+      END IF;
+      v_unchanged := v_unchanged + 1;
+      CONTINUE;
+    END IF;
+    IF EXISTS (SELECT 1 FROM private.pathway_directory_versions d
+                WHERE d.section_key = s->>'key' AND d.revision > (s->>'revision')::integer) THEN
+      RAISE EXCEPTION 'Section % already has a newer revision', s->>'key' USING ERRCODE = '22023';
+    END IF;
+    UPDATE private.pathway_directory_versions
+       SET publication_status = 'retired', retired_at = now()
+     WHERE section_key = s->>'key' AND publication_status = 'published';
+    INSERT INTO private.pathway_directory_versions
+      (section_key, revision, position, topic, region, title, summary, volatility_class, entries, sources)
+    VALUES (s->>'key', (s->>'revision')::integer, v_position, s->>'topic', s->>'region', s->>'title',
+            s->>'summary', s->>'volatility_class', s->'entries', s->'sources')
+    RETURNING id INTO v_id;
+    PERFORM public.record_content_check(
+      'pathway_section', v_id::text,
+      v_check->>'checker_kind', v_check->>'checker_label', v_check->>'method',
+      s->'sources', 'confirmed', (s->>'check_by')::date,
+      ((v_check->>'checked_at')::date)::timestamp AT TIME ZONE 'UTC',
+      NULL, NULL, NULL);
+    v_published := v_published + 1;
+  END LOOP;
+  RETURN jsonb_build_object('published', v_published, 'unchanged', v_unchanged);
+END;
+$$;
+REVOKE ALL ON FUNCTION public.publish_pathway_directory(jsonb) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.publish_pathway_directory(jsonb) TO service_role;
 
 -- 3. Repeating dates and longer lead times ----------------------------------------------
 ALTER TABLE public.learner_deadline_reminders
@@ -326,7 +421,7 @@ SELECT public.publish_pathway_directory($manifest$
     "checked_at": "2026-12-10",
     "checker_kind": "ai",
     "checker_label": "AI assistant",
-    "method": "Each entry compared with the official page it links to: aid and training on 2026-12-08; jobs, tests, licences, business and hobbies on 2026-12-09 (usajobs.gov, careeronestop.org, the FTC, ged.com, College Board, ACT, ATI, fldoe.org, flhealthsource.gov, the Florida boards, sba.gov, irs.gov, sunbiz, usopc.org); TrainingProviderResults.gov and the reminder dates (studentaid.gov deadlines; the Bright Futures handbook, chapter 1) on 2026-12-10."
+    "method": "Each entry compared with the official page it links to: aid and training on 2026-12-08; jobs, tests, licences, business and hobbies on 2026-12-09 (usajobs.gov, careeronestop.org, the FTC, ged.com, College Board, ACT, ATI, fldoe.org, the Florida boards, sba.gov, irs.gov, sunbiz, usopc.org); TrainingProviderResults.gov, every state's FAFSA date (studentaid.gov deadlines page) and the Bright Futures handbook on 2026-12-10."
   },
   "sections": [
     {
@@ -514,6 +609,748 @@ SELECT public.publish_pathway_directory($manifest$
         {
           "title": "Florida OSFA: FSAG fact sheet (2026-27)",
           "url": "https://www.floridastudentfinancialaidsg.org/PDF/factsheets/FSAG.pdf"
+        }
+      ]
+    },
+    {
+      "key": "state-aid-deadlines-a-m",
+      "revision": 1,
+      "topic": "paying",
+      "region": "US",
+      "title": "State aid deadlines: Alabama to Mississippi",
+      "summary": "Each state's own FAFSA date for 2027–28 aid, from StudentAid.gov's list. Many schools set earlier dates, so ask yours too.",
+      "volatility_class": "V3",
+      "check_by": "2027-06-30",
+      "sources": [
+        {
+          "title": "StudentAid.gov: FAFSA Application Deadlines",
+          "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+        }
+      ],
+      "entries": [
+        {
+          "id": "alabama",
+          "title": "Alabama",
+          "text": "No state FAFSA deadline is listed for 2027–28. Ask the financial aid office at your school about state aid and its deadline; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "alaska",
+          "title": "Alaska",
+          "text": "Alaska Education Grant: file as soon as you can after 1 October 2026; money is given until it runs out. Alaska Performance Scholarship: file by 30 June 2027 for priority.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Alaska Performance Scholarship: FAFSA priority date",
+              "date": "2027-06-30"
+            }
+          ]
+        },
+        {
+          "id": "arizona",
+          "title": "Arizona",
+          "text": "Arizona Promise Program: file by 1 April 2027 for priority.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Arizona Promise Program: FAFSA priority date",
+              "date": "2027-04-01"
+            }
+          ]
+        },
+        {
+          "id": "arkansas",
+          "title": "Arkansas",
+          "text": "Governor's Scholars (Distinguished): file by 1 March 2027. Academic Challenge and Governor's Scholars (Non-Distinguished): by 1 July 2027. Arkansas Future Grant: by 1 July 2027 for the fall term, by 10 January 2028 for spring.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Arkansas Governor's Scholars (Distinguished): FAFSA deadline",
+              "date": "2027-03-01"
+            },
+            {
+              "title": "Arkansas Academic Challenge and Future Grant (fall): FAFSA deadline",
+              "date": "2027-07-01"
+            },
+            {
+              "title": "Arkansas Future Grant (spring): FAFSA deadline",
+              "date": "2028-01-10"
+            }
+          ]
+        },
+        {
+          "id": "california",
+          "title": "California",
+          "text": "Most state aid, including Cal Grant: file by 2 March 2027 (postmark date); for Cal Grant your school also sends your GPA by then. More community college Cal Grants: by 2 September 2027. If you can't use the FAFSA, California has its own form, the California Dream Act Application.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "California state aid and Cal Grant: FAFSA deadline",
+              "date": "2027-03-02"
+            },
+            {
+              "title": "California community college Cal Grant: FAFSA deadline",
+              "date": "2027-09-02"
+            }
+          ]
+        },
+        {
+          "id": "colorado",
+          "title": "Colorado",
+          "text": "No state FAFSA deadline is listed for 2027–28. Ask the financial aid office at your school about state aid and its deadline; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "connecticut",
+          "title": "Connecticut",
+          "text": "File by 15 February 2027 (midnight Central time) for priority. Your school may ask for more forms.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Connecticut: FAFSA priority date",
+              "date": "2027-02-15"
+            }
+          ]
+        },
+        {
+          "id": "delaware",
+          "title": "Delaware",
+          "text": "File by 15 May 2027 (midnight Central time).",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Delaware: FAFSA deadline",
+              "date": "2027-05-15"
+            }
+          ]
+        },
+        {
+          "id": "district-of-columbia",
+          "title": "District of Columbia",
+          "text": "File by 25 June 2027 for priority. DC Tuition Assistance Grant: finish the DC OneApp and send its papers by 1 July 2027.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "District of Columbia: FAFSA priority date",
+              "date": "2027-06-25"
+            },
+            {
+              "title": "DC Tuition Assistance Grant: DC OneApp priority date",
+              "date": "2027-07-01"
+            }
+          ]
+        },
+        {
+          "id": "florida",
+          "title": "Florida",
+          "text": "File by 15 May 2027 (the date your form is processed). Florida's own programs are under Florida aid.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Florida FAFSA deadline for 2027–28 aid",
+              "date": "2027-05-15"
+            }
+          ]
+        },
+        {
+          "id": "georgia",
+          "title": "Georgia",
+          "text": "File as soon as you can after 1 October 2026. GAfutures.org has Georgia's programs; you may need more forms.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "hawaii",
+          "title": "Hawaii",
+          "text": "No state FAFSA deadline is listed for 2027–28. Ask the financial aid office at your school about state aid and its deadline; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "idaho",
+          "title": "Idaho",
+          "text": "Opportunity Scholarship: file by 1 March 2027 (midnight Mountain time). You may need more forms.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Idaho Opportunity Scholarship: FAFSA deadline",
+              "date": "2027-03-01"
+            }
+          ]
+        },
+        {
+          "id": "illinois",
+          "title": "Illinois",
+          "text": "Monetary Award Program: file as soon as you can after 1 October 2026; money is given until it runs out. isac.org has more.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "indiana",
+          "title": "Indiana",
+          "text": "File by 15 April 2027 for the Adult Student Grant, Workforce Ready Grant, Frank O'Bannon Grant and 21st Century Scholarship.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Indiana state aid: FAFSA deadline",
+              "date": "2027-04-15"
+            }
+          ]
+        },
+        {
+          "id": "iowa",
+          "title": "Iowa",
+          "text": "File by 1 July 2027 (midnight Central time). Some programs have earlier dates: ask your school.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Iowa: FAFSA deadline",
+              "date": "2027-07-01"
+            }
+          ]
+        },
+        {
+          "id": "kansas",
+          "title": "Kansas",
+          "text": "File by 1 April 2027 (midnight Central time) for priority.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Kansas: FAFSA priority date",
+              "date": "2027-04-01"
+            }
+          ]
+        },
+        {
+          "id": "kentucky",
+          "title": "Kentucky",
+          "text": "File as soon as you can after 1 October 2026; money is given until it runs out.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "louisiana",
+          "title": "Louisiana",
+          "text": "File by 30 June 2028. The state suggests filing by 1 February 2027.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Louisiana: suggested FAFSA date",
+              "date": "2027-02-01"
+            },
+            {
+              "title": "Louisiana: FAFSA deadline",
+              "date": "2028-06-30"
+            }
+          ]
+        },
+        {
+          "id": "maine",
+          "title": "Maine",
+          "text": "File by 1 May 2027 (the date it is received).",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Maine: FAFSA deadline",
+              "date": "2027-05-01"
+            }
+          ]
+        },
+        {
+          "id": "maryland",
+          "title": "Maryland",
+          "text": "Howard P. Rawlings Educational Excellence Awards: file by 1 March 2027 (the date it is received).",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Maryland Educational Excellence Awards: FAFSA deadline",
+              "date": "2027-03-01"
+            }
+          ]
+        },
+        {
+          "id": "massachusetts",
+          "title": "Massachusetts",
+          "text": "File by 1 May 2027 (midnight Central time) for priority.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Massachusetts: FAFSA priority date",
+              "date": "2027-05-01"
+            }
+          ]
+        },
+        {
+          "id": "michigan",
+          "title": "Michigan",
+          "text": "Michigan Competitive Scholarship and Michigan Tuition Grant: file by 1 July 2027 (midnight Central time) for priority.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Michigan scholarships and grants: FAFSA priority date",
+              "date": "2027-07-01"
+            }
+          ]
+        },
+        {
+          "id": "minnesota",
+          "title": "Minnesota",
+          "text": "State Grant: file by the 30th day of your term. North Star Promise: file by 1 February 2027 for priority. Other aid: ask your school.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Minnesota North Star Promise: FAFSA priority date",
+              "date": "2027-02-01"
+            }
+          ]
+        },
+        {
+          "id": "mississippi",
+          "title": "Mississippi",
+          "text": "HELP Grant: file by 30 April 2027. MTAG and MESG grants: file by 15 October 2027 (both midnight Central time).",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Mississippi HELP Grant: FAFSA deadline",
+              "date": "2027-04-30"
+            },
+            {
+              "title": "Mississippi MTAG and MESG: FAFSA deadline",
+              "date": "2027-10-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "state-aid-deadlines-m-w",
+      "revision": 1,
+      "topic": "paying",
+      "region": "US",
+      "title": "State aid deadlines: Missouri to Wyoming, and territories",
+      "summary": "Each state's own FAFSA date for 2027–28 aid, from StudentAid.gov's list. Many schools set earlier dates, so ask yours too.",
+      "volatility_class": "V3",
+      "check_by": "2027-06-30",
+      "sources": [
+        {
+          "title": "StudentAid.gov: FAFSA Application Deadlines",
+          "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+        }
+      ],
+      "entries": [
+        {
+          "id": "missouri",
+          "title": "Missouri",
+          "text": "File by 1 February 2027 for priority. Forms are taken until 1 April 2027 (midnight Central time).",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Missouri: FAFSA priority date",
+              "date": "2027-02-01"
+            },
+            {
+              "title": "Missouri: last day for the FAFSA",
+              "date": "2027-04-01"
+            }
+          ]
+        },
+        {
+          "id": "montana",
+          "title": "Montana",
+          "text": "File as soon as you can after 1 October 2026 for priority. You may need more forms: ask your school.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "nebraska",
+          "title": "Nebraska",
+          "text": "No state FAFSA deadline is listed for 2027–28. Ask the financial aid office at your school about state aid and its deadline; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "nevada",
+          "title": "Nevada",
+          "text": "Silver State Opportunity Grant: file as soon as you can after 1 October 2026; money is given until it runs out. Nevada Promise Scholarship: by 1 April 2027. Other aid: ask your school.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Nevada Promise Scholarship: FAFSA deadline",
+              "date": "2027-04-01"
+            }
+          ]
+        },
+        {
+          "id": "new-hampshire",
+          "title": "New Hampshire",
+          "text": "No state FAFSA deadline is listed for 2027–28. Ask the financial aid office at your school about state aid and its deadline; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "new-jersey",
+          "title": "New Jersey",
+          "text": "Tuition Aid Grant: if you had it in 2026–27, file by 15 April 2027. Everyone else: by 15 September 2027 for fall and spring, or by 15 February 2028 for spring only (11 p.m. Central time).",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "New Jersey Tuition Aid Grant (renewing): FAFSA deadline",
+              "date": "2027-04-15"
+            },
+            {
+              "title": "New Jersey Tuition Aid Grant (fall and spring): FAFSA deadline",
+              "date": "2027-09-15"
+            },
+            {
+              "title": "New Jersey Tuition Aid Grant (spring only): FAFSA deadline",
+              "date": "2028-02-15"
+            }
+          ]
+        },
+        {
+          "id": "new-mexico",
+          "title": "New Mexico",
+          "text": "No state FAFSA deadline is listed for 2027–28; priority dates vary by school. Ask the financial aid office at your school; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "new-york",
+          "title": "New York",
+          "text": "File by 30 June 2028 (midnight Central time). You may need more forms.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "New York: FAFSA deadline",
+              "date": "2028-06-30"
+            }
+          ]
+        },
+        {
+          "id": "north-carolina",
+          "title": "North Carolina",
+          "text": "Priority dates depend on your school: private schools, as soon as you can after 1 October 2026; UNC System schools and community colleges, by 1 June 2027. Money is given until it runs out. CFNC.org has more.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "North Carolina UNC System and community colleges: FAFSA priority date",
+              "date": "2027-06-01"
+            }
+          ]
+        },
+        {
+          "id": "north-dakota",
+          "title": "North Dakota",
+          "text": "File as soon as you can after 1 October 2026; money is given until it runs out.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "ohio",
+          "title": "Ohio",
+          "text": "File by 1 October 2027 (midnight Central time).",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Ohio: FAFSA deadline",
+              "date": "2027-10-01"
+            }
+          ]
+        },
+        {
+          "id": "oklahoma",
+          "title": "Oklahoma",
+          "text": "No state FAFSA deadline is listed for 2027–28. Ask the financial aid office at your school about state aid and its deadline; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "oregon",
+          "title": "Oregon",
+          "text": "Oregon Opportunity Grant: file the FAFSA or the Oregon Student Aid Application as soon as you can after 1 October 2026; money is given until it runs out. OSAC private scholarships: by 1 March 2027. Oregon Promise and other state grants: ask Oregon's Office of Student Access and Completion.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Oregon OSAC scholarships: FAFSA deadline",
+              "date": "2027-03-01"
+            }
+          ]
+        },
+        {
+          "id": "pennsylvania",
+          "title": "Pennsylvania",
+          "text": "Most students: file by 1 May 2027. First-time applicants at a community college, business, trade or technical school, hospital school of nursing, open-admission college or two-year program that doesn't transfer: by 1 August 2027.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Pennsylvania: FAFSA deadline for most students",
+              "date": "2027-05-01"
+            },
+            {
+              "title": "Pennsylvania (community, trade and two-year schools): FAFSA deadline",
+              "date": "2027-08-01"
+            }
+          ]
+        },
+        {
+          "id": "rhode-island",
+          "title": "Rhode Island",
+          "text": "No state FAFSA deadline is listed for 2027–28. Ask the financial aid office at your school about state aid and its deadline; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "south-carolina",
+          "title": "South Carolina",
+          "text": "Need-based grants: file as soon as you can after 1 October 2026; first come, first served. SC Tuition Grants (private colleges in South Carolina only): by 1 August 2027 (midnight Central time).",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "SC Tuition Grants: FAFSA deadline",
+              "date": "2027-08-01"
+            }
+          ]
+        },
+        {
+          "id": "south-dakota",
+          "title": "South Dakota",
+          "text": "No state FAFSA deadline is listed for 2027–28. Ask the financial aid office at your school about state aid and its deadline; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "tennessee",
+          "title": "Tennessee",
+          "text": "State grant: if you had it in 2026–27, file by 1 April 2027; other awards are first come, first served. Tennessee Promise: by 1 April 2027. Lottery scholarships: by 1 September 2027 for fall, 1 March 2028 for spring and 1 May 2028 for summer (midnight Central time).",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Tennessee state grant and Tennessee Promise: FAFSA deadline",
+              "date": "2027-04-01"
+            },
+            {
+              "title": "Tennessee lottery scholarships (fall): FAFSA deadline",
+              "date": "2027-09-01"
+            },
+            {
+              "title": "Tennessee lottery scholarships (spring): FAFSA deadline",
+              "date": "2028-03-01"
+            }
+          ]
+        },
+        {
+          "id": "texas",
+          "title": "Texas",
+          "text": "File by 15 January 2027 for priority. Private and two-year schools may set other dates: ask your school.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "Texas: FAFSA priority date",
+              "date": "2027-01-15"
+            }
+          ]
+        },
+        {
+          "id": "utah",
+          "title": "Utah",
+          "text": "Opportunity Scholarship: opportunityscholarship.org gives its FAFSA deadline. Other state aid: ask your school; money is given until it runs out.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "vermont",
+          "title": "Vermont",
+          "text": "File as soon as you can after 1 October 2026; money is given until it runs out. You may need more forms.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "virginia",
+          "title": "Virginia",
+          "text": "File as soon as you can after 1 October 2026; deadlines vary by school. If you can't get federal aid but meet Virginia's rules, use the Virginia Alternative State Aid Application instead.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "washington",
+          "title": "Washington",
+          "text": "File as soon as you can after 1 October 2026. If you can't get federal aid but meet Washington's rules, use the Washington Application for State Financial Aid (WASFA) instead.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "west-virginia",
+          "title": "West Virginia",
+          "text": "PROMISE Scholarship: file by 1 March 2027; new applicants also fill in a form at cfwv.com. WV Higher Education Grant and WV Invests Grant: by 15 April 2027 (WV Invests also needs a form at cfwv.com).",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          },
+          "dates": [
+            {
+              "title": "West Virginia PROMISE Scholarship: FAFSA deadline",
+              "date": "2027-03-01"
+            },
+            {
+              "title": "West Virginia state grants: FAFSA deadline",
+              "date": "2027-04-15"
+            }
+          ]
+        },
+        {
+          "id": "wisconsin",
+          "title": "Wisconsin",
+          "text": "No state FAFSA deadline is listed for 2027–28. Ask the financial aid office at your school about state aid and its deadline; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "wyoming",
+          "title": "Wyoming",
+          "text": "No state FAFSA deadline is listed for 2027–28. Ask the financial aid office at your school about state aid and its deadline; you may need forms besides the FAFSA.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
+        },
+        {
+          "id": "territories",
+          "title": "U.S. territories and freely associated states",
+          "text": "Puerto Rico, Guam, the U.S. Virgin Islands, American Samoa, Micronesia and Palau list no deadline: ask your school. The Marshall Islands and the Northern Mariana Islands: file as soon as you can after 1 October 2026.",
+          "link": {
+            "title": "StudentAid.gov: FAFSA Application Deadlines",
+            "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+          }
         }
       ]
     },

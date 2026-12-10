@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'dart:typed_data';
 
+import 'package:learning_pwa/providers/auth_provider.dart';
+import 'package:learning_pwa/providers/child_profile_provider.dart';
 import 'package:learning_pwa/providers/date_tools_provider.dart';
 import 'package:learning_pwa/providers/deadline_reminders_provider.dart';
 import 'package:learning_pwa/providers/study_reminders_provider.dart';
@@ -35,6 +37,12 @@ class _Files implements ResumeFiles {
 }
 
 final _files = _Files();
+
+class _Auth extends StateNotifier<AuthState> implements AuthNotifier {
+  _Auth(super.initial);
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 class _Study extends StudyReminderService {
   @override
@@ -77,7 +85,8 @@ class _Dates extends DeadlineReminderService {
   }
 }
 
-Future<_Dates> _pump(WidgetTester tester, {required bool on, List<DeadlineReminder>? items, bool tools = false}) async {
+Future<_Dates> _pump(WidgetTester tester,
+    {required bool on, List<DeadlineReminder>? items, bool tools = false, bool child = false}) async {
   tester.view.physicalSize = const Size(900, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -92,6 +101,8 @@ Future<_Dates> _pump(WidgetTester tester, {required bool on, List<DeadlineRemind
       deadlineReminderServiceProvider.overrideWithValue(dates),
       dateToolsEnabledProvider.overrideWithValue(tools),
       dateFilesProvider.overrideWithValue(_files),
+      isChildProfileProvider.overrideWithValue(child),
+      authProvider.overrideWith((ref) => _Auth(AuthInitial())),
     ],
     child: const MaterialApp(home: StudyRemindersScreen()),
   ));
@@ -193,5 +204,33 @@ void main() {
     expect(find.textContaining('Repeats every 2 years'), findsOneWidget);
     expect(find.byKey(const ValueKey('deadline-calendar-new')), findsOneWidget);
   });
-}
 
+  testWidgets('a guest with the date tools on gets a calendar-only card', (tester) async {
+    final dates = await _pump(tester, on: false, tools: true);
+    expect(find.byKey(const Key('calendar-dates')), findsOneWidget);
+    expect(find.textContaining('Log in to get reminders'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('calendar-add')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('deadline-save')), findsNothing, reason: 'nothing is saved in LearningApp');
+    await tester.enterText(find.byKey(const Key('deadline-title')), 'Open house');
+    await tester.tap(find.byKey(const Key('deadline-date')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    _files.saved.clear();
+    await tester.tap(find.byKey(const Key('deadline-calendar')));
+    await tester.pumpAndSettle();
+    expect(_files.saved.single.$1, 'open-house.ics');
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(dates.saves, isEmpty);
+  });
+
+  testWidgets('no calendar-only card when dates can be kept, when off, or on a child profile', (tester) async {
+    await _pump(tester, on: true, tools: true);
+    expect(find.byKey(const Key('calendar-dates')), findsNothing);
+    await _pump(tester, on: false, tools: false);
+    expect(find.byKey(const Key('calendar-dates')), findsNothing);
+    await _pump(tester, on: false, tools: true, child: true);
+    expect(find.byKey(const Key('calendar-dates')), findsNothing);
+  });
+}

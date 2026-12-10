@@ -25,8 +25,10 @@ class DateToolsTexts {
 
   static const calendarOnlyTitle = 'Add a date to your calendar';
   static const calendarOnlyNote =
-      'The calendar file is made on this device and saved where your downloads go. '
-      'LearningApp keeps nothing. Log in to get reminders from LearningApp instead.';
+      'Put a date you don\'t want to miss in your own calendar, with alerts on the days you pick. '
+      'The calendar file is made on this device and saved where your downloads go; LearningApp keeps nothing.';
+  static const calendarOnlyLogIn = 'Log in to get reminders from LearningApp too.';
+  static const calendarOnlyAdd = 'Add a date';
 
   /// Text inside the calendar file.
   static const calendarDescription =

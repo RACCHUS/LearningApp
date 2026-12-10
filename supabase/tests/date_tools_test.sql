@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(28);
+select plan(30);
 
 create function pg_temp.as_user(p_id text) returns void language sql as $$
   select set_config('request.jwt.claims',
@@ -15,9 +15,12 @@ insert into auth.users (id, email, is_anonymous) values
   ('da700000-0000-4000-8000-000000000001', 'date-tools@example.invalid', false)
 on conflict (id) do nothing;
 
--- The switch.
-select ok((select not enabled and not release_ready from private.site_feature_controls
-            where feature_key = 'learning.date_tools'), 'date tools are seeded off');
+-- The switch: seeded off in 20261213420000, turned on in 20261213430000.
+select ok((select enabled and release_ready from private.site_feature_controls
+            where feature_key = 'learning.date_tools'), 'date tools are on (owner-approved 2026-12-10)');
+select is((select count(*)::int from private.site_feature_change_audit
+            where feature_key = 'learning.date_tools' and next_enabled and actor_id is null
+              and reason like '%20261213430000%'), 1, 'turning them on was recorded once');
 
 -- Dates in checked content.
 select ok(private.content_dates_valid('[{"title": "Federal FAFSA deadline", "date": "2028-06-30"}]'), 'a date is valid');
@@ -39,6 +42,9 @@ select is((select e->'dates'->0->>'date' from private.pathway_directory_versions
   '2027-05-15', 'Florida''s FAFSA deadline is published as a date (florida-aid revision 2)');
 select is((select revision from private.pathway_directory_versions
             where section_key = 'federal-aid' and publication_status = 'published'), 2, 'federal-aid is at revision 2');
+select is((select sum(jsonb_array_length(entries))::int from private.pathway_directory_versions
+            where section_key in ('state-aid-deadlines-a-m', 'state-aid-deadlines-m-w')
+              and publication_status = 'published'), 52, 'every state, DC and the territories have a FAFSA entry');
 select is((select jsonb_array_length(i->'dates') from private.readiness_checklist_versions v, jsonb_array_elements(v.items) i
             where v.checklist_key = 'fafsa' and v.publication_status = 'published' and i->>'id' = 'deadlines'),
   2, 'the FAFSA checklist offers its two deadlines (revision 2)');

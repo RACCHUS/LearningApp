@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(29);
+select plan(30);
 
 create function pg_temp.as_visitor() returns void language sql as $$
   select set_config('request.jwt.claims', '{"role":"anon"}', true);
@@ -38,16 +38,17 @@ select ok((select (public.get_site_feature_snapshot() -> 'content.pathway_direct
   'the public snapshot reports it on');
 select is((select array_agg(section_key order by position) from private.pathway_directory_versions
             where publication_status = 'published' and topic in ('paying', 'training')),
-  array['federal-aid', 'florida-aid', 'aid-finders', 'aid-scam-rules', 'training-finders', 'florida-training'],
-  'six paying and training sections are published, in the manifest''s order');
-select is((select count(*)::int from private.pathway_directory_versions where topic in ('paying', 'training')), 9,
+  array['federal-aid', 'florida-aid', 'state-aid-deadlines-a-m', 'state-aid-deadlines-m-w', 'aid-finders',
+        'aid-scam-rules', 'training-finders', 'florida-training'],
+  'eight paying and training sections are published, in the manifest''s order (the two state deadline sections since 20261213420000)');
+select is((select count(*)::int from private.pathway_directory_versions where topic in ('paying', 'training')), 11,
   'publishing again left the unchanged sections alone (second revisions: training-finders in 20261213390000, federal-aid and florida-aid in 20261213420000)');
 select ok((select count(*)::int from private.content_checks c
              join private.pathway_directory_versions d on d.id::text = c.item_key
             where c.item_kind = 'pathway_section' and c.checker_kind = 'ai' and c.result = 'confirmed'
               and d.topic in ('paying', 'training')) >= 6,
   'each section has a recorded AI check');
-select is((select count(*)::int from private.content_review_targets() where item_kind = 'pathway_section'), 16,
+select is((select count(*)::int from private.content_review_targets() where item_kind = 'pathway_section'), 18,
   'each section is on the review list');
 select ok(not has_table_privilege('anon', 'private.pathway_directory_versions', 'select'), 'visitors cannot read the table');
 select ok(not has_table_privilege('authenticated', 'private.pathway_directory_versions', 'select'), 'learners cannot read the table');
@@ -87,9 +88,10 @@ update private.site_feature_controls set enabled = true, release_ready = true
 -- On: the same sections for a visitor, a guest and a signed-in learner.
 select pg_temp.as_visitor();
 set local role anon;
-select is(jsonb_array_length(public.get_pathway_directory('paying')), 4, 'on: a visitor sees the four aid sections');
+select is(jsonb_array_length(public.get_pathway_directory('paying')), 6, 'on: a visitor sees the six aid sections');
 select is(public.get_pathway_directory('paying')->1->>'region', 'FL', 'the Florida section is marked FL');
-select is(public.get_pathway_directory('paying')->3->>'key', 'aid-scam-rules', 'the scam rules come last');
+select is(public.get_pathway_directory('paying')->5->>'key', 'aid-scam-rules', 'the scam rules come last');
+select is(public.get_pathway_directory('paying')->2->'entries'->1->'dates'->0->>'date', '2027-06-30', 'a state deadline (Alaska) carries its date');
 select is(jsonb_array_length(public.get_pathway_directory('training')), 2, 'on: a visitor sees the two training sections');
 select is(public.get_pathway_directory('training')->0->>'key', 'training-finders', 'the national finders come first');
 select is(public.get_pathway_directory('training')->1->>'region', 'FL', 'the Florida training section is marked FL');
@@ -99,15 +101,15 @@ reset role;
 -- The ids come from the private table, so this one reads as the owner with a visitor's claims.
 select is((select count(*)::int from jsonb_array_elements(public.get_content_freshness('pathway_section',
   array(select id::text from private.pathway_directory_versions where publication_status = 'published'))) x
-   where x->>'status' = 'current' and x->'last_check'->>'checker_kind' = 'ai'), 16,
+   where x->>'status' = 'current' and x->'last_check'->>'checker_kind' = 'ai'), 18,
   'each section has a current freshness label naming the AI check');
 select pg_temp.as_user('cf600000-0000-4000-8000-000000000002', true);
 set local role authenticated;
-select is(jsonb_array_length(public.get_pathway_directory('paying')), 4, 'a guest sees them');
+select is(jsonb_array_length(public.get_pathway_directory('paying')), 6, 'a guest sees them');
 reset role;
 select pg_temp.as_user('cf600000-0000-4000-8000-000000000001', false);
 set local role authenticated;
-select is(jsonb_array_length(public.get_pathway_directory()), 6, 'a signed-in learner sees all six (Put it to use is off)');
+select is(jsonb_array_length(public.get_pathway_directory()), 8, 'a signed-in learner sees all eight (Put it to use is off)');
 reset role;
 
 select * from finish();
