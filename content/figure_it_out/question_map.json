@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "plan": "LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md §3, §12.2",
-  "status": "draft: every learner-facing word here needs the owner's yes before learning.goal_finder goes on",
+  "status": "wording approved by the owner 2026-12-10; changed words need the owner's yes again. learning.goal_finder stays off until the walk with real people (FIO-8)",
   "start": "step1",
   "max_taps": 6,
   "interest_areas": ["Realistic", "Investigative", "Artistic", "Social", "Enterprising", "Conventional"],
