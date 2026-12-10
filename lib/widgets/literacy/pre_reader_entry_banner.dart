@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/theme/reading_path_colors.dart';
+import 'package:learning_pwa/widgets/literacy/pwa_audio_unlock_banner.dart';
 
 /// The pictures path's door on Learn (docs/ui/learn.md §5.1A,
 /// docs/ui/accessibility/non-reader-research.md rules 1–5).
@@ -21,10 +22,22 @@ import 'package:learning_pwa/theme/reading_path_colors.dart';
 /// [compact] is the smaller version shown on active Learn under the review
 /// prompt (§5.1B), so the path stays findable after a learner has started
 /// something else.
+///
+/// While the browser still blocks sound for someone on the pictures path,
+/// the full card's speaker pulses a few times: it is the tap-to-hear target
+/// on the zero state, where a separate strip would push the card off a
+/// phone's screen (docs/ui/learn.md §5.1E).
 class PreReaderEntryBanner extends ConsumerWidget {
   final bool compact;
 
-  const PreReaderEntryBanner({super.key, this.compact = false});
+  /// Whether the page has been tapped (tests replace it).
+  final bool Function() hasBeenActivated;
+
+  const PreReaderEntryBanner({
+    super.key,
+    this.compact = false,
+    this.hasBeenActivated = PwaAudioUnlockBanner.pageActivated,
+  });
 
   /// The one line of text on the card.
   static const String label = 'Learn with pictures and sound';
@@ -57,9 +70,22 @@ class PreReaderEntryBanner extends ConsumerWidget {
       context.go(profile.enabled ? '/literacy' : '/literacy/who');
     }
 
-    void listen() => ref
-        .read(preReaderProvider.notifier)
-        .speak(profile.enabled ? continueInstructions : entryInstructions);
+    final soundBlocked =
+        !compact &&
+        PwaAudioUnlockBanner.soundBlocked(profile, hasBeenActivated);
+
+    void listen() {
+      ref
+          .read(preReaderProvider.notifier)
+          .speak(profile.enabled ? continueInstructions : entryInstructions);
+      // Any tap lets the page speak from now on.
+      if (soundBlocked) {
+        PwaAudioUnlockBanner.unlockedThisVisit = true;
+        ref
+            .read(preReaderAudioServiceProvider)
+            .enablePreReaderDefaults(track: profile.track);
+      }
+    }
 
     final pictureHeight = compact ? 56.0 : 88.0;
     final iconSize = compact ? 32.0 : 52.0;
@@ -115,21 +141,24 @@ class PreReaderEntryBanner extends ConsumerWidget {
       ),
     );
 
-    final speaker = SizedBox(
-      width: compact ? 56 : 64,
-      height: pictureHeight,
-      child: OutlinedButton(
-        key: const Key('pre-reader-listen-button'),
-        onPressed: listen,
-        style: OutlinedButton.styleFrom(
-          padding: EdgeInsets.zero,
-          foregroundColor: colors.text,
-          side: BorderSide(color: colors.border, width: 1.5),
-          shape: RoundedRectangleBorder(borderRadius: radius),
-        ),
-        child: Tooltip(
-          message: 'Hear this',
-          child: Icon(Icons.volume_up_rounded, size: compact ? 28 : 34),
+    final speaker = TapToHearPulse(
+      active: soundBlocked,
+      child: SizedBox(
+        width: compact ? 56 : 64,
+        height: pictureHeight,
+        child: OutlinedButton(
+          key: const Key('pre-reader-listen-button'),
+          onPressed: listen,
+          style: OutlinedButton.styleFrom(
+            padding: EdgeInsets.zero,
+            foregroundColor: colors.text,
+            side: BorderSide(color: colors.border, width: 1.5),
+            shape: RoundedRectangleBorder(borderRadius: radius),
+          ),
+          child: Tooltip(
+            message: 'Hear this',
+            child: Icon(Icons.volume_up_rounded, size: compact ? 28 : 34),
+          ),
         ),
       ),
     );

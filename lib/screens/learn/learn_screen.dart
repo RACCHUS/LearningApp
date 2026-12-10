@@ -58,7 +58,11 @@ class LearnScreen extends ConsumerWidget {
           },
           child: ListView(
             children: [
-              const PwaAudioUnlockBanner(),
+              // Tap to hear (§5.1E), above the Continue card only. On the
+              // zero state the reading card's speaker does this job.
+              if (action.valueOrNull case final next?
+                  when next is! ChooseSomething)
+                const PwaAudioUnlockBanner(),
               const _SuggestionsRefresher(),
               LearnColumn(
                 child: action.when(
