@@ -116,6 +116,7 @@ That is the entire viewport. Anything not in that diagram does not appear on Lea
 - **Outside resource step** (`OutsideStepCard`, companion EX-4): under the Continue card, the next part of an outside book or course the learner added to this goal. An offer beside the app's own next step, never instead of it.
 - **Fast recommendation** (`SecondaryFastRecommendationCard`, RESUME-01): when Fast mode would pick a different lesson than the one being resumed.
 - **A suggestion from People** (`SuggestionLine`, v1.9, J1): one quiet line under the Continue card, "Mum suggests: Fractions" with **Open**, only while `people.assignments_in_learn` is on. Never more than one; see §5.2.0.
+- **Tap to hear** (§5.1E): one pill at the top, only for people on the pictures path while the browser still blocks sound.
 - **Reading entry**: the compact reading card, last on the screen — the same book picture button (56dp, outlined, not filled), speaker and label as on the zero state. It is outlined so the Continue card's button stays the most noticeable control. People who can't read must always be able to find it, even after they've started something else.
 
 **The same layout serves non-lesson contexts unchanged** (B2) — only the payload differs, and the orientation line collapses when there are no breadcrumbs:
@@ -169,6 +170,26 @@ left off.
 - **No thanks** changes nothing: the work stays the guest's on this device. The same work isn't asked about again for that account; new guest work is.
 - Tapping outside doesn't decide. No analytics event is recorded for the choice.
 - An anonymous guest session that links Google keeps its id, so it is not asked.
+
+#### E. Tap to hear on a fresh visit (pictures path only)
+
+Browsers keep a page silent until the person taps it ([accessibility/non-reader-research.md](accessibility/non-reader-research.md), "Browsers stay silent until the first tap"). So after a reload or on a fresh visit, Learn can't speak for someone on the pictures path until they tap. Learn asks for that tap with one big speaker:
+
+```
+┌──────────────────────────────────────────┐
+│ ( 🔊 )  Tap to hear                      │   ← one pill, 72dp tall, reading-path colours
+└──────────────────────────────────────────┘
+  Continue
+  Foundational Literacy (Adult) …
+```
+
+- **Active Learn:** one pill at the top, above the Continue card (`lib/widgets/literacy/pwa_audio_unlock_banner.dart`). A round speaker picture, 64dp, in the reading card's paper colours, and "Tap to hear". The whole pill is one target, and its accessible name is the same three words. Nothing explains the browser or names the person's problem: the picture asks for the tap, and the tap answers it (rules 1, 22, 28). It replaced a dark blue banner with a title, a sentence about the browser and a "Listen" button (v1.27, M3).
+- **Zero state:** no pill. The reading card is already there with a 64dp speaker, so that speaker pulses instead; tapping it reads the card as usual and turns sound on. A pill there pushed the reading card's label below a 375×667 phone's bottom bar.
+- **A tap on the pill** turns sound on, sets the pictures path's sound settings, says one short line, "Sound is on. To listen, tap a speaker.", and the pill goes away for the rest of the visit.
+- **It pulses three times** as Learn opens, a visual pointer that works while the page is silent (rule 23), then stays still so readers' eyes go to the Continue card. With reduced motion it doesn't pulse.
+- **It shows only when it is needed:** the pictures path is on for this device, the page is in a browser, and the page has had no tap yet (`navigator.userActivation.hasBeenActive`; a browser without it counts as not yet tapped). It never shows for readers, outside a browser, or after a tap on it or the reading card's speaker.
+- **It never pushes the main thing off a phone's screen:** at 375×667 the Continue card's button and the reading card's book picture still end above the bottom bar with the pill showing. `tool/tests/test_browser_smoke.py` checks this.
+- It has no feature switch: it replaces the old banner, with nothing new to turn off, cost or data.
 
 ### 5.3 Course outline (the single secondary destination)
 

@@ -330,9 +330,17 @@ The owner saw the reading card on 2026-12-09: "wordy UI for illiterate people ma
 
 ### 1.29 Changes in v1.26 (2026-12-09)
 
-Put it to use and What I've learned, steps NS-9 and NS-10 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §14, behind `learning.put_it_to_use` and `learning.learned_items` (both off). The owner chose this layout ("A plus B, no C") and the sections on 2026-12-09; the words and turning the switches on still need the owner's yes.
+Put it to use and What I've learned, steps NS-9 and NS-10 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §14, behind `learning.put_it_to_use` and `learning.learned_items` (both on since 2026-12-10, migration `20261213380000`, after the owner approved the words and the privacy sentence). The owner chose this layout ("A plus B, no C") and the sections on 2026-12-09; the words and turning the switches on still need the owner's yes.
 
 | # | Finding | Resolution |
 |---|---|---|
 | **J13** | **People who already finished a course, certificate or degree can't get to the "what now" tools** (walk of 2026-12-09). Next steps sat about eleven phone screens down Library; searching Library for "resume", "school" or "apprenticeship" found nothing; Help's search for "resume" opened audio playback; checklists showed only on a goal page; nothing covered licences after the exam, starting a business or hobbies. | [`../library.md`](../library.md) §5.4: one page, **Put it to use** / **Use what you learned**, reached from a Library row under Résumé, a small Learn link ([`../learn.md`](../learn.md) §5.1A), a Library search result and a Help topic. Six sections with official links, each with a line for when the link doesn't open, and a copyable prompt for any AI. No fourth destination. |
 | **J14** | **The app can't know what someone learned elsewhere**, so it can't point them anywhere useful or fill in their résumé. | **What I've learned**: a private list (account when signed in, browser for guests, never for children), self-reported and never readiness evidence, which orders the sections and feeds the AI prompt and the résumé. One line on Progress ([`../progress.md`](../progress.md)). |
+
+### 1.30 Changes in v1.27 (2026-12-10)
+
+The last wordy part of the pictures path's first screen, found after M2 shipped.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **M3** | **On a fresh visit, Learn greeted people on the pictures path with a wall of words:** a dark blue banner, "Tap to Turn On Voice Guidance", a sentence about unlocking sound in the web browser, and a "Listen ➔" button. It is needed, because browsers block sound until the first tap, but people who can't read skip all of it, the sentence names a problem, and it came back every time Learn was rebuilt, even when sound already worked. | [`../learn.md`](../learn.md) §5.1E. On active Learn, one pill in the reading card's colours: a round 64dp speaker picture and "Tap to hear", the whole pill one target. A tap turns sound on and says "Sound is on. To listen, tap a speaker."; then it stays away for the visit. On the zero state there is no pill: the reading card's own 64dp speaker pulses instead, because a pill pushed the card's label below a 375×667 phone's bottom bar. Both pulse three times (not with reduced motion) and show only in a browser page that has had no tap yet (`navigator.userActivation`). No feature switch: it replaces the old banner. |

@@ -25,13 +25,20 @@ insert into private.child_profiles (parent_id, child_id, claimed_at, display_nam
 values ('cf900000-0000-4000-8000-000000000004', 'cf900000-0000-4000-8000-000000000005', now(),
         'Kid', 2016, 1, 'child-profiles-2026-12-07');
 
--- The switches: seeded off, not release-ready.
-select ok((select not enabled and not release_ready from private.site_feature_controls
-            where feature_key = 'learning.put_it_to_use'), 'Put it to use is seeded off');
-select ok((select not enabled and not release_ready from private.site_feature_controls
-            where feature_key = 'learning.learned_items'), 'What I''ve learned is seeded off');
-select ok(not coalesce((public.get_site_feature_snapshot() -> 'learning.put_it_to_use' ->> 'enabled')::boolean, false),
-  'the public snapshot reports Put it to use off');
+-- The switches: on since 20261213380000 (owner's yes, 2026-12-10), with an audit row each.
+select ok((select enabled and release_ready from private.site_feature_controls
+            where feature_key = 'learning.put_it_to_use')
+          and (select enabled and release_ready from private.site_feature_controls
+            where feature_key = 'learning.learned_items'), 'both switches are on after the activation');
+select is((select count(*)::int from private.site_feature_change_audit
+            where feature_key in ('learning.put_it_to_use', 'learning.learned_items')
+              and next_enabled and reason like '%20261213380000%'), 2,
+  'the activation left one audit row per switch');
+select ok(coalesce((public.get_site_feature_snapshot() -> 'learning.put_it_to_use' ->> 'enabled')::boolean, false),
+  'the public snapshot reports Put it to use on');
+-- The rest of this file checks both states: turn both off here first.
+update private.site_feature_controls set enabled = false, release_ready = false
+ where feature_key in ('learning.put_it_to_use', 'learning.learned_items');
 
 -- The directory: ten new sections, each with an AI check, behind the switch.
 select is((select count(*)::int from private.pathway_directory_versions where publication_status = 'published'), 16,

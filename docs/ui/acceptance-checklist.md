@@ -51,6 +51,7 @@ Ship gate. Every box must be checked.
 - [ ] No user-facing string derives from `DifficultyCategory.mastered` (B5).
 - [ ] A learner with 12 contexts sees ≤5 switcher rows plus "Browse all learning".
 - [ ] Zero state offers two main choices (**I know what I want**, **Help me figure it out**) of equal size, two text links (**Create your own**, **How learning works here**) and the reading card, and nothing else (v1.8, I1). With an empty catalog: **Create a goal** leads and **Help me figure it out** is hidden.
+- [ ] **Tap to hear** shows on active Learn only for the pictures path, in a browser, before the page's first tap: one pill (a 64dp speaker and "Tap to hear", nothing else); a tap says "Sound is on. To listen, tap a speaker." and hides it for the visit. On the zero state there is no pill and the reading card's speaker pulses instead. Both pulse three times, not with reduced motion; at 375×667 the Continue card's button and the reading card's book picture still end above the bottom bar (v1.27, M3). Tested in `test/widgets/phase_5_pwa_ux_test.dart` and `tool/tests/test_browser_smoke.py`.
 - [ ] **Help me figure it out** never blocks the other choices and can be left at any step; the learner always picks the result.
 - [ ] No all-caps labels anywhere a new reader might look ([visual/text.md](visual/text.md)).
 - [ ] No copy contains "overdue", "don't lose", or "expires".
