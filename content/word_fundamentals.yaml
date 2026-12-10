@@ -27,6 +27,9 @@ target:
   slug: "software-word-fundamentals"
   title: "Microsoft Word Fundamentals"
   target_type: "course"
+  needs_first:
+  - reading
+  - writing
   # WORD-PILOT-2 (2026-12-02): a third concept, document-heading-navigation,
   # with six more held-out checks. The diagnostic that serves held-out checks
   # needs three concepts, so PILOT-1's checks could not be taken

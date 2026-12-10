@@ -330,7 +330,7 @@ The owner saw the reading card on 2026-12-09: "wordy UI for illiterate people ma
 
 ### 1.29 Changes in v1.26 (2026-12-09)
 
-Put it to use and What I've learned, steps NS-9 and NS-10 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §14, behind `learning.put_it_to_use` and `learning.learned_items` (both off). The owner chose this layout ("A plus B, no C") and the sections on 2026-12-09; the words and turning the switches on still need the owner's yes.
+Put it to use and What I've learned, steps NS-9 and NS-10 of [`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md`](../../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) §14, behind `learning.put_it_to_use` and `learning.learned_items` (both on since 2026-12-10, migration `20261213380000`, after the owner approved the words and the privacy sentence). The owner chose this layout ("A plus B, no C") and the sections on 2026-12-09; the words and turning the switches on still need the owner's yes.
 
 | # | Finding | Resolution |
 |---|---|---|

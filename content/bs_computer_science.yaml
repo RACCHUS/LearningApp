@@ -24,6 +24,10 @@ target:
   slug: "program-bs-computer-science"
   title: "B.S. in Computer Science"
   target_type: "academic_program"
+  needs_first:
+  - reading
+  - writing
+  - numbers
   version_code: "CS2023"
   version_title: "B.S. Computer Science Core Academic Curriculum (CS2023)"
   version_description: "Rigorous 5-tier foundational computer science program spanning discrete mathematics, systems architecture, operating systems, compiler theory, and algorithms."

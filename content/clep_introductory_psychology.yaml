@@ -45,6 +45,9 @@ target:
   slug: clep-introductory-psychology
   title: CLEP Introductory Psychology
   target_type: standardized_exam
+  needs_first:
+  - reading
+  - writing
   version_code: 2026-R8
   version_title: CLEP Introductory Psychology (2026)
   version_description: Covers all 13 topic areas of the College Board's CLEP Introductory Psychology exam. Made by LearningApp, with references to OpenStax Psychology 1e. Not a College Board course.

@@ -62,6 +62,10 @@ target:
   slug: clep-college-algebra
   title: CLEP College Algebra
   target_type: standardized_exam
+  needs_first:
+  - reading
+  - numbers
+  - open-openstax-prealgebra-1e
   version_code: 2026-R7
   version_title: CLEP College Algebra (2026)
   version_description: Covers all 4 topic areas of the College Board's CLEP College

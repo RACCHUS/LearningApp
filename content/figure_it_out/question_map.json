@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "plan": "LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md §3, §12.2",
+  "status": "draft: every learner-facing word here needs the owner's yes before learning.goal_finder goes on",
+  "start": "step1",
+  "max_taps": 6,
+  "interest_areas": ["Realistic", "Investigative", "Artistic", "Social", "Enterprising", "Conventional"],
+  "tiles": [
+    {"id": "build_fix", "label": "Building and fixing things", "spoken": "Building and fixing things", "picture": "🔧",
+     "interests": ["Realistic"], "fields": ["skilled-trades", "engineering-tech"], "job_groups": ["47", "49", "51"]},
+    {"id": "computers", "label": "Computers and technology", "spoken": "Computers and technology", "picture": "💻",
+     "interests": ["Investigative", "Conventional"], "fields": ["computing-tech", "math-stats-data"], "job_groups": ["15"]},
+    {"id": "caring", "label": "Caring for people", "spoken": "Caring for people", "picture": "🩺",
+     "interests": ["Social"], "fields": ["health-medicine"], "job_groups": ["29", "31", "39"]},
+    {"id": "community", "label": "Helping my community", "spoken": "Helping my community", "picture": "🤝",
+     "interests": ["Social", "Enterprising"], "fields": ["law-policy-security", "social-sciences-education"], "job_groups": ["21", "23", "33"]},
+    {"id": "money_business", "label": "Money and business", "spoken": "Money and business", "picture": "💵",
+     "interests": ["Enterprising", "Conventional"], "fields": ["business-finance"], "job_groups": ["11", "13", "41", "43"]},
+    {"id": "food", "label": "Food and cooking", "spoken": "Food and cooking", "picture": "🍳",
+     "interests": ["Realistic", "Artistic"], "fields": [], "job_groups": ["35"]},
+    {"id": "nature_animals", "label": "Nature and animals", "spoken": "Nature and animals", "picture": "🌿",
+     "interests": ["Realistic", "Investigative"], "fields": ["agriculture-environment", "physical-bio-sciences"], "job_groups": ["45", "19"]},
+    {"id": "art_music", "label": "Art, music and making things", "spoken": "Art, music and making things", "picture": "🎨",
+     "interests": ["Artistic"], "fields": ["arts-design"], "job_groups": ["27"]},
+    {"id": "science", "label": "Science", "spoken": "Science", "picture": "🔬",
+     "interests": ["Investigative"], "fields": ["physical-bio-sciences", "math-stats-data"], "job_groups": ["19"]},
+    {"id": "teaching_kids", "label": "Teaching and kids", "spoken": "Teaching and working with kids", "picture": "🍎",
+     "interests": ["Social"], "fields": ["social-sciences-education"], "job_groups": ["25", "39"]},
+    {"id": "driving_machines", "label": "Driving and machines", "spoken": "Driving and machines", "picture": "🚚",
+     "interests": ["Realistic"], "fields": ["engineering-tech", "skilled-trades"], "job_groups": ["53", "49"]},
+    {"id": "sports_fitness", "label": "Sports and fitness", "spoken": "Sports and fitness", "picture": "⚽",
+     "interests": ["Realistic", "Social"], "fields": ["health-medicine"], "job_groups": ["27", "39"]},
+    {"id": "talking_writing", "label": "Talking and writing", "spoken": "Talking and writing", "picture": "✍️",
+     "interests": ["Artistic", "Enterprising"], "fields": ["humanities-languages"], "job_groups": ["27", "41"]}
+  ],
+  "templates": {
+    "level": {
+      "kind": "pick_one",
+      "text": "Where are you with it now?",
+      "spoken": "Where are you with it now?",
+      "answers": [
+        {"id": "brand_new", "label": "Brand new", "spoken": "I'm brand new to it", "picture": "🌱"},
+        {"id": "know_little", "label": "I know a little", "spoken": "I know a little", "picture": "🙂"},
+        {"id": "done_some", "label": "I've done some", "spoken": "I've done some: classes, work, or on my own", "picture": "💪"},
+        {"id": "close", "label": "I'm close, I just need to pass or finish", "spoken": "I'm close. I just need to pass or finish", "picture": "🎯"},
+        {"id": "done_it", "label": "I've done it, I want to refresh or go further", "spoken": "I've done it. I want to refresh or go further", "picture": "🔁"}
+      ]
+    },
+    "have": {
+      "kind": "pick_many",
+      "text": "Do you already have any of these?",
+      "spoken": "Do you already have any of these? Pick all that fit, or skip.",
+      "answers": [
+        {"id": "diploma", "label": "High-school diploma or GED", "spoken": "A high-school diploma or GED", "picture": "📜"},
+        {"id": "some_college", "label": "Some college credit", "spoken": "Some college credit", "picture": "🏫"},
+        {"id": "degree", "label": "A degree", "spoken": "A degree", "picture": "🎓"},
+        {"id": "credential", "label": "A certificate or licence in this area", "spoken": "A certificate or licence in this area", "picture": "🏅"},
+        {"id": "experience", "label": "Work experience in this", "spoken": "Work experience in this", "picture": "🧰"}
+      ]
+    },
+    "state": {
+      "kind": "pick_state",
+      "text": "Which state?",
+      "spoken": "Which state are you in? Schools, training and licences depend on it.",
+      "answers": []
+    },
+    "date": {
+      "kind": "pick_date",
+      "text": "Is there a date?",
+      "spoken": "Is there a test or start date? Pick it, or skip.",
+      "answers": []
+    }
+  },
+  "ends": {
+    "plan_card": {"label": "Your plan", "audience": "adult", "outside_links": true, "pay": "adults_only"},
+    "plan_card_child": {"label": "Your plan", "audience": "child", "outside_links": false, "pay": "never"},
+    "pictures_path": {"label": "Learn to read and write", "audience": "any", "outside_links": false, "pay": "never", "route": "/literacy/who"},
+    "deep_dive": {"label": "Help me dig into this", "audience": "adult", "outside_links": true, "pay": "never"},
+    "one_thing": {"label": "Learn this one thing", "audience": "adult", "outside_links": true, "pay": "never"}
+  },
+  "questions": {
+    "step1": {
+      "kind": "pick_one",
+      "text": "Which is closest to you?",
+      "spoken": "Which is closest to you? Tap one.",
+      "answers": [
+        {"id": "no_idea", "label": "I have no idea yet", "spoken": "I have no idea yet", "picture": "🧭", "next": "a_enjoy"},
+        {"id": "know_area", "label": "I know the area I like", "spoken": "I know the area I like", "picture": "🗂️", "next": "b_area"},
+        {"id": "know_job", "label": "I know the job I want", "spoken": "I know the job I want", "picture": "💼", "next": "c_job"},
+        {"id": "know_credential", "label": "I know the course, certificate or program", "spoken": "I know the course, certificate or program I want", "picture": "🎓", "next": "d_which"},
+        {"id": "in_program", "label": "I'm in a program or class and don't know what to study", "spoken": "I'm in a program or class, and I don't know what to study", "picture": "📘", "next": "e_which"},
+        {"id": "one_thing", "label": "I just want to learn one thing", "spoken": "I just want to learn one thing, like a skill, a trick or a recipe", "picture": "✨", "next": "f_what"},
+        {"id": "for_someone", "label": "I'm choosing for someone else", "spoken": "I'm choosing for someone else, like my child or a family member", "picture": "👪", "next": "g_who"},
+        {"id": "read_write", "label": "Learn to read and write", "spoken": "Learn to read and write", "picture": "📖", "next": "end:pictures_path"}
+      ]
+    },
+
+    "a_enjoy": {
+      "kind": "pick_tiles", "max": 3,
+      "text": "What do you enjoy?", "spoken": "What do you enjoy? Pick up to three.",
+      "next": "a_for", "skip": "a_for"
+    },
+    "a_for": {
+      "kind": "pick_one",
+      "text": "What's it for?", "spoken": "What's it for?",
+      "skip": "a_direction",
+      "answers": [
+        {"id": "job", "label": "Earn more or get a job", "spoken": "To earn more or get a job", "picture": "💵", "next": "a_direction"},
+        {"id": "better_at_job", "label": "Do better at my job", "spoken": "To do better at my job", "picture": "📈", "next": "a_direction"},
+        {"id": "credit", "label": "School or college credit", "spoken": "For school or college credit", "picture": "🏫", "next": "a_direction"},
+        {"id": "family", "label": "Help my family", "spoken": "To help my family", "picture": "🏠", "next": "a_direction"},
+        {"id": "for_me", "label": "Just for me", "spoken": "Just for me: for fun or a hobby", "picture": "😊", "next": "a_direction"},
+        {"id": "life_test", "label": "A life test", "spoken": "For a life test, like driving or citizenship", "picture": "🪪", "next": "a_direction"}
+      ]
+    },
+    "a_direction": {
+      "kind": "suggestions",
+      "text": "Which of these sounds right?", "spoken": "Here are a few directions that fit what you said. Which sounds right?",
+      "next": "a_level", "skip": "a_level", "not_sure": "end:deep_dive"
+    },
+    "a_level": {"use": "level", "next": "a_have", "skip": "a_have"},
+    "a_have": {"use": "have", "next": "end:plan_card", "skip": "end:plan_card"},
+
+    "b_area": {
+      "kind": "pick_tiles", "max": 1,
+      "text": "Which area?", "spoken": "Which area? Tap one, or search.",
+      "next": "b_want", "skip": "b_want"
+    },
+    "b_want": {
+      "kind": "pick_one",
+      "text": "What do you want from it?", "spoken": "What do you want from it?",
+      "skip": "b_options",
+      "answers": [
+        {"id": "job", "label": "A job in it", "spoken": "A job in it", "picture": "💼", "next": "b_jobs"},
+        {"id": "skill", "label": "A skill for my current work", "spoken": "A skill for my current work", "picture": "🛠️", "next": "b_options"},
+        {"id": "credential", "label": "A certificate or licence", "spoken": "A certificate or licence", "picture": "🏅", "next": "b_credentials"},
+        {"id": "degree", "label": "A degree", "spoken": "A degree", "picture": "🎓", "next": "b_credentials"},
+        {"id": "enjoy", "label": "Just to enjoy it", "spoken": "Just to enjoy it", "picture": "😊", "next": "b_options"}
+      ]
+    },
+    "b_jobs": {
+      "kind": "suggestions", "suggest": "jobs",
+      "text": "Which job?", "spoken": "Here are a few jobs in this area. Which one?",
+      "next": "b_job_level", "skip": "b_job_level"
+    },
+    "b_job_level": {"use": "level", "next": "b_job_have", "skip": "b_job_have"},
+    "b_job_have": {"use": "have", "next": "end:plan_card", "skip": "end:plan_card"},
+    "b_options": {
+      "kind": "suggestions", "suggest": "goals",
+      "text": "Which of these?", "spoken": "Here are skills and courses in this area. Which one?",
+      "next": "b_options_level", "skip": "b_options_level"
+    },
+    "b_options_level": {"use": "level", "next": "end:plan_card", "skip": "end:plan_card"},
+    "b_credentials": {
+      "kind": "suggestions", "suggest": "credentials",
+      "text": "Which one?", "spoken": "Here are certificates, licences and programs in this area. Which one?",
+      "next": "b_cred_level", "skip": "b_cred_level"
+    },
+    "b_cred_level": {"use": "level", "next": "b_cred_state", "skip": "b_cred_state"},
+    "b_cred_state": {"use": "state", "next": "end:plan_card", "skip": "end:plan_card"},
+
+    "c_job": {
+      "kind": "search", "search": ["jobs"],
+      "text": "Which job?", "spoken": "Which job? Type any name for it, or pick an area.",
+      "next": "c_need", "skip": "c_need"
+    },
+    "c_need": {
+      "kind": "pick_one",
+      "text": "What do you need help with?", "spoken": "What do you need help with?",
+      "skip": "c_overview_level",
+      "answers": [
+        {"id": "what_it_takes", "label": "Find out what it takes", "spoken": "Find out what it takes", "picture": "🔎", "next": "c_overview_level"},
+        {"id": "training", "label": "Training or school", "spoken": "Training or school", "picture": "🏫", "next": "c_training_level"},
+        {"id": "licence", "label": "The licence or certificate", "spoken": "The licence or certificate", "picture": "🏅", "next": "c_training_level"},
+        {"id": "exam", "label": "Study for the exam", "spoken": "Study for the exam", "picture": "📝", "next": "c_exam_level"},
+        {"id": "get_better", "label": "I'm already in it and want to get better", "spoken": "I'm already in it, and I want to get better", "picture": "📈", "next": "c_overview_level"}
+      ]
+    },
+    "c_overview_level": {"use": "level", "next": "end:plan_card", "skip": "end:plan_card"},
+    "c_training_level": {"use": "level", "next": "c_training_have", "skip": "c_training_have"},
+    "c_training_have": {"use": "have", "next": "c_training_state", "skip": "c_training_state"},
+    "c_training_state": {"use": "state", "next": "end:plan_card", "skip": "end:plan_card"},
+    "c_exam_level": {"use": "level", "next": "c_exam_date", "skip": "c_exam_date"},
+    "c_exam_date": {"use": "date", "next": "end:plan_card", "skip": "end:plan_card"},
+
+    "d_which": {
+      "kind": "search", "search": ["goals", "credentials", "programs"],
+      "text": "Which one?", "spoken": "Which course, certificate or program? Type its name.",
+      "next": "d_need", "skip": "d_need"
+    },
+    "d_need": {
+      "kind": "pick_one",
+      "text": "What do you need?", "spoken": "What do you need?",
+      "skip": "d_study_level",
+      "answers": [
+        {"id": "where", "label": "Where to take it", "spoken": "Where to take it: schools, training or apprenticeships", "picture": "📍", "next": "d_where_state"},
+        {"id": "study", "label": "What to study for it", "spoken": "What to study for it", "picture": "📚", "next": "d_study_level"},
+        {"id": "right_for_me", "label": "Whether it's right for me", "spoken": "Whether it's right for me: what it leads to, how long it takes, and what it costs", "picture": "🤔", "next": "end:plan_card"}
+      ]
+    },
+    "d_where_state": {"use": "state", "next": "end:plan_card", "skip": "end:plan_card"},
+    "d_study_level": {"use": "level", "next": "d_study_date", "skip": "d_study_date"},
+    "d_study_date": {"use": "date", "next": "end:plan_card", "skip": "end:plan_card"},
+
+    "e_which": {
+      "kind": "search", "search": ["goals", "programs"],
+      "text": "Which program or class?", "spoken": "Which program or class? Type its name.",
+      "next": "e_trouble", "skip": "e_not_listed",
+      "answers": [
+        {"id": "not_listed", "label": "It's not listed", "spoken": "It's not listed", "picture": "❓", "next": "e_not_listed"}
+      ]
+    },
+    "e_trouble": {
+      "kind": "pick_topics",
+      "text": "What's giving you trouble?", "spoken": "What's giving you trouble? Pick the topics.",
+      "next": "e_date", "skip": "e_date"
+    },
+    "e_not_listed": {
+      "kind": "pick_one",
+      "text": "What's giving you trouble?", "spoken": "What's giving you trouble?",
+      "skip": "e_date",
+      "answers": [
+        {"id": "add_outline", "label": "Add your course outline", "spoken": "Add your course outline", "picture": "📝", "next": "e_date"},
+        {"id": "everything", "label": "Everything", "spoken": "Everything", "picture": "🌀", "next": "e_date"},
+        {"id": "not_sure", "label": "Not sure", "spoken": "I'm not sure", "picture": "🤷", "next": "e_date"}
+      ]
+    },
+    "e_date": {"use": "date", "next": "e_level", "skip": "e_level"},
+    "e_level": {"use": "level", "next": "end:plan_card", "skip": "end:plan_card"},
+
+    "f_what": {
+      "kind": "search", "search": ["lessons", "goals"],
+      "text": "What do you want to learn?", "spoken": "What do you want to learn? Type it, or tap an example.",
+      "next": "end:one_thing", "skip": "end:one_thing",
+      "answers": [
+        {"id": "recipe", "label": "A recipe", "spoken": "A recipe", "picture": "🍲", "next": "end:one_thing"},
+        {"id": "phone_computer", "label": "A phone or computer skill", "spoken": "A phone or computer skill", "picture": "📱", "next": "end:one_thing"},
+        {"id": "money", "label": "A money skill", "spoken": "A money skill", "picture": "💰", "next": "end:one_thing"},
+        {"id": "game_rules", "label": "A game or sport's rules", "spoken": "The rules of a game or sport", "picture": "🎲", "next": "end:one_thing"}
+      ]
+    },
+
+    "g_who": {
+      "kind": "pick_one",
+      "text": "Who is it for?", "spoken": "Who is it for?",
+      "skip": "g_adult_enjoy",
+      "answers": [
+        {"id": "child", "label": "My child", "spoken": "My child", "picture": "🧒", "next": "g_age"},
+        {"id": "adult", "label": "Another adult", "spoken": "Another adult, like a parent, a partner or a friend", "picture": "🧑", "next": "g_adult_enjoy"}
+      ]
+    },
+    "g_age": {
+      "kind": "pick_one",
+      "text": "How old?", "spoken": "How old are they?",
+      "skip": "g_child_enjoy", "so_far": "end:plan_card_child", "child": true,
+      "answers": [
+        {"id": "under_6", "label": "Under 6", "spoken": "Under six", "picture": "🍼", "next": "g_child_enjoy", "child": true},
+        {"id": "age_6_8", "label": "6 to 8", "spoken": "Six to eight", "picture": "🧸", "next": "g_child_enjoy", "child": true},
+        {"id": "age_9_12", "label": "9 to 12", "spoken": "Nine to twelve", "picture": "🎒", "next": "g_child_enjoy", "child": true},
+        {"id": "age_13_17", "label": "13 to 17", "spoken": "Thirteen to seventeen", "picture": "🎧", "next": "g_teen_enjoy", "teen": true}
+      ]
+    },
+    "g_child_enjoy": {
+      "kind": "pick_tiles", "max": 3, "child": true,
+      "text": "What do they enjoy?", "spoken": "What do they enjoy? Pick up to three.",
+      "next": "g_child_level", "skip": "g_child_level", "so_far": "end:plan_card_child"
+    },
+    "g_child_level": {"use": "level", "child": true, "next": "end:plan_card_child", "skip": "end:plan_card_child", "so_far": "end:plan_card_child"},
+    "g_teen_enjoy": {
+      "kind": "pick_tiles", "max": 3, "teen": true,
+      "text": "What do they enjoy?", "spoken": "What do they enjoy? Pick up to three.",
+      "next": "g_teen_direction", "skip": "g_teen_direction"
+    },
+    "g_teen_direction": {
+      "kind": "suggestions", "teen": true,
+      "text": "Which of these sounds right?", "spoken": "Here are a few directions that fit. Which sounds right for them?",
+      "next": "g_teen_level", "skip": "g_teen_level"
+    },
+    "g_teen_level": {"use": "level", "teen": true, "next": "end:plan_card", "skip": "end:plan_card"},
+    "g_adult_enjoy": {
+      "kind": "pick_tiles", "max": 3,
+      "text": "What do they enjoy?", "spoken": "What do they enjoy? Pick up to three.",
+      "next": "g_adult_for", "skip": "g_adult_for"
+    },
+    "g_adult_for": {
+      "kind": "pick_one",
+      "text": "What's it for?", "spoken": "What's it for?",
+      "skip": "g_adult_direction",
+      "answers": [
+        {"id": "job", "label": "Earn more or get a job", "spoken": "To earn more or get a job", "picture": "💵", "next": "g_adult_direction"},
+        {"id": "better_at_job", "label": "Do better at their job", "spoken": "To do better at their job", "picture": "📈", "next": "g_adult_direction"},
+        {"id": "credit", "label": "School or college credit", "spoken": "For school or college credit", "picture": "🏫", "next": "g_adult_direction"},
+        {"id": "for_them", "label": "Just for them", "spoken": "Just for them: for fun or a hobby", "picture": "😊", "next": "g_adult_direction"},
+        {"id": "life_test", "label": "A life test", "spoken": "For a life test, like driving or citizenship", "picture": "🪪", "next": "g_adult_direction"}
+      ]
+    },
+    "g_adult_direction": {
+      "kind": "suggestions",
+      "text": "Which of these sounds right?", "spoken": "Here are a few directions that fit. Which sounds right for them?",
+      "next": "g_adult_level", "skip": "g_adult_level", "not_sure": "end:deep_dive"
+    },
+    "g_adult_level": {"use": "level", "next": "end:plan_card", "skip": "end:plan_card"}
+  }
+}

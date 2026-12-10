@@ -27,6 +27,9 @@ target:
   slug: "software-powerpoint-fundamentals"
   title: "Microsoft PowerPoint Fundamentals"
   target_type: "course"
+  needs_first:
+  - reading
+  - writing
   version_code: "POWERPOINT-PILOT-1"
   version_title: "Slide Titles, Layouts and the Outline"
   version_description: "Guided practice in the real Microsoft PowerPoint application: one lesson on slide layouts, slide titles and the outline. Not a software replica or a professional credential."
