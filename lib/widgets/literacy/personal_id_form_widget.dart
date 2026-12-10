@@ -99,17 +99,23 @@ class _PersonalIdFormWidgetState extends ConsumerState<PersonalIdFormWidget> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.badge_outlined, size: 28),
-                        const SizedBox(width: DesignTokens.space2),
-                        Text(
-                          'My Name & Info',
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
+                    // Flexible: on a phone the title and speaker share 287 px.
+                    Flexible(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.badge_outlined, size: 28),
+                          const SizedBox(width: DesignTokens.space2),
+                          Flexible(
+                            child: Text(
+                              'My Name & Info',
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     IconButton.filledTonal(
                       icon: const Icon(Icons.volume_up),

@@ -99,6 +99,8 @@ import 'package:learning_pwa/models/learning_strategy.dart';
 import 'package:learning_pwa/screens/concepts/concept_detail_screen.dart';
 import 'package:learning_pwa/screens/learn/start_learning_screen.dart';
 import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
+import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
+import 'package:learning_pwa/screens/learn/your_plans_screen.dart';
 import 'package:learning_pwa/screens/review_screen.dart';
 import 'package:learning_pwa/screens/taxonomy/taxonomy_explorer_screen.dart'
     deferred as taxonomy_explorer;
@@ -107,6 +109,8 @@ import 'package:learning_pwa/screens/taxonomy/occupation_detail_screen.dart'
 import 'package:learning_pwa/screens/literacy/foundational_literacy_screen.dart';
 import 'package:learning_pwa/screens/literacy/life_milestones_screen.dart';
 import 'package:learning_pwa/screens/literacy/life_domains_screen.dart';
+import 'package:learning_pwa/models/pre_reader_profile.dart';
+import 'package:learning_pwa/screens/literacy/watch_how_screen.dart';
 import 'package:learning_pwa/screens/literacy/who_is_learning_screen.dart';
 import 'package:learning_pwa/screens/simulation/simulation_screen.dart'
     deferred as simulation_screen;
@@ -391,7 +395,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/figure-it-out',
         name: 'figure-it-out',
-        builder: (context, state) => const FigureItOutScreen(),
+        builder: (context, state) => FigureItOutScreen(
+          start: FigureItOutStart.fromQuery(state.uri.queryParameters),
+        ),
+      ),
+      // Your plans from Help me figure it out (learning.goal_finder, FIO-3),
+      // kept on this device. The screen sends you to Library while the
+      // switch is off.
+      GoRoute(
+        path: '/your-plans',
+        name: 'your-plans',
+        builder: (context, state) => const YourPlansScreen(),
       ),
       GoRoute(
         path: '/start-learning',
@@ -443,6 +457,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'literacy-who',
         pageBuilder: (context, state) =>
             instantPage(state, const WhoIsLearningScreen()),
+      ),
+
+      // The pictures path's "Watch how" demonstration (rule 35), opened with
+      // `push` from who-is-learning and the start screen's helper menu.
+      GoRoute(
+        path: WatchHowScreen.path,
+        name: 'literacy-watch',
+        builder: (context, state) => WatchHowScreen(
+          track: state.uri.queryParameters['who'] == 'child'
+              ? PreReaderTrack.youth
+              : PreReaderTrack.adult,
+        ),
       ),
 
       // Foundational literacy route for pre-readers
@@ -796,7 +822,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'put-it-to-use-door',
         builder: (context, state) => DeferredLoaderWidget(
           loader: put_it_to_use.loadLibrary,
-          builder: () => put_it_to_use.PutToUseDoorScreen(doorId: state.pathParameters['door']!),
+          builder: () => put_it_to_use.PutToUseDoorScreen(
+            doorId: state.pathParameters['door']!,
+          ),
         ),
       ),
       // Paying for school (content.pathway_directory, NS-6). Empty while

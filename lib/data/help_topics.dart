@@ -25,6 +25,15 @@ const helpTopics = <HelpTopic>[
     actionRoute: '/learn',
   ),
   HelpTopic(
+    id: 'watch-how-pictures',
+    category: HelpCategory.gettingStarted,
+    title: 'Watch how the pictures work',
+    summary: 'A short show of a hand using the pictures, with the voice.',
+    body:
+        'On the screen that asks who is learning, tap Watch how under the two pictures. A hand shows each tap for about half a minute, and the voice says what each screen says. Tap Skip at the top to stop it, or the speaker to turn the voice off. At the end, tap My turn to start or Watch again to see it again. Later, it is in the menu (three dots) at the top of the pictures screen; on the child path a grown-up types a number first.',
+    keywords: ['watch', 'demo', 'show me', 'video', 'how it works', 'pictures', 'first time'],
+  ),
+  HelpTopic(
     id: 'hear-pause-replay',
     category: HelpCategory.gettingStarted,
     title: 'Hear, pause, and replay',
@@ -239,6 +248,21 @@ const helpTopics = <HelpTopic>[
     keywords: ['sign in', 'login', 'account', 'settings', 'notifications', 'theme'],
     actionLabel: 'Open Settings',
     actionRoute: '/settings',
+  ),
+  HelpTopic(
+    id: 'choosing-what-to-learn',
+    category: HelpCategory.goalsAndMotivation,
+    title: 'Choosing what to learn',
+    summary: 'Not sure what to learn? Answer a few taps and get a plan you can save.',
+    body:
+        'Open Help me figure it out from Learn, from Help me choose in Library, or from a goal or job page. Tap the answer closest to you; you can skip, say Not sure, or go back at any time. At the end you get a plan: what you are aiming for, why it fits, where you are starting and the first steps. Save it to keep it in Your plans, on this device only, and tick each step when you do it. Nothing you answer is sent anywhere.',
+    keywords: [
+      'choose', 'choosing', 'what to learn', 'not sure', 'help me choose', 'figure it out', 'plan', 'my plans',
+      'your plans', 'career', 'job', 'interest', 'which course', 'right for me', 'lead to',
+    ],
+    actionLabel: 'Help me figure it out',
+    actionRoute: '/figure-it-out',
+    featureKey: SiteFeatureKeys.learningGoalFinder,
   ),
   HelpTopic(
     id: 'put-it-to-use',

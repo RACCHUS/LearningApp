@@ -3,27 +3,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/cvc_word_item.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/services/picture_path_sounds/picture_path_sounds.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/widgets/literacy/picture_path_feedback.dart';
 
 /// Interactive CVC Word Blending Widget
 ///
 /// Teaches onset-rime and sound blending:
 /// [Onset Sound] + [Vowel Sound] + [Ending Sound] = Blended Word!
+///
+/// Every tap makes a sound, and the letter being spoken lights up
+/// (docs/ui/accessibility/non-reader-research.md rules 17–18).
 class CvcBlendingWidget extends ConsumerStatefulWidget {
   final List<CvcWordItem>? wordBank;
   final VoidCallback? onWordMastered;
 
-  const CvcBlendingWidget({
-    super.key,
-    this.wordBank,
-    this.onWordMastered,
-  });
+  const CvcBlendingWidget({super.key, this.wordBank, this.onWordMastered});
 
   @override
   ConsumerState<CvcBlendingWidget> createState() => _CvcBlendingWidgetState();
 }
 
-class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
+class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget>
+    with SpokenHighlight {
   late ConfettiController _confettiController;
   int _currentIndex = 0;
   bool _isBlended = false;
@@ -34,8 +36,9 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
   @override
   void initState() {
     super.initState();
-    _confettiController =
-        ConfettiController(duration: const Duration(seconds: 1));
+    _confettiController = ConfettiController(
+      duration: const Duration(seconds: 1),
+    );
   }
 
   @override
@@ -44,14 +47,16 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
     super.dispose();
   }
 
-  Future<void> _speakSound(String letter, String sound) async {
-    final notifier = ref.read(preReaderProvider.notifier);
-    await notifier.speak('Letter $letter. Sound $sound.');
+  PicturePathSounds get _sounds => ref.read(picturePathSoundsProvider);
+
+  void _speakSound(String part, String letter, String sound) {
+    _sounds.tap();
+    speakHighlighted(part, 'Letter $letter. Sound $sound.');
   }
 
-  Future<void> _blendWord() async {
-    final notifier = ref.read(preReaderProvider.notifier);
+  void _blendWord() {
     final w = _currentWord;
+    _sounds.right();
     setState(() {
       _isBlended = true;
     });
@@ -59,31 +64,36 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
     widget.onWordMastered?.call();
 
     // Guided step-by-step oral blending
-    await notifier.speak(
+    speakHighlighted(
+      'word',
       '${w.onsetSound} ... ${w.nucleusSound} ... ${w.codaSound} ... ${w.word}! ${w.sentence}',
     );
   }
 
   void _nextWord() {
+    _sounds.tap();
     setState(() {
       _currentIndex = (_currentIndex + 1) % _words.length;
       _isBlended = false;
     });
     final w = _currentWord;
-    ref.read(preReaderProvider.notifier).speak(
+    ref
+        .read(preReaderProvider.notifier)
+        .speak(
           'Next word: starts with ${w.onset}. Tap each letter to hear its sound.',
         );
   }
 
   void _prevWord() {
+    _sounds.tap();
     setState(() {
       _currentIndex = (_currentIndex - 1 + _words.length) % _words.length;
       _isBlended = false;
     });
     final w = _currentWord;
-    ref.read(preReaderProvider.notifier).speak(
-          'Word: ${w.word}. Tap each letter to hear its sound.',
-        );
+    ref
+        .read(preReaderProvider.notifier)
+        .speak('Word: ${w.word}. Tap each letter to hear its sound.');
   }
 
   @override
@@ -147,7 +157,8 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
                       sound: w.onsetSound,
                       label: 'Start',
                       color: colorScheme.primaryContainer,
-                      onTap: () => _speakSound(w.onset, w.onsetSound),
+                      glow: spokenTarget == 'onset' || spokenTarget == 'word',
+                      onTap: () => _speakSound('onset', w.onset, w.onsetSound),
                     ),
                     const SizedBox(width: DesignTokens.space3),
                     _buildSoundCard(
@@ -156,7 +167,9 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
                       sound: w.nucleusSound,
                       label: 'Vowel',
                       color: colorScheme.tertiaryContainer,
-                      onTap: () => _speakSound(w.nucleus, w.nucleusSound),
+                      glow: spokenTarget == 'nucleus' || spokenTarget == 'word',
+                      onTap: () =>
+                          _speakSound('nucleus', w.nucleus, w.nucleusSound),
                     ),
                     const SizedBox(width: DesignTokens.space3),
                     _buildSoundCard(
@@ -165,7 +178,8 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
                       sound: w.codaSound,
                       label: 'End',
                       color: colorScheme.secondaryContainer,
-                      onTap: () => _speakSound(w.coda, w.codaSound),
+                      glow: spokenTarget == 'coda' || spokenTarget == 'word',
+                      onTap: () => _speakSound('coda', w.coda, w.codaSound),
                     ),
                   ],
                 ),
@@ -207,10 +221,7 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        w.emoji,
-                        style: const TextStyle(fontSize: 48),
-                      ),
+                      Text(w.emoji, style: const TextStyle(fontSize: 48)),
                       const SizedBox(width: DesignTokens.space4),
                       Flexible(
                         child: Column(
@@ -259,57 +270,62 @@ class _CvcBlendingWidgetState extends ConsumerState<CvcBlendingWidget> {
     required String sound,
     required String label,
     required Color color,
+    required bool glow,
     required VoidCallback onTap,
   }) {
     final theme = Theme.of(context);
 
-    return InkWell(
-      onTap: onTap,
+    return PicturePathGlow(
+      on: glow,
       borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
-      child: Container(
-        width: 80,
-        height: 100,
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 4,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              label,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.bold,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+        child: Container(
+          width: 80,
+          height: 100,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 4,
+                offset: const Offset(0, 2),
               ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              letter,
-              style: theme.textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: DesignTokens.space1),
-            Flexible(
-              child: Text(
-                '"$sound"',
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  height: 1.1,
+            ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                label,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 2),
+              Text(
+                letter,
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: DesignTokens.space1),
+              Flexible(
+                child: Text(
+                  '"$sound"',
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    height: 1.1,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

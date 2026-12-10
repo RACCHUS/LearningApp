@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/phonics_item.dart';
 import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/screens/literacy/watch_how_screen.dart';
+import 'package:learning_pwa/services/picture_path_sounds/picture_path_sounds.dart';
 import 'package:learning_pwa/services/community/field_pilot_service.dart';
 import 'package:learning_pwa/services/community/outcome_assessment_service.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
@@ -19,10 +21,12 @@ import 'package:learning_pwa/widgets/literacy/picture_path_speaker.dart';
 import 'package:learning_pwa/widgets/literacy/audio_phonics_widget.dart';
 import 'package:learning_pwa/widgets/literacy/caseworker_setup_dialog.dart';
 import 'package:learning_pwa/widgets/literacy/cvc_blending_widget.dart';
+import 'package:learning_pwa/widgets/literacy/first_try_page.dart';
 import 'package:learning_pwa/widgets/literacy/karaoke_story_reader_widget.dart';
 import 'package:learning_pwa/widgets/literacy/letter_tracing_canvas.dart';
 import 'package:learning_pwa/widgets/literacy/oral_diagnostic_widget.dart';
 import 'package:learning_pwa/widgets/literacy/personal_id_form_widget.dart';
+import 'package:learning_pwa/widgets/literacy/picture_path_feedback.dart';
 import 'package:learning_pwa/widgets/literacy/pre_reader_picture_grid_widget.dart';
 import 'package:learning_pwa/widgets/literacy/survival_words_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -151,6 +155,12 @@ const List<LiteracyHubTile> _allTiles = [
 /// speaker, Help, and a helper menu (behind a grown-up check on the child
 /// path). Opening an activity swaps the pictures for it; Back returns to the
 /// pictures.
+///
+/// Feedback (research rules 17–19, 36): whatever is being spoken about
+/// lights up; every tap makes a small sound; after a quiet spell the page
+/// says its instruction again (see [RepromptTiming]); and the very first
+/// picture a learner opens starts with [FirstTryPage], a tap that can't go
+/// wrong.
 class FoundationalLiteracyScreen extends ConsumerStatefulWidget {
   final LiteracyHubSection? initialSection;
   final FieldPilotService? pilotService;
@@ -165,6 +175,10 @@ class FoundationalLiteracyScreen extends ConsumerStatefulWidget {
 
   static const String lastTileKey = 'pre_reader_last_tile';
 
+  /// Set once a learner on [track] has done the first try (rule 36).
+  static String firstTryDoneKey(PreReaderTrack track) =>
+      'pre_reader_first_try_done_${track.name}';
+
   static const String startPrompt = 'Pick what to learn. Tap a picture.';
   static const String startPromptYouth = 'Pick a game. Tap a picture.';
   static const String carryOnPrompt =
@@ -178,7 +192,7 @@ class FoundationalLiteracyScreen extends ConsumerStatefulWidget {
 
 class _FoundationalLiteracyScreenState
     extends ConsumerState<FoundationalLiteracyScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, SpokenHighlight {
   late final FieldPilotService _pilotService;
   late final OutcomeAssessmentService _outcomeService;
   late final AnimationController _pulse;
@@ -189,6 +203,20 @@ class _FoundationalLiteracyScreenState
   LiteracyHubTile? _carryOn;
   int _activeItemIndex = 0;
   int _activeLetterSubTab = 0; // 0: sounds and pictures, 1: finger tracing
+
+  /// Tracks whose first try is done. Until storage answers, every track
+  /// counts as done, so a slow read never pops it up mid-way.
+  Set<PreReaderTrack> _firstTryDone = PreReaderTrack.values.toSet();
+
+  /// The picture opened while the first try shows in front of it.
+  LiteracyHubTile? _firstTryFor;
+  bool _firstTrySucceeded = false;
+
+  // Ids for what lights up while it is spoken (rule 17).
+  static const String _allPictures = 'pictures';
+  static const String _firstTryPicture = 'first-try';
+  static const String _firstTryPromise = 'first-try-promise';
+  static const String _letterWord = 'letter';
 
   @override
   void initState() {
@@ -203,6 +231,7 @@ class _FoundationalLiteracyScreenState
       duration: const Duration(milliseconds: 1800),
     );
     _loadCarryOn();
+    _loadFirstTry();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _pulse.forward(from: 0);
@@ -225,6 +254,34 @@ class _FoundationalLiteracyScreenState
     } catch (_) {
       // No saved place; the start page shows Letters first.
     }
+  }
+
+  Future<void> _loadFirstTry() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final done = {
+        for (final track in PreReaderTrack.values)
+          if (prefs.getBool(
+                FoundationalLiteracyScreen.firstTryDoneKey(track),
+              ) ??
+              false)
+            track,
+      };
+      if (mounted) setState(() => _firstTryDone = done);
+    } catch (_) {
+      // No storage: skip the first try rather than show it every time.
+    }
+  }
+
+  Future<void> _saveFirstTryDone(PreReaderTrack track) async {
+    setState(() => _firstTryDone = {..._firstTryDone, track});
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(
+        FoundationalLiteracyScreen.firstTryDoneKey(track),
+        true,
+      );
+    } catch (_) {}
   }
 
   Future<void> _saveCarryOn(LiteracyHubTile tile) async {
@@ -254,6 +311,11 @@ class _FoundationalLiteracyScreenState
   /// One short instruction per page, action last, in one pattern
   /// (rules 15–16).
   String _currentInstruction() {
+    if (_firstTryFor != null) {
+      return _firstTrySucceeded
+          ? FirstTryPage.success(_track)
+          : FirstTryPage.prompt(_track);
+    }
     final section = _activeSection;
     if (section == null) {
       if (_showMore) return FoundationalLiteracyScreen.startPrompt;
@@ -289,14 +351,42 @@ class _FoundationalLiteracyScreenState
     }
   }
 
+  /// What lights up while the page's instruction is spoken: the thing it
+  /// tells the learner to tap.
+  String _instructionTarget() {
+    if (_firstTryFor != null) return _firstTryPicture;
+    if (_activeSection != null) return 'instruction';
+    if (!_showMore && _carryOn != null) return 'carry-on';
+    return _allPictures;
+  }
+
   void _announce() =>
-      ref.read(preReaderProvider.notifier).speak(_currentInstruction());
+      speakHighlighted(_instructionTarget(), _currentInstruction());
+
+  PicturePathSounds get _sounds => ref.read(picturePathSoundsProvider);
+
+  /// Rule 19: after a quiet spell, point again. With "speak by itself" off
+  /// it only shows (the speaker pulses and the pictures light up).
+  void _reprompt() {
+    _pulse.forward(from: 0);
+    if (ref.read(preReaderProvider).autoSpeakScreens) {
+      _announce();
+    } else {
+      flashHighlight(_instructionTarget());
+    }
+  }
+
+  /// The re-prompt waits longer on the picture pages and for grown-ups, and
+  /// stays out of the name-and-address form, where people type.
+  bool get _repromptEnabled =>
+      _activeSection != LiteracyHubSection.personalId &&
+      _activeSection != LiteracyHubSection.pilot;
 
   /// The letter activities (sounds and tracing) speak their own prompt as
   /// they open and when the letter changes; speaking ours too would cut it
   /// off. "Hear this again" still says ours.
   bool get _activitySpeaksItself =>
-      _activeSection == LiteracyHubSection.letters;
+      _firstTryFor == null && _activeSection == LiteracyHubSection.letters;
 
   void _afterPageChange() {
     _pulse.forward(from: 0);
@@ -307,20 +397,56 @@ class _FoundationalLiteracyScreenState
   }
 
   void _openTile(LiteracyHubTile tile) {
+    _sounds.tap();
+    _saveCarryOn(tile);
+    _carryOn = tile;
+    if (!_firstTryDone.contains(_track)) {
+      // Rule 36: the very first thing is a sure success.
+      setState(() {
+        _firstTryFor = tile;
+        _firstTrySucceeded = false;
+      });
+      _afterPageChange();
+      return;
+    }
+    _enterTile(tile);
+  }
+
+  void _enterTile(LiteracyHubTile tile) {
     setState(() {
       _activeSection = tile.section;
       if (tile.section == LiteracyHubSection.letters) {
         _activeLetterSubTab = tile.subTab;
       }
     });
-    _saveCarryOn(tile);
-    _carryOn = tile;
     _afterPageChange();
   }
 
+  void _firstTryTapped() {
+    if (_firstTrySucceeded) {
+      _sounds.tap();
+    } else {
+      _sounds.right();
+      setState(() => _firstTrySucceeded = true);
+    }
+    speakHighlighted(_firstTryPicture, FirstTryPage.success(_track));
+  }
+
+  void _finishFirstTry() {
+    final tile = _firstTryFor;
+    if (tile == null) return;
+    _sounds.tap();
+    _saveFirstTryDone(_track);
+    setState(() => _firstTryFor = null);
+    _enterTile(tile);
+  }
+
   void _back() {
+    _sounds.tap();
     setState(() {
-      if (_activeSection != null) {
+      if (_firstTryFor != null) {
+        _firstTryFor = null;
+      } else if (_activeSection != null) {
         _activeSection = null;
       } else {
         _showMore = false;
@@ -330,11 +456,13 @@ class _FoundationalLiteracyScreenState
   }
 
   void _showMorePage() {
+    _sounds.tap();
     setState(() => _showMore = true);
     _afterPageChange();
   }
 
   Future<void> _openHelperMenu() async {
+    _sounds.tap();
     if (_track == PreReaderTrack.youth) {
       final ok = await GrownUpGate.check(context, ref);
       if (!ok || !mounted) return;
@@ -350,6 +478,15 @@ class _FoundationalLiteracyScreenState
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                ListTile(
+                  key: const Key('literacy-watch-how'),
+                  leading: const Icon(Icons.smart_display_rounded),
+                  title: const Text(WatchHowScreen.label),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    context.push(WatchHowScreen.pathFor(_track));
+                  },
+                ),
                 ListTile(
                   key: const Key('literacy-change-who'),
                   leading: const Icon(Icons.people_alt_rounded),
@@ -387,7 +524,8 @@ class _FoundationalLiteracyScreenState
   @override
   Widget build(BuildContext context) {
     final profile = ref.watch(preReaderProvider);
-    final onPictures = _activeSection == null;
+    final firstTry = _firstTryFor;
+    final onPictures = _activeSection == null && firstTry == null;
     final onStartPage = onPictures && !_showMore;
 
     return HidesGlobalNarrationControls(
@@ -400,7 +538,10 @@ class _FoundationalLiteracyScreenState
                   tooltip: 'Back to Learn',
                   iconSize: 28,
                   icon: const Icon(Icons.home_rounded),
-                  onPressed: () => context.go('/learn'),
+                  onPressed: () {
+                    _sounds.tap();
+                    context.go('/learn');
+                  },
                 )
               : IconButton(
                   key: const Key('literacy-back'),
@@ -433,28 +574,61 @@ class _FoundationalLiteracyScreenState
             const SizedBox(width: DesignTokens.space1),
           ],
         ),
-        body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 720),
-              child: onPictures
-                  ? _PicturePage(
-                      key: ValueKey(_showMore ? 'more' : 'start'),
-                      tiles: _showMore
-                          ? _moreTiles(profile.track)
-                          : _startTiles(profile.track),
-                      firstIsCarryOn: !_showMore && _carryOn != null,
-                      youth: profile.track == PreReaderTrack.youth,
-                      onOpen: _openTile,
-                      onMore: _showMore ? null : _showMorePage,
-                      onSpeakTile: (tile) => ref
-                          .read(preReaderProvider.notifier)
-                          .speak(tile.spokenName),
-                    )
-                  : ListView(
-                      padding: const EdgeInsets.all(DesignTokens.space4),
-                      children: _sectionContent(context),
-                    ),
+        body: IdleReprompt(
+          timing: RepromptTiming.of(profile.track, inActivity: !onPictures),
+          enabled: _repromptEnabled,
+          page: (
+            _activeSection,
+            _showMore,
+            _activeItemIndex,
+            _activeLetterSubTab,
+            firstTry?.id,
+          ),
+          onReprompt: _reprompt,
+          child: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: firstTry != null
+                    ? FirstTryPage(
+                        key: const ValueKey('first-try'),
+                        track: profile.track,
+                        done: _firstTrySucceeded,
+                        glowPicture: spokenTarget == _firstTryPicture,
+                        glowPromise: spokenTarget == _firstTryPromise,
+                        onPicture: _firstTryTapped,
+                        onPromise: () {
+                          _sounds.tap();
+                          speakHighlighted(
+                            _firstTryPromise,
+                            FirstTryPage.promise,
+                          );
+                        },
+                        onGoOn: _finishFirstTry,
+                      )
+                    : onPictures
+                    ? LiteracyPicturePage(
+                        key: ValueKey(_showMore ? 'more' : 'start'),
+                        tiles: _showMore
+                            ? _moreTiles(profile.track)
+                            : _startTiles(profile.track),
+                        firstIsCarryOn: !_showMore && _carryOn != null,
+                        youth: profile.track == PreReaderTrack.youth,
+                        onOpen: _openTile,
+                        onMore: _showMore ? null : _showMorePage,
+                        glowing: (target) =>
+                            spokenTarget == _allPictures ||
+                            spokenTarget == target,
+                        onSpeakTile: (target, spoken) {
+                          _sounds.tap();
+                          speakHighlighted(target, spoken);
+                        },
+                      )
+                    : ListView(
+                        padding: const EdgeInsets.all(DesignTokens.space4),
+                        children: _sectionContent(context),
+                      ),
+              ),
             ),
           ),
         ),
@@ -469,10 +643,16 @@ class _FoundationalLiteracyScreenState
         return [
           _LetterStepper(
             letter: activeItem.letter,
+            glow: spokenTarget == _letterWord,
+            onSpeakLetter: () {
+              _sounds.tap();
+              speakHighlighted(_letterWord, 'Letter ${activeItem.letter}.');
+            },
             canGoBack: _activeItemIndex > 0,
             canGoForward:
                 _activeItemIndex < foundationalPhonicsCatalog.length - 1,
             onStep: (delta) {
+              _sounds.tap();
               setState(() => _activeItemIndex += delta);
               if (!_activitySpeaksItself) _announce();
             },
@@ -481,6 +661,7 @@ class _FoundationalLiteracyScreenState
           _LetterModeToggle(
             selected: _activeLetterSubTab,
             onSelected: (mode) {
+              _sounds.tap();
               setState(() => _activeLetterSubTab = mode);
             },
           ),
@@ -561,15 +742,21 @@ class _FoundationalLiteracyScreenState
 
 /// A page of big pictures with nothing to scroll on a phone: up to three
 /// tiles (the first one wide) and a "More" button, or the "More" page.
-class _PicturePage extends StatelessWidget {
+/// Public so the "Watch how" demo can show the real start page.
+class LiteracyPicturePage extends StatelessWidget {
   final List<LiteracyHubTile> tiles;
   final bool firstIsCarryOn;
   final bool youth;
   final ValueChanged<LiteracyHubTile> onOpen;
   final VoidCallback? onMore;
-  final ValueChanged<LiteracyHubTile> onSpeakTile;
 
-  const _PicturePage({
+  /// Says [spoken] about the tile whose glow id is the first argument.
+  final void Function(String target, String spoken) onSpeakTile;
+
+  /// Whether the tile with this glow id is lit up.
+  final bool Function(String target) glowing;
+
+  const LiteracyPicturePage({
     super.key,
     required this.tiles,
     required this.firstIsCarryOn,
@@ -577,30 +764,35 @@ class _PicturePage extends StatelessWidget {
     required this.onOpen,
     required this.onMore,
     required this.onSpeakTile,
+    required this.glowing,
   });
 
   @override
   Widget build(BuildContext context) {
     final colors = ReadingPathColors.of(context);
 
-    Widget tile(LiteracyHubTile t, {bool carryOn = false}) => _HubTileButton(
-      key: Key(carryOn ? 'literacy-tile-carry-on' : 'literacy-tile-${t.id}'),
-      tile: t,
-      carryOn: carryOn,
-      colors: colors,
-      big: youth,
-      onTap: () => onOpen(t),
-      onSpeak: () => onSpeakTile(
-        carryOn
-            ? LiteracyHubTile(
-                id: t.id,
-                section: t.section,
-                label: t.label,
-                spokenName: 'Carry on. ${t.spokenName}',
-              )
-            : t,
-      ),
-    );
+    Widget tile(LiteracyHubTile t, {bool carryOn = false}) {
+      final target = carryOn ? 'carry-on' : 'tile-${t.id}';
+      return PicturePathGlow(
+        key: Key('literacy-glow-${carryOn ? 'carry-on' : t.id}'),
+        on: glowing(target),
+        borderRadius: BorderRadius.circular(DesignTokens.radiusXl),
+        child: _HubTileButton(
+          key: Key(
+            carryOn ? 'literacy-tile-carry-on' : 'literacy-tile-${t.id}',
+          ),
+          tile: t,
+          carryOn: carryOn,
+          colors: colors,
+          big: youth,
+          onTap: () => onOpen(t),
+          onSpeak: () => onSpeakTile(
+            target,
+            carryOn ? 'Carry on. ${t.spokenName}' : t.spokenName,
+          ),
+        ),
+      );
+    }
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -807,8 +999,14 @@ class _LetterStepper extends StatelessWidget {
   final bool canGoForward;
   final ValueChanged<int> onStep;
 
+  /// The letter speaks when touched, and lights up while it does (rule 17).
+  final bool glow;
+  final VoidCallback onSpeakLetter;
+
   const _LetterStepper({
     required this.letter,
+    required this.glow,
+    required this.onSpeakLetter,
     required this.canGoBack,
     required this.canGoForward,
     required this.onStep,
@@ -833,21 +1031,35 @@ class _LetterStepper extends StatelessWidget {
           onPressed: canGoBack ? () => onStep(-1) : null,
           icon: const Icon(Icons.arrow_back_rounded),
         ),
-        SizedBox(
-          width: 120,
-          child: Text(
-            '$letter${letter.toLowerCase()}',
-            key: const Key('literacy-current-letter'),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: 'Georgia',
-              fontFamilyFallback: const ['serif'],
-              fontSize: 52,
-              fontWeight: FontWeight.w800,
-              color: colors.text,
+        const SizedBox(width: DesignTokens.space2),
+        PicturePathGlow(
+          on: glow,
+          borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+          child: InkWell(
+            key: const Key('literacy-speak-letter'),
+            borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+            onTap: onSpeakLetter,
+            child: SizedBox(
+              width: 112,
+              height: 72,
+              child: Center(
+                child: Text(
+                  '$letter${letter.toLowerCase()}',
+                  key: const Key('literacy-current-letter'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Georgia',
+                    fontFamilyFallback: const ['serif'],
+                    fontSize: 52,
+                    fontWeight: FontWeight.w800,
+                    color: colors.text,
+                  ),
+                ),
+              ),
             ),
           ),
         ),
+        const SizedBox(width: DesignTokens.space2),
         IconButton.outlined(
           key: const Key('literacy-letter-next'),
           tooltip: 'Next letter',

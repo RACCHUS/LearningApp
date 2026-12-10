@@ -12,6 +12,7 @@ import 'package:learning_pwa/models/catalog_cluster.dart';
 import 'package:learning_pwa/providers/canonical_taxonomy_provider.dart';
 import 'package:learning_pwa/providers/available_lessons_provider.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
+import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/product_telemetry_provider.dart';

@@ -210,3 +210,28 @@ bool _withinOne(String a, String b) {
   }
   return edits + (a.length - i) + (b.length - j) <= 1;
 }
+
+/// The O*NET jobs for occupation codes a goal is linked to (SOC codes such
+/// as `15-2051`, or O*NET codes such as `15-2051.00`). Each code gives its
+/// own job when O*NET has one (`15-2051.00`, Data Scientists); only a code
+/// with no job of its own gives its specialties (`15-2051.01`, …), so one
+/// linked job's specialties never crowd out the others.
+List<OnetJob> jobsForCodes(Iterable<String> codes, List<OnetJob> jobs) {
+  final found = <String, OnetJob>{};
+  for (final code in codes) {
+    final own = [
+      for (final j in jobs)
+        if (j.code == code || j.code == '$code.00') j,
+    ];
+    final matches = own.isNotEmpty
+        ? own
+        : [
+            for (final j in jobs)
+              if (j.code.startsWith('$code.')) j,
+          ];
+    for (final j in matches) {
+      found[j.code] = j;
+    }
+  }
+  return found.values.toList();
+}
