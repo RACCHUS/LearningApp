@@ -28,7 +28,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 4 | 465 | 4 | 0 | 223 | 19 | 3 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 78 | 2069 | 29 | 44 | 561 | 166 | 8 |
+| Other | 78 | 2069 | 29 | 44 | 560 | 166 | 8 |
 
 ## Files with no security signal
 
@@ -206,7 +206,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `performance_task_lesson_blocks_test.sql` | Other | 14 | service_role | 0 | 9 | 0 | 0 |
 | `prompt_pack_signals_test.sql` | Other | 20 | authenticated | 6 | 8 | 1 | 0 |
 | `prompt_quality_telemetry_test.sql` | Other | 27 | authenticated | 7 | 11 | 2 | 0 |
-| `put_it_to_use_test.sql` | Other | 44 | anon, authenticated | 2 | 17 | 5 | 0 |
+| `put_it_to_use_test.sql` | Other | 44 | anon, authenticated | 2 | 16 | 5 | 0 |
 | `question_scratchpad_flag_test.sql` | Other | 3 | — | 0 | 0 | 0 | 0 |
 | `readiness_checklists_test.sql` | Other | 39 | anon, authenticated | 2 | 12 | 7 | 0 |
 | `readiness_coverage_gate_test.sql` | Other | 20 | anon, authenticated | 2 | 2 | 1 | 0 |

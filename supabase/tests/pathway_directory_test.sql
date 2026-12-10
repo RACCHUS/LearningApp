@@ -20,6 +20,11 @@ insert into auth.users (id, email, is_anonymous) values
   ('cf600000-0000-4000-8000-000000000002', null, true)
 on conflict (id) do nothing;
 
+-- This file checks the original six sections: Put it to use (on since 20261213380000) adds ten more,
+-- checked in put_it_to_use_test.sql, so turn it off here.
+update private.site_feature_controls set enabled = false, release_ready = false
+ where feature_key = 'learning.put_it_to_use';
+
 -- The switch, the content and who may call what.
 select ok((select enabled and release_ready from private.site_feature_controls
             where feature_key = 'content.pathway_directory'),

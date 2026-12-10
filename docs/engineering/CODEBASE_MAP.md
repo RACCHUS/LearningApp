@@ -284,7 +284,7 @@ Browser-only, per account; nothing uploaded. Gates `learning.avatar_customizer`,
 
 ## Put it to use {#put-to-use}
 
-One page for after learning (NS-9) and the learner's own list (NS-10). Gates `learning.put_it_to_use`, `learning.learned_items` (OFF; never on children's profiles).
+One page for after learning (NS-9) and the learner's own list (NS-10). Gates `learning.put_it_to_use`, `learning.learned_items` (ON since 2026-12-10; never on children's profiles).
 <!-- map-ref path="lib/providers/put_it_to_use_provider.dart" role="owner" -->
 - Gates and list: that file; stores `lib/services/put_to_use/learned_item_store.dart`; screens `/put-it-to-use(/:door)`; words `put_to_use_texts.dart`. Server: `20261213370000_put_it_to_use.sql`; directory topics in `content/pathways/`.
 <!-- map-ref path="supabase/tests/put_it_to_use_test.sql" role="test" -->
