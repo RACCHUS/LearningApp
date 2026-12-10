@@ -116,6 +116,29 @@ class ResourceTests(Helpers, unittest.TestCase):
                     {"embed": {"allowed": False, "priority": 1}}, {"contact_email": "x"}):
             self.assertProblem(self.run_check(resource(**bad)), "is not allowed")
 
+    def test_who_made_it_and_age_are_known_values(self):
+        self.assertEqual(self.run_check(resource(publisher_kind="university", min_age=13)), [])
+        self.assertProblem(self.run_check(resource(publisher_kind="charity")), "publisher_kind must be")
+        self.assertProblem(self.run_check(resource(min_age="13")), "min_age must be")
+        self.assertProblem(self.run_check(resource(min_age=True)), "min_age must be")
+
+    def test_an_exam_fee_voucher_is_sourced_and_only_on_free_resources(self):
+        fee = {"exam": "CLEP", "fee_usd": 97, "condition": "pass the course",
+               "not_covered": "test centre fee", "source_url": "https://example.org/faq",
+               "fee_source_url": "https://example.org/fee"}
+        self.assertEqual(self.run_check(resource(access="free_with_login", pays_exam_fee=fee)), [])
+        paid = resource(access="paid", pays_exam_fee=fee,
+                        price={"band": "under_25", "currency": "USD", "checked_at": "2026-11-01"})
+        self.assertProblem(self.run_check(paid), "only a free resource can carry pays_exam_fee")
+        self.assertProblem(self.run_check(resource(pays_exam_fee={**fee, "fee_usd": 0})), "fee_usd must be")
+        self.assertProblem(self.run_check(resource(pays_exam_fee={**fee, "source_url": None})),
+                           "pays_exam_fee.source_url must be")
+        self.assertProblem(self.run_check(resource(pays_exam_fee={**fee, "fee_source_url": "http://x.org"})),
+                           "pays_exam_fee.fee_source_url must be")
+        self.assertProblem(self.run_check(resource(pays_exam_fee={**fee, "exam": ""})),
+                           "pays_exam_fee.exam is required")
+        self.assertProblem(self.run_check(resource(pays_exam_fee="yes")), "must be a mapping")
+
     def test_an_approved_review_names_who_and_when(self):
         self.assertProblem(self.run_check(resource(review={"status": "approved"})), "reviewer_kind")
         self.assertProblem(

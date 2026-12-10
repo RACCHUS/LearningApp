@@ -44,6 +44,10 @@ REVIEW = {"pending", "approved", "changes_required"}
 DEPTH = {"introduces", "teaches", "practises"}
 CONFIDENCE = {"high", "medium", "low"}
 TRI = (True, False, None)
+# Who made it, for the "who made it and how it was checked" measure
+# (figure-it-out plan §6.2): a university or government maker counts as
+# more trusted. Null when unknown.
+PUBLISHER_KIND = {"university", "government", "nonprofit", "company", "individual"}
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # §3.5: the learner's benefit is the only ranking input, so the data may not
 # carry anything a paid placement could ride on. Personal fields as in
@@ -168,6 +172,13 @@ def check_resource(path: Path, slugs: dict[str, Path]) -> list[str]:
         if not isinstance(f, dict) or not str(f.get("claim") or "").strip() or not _https(f.get("source_url")):
             p.append(f"{name}: facts[{i}] needs a claim and an https source_url")
 
+    if doc.get("publisher_kind") not in PUBLISHER_KIND | {None}:
+        p.append(f"{name}: publisher_kind must be one of {sorted(PUBLISHER_KIND)}, or null (unknown)")
+    p += _fee_voucher(doc, name)
+    age = doc.get("min_age")
+    if age is not None and (isinstance(age, bool) or not isinstance(age, int) or not 1 <= age <= 99):
+        p.append(f"{name}: min_age must be a whole number of years, or null")
+
     targets = doc.get("targets") or []
     if not targets:
         p.append(f"{name}: targets must name at least one target slug")
@@ -175,6 +186,33 @@ def check_resource(path: Path, slugs: dict[str, Path]) -> list[str]:
         if t not in slugs:
             p.append(f"{name}: target {t!r} is not the slug of a manifest in content/")
     return p + _review(doc, name)
+
+
+def _fee_voucher(doc: dict, name: str) -> list[str]:
+    """pays_exam_fee (figure-it-out plan §6.4): a free course that pays an
+    official exam fee. A learner benefit with its sources, never a placement;
+    only a free resource can carry it."""
+    v = doc.get("pays_exam_fee")
+    if v is None:
+        return []
+    if not isinstance(v, dict):
+        return [f"{name}: pays_exam_fee must be a mapping or null"]
+    p = []
+    if doc.get("access") == "paid":
+        p.append(f"{name}: only a free resource can carry pays_exam_fee")
+    for key in ("exam", "condition"):
+        if not str(v.get(key) or "").strip():
+            p.append(f"{name}: pays_exam_fee.{key} is required")
+    fee = v.get("fee_usd")
+    if isinstance(fee, bool) or not isinstance(fee, int) or fee <= 0:
+        p.append(f"{name}: pays_exam_fee.fee_usd must be a positive whole number of dollars")
+    for key in ("source_url", "fee_source_url"):
+        if not _https(v.get(key)):
+            p.append(f"{name}: pays_exam_fee.{key} must be an https URL")
+    nc = v.get("not_covered")
+    if nc is not None and not str(nc).strip():
+        p.append(f"{name}: pays_exam_fee.not_covered must be text or null")
+    return p
 
 
 def _objectives(manifest: dict) -> list[str]:

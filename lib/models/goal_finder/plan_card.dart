@@ -1,3 +1,4 @@
+import 'package:learning_pwa/models/companion/best_free_ways.dart';
 import 'package:learning_pwa/models/goal_finder/interview.dart';
 import 'package:learning_pwa/models/goal_finder/job_finder.dart';
 import 'package:learning_pwa/models/goal_finder/question_map.dart';
@@ -66,6 +67,7 @@ class PlanFacts {
     this.searchWords,
     this.schoolsOn = false,
     this.trainingOn = false,
+    this.bestFreeWay,
   });
 
   final OnetJob? job;
@@ -83,6 +85,11 @@ class PlanFacts {
   final String? searchWords;
   final bool schoolsOn;
   final bool trainingOn;
+
+  /// The top of "Best free ways to learn this" for the goal the plan starts
+  /// with (FIO-9; null while that switch is off or nothing free is known).
+  /// When it is an outside course, **Start here** is that course.
+  final FreeWay? bestFreeWay;
 }
 
 class PlanBuilder {
@@ -138,8 +145,8 @@ class PlanBuilder {
     if (goal != null) {
       aim = goal.title;
       aimDetail = goal.targetType.displayName;
-      if (facts.goalHasContent) {
-        steps.add(_goalStep(goal, level));
+      if (facts.goalHasContent || facts.bestFreeWay != null) {
+        steps.add(_goalStep(goal, level, facts.bestFreeWay));
       } else {
         noLessons = true;
       }
@@ -165,7 +172,7 @@ class PlanBuilder {
           ? 'Something to explore together'
           : 'An area to explore';
       if (facts.areaGoals.isNotEmpty) {
-        steps.add(_goalStep(facts.areaGoals.first, level));
+        steps.add(_goalStep(facts.areaGoals.first, level, facts.bestFreeWay));
         for (final g in facts.areaGoals.skip(1).take(2)) {
           steps.add(
             PlanStep(label: 'Or: ${g.title}', route: '/target/${g.id}'),
@@ -178,7 +185,9 @@ class PlanBuilder {
       final words = facts.searchWords;
       aim = words == null || words.isEmpty ? 'Something to start with' : words;
       noLessons = facts.areaGoals.isEmpty;
-      if (!noLessons) steps.add(_goalStep(facts.areaGoals.first, level));
+      if (!noLessons) {
+        steps.add(_goalStep(facts.areaGoals.first, level, facts.bestFreeWay));
+      }
     }
 
     if (!noLessons && !child) {
@@ -274,7 +283,18 @@ class PlanBuilder {
     );
   }
 
-  PlanStep _goalStep(LearningTarget goal, String? level) {
+  PlanStep _goalStep(LearningTarget goal, String? level, [FreeWay? best]) {
+    // Start here is the top of the goal's best free ways (§6.3): an outside
+    // course when it scores better than ours. Its link is on the goal page.
+    if (best != null && !best.ours && level != 'done_it') {
+      return PlanStep(
+        label: 'Start with ${best.title} from ${best.publisher}',
+        detail:
+            "${best.reasons.take(3).join(' · ')}. It's first on the "
+            '${goal.title} page, with the other free ways.',
+        route: '/target/${goal.id}',
+      );
+    }
     final route = level == 'done_it' ? '/review' : '/target/${goal.id}';
     final label = switch (level) {
       'brand_new' => 'Start ${goal.title} from the beginning',

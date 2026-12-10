@@ -2,7 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_pwa/models/companion/best_free_ways.dart';
+import 'package:learning_pwa/models/companion/resource_catalog.dart';
 import 'package:learning_pwa/models/goal_finder/interview.dart';
+import 'package:learning_pwa/models/learning_support/external_companion.dart';
 import 'package:learning_pwa/models/goal_finder/job_finder.dart';
 import 'package:learning_pwa/models/goal_finder/plan_card.dart';
 import 'package:learning_pwa/models/goal_finder/question_map.dart';
@@ -215,6 +218,75 @@ void main() {
       expect(plan.steps.last.label, 'Your date: 12 March 2027');
       expect(plan.startingPoint, 'I know a little');
       expect(plan.why, 'You picked "What to study for it".');
+    });
+
+    test('Start here is the best free way when it is an outside course '
+        '(FIO-9)', () {
+      var s = tap(InterviewState.start(map), 'know_credential');
+      s = engine.answer(
+        s,
+        const InterviewAnswer(targetId: 'clep', title: 'CLEP College Algebra'),
+      );
+      s = tap(s, 'study');
+      s = tap(s, 'brand_new');
+      const ms = FreeWay(
+        source: FreeWaySource.outside,
+        title: 'College Algebra',
+        publisher: 'Modern States',
+        access: ExternalAccess.freeWithLogin,
+        coverage: 0.9,
+        practiceShare: 0,
+        trusted: false,
+        paysFee: ExamFeeVoucher(
+          exam: 'CLEP',
+          feeUsd: 97,
+          condition: 'pass the course',
+        ),
+      );
+      final plan = builder.build(
+        s,
+        PlanFacts(
+          goal: _goal('clep', 'CLEP College Algebra'),
+          goalHasContent: true,
+          bestFreeWay: ms,
+        ),
+      );
+      expect(
+        plan.steps.first.label,
+        'Start with College Algebra from Modern States',
+      );
+      expect(plan.steps.first.detail, contains('pays the \$97 CLEP fee'));
+      expect(plan.steps.first.route, '/target/clep');
+
+      // Ours on top: the usual step.
+      final ours = builder.build(
+        s,
+        PlanFacts(
+          goal: _goal('clep', 'CLEP College Algebra'),
+          goalHasContent: true,
+          bestFreeWay: const FreeWay(
+            source: FreeWaySource.ours,
+            title: 'LearningApp lessons',
+            publisher: 'LearningApp',
+            access: ExternalAccess.freeNoLogin,
+            coverage: 1,
+            practiceShare: 1,
+            trusted: false,
+          ),
+        ),
+      );
+      expect(
+        ours.steps.first.label,
+        'Start CLEP College Algebra from the beginning',
+      );
+
+      // No lessons here, but a free course: no dead end.
+      final outsideOnly = builder.build(
+        s,
+        PlanFacts(goal: _goal('clep', 'CLEP College Algebra'), bestFreeWay: ms),
+      );
+      expect(outsideOnly.noLessons, isFalse);
+      expect(outsideOnly.steps.first.route, '/target/clep');
     });
 
     test('a goal with nothing to study gets the no-lessons ending', () {

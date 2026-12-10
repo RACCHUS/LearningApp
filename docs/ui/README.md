@@ -1,6 +1,6 @@
 # UI architecture baseline
 
-**Status:** current design, v1.30 (2026-12-10). These files describe how the UI works today and why. They are not locked: change a rule and the code together when there's a real concern or improvement, and log why ([change-control.md](change-control.md), [history/decision-log.md](history/decision-log.md)). A rule here is never a reason to refuse something the owner asks for.
+**Status:** current design, v1.31 (2026-12-10). These files describe how the UI works today and why. They are not locked: change a rule and the code together when there's a real concern or improvement, and log why ([change-control.md](change-control.md), [history/decision-log.md](history/decision-log.md)). A rule here is never a reason to refuse something the owner asks for.
 **Split on 2026-12-06** from the single root file `UI_ARCHITECTURE_LOCKED.md` (about 79 KB; the name is historical), so an agent reads only the part a task needs. Section numbers are unchanged, so references in code and other docs such as "`UI_ARCHITECTURE_LOCKED.md` §5.2" still find the same text through the table below.
 
 ## Read only what the task needs
