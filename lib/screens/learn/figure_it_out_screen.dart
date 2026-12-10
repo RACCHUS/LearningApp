@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/models/goal_finder/job_finder.dart';
+import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/providers/resume_from_app_provider.dart';
+import 'package:learning_pwa/screens/learn/figure_it_out_interview.dart';
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -23,6 +25,9 @@ import 'package:learning_pwa/widgets/help/help_action.dart';
 ///   take its short check (DiagnosticLaunchBanner) where it has one. The
 ///   search also finds jobs, from the O*NET job list that ships with the app
 ///   (searched on the device), and opens the job's page.
+///
+/// With `learning.goal_finder` on, [FigureItOutInterview] is shown instead
+/// (FIO-2); this screen is the switch's safe OFF fallback.
 ///
 /// FIO-0 (LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md §15): no answer
 /// leads to an empty list. Exam, certification and course answers are hidden
@@ -70,6 +75,10 @@ class _FigureItOutScreenState extends ConsumerState<FigureItOutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // learning.goal_finder (FIO-2): the interview replaces this screen.
+    if (ref.watch(goalFinderEnabledProvider)) {
+      return const FigureItOutInterview();
+    }
     final Widget body = switch (_branch) {
       null => _StartChoices(
         onUnsure: () => setState(() => _branch = _Branch.unsure),

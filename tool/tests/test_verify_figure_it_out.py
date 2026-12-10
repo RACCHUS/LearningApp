@@ -115,6 +115,11 @@ class CheckTests(unittest.TestCase):
         m["templates"]["have"]["answers"][0]["next"] = "end:plan_card"
         self.assertIn("template have: answer ged must not say where it leads", self.problems(m))
 
+    def test_purpose_questions_are_pick_one(self):
+        m = good_map()
+        m["questions"]["enjoy"]["purpose"] = True
+        self.assertIn("enjoy: only a pick_one question can be a purpose question", self.problems(m))
+
     def test_unreachable_question(self):
         m = good_map()
         m["questions"]["orphan"] = {"kind": "pick_tiles", "max": 1, "text": "x", "spoken": "x",
