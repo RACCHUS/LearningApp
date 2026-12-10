@@ -120,6 +120,12 @@ class CheckTests(unittest.TestCase):
         m["questions"]["enjoy"]["purpose"] = True
         self.assertIn("enjoy: only a pick_one question can be a purpose question", self.problems(m))
 
+    def test_unknown_suggest(self):
+        m = good_map()
+        m["questions"]["enjoy"].update(kind="suggestions", suggest="pets")
+        del m["questions"]["enjoy"]["max"]
+        self.assertTrue(any(p.startswith("enjoy: suggest must be one of") for p in self.problems(m)))
+
     def test_unreachable_question(self):
         m = good_map()
         m["questions"]["orphan"] = {"kind": "pick_tiles", "max": 1, "text": "x", "spoken": "x",

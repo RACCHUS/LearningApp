@@ -1,10 +1,15 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
 import 'package:learning_pwa/models/goal_finder/interview.dart';
 import 'package:learning_pwa/models/goal_finder/job_finder.dart';
 import 'package:learning_pwa/models/goal_finder/plan_card.dart';
 import 'package:learning_pwa/models/goal_finder/question_map.dart';
+import 'package:learning_pwa/models/goal_finder/saved_plan.dart';
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/models/pathways/pathway_texts.dart';
 import 'package:learning_pwa/models/resume/resume_from_app.dart';
@@ -15,6 +20,8 @@ import 'package:learning_pwa/providers/pathway_directory_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/providers/resume_from_app_provider.dart';
 import 'package:learning_pwa/providers/schools_programs_provider.dart';
+import 'package:learning_pwa/providers/taxonomy_provider.dart'
+    show targetCrosswalkOccupationsProvider;
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -25,10 +32,15 @@ import 'package:learning_pwa/widgets/help/help_action.dart';
 /// The questions come from `content/figure_it_out/question_map.json`; this
 /// screen only follows it. Every question after the first has Back, Skip,
 /// Not sure and "Show me what you've got so far"; "Not sure" twice stops
-/// asking. The run ends with a plan card. Answers stay in memory on the
-/// device and nothing is written or sent.
+/// asking. The run ends with a plan card, which the learner can save in
+/// Your plans (FIO-3), on this device only. Nothing is sent.
 class FigureItOutInterview extends ConsumerStatefulWidget {
-  const FigureItOutInterview({super.key});
+  const FigureItOutInterview({
+    super.key,
+    this.start = const FigureItOutStart(),
+  });
+
+  final FigureItOutStart start;
 
   @override
   ConsumerState<FigureItOutInterview> createState() =>
@@ -42,6 +54,31 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
   /// close" on the no-lessons ending. Never sent anywhere.
   String? _searchWords;
 
+  /// The saved plan this run is kept as, once the learner saves it (or
+  /// opened it from Your plans). Changes to the run then update it.
+  SavedPlan? _saved;
+  bool _loadingPlan = false;
+
+  /// Back at or before this many questions leaves: a run opened from a goal
+  /// or job page starts part-way, and Back goes back to that page.
+  int _floor = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    final id = widget.start.planId;
+    if (id != null) {
+      _loadingPlan = true;
+      ref.read(savedPlanStoreProvider).get(id).then((plan) {
+        if (!mounted) return;
+        setState(() {
+          _saved = plan;
+          _loadingPlan = false;
+        });
+      });
+    }
+  }
+
   void _leave() {
     if (context.canPop()) {
       context.pop();
@@ -52,7 +89,9 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
 
   void _back(InterviewEngine engine) {
     final s = _state;
-    final previous = s == null ? null : engine.back(s);
+    final previous = s == null || (!s.finished && s.trail.length <= _floor)
+        ? null
+        : engine.back(s);
     if (previous == null) {
       _leave();
     } else {
@@ -75,14 +114,89 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
     setState(() => _state = next);
   }
 
+  /// The first state, once the map (and a saved plan) are in.
+  void _begin(InterviewEngine engine) {
+    final saved = _saved;
+    if (saved != null) {
+      final s = saved.stateFor(engine.map);
+      if (s != null) {
+        _state = s;
+        _searchWords = saved.searchWords;
+        return;
+      }
+      // The questions changed since it was saved: start again, and save
+      // anew rather than overwrite it.
+      _saved = null;
+    }
+    final jumped = widget.start.jump(engine);
+    if (jumped != null) _floor = jumped.trail.length;
+    _state = jumped ?? InterviewState.start(engine.map);
+  }
+
+  Future<void> _store(SavedPlan plan) async {
+    final id = await ref.read(savedPlanStoreProvider).save(plan);
+    if (!mounted) return;
+    setState(() => _saved = plan.id == id ? plan : plan.withId(id));
+    ref.read(savedPlansRevisionProvider.notifier).state++;
+  }
+
+  SavedPlan _snapshot(InterviewState s, PlanCard plan) {
+    final saved = _saved;
+    final now = DateTime.now();
+    return SavedPlan(
+      id: saved?.id ?? '',
+      name: saved?.name ?? plan.aim,
+      savedAt: now,
+      answers: s.toJson(),
+      searchWords: _searchWords,
+      aim: plan.aim,
+      steps: [for (final step in plan.steps) step.label],
+      done: saved?.done ?? const {},
+    );
+  }
+
+  Future<void> _save(InterviewState s, PlanCard plan) async {
+    await _store(_snapshot(s, plan));
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text(_savedNote)));
+  }
+
+  /// A saved run changed (new answers, or the plan reads differently now):
+  /// keep the saved copy in step.
+  void _shown(InterviewState s, PlanCard plan) {
+    final saved = _saved;
+    if (saved == null) return;
+    final next = _snapshot(s, plan);
+    if (jsonEncode(next.answers) == jsonEncode(saved.answers) &&
+        next.aim == saved.aim &&
+        listEquals(next.steps, saved.steps) &&
+        next.searchWords == saved.searchWords) {
+      return;
+    }
+    _store(next);
+  }
+
+  void _toggleDone(String label) {
+    final saved = _saved;
+    if (saved == null) return;
+    final done = {...saved.done};
+    if (!done.remove(label)) done.add(label);
+    _store(saved.copyWith(done: done, savedAt: DateTime.now()));
+  }
+
+  static const _savedNote =
+      'Saved in Your plans, on this device only. Find it in Library.';
+
   @override
   Widget build(BuildContext context) {
     final mapAsync = ref.watch(questionMapProvider);
     final map = mapAsync.valueOrNull;
     final engine = map == null ? null : InterviewEngine(map);
-    if (map != null) _state ??= InterviewState.start(map);
+    if (engine != null && _state == null && !_loadingPlan) _begin(engine);
     final s = _state;
-    final atStart = s == null || (s.trail.length == 1 && !s.finished);
+    final atStart = s == null || (s.trail.length <= _floor && !s.finished);
 
     final Widget body;
     if (mapAsync.hasError) {
@@ -104,10 +218,16 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
         engine: engine,
         state: s,
         searchWords: _searchWords,
+        saved: _saved,
+        onSave: (plan) => _save(s, plan),
+        onShown: (plan) => _shown(s, plan),
+        onToggleDone: _toggleDone,
         onChange: () => _back(engine),
         onRestart: () => setState(() {
           _state = InterviewState.start(map!);
           _searchWords = null;
+          _saved = null;
+          _floor = 1;
         }),
       );
     } else {
@@ -461,6 +581,7 @@ class _Suggestions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final q = engine.question(state);
+    if (q.suggest == 'goal_jobs') return _goalJobs(ref);
     final tiles = engine.tiles(state);
     final purposes = PlanBuilder(engine).purposes(state).map((a) => a.id);
     final wantsJobs =
@@ -546,6 +667,51 @@ class _Suggestions extends ConsumerWidget {
       ],
     );
   }
+
+  /// The jobs the picked goal leads to (plan §3.1: "What does this lead
+  /// to?"), from the catalog's links between goals and jobs, quickest to get
+  /// into first. Never by pay.
+  Widget _goalJobs(WidgetRef ref) {
+    final goalId = PlanBuilder(engine).picked(state).targetId;
+    if (goalId == null) return const _Message(text: _noLinkedJobs);
+    final linked = ref.watch(targetCrosswalkOccupationsProvider(goalId));
+    final words = ref.watch(onetJobWordsProvider);
+    final finder = ref.watch(jobFinderProvider);
+    if (linked.isLoading || words.isLoading || finder.isLoading) {
+      return const _Loading();
+    }
+    final codes = {
+      for (final o in linked.valueOrNull ?? const []) o.occupationCode,
+    };
+    final byZone = finder.valueOrNull?.byCode;
+    final jobs =
+        [
+          for (final j in words.valueOrNull?.jobs ?? const <OnetJob>[])
+            if (codes.any((c) => j.code == c || j.code.startsWith('$c.'))) j,
+        ]..sort((a, b) {
+          final za = byZone?[a.code]?.zone ?? 6;
+          final zb = byZone?[b.code]?.zone ?? 6;
+          return za != zb ? za.compareTo(zb) : a.title.compareTo(b.title);
+        });
+    if (jobs.isEmpty) return const _Message(text: _noLinkedJobs);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final j in jobs.take(5))
+          _JobCard(
+            job: j,
+            zone: byZone?[j.code]?.zone,
+            onTap: () =>
+                onPick(InterviewAnswer(jobCode: j.code, title: j.title)),
+          ),
+        _Credit(words.requireValue.credit),
+      ],
+    );
+  }
+
+  static const _noLinkedJobs =
+      "We don't know which jobs this leads to yet. Skip, and the plan shows "
+      'what you can do with it.';
 
   static const _pickAreaFirst =
       'Go back and pick what you enjoy to see ideas here, or skip.';
@@ -709,6 +875,10 @@ class _PlanView extends ConsumerWidget {
     required this.engine,
     required this.state,
     required this.searchWords,
+    required this.saved,
+    required this.onSave,
+    required this.onShown,
+    required this.onToggleDone,
     required this.onChange,
     required this.onRestart,
   });
@@ -716,6 +886,14 @@ class _PlanView extends ConsumerWidget {
   final InterviewEngine engine;
   final InterviewState state;
   final String? searchWords;
+
+  /// Set once the plan is saved: steps can be marked done.
+  final SavedPlan? saved;
+  final ValueChanged<PlanCard> onSave;
+
+  /// Called after each build with the plan as shown.
+  final ValueChanged<PlanCard> onShown;
+  final ValueChanged<String> onToggleDone;
   final VoidCallback onChange;
   final VoidCallback onRestart;
 
@@ -776,6 +954,7 @@ class _PlanView extends ConsumerWidget {
     );
 
     final start = plan.steps.isEmpty ? null : plan.steps.first;
+    WidgetsBinding.instance.addPostFrameCallback((_) => onShown(plan));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -830,8 +1009,23 @@ class _PlanView extends ConsumerWidget {
                   ListTile(
                     key: Key('figure-plan-step-$i'),
                     contentPadding: EdgeInsets.zero,
-                    leading: CircleAvatar(radius: 14, child: Text('${i + 1}')),
-                    title: Text(step.label),
+                    leading: saved == null
+                        ? CircleAvatar(radius: 14, child: Text('${i + 1}'))
+                        : _DoneBox(
+                            key: Key('figure-plan-done-$i'),
+                            number: i + 1,
+                            label: step.label,
+                            done: saved!.done.contains(step.label),
+                            onTap: () => onToggleDone(step.label),
+                          ),
+                    title: Text(
+                      step.label,
+                      style: saved?.done.contains(step.label) ?? false
+                          ? const TextStyle(
+                              decoration: TextDecoration.lineThrough,
+                            )
+                          : null,
+                    ),
                     subtitle: step.detail == null
                         ? (i == 0 && step.route != null
                               ? const Text('Start here')
@@ -862,6 +1056,40 @@ class _PlanView extends ConsumerWidget {
             child: const Text('Start here'),
           ),
         const SizedBox(height: DesignTokens.space2),
+        if (saved == null)
+          OutlinedButton.icon(
+            key: const Key('figure-plan-save'),
+            onPressed: () => onSave(plan),
+            icon: const Icon(Icons.bookmark_add_outlined),
+            label: const Text('Save this plan'),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: DesignTokens.space1),
+            child: Row(
+              key: const Key('figure-plan-saved'),
+              children: [
+                Icon(
+                  Icons.bookmark_rounded,
+                  size: 20,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: DesignTokens.space2),
+                const Expanded(
+                  child: Text(
+                    'Saved in Your plans, on this device. Tick each step '
+                    'when you do it.',
+                  ),
+                ),
+                TextButton(
+                  key: const Key('figure-plan-your-plans'),
+                  onPressed: () => context.push('/your-plans'),
+                  child: const Text('Your plans'),
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: DesignTokens.space2),
         OutlinedButton(
           key: const Key('figure-plan-change'),
           onPressed: onChange,
@@ -874,6 +1102,51 @@ class _PlanView extends ConsumerWidget {
           child: const Text('Help me choose something else'),
         ),
       ],
+    );
+  }
+}
+
+/// A step's number, or a tick once done. Saved plans only.
+class _DoneBox extends StatelessWidget {
+  const _DoneBox({
+    super.key,
+    required this.number,
+    required this.label,
+    required this.done,
+    required this.onTap,
+  });
+
+  final int number;
+  final String label;
+  final bool done;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      checked: done,
+      label: done ? 'Done: $label' : 'Mark done: $label',
+      excludeSemantics: true,
+      child: InkResponse(
+        onTap: onTap,
+        radius: 24,
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Center(
+            child: CircleAvatar(
+              radius: 14,
+              backgroundColor: done ? scheme.primary : null,
+              foregroundColor: done ? scheme.onPrimary : null,
+              child: done
+                  ? const Icon(Icons.check_rounded, size: 18)
+                  : Text('$number'),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

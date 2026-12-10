@@ -353,3 +353,11 @@ A blank Learn screen found while testing M3.
 |---|---|---|
 | **M4** | **Browser Back straight after opening the pictures path left Learn blank**: only the bottom navigation and the floating speech controls, until a reload. Learn opens the path with `go`, which replaces the app shell; the old shell stayed mounted while the new screen slid in, and a Back in that moment (about 300 ms) mounted a second shell whose navigator had the same GlobalKey, so Flutter dropped Learn's page. It happened in about half of quick Back presses in the browser smoke tests, on builds before and after M3, and the same could happen after any `go` from a screen above the shell (a lesson opening `/study-set`, Settings, Log in and others). | [`../navigation.md`](../navigation.md), "Moving between screens": the shell and every screen opened with `go` appear at once, with no slide; screens opened with `push` keep their slide. A test finds every `go` target in `lib/` and checks it, a widget test presses Back at 0–250 ms, and the browser smoke test presses Back at once three times. |
 
+### 1.32 Changes in v1.29 (2026-12-10)
+
+Saved plans and the ways into Help me figure it out (figure-it-out plan FIO-3), behind `learning.goal_finder`, still OFF.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **F3** | **A plan from Help me figure it out was lost as soon as the learner left the screen**, and the interview could only be reached from Learn's zero state, so a learner with goals, or one looking at a goal or a job, had no way back to it (plan §1 point 8, §14). | [`../learn.md`](../learn.md) §5.1A and §C, [`../library.md`](../library.md) §5.4. **Save this plan** keeps it in **Your plans** on this device only, with ticks for done steps; a row in Library's Your Learning and in Learn's goal switcher (not a button on Learn, which keeps one primary action), a **Help me choose** card at the top of Discover, two text buttons on a goal page, one on a job page and one on a field-of-study sheet, each opening part-way, and a Help topic. The pictures path gets its own picture-only way in with FIO-5, never this text interview. New words need the owner's yes before the switch goes on. |
+

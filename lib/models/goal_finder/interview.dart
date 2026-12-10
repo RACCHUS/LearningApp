@@ -1,7 +1,8 @@
 import 'package:learning_pwa/models/goal_finder/question_map.dart';
 
-/// What the learner gave for one question. Kept in memory on the device;
-/// FIO-3 saves plans on the device. Nothing here is sent anywhere.
+/// What the learner gave for one question. Kept in memory, and on the
+/// device when the learner saves the plan (FIO-3). Nothing here is sent
+/// anywhere.
 class InterviewAnswer {
   const InterviewAnswer({
     this.answerId,
@@ -42,6 +43,43 @@ class InterviewAnswer {
   final bool notSure;
 
   bool get given => !skipped && !notSure;
+
+  Map<String, dynamic> toJson() => {
+    if (answerId != null) 'answer': answerId,
+    if (picks.isNotEmpty) 'picks': picks,
+    if (jobCode != null) 'job': jobCode,
+    if (targetId != null) 'goal': targetId,
+    if (title != null) 'title': title,
+    if (state != null) 'state': state,
+    if (date != null) 'date': _day(date!),
+    if (skipped) 'skipped': true,
+    if (notSure) 'not_sure': true,
+  };
+
+  static InterviewAnswer fromJson(Map<String, dynamic> json) {
+    String? text(String key) =>
+        json[key] is String ? json[key] as String : null;
+    return InterviewAnswer(
+      answerId: text('answer'),
+      picks: [
+        for (final p
+            in json['picks'] is List ? json['picks'] as List : const [])
+          if (p is String) p,
+      ],
+      jobCode: text('job'),
+      targetId: text('goal'),
+      title: text('title'),
+      state: text('state'),
+      date: DateTime.tryParse(text('date') ?? ''),
+      skipped: json['skipped'] == true,
+      notSure: json['not_sure'] == true,
+    );
+  }
+
+  static String _day(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-'
+      '${d.month.toString().padLeft(2, '0')}-'
+      '${d.day.toString().padLeft(2, '0')}';
 }
 
 /// Where a run is. Immutable; every step makes a new one.
@@ -85,6 +123,48 @@ class InterviewState {
       if (e.key == questionId) return e.value;
     }
     return null;
+  }
+
+  /// Only the answers on the trail are kept: the rest only pre-filled.
+  Map<String, dynamic> toJson() => {
+    'trail': trail,
+    'answers': {
+      for (final id in trail)
+        if (answers[id] case final a?) id: a.toJson(),
+    },
+    'not_sure': notSureCount,
+    if (endId != null) 'end': endId,
+  };
+
+  /// A stored run, or null when it no longer fits [map] (a question was
+  /// renamed or removed since it was saved).
+  static InterviewState? fromJson(Map<String, dynamic> json, QuestionMap map) {
+    final rawTrail = json['trail'];
+    if (rawTrail is! List || rawTrail.isEmpty) return null;
+    final trail = [
+      for (final t in rawTrail)
+        if (t is String) t,
+    ];
+    if (trail.length != rawTrail.length ||
+        trail.first != map.start ||
+        trail.any((t) => !map.questions.containsKey(t))) {
+      return null;
+    }
+    final end = json['end'] is String ? json['end'] as String : null;
+    if (end != null && !map.ends.containsKey(end)) return null;
+    final rawAnswers = json['answers'] is Map ? json['answers'] as Map : {};
+    return InterviewState(
+      trail: trail,
+      answers: {
+        for (final e in rawAnswers.entries)
+          if (e.key is String && e.value is Map)
+            e.key as String: InterviewAnswer.fromJson(
+              Map<String, dynamic>.from(e.value as Map),
+            ),
+      },
+      notSureCount: json['not_sure'] is int ? json['not_sure'] as int : 0,
+      endId: end,
+    );
   }
 }
 
@@ -134,6 +214,68 @@ class InterviewEngine {
       target,
       count,
     );
+  }
+
+  /// Opened from a goal page (plan §3.1, context jump): Step 1 and Step 2
+  /// are answered. [leadsTo] false is "Is this right for me?", which starts
+  /// at Step 3; true is "What does this lead to?", which starts at the jobs
+  /// it leads to. Null when the map has no such path.
+  InterviewState? forGoal(
+    String targetId,
+    String title, {
+    required bool leadsTo,
+  }) => _jump([
+    ('know_credential', null),
+    (null, InterviewAnswer(targetId: targetId, title: title)),
+    ('right_for_me', null),
+    if (!leadsTo) (null, const InterviewAnswer.skipped()),
+  ]);
+
+  /// Opened from a job page: "I know the job I want", with the job picked.
+  InterviewState? forJob(String code, String title) => _jump([
+    ('know_job', null),
+    (null, InterviewAnswer(jobCode: code, title: title)),
+  ]);
+
+  /// Opened from a field of study: "I know the area I like", with the
+  /// [tileIds] that fit it picked (up to the question's limit). With none,
+  /// it waits on the area question.
+  InterviewState? forArea(List<String> tileIds) {
+    final known = [
+      for (final id in tileIds)
+        if (map.tile(id) != null) id,
+    ];
+    final start = _jump([('know_area', null)]);
+    if (start == null || known.isEmpty) return start;
+    final max = question(start).max ?? known.length;
+    return _jump([
+      ('know_area', null),
+      (null, InterviewAnswer(picks: known.take(max).toList())),
+    ]);
+  }
+
+  /// Plays answers from the start: a pick_one answer id, or an answer for
+  /// any other kind ("skipped" uses Skip). Null if one doesn't fit.
+  InterviewState? _jump(List<(String?, InterviewAnswer?)> steps) {
+    var s = InterviewState.start(map);
+    try {
+      for (final (pick, given) in steps) {
+        if (s.finished) return null;
+        final q = question(s);
+        if (pick != null) {
+          final a = q.answers.where((a) => a.id == pick).firstOrNull;
+          if (a == null || q.kind != QuestionKind.pickOne) return null;
+          s = pickOne(s, a);
+        } else if (given!.skipped) {
+          s = skip(s);
+        } else {
+          s = answer(s, given);
+        }
+      }
+    } on StateError {
+      return null;
+    }
+    return s.finished ? null : s;
   }
 
   /// "Show me what you've got so far".

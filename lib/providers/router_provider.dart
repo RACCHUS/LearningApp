@@ -99,6 +99,8 @@ import 'package:learning_pwa/models/learning_strategy.dart';
 import 'package:learning_pwa/screens/concepts/concept_detail_screen.dart';
 import 'package:learning_pwa/screens/learn/start_learning_screen.dart';
 import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
+import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
+import 'package:learning_pwa/screens/learn/your_plans_screen.dart';
 import 'package:learning_pwa/screens/review_screen.dart';
 import 'package:learning_pwa/screens/taxonomy/taxonomy_explorer_screen.dart'
     deferred as taxonomy_explorer;
@@ -391,7 +393,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/figure-it-out',
         name: 'figure-it-out',
-        builder: (context, state) => const FigureItOutScreen(),
+        builder: (context, state) => FigureItOutScreen(
+          start: FigureItOutStart.fromQuery(state.uri.queryParameters),
+        ),
+      ),
+      // Your plans from Help me figure it out (learning.goal_finder, FIO-3),
+      // kept on this device. The screen sends you to Library while the
+      // switch is off.
+      GoRoute(
+        path: '/your-plans',
+        name: 'your-plans',
+        builder: (context, state) => const YourPlansScreen(),
       ),
       GoRoute(
         path: '/start-learning',

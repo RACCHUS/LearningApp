@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../models/learning_context.dart';
 import '../../providers/learning_context_provider.dart';
+import '../../providers/goal_finder/goal_finder_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../models/learning_target.dart';
+import '../../models/goal_finder/figure_it_out_start.dart';
 import '../../providers/learning_target_provider.dart';
 import '../../providers/verified_destinations_provider.dart';
 import '../../providers/version_governance_provider.dart';
@@ -263,6 +265,37 @@ class TargetDetailScreen extends ConsumerWidget {
                   targetId: target.id,
                   targetSlug: target.slug,
                 ),
+                // Help me figure it out from this goal (learning.goal_finder,
+                // FIO-3): already answered up to the goal.
+                if (ref.watch(goalFinderEnabledProvider))
+                  Wrap(
+                    spacing: DesignTokens.space2,
+                    children: [
+                      TextButton.icon(
+                        key: const Key('target-right-for-me'),
+                        onPressed: () => context.push(
+                          FigureItOutStart.route(
+                            goalId: target.id,
+                            title: target.title,
+                          ),
+                        ),
+                        icon: const Icon(Icons.help_outline_rounded),
+                        label: const Text('Is this right for me?'),
+                      ),
+                      TextButton.icon(
+                        key: const Key('target-leads-to'),
+                        onPressed: () => context.push(
+                          FigureItOutStart.route(
+                            goalId: target.id,
+                            leadsTo: true,
+                            title: target.title,
+                          ),
+                        ),
+                        icon: const Icon(Icons.trending_up_rounded),
+                        label: const Text('What does this lead to?'),
+                      ),
+                    ],
+                  ),
                 const SizedBox(height: DesignTokens.space5),
                 const Divider(),
                 const SizedBox(height: DesignTokens.space4),
