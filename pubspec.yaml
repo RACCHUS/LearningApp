@@ -76,6 +76,7 @@ flutter:
     - assets/companion/resource_catalog.json
     - assets/onet/onet_31_0_job_words.json
     - assets/onet/onet_31_0_job_finder.json
+    - content/figure_it_out/question_map.json
     - content/bridges/fraction_decimal.bridge.json
     - content/bridges/percent_change.bridge.json
     - content/bridges/percent_of_number.bridge.json
