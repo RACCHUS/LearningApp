@@ -355,6 +355,14 @@ A blank Learn screen found while testing M3.
 
 ### 1.32 Changes in v1.29 (2026-12-10)
 
+Saved plans and the ways into Help me figure it out (figure-it-out plan FIO-3), behind `learning.goal_finder`, still OFF.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **F3** | **A plan from Help me figure it out was lost as soon as the learner left the screen**, and the interview could only be reached from Learn's zero state, so a learner with goals, or one looking at a goal or a job, had no way back to it (plan §1 point 8, §14). | [`../learn.md`](../learn.md) §5.1A and §C, [`../library.md`](../library.md) §5.4. **Save this plan** keeps it in **Your plans** on this device only, with ticks for done steps; a row in Library's Your Learning and in Learn's goal switcher (not a button on Learn, which keeps one primary action), a **Help me choose** card at the top of Discover, two text buttons on a goal page, one on a job page and one on a field-of-study sheet, each opening part-way, and a Help topic. The pictures path gets its own picture-only way in with FIO-5, never this text interview. New words need the owner's yes before the switch goes on. |
+
+### 1.33 Changes in v1.30 (2026-12-10)
+
 The next rules from the pictures-path research, inside the path itself: rule 35, left for later when M2 shipped, and rules 17–19, 33 and 36.
 
 | # | Finding | Resolution |

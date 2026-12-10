@@ -250,6 +250,21 @@ const helpTopics = <HelpTopic>[
     actionRoute: '/settings',
   ),
   HelpTopic(
+    id: 'choosing-what-to-learn',
+    category: HelpCategory.goalsAndMotivation,
+    title: 'Choosing what to learn',
+    summary: 'Not sure what to learn? Answer a few taps and get a plan you can save.',
+    body:
+        'Open Help me figure it out from Learn, from Help me choose in Library, or from a goal or job page. Tap the answer closest to you; you can skip, say Not sure, or go back at any time. At the end you get a plan: what you are aiming for, why it fits, where you are starting and the first steps. Save it to keep it in Your plans, on this device only, and tick each step when you do it. Nothing you answer is sent anywhere.',
+    keywords: [
+      'choose', 'choosing', 'what to learn', 'not sure', 'help me choose', 'figure it out', 'plan', 'my plans',
+      'your plans', 'career', 'job', 'interest', 'which course', 'right for me', 'lead to',
+    ],
+    actionLabel: 'Help me figure it out',
+    actionRoute: '/figure-it-out',
+    featureKey: SiteFeatureKeys.learningGoalFinder,
+  ),
+  HelpTopic(
     id: 'put-it-to-use',
     category: HelpCategory.goalsAndMotivation,
     title: 'Use what you learned',

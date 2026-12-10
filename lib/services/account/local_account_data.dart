@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:learning_pwa/services/account/guest_progress_adoption.dart';
 import 'package:learning_pwa/services/fast_preference_store.dart';
+import 'package:learning_pwa/services/goal_finder/saved_plan_store.dart';
 import 'package:learning_pwa/services/hive_service.dart';
 import 'package:learning_pwa/services/people/family_device.dart';
 import 'package:learning_pwa/services/put_to_use/learned_item_store.dart';
@@ -49,6 +50,7 @@ class LocalAccountData {
     'device_local_avatar_v2_',
     ReadinessChecklistStore.keyPrefix,
     DeviceLearnedItemStore.keyPrefix,
+    SavedPlanStore.keyPrefix,
     GuestProgressAdoption.declinedKeyPrefix,
     FamilyDevice.keyPrefix,
   ];

@@ -8,6 +8,7 @@ import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/providers/resume_from_app_provider.dart';
+import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
 import 'package:learning_pwa/screens/learn/figure_it_out_interview.dart';
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
@@ -34,7 +35,10 @@ import 'package:learning_pwa/widgets/help/help_action.dart';
 /// when Library would show nothing for them, and "Prepare for a job or
 /// career" opens the job search instead of a list of career goals.
 class FigureItOutScreen extends ConsumerStatefulWidget {
-  const FigureItOutScreen({super.key});
+  const FigureItOutScreen({super.key, this.start = const FigureItOutStart()});
+
+  /// Where the interview starts (switch on only; see [FigureItOutStart]).
+  final FigureItOutStart start;
 
   @override
   ConsumerState<FigureItOutScreen> createState() => _FigureItOutScreenState();
@@ -77,7 +81,7 @@ class _FigureItOutScreenState extends ConsumerState<FigureItOutScreen> {
   Widget build(BuildContext context) {
     // learning.goal_finder (FIO-2): the interview replaces this screen.
     if (ref.watch(goalFinderEnabledProvider)) {
-      return const FigureItOutInterview();
+      return FigureItOutInterview(start: widget.start);
     }
     final Widget body = switch (_branch) {
       null => _StartChoices(

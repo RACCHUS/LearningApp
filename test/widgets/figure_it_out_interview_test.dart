@@ -1,10 +1,15 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
+import 'package:learning_pwa/models/goal_finder/interview.dart';
+import 'package:learning_pwa/models/goal_finder/question_map.dart';
 import 'package:learning_pwa/models/learning_target.dart';
+import 'package:learning_pwa/models/taxonomy/target_crosswalk_occupation.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/canonical_taxonomy_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
@@ -13,7 +18,11 @@ import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/pathway_directory_provider.dart';
 import 'package:learning_pwa/providers/resume_from_app_provider.dart';
 import 'package:learning_pwa/providers/schools_programs_provider.dart';
+import 'package:learning_pwa/providers/taxonomy_provider.dart'
+    show targetCrosswalkOccupationsProvider;
 import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
+import 'package:learning_pwa/screens/learn/your_plans_screen.dart';
+import 'package:learning_pwa/services/goal_finder/saved_plan_store.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -78,6 +87,20 @@ List<Override> _overrides({bool on = true}) => [
     (ref, id) async => id == _algebra.id ? _algebra : null,
   ),
   catalogClustersProvider.overrideWith((ref) async => const []),
+  targetCrosswalkOccupationsProvider.overrideWith(
+    (ref, id) async => [
+      if (id == _algebra.id)
+        const TargetCrosswalkOccupation(
+          occupationId: 'o1',
+          occupationCode: '47-2111',
+          occupationTitle: 'Electricians',
+          occupationLevel: 'detailed_occupation',
+          fieldId: 'f1',
+          fieldName: 'Math',
+          fieldRole: 'supporting',
+        ),
+    ],
+  ),
   schoolsProgramsEnabledProvider.overrideWithValue(false),
   pathwayDirectoryEnabledProvider.overrideWithValue(false),
 ];
@@ -87,8 +110,8 @@ List<Override> _overrides({bool on = true}) => [
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  GoRouter router() => GoRouter(
-    initialLocation: '/figure-it-out',
+  GoRouter router({String at = '/figure-it-out'}) => GoRouter(
+    initialLocation: at,
     routes: [
       GoRoute(
         path: '/learn',
@@ -96,7 +119,13 @@ void main() {
       ),
       GoRoute(
         path: '/figure-it-out',
-        builder: (context, state) => const FigureItOutScreen(),
+        builder: (context, state) => FigureItOutScreen(
+          start: FigureItOutStart.fromQuery(state.uri.queryParameters),
+        ),
+      ),
+      GoRoute(
+        path: '/your-plans',
+        builder: (context, state) => const YourPlansScreen(),
       ),
       for (final path in [
         '/library',
@@ -114,11 +143,15 @@ void main() {
     ],
   );
 
-  Future<GoRouter> pump(WidgetTester tester, {bool on = true}) async {
+  Future<GoRouter> pump(
+    WidgetTester tester, {
+    bool on = true,
+    String at = '/figure-it-out',
+  }) async {
     tester.view.physicalSize = const Size(1000, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final r = router();
+    final r = router(at: at);
     addTearDown(r.dispose);
     await tester.pumpWidget(
       ProviderScope(
@@ -294,5 +327,200 @@ void main() {
     expect(find.text('Which is closest to you?'), findsOneWidget);
     await tap(tester, 'figure-back-button');
     expect(find.text('Learn page'), findsOneWidget);
+  });
+
+  group('Your plans (FIO-3)', () {
+    Future<void> walkToNursePlan(WidgetTester tester) async {
+      await tap(tester, 'figure-answer-know_job');
+      await tester.enterText(
+        find.byKey(const Key('figure-interview-search')),
+        'RN',
+      );
+      await tester.pumpAndSettle();
+      await tap(tester, 'figure-search-job-29-1141.00');
+      await tap(tester, 'figure-answer-what_it_takes');
+      await tap(tester, 'figure-answer-brand_new');
+    }
+
+    testWidgets('save the plan, tick a step, and find it again', (
+      tester,
+    ) async {
+      final r = await pump(tester);
+      await walkToNursePlan(tester);
+      expect(find.byKey(const Key('figure-plan-done-0')), findsNothing);
+      await tap(tester, 'figure-plan-save');
+      expect(find.byKey(const Key('figure-plan-saved')), findsOneWidget);
+
+      var plans = await SavedPlanStore(SavedPlanStore.guestOwner).list();
+      expect(plans, hasLength(1));
+      expect(plans.single.name, 'Registered Nurses');
+      expect(plans.single.steps.first, 'See what the job takes');
+
+      await tap(tester, 'figure-plan-done-0');
+      plans = await SavedPlanStore(SavedPlanStore.guestOwner).list();
+      expect(plans.single.done, {'See what the job takes'});
+
+      // Changing an answer updates the same saved plan.
+      await tap(tester, 'figure-plan-change');
+      await tap(tester, 'figure-answer-know_little');
+      await tester.pumpAndSettle();
+      plans = await SavedPlanStore(SavedPlanStore.guestOwner).list();
+      expect(plans, hasLength(1));
+      expect(
+        plans.single
+            .stateFor(
+              InterviewEngine(
+                QuestionMap.fromJson(
+                  jsonDecode(_questionMap) as Map<String, dynamic>,
+                ),
+              ).map,
+            )!
+            .answerTo('c_overview_level')!
+            .answerId,
+        'know_little',
+      );
+
+      await tap(tester, 'figure-plan-your-plans');
+      expect(r.state.uri.toString(), '/your-plans');
+      expect(find.text('Registered Nurses'), findsOneWidget);
+      expect(find.text('1 of 1 steps done', findRichText: true), findsNothing);
+      expect(find.textContaining('steps done'), findsOneWidget);
+    });
+
+    testWidgets('a saved plan opens at its plan card, ticks kept', (
+      tester,
+    ) async {
+      await pump(tester);
+      await walkToNursePlan(tester);
+      await tap(tester, 'figure-plan-save');
+      await tap(tester, 'figure-plan-done-0');
+      final id = (await SavedPlanStore(
+        SavedPlanStore.guestOwner,
+      ).list()).single.id;
+
+      final r = await pump(tester, at: '/figure-it-out?plan=$id');
+      expect(r.state.uri.queryParameters['plan'], id);
+      expect(find.byKey(const Key('figure-plan-heading')), findsOneWidget);
+      expect(find.text('Registered Nurses'), findsOneWidget);
+      expect(find.byKey(const Key('figure-plan-saved')), findsOneWidget);
+      final tick = tester.getSemantics(
+        find.byKey(const Key('figure-plan-done-0')),
+      );
+      expect(tick.label, 'Done: See what the job takes');
+
+      // Change my answers goes into the questions; Back from the plan card
+      // goes back to Your plans.
+      await tap(tester, 'figure-plan-change');
+      expect(find.text('Where are you with it now?'), findsOneWidget);
+      await tap(tester, 'figure-answer-brand_new');
+      r.go('/your-plans');
+      await tester.pumpAndSettle();
+      r.push('/figure-it-out?plan=$id');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('figure-plan-heading')), findsOneWidget);
+      await tap(tester, 'figure-back-button');
+      expect(r.state.uri.toString(), '/your-plans');
+    });
+
+    testWidgets('Your plans: rename and delete (it asks first)', (
+      tester,
+    ) async {
+      await pump(tester);
+      await walkToNursePlan(tester);
+      await tap(tester, 'figure-plan-save');
+      final id = (await SavedPlanStore(
+        SavedPlanStore.guestOwner,
+      ).list()).single.id;
+      await pump(tester, at: '/your-plans');
+      expect(find.text(YourPlansScreen.deviceNote), findsOneWidget);
+
+      await tap(tester, 'your-plans-menu-$id');
+      await tester.tap(find.text('Rename').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('your-plans-rename-field')),
+        'My nursing plan',
+      );
+      await tap(tester, 'your-plans-rename-save');
+      expect(find.text('My nursing plan'), findsOneWidget);
+
+      await tap(tester, 'your-plans-menu-$id');
+      await tester.tap(find.text('Delete').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Delete this plan?'), findsOneWidget);
+      await tap(tester, 'your-plans-delete-yes');
+      expect(find.text('My nursing plan'), findsNothing);
+      expect(find.byKey(const Key('your-plans-start')), findsOneWidget);
+      expect(await SavedPlanStore(SavedPlanStore.guestOwner).list(), isEmpty);
+
+      // Opened straight from a link, Back goes to Library.
+      final r = await pump(tester, at: '/your-plans');
+      await tap(tester, 'your-plans-back');
+      expect(r.state.uri.toString(), '/library');
+    });
+
+    testWidgets('switch off: Your plans sends you to Library', (tester) async {
+      await pump(tester, on: false, at: '/your-plans');
+      expect(
+        find.text('Your plans are not available right now.'),
+        findsOneWidget,
+      );
+    });
+  });
+
+  group('opened from another page (context jumps)', () {
+    testWidgets('"Is this right for me?" starts at Step 3, and Back goes back '
+        'to the goal', (tester) async {
+      final r = await pump(tester, at: '/target/clep-algebra');
+      r.push(
+        FigureItOutStart.route(
+          goalId: 'clep-algebra',
+          title: 'CLEP College Algebra',
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Where are you with it now?'), findsOneWidget);
+      await tap(tester, 'figure-answer-close');
+      expect(find.text('CLEP College Algebra'), findsOneWidget);
+      await tap(tester, 'figure-plan-change');
+      await tap(tester, 'figure-back-button');
+      expect(r.state.uri.toString(), '/target/clep-algebra');
+    });
+
+    testWidgets('"What does this lead to?" lists the jobs the goal leads to', (
+      tester,
+    ) async {
+      final r = await pump(
+        tester,
+        at: FigureItOutStart.route(
+          goalId: 'clep-algebra',
+          leadsTo: true,
+          title: 'CLEP College Algebra',
+        ),
+      );
+      expect(find.text('What can it lead to?'), findsOneWidget);
+      expect(find.text('Electricians'), findsOneWidget);
+      expect(find.text('Registered Nurses'), findsNothing);
+      await tap(tester, 'figure-suggest-job-47-2111.00');
+      expect(find.text('Where are you with it now?'), findsOneWidget);
+      await tap(tester, 'figure-answer-brand_new');
+      expect(find.text('Electricians'), findsOneWidget);
+      await tap(tester, 'figure-plan-start');
+      expect(r.state.uri.toString(), '/taxonomy/occupation/47-2111.00');
+    });
+
+    testWidgets('a job page starts at what you need help with', (tester) async {
+      await pump(
+        tester,
+        at: FigureItOutStart.route(
+          jobCode: '29-1141.00',
+          title: 'Registered Nurses',
+        ),
+      );
+      expect(find.text('What do you need help with?'), findsOneWidget);
+      await tap(tester, 'figure-answer-what_it_takes');
+      await tap(tester, 'figure-answer-brand_new');
+      expect(find.text('Registered Nurses'), findsOneWidget);
+    });
   });
 }

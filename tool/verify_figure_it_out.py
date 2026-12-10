@@ -76,6 +76,11 @@ class Context:
         return cls(clusters, job_groups, areas, routes)
 
 
+# What a suggestions question lists. Left out: directions (jobs or goals,
+# from what it's for). "goal_jobs": the jobs the picked goal leads to.
+SUGGEST = {None, "jobs", "goals", "credentials", "goal_jobs"}
+
+
 def _resolve(map_: dict, qid: str, q: dict) -> dict:
     """A question with "use" takes the template's kind, text and answers;
     its own next/skip/so_far/flags win."""
@@ -201,6 +206,8 @@ def check(map_: dict, ctx: Context) -> list[str]:
             problems.append(f"{qid}: a {kind} question needs answers")
         if KINDS[kind]["next"] and not q.get("next"):
             problems.append(f"{qid}: a {kind} question needs next")
+        if kind == "suggestions" and q.get("suggest") not in SUGGEST:
+            problems.append(f"{qid}: suggest must be one of {sorted(s for s in SUGGEST if s)} or left out")
         if q.get("purpose") and kind != "pick_one":
             problems.append(f"{qid}: only a pick_one question can be a purpose question")
         if kind == "pick_tiles" and not (isinstance(q.get("max"), int) and q["max"] >= 1):

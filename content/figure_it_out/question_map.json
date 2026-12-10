@@ -195,9 +195,15 @@
       "answers": [
         {"id": "where", "label": "Where to take it", "spoken": "Where to take it: schools, training or apprenticeships", "picture": "📍", "next": "d_where_state"},
         {"id": "study", "label": "What to study for it", "spoken": "What to study for it", "picture": "📚", "next": "d_study_level"},
-        {"id": "right_for_me", "label": "Whether it's right for me", "spoken": "Whether it's right for me: what it leads to, how long it takes, and what it costs", "picture": "🤔", "next": "end:plan_card"}
+        {"id": "right_for_me", "label": "Whether it's right for me", "spoken": "Whether it's right for me: what it leads to, how long it takes, and what it costs", "picture": "🤔", "next": "d_leads_jobs"}
       ]
     },
+    "d_leads_jobs": {
+      "kind": "suggestions", "suggest": "goal_jobs",
+      "text": "What can it lead to?", "spoken": "Here are jobs this can lead to. Pick one to see what it takes, or skip.",
+      "next": "d_fit_level", "skip": "d_fit_level"
+    },
+    "d_fit_level": {"use": "level", "next": "end:plan_card", "skip": "end:plan_card"},
     "d_where_state": {"use": "state", "next": "end:plan_card", "skip": "end:plan_card"},
     "d_study_level": {"use": "level", "next": "d_study_date", "skip": "d_study_date"},
     "d_study_date": {"use": "date", "next": "end:plan_card", "skip": "end:plan_card"},
