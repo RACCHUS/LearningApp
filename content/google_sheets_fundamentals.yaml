@@ -27,6 +27,9 @@ target:
   slug: "software-google-sheets-fundamentals"
   title: "Google Sheets Fundamentals"
   target_type: "course"
+  needs_first:
+  - reading
+  - numbers
   version_code: "SHEETS-PILOT-1"
   version_title: "Totals That Follow the Data, and Version History"
   version_description: "Guided practice in the real Google Sheets: one lesson on cell references, adding up ranges, totals that follow the data and going back to an earlier version. The first three topics are the same as in Microsoft Excel Fundamentals. Not a software replica or a professional credential."

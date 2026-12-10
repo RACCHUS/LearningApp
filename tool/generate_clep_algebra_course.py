@@ -138,6 +138,8 @@ def build_manifest() -> dict:
             "title": "CLEP College Algebra",
             # A College Board exam, not a certification (migration 20261207010000).
             "target_type": "standardized_exam",
+            # What a learner usually needs first (figure-it-out plan §12.4).
+            "needs_first": ["reading", "numbers", "open-openstax-prealgebra-1e"],
             # 2026-R2 (2026-11-30): adds 120 AI-reviewed held-out checks
             # (content/held_out/clep_college_algebra.yaml) and the ai-generated
             # tag. Held-out checks attach per version, so publish them together.

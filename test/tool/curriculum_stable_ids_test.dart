@@ -147,6 +147,19 @@ void main() {
       expect(collectAssessmentItemIds(payload, fromMetadata: true), authored);
     });
 
+    test('needs_first moves from the target into the version metadata', () {
+      final payload = prepareManifestPayloadForTesting(
+        manifest: _algebra(),
+        targetSlug: 'clep-college-algebra',
+        versionCode: '2026',
+      );
+      expect((payload['target'] as Map).containsKey('needs_first'), isFalse);
+      expect(
+        (payload['target_version'] as Map)['metadata']['needs_first'],
+        ['reading', 'numbers', 'open-openstax-prealgebra-1e'],
+      );
+    });
+
     test('a mapper that drops ids would be detected', () {
       final m = _algebra();
       final payload = prepareManifestPayloadForTesting(
