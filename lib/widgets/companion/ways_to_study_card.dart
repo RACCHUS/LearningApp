@@ -132,64 +132,14 @@ class _WayTile extends ConsumerWidget {
   final GoalRef goal;
   final ResourceOutline outline;
 
-  Future<void> _use(BuildContext context, WidgetRef ref) async {
-    final store = ref.read(learnerResourceStoreProvider);
-    final messenger = ScaffoldMessenger.of(context);
-    final navigator = Navigator.of(context);
-    final r = way.resource;
-    final keyByCode = {
-      for (final g in outline.groups)
-        for (final i in g.items) i.code ?? i.key: i.key,
-    };
-    // The map's parts, once each in order, with the objectives each covers.
-    final parts = <String, Set<String>>{};
-    final starts = <String, int?>{};
-    for (final e in way.map.coverage.entries) {
-      final key = keyByCode[e.key];
-      if (key == null) continue;
-      for (final s in e.value) {
-        (parts[s.label] ??= <String>{}).add(key);
-        starts.putIfAbsent(s.label, () => s.startSeconds);
-      }
-    }
-    final ordered = parts.keys.toList()..sort(_naturalCompare);
-    try {
-      final id = await store.save(
-        targetId: goal.targetId,
-        title: r.title == r.publisher ? r.title : '${r.title} (${r.publisher})',
-        kind: r.kind,
-        url: r.url,
-        access: r.access,
-        catalogId: r.id,
-      );
-      if (ordered.isNotEmpty) {
-        await store.setSections(id, [
-          for (final label in ordered.take(ResourceSection.maxSections))
-            ResourceSection(
-              title: label,
-              objectiveKeys: parts[label]!
-                  .take(ResourceSection.maxKeysPerSection)
-                  .toSet(),
-              startSeconds: starts[label],
-            ),
-        ]);
-      }
-      ref.invalidate(learnerResourcesProvider(goal.targetId));
-      await navigator.push(
-        MaterialPageRoute<void>(
-          builder: (_) => LearnerResourceScreen(goal: goal, resourceId: id),
-        ),
-      );
-    } catch (_) {
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text(
-            "Couldn't add it. Check your connection and try again.",
-          ),
-        ),
-      );
-    }
-  }
+  Future<void> _use(BuildContext context, WidgetRef ref) => useCatalogResource(
+    context,
+    ref,
+    goal: goal,
+    outline: outline,
+    resource: way.resource,
+    map: way.map,
+  );
 
   Future<void> _open(BuildContext context, WidgetRef ref) async {
     var ok = false;
@@ -274,6 +224,73 @@ class _WayTile extends ConsumerWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// "Use this": adds a catalog resource to the learner's list for [goal],
+/// with the parts its map says cover each objective, and opens it. Shared
+/// by "Other ways to study this" and "Best free ways to learn this".
+Future<void> useCatalogResource(
+  BuildContext context,
+  WidgetRef ref, {
+  required GoalRef goal,
+  required ResourceOutline outline,
+  required CatalogResource resource,
+  required CatalogMap map,
+}) async {
+  final store = ref.read(learnerResourceStoreProvider);
+  final messenger = ScaffoldMessenger.of(context);
+  final navigator = Navigator.of(context);
+  final r = resource;
+  final keyByCode = {
+    for (final g in outline.groups)
+      for (final i in g.items) i.code ?? i.key: i.key,
+  };
+  // The map's parts, once each in order, with the objectives each covers.
+  final parts = <String, Set<String>>{};
+  final starts = <String, int?>{};
+  for (final e in map.coverage.entries) {
+    final key = keyByCode[e.key];
+    if (key == null) continue;
+    for (final s in e.value) {
+      (parts[s.label] ??= <String>{}).add(key);
+      starts.putIfAbsent(s.label, () => s.startSeconds);
+    }
+  }
+  final ordered = parts.keys.toList()..sort(_naturalCompare);
+  try {
+    final id = await store.save(
+      targetId: goal.targetId,
+      title: r.title == r.publisher ? r.title : '${r.title} (${r.publisher})',
+      kind: r.kind,
+      url: r.url,
+      access: r.access,
+      catalogId: r.id,
+    );
+    if (ordered.isNotEmpty) {
+      await store.setSections(id, [
+        for (final label in ordered.take(ResourceSection.maxSections))
+          ResourceSection(
+            title: label,
+            objectiveKeys: parts[label]!
+                .take(ResourceSection.maxKeysPerSection)
+                .toSet(),
+            startSeconds: starts[label],
+          ),
+      ]);
+    }
+    ref.invalidate(learnerResourcesProvider(goal.targetId));
+    await navigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => LearnerResourceScreen(goal: goal, resourceId: id),
+      ),
+    );
+  } catch (_) {
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text("Couldn't add it. Check your connection and try again."),
       ),
     );
   }

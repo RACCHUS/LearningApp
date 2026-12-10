@@ -13,6 +13,7 @@ import 'package:learning_pwa/models/goal_finder/saved_plan.dart';
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/models/pathways/pathway_texts.dart';
 import 'package:learning_pwa/models/resume/resume_from_app.dart';
+import 'package:learning_pwa/providers/best_free_ways_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
@@ -921,12 +922,24 @@ class _PlanView extends ConsumerWidget {
       for (final t in engine.tiles(state)) ...t.fields,
     }.toList()..sort()).join(',');
     final areaAsync = ref.watch(areaGoalsProvider(slugs));
+    // The goal the plan starts with, for its best free way (FIO-9).
+    final startId =
+        picked.targetId ?? areaAsync.valueOrNull?.firstOrNull?.id;
+    final bestAsync = startId == null
+        ? null
+        : ref.watch(
+            bestFreeWaysForTargetProvider((
+              targetId: startId,
+              age: child ? 12 : null,
+            )),
+          );
 
     if ((picked.jobCode != null &&
             (wordsAsync.isLoading || finderAsync!.isLoading)) ||
         (goalAsync?.isLoading ?? false) ||
         withContent.isLoading ||
-        areaAsync.isLoading) {
+        areaAsync.isLoading ||
+        (bestAsync?.isLoading ?? false)) {
       return const _Loading();
     }
 
@@ -955,6 +968,7 @@ class _PlanView extends ConsumerWidget {
         searchWords: searchWords,
         schoolsOn: ref.watch(schoolsProgramsEnabledProvider),
         trainingOn: ref.watch(pathwayDirectoryEnabledProvider),
+        bestFreeWay: bestAsync?.valueOrNull?.ways.firstOrNull,
       ),
     );
 

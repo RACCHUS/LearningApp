@@ -1,0 +1,51 @@
+# Catalog resource (companion plan v1.0 §3.3). Link-only: this record grants
+# no reuse and is not a recommendation until its review is approved and a
+# map exists. Validate: python tool/verify_external_resources.py
+id: modern-states-introductory-psychology
+kind: course
+publisher: Modern States Education Alliance
+title: Introductory Psychology
+canonical_url: https://modernstates.org/course/introductory-psychology/
+locale: en-US
+edition_or_published: null
+access: free_with_login
+price: null
+rights_posture: link_only
+embed:
+  allowed: false
+  reason: The course runs on the publisher's own course site behind an account. Its terms of service were not read, so nothing beyond a link is assumed.
+has_practice: true
+captions: null
+transcript: null
+stated_length_hours: null
+publisher_kind: nonprofit
+min_age: 13
+pays_exam_fee:
+  exam: CLEP
+  fee_usd: 97
+  condition: pass the course
+  not_covered: test centre or online proctoring fee
+  source_url: https://modernstates.org/faq/
+  fee_source_url: https://clep.collegeboard.org/register-for-an-exam
+targets:
+- clep-introductory-psychology
+metadata_checked_at: '2026-12-10'
+facts:
+- claim: Free, self-paced course with no prerequisites, aligned to the CLEP Introductory Psychology exam. Thirteen modules, about 7 hours 31 minutes of video and 602 pages of reading.
+  source_url: https://modernstates.org/course/introductory-psychology/
+- claim: Developed with David Sitt, PsyD, of Baruch College; Andrew Johnson, PhD, of Park University supported enhancements published in 2025.
+  source_url: https://modernstates.org/course/introductory-psychology/
+- claim: Modern States is a nonprofit. Its courses are free to anyone 13 or older, and an account is needed.
+  source_url: https://modernstates.org/faq/
+- claim: A learner who passes the course (a quiz average of at least 75% and at least 75% on the final) can request a voucher that covers the CLEP exam fee. Vouchers are single-use and tied to the learner and the exam. Some test centres charge an administration fee the voucher doesn't cover.
+  source_url: https://modernstates.org/faq/
+- claim: A CLEP exam costs $97 plus the test centre or remote proctoring administration fee.
+  source_url: https://clep.collegeboard.org/register-for-an-exam
+unknown:
+- Terms of service and content license (not read; link-only).
+- Whether videos have captions or transcripts.
+- Which sections end in practice questions; the map leaves practice unknown per section.
+authored_by: ai-drafted-by-claude
+review:
+  status: pending
+selection_note: 'Added 2026-12-10 for FIO-9 (figure-it-out plan §6.4): the course page and FAQ were read in a browser, including the full module list the map is built from. Chosen because it is aligned to the same exam blueprint and its voucher removes the exam fee, a direct learner benefit.'

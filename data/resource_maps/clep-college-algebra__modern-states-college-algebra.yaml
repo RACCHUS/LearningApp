@@ -1,0 +1,386 @@
+# Objective map (companion plan v1.0 §3.4) for FIO-9 (figure-it-out plan §6.4).
+# Validate: python tool/verify_external_resources.py
+target_slug: clep-college-algebra
+resource_id: modern-states-college-algebra
+method: Matched by hand from the module list on the publisher's course page (read 2026-12-10), which numbers
+  its topics to the exam outline; titles only, nothing copied from the course. Sections are behind the course
+  account, so they have no links, and practice per section is unknown.
+authored_by: ai-drafted-by-claude
+review:
+  status: pending
+coverage:
+- objective: '1.1'
+  covered: true
+  sections:
+  - label: '1.1.3 Powers and Roots'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '1.3.2 Properties of Exponents'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '1.2'
+  covered: true
+  sections:
+  - label: '1.2.1 Factoring and Expanding Polynomials'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '1.2.5 Higher Order Polynomials'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+  - label: '1.2.6 Expanding Polynomials'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '1.3'
+  covered: true
+  sections:
+  - label: '1.1.2 Manipulating Fractions'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: introduces
+    has_practice: null
+    confidence: low
+  - label: '3.3.1.1 Intrinsic Domain Limitations'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: introduces
+    has_practice: null
+    confidence: low
+- objective: '1.4'
+  covered: true
+  sections:
+  - label: '2.4.1 Introduction to Absolute Value'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+- objective: '1.5'
+  covered: true
+  sections:
+  - label: '1.4.1 Logarithms'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '1.4.2 Properties of Logarithms'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '1.4.3 Logarithm as Inverse of Exponential'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+- objective: '2.1'
+  covered: true
+  sections:
+  - label: '2.1.1 Linear Equations and Inequalities'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '2.1.2 Linear Inequalities'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '3.2.1 Linear Modeling'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+- objective: '2.2'
+  covered: true
+  sections:
+  - label: '1.2.4 Roots of Quadratics'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '2.2.1 Quadratic Equations'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '2.2.2 Quadratic Formula'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '2.3'
+  covered: true
+  sections:
+  - label: '2.4.2 Equations with Absolute Values'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+  - label: '2.4.3 Inequalities Involving Absolute Values'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+- objective: '2.4'
+  covered: true
+  sections:
+  - label: '2.5.1 Systems of Equations'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '2.5.2 Systems of Linear Equations'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '2.5.3 Higher Order Systems'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+- objective: '2.5'
+  covered: true
+  sections:
+  - label: '2.3.1 Exponential and Logarithmic Equations'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '3.2.2 Exponential Modeling'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '3.1'
+  covered: true
+  sections:
+  - label: '3.1.1 What is a Function?'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '3.3.1 Domain and Range of a Function'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '3.3.2 Visualizing Domain and Range'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '3.2'
+  covered: true
+  sections:
+  - label: '3.4 Algebra of Functions'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '3.4.1 Composition of Functions'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '3.3'
+  covered: true
+  sections:
+  - label: '3.5.1 Plotting Functions'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+  - label: '3.5.2 Symmetry of Functions'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '3.4'
+  covered: true
+  sections:
+  - label: '3.5.3 Transformation of Functions'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '3.5'
+  covered: true
+  sections:
+  - label: '3.6 Inverse Functions'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '3.6.2 Horizontal Line Test'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '3.6'
+  covered: false
+  sections: []
+- objective: '4.1'
+  covered: true
+  sections:
+  - label: '4.1.1 Real Numbers'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+  - label: '4.1.3 Rational Numbers'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+  - label: '4.1.4 Irrational Numbers'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
+- objective: '4.2'
+  covered: true
+  sections:
+  - label: '4.2.1 Complex Numbers'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '4.2.2 Arithmetic with Complex Numbers'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '4.2.3 Division of Complex Numbers'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '4.3'
+  covered: true
+  sections:
+  - label: '4.3.1 Sequences and Series'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '4.3.3 Arithmetic Series'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '4.3.4 Geometric Series'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+- objective: '4.4'
+  covered: true
+  sections:
+  - label: '4.4.3 Counting with Factorials'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high
+  - label: '4.4.4 Binomial Theorem'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: high

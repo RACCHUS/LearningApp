@@ -30,7 +30,7 @@ OUT = ROOT / "assets" / "companion" / "resource_catalog.json"
 RECORD_FIELDS = (
     "id", "kind", "publisher", "title", "canonical_url", "locale", "edition_or_published", "access",
     "price", "has_practice", "captions", "transcript", "stated_length_hours", "targets",
-    "metadata_checked_at",
+    "metadata_checked_at", "publisher_kind", "pays_exam_fee", "min_age",
 )
 SECTION_FIELDS = ("label", "locator", "start_seconds", "end_seconds", "depth", "has_practice", "confidence")
 

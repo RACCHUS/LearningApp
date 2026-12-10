@@ -63,6 +63,12 @@ abstract final class SiteFeatureKeys {
       'content.resource_recommendations';
   static const String contentResourceNominations =
       'content.resource_nominations';
+
+  /// Best free ways to learn a goal (figure-it-out plan FIO-9, §6): one
+  /// ranked list with our lessons scored alongside outside courses; paid
+  /// resources never listed. Off: "Other ways to study this" stays.
+  static const String contentFreeFirstRanking = 'content.free_first_ranking';
+
   static const String contentFreshnessLabels = 'content.freshness_labels';
   static const String contentFreshnessReports = 'content.freshness_reports';
   static const String contentSchoolsAndPrograms = 'content.schools_and_programs';
@@ -139,6 +145,7 @@ abstract final class SiteFeatureKeys {
     contentCompanionExtension,
     contentResourceRecommendations,
     contentResourceNominations,
+    contentFreeFirstRanking,
     contentFreshnessLabels,
     contentFreshnessReports,
     accountSelfServiceDeletion,

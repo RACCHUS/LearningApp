@@ -16,6 +16,8 @@ import '../../widgets/governance/target_version_migration_dialog.dart';
 import '../../widgets/targets/target_readiness_card.dart';
 import '../../widgets/companion/learner_resources_card.dart';
 import '../../widgets/companion/ways_to_study_card.dart';
+import '../../widgets/companion/best_free_ways_card.dart';
+import '../../providers/best_free_ways_provider.dart';
 import '../../widgets/targets/objective_readiness_card.dart';
 import '../../widgets/targets/target_coverage_card.dart';
 import '../../widgets/targets/exam_preparation_overview_card.dart';
@@ -62,6 +64,32 @@ class TargetDetailScreen extends ConsumerWidget {
           final hasNoLessons = !viewerOwnsGoal &&
               contentIds != null &&
               !contentIds.contains(target.id);
+
+          Future<void> start() async {
+            final version = versionAsync.valueOrNull;
+            final userId = ref.read(learnerIdProvider);
+
+            // Switch or create active LearningContext
+            await ref.read(learningContextsProvider.notifier).createOrSwitch(
+                  userId: userId,
+                  label: target.title,
+                  rootType: ContextRootType.target,
+                  rootId: target.id,
+                  emoji: target.emoji,
+                  targetVersionId: version?.id,
+                );
+
+            if (context.mounted) {
+              context.go('/learn');
+            }
+          }
+
+          // Best free ways first (FIO-9, content.free_first_ranking): the
+          // ranked list replaces Start Learning, which becomes our entry's
+          // button. Off: the button, and "Other ways to study this" below.
+          final rankedVersion = ref.watch(freeFirstRankingEnabledProvider)
+              ? versionAsync.valueOrNull
+              : null;
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(DesignTokens.space4),
@@ -218,29 +246,25 @@ class TargetDetailScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: DesignTokens.space3),
                 ],
+                if (rankedVersion != null) ...[
+                  BestFreeWaysCard(
+                    goal: (
+                      targetId: target.id,
+                      targetVersionId: rankedVersion.id,
+                      targetSlug: target.slug,
+                    ),
+                    onStart: start,
+                    hasOurLessons: !hasNoLessons,
+                  ),
+                  const SizedBox(height: DesignTokens.space3),
+                ],
                 Row(
                   children: [
+                    if (rankedVersion == null || hasNoLessons)
                     Expanded(
                       child: FilledButton.icon(
                         key: const Key('target-start-learning-button'),
-                        onPressed: () async {
-                          final version = versionAsync.valueOrNull;
-                          final userId = ref.read(learnerIdProvider);
-
-                          // Switch or create active LearningContext
-                          await ref.read(learningContextsProvider.notifier).createOrSwitch(
-                                userId: userId,
-                                label: target.title,
-                                rootType: ContextRootType.target,
-                                rootId: target.id,
-                                emoji: target.emoji,
-                                targetVersionId: version?.id,
-                              );
-
-                          if (context.mounted) {
-                            context.go('/learn');
-                          }
-                        },
+                        onPressed: start,
                         icon: Icon(hasNoLessons
                             ? Icons.flag_outlined
                             : Icons.play_arrow),
@@ -457,6 +481,7 @@ class TargetDetailScreen extends ConsumerWidget {
                           targetVersionId: ver.id,
                           targetSlug: target.slug,
                         ),
+                        if (rankedVersion == null)
                         WaysToStudyCard(
                           goal: (
                             targetId: target.id,
