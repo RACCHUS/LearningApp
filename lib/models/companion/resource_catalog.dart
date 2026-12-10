@@ -63,6 +63,45 @@ class CatalogMap {
   );
 }
 
+/// A course that pays an official exam fee for the learner who passes it
+/// (figure-it-out plan §6.4: Modern States pays the CLEP fee). A learner
+/// benefit with its source, never a placement.
+class ExamFeeVoucher {
+  const ExamFeeVoucher({
+    required this.exam,
+    required this.feeUsd,
+    required this.condition,
+    this.notCovered,
+  });
+
+  /// The exam whose fee it pays, as the learner knows it ("CLEP").
+  final String exam;
+  final int feeUsd;
+
+  /// What the learner does to earn it ("pass the course").
+  final String condition;
+
+  /// A cost it leaves to the learner ("test centre fee").
+  final String? notCovered;
+
+  static ExamFeeVoucher? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final exam = '${j['exam'] ?? ''}'.trim();
+    final fee = j['fee_usd'];
+    final condition = '${j['condition'] ?? ''}'.trim();
+    if (exam.isEmpty || fee is! int || fee <= 0 || condition.isEmpty) {
+      return null;
+    }
+    final notCovered = '${j['not_covered'] ?? ''}'.trim();
+    return ExamFeeVoucher(
+      exam: exam,
+      feeUsd: fee,
+      condition: condition,
+      notCovered: notCovered.isEmpty ? null : notCovered,
+    );
+  }
+}
+
 /// A reviewed, link-only outside resource (data/external_resources/).
 class CatalogResource {
   const CatalogResource({
@@ -78,6 +117,9 @@ class CatalogResource {
     required this.checkedOn,
     required this.approved,
     this.reviewerKind,
+    this.publisherKind,
+    this.paysExamFee,
+    this.minAge,
   });
 
   final String id;
@@ -95,6 +137,16 @@ class CatalogResource {
   /// ai or human: shown with the recommendation, never upgraded.
   final String? reviewerKind;
 
+  /// university, government, nonprofit, company or individual; null when
+  /// unknown. A university or government maker counts as more trusted.
+  final String? publisherKind;
+
+  /// Set when passing it pays an official exam fee.
+  final ExamFeeVoucher? paysExamFee;
+
+  /// The youngest age the publisher allows, when it sets one.
+  final int? minAge;
+
   factory CatalogResource.fromJson(Map<String, dynamic> j) {
     final review = (j['review'] as Map?) ?? const {};
     return CatalogResource(
@@ -110,6 +162,9 @@ class CatalogResource {
       checkedOn: '${j['metadata_checked_at'] ?? ''}',
       approved: review['status'] == 'approved',
       reviewerKind: review['reviewer_kind'] as String?,
+      publisherKind: j['publisher_kind'] as String?,
+      paysExamFee: ExamFeeVoucher.fromJson(j['pays_exam_fee']),
+      minAge: j['min_age'] is int ? j['min_age'] as int : null,
     );
   }
 }

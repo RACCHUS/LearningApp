@@ -22,6 +22,9 @@ This is not the reuse policy (`data/content_sources.json`) and not source resear
 | `stated_length_hours` | Positive number, or null |
 | `targets` | Slugs of manifests in `content/` |
 | `metadata_checked_at` | Date the facts were last checked |
+| `publisher_kind` | Who made it: `university`, `government`, `nonprofit`, `company`, `individual`, or null when unknown. A university or government maker counts as more trusted in Best free ways (figure-it-out plan §6.2) |
+| `min_age` | The publisher's minimum age in years, or null. A child's plan (under 13) leaves out a resource whose minimum is higher |
+| `pays_exam_fee` | Null, or a free course that pays an official exam fee (plan §6.4): `exam`, `fee_usd` (whole dollars), `condition` ("pass the course"), `not_covered` (text or null), and https `source_url` (the publisher's terms) and `fee_source_url` (the exam board's price). A learner benefit, counted first in Best free ways; only a free resource can carry it |
 | `facts` | One or more `claim` with an https `source_url` |
 | `authored_by`, `review` | As in `data/concept_mappings/`: `status` is `pending`, `approved` or `changes_required`; an approved review names `reviewer_kind` (`ai` or `human`), `reviewer_model` for AI, and `reviewed_on` |
 
