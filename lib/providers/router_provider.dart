@@ -175,16 +175,36 @@ Widget buildSimulationRoute({
   );
 }
 
+/// A page that appears and leaves at once, with no slide.
+///
+/// Used for the app shell and for every screen outside it that the app opens
+/// with `go`, which replaces the stack (and so the shell) instead of adding
+/// to it. With a slide, the old shell stays mounted until the new screen has
+/// finished sliding in; a browser Back in that moment mounts a second shell
+/// whose navigator has the same GlobalKey, and Flutter drops Learn's page,
+/// leaving a blank screen with only the bottom navigation. Screens opened
+/// with `push` keep their slide: the shell stays underneath them.
+/// test/providers/router_back_during_transition_test.dart finds every `go`
+/// target in lib/ and checks it uses this.
+Page<void> instantPage(GoRouterState state, Widget child) =>
+    NoTransitionPage<void>(key: state.pageKey, child: child);
+
+/// [builder] as an instant page builder (see [instantPage]).
+GoRouterPageBuilder instant(GoRouterWidgetBuilder builder) =>
+    (context, state) => instantPage(state, builder(context, state));
+
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/learn',
     routes: [
       // Persistent three-destination shell: Learn | Library | Progress.
       ShellRoute(
-        builder: (context, state, child) =>
-            SiteFeatureRefreshObserver(
-          child: FreshnessReportBack(
-            child: GuestAdoptionPrompt(child: AppShell(child: child)),
+        pageBuilder: (context, state, child) => instantPage(
+          state,
+          SiteFeatureRefreshObserver(
+            child: FreshnessReportBack(
+              child: GuestAdoptionPrompt(child: AppShell(child: child)),
+            ),
           ),
         ),
         routes: [
@@ -214,7 +234,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/progress/people',
         name: 'people',
-        builder: (context, state) => const PeopleScreen(),
+        pageBuilder: instant((context, state) => const PeopleScreen()),
       ),
       GoRoute(
         path: '/progress/people/join',
@@ -242,8 +262,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/progress/people/org/:organisationId',
         name: 'people-org',
-        builder: (context, state) => OrganisationScreen(
-          organisationId: state.pathParameters['organisationId']!,
+        pageBuilder: instant(
+          (context, state) => OrganisationScreen(
+            organisationId: state.pathParameters['organisationId']!,
+          ),
         ),
       ),
       // Schools (people.schools, Phase 7): the join link, a teacher's class
@@ -289,8 +311,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/target/:targetId',
         name: 'target-detail',
-        builder: (context, state) =>
-            TargetDetailScreen(targetId: state.pathParameters['targetId']!),
+        pageBuilder: instant(
+          (context, state) =>
+              TargetDetailScreen(targetId: state.pathParameters['targetId']!),
+        ),
       ),
       GoRoute(
         path: '/target/:targetId/outline',
@@ -402,12 +426,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/login',
         name: 'login',
-        builder: (context, state) => const LoginScreen(),
+        pageBuilder: instant((context, state) => const LoginScreen()),
       ),
       GoRoute(
         path: '/profile',
         name: 'profile',
-        builder: (context, state) => const ProfileScreen(),
+        pageBuilder: instant((context, state) => const ProfileScreen()),
       ),
       // Legacy home surface, replaced by /learn. Kept only as a redirect
       // target so existing deep links and bookmarks keep working.
@@ -417,14 +441,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/literacy/who',
         name: 'literacy-who',
-        builder: (context, state) => const WhoIsLearningScreen(),
+        pageBuilder: (context, state) =>
+            instantPage(state, const WhoIsLearningScreen()),
       ),
 
       // Foundational literacy route for pre-readers
       GoRoute(
         path: '/literacy',
         name: 'literacy',
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final tab =
               state.uri.queryParameters['tab'] ??
               state.uri.queryParameters['section'];
@@ -440,7 +465,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           } else if (tab == 'id' || tab == 'personal') {
             initialSection = LiteracyHubSection.personalId;
           }
-          return FoundationalLiteracyScreen(initialSection: initialSection);
+          return instantPage(
+            state,
+            FoundationalLiteracyScreen(initialSection: initialSection),
+          );
         },
       ),
 
@@ -448,7 +476,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/milestones',
         name: 'milestones',
-        builder: (context, state) {
+        pageBuilder: instant((context, state) {
           final categoryParam = state.uri.queryParameters['category'];
           LifeMilestoneCategory initialCategory =
               LifeMilestoneCategory.citizenship;
@@ -458,14 +486,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             initialCategory = LifeMilestoneCategory.gedBridge;
           }
           return LifeMilestonesScreen(initialCategory: initialCategory);
-        },
+        }),
       ),
 
       // Practical life domains route (OSHA safety, FDA food, Healthcare, Cash & ATM)
       GoRoute(
         path: '/domains',
         name: 'domains',
-        builder: (context, state) {
+        pageBuilder: instant((context, state) {
           final categoryParam = state.uri.queryParameters['category'];
           LifeDomainCategory initialCategory =
               LifeDomainCategory.workplaceSafety;
@@ -477,7 +505,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             initialCategory = LifeDomainCategory.financialAtm;
           }
           return LifeDomainsScreen(initialCategory: initialCategory);
-        },
+        }),
       ),
 
       GoRoute(
@@ -552,7 +580,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/create-lesson',
         name: 'create-lesson',
-        builder: (context, state) {
+        pageBuilder: instant((context, state) {
           final tabParam = state.uri.queryParameters['tab'];
           final contentParam = state.uri.queryParameters['content'];
           final nodeId = state.uri.queryParameters['nodeId'];
@@ -586,7 +614,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             targetVersionId: targetVersionId,
             attachmentIntent: attachmentIntent,
           );
-        },
+        }),
       ),
 
       // Course management route
@@ -610,10 +638,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/lesson/:lessonId',
         name: 'study-lesson',
-        builder: (context, state) {
+        pageBuilder: instant((context, state) {
           final lessonId = state.pathParameters['lessonId']!;
           return LessonScreen(lessonId: lessonId);
-        },
+        }),
       ),
 
       // Alternative study modes could be added here
@@ -628,7 +656,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/study-set',
         name: 'study-set',
-        builder: (context, state) {
+        pageBuilder: instant((context, state) {
           final idsParam = state.uri.queryParameters['ids'] ?? '';
           final setId =
               state.uri.queryParameters['setId'] ??
@@ -637,7 +665,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               ? idsParam.split(',')
               : <String>[];
           return StudySetScreen(lessonIds: lessonIds, studySetId: setId);
-        },
+        }),
       ),
       GoRoute(
         path: '/words/transfer',
@@ -647,12 +675,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/words',
         name: 'word-learning',
-        builder: (context, state) => const WordLearningScreen(),
+        pageBuilder: (context, state) =>
+            instantPage(state, const WordLearningScreen()),
       ),
       GoRoute(
         path: '/study-sets',
         name: 'study-sets',
-        builder: (context, state) => const SavedStudySetsScreen(),
+        pageBuilder: instant((context, state) => const SavedStudySetsScreen()),
       ),
       GoRoute(
         path: '/review',
@@ -693,7 +722,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings',
         name: 'settings',
-        builder: (context, state) => const SettingsScreen(),
+        pageBuilder: instant((context, state) => const SettingsScreen()),
       ),
       GoRoute(
         path: '/settings/motivation',

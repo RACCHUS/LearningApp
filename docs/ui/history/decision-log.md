@@ -344,3 +344,12 @@ The last wordy part of the pictures path's first screen, found after M2 shipped.
 | # | Finding | Resolution |
 |---|---|---|
 | **M3** | **On a fresh visit, Learn greeted people on the pictures path with a wall of words:** a dark blue banner, "Tap to Turn On Voice Guidance", a sentence about unlocking sound in the web browser, and a "Listen ➔" button. It is needed, because browsers block sound until the first tap, but people who can't read skip all of it, the sentence names a problem, and it came back every time Learn was rebuilt, even when sound already worked. | [`../learn.md`](../learn.md) §5.1E. On active Learn, one pill in the reading card's colours: a round 64dp speaker picture and "Tap to hear", the whole pill one target. A tap turns sound on and says "Sound is on. To listen, tap a speaker."; then it stays away for the visit. On the zero state there is no pill: the reading card's own 64dp speaker pulses instead, because a pill pushed the card's label below a 375×667 phone's bottom bar. Both pulse three times (not with reduced motion) and show only in a browser page that has had no tap yet (`navigator.userActivation`). No feature switch: it replaces the old banner. |
+
+### 1.31 Changes in v1.28 (2026-12-10)
+
+A blank Learn screen found while testing M3.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **M4** | **Browser Back straight after opening the pictures path left Learn blank**: only the bottom navigation and the floating speech controls, until a reload. Learn opens the path with `go`, which replaces the app shell; the old shell stayed mounted while the new screen slid in, and a Back in that moment (about 300 ms) mounted a second shell whose navigator had the same GlobalKey, so Flutter dropped Learn's page. It happened in about half of quick Back presses in the browser smoke tests, on builds before and after M3, and the same could happen after any `go` from a screen above the shell (a lesson opening `/study-set`, Settings, Log in and others). | [`../navigation.md`](../navigation.md), "Moving between screens": the shell and every screen opened with `go` appear at once, with no slide; screens opened with `push` keep their slide. A test finds every `go` target in `lib/` and checks it, a widget test presses Back at 0–250 ms, and the browser smoke test presses Back at once three times. |
+
