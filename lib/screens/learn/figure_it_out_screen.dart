@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/learning_target.dart';
-import 'package:learning_pwa/models/resume/resume_from_app.dart';
+import 'package:learning_pwa/models/goal_finder/job_finder.dart';
+import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/providers/resume_from_app_provider.dart';
@@ -402,11 +403,22 @@ class _GoalResults extends ConsumerWidget {
     // Jobs come from the O*NET list that ships with the app, so what the
     // learner types is searched on the device and never sent anywhere.
     final jobsAsync = ref.watch(onetJobWordsProvider);
-    final jobs =
-        jobsAsync.valueOrNull?.search(query, limit: jobsFirst ? 8 : 5) ??
-        const <OnetJob>[];
+    // Other names ("RN", "staff nurse"), read when a search first opens. If
+    // they can't be read, titles are still searched.
+    final finderAsync = ref.watch(jobFinderProvider);
+    final words = jobsAsync.valueOrNull;
+    final jobs = words == null
+        ? const <JobMatch>[]
+        : findJobs(
+            words,
+            finderAsync.valueOrNull,
+            query,
+            limit: jobsFirst ? 8 : 5,
+          );
 
-    if (targetsAsync.isLoading || jobsAsync.isLoading) {
+    if (targetsAsync.isLoading ||
+        jobsAsync.isLoading ||
+        finderAsync.isLoading) {
       return const Padding(
         padding: EdgeInsets.all(DesignTokens.space4),
         child: Center(child: CircularProgressIndicator()),
@@ -470,14 +482,18 @@ class _GoalResults extends ConsumerWidget {
               'What the work involves, programs that teach it, and licences '
               'or certifications it may need.',
         ),
-        for (final job in jobs)
+        for (final match in jobs)
           Card(
-            key: Key('figure-job-result-${job.code}'),
+            key: Key('figure-job-result-${match.job.code}'),
             child: ListTile(
               leading: const Icon(Icons.work_outline_rounded),
-              title: Text(job.title),
+              title: Text(match.job.title),
+              subtitle: match.alsoCalled == null
+                  ? null
+                  : Text('Also called ${match.alsoCalled}'),
               trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => context.push('/taxonomy/occupation/${job.code}'),
+              onTap: () =>
+                  context.push('/taxonomy/occupation/${match.job.code}'),
             ),
           ),
         Padding(

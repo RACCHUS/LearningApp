@@ -25,6 +25,8 @@ target:
   slug: "cert-comptia-security-plus"
   title: "CompTIA Security+ (SY0-701)"
   target_type: "certification"
+  needs_first:
+  - reading
   version_code: "SY0-701"
   version_title: "CompTIA Security+ (SY0-701) Official Blueprint Edition"
   version_description: "Comprehensive curriculum aligned with CompTIA SY0-701 exam objectives across all 5 core security domains."

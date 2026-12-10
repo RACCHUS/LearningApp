@@ -363,7 +363,7 @@
       "attribution": "This page includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. LearningApp has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.",
       "status": "approved",
       "decided_by": "AI 2026-12-08 under the owner's delegation, within the next-steps plan the owner accepted (NS-4: skill and task words for the résumé builder, with the credit line)",
-      "notes": "Used for assets/onet/onet_31_0_job_words.json (tool/onet_job_words.py): a selection of skills and core tasks per occupation, shown on the device with the credit line and a link to the licence. 'O*NET' is used only as an adjective. No ai_transform."
+      "notes": "Used for assets/onet/onet_31_0_job_words.json (tool/onet_job_words.py): a selection of skills and core tasks per occupation, shown on the device with the credit line and a link to the licence. Also for assets/onet/onet_31_0_job_finder.json (tool/onet_job_finder.py, figure-it-out plan FIO-1, 2026-12-10): other names per occupation (Sample of Reported Titles, Job Titles), the six Occupational Interests scores (Career Interest Types) and the Job Zone, all downloaded from the database page the CC BY 4.0 grant covers; searched on the device, with the same credit line. The Interest Profiler tool itself is under the separate Career Exploration Tools licence and is only linked, never copied. 'O*NET' is used only as an adjective. No ai_transform."
     },
     {
       "id": "college-scorecard",

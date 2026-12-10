@@ -387,6 +387,18 @@ jobs:
           "$CI_TEST_PYTHON" tool/onet_job_words.py --check
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_onet_job_words.py' -v
 
+      # Help me figure it out FIO-1: other job names, interest scores and Job
+      # Zones ship with the app (generated from pinned O*NET 31.0 files, with
+      # the credit line, under the size limit), and the interview's question
+      # map has no dead ends, no path over six taps, a spoken label and a
+      # picture on every answer, and no outside links or pay on the child path.
+      - name: Check the job finder file and the figure-it-out question map
+        run: |
+          "$CI_TEST_PYTHON" tool/onet_job_finder.py --check
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_onet_job_finder.py' -v
+          "$CI_TEST_PYTHON" tool/verify_figure_it_out.py
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_verify_figure_it_out.py' -v
+
       # Next steps NS-5: the College Scorecard importer, offline, with small
       # made-up files (the real files are downloaded only by the one-time
       # import workflow, catalog-scorecard-import.yml).

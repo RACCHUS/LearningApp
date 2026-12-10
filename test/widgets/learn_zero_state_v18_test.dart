@@ -7,6 +7,7 @@ import 'package:learning_pwa/config/brand_config.dart';
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
+import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/put_it_to_use_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
@@ -77,6 +78,19 @@ const _jobsJson = '''
  ]}
 ''';
 
+/// A small stand-in for the O*NET job finder file (other names).
+const _finderJson = '''
+{"release": "O*NET 31.0", "credit": "test",
+ "interest_areas": ["Realistic", "Investigative", "Artistic", "Social",
+                    "Enterprising", "Conventional"],
+ "jobs": [
+  {"code": "29-1141.00", "zone": 4, "interests": [2, 4, 1, 6, 2, 4],
+   "names": ["Staff Nurse", "RN"]},
+  {"code": "47-2111.00", "zone": 3, "interests": [7, 3, 1, 1, 2, 3],
+   "names": ["Wireman"]}
+ ]}
+''';
+
 /// Guest with no example goals unless a test says otherwise.
 List<Override> _base({
   AuthState? auth,
@@ -85,6 +99,7 @@ List<Override> _base({
   authProvider.overrideWith((ref) => _Auth(auth ?? AuthInitial())),
   goalsWithContentProvider.overrideWith((ref) async => examples),
   onetJobWordsLoaderProvider.overrideWithValue(() async => _jobsJson),
+  jobFinderLoaderProvider.overrideWithValue(() async => _finderJson),
 ];
 
 /// Library has one CLEP exam with lessons and an empty certification; no
@@ -427,30 +442,52 @@ void main() {
       },
     );
 
-    testWidgets('Put it to use: no link while the switch is off', (tester) async {
+    testWidgets('Put it to use: no link while the switch is off', (
+      tester,
+    ) async {
       await pump(tester, router());
       expect(find.byKey(const Key('zero-put-it-to-use-link')), findsNothing);
     });
 
-    testWidgets('Put it to use: a small link under the choices, before the reading card on phones',
-        (tester) async {
-      final r = GoRouter(initialLocation: '/learn', routes: [
-        ...router().configuration.routes,
-        GoRoute(path: '/put-it-to-use', builder: (_, __) => const Scaffold(body: Text('put-it-to-use-page'))),
-      ]);
-      await pump(tester, r,
-          size: const Size(375, 732), overrides: [putItToUseEnabledProvider.overrideWithValue(true)]);
-      final link = find.byKey(const Key('zero-put-it-to-use-link'));
-      expect(link, findsOneWidget);
-      expect(find.text('Already learned something? Put it to use →'), findsOneWidget);
-      final choices = tester.getRect(find.byKey(const Key('zero-figure-it-out-btn')));
-      final card = tester.getRect(find.byKey(const Key('pre-reader-entry-card')));
-      expect(tester.getRect(link).top, greaterThan(choices.bottom));
-      expect(tester.getRect(link).bottom, lessThan(card.top));
-      await tester.tap(link);
-      await tester.pumpAndSettle();
-      expect(find.text('put-it-to-use-page'), findsOneWidget);
-    });
+    testWidgets(
+      'Put it to use: a small link under the choices, before the reading card on phones',
+      (tester) async {
+        final r = GoRouter(
+          initialLocation: '/learn',
+          routes: [
+            ...router().configuration.routes,
+            GoRoute(
+              path: '/put-it-to-use',
+              builder: (_, __) =>
+                  const Scaffold(body: Text('put-it-to-use-page')),
+            ),
+          ],
+        );
+        await pump(
+          tester,
+          r,
+          size: const Size(375, 732),
+          overrides: [putItToUseEnabledProvider.overrideWithValue(true)],
+        );
+        final link = find.byKey(const Key('zero-put-it-to-use-link'));
+        expect(link, findsOneWidget);
+        expect(
+          find.text('Already learned something? Put it to use →'),
+          findsOneWidget,
+        );
+        final choices = tester.getRect(
+          find.byKey(const Key('zero-figure-it-out-btn')),
+        );
+        final card = tester.getRect(
+          find.byKey(const Key('pre-reader-entry-card')),
+        );
+        expect(tester.getRect(link).top, greaterThan(choices.bottom));
+        expect(tester.getRect(link).bottom, lessThan(card.top));
+        await tester.tap(link);
+        await tester.pumpAndSettle();
+        expect(find.text('put-it-to-use-page'), findsOneWidget);
+      },
+    );
 
     testWidgets('phones without examples keep the offer line', (tester) async {
       await pump(tester, router(), size: const Size(375, 732));
@@ -606,6 +643,48 @@ void main() {
       await tester.tap(find.byKey(const Key('figure-job-result-29-1141.00')));
       await tester.pumpAndSettle();
       expect(find.text('Job 29-1141.00'), findsOneWidget);
+    });
+
+    testWidgets('a job is found by another name, which is shown', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        router(initial: '/figure-it-out'),
+        overrides: _catalog(),
+      );
+      await tester.tap(find.byKey(const Key('figure-know-goal-choice')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('figure-goal-search')), 'RN');
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('figure-job-result-29-1141.00')),
+        findsOneWidget,
+      );
+      expect(find.text('Also called RN'), findsOneWidget);
+    });
+
+    testWidgets('titles are still searched without the other names', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        router(initial: '/figure-it-out'),
+        overrides: [
+          ..._catalog(),
+          jobFinderLoaderProvider.overrideWithValue(
+            () async => throw Exception('missing'),
+          ),
+        ],
+      );
+      await tester.tap(find.byKey(const Key('figure-know-goal-choice')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('figure-goal-search')),
+        'electrician',
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Electricians'), findsOneWidget);
     });
 
     testWidgets('Back from the job search returns to the question', (
