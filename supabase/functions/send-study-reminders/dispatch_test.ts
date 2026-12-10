@@ -1,5 +1,6 @@
 import { deepStrictEqual as assertEquals } from 'node:assert/strict';
 import {
+  DEADLINE_PAYLOAD,
   dispatchDueReminders,
   DueReminder,
   REMINDER_PAYLOAD,
@@ -102,4 +103,25 @@ Deno.test('only sends to supported HTTPS push services', async () => {
   });
   assertEquals(sent, endpoints.slice(0, 4));
   assertEquals(recorded, [201, 201, 201, 201, 410, 410, 410]);
+});
+
+Deno.test('date reminders use their own neutral text that never names the date', async () => {
+  const payloads: string[] = [];
+  const summary = await dispatchDueReminders(
+    {
+      claimDue: () => Promise.resolve([row('a', 'd1'), row('a', 'd2')]),
+      send: (_target, payload) => {
+        payloads.push(payload);
+        return Promise.resolve(201);
+      },
+      record: () => Promise.resolve(),
+    },
+    200,
+    DEADLINE_PAYLOAD,
+  );
+  assertEquals(summary, { claimed: 1, delivered: 1, failed: 0 });
+  assertEquals(payloads, [DEADLINE_PAYLOAD]);
+  const shown = JSON.parse(DEADLINE_PAYLOAD);
+  assertEquals(shown.url, '/settings/reminders');
+  assertEquals(/!|urgent|hurry|last chance|deadline/i.test(shown.body), false);
 });

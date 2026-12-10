@@ -22,6 +22,15 @@ set up, and nothing is sent.
 
 With the gate OFF the claim returns no rows, so scheduled runs send nothing.
 
+**Date reminders** (`learning.deadline_reminders`, OFF; plan
+`LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md` §15.2): learners add a
+date and the days before it to hear about it; the server sets `next_fire_at`
+to 9 a.m. in their time zone. The same function, after the study reminders,
+calls `claim_due_deadline_reminders` (nothing unless both switches are on) and
+sends a fixed text that never names the date, opening `/settings/reminders`.
+The same run deletes dates more than 30 days past. Redeploy
+`send-study-reminders` once after this change; no new secrets.
+
 ## One-time setup
 
 1. **Deploy the migration** (guarded path only):

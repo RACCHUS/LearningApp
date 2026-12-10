@@ -2,10 +2,10 @@
   "schema_version": 1,
   "about": "Pathway directory (next steps plan NS-6 and NS-7; Put it to use, NS-9): short, checked facts with official links. Learner-facing text: needs the owner's approval before the switch content.pathway_directory is turned on. Published by the migration that calls public.publish_pathway_directory with this exact JSON; validate with python tool/verify_content_freshness.py.",
   "check": {
-    "checked_at": "2026-12-09",
+    "checked_at": "2026-12-10",
     "checker_kind": "ai",
     "checker_label": "AI assistant",
-    "method": "Each entry compared with the official page it links to: aid and training on 2026-12-08; jobs, tests to get in, licences, starting a business and hobbies on 2026-12-09 (usajobs.gov, careeronestop.org, the FTC, ged.com, College Board, ACT, ATI, fldoe.org, flhealthsource.gov, the Florida boards, sba.gov, irs.gov, sunbiz, usopc.org)."
+    "method": "Each entry compared with the official page it links to: aid and training on 2026-12-08; jobs, tests to get in, licences, starting a business and hobbies on 2026-12-09 (usajobs.gov, careeronestop.org, the FTC, ged.com, College Board, ACT, ATI, fldoe.org, flhealthsource.gov, the Florida boards, sba.gov, irs.gov, sunbiz, usopc.org); the training-programs entry against trainingproviderresults.gov on 2026-12-10."
   },
   "sections": [
     {
@@ -276,7 +276,7 @@
     },
     {
       "key": "training-finders",
-      "revision": 1,
+      "revision": 2,
       "topic": "training",
       "region": "US",
       "title": "Find training and apprenticeships",
@@ -292,6 +292,16 @@
             "title": "Apprenticeship.gov: Apprenticeship Finder",
             "url": "https://www.apprenticeship.gov/apprenticeship-job-finder"
           }
+        },
+        {
+          "id": "training-programs",
+          "title": "Training programs with results",
+          "text": "Programs that states approved for job-training funds, with how many people finished and found work. Search by program or place, then ask the provider or your American Job Center about costs and help paying.",
+          "link": {
+            "title": "TrainingProviderResults.gov",
+            "url": "https://www.trainingproviderresults.gov/"
+          },
+          "fallback": "If the link doesn't open, search for TrainingProviderResults.gov, or ask your American Job Center for the approved training list in your state."
         },
         {
           "id": "apprenticeship-offices",
@@ -316,6 +326,10 @@
         {
           "title": "Apprenticeship.gov: Apprenticeship Finder",
           "url": "https://www.apprenticeship.gov/apprenticeship-job-finder"
+        },
+        {
+          "title": "TrainingProviderResults.gov",
+          "url": "https://www.trainingproviderresults.gov/"
         },
         {
           "title": "Apprenticeship.gov: State Offices",

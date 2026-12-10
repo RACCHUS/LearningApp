@@ -117,6 +117,7 @@ SELECT is(
       AND has_function_privilege('authenticated', p.oid, 'EXECUTE')
       AND p.prosrc !~* ('auth\.(uid|role|jwt)\(\)|\mis_admin\(\)|\mis_moderator\(\)'
         || '|can_read_item_statistics\(\)|learner_resources_writer\(\)|learned_items_writer\(\)'
+        || '|deadline_reminders_writer\(\)'
         || '|exm03_portability_owner\(\)'
         || '|target_version_content_readable\(|\mis_target_visible\(|\mis_target_version_visible\('
         || '|\mis_lesson_visible\(|private\.require_administrator\(\)'

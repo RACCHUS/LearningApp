@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../models/learning_target.dart';
 import '../../models/put_to_use/put_to_use_texts.dart';
 import '../../models/resume/resume_texts.dart';
+import '../../providers/deadline_reminders_provider.dart';
 import '../../providers/pathway_directory_provider.dart';
 import '../../providers/people_provider.dart';
 import '../../providers/put_it_to_use_provider.dart';
@@ -219,6 +220,16 @@ class PutToUseDoorScreen extends ConsumerWidget {
       PutToUseTexts.careersSubtitle,
       '/taxonomy',
     );
+    // Dates to remember (learning.deadline_reminders, signed-in accounts).
+    final dates = ref.watch(deadlineRemindersEnabledProvider)
+        ? tile(
+            'dates',
+            Icons.event_outlined,
+            PutToUseTexts.datesTitle,
+            PutToUseTexts.datesSubtitle,
+            '/settings/reminders',
+          )
+        : null;
     final training = tile(
       'training',
       Icons.handyman_outlined,
@@ -247,6 +258,7 @@ class PutToUseDoorScreen extends ConsumerWidget {
             ),
           if (directory) training,
           careers,
+          ?dates,
         ];
       case PutToUseDoor.school:
         return [
@@ -267,9 +279,10 @@ class PutToUseDoorScreen extends ConsumerWidget {
               '/paying-for-school',
             ),
           careers,
+          ?dates,
         ];
       case PutToUseDoor.licence:
-        return [careers, if (directory) training];
+        return [careers, if (directory) training, ?dates];
       case PutToUseDoor.business:
       case PutToUseDoor.hobby:
       case PutToUseDoor.help:

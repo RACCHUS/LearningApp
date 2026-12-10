@@ -7,6 +7,7 @@ import '../../providers/learning_context_provider.dart';
 import '../../providers/learning_target_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/pathways/federal_jobs_section.dart';
 import '../../widgets/pathways/program_card.dart';
 import '../../widgets/pathways/training_for_occupation_section.dart';
 import '../../widgets/taxonomy/cip_detail_sheet.dart';
@@ -517,6 +518,10 @@ class OccupationDetailScreen extends ConsumerWidget {
                 // Training, certification and license links
                 // (content.pathway_directory, NS-7; hidden while off).
                 TrainingForOccupationSection(occupationCode: occ.code),
+
+                // Open federal jobs from USAJOBS (content.federal_jobs, NS-8;
+                // hidden while off).
+                FederalJobsSection(keyword: occ.title),
 
                 // Pedagogical safeguards notice
                 _buildPedagogicalSafeguardsNotice(theme),
