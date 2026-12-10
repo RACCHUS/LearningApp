@@ -111,7 +111,7 @@ class DeadlineReminderService {
       'p_remind_days': remindDays,
       'p_timezone': timezone,
       'p_id': id,
-      // Only sent when set, so the call matches the server before and after 20261213420000.
+      // Only sent when set, so the call matches the server before and after 20261213440000.
       if (repeatMonths != null) 'p_repeat_months': repeatMonths,
     });
     return DeadlineReminder.fromJson(Map<String, dynamic>.from(row as Map));

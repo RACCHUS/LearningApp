@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 268 immutable migrations
--- Generated: 2026-12-10T22:40:04.880788Z
+-- Generated: 2026-12-10T22:57:47.591676Z
 -- ====================================================================
 
 BEGIN;
@@ -82497,10 +82497,10 @@ FROM before b JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213410000', 'activate_deadline_reminders') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [267/268] Migration: 20261213420000_date_tools.sql
+-- [267/268] Migration: 20261213440000_date_tools.sql
 -- --------------------------------------------------------------------
 -- Date tools (next steps plan §16), behind learning.date_tools (seeded OFF
--- here; 20261213430000 turns it on after the owner's yes). Owner 2026-12-10:
+-- here; 20261213450000 turns it on after the owner's yes). Owner 2026-12-10:
 -- "Do 1 2 and 3 together" ("Remind me" on dated facts, Add to calendar,
 -- repeating renewal reminders), "Yes go, do it all".
 --
@@ -85285,14 +85285,14 @@ SELECT public.publish_readiness_checklists($manifest$
 }
 $manifest$::jsonb);
 
-INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213420000', 'date_tools') ON CONFLICT (version) DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213440000', 'date_tools') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [268/268] Migration: 20261213430000_activate_date_tools.sql
+-- [268/268] Migration: 20261213450000_activate_date_tools.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-12-10 UTC, owner: "Approved the date tools and
 -- privacy-policy changes. Can turn date tools on.") of learning.date_tools,
--- seeded OFF in 20261213420000: Remind me and Add to calendar next to checked
+-- seeded OFF in 20261213440000: Remind me and Add to calendar next to checked
 -- dates (the FAFSA, Florida aid, Bright Futures and every state's FAFSA date),
 -- repeating renewal reminders with 2 and 3 month lead times, Remind me to
 -- renew in What I've learned, and a calendar-only card on Settings > Reminders
@@ -85300,7 +85300,7 @@ INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261
 -- the privacy policy changes (decision 15, now in docs/legal/PRIVACY_POLICY.md
 -- §2.1) the same day.
 --
--- Safe before or after the web release that carries 20261213420000: the
+-- Safe before or after the web release that carries 20261213440000: the
 -- older app never reads this key, and the server only starts accepting
 -- repeats and 60/90-day lead times, which that app never sends.
 --
@@ -85329,10 +85329,10 @@ INSERT INTO private.site_feature_change_audit
    next_maturity, previous_revision, new_revision, reason)
 SELECT b.feature_key, NULL, b.enabled, true, b.maturity, b.maturity,
        b.revision, b.revision + 1,
-       'Owner-approved activation 2026-12-10 (date tools words, privacy policy changes and "Can turn date tools on", next steps plan section 16); stays labelled Experimental (migration 20261213430000)'
+       'Owner-approved activation 2026-12-10 (date tools words, privacy policy changes and "Can turn date tools on", next steps plan section 16); stays labelled Experimental (migration 20261213450000)'
 FROM before b JOIN changed USING (feature_key);
 
-INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213430000', 'activate_date_tools') ON CONFLICT (version) DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213450000', 'activate_date_tools') ON CONFLICT (version) DO NOTHING;
 
 COMMIT;
 

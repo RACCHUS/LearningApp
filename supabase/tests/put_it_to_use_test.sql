@@ -42,7 +42,7 @@ update private.site_feature_controls set enabled = false, release_ready = false
 
 -- The directory: ten new sections, each with an AI check, behind the switch.
 select is((select count(*)::int from private.pathway_directory_versions where publication_status = 'published'), 18,
-  'eighteen sections are published (two state FAFSA deadline sections since 20261213420000)');
+  'eighteen sections are published (two state FAFSA deadline sections since 20261213440000)');
 select is((select array_agg(section_key order by position) from private.pathway_directory_versions
             where publication_status = 'published' and topic not in ('paying', 'training')),
   array['job-sites', 'florida-job-sites', 'entrance-tests', 'florida-school', 'licence-after-exam',

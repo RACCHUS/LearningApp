@@ -1,5 +1,5 @@
 -- Date tools (next steps plan §16), behind learning.date_tools (seeded OFF
--- here; 20261213430000 turns it on after the owner's yes). Owner 2026-12-10:
+-- here; 20261213450000 turns it on after the owner's yes). Owner 2026-12-10:
 -- "Do 1 2 and 3 together" ("Remind me" on dated facts, Add to calendar,
 -- repeating renewal reminders), "Yes go, do it all".
 --

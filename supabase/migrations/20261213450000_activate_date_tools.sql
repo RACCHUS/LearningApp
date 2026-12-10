@@ -1,6 +1,6 @@
 -- Activation (2026-12-10 UTC, owner: "Approved the date tools and
 -- privacy-policy changes. Can turn date tools on.") of learning.date_tools,
--- seeded OFF in 20261213420000: Remind me and Add to calendar next to checked
+-- seeded OFF in 20261213440000: Remind me and Add to calendar next to checked
 -- dates (the FAFSA, Florida aid, Bright Futures and every state's FAFSA date),
 -- repeating renewal reminders with 2 and 3 month lead times, Remind me to
 -- renew in What I've learned, and a calendar-only card on Settings > Reminders
@@ -8,7 +8,7 @@
 -- the privacy policy changes (decision 15, now in docs/legal/PRIVACY_POLICY.md
 -- §2.1) the same day.
 --
--- Safe before or after the web release that carries 20261213420000: the
+-- Safe before or after the web release that carries 20261213440000: the
 -- older app never reads this key, and the server only starts accepting
 -- repeats and 60/90-day lead times, which that app never sends.
 --
@@ -37,5 +37,5 @@ INSERT INTO private.site_feature_change_audit
    next_maturity, previous_revision, new_revision, reason)
 SELECT b.feature_key, NULL, b.enabled, true, b.maturity, b.maturity,
        b.revision, b.revision + 1,
-       'Owner-approved activation 2026-12-10 (date tools words, privacy policy changes and "Can turn date tools on", next steps plan section 16); stays labelled Experimental (migration 20261213430000)'
+       'Owner-approved activation 2026-12-10 (date tools words, privacy policy changes and "Can turn date tools on", next steps plan section 16); stays labelled Experimental (migration 20261213450000)'
 FROM before b JOIN changed USING (feature_key);

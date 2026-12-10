@@ -40,9 +40,9 @@ select is((select array_agg(section_key order by position) from private.pathway_
             where publication_status = 'published' and topic in ('paying', 'training')),
   array['federal-aid', 'florida-aid', 'state-aid-deadlines-a-m', 'state-aid-deadlines-m-w', 'aid-finders',
         'aid-scam-rules', 'training-finders', 'florida-training'],
-  'eight paying and training sections are published, in the manifest''s order (the two state deadline sections since 20261213420000)');
+  'eight paying and training sections are published, in the manifest''s order (the two state deadline sections since 20261213440000)');
 select is((select count(*)::int from private.pathway_directory_versions where topic in ('paying', 'training')), 11,
-  'publishing again left the unchanged sections alone (second revisions: training-finders in 20261213390000, federal-aid and florida-aid in 20261213420000)');
+  'publishing again left the unchanged sections alone (second revisions: training-finders in 20261213390000, federal-aid and florida-aid in 20261213440000)');
 select ok((select count(*)::int from private.content_checks c
              join private.pathway_directory_versions d on d.id::text = c.item_key
             where c.item_kind = 'pathway_section' and c.checker_kind = 'ai' and c.result = 'confirmed'

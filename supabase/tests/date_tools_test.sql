@@ -1,4 +1,4 @@
--- pgTAP: date tools (migration 20261213420000): dates in checked content,
+-- pgTAP: date tools (migration 20261213440000): dates in checked content,
 -- repeating dates and 60/90-day lead times behind learning.date_tools.
 begin;
 create extension if not exists pgtap with schema extensions;
@@ -15,12 +15,12 @@ insert into auth.users (id, email, is_anonymous) values
   ('da700000-0000-4000-8000-000000000001', 'date-tools@example.invalid', false)
 on conflict (id) do nothing;
 
--- The switch: seeded off in 20261213420000, turned on in 20261213430000.
+-- The switch: seeded off in 20261213440000, turned on in 20261213450000.
 select ok((select enabled and release_ready from private.site_feature_controls
             where feature_key = 'learning.date_tools'), 'date tools are on (owner-approved 2026-12-10)');
 select is((select count(*)::int from private.site_feature_change_audit
             where feature_key = 'learning.date_tools' and next_enabled and actor_id is null
-              and reason like '%20261213430000%'), 1, 'turning them on was recorded once');
+              and reason like '%20261213450000%'), 1, 'turning them on was recorded once');
 
 -- Dates in checked content.
 select ok(private.content_dates_valid('[{"title": "Federal FAFSA deadline", "date": "2028-06-30"}]'), 'a date is valid');
