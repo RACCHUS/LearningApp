@@ -40,6 +40,18 @@ export const REMINDER_PAYLOAD = JSON.stringify({
   tag: 'study-reminder',
 });
 
+/**
+ * Date reminders (learning.deadline_reminders): the same neutral tone, and it
+ * never says which date, so nobody glancing at the screen learns what the
+ * learner is applying for. Opens Settings › Reminders, which lists them.
+ */
+export const DEADLINE_PAYLOAD = JSON.stringify({
+  title: 'Date reminder',
+  body: 'A date you saved in LearningApp is coming up. Open it to see which one.',
+  url: '/settings/reminders',
+  tag: 'deadline-reminder',
+});
+
 const pushServiceHosts = new Set([
   'fcm.googleapis.com',
   'updates.push.services.mozilla.com',
@@ -67,6 +79,7 @@ function trustedPushEndpoint(endpoint: string): string | null {
 export async function dispatchDueReminders(
   deps: DispatchDeps,
   limit = 200,
+  payload: string = REMINDER_PAYLOAD,
 ): Promise<DispatchSummary> {
   const due = await deps.claimDue(limit);
   // One push per browser even if two reminders fall in the same run.
@@ -88,7 +101,7 @@ export async function dispatchDueReminders(
     try {
       status = await deps.send(
         { endpoint, keys: { p256dh: row.p256dh, auth: row.auth_secret } },
-        REMINDER_PAYLOAD,
+        payload,
       );
     } catch (error) {
       status = statusOf(error);

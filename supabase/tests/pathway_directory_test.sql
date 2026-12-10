@@ -40,8 +40,8 @@ select is((select array_agg(section_key order by position) from private.pathway_
             where publication_status = 'published' and topic in ('paying', 'training')),
   array['federal-aid', 'florida-aid', 'aid-finders', 'aid-scam-rules', 'training-finders', 'florida-training'],
   'six paying and training sections are published, in the manifest''s order');
-select is((select count(*)::int from private.pathway_directory_versions where topic in ('paying', 'training')), 6,
-  'publishing again left the unchanged sections alone (no new revisions)');
+select is((select count(*)::int from private.pathway_directory_versions where topic in ('paying', 'training')), 7,
+  'publishing again left the unchanged sections alone (only training-finders has a second revision, 20261213390000)');
 select ok((select count(*)::int from private.content_checks c
              join private.pathway_directory_versions d on d.id::text = c.item_key
             where c.item_kind = 'pathway_section' and c.checker_kind = 'ai' and c.result = 'confirmed'

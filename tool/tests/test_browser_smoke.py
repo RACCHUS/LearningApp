@@ -318,3 +318,25 @@ def test_pictures_path_tap_to_hear_on_a_fresh_visit(page: Page, size: tuple[int,
     expect_route(page, "/learn")
     expect(page.get_by_role("button", name="Continue with pictures", exact=True)).to_be_visible()
     expect(speaker).to_have_count(0)
+
+
+def test_browser_back_right_after_opening_the_pictures_path_keeps_learn(page: Page):
+    """Learn opens the pictures path with go(), which replaces the app shell.
+    A browser Back while the new screen was still appearing used to mount a
+    second shell with the same navigator key, and Learn came back blank
+    (only the bottom navigation). Screens opened with go() now appear at
+    once; see instantPage() in lib/providers/router_provider.dart."""
+    page.set_viewport_size({"width": 375, "height": 667})
+    open_app(page)
+    page.get_by_role("button", name="Start with pictures", exact=True).click()
+    page.get_by_role("button", name="Grown-up", exact=True).click()
+    expect_route(page, "/literacy")
+    open_app(page, "/learn", reload=True)
+    book = page.get_by_role("button", name="Continue with pictures", exact=True)
+    for _ in range(3):  # the old bug showed about half the time
+        book.click()
+        expect_route(page, "/literacy")
+        page.go_back()  # no pause: still inside the old transition time
+        expect_route(page, "/learn")
+        expect(book).to_be_visible()
+        expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
