@@ -44,7 +44,18 @@ class _ContributionReviewScreenState
   @override
   void initState() {
     super.initState();
-    _load();
+    _loadIfModerator();
+  }
+
+  /// Loads the queue only after the server says the caller is a moderator,
+  /// so a guest never requests the list (the server would refuse it).
+  Future<void> _loadIfModerator() async {
+    try {
+      final roles = await ref.read(contributionRolesProvider.future);
+      if (roles.moderator && mounted) await _load();
+    } catch (_) {
+      // The build shows "Could not check access."
+    }
   }
 
   Future<void> _load() async {
@@ -151,21 +162,23 @@ class _ContributionReviewScreenState
   @override
   Widget build(BuildContext context) {
     final roles = ref.watch(contributionRolesProvider);
+    final isModerator = roles.valueOrNull?.moderator == true;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Lesson contributions'),
         actions: [
-          IconButton(
-            key: const Key('open_catalog_duplicates'),
-            tooltip: 'Possible duplicates in the catalog',
-            icon: const Icon(Icons.difference_outlined),
-            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => const CatalogDuplicatesScreen(),
-            )),
-          ),
+          if (isModerator)
+            IconButton(
+              key: const Key('open_catalog_duplicates'),
+              tooltip: 'Possible duplicates in the catalog',
+              icon: const Icon(Icons.difference_outlined),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => const CatalogDuplicatesScreen(),
+              )),
+            ),
           IconButton(
             tooltip: 'Refresh',
-            onPressed: _busy ? null : _load,
+            onPressed: _busy || !isModerator ? null : _load,
             icon: const Icon(Icons.refresh),
           ),
         ],

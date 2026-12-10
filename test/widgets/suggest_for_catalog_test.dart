@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/companion/learner_resource.dart';
+import 'package:learning_pwa/providers/lesson_contribution_provider.dart';
 import 'package:learning_pwa/screens/governance/resource_nominations_screen.dart';
 import 'package:learning_pwa/services/companion/resource_nominations.dart';
 import 'package:learning_pwa/widgets/companion/suggest_for_catalog.dart';
@@ -37,8 +38,12 @@ class FakeNominationApi implements ResourceNominationApi {
   @override
   Future<void> withdraw(String nominationId) async => own.removeWhere((n) => n.id == nominationId);
 
+  /// How many times the moderator queue was requested (a guest must cause none).
+  int queueRequests = 0;
+
   @override
   Future<List<ResourceNomination>> queue(NominationStatus status) async {
+    queueRequests++;
     if (queueFails) throw StateError('forbidden');
     return [...pendingQueue];
   }
@@ -82,13 +87,22 @@ Future<void> pumpLearner(
   await tester.pumpAndSettle();
 }
 
-Future<void> pumpModerator(WidgetTester tester, FakeNominationApi api) async {
+Future<void> pumpModerator(
+  WidgetTester tester,
+  FakeNominationApi api, {
+  bool moderator = true,
+}) async {
   tester.view.physicalSize = const Size(900, 1600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [resourceNominationApiProvider.overrideWithValue(api)],
+      overrides: [
+        resourceNominationApiProvider.overrideWithValue(api),
+        contributionRolesProvider.overrideWith(
+          (ref) async => ContributionRoles(moderator: moderator, admin: false),
+        ),
+      ],
       child: const MaterialApp(home: ResourceNominationsScreen()),
     ),
   );
@@ -244,6 +258,21 @@ void main() {
       await tester.tap(find.byKey(const Key('nomination_decide')));
       await tester.pumpAndSettle();
       expect(api.reviews, [('a', false, null)]);
+    });
+
+    testWidgets('a guest sees a denial and the queue is never requested', (tester) async {
+      final api = FakeNominationApi(queue: [waiting('a')]);
+      await pumpModerator(tester, api, moderator: false);
+      expect(find.byKey(const Key('nominations_denied')), findsOneWidget);
+      expect(find.text('Only moderators can review suggestions.'), findsOneWidget);
+      expect(api.queueRequests, 0);
+    });
+
+    testWidgets('a moderator gets the queue, requested once', (tester) async {
+      final api = FakeNominationApi(queue: [waiting('a')]);
+      await pumpModerator(tester, api);
+      expect(api.queueRequests, 1);
+      expect(find.byKey(const Key('nomination_accept_a')), findsOneWidget);
     });
 
     testWidgets('a refusal from the server says who may read the queue', (tester) async {
