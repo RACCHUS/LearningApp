@@ -2,7 +2,7 @@
 
 ## Plan — v1.0 (2026-12-07)
 
-**Status:** NS-0 to NS-7 built and on. NS-0 to NS-3 since 2026-12-08: the readiness checklists (migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 to NS-7 since 2026-12-08 ("Yes for learner texts", migration `20261213340000`): résumé help from the app (#588, `learning.resume_from_app`); schools and programs from College Scorecard (#589, `content.schools_and_programs`; imported nationally, about 16 MB of database); paying for school (#590) and training & apprenticeships (#591), both behind `content.pathway_directory`. Engineering calls: the official Scorecard host refuses GitHub's runners (HTTP 403), so the one-time import ran from the official files staged on a draft release and checked against their pinned SHA-256; CareerOneStop's bulk downloads refuse automated access (HTTP 403, 2026-12-08), so nothing is imported from CareerOneStop and the occupation page links O*NET OnLine's lists and the official American Job Center finder. NS-8 is not built (decision 7). NS-9 and NS-10 (*Put it to use* and *What I've learned*, §14, migration `20261213370000`) are built and deployed **off**; their words, the privacy sentence and turning them on wait for the owner (decisions 8–10). Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
+**Status:** NS-0 to NS-7 built and on. NS-0 to NS-3 since 2026-12-08: the readiness checklists (migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 to NS-7 since 2026-12-08 ("Yes for learner texts", migration `20261213340000`): résumé help from the app (#588, `learning.resume_from_app`); schools and programs from College Scorecard (#589, `content.schools_and_programs`; imported nationally, about 16 MB of database); paying for school (#590) and training & apprenticeships (#591), both behind `content.pathway_directory`. Engineering calls: the official Scorecard host refuses GitHub's runners (HTTP 403), so the one-time import ran from the official files staged on a draft release and checked against their pinned SHA-256; CareerOneStop's bulk downloads refuse automated access (HTTP 403, 2026-12-08), so nothing is imported from CareerOneStop and the occupation page links O*NET OnLine's lists and the official American Job Center finder. NS-8 is to be built with its switch off until the owner registers a USAJOBS key (decision 7, 2026-12-10). NS-9 and NS-10 (*Put it to use* and *What I've learned*, §14, migration `20261213370000`) are **on since 2026-12-10** (migration `20261213380000`): the owner approved the words and the privacy sentence and said "Turn on" (decisions 8–10); the sentence is in the privacy policy §2.1. Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
 
 **What the owner asked (2026-12-07):** "three things we might not be aggregating that we might need to add to our plans: schools, colleges, programs, jobs, companies, scholarships, other things related to that. We probably should also have a resume builder and best tips to job search how to best get there. Might need thorough research for that. A resume builder. Checklist of things likely needed for a job, college, program and so on."
 
@@ -282,15 +282,15 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 |---|---|---|---|
 | **NS-0** ✅ | Source records: one `data/research/sources/*.yaml` per source in §3 with its rights state. Confirm every **to verify** in §3 in a real browser, including CareerOneStop's download licence, studentaid.gov reuse, the Credential Engine API, ETPL, and the Scorecard notice | S | — |
 | **NS-1** ✅ (on 2026-12-08) | Checklist templates (table, RPC, switch), the first six templates in §7.1 checked against their sources, goal-page attachment, ticks on the device, freshness kinds, CI guard. UI rules in `docs/ui/` in the same PR | M | NS-0 for the aid items |
-| **NS-2** | *Getting the job* lesson with evidence labels and practice items, full-text read of each paper, independent review (D-16) | M | — |
-| **NS-3** | Résumé builder: device storage, one ATS-safe template, PDF, DOCX, text and JSON export and import, delete, shared-device notice, teen tips, hidden for children's profiles, the pgTAP "no server storage" test. Privacy policy sentence (owner's yes) | M–L | — |
+| **NS-2** ✅ (on 2026-12-08) | *Getting the job* lesson with evidence labels and practice items, full-text read of each paper, independent review (D-16) | M | — |
+| **NS-3** ✅ (on 2026-12-08) | Résumé builder: device storage, one ATS-safe template, PDF, DOCX, text and JSON export and import, delete, shared-device notice, teen tips, hidden for children's profiles, the pgTAP "no server storage" test. Privacy policy sentence (owner's yes) | M–L | — |
 | **NS-4** ✅ (on) | From the app: suggested lines from finished courses and readiness; O*NET skill words with the credit line; job-ad comparison on the device | M | NS-3; GJ-2 (goal reason) helps but isn't required |
 | **NS-5** ✅ (on) | College Scorecard import (measure size first), "Programs that lead here", Library entry, freshness and credit | L | NS-0 |
 | **NS-6** ✅ (on) | Paying for school: federal aid entries, the FAFSA, the family's state, finder links, scam box | S–M | NS-0; owner decision 4 |
 | **NS-7** ✅ (on) | Training, apprenticeships, American Job Centers (lookup on the device), certification and licence lists | M | NS-0 |
 | **NS-8** | *(Optional)* federal job listings from USAJOBS for a career goal | M | Owner registers a key |
-| **NS-9** ✅ (deployed off) | *Put it to use*: one page for after learning, six sections, ten new checked directory sections, a fallback line under every link, the AI hand-off (§14) | M | NS-1 to NS-7 |
-| **NS-10** ✅ (deployed off) | *What I've learned*: the learner's own list, account or browser, feeding the page order, the AI words and the résumé (§14) | S–M | NS-9 |
+| **NS-9** ✅ (on 2026-12-10) | *Put it to use*: one page for after learning, six sections, ten new checked directory sections, a fallback line under every link, the AI hand-off (§14) | M | NS-1 to NS-7 |
+| **NS-10** ✅ (on 2026-12-10) | *What I've learned*: the learner's own list, account or browser, feeding the page order, the AI words and the résumé (§14) | S–M | NS-9 |
 
 **Recommended order:** NS-0 → NS-1 and NS-2 together → NS-3 → NS-4 → NS-5 → NS-6 → NS-7. Checklists and the guide are cheap, they are checked content, and they serve every goal. The résumé comes next because it uses what learners already finished. The big import comes last because it is the largest and needs NS-0's terms.
 
@@ -321,10 +321,10 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 | 4 | Which state(s) "Paying for school" and state-specific rules cover first | Florida first (the licence pathways are Florida), then any state a family member names |
 | 5 | Learner-facing names and texts: "Next steps", "Schools & programs", "Paying for school", "Training & apprenticeships", "Getting the job", "Résumé", and each checklist and lesson text | Approve per batch, as with earlier plans |
 | 6 | Turning each switch on in production | After each is walked as a guest and signed in |
-| 7 | Build NS-8 (USAJOBS listings) at all | Not now. Revisit if someone in the family wants federal work |
-| 8 | The words of *Put it to use* and *What I've learned* (`lib/models/put_to_use/put_to_use_texts.dart`, the Help topic, the ten directory sections in `content/pathways/pathway_directory.json`) | Approve, then turn on |
-| 9 | The privacy policy sentence for *What I've learned* (§14.4) | Approve the wording before `learning.learned_items` goes on |
-| 10 | Turning `learning.put_it_to_use` and `learning.learned_items` on in production | After the owner's yes on 8 and 9; both were walked locally as a guest and signed in |
+| 7 | Build NS-8 (USAJOBS listings) at all | **Decided 2026-12-10: build it, switch off.** The owner has no USAJOBS key yet and will register one later; until then it stays off |
+| 8 | The words of *Put it to use* and *What I've learned* (`lib/models/put_to_use/put_to_use_texts.dart`, the Help topic, the ten directory sections in `content/pathways/pathway_directory.json`) | Approve, then turn on **Approved 2026-12-10.** |
+| 9 | The privacy policy sentence for *What I've learned* (§14.4) | Approve the wording before `learning.learned_items` goes on **Approved 2026-12-10.** |
+| 10 | Turning `learning.put_it_to_use` and `learning.learned_items` on in production | After the owner's yes on 8 and 9; both were walked locally as a guest and signed in **Approved 2026-12-10.** |
 
 ---
 
@@ -373,9 +373,9 @@ Each section page lists what LearningApp already has for it (only where that thi
 
 Title, kind, where, month finished, and finished / nearly finished / still learning; at most 50. Signed in with an account: `public.learner_learned_items` (owner-read-only RLS, no direct writes, removed with the account), written by `save_learned_item` and removed by `delete_learned_item` (the latter works with the switch off). Guests and anonymous sign-ins: this browser only (`learned_items_v1.` in SharedPreferences, removed by *Delete my account*), with **Move to my account** after logging in. Never on a child's profile. Self-reported: never checked and **never readiness evidence**. It orders the sections (licences and exams put *Get your licence* first, a hobby puts *Your hobby or sport* first), fills the AI words, and **Add to my résumé** copies an item to the device-only résumé for the learner to edit. No analytics.
 
-### 14.4 Privacy policy sentence (for the owner's yes)
+### 14.4 Privacy policy sentence (approved 2026-12-10, in the privacy policy §2.1)
 
-Proposed for §2.3, after the résumé builder:
+In §2.1 (it is kept in the account, so not §2.3, which is for what stays on the device):
 
 > **What I've learned (when offered)**: if you list what you have learned, here or elsewhere (a title, its kind, where, the month you finished and whether it is finished), we keep it in your account when you are signed in, and only you can read it; as a guest it stays in this browser. We never check it, it never counts toward readiness, and it is not part of analytics. You can delete any item at any time, and deleting your account removes the list. The words offered for talking your plan through with an AI are made on your device: we send nothing to any AI, and what you paste into one is covered by that service's own terms.
 

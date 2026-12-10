@@ -6,7 +6,7 @@
 
 **Status:** Draft / Pending Operational & Legal Verification  
 **Effective Date:** Pending Public Launch  
-**Last Revised:** December 2026 (§2.3 résumé builder kept on the device; earlier: §2.4 product analytics described as four kinds of information; searches, official links, failures, first answers, simulations and lesson comparisons in optional product analytics; §2.7 outside AI assistants)  
+**Last Revised:** December 2026 (§2.1 What I've learned, approved 2026-12-10; earlier: §2.3 résumé builder kept on the device; §2.4 product analytics described as four kinds of information; searches, official links, failures, first answers, simulations and lesson comparisons in optional product analytics; §2.7 outside AI assistants)  
 **Application:** LearningApp (`RACCHUS/LearningApp`)  
 
 ---
@@ -28,6 +28,7 @@ Our core privacy principles:
 ### 2.1 Information You Provide Directly
 - **Account Registration**: Email address and display name when creating an authenticated account.
 - **User-Created Content**: Custom private learning goals, self-reported pathway checklist milestones, notes, and private study collections.
+- **What I've learned (when offered)**: if you list what you have learned, here or elsewhere (a title, its kind, where, the month you finished and whether it is finished), we keep it in your account when you are signed in, and only you can read it; as a guest it stays in this browser. We never check it, it never counts toward readiness, and it is not part of analytics. You can delete any item at any time, and deleting your account removes the list. The words offered for talking your plan through with an AI are made on your device: we send nothing to any AI, and what you paste into one is covered by that service's own terms.
 - **Community Contributions (Adults $\ge 18$ only — Disabled during Phase 0)**: Questions, answers, comments, and feedback submitted to public community areas once public UGC is enabled.
 - **Moderation Reports**: Information submitted when flagging inappropriate content or requesting review.
 
