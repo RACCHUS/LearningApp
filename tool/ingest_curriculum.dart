@@ -914,6 +914,9 @@ Map<String, dynamic> _prepareManifestPayload({
   // 1. Target & TargetVersion
   final target = Map<String, dynamic>.from(manifest['target'] as Map? ?? {});
   target['slug'] = targetSlug;
+  // What the goal needs first (figure-it-out plan §12.4) travels in the
+  // version's metadata, which the app already reads; never a lock.
+  final needsFirst = target.remove('needs_first');
 
   final targetVersionRaw = manifest['target_version'] as Map?;
   final targetVersion = Map<String, dynamic>.from(targetVersionRaw ?? {});
@@ -982,6 +985,10 @@ Map<String, dynamic> _prepareManifestPayload({
 
   if (manifestHasSimulationItems && !versionMetadata.containsKey('bank')) {
     versionMetadata['bank'] = 'simulation_exam';
+  }
+
+  if (needsFirst is List && needsFirst.isNotEmpty) {
+    versionMetadata['needs_first'] = [for (final n in needsFirst) n.toString()];
   }
 
   targetVersion['metadata'] = versionMetadata;
