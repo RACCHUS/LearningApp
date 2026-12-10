@@ -101,7 +101,7 @@
       "next": "a_for", "skip": "a_for"
     },
     "a_for": {
-      "kind": "pick_one",
+      "kind": "pick_one", "purpose": true,
       "text": "What's it for?", "spoken": "What's it for?",
       "skip": "a_direction",
       "answers": [
@@ -127,7 +127,7 @@
       "next": "b_want", "skip": "b_want"
     },
     "b_want": {
-      "kind": "pick_one",
+      "kind": "pick_one", "purpose": true,
       "text": "What do you want from it?", "spoken": "What do you want from it?",
       "skip": "b_options",
       "answers": [
@@ -165,7 +165,7 @@
       "next": "c_need", "skip": "c_need"
     },
     "c_need": {
-      "kind": "pick_one",
+      "kind": "pick_one", "purpose": true,
       "text": "What do you need help with?", "spoken": "What do you need help with?",
       "skip": "c_overview_level",
       "answers": [
@@ -189,7 +189,7 @@
       "next": "d_need", "skip": "d_need"
     },
     "d_need": {
-      "kind": "pick_one",
+      "kind": "pick_one", "purpose": true,
       "text": "What do you need?", "spoken": "What do you need?",
       "skip": "d_study_level",
       "answers": [
@@ -283,7 +283,7 @@
       "next": "g_adult_for", "skip": "g_adult_for"
     },
     "g_adult_for": {
-      "kind": "pick_one",
+      "kind": "pick_one", "purpose": true,
       "text": "What's it for?", "spoken": "What's it for?",
       "skip": "g_adult_direction",
       "answers": [

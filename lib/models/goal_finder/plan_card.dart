@@ -111,14 +111,11 @@ class PlanBuilder {
     return (jobCode: jobCode, targetId: targetId, title: title);
   }
 
-  /// The pick_one answers given on the trail, except Step 1, ages and the
-  /// template questions: what it's for, what they need.
+  /// What it's for and what they need: the answers to the questions the
+  /// map marks as purpose questions, in order.
   List<MapAnswer> purposes(InterviewState s) => [
     for (final e in s.onTrail)
-      if (e.key != map.start &&
-          map.questions[e.key]!.template == null &&
-          map.questions[e.key]!.kind == QuestionKind.pickOne &&
-          !map.questions[e.key]!.answers.any((a) => a.child || a.teen))
+      if (map.questions[e.key]!.purpose)
         if (engine.pickedAnswer(s, e.key) case final a?) a,
   ];
 
@@ -342,8 +339,11 @@ class PlanBuilder {
   static String _stateName(String code) => PathwayTexts.states[code] ?? code;
 }
 
-/// Jobs in the picked areas that fit the picked interests best, for the
-/// job suggestions (plan §3.4 B). Never sorted by pay.
+/// Jobs in the picked areas for the job ideas (plan §3.4 B): the best
+/// interest fit for each length of training, quickest first, so a learner
+/// sees a few months, a year or two and a degree side by side instead of
+/// only the longest paths (which usually fit interests best). Then the best
+/// fits left. Never sorted by pay.
 List<OnetJob> suggestJobs(
   OnetJobWords words,
   JobFinderData? finder,
@@ -374,5 +374,23 @@ List<OnetJob> suggestJobs(
         final byFit = fit(b).compareTo(fit(a));
         return byFit != 0 ? byFit : a.title.compareTo(b.title);
       });
-  return jobs.take(limit).toList();
+  const bands = [
+    {1, 2},
+    {3},
+    {4, 5},
+  ];
+  final picked = <OnetJob>[];
+  for (final band in bands) {
+    for (final j in jobs) {
+      if (band.contains(finder?.byCode[j.code]?.zone)) {
+        picked.add(j);
+        break;
+      }
+    }
+  }
+  for (final j in jobs) {
+    if (picked.length >= limit) break;
+    if (!picked.contains(j)) picked.add(j);
+  }
+  return picked.take(limit).toList();
 }

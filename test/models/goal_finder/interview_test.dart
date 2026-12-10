@@ -316,6 +316,11 @@ void main() {
       );
       expect(some.steps.first.route, '/target/bio');
       expect(some.aimDetail, 'Something to explore together');
+      expect(
+        some.why,
+        'You said you like science.',
+        reason: '"My child" and the age are not reasons',
+      );
     });
 
     test('"why this fits" uses only the learner\'s own answers', () {
@@ -337,63 +342,58 @@ void main() {
   });
 
   group('job suggestions', () {
-    test('only the picked groups, best interest fit first, never by pay', () {
+    test('only the picked groups; the best fit for each length of '
+        'training, quickest first; never by pay', () {
+      // code, title, zone, Social score (the caring tile is Social only).
+      const rows = [
+        ('29-1071.00', 'Physician Assistants', 5, 7.0),
+        ('29-1215.00', 'Family Medicine Physicians', 5, 6.9),
+        ('29-1141.00', 'Registered Nurses', 3, 6.0),
+        ('31-1131.00', 'Nursing Assistants', 2, 5.0),
+        ('47-2111.00', 'Electricians', 3, 7.0),
+      ];
       final words = OnetJobWords(
         release: 'O*NET 31.0',
         credit: 'c',
-        jobs: const [
-          OnetJob(
-            code: '29-1141.00',
-            title: 'Registered Nurses',
-            skills: [],
-            tasks: [],
-          ),
-          OnetJob(
-            code: '29-1071.00',
-            title: 'Physician Assistants',
-            skills: [],
-            tasks: [],
-          ),
-          OnetJob(
-            code: '47-2111.00',
-            title: 'Electricians',
-            skills: [],
-            tasks: [],
-          ),
+        jobs: [
+          for (final r in rows)
+            OnetJob(code: r.$1, title: r.$2, skills: const [], tasks: const []),
         ],
       );
       final finder = JobFinderData(
         release: 'O*NET 31.0',
         credit: 'c',
         interestAreas: map.interestAreas,
-        byCode: const {
-          '29-1141.00': JobFinderEntry(
-            code: '29-1141.00',
-            zone: 3,
-            interests: [2, 4, 1, 6, 2, 4],
-            names: [],
-          ),
-          '29-1071.00': JobFinderEntry(
-            code: '29-1071.00',
-            zone: 5,
-            interests: [2, 6, 1, 7, 2, 3],
-            names: [],
-          ),
-          '47-2111.00': JobFinderEntry(
-            code: '47-2111.00',
-            zone: 3,
-            interests: [7, 3, 1, 1, 2, 3],
-            names: [],
-          ),
+        byCode: {
+          for (final r in rows)
+            r.$1: JobFinderEntry(
+              code: r.$1,
+              zone: r.$3,
+              interests: [1, 1, 1, r.$4, 1, 1],
+              names: const [],
+            ),
         },
       );
       final jobs = suggestJobs(words, finder, [
         map.tile('caring')!,
       ], map.interestAreas);
       expect(jobs.map((j) => j.title), [
-        'Physician Assistants',
+        'Nursing Assistants',
         'Registered Nurses',
+        'Physician Assistants',
       ]);
+      final two = suggestJobs(
+        words,
+        finder,
+        [map.tile('caring')!],
+        map.interestAreas,
+        limit: 4,
+      );
+      expect(
+        two.last.title,
+        'Family Medicine Physicians',
+        reason: 'then the best fits left',
+      );
     });
 
     test('job zones in plain words', () {

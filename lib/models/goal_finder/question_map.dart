@@ -121,6 +121,7 @@ class MapQuestion {
     this.search = const [],
     this.child = false,
     this.teen = false,
+    this.purpose = false,
   });
 
   final String id;
@@ -148,6 +149,10 @@ class MapQuestion {
   final List<String> search;
   final bool child;
   final bool teen;
+
+  /// Asks what it's for or what they need: its answer is quoted in
+  /// "Why this fits".
+  final bool purpose;
 }
 
 /// Where a run ends.
@@ -233,6 +238,7 @@ class QuestionMap {
         ],
         child: raw['child'] == true,
         teen: raw['teen'] == true,
+        purpose: raw['purpose'] == true,
       );
     }
     return QuestionMap(
