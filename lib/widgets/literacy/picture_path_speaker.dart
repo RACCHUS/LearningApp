@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/audio_state.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/services/picture_path_sounds/picture_path_sounds.dart';
 import 'package:learning_pwa/services/audio_service.dart';
 
 /// The one speaker in the pictures path's app bar
@@ -59,6 +60,7 @@ class _PicturePathSpeakerState extends ConsumerState<PicturePathSpeaker> {
     final icon = Icon(_talking ? Icons.stop_rounded : Icons.volume_up_rounded);
     final tooltip = _talking ? 'Stop' : 'Hear this again';
     void onPressed() {
+      ref.read(picturePathSoundsProvider).tap();
       if (_talking) {
         ref.read(preReaderProvider.notifier).stop();
       } else {

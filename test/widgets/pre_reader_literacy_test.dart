@@ -59,7 +59,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
-    SharedPreferences.setMockInitialValues({});
+    // The first try (research rule 36) is tested in
+    // pre_reader_pictures_path_test.dart; here it is already done.
+    SharedPreferences.setMockInitialValues({
+      for (final track in PreReaderTrack.values)
+        FoundationalLiteracyScreen.firstTryDoneKey(track): true,
+    });
     installFakeTtsChannel();
   });
 
@@ -216,18 +221,18 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        fakeAudio.spoken.any((s) => s.contains('Tap the picture that starts with A!')),
+        fakeAudio.spoken.any((s) => s.contains('Tap the picture that starts with A.')),
         isTrue,
       );
 
-      // Tap the prompt repeat icon
-      final promptSpeaker = find.byTooltip('Listen to instruction');
-      expect(promptSpeaker, findsOneWidget);
-      await tester.tap(promptSpeaker);
+      // The instruction's words speak when touched (research rule 17).
+      final promptWords = find.byKey(const Key('phonics-goal-words'));
+      expect(promptWords, findsOneWidget);
+      await tester.tap(promptWords);
       await tester.pumpAndSettle();
 
       expect(
-        fakeAudio.spoken.any((s) => s == 'Tap the picture that starts with A!'),
+        fakeAudio.spoken.any((s) => s == 'Tap the picture that starts with A.'),
         isTrue,
       );
 
@@ -245,7 +250,7 @@ void main() {
         await tester.tap(wrongCard);
         await tester.pumpAndSettle();
         expect(
-          fakeAudio.spoken.any((s) => s.contains('Hammer does not start with A')),
+          fakeAudio.spoken.any((s) => s == 'Hammer. Not that one. Try again.'),
           isTrue,
         );
       }
@@ -259,7 +264,7 @@ void main() {
       // Word 'Apple' is revealed upon matching
       expect(find.text('Apple'), findsOneWidget);
       expect(
-        fakeAudio.spoken.any((s) => s.contains('Yes! Apple starts with A! Great job!')),
+        fakeAudio.spoken.any((s) => s == "That's right. Apple starts with A."),
         isTrue,
       );
     });

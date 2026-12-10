@@ -123,8 +123,12 @@ void main() {
     // The question is spoken as the screen opens.
     expect(audio.spoken.last, WhoIsLearningScreen.question);
 
-    // One tap on a picture goes straight in: no separate Start button.
+    // One tap on a picture chooses; then the hand-over (research rule 33)
+    // leaves the next tap to the learner.
     await tester.tap(find.byKey(const Key('pre-reader-youth-card')));
+    await tester.pumpAndSettle();
+    expect(audio.spoken.last, WhoIsLearningScreen.handOver);
+    await tester.tap(find.byKey(const Key('who-your-turn')));
     await tester.pumpAndSettle();
     expect(find.text('Literacy destination'), findsOneWidget);
   });

@@ -108,6 +108,17 @@ def announced(page: Page, pattern):
     return page.get_by_text(pattern).or_(page.get_by_label(pattern)).first
 
 
+def choose_grown_up(page: Page):
+    """On "who is learning": pick the grown-ups, then the hand-over page
+    (docs/ui/learn.md §5.1F) leaves the next tap, the big hand, to the
+    learner."""
+    page.get_by_role("button", name="Grown-up", exact=True).click()
+    expect(page.get_by_text("Now it's your turn", exact=True)).to_be_visible()
+    expect_route(page, "/literacy/who")
+    page.get_by_role("button", name="Start", exact=True).click()
+    expect_route(page, "/literacy")
+
+
 def rail(page: Page, label: str):
     # NavigationRail destinations: "Library\nTab 2 of 3"
     return page.get_by_role("button", name=re.compile(rf"^{label}\b"))
@@ -127,15 +138,15 @@ def test_guest_navigation_and_explicit_pre_reader_routing(page: Page):
         expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
 
     # Explicit pre-reader entry: the big book picture opens "who is
-    # learning", which speaks its question; one tap on a picture goes in.
+    # learning", which speaks its question; one tap on a picture chooses,
+    # and the learner's own tap on the hand-over page goes in.
     page.get_by_role("button", name=re.compile("Start with pictures", re.IGNORECASE)).click()
     expect_route(page, "/literacy/who")
     expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
     # Its own speaker ("Stop" while it talks) replaces the floating
     # controls, which would cover the pictures here.
     expect(page.get_by_role("button", name=re.compile(r"^(Stop|Hear this again)$"))).to_be_visible()
-    page.get_by_role("button", name="Grown-up", exact=True).click()
-    expect_route(page, "/literacy")
+    choose_grown_up(page)
     # The start screen keeps Help and offers three pictures plus More.
     expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
     expect(page.get_by_role("button", name="More", exact=True)).to_be_visible()
@@ -237,8 +248,7 @@ def test_guest_phone_sees_the_reading_card_without_scrolling(page: Page, height:
 
     book.click()
     expect_route(page, "/literacy/who")
-    page.get_by_role("button", name="Grown-up", exact=True).click()
-    expect_route(page, "/literacy")
+    choose_grown_up(page)
     more = page.get_by_role("button", name="More", exact=True)
     expect(more).to_be_visible()
     box = more.bounding_box()
@@ -286,8 +296,7 @@ def test_pictures_path_tap_to_hear_on_a_fresh_visit(page: Page, size: tuple[int,
     # Before the pictures path is chosen, readers never see it.
     expect(page.get_by_role("button", name="Tap to hear", exact=True)).to_have_count(0)
     page.get_by_role("button", name="Start with pictures", exact=True).click()
-    page.get_by_role("button", name="Grown-up", exact=True).click()
-    expect_route(page, "/literacy")
+    choose_grown_up(page)
 
     open_app(page, "/learn", reload=True)  # a new page: no tap yet
     speaker = page.get_by_role("button", name="Tap to hear", exact=True)
@@ -320,6 +329,53 @@ def test_pictures_path_tap_to_hear_on_a_fresh_visit(page: Page, size: tuple[int,
     expect(speaker).to_have_count(0)
 
 
+@pytest.mark.parametrize("size", [(375, 667), (1280, 800)], ids=["phone", "desktop"])
+def test_pictures_path_watch_how_demo(page: Page, size: tuple[int, int]):
+    """docs/ui/learn.md §5.1A, "Watch how" (research rule 35): a short demo
+    offered on "who is learning", never on Learn home. The tap that opens it
+    lets it speak the screens' own lines; Skip stops it and goes back. After
+    a reload straight onto it, it says nothing until its play button is
+    tapped."""
+    width, height = size
+    page.set_viewport_size({"width": width, "height": height})
+    page.context.add_init_script(_FRESH_VISIT_SOUND_RULES)
+    open_app(page)
+    expect(page.get_by_role("button", name="Watch how", exact=True)).to_have_count(0)
+    page.get_by_role("button", name="Start with pictures", exact=True).click()
+    expect_route(page, "/literacy/who")
+    watch = page.get_by_role("button", name="Watch how", exact=True)
+    expect(watch).to_be_visible()
+    box = watch.bounding_box()
+    assert box["height"] >= 48 and box["y"] + box["height"] <= height, (box, height)
+
+    page.evaluate("window.__spoken = []")
+    watch.click()
+    skip = page.get_by_role("button", name="Skip", exact=True)
+    expect(skip).to_be_visible()
+    expect(announced(page, re.compile(r"^Watch how: a grown-up taps the book"))).to_be_visible()
+    page.wait_for_function("window.__spoken.some(t => t.startsWith('Learn to read and write'))")
+    page.wait_for_function(
+        "window.__spoken.some(t => t.startsWith('Who is learning?'))", timeout=15_000
+    )
+    skip.click()
+    expect(page.get_by_role("button", name="Grown-up", exact=True)).to_be_visible()
+    expect_route(page, "/literacy/who")
+    # Nothing more from the demo once it is skipped.
+    spoken = page.evaluate("window.__spoken.length")
+    page.wait_for_timeout(2_000)
+    assert page.evaluate("window.__spoken.length") == spoken
+
+    # A reload straight onto the demo: no tap yet, so nothing is spoken
+    # until the play button is tapped.
+    open_app(page, "/literacy/watch", reload=True)
+    play = page.get_by_role("button", name="Play", exact=True)
+    expect(play).to_be_visible()
+    page.wait_for_timeout(1_000)
+    assert page.evaluate("window.__spoken") == []
+    play.click()
+    page.wait_for_function("window.__spoken.some(t => t.startsWith('Learn to read and write'))")
+
+
 def test_browser_back_right_after_opening_the_pictures_path_keeps_learn(page: Page):
     """Learn opens the pictures path with go(), which replaces the app shell.
     A browser Back while the new screen was still appearing used to mount a
@@ -329,8 +385,7 @@ def test_browser_back_right_after_opening_the_pictures_path_keeps_learn(page: Pa
     page.set_viewport_size({"width": 375, "height": 667})
     open_app(page)
     page.get_by_role("button", name="Start with pictures", exact=True).click()
-    page.get_by_role("button", name="Grown-up", exact=True).click()
-    expect_route(page, "/literacy")
+    choose_grown_up(page)
     open_app(page, "/learn", reload=True)
     book = page.get_by_role("button", name="Continue with pictures", exact=True)
     for _ in range(3):  # the old bug showed about half the time
