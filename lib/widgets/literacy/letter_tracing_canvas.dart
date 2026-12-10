@@ -2,6 +2,7 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/services/picture_path_sounds/picture_path_sounds.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 
 import 'package:learning_pwa/models/letter_stroke_data.dart';
@@ -49,6 +50,8 @@ class _LetterTracingCanvasState extends ConsumerState<LetterTracingCanvas>
     )..repeat();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Unless the learner wants sound only when they tap the speaker.
+      if (!mounted || !ref.read(preReaderProvider).autoSpeakScreens) return;
       ref
           .read(preReaderProvider.notifier)
           .speak('Trace the letter ${widget.letter} with your finger.');
@@ -119,6 +122,8 @@ class _LetterTracingCanvasState extends ConsumerState<LetterTracingCanvas>
       setState(() {
         _isComplete = true;
       });
+      // The wordless "right" sound (research rule 18).
+      ref.read(picturePathSoundsProvider).right();
       _confettiController.play();
       ref
           .read(preReaderProvider.notifier)

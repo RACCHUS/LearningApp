@@ -178,7 +178,7 @@ Gate `learning.scratchpad` (OFF) plus a Settings opt-in. One blank pad per quest
 <!-- map-ref path="lib/screens/literacy/life_milestones_screen.dart" role="owner" lines="40-61" -->
 - Speak on open: `who_is_learning_screen.dart`, `foundational_literacy_screen.dart`, `life_milestones_screen.dart`, `life_domains_screen.dart` 40-60.
 <!-- map-ref path="test/widgets/pre_reader_literacy_test.dart" role="test" -->
-- Tests: `pre_reader_pictures_path_test.dart` (card, who, start page), `phase_5_pwa_ux_test.dart`, `pre_reader_audio_service_test.dart`.
+- Tests: `pre_reader_pictures_path_test.dart` (also §5.1F feedback, `picture_path_feedback.dart`), `pre_reader_audio_service_test.dart`.
 
 ## Help {#help}
 

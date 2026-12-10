@@ -108,6 +108,17 @@ def announced(page: Page, pattern):
     return page.get_by_text(pattern).or_(page.get_by_label(pattern)).first
 
 
+def choose_grown_up(page: Page):
+    """On "who is learning": pick the grown-ups, then the hand-over page
+    (docs/ui/learn.md §5.1F) leaves the next tap, the big hand, to the
+    learner."""
+    page.get_by_role("button", name="Grown-up", exact=True).click()
+    expect(page.get_by_text("Now it's your turn", exact=True)).to_be_visible()
+    expect_route(page, "/literacy/who")
+    page.get_by_role("button", name="Start", exact=True).click()
+    expect_route(page, "/literacy")
+
+
 def rail(page: Page, label: str):
     # NavigationRail destinations: "Library\nTab 2 of 3"
     return page.get_by_role("button", name=re.compile(rf"^{label}\b"))
@@ -127,15 +138,15 @@ def test_guest_navigation_and_explicit_pre_reader_routing(page: Page):
         expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
 
     # Explicit pre-reader entry: the big book picture opens "who is
-    # learning", which speaks its question; one tap on a picture goes in.
+    # learning", which speaks its question; one tap on a picture chooses,
+    # and the learner's own tap on the hand-over page goes in.
     page.get_by_role("button", name=re.compile("Start with pictures", re.IGNORECASE)).click()
     expect_route(page, "/literacy/who")
     expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
     # Its own speaker ("Stop" while it talks) replaces the floating
     # controls, which would cover the pictures here.
     expect(page.get_by_role("button", name=re.compile(r"^(Stop|Hear this again)$"))).to_be_visible()
-    page.get_by_role("button", name="Grown-up", exact=True).click()
-    expect_route(page, "/literacy")
+    choose_grown_up(page)
     # The start screen keeps Help and offers three pictures plus More.
     expect(page.get_by_role("button", name="Help", exact=True)).to_be_visible()
     expect(page.get_by_role("button", name="More", exact=True)).to_be_visible()
@@ -237,8 +248,7 @@ def test_guest_phone_sees_the_reading_card_without_scrolling(page: Page, height:
 
     book.click()
     expect_route(page, "/literacy/who")
-    page.get_by_role("button", name="Grown-up", exact=True).click()
-    expect_route(page, "/literacy")
+    choose_grown_up(page)
     more = page.get_by_role("button", name="More", exact=True)
     expect(more).to_be_visible()
     box = more.bounding_box()
@@ -286,8 +296,7 @@ def test_pictures_path_tap_to_hear_on_a_fresh_visit(page: Page, size: tuple[int,
     # Before the pictures path is chosen, readers never see it.
     expect(page.get_by_role("button", name="Tap to hear", exact=True)).to_have_count(0)
     page.get_by_role("button", name="Start with pictures", exact=True).click()
-    page.get_by_role("button", name="Grown-up", exact=True).click()
-    expect_route(page, "/literacy")
+    choose_grown_up(page)
 
     open_app(page, "/learn", reload=True)  # a new page: no tap yet
     speaker = page.get_by_role("button", name="Tap to hear", exact=True)
@@ -329,8 +338,7 @@ def test_browser_back_right_after_opening_the_pictures_path_keeps_learn(page: Pa
     page.set_viewport_size({"width": 375, "height": 667})
     open_app(page)
     page.get_by_role("button", name="Start with pictures", exact=True).click()
-    page.get_by_role("button", name="Grown-up", exact=True).click()
-    expect_route(page, "/literacy")
+    choose_grown_up(page)
     open_app(page, "/learn", reload=True)
     book = page.get_by_role("button", name="Continue with pictures", exact=True)
     for _ in range(3):  # the old bug showed about half the time

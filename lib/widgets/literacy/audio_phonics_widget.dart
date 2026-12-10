@@ -2,9 +2,19 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/phonics_item.dart';
+import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/services/picture_path_sounds/picture_path_sounds.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/widgets/literacy/picture_path_feedback.dart';
 
+/// "Tap the picture that starts with this letter."
+///
+/// Every tap makes a sound and a visible change; a right answer gets a
+/// gentle wordless "right" sound, a wrong one a soft "try again" sound and
+/// three steps of help: try again, then a hint, then the right picture lit
+/// up until it is chosen (docs/ui/accessibility/non-reader-research.md
+/// rule 18). Whatever is being spoken about lights up (rule 17).
 class AudioPhonicsWidget extends ConsumerStatefulWidget {
   final PhonicsItem item;
   final VoidCallback? onCompleted;
@@ -15,10 +25,14 @@ class AudioPhonicsWidget extends ConsumerStatefulWidget {
   ConsumerState<AudioPhonicsWidget> createState() => _AudioPhonicsWidgetState();
 }
 
-class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
+class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget>
+    with SpokenHighlight {
   late ConfettiController _confettiController;
   String? _selectedLabel;
   bool _isSuccess = false;
+  final TryAgainHelp _help = TryAgainHelp();
+
+  static const String _letterTarget = 'letter';
 
   @override
   void initState() {
@@ -27,9 +41,11 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
       duration: const Duration(seconds: 1),
     );
 
-    // Auto-announce on open if auto-speak is enabled
+    // Say the prompt on open, unless the learner wants sound only on tap.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _announcePrompt();
+      if (mounted && ref.read(preReaderProvider).autoSpeakScreens) {
+        _announcePrompt();
+      }
     });
   }
 
@@ -47,38 +63,66 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
         _selectedLabel = null;
         _isSuccess = false;
       });
-      _announcePrompt();
+      _help.reset();
+      if (ref.read(preReaderProvider).autoSpeakScreens) _announcePrompt();
     }
   }
 
-  void _announcePrompt() {
-    final notifier = ref.read(preReaderProvider.notifier);
-    notifier.speak(
-      'The letter ${widget.item.letter} makes the "${widget.item.phonemeSound}" sound. Tap the picture that starts with ${widget.item.letter}!',
-    );
+  bool get _youth => ref.read(preReaderProvider).track == PreReaderTrack.youth;
+
+  /// The goal, action last.
+  String get _goal => 'Tap the picture that starts with ${widget.item.letter}.';
+
+  String get _prompt =>
+      'The letter ${widget.item.letter} makes the '
+      '"${widget.item.phonemeSound}" sound. $_goal';
+
+  String get _hint =>
+      'Say the name of each picture, and listen for '
+      '"${widget.item.phonemeSound}" at the start.';
+
+  void _announcePrompt() => speakHighlighted(_letterTarget, _prompt);
+
+  void _speakAnchor(PhonicsAnchor anchor) {
+    ref.read(picturePathSoundsProvider).tap();
+    speakHighlighted(anchor.label, anchor.label);
   }
 
-  void _onCardTapped(PhonicsAnchor anchor) async {
-    final notifier = ref.read(preReaderProvider.notifier);
-
-    setState(() {
-      _selectedLabel = anchor.label;
-    });
+  void _onCardTapped(PhonicsAnchor anchor) {
+    if (_isSuccess) {
+      // Already answered: the picture just says its name.
+      _speakAnchor(anchor);
+      return;
+    }
+    final sounds = ref.read(picturePathSoundsProvider);
+    final letter = widget.item.letter;
+    setState(() => _selectedLabel = anchor.label);
 
     if (anchor.isCorrect) {
-      setState(() {
-        _isSuccess = true;
-      });
-      _confettiController.play();
-      await notifier.speak(
-        'Yes! ${anchor.label} starts with ${widget.item.letter}! Great job!',
+      sounds.right();
+      setState(() => _isSuccess = true);
+      // Grown-ups get plain words and no confetti (research rule 21).
+      if (_youth) _confettiController.play();
+      speakHighlighted(
+        anchor.label,
+        _youth
+            ? 'Yes! ${anchor.label} starts with $letter!'
+            : 'That\'s right. ${anchor.label} starts with $letter.',
       );
       widget.onCompleted?.call();
-    } else {
-      await notifier.speak(
-        '${anchor.label}. ${anchor.label} does not start with ${widget.item.letter}. Tap the picture that starts with ${widget.item.letter}!',
-      );
+      return;
     }
+
+    sounds.tryAgain();
+    final step = _help.wrong();
+    final notThat = '${anchor.label}. Not that one.';
+    setState(() {});
+    speakHighlighted(anchor.label, switch (step) {
+      TryAgainStep.tryAgain => '$notThat Try again.',
+      TryAgainStep.hint => '$notThat $_goal $_hint',
+      TryAgainStep.showAnswer =>
+        '$notThat $_hint Tap the picture that is lit up.',
+    });
   }
 
   @override
@@ -114,32 +158,36 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                     Expanded(
                       child: InkWell(
                         onTap: () {
-                          ref
-                              .read(preReaderProvider.notifier)
-                              .speak(
-                                'The letter ${widget.item.letter} makes the "${widget.item.phonemeSound}" sound. Tap the picture that starts with ${widget.item.letter}!',
-                              );
+                          ref.read(picturePathSoundsProvider).tap();
+                          _announcePrompt();
                         },
                         borderRadius: BorderRadius.circular(
                           DesignTokens.radiusLg,
                         ),
                         child: Row(
                           children: [
-                            Container(
-                              width: 64,
-                              height: 64,
-                              decoration: BoxDecoration(
-                                color: colorScheme.primaryContainer,
-                                borderRadius: BorderRadius.circular(
-                                  DesignTokens.radiusLg,
-                                ),
+                            PicturePathGlow(
+                              key: const Key('phonics-letter-glow'),
+                              on: spokenTarget == _letterTarget,
+                              borderRadius: BorderRadius.circular(
+                                DesignTokens.radiusLg,
                               ),
-                              alignment: Alignment.center,
-                              child: Text(
-                                widget.item.letter,
-                                style: theme.textTheme.displaySmall?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: colorScheme.onPrimaryContainer,
+                              child: Container(
+                                width: 64,
+                                height: 64,
+                                decoration: BoxDecoration(
+                                  color: colorScheme.primaryContainer,
+                                  borderRadius: BorderRadius.circular(
+                                    DesignTokens.radiusLg,
+                                  ),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  widget.item.letter,
+                                  style: theme.textTheme.displaySmall?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: colorScheme.onPrimaryContainer,
+                                  ),
                                 ),
                               ),
                             ),
@@ -172,11 +220,8 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                       icon: const Icon(Icons.volume_up, size: 28),
                       tooltip: 'Listen to instructions',
                       onPressed: () {
-                        ref
-                            .read(preReaderProvider.notifier)
-                            .speak(
-                              'The letter ${widget.item.letter} makes the "${widget.item.phonemeSound}" sound. Tap the picture that starts with ${widget.item.letter}!',
-                            );
+                        ref.read(picturePathSoundsProvider).tap();
+                        _announcePrompt();
                       },
                     ),
                   ],
@@ -185,30 +230,37 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                 const Divider(),
                 const SizedBox(height: DesignTokens.space4),
 
-                Row(
-                  children: [
-                    Icon(Icons.touch_app, size: 22, color: colorScheme.primary),
-                    const SizedBox(width: DesignTokens.space2),
-                    Expanded(
-                      child: Text(
-                        'Tap the picture that starts with ${widget.item.letter}:',
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
+                // Words that are on screen speak when touched (rule 17).
+                InkWell(
+                  key: const Key('phonics-goal-words'),
+                  borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+                  onTap: () {
+                    ref.read(picturePathSoundsProvider).tap();
+                    speakHighlighted(_letterTarget, _goal);
+                  },
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.touch_app,
+                          size: 22,
+                          color: colorScheme.primary,
                         ),
-                      ),
+                        const SizedBox(width: DesignTokens.space2),
+                        Expanded(
+                          child: Text(
+                            'Tap the picture that starts with ${widget.item.letter}:',
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        const Icon(Icons.volume_up, size: 22),
+                        const SizedBox(width: DesignTokens.space2),
+                      ],
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.volume_up, size: 22),
-                      tooltip: 'Listen to instruction',
-                      onPressed: () {
-                        ref
-                            .read(preReaderProvider.notifier)
-                            .speak(
-                              'Tap the picture that starts with ${widget.item.letter}!',
-                            );
-                      },
-                    ),
-                  ],
+                  ),
                 ),
                 const SizedBox(height: DesignTokens.space4),
 
@@ -225,133 +277,153 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                         final isCorrectCard = isSelected && anchor.isCorrect;
                         final isRevealed =
                             (_isSuccess && anchor.isCorrect) || isCorrectCard;
+                        // After two wrong tries, the right picture glows
+                        // until it is chosen.
+                        final glow =
+                            spokenTarget == anchor.label ||
+                            (_help.showingAnswer &&
+                                anchor.isCorrect &&
+                                !_isSuccess);
 
                         return SizedBox(
                           width: isNarrow
                               ? (constraints.maxWidth - 20) / 2
                               : 124,
-                          child: Material(
-                            color: isCorrectCard
-                                ? Colors.green.withValues(alpha: 0.15)
-                                : colorScheme.surfaceContainerHigh,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                DesignTokens.radiusLg,
-                              ),
-                              side: BorderSide(
-                                color: isCorrectCard
-                                    ? Colors.green
-                                    : (isSelected && !anchor.isCorrect
-                                          ? colorScheme.error
-                                          : colorScheme.outlineVariant),
-                                width: isSelected ? 2 : 1,
-                              ),
+                          child: PicturePathGlow(
+                            key: Key('anchor-glow-${anchor.label}'),
+                            on: glow,
+                            borderRadius: BorderRadius.circular(
+                              DesignTokens.radiusLg,
                             ),
-                            child: InkWell(
-                              key: Key('anchor-card-${anchor.label}'),
-                              borderRadius: BorderRadius.circular(
-                                DesignTokens.radiusLg,
-                              ),
-                              onTap: () => _onCardTapped(anchor),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: DesignTokens.space2,
-                                  vertical: DesignTokens.space2,
+                            child: Material(
+                              color: isCorrectCard
+                                  ? Colors.green.withValues(alpha: 0.15)
+                                  : colorScheme.surfaceContainerHigh,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  DesignTokens.radiusLg,
                                 ),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Align(
-                                      alignment: Alignment.topRight,
-                                      child: IconButton(
-                                        key: Key(
-                                          'anchor-listen-${anchor.label}',
+                                side: BorderSide(
+                                  color: isCorrectCard
+                                      ? Colors.green
+                                      : (isSelected && !anchor.isCorrect
+                                            ? colorScheme.error
+                                            : colorScheme.outlineVariant),
+                                  width: isSelected ? 2 : 1,
+                                ),
+                              ),
+                              child: InkWell(
+                                key: Key('anchor-card-${anchor.label}'),
+                                borderRadius: BorderRadius.circular(
+                                  DesignTokens.radiusLg,
+                                ),
+                                onTap: () => _onCardTapped(anchor),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: DesignTokens.space2,
+                                    vertical: DesignTokens.space2,
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Align(
+                                        alignment: Alignment.topRight,
+                                        child: IconButton(
+                                          key: Key(
+                                            'anchor-listen-${anchor.label}',
+                                          ),
+                                          icon: const Icon(
+                                            Icons.volume_up,
+                                            size: 20,
+                                          ),
+                                          // 48 dp, like every target here.
+                                          constraints: const BoxConstraints(
+                                            minWidth: 48,
+                                            minHeight: 48,
+                                          ),
+                                          tooltip: 'Hear "${anchor.label}"',
+                                          onPressed: () => _speakAnchor(anchor),
                                         ),
-                                        icon: const Icon(
-                                          Icons.volume_up,
-                                          size: 20,
-                                        ),
-                                        padding: EdgeInsets.zero,
-                                        constraints: const BoxConstraints(
-                                          minWidth: 28,
-                                          minHeight: 28,
-                                        ),
-                                        tooltip: 'Hear "${anchor.label}"',
-                                        onPressed: () {
-                                          ref
-                                              .read(preReaderProvider.notifier)
-                                              .speak(anchor.label);
-                                        },
                                       ),
-                                    ),
-                                    Text(
-                                      anchor.emoji,
-                                      style: const TextStyle(fontSize: 44),
-                                    ),
-                                    const SizedBox(height: DesignTokens.space2),
-                                    if (isRevealed)
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          const Icon(
-                                            Icons.check_circle,
-                                            size: 15,
-                                            color: Colors.green,
-                                          ),
-                                          const SizedBox(width: 4),
-                                          Flexible(
-                                            child: Text(
-                                              anchor.label,
-                                              style: theme.textTheme.labelLarge
-                                                  ?.copyWith(
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Colors.green,
-                                                  ),
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ),
-                                        ],
-                                      )
-                                    else
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 3,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: colorScheme
-                                              .surfaceContainerHighest
-                                              .withValues(alpha: 0.6),
-                                          borderRadius: BorderRadius.circular(
-                                            DesignTokens.radiusSm,
-                                          ),
-                                        ),
-                                        child: Row(
+                                      Text(
+                                        anchor.emoji,
+                                        style: const TextStyle(fontSize: 44),
+                                      ),
+                                      const SizedBox(
+                                        height: DesignTokens.space2,
+                                      ),
+                                      if (isRevealed)
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
-                                            Icon(
-                                              Icons.touch_app,
-                                              size: 13,
-                                              color: colorScheme.primary,
+                                            const Icon(
+                                              Icons.check_circle,
+                                              size: 15,
+                                              color: Colors.green,
                                             ),
-                                            const SizedBox(width: 3),
-                                            Text(
-                                              'Tap',
-                                              style: theme.textTheme.labelSmall
-                                                  ?.copyWith(
-                                                    fontSize: 11,
-                                                    fontWeight: FontWeight.bold,
-                                                    color: colorScheme
-                                                        .onSurfaceVariant,
-                                                  ),
+                                            const SizedBox(width: 4),
+                                            Flexible(
+                                              child: Text(
+                                                anchor.label,
+                                                style: theme
+                                                    .textTheme
+                                                    .labelLarge
+                                                    ?.copyWith(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: Colors.green,
+                                                    ),
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
                                             ),
                                           ],
+                                        )
+                                      else
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 8,
+                                            vertical: 3,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: colorScheme
+                                                .surfaceContainerHighest
+                                                .withValues(alpha: 0.6),
+                                            borderRadius: BorderRadius.circular(
+                                              DesignTokens.radiusSm,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Icon(
+                                                Icons.touch_app,
+                                                size: 13,
+                                                color: colorScheme.primary,
+                                              ),
+                                              const SizedBox(width: 3),
+                                              Text(
+                                                'Tap',
+                                                style: theme
+                                                    .textTheme
+                                                    .labelSmall
+                                                    ?.copyWith(
+                                                      fontSize: 11,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: colorScheme
+                                                          .onSurfaceVariant,
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
+                                      const SizedBox(
+                                        height: DesignTokens.space1,
                                       ),
-                                    const SizedBox(height: DesignTokens.space1),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
