@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:learning_pwa/providers/deadline_reminders_provider.dart';
 import 'package:learning_pwa/providers/study_reminders_provider.dart';
 import 'package:learning_pwa/services/study_reminder_service.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/widgets/help/help_action.dart';
+import 'package:learning_pwa/widgets/reminders/deadline_reminders_section.dart';
 
 /// Settings › Study reminders (`learning.study_reminders`).
 ///
@@ -14,7 +17,11 @@ class StudyRemindersScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Study reminders')),
+      // "Reminders" once dates can be added here too (learning.deadline_reminders).
+      appBar: AppBar(
+        title: Text(ref.watch(deadlineRemindersEnabledProvider) ? 'Reminders' : 'Study reminders'),
+        actions: const [HelpAction()],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(DesignTokens.space4),
         children: [_body(context, ref)],
@@ -238,6 +245,7 @@ class _RemindersBodyState extends ConsumerState<_RemindersBody> {
               style: muted,
             ),
           ),
+        DeadlineRemindersSection(browserOn: browserOn),
       ],
     );
   }

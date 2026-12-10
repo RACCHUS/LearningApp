@@ -144,6 +144,7 @@ Gate `learning.study_reminders`. Owner setup: `docs/deployment/STUDY_REMINDERS_W
 - Owner: that screen; data in `study_reminder_service.dart`; interop `notifications/web_push_web.dart`; handler `web/push_sw.js`; sender `supabase/functions/send-study-reminders/`.
 <!-- map-ref path="supabase/tests/study_reminders_web_push_test.sql" role="test" -->
 - Tests: that pgTAP file, `dispatch_test.ts`, `study_reminders_screen_test.dart`, `study_reminder_service_test.dart`.
+- Date reminders (`learning.deadline_reminders`, OFF): `deadline_reminders_section.dart`, same sender; test `federal_jobs_and_deadline_reminders_test.sql`.
 
 ## Question scratchpad {#scratchpad}
 
@@ -289,3 +290,5 @@ One page for after learning (NS-9) and the learner's own list (NS-10). Gates `le
 - Gates and list: that file; stores `lib/services/put_to_use/learned_item_store.dart`; screens `/put-it-to-use(/:door)`; words `put_to_use_texts.dart`. Server: `20261213370000_put_it_to_use.sql`; directory topics in `content/pathways/`.
 <!-- map-ref path="supabase/tests/put_it_to_use_test.sql" role="test" -->
 - Tests: that file, `test/**/put_to_use/`.
+<!-- map-ref path="supabase/functions/usajobs-search/index.ts" role="owner" -->
+- Federal jobs (`content.federal_jobs`, OFF; setup `USAJOBS_FEDERAL_JOBS.md`): that function; app `federal_jobs_section.dart`.

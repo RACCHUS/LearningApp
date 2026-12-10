@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_pwa/providers/deadline_reminders_provider.dart';
+import 'package:learning_pwa/providers/study_reminders_provider.dart';
+import 'package:learning_pwa/screens/settings/study_reminders_screen.dart';
+import 'package:learning_pwa/services/reminders/deadline_reminder_service.dart';
+import 'package:learning_pwa/services/study_reminder_service.dart';
+
+class _Push extends WebPushClient {
+  @override
+  bool get supported => true;
+  @override
+  String? get timeZone => 'America/New_York';
+  @override
+  Future<WebPushSubscription?> current() async => null;
+}
+
+class _Study extends StudyReminderService {
+  @override
+  Future<List<StudyReminder>> list() async => const [];
+}
+
+class _Dates extends DeadlineReminderService {
+  _Dates(this.items);
+  final List<DeadlineReminder> items;
+  final saves = <Map<String, Object?>>[];
+  final deleted = <String>[];
+
+  @override
+  Future<List<DeadlineReminder>> list() async => List.of(items);
+
+  @override
+  Future<DeadlineReminder> save({
+    String? id,
+    required String title,
+    required DateTime dueOn,
+    required List<int> remindDays,
+    required String timezone,
+  }) async {
+    saves.add({'id': id, 'title': title, 'dueOn': dueOn, 'days': remindDays, 'timezone': timezone});
+    final r = DeadlineReminder(
+        id: id ?? 'new', title: title, dueOn: dueOn, remindDays: remindDays, timezone: timezone,
+        nextFireAt: DateTime.now().add(const Duration(days: 1)));
+    items
+      ..removeWhere((x) => x.id == r.id)
+      ..add(r);
+    return r;
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    deleted.add(id);
+    items.removeWhere((x) => x.id == id);
+  }
+}
+
+Future<_Dates> _pump(WidgetTester tester, {required bool on, List<DeadlineReminder>? items}) async {
+  tester.view.physicalSize = const Size(900, 2400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final dates = _Dates(items ?? []);
+  await tester.pumpWidget(ProviderScope(
+    overrides: [
+      studyRemindersEnabledProvider.overrideWithValue(true),
+      webPushVapidPublicKeyProvider.overrideWithValue('BPublicKey'),
+      webPushClientProvider.overrideWithValue(_Push()),
+      studyReminderServiceProvider.overrideWithValue(_Study()),
+      deadlineRemindersEnabledProvider.overrideWithValue(on),
+      deadlineReminderServiceProvider.overrideWithValue(dates),
+    ],
+    child: const MaterialApp(home: StudyRemindersScreen()),
+  ));
+  await tester.pumpAndSettle();
+  return dates;
+}
+
+void main() {
+  testWidgets('off: no dates section and the page keeps its old title', (tester) async {
+    await _pump(tester, on: false);
+    expect(find.byKey(const Key('deadline-reminders')), findsNothing);
+    expect(find.widgetWithText(AppBar, 'Study reminders'), findsOneWidget);
+  });
+
+  testWidgets('on: lists dates with when they remind you, and the page is "Reminders"', (tester) async {
+    await _pump(tester, on: true, items: [
+      DeadlineReminder(
+          id: 'd1', title: 'FAFSA', dueOn: DateTime(2027, 5, 15), remindDays: const [1, 7],
+          timezone: 'America/New_York', nextFireAt: DateTime(2027, 5, 8, 13)),
+    ]);
+    expect(find.widgetWithText(AppBar, 'Reminders'), findsOneWidget);
+    expect(find.text('Dates to remember'), findsOneWidget);
+    expect(find.text('FAFSA'), findsOneWidget);
+    expect(find.textContaining('May 15, 2027'), findsOneWidget);
+    expect(find.textContaining('Reminds you 1 week before and 1 day before'), findsOneWidget);
+    expect(find.text('Turn reminders on for this browser to receive them here.'), findsWidgets);
+  });
+
+  testWidgets('add a date: needs a title and a day, saves in this browser\'s time zone', (tester) async {
+    final dates = await _pump(tester, on: true);
+    await tester.tap(find.byKey(const Key('deadline-add')));
+    await tester.pumpAndSettle();
+    FilledButton save() => tester.widget<FilledButton>(find.byKey(const Key('deadline-save')));
+    expect(save().onPressed, isNull, reason: 'nothing typed yet');
+    await tester.enterText(find.byKey(const Key('deadline-title')), 'Nursing exam');
+    await tester.tap(find.byKey(const Key('deadline-date')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(save().onPressed, isNotNull);
+    await tester.tap(find.byKey(const Key('deadline-save')));
+    await tester.pumpAndSettle();
+    expect(dates.saves.single['title'], 'Nursing exam');
+    expect(dates.saves.single['days'], [1, 7]);
+    expect(dates.saves.single['timezone'], 'America/New_York');
+    expect(find.text('Nursing exam'), findsOneWidget);
+  });
+
+  testWidgets('delete a date', (tester) async {
+    final dates = await _pump(tester, on: true, items: [
+      DeadlineReminder(
+          id: 'd1', title: 'FAFSA', dueOn: DateTime(2027, 5, 15), remindDays: const [1],
+          timezone: 'UTC'),
+    ]);
+    expect(find.textContaining('All reminders sent'), findsOneWidget);
+    await tester.tap(find.byTooltip('Delete date'));
+    await tester.pumpAndSettle();
+    expect(dates.deleted, ['d1']);
+    expect(find.text('No dates yet.'), findsOneWidget);
+  });
+}

@@ -13,6 +13,9 @@ abstract final class PutToUseTexts {
 
   /// Learn's zero state and Library.
   static const learnLink = 'Already learned something? Put it to use →';
+  static const datesTitle = 'Dates to remember';
+  static const datesSubtitle =
+      'A reminder before an application, the FAFSA or an exam';
   static const libraryRowSubtitle =
       'Use what you learned: jobs, school, licences, a business, your hobby.';
 
