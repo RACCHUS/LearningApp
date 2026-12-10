@@ -1,0 +1,1093 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/goal_finder/interview.dart';
+import 'package:learning_pwa/models/goal_finder/job_finder.dart';
+import 'package:learning_pwa/models/goal_finder/plan_card.dart';
+import 'package:learning_pwa/models/goal_finder/question_map.dart';
+import 'package:learning_pwa/models/learning_target.dart';
+import 'package:learning_pwa/models/pathways/pathway_texts.dart';
+import 'package:learning_pwa/models/resume/resume_from_app.dart';
+import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
+import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
+import 'package:learning_pwa/providers/learning_target_provider.dart';
+import 'package:learning_pwa/providers/pathway_directory_provider.dart';
+import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/providers/resume_from_app_provider.dart';
+import 'package:learning_pwa/providers/schools_programs_provider.dart';
+import 'package:learning_pwa/screens/library/catalog_source.dart';
+import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/widgets/help/help_action.dart';
+
+/// Help me figure it out as a short interview (figure-it-out plan §3, FIO-2),
+/// shown when `learning.goal_finder` is on.
+///
+/// The questions come from `content/figure_it_out/question_map.json`; this
+/// screen only follows it. Every question after the first has Back, Skip,
+/// Not sure and "Show me what you've got so far"; "Not sure" twice stops
+/// asking. The run ends with a plan card. Answers stay in memory on the
+/// device and nothing is written or sent.
+class FigureItOutInterview extends ConsumerStatefulWidget {
+  const FigureItOutInterview({super.key});
+
+  @override
+  ConsumerState<FigureItOutInterview> createState() =>
+      _FigureItOutInterviewState();
+}
+
+class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
+  InterviewState? _state;
+
+  /// What the learner last typed in a search, for "Look for something
+  /// close" on the no-lessons ending. Never sent anywhere.
+  String? _searchWords;
+
+  void _leave() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/learn');
+    }
+  }
+
+  void _back(InterviewEngine engine) {
+    final s = _state;
+    final previous = s == null ? null : engine.back(s);
+    if (previous == null) {
+      _leave();
+    } else {
+      setState(() => _state = previous);
+    }
+  }
+
+  /// Moves on, or leaves for a page the map names (the pictures path).
+  void _moveTo(InterviewEngine engine, InterviewState next) {
+    final end = next.endId == null ? null : engine.map.ends[next.endId];
+    if (end?.route != null) {
+      final route =
+          end!.route!.startsWith('/literacy') &&
+              ref.read(preReaderProvider).enabled
+          ? '/literacy'
+          : end.route!;
+      context.push(route);
+      return;
+    }
+    setState(() => _state = next);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mapAsync = ref.watch(questionMapProvider);
+    final map = mapAsync.valueOrNull;
+    final engine = map == null ? null : InterviewEngine(map);
+    if (map != null) _state ??= InterviewState.start(map);
+    final s = _state;
+    final atStart = s == null || (s.trail.length == 1 && !s.finished);
+
+    final Widget body;
+    if (mapAsync.hasError) {
+      body = _Message(
+        text: "Couldn't load the questions. You can still browse everything.",
+        action: TextButton(
+          onPressed: () => context.go('/library'),
+          child: const Text('Browse Library →'),
+        ),
+      );
+    } else if (engine == null || s == null) {
+      body = const Padding(
+        padding: EdgeInsets.all(DesignTokens.space5),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    } else if (s.finished) {
+      body = _PlanView(
+        key: ValueKey('plan-${s.endId}-${s.trail.length}'),
+        engine: engine,
+        state: s,
+        searchWords: _searchWords,
+        onChange: () => _back(engine),
+        onRestart: () => setState(() {
+          _state = InterviewState.start(map!);
+          _searchWords = null;
+        }),
+      );
+    } else {
+      body = _QuestionView(
+        key: ValueKey('q-${s.current}-${s.trail.length}'),
+        engine: engine,
+        state: s,
+        onMove: (next) => _moveTo(engine, next),
+        onSearch: (words) => _searchWords = words,
+      );
+    }
+
+    return PopScope(
+      canPop: atStart,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && engine != null) _back(engine);
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: BackButton(
+            key: const Key('figure-back-button'),
+            onPressed: () => engine == null ? _leave() : _back(engine),
+          ),
+          title: const Text('Help me figure it out'),
+          // Help stays in the top-right chrome on every screen.
+          actions: const [HelpAction()],
+        ),
+        body: SafeArea(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: ListView(
+                padding: const EdgeInsets.all(DesignTokens.space4),
+                children: [body],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuestionView extends ConsumerStatefulWidget {
+  const _QuestionView({
+    super.key,
+    required this.engine,
+    required this.state,
+    required this.onMove,
+    required this.onSearch,
+  });
+
+  final InterviewEngine engine;
+  final InterviewState state;
+  final ValueChanged<InterviewState> onMove;
+  final ValueChanged<String> onSearch;
+
+  @override
+  ConsumerState<_QuestionView> createState() => _QuestionViewState();
+}
+
+class _QuestionViewState extends ConsumerState<_QuestionView> {
+  late final Set<String> _picks = {
+    ...?widget.state.answers[widget.state.current]?.picks,
+  };
+  final _search = TextEditingController();
+  String _query = '';
+
+  InterviewEngine get engine => widget.engine;
+  InterviewState get s => widget.state;
+  MapQuestion get q => engine.question(s);
+  bool get first => s.trail.length == 1;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _answer(InterviewAnswer a, {String? next}) =>
+      widget.onMove(engine.answer(s, a, next: next));
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          container: true,
+          header: true,
+          child: Text(
+            q.text,
+            key: const Key('figure-question-text'),
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        if (first) ...[
+          const SizedBox(height: DesignTokens.space2),
+          Text(
+            'Tap one. You can go back at any time, and nothing starts until '
+            'you choose.',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+        const SizedBox(height: DesignTokens.space4),
+        _body(context),
+        if (!first) ...[
+          const SizedBox(height: DesignTokens.space4),
+          Wrap(
+            spacing: DesignTokens.space2,
+            runSpacing: DesignTokens.space2,
+            alignment: WrapAlignment.center,
+            children: [
+              OutlinedButton(
+                key: const Key('figure-skip'),
+                onPressed: () => widget.onMove(engine.skip(s)),
+                child: const Text('Skip'),
+              ),
+              if (q.template == null)
+                OutlinedButton(
+                  key: const Key('figure-not-sure'),
+                  onPressed: () => widget.onMove(engine.notSure(s)),
+                  child: const Text('Not sure'),
+                ),
+            ],
+          ),
+          Center(
+            child: TextButton(
+              key: const Key('figure-so-far'),
+              onPressed: () => widget.onMove(engine.soFar(s)),
+              child: const Text("Show me what you've got so far"),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _body(BuildContext context) => switch (q.kind) {
+    QuestionKind.pickOne => _answersList(),
+    QuestionKind.pickTiles => _tiles(),
+    QuestionKind.pickMany => _ticks(),
+    QuestionKind.suggestions => _Suggestions(
+      engine: engine,
+      state: s,
+      onPick: _answer,
+    ),
+    QuestionKind.search => _searchBox(),
+    QuestionKind.pickTopics => _Topics(
+      engine: engine,
+      state: s,
+      onDone: (ids) => _answer(InterviewAnswer(picks: ids)),
+    ),
+    QuestionKind.pickState => _states(),
+    QuestionKind.pickDate => _date(context),
+  };
+
+  Widget _answersList() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final a in q.answers)
+        Padding(
+          padding: const EdgeInsets.only(bottom: DesignTokens.space2),
+          child: _PictureCard(
+            key: Key('figure-answer-${a.id}'),
+            picture: a.picture,
+            label: a.label,
+            spoken: a.spoken,
+            onTap: () => widget.onMove(engine.pickOne(s, a)),
+          ),
+        ),
+    ],
+  );
+
+  Widget _tiles() {
+    final max = q.max ?? 1;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (max > 1)
+          Padding(
+            padding: const EdgeInsets.only(bottom: DesignTokens.space3),
+            child: Text('Pick up to $max.'),
+          ),
+        Wrap(
+          spacing: DesignTokens.space2,
+          runSpacing: DesignTokens.space2,
+          children: [
+            for (final t in engine.map.tiles)
+              _Tile(
+                key: Key('figure-tile-${t.id}'),
+                tile: t,
+                selected: _picks.contains(t.id),
+                onTap: () => setState(() {
+                  if (max == 1) {
+                    _picks
+                      ..clear()
+                      ..add(t.id);
+                  } else if (_picks.contains(t.id)) {
+                    _picks.remove(t.id);
+                  } else if (_picks.length < max) {
+                    _picks.add(t.id);
+                  }
+                }),
+              ),
+          ],
+        ),
+        const SizedBox(height: DesignTokens.space4),
+        FilledButton(
+          key: const Key('figure-continue'),
+          onPressed: _picks.isEmpty
+              ? null
+              : () => _answer(InterviewAnswer(picks: _picks.toList())),
+          child: const Text('Continue'),
+        ),
+      ],
+    );
+  }
+
+  Widget _ticks() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final a in q.answers)
+        CheckboxListTile(
+          key: Key('figure-tick-${a.id}'),
+          value: _picks.contains(a.id),
+          secondary: Text(a.picture, style: const TextStyle(fontSize: 28)),
+          title: Text(a.label),
+          onChanged: (on) => setState(
+            () => on == true ? _picks.add(a.id) : _picks.remove(a.id),
+          ),
+        ),
+      const SizedBox(height: DesignTokens.space3),
+      FilledButton(
+        key: const Key('figure-continue'),
+        onPressed: _picks.isEmpty
+            ? null
+            : () => _answer(InterviewAnswer(picks: _picks.toList())),
+        child: const Text('Continue'),
+      ),
+    ],
+  );
+
+  Widget _searchBox() {
+    final jobs = q.search.contains('jobs');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // The field gets its own semantics container so results appearing
+        // never re-parent the browser input while the learner types.
+        Semantics(
+          container: true,
+          child: TextField(
+            key: const Key('figure-interview-search'),
+            controller: _search,
+            textInputAction: TextInputAction.search,
+            onChanged: (v) {
+              widget.onSearch(v.trim());
+              setState(() => _query = v.trim());
+            },
+            decoration: InputDecoration(
+              labelText: jobs ? 'Type a job' : 'Type its name',
+              prefixIcon: const Icon(Icons.search_rounded),
+            ),
+          ),
+        ),
+        const SizedBox(height: DesignTokens.space3),
+        Semantics(
+          container: true,
+          child: _query.length >= 2
+              ? _SearchResults(
+                  query: _query,
+                  jobs: jobs,
+                  goals: q.search.any((k) => k != 'jobs'),
+                  onJob: (j) =>
+                      _answer(InterviewAnswer(jobCode: j.code, title: j.title)),
+                  onGoal: (t) =>
+                      _answer(InterviewAnswer(targetId: t.id, title: t.title)),
+                )
+              : const SizedBox(),
+        ),
+        if (q.answers.isNotEmpty) ...[
+          const SizedBox(height: DesignTokens.space3),
+          for (final a in q.answers)
+            Padding(
+              padding: const EdgeInsets.only(bottom: DesignTokens.space2),
+              child: _PictureCard(
+                key: Key('figure-answer-${a.id}'),
+                picture: a.picture,
+                label: a.label,
+                spoken: a.spoken,
+                onTap: () => widget.onMove(engine.pickOne(s, a)),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+
+  Widget _states() => SizedBox(
+    height: 360,
+    child: Card(
+      margin: EdgeInsets.zero,
+      child: ListView(
+        children: [
+          for (final e in PathwayTexts.states.entries)
+            ListTile(
+              key: Key('figure-state-${e.key}'),
+              title: Text(e.value),
+              onTap: () => _answer(InterviewAnswer(state: e.key)),
+            ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _date(BuildContext context) => FilledButton.icon(
+    key: const Key('figure-pick-date'),
+    icon: const Icon(Icons.event_rounded),
+    label: const Text('Pick the date'),
+    onPressed: () async {
+      final now = DateTime.now();
+      final picked = await showDatePicker(
+        context: context,
+        firstDate: now,
+        lastDate: DateTime(now.year + 5),
+      );
+      if (picked != null && mounted) _answer(InterviewAnswer(date: picked));
+    },
+  );
+}
+
+/// Jobs, goals or credentials that fit the answers so far.
+class _Suggestions extends ConsumerWidget {
+  const _Suggestions({
+    required this.engine,
+    required this.state,
+    required this.onPick,
+  });
+
+  final InterviewEngine engine;
+  final InterviewState state;
+  final void Function(InterviewAnswer) onPick;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final q = engine.question(state);
+    final tiles = engine.tiles(state);
+    final purposes = PlanBuilder(engine).purposes(state).map((a) => a.id);
+    final wantsJobs =
+        q.suggest == 'jobs' ||
+        (q.suggest == null &&
+            (purposes.isEmpty ||
+                purposes.any((p) => p == 'job' || p == 'better_at_job')));
+
+    if (wantsJobs) {
+      final words = ref.watch(onetJobWordsProvider);
+      final finder = ref.watch(jobFinderProvider);
+      if (words.isLoading || finder.isLoading) return const _Loading();
+      final list = words.valueOrNull;
+      if (list == null) {
+        return const _Message(text: "Couldn't load the job list right now.");
+      }
+      final jobs = suggestJobs(
+        list,
+        finder.valueOrNull,
+        tiles,
+        engine.map.interestAreas,
+      );
+      if (jobs.isEmpty) return const _Message(text: _pickAreaFirst);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final j in jobs)
+            _JobCard(
+              job: j,
+              zone: finder.valueOrNull?.byCode[j.code]?.zone,
+              onTap: () =>
+                  onPick(InterviewAnswer(jobCode: j.code, title: j.title)),
+            ),
+          _Credit(list.credit),
+        ],
+      );
+    }
+
+    final slugs = ({
+      for (final t in tiles) ...t.fields,
+    }.toList()..sort()).join(',');
+    final goalsAsync = ref.watch(areaGoalsProvider(slugs));
+    if (goalsAsync.isLoading) return const _Loading();
+    var goals = goalsAsync.valueOrNull ?? const <LearningTarget>[];
+    if (q.suggest == 'credentials') {
+      goals = goals
+          .where(
+            (t) => const {
+              TargetType.certification,
+              TargetType.professionalLicense,
+              TargetType.licensureExam,
+              TargetType.academicProgram,
+            }.contains(t.targetType),
+          )
+          .toList();
+    }
+    if (goals.isEmpty) {
+      return _Message(
+        text: tiles.isEmpty
+            ? _pickAreaFirst
+            : "We don't have lessons for this area yet. Skip, and the plan "
+                  'shows what you can do instead.',
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final g in goals.take(5))
+          Card(
+            key: Key('figure-suggest-goal-${g.id}'),
+            child: ListTile(
+              leading: Text(
+                g.emoji ?? '📘',
+                style: const TextStyle(fontSize: 24),
+              ),
+              title: Text(g.title),
+              subtitle: Text(g.targetType.displayName),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () =>
+                  onPick(InterviewAnswer(targetId: g.id, title: g.title)),
+            ),
+          ),
+      ],
+    );
+  }
+
+  static const _pickAreaFirst =
+      'Go back and pick what you enjoy to see ideas here, or skip.';
+}
+
+class _SearchResults extends ConsumerWidget {
+  const _SearchResults({
+    required this.query,
+    required this.jobs,
+    required this.goals,
+    required this.onJob,
+    required this.onGoal,
+  });
+
+  final String query;
+  final bool jobs;
+  final bool goals;
+  final ValueChanged<OnetJob> onJob;
+  final ValueChanged<LearningTarget> onGoal;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final wordsAsync = jobs ? ref.watch(onetJobWordsProvider) : null;
+    final finderAsync = jobs ? ref.watch(jobFinderProvider) : null;
+    final targetsAsync = goals
+        ? ref.watch(
+            targetsListProvider((type: null, types: null, search: query)),
+          )
+        : null;
+    final withContent = goals
+        ? ref.watch(targetIdsWithContentProvider).valueOrNull
+        : null;
+    if ((wordsAsync?.isLoading ?? false) ||
+        (finderAsync?.isLoading ?? false) ||
+        (targetsAsync?.isLoading ?? false)) {
+      return const _Loading();
+    }
+    final words = wordsAsync?.valueOrNull;
+    final jobMatches = words == null
+        ? const <JobMatch>[]
+        : findJobs(words, finderAsync?.valueOrNull, query, limit: 6);
+    final goalMatches = (targetsAsync?.valueOrNull ?? const <LearningTarget>[])
+        .where((t) => CatalogSource.trusted.shows(t, userId: null))
+        .where((t) => withContent == null || withContent.contains(t.id))
+        .take(6)
+        .toList();
+    if (jobMatches.isEmpty && goalMatches.isEmpty) {
+      return _Message(
+        text:
+            'Nothing matches "$query" yet. Try other words, or skip and '
+            'the plan shows what you can do instead.',
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final g in goalMatches)
+          Card(
+            key: Key('figure-search-goal-${g.id}'),
+            child: ListTile(
+              title: Text(g.title),
+              subtitle: Text(g.targetType.displayName),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => onGoal(g),
+            ),
+          ),
+        for (final m in jobMatches)
+          Card(
+            key: Key('figure-search-job-${m.job.code}'),
+            child: ListTile(
+              leading: const Icon(Icons.work_outline_rounded),
+              title: Text(m.job.title),
+              subtitle: m.alsoCalled == null
+                  ? null
+                  : Text('Also called ${m.alsoCalled}'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => onJob(m.job),
+            ),
+          ),
+        if (jobMatches.isNotEmpty) _Credit(words!.credit),
+      ],
+    );
+  }
+}
+
+/// The topics of the goal picked on the trail, to tick what's hard.
+class _Topics extends ConsumerStatefulWidget {
+  const _Topics({
+    required this.engine,
+    required this.state,
+    required this.onDone,
+  });
+
+  final InterviewEngine engine;
+  final InterviewState state;
+  final ValueChanged<List<String>> onDone;
+
+  @override
+  ConsumerState<_Topics> createState() => _TopicsState();
+}
+
+class _TopicsState extends ConsumerState<_Topics> {
+  final Set<String> _picks = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final targetId = PlanBuilder(widget.engine).picked(widget.state).targetId;
+    if (targetId == null) {
+      return const _Message(
+        text: "Skip this one: the plan shows the whole goal's outline.",
+      );
+    }
+    final version = ref.watch(targetVersionProvider(targetId));
+    final versionId = version.valueOrNull?.id;
+    final nodes = versionId == null
+        ? null
+        : ref.watch(targetCurriculumNodesProvider(versionId));
+    if (version.isLoading || (nodes?.isLoading ?? false)) {
+      return const _Loading();
+    }
+    final topics = [
+      for (final n in nodes?.valueOrNull ?? const [])
+        if (n.parentId == null) n,
+    ];
+    if (topics.isEmpty) {
+      return const _Message(
+        text:
+            'This goal has no topic list yet. Skip, and the plan starts '
+            'with its short check where it has one.',
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final t in topics.take(30))
+          CheckboxListTile(
+            key: Key('figure-topic-${t.id}'),
+            value: _picks.contains(t.id),
+            title: Text(t.title),
+            onChanged: (on) => setState(
+              () => on == true ? _picks.add(t.id) : _picks.remove(t.id),
+            ),
+          ),
+        const SizedBox(height: DesignTokens.space3),
+        FilledButton(
+          key: const Key('figure-continue'),
+          onPressed: _picks.isEmpty
+              ? null
+              : () => widget.onDone(_picks.toList()),
+          child: const Text('Continue'),
+        ),
+      ],
+    );
+  }
+}
+
+/// The plan card and its endings (plan §3.7, §5.1, §5.2).
+class _PlanView extends ConsumerWidget {
+  const _PlanView({
+    super.key,
+    required this.engine,
+    required this.state,
+    required this.searchWords,
+    required this.onChange,
+    required this.onRestart,
+  });
+
+  final InterviewEngine engine;
+  final InterviewState state;
+  final String? searchWords;
+  final VoidCallback onChange;
+  final VoidCallback onRestart;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final builder = PlanBuilder(engine);
+    final picked = builder.picked(state);
+    final child = engine.forChild(state);
+
+    final wordsAsync = ref.watch(onetJobWordsProvider);
+    final finderAsync = picked.jobCode == null
+        ? null
+        : ref.watch(jobFinderProvider);
+    final goalAsync = picked.targetId == null
+        ? null
+        : ref.watch(targetDetailProvider(picked.targetId!));
+    final withContent = ref.watch(targetIdsWithContentProvider);
+    final slugs = ({
+      for (final t in engine.tiles(state)) ...t.fields,
+    }.toList()..sort()).join(',');
+    final areaAsync = ref.watch(areaGoalsProvider(slugs));
+
+    if ((picked.jobCode != null &&
+            (wordsAsync.isLoading || finderAsync!.isLoading)) ||
+        (goalAsync?.isLoading ?? false) ||
+        withContent.isLoading ||
+        areaAsync.isLoading) {
+      return const _Loading();
+    }
+
+    OnetJob? job;
+    if (picked.jobCode != null) {
+      for (final j in wordsAsync.valueOrNull?.jobs ?? const <OnetJob>[]) {
+        if (j.code == picked.jobCode) job = j;
+      }
+    }
+    final goal = goalAsync?.valueOrNull;
+    final contentIds = withContent.valueOrNull;
+    final plan = builder.build(
+      state,
+      PlanFacts(
+        job: job,
+        jobEntry: picked.jobCode == null
+            ? null
+            : finderAsync?.valueOrNull?.byCode[picked.jobCode],
+        goal: goal,
+        // Unknown counts as yes, as in Library: the goal page itself says
+        // "Not built yet" when there's nothing (FIO-0).
+        goalHasContent:
+            goal != null &&
+            (contentIds == null || contentIds.contains(goal.id)),
+        areaGoals: areaAsync.valueOrNull ?? const [],
+        searchWords: searchWords,
+        schoolsOn: ref.watch(schoolsProgramsEnabledProvider),
+        trainingOn: ref.watch(pathwayDirectoryEnabledProvider),
+      ),
+    );
+
+    final start = plan.steps.isEmpty ? null : plan.steps.first;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Your plan',
+          key: const Key('figure-plan-heading'),
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: DesignTokens.space3),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(DesignTokens.space4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _Label("What you're aiming for"),
+                Text(
+                  plan.aim,
+                  key: const Key('figure-plan-aim'),
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                if (plan.aimDetail != null && plan.aimDetail!.isNotEmpty)
+                  Text(plan.aimDetail!, style: theme.textTheme.bodyMedium),
+                if (plan.why != null) ...[
+                  const SizedBox(height: DesignTokens.space3),
+                  _Label('Why this fits'),
+                  Text(plan.why!, key: const Key('figure-plan-why')),
+                ],
+                if (plan.startingPoint != null) ...[
+                  const SizedBox(height: DesignTokens.space3),
+                  _Label("Where you're starting"),
+                  Text(plan.startingPoint!),
+                ],
+                if (plan.noLessons) ...[
+                  const SizedBox(height: DesignTokens.space3),
+                  Text(
+                    "We don't have lessons for this yet.",
+                    key: const Key('figure-plan-no-lessons'),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: DesignTokens.space3),
+                _Label('Your path'),
+                for (final (i, step) in plan.steps.indexed)
+                  ListTile(
+                    key: Key('figure-plan-step-$i'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: CircleAvatar(radius: 14, child: Text('${i + 1}')),
+                    title: Text(step.label),
+                    subtitle: step.detail == null
+                        ? (i == 0 && step.route != null
+                              ? const Text('Start here')
+                              : null)
+                        : Text(
+                            i == 0 && step.route != null
+                                ? 'Start here. ${step.detail}'
+                                : step.detail!,
+                          ),
+                    trailing: step.route == null
+                        ? null
+                        : const Icon(Icons.chevron_right_rounded),
+                    onTap: step.route == null
+                        ? null
+                        : () => context.push(step.route!),
+                  ),
+                if (job != null && !child)
+                  _Credit(wordsAsync.requireValue.credit),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: DesignTokens.space4),
+        if (start?.route != null)
+          FilledButton(
+            key: const Key('figure-plan-start'),
+            onPressed: () => context.push(start!.route!),
+            child: const Text('Start here'),
+          ),
+        const SizedBox(height: DesignTokens.space2),
+        OutlinedButton(
+          key: const Key('figure-plan-change'),
+          onPressed: onChange,
+          child: const Text('Change my answers'),
+        ),
+        const SizedBox(height: DesignTokens.space2),
+        TextButton(
+          key: const Key('figure-plan-restart'),
+          onPressed: onRestart,
+          child: const Text('Help me choose something else'),
+        ),
+      ],
+    );
+  }
+}
+
+class _PictureCard extends StatelessWidget {
+  const _PictureCard({
+    super.key,
+    required this.picture,
+    required this.label,
+    required this.spoken,
+    required this.onTap,
+  });
+
+  final String picture;
+  final String label;
+  final String spoken;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    // All answers are the same size, in a fixed order (plan §3.3).
+    return Semantics(
+      button: true,
+      label: spoken,
+      excludeSemantics: true,
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 64),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: DesignTokens.space4,
+                vertical: DesignTokens.space3,
+              ),
+              child: Row(
+                children: [
+                  Text(picture, style: const TextStyle(fontSize: 28)),
+                  const SizedBox(width: DesignTokens.space3),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile({
+    super.key,
+    required this.tile,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final InterestTile tile;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: tile.spoken,
+      excludeSemantics: true,
+      child: SizedBox(
+        width: 160,
+        height: 112,
+        child: Card(
+          margin: EdgeInsets.zero,
+          clipBehavior: Clip.antiAlias,
+          color: selected ? theme.colorScheme.primaryContainer : null,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+            side: BorderSide(
+              color: selected
+                  ? theme.colorScheme.primary
+                  : theme.colorScheme.outlineVariant,
+              width: selected ? 2 : 1,
+            ),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(DesignTokens.space2),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(tile.picture, style: const TextStyle(fontSize: 30)),
+                  const SizedBox(height: DesignTokens.space1),
+                  Text(
+                    tile.label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _JobCard extends StatelessWidget {
+  const _JobCard({required this.job, required this.zone, required this.onTap});
+
+  final OnetJob job;
+  final int? zone;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      key: Key('figure-suggest-job-${job.code}'),
+      child: ListTile(
+        leading: const Icon(Icons.work_outline_rounded),
+        title: Text(job.title),
+        subtitle: Text(
+          [
+            if (job.tasks.isNotEmpty) job.tasks.first,
+            if (zone != null) 'Takes ${jobZoneInWords(zone!)} to get into.',
+          ].join('\n'),
+        ),
+        isThreeLine: job.tasks.isNotEmpty && zone != null,
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: onTap,
+      ),
+    );
+  }
+}
+
+class _Label extends StatelessWidget {
+  const _Label(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Text(
+      text,
+      style: theme.textTheme.labelLarge?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
+    );
+  }
+}
+
+class _Credit extends StatelessWidget {
+  const _Credit(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: DesignTokens.space2),
+      child: Text(
+        text,
+        key: const Key('figure-onet-credit'),
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+}
+
+class _Message extends StatelessWidget {
+  const _Message({required this.text, this.action});
+
+  final String text;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(text, style: Theme.of(context).textTheme.bodyMedium),
+      ?action,
+    ],
+  );
+}
+
+class _Loading extends StatelessWidget {
+  const _Loading();
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.all(DesignTokens.space4),
+    child: Center(child: CircularProgressIndicator()),
+  );
+}
