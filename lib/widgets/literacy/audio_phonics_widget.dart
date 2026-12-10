@@ -11,6 +11,16 @@ class AudioPhonicsWidget extends ConsumerStatefulWidget {
 
   const AudioPhonicsWidget({super.key, required this.item, this.onCompleted});
 
+  /// What the activity says as it opens (also spoken by the "Watch how"
+  /// demo, so the two stay the same).
+  static String promptFor(PhonicsItem item) =>
+      'The letter ${item.letter} makes the "${item.phonemeSound}" sound. '
+      'Tap the picture that starts with ${item.letter}!';
+
+  /// What it says when the learner taps the right picture.
+  static String praiseFor(PhonicsItem item, PhonicsAnchor anchor) =>
+      'Yes! ${anchor.label} starts with ${item.letter}! Great job!';
+
   @override
   ConsumerState<AudioPhonicsWidget> createState() => _AudioPhonicsWidgetState();
 }
@@ -53,9 +63,7 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
 
   void _announcePrompt() {
     final notifier = ref.read(preReaderProvider.notifier);
-    notifier.speak(
-      'The letter ${widget.item.letter} makes the "${widget.item.phonemeSound}" sound. Tap the picture that starts with ${widget.item.letter}!',
-    );
+    notifier.speak(AudioPhonicsWidget.promptFor(widget.item));
   }
 
   void _onCardTapped(PhonicsAnchor anchor) async {
@@ -70,9 +78,7 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
         _isSuccess = true;
       });
       _confettiController.play();
-      await notifier.speak(
-        'Yes! ${anchor.label} starts with ${widget.item.letter}! Great job!',
-      );
+      await notifier.speak(AudioPhonicsWidget.praiseFor(widget.item, anchor));
       widget.onCompleted?.call();
     } else {
       await notifier.speak(
@@ -116,9 +122,7 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                         onTap: () {
                           ref
                               .read(preReaderProvider.notifier)
-                              .speak(
-                                'The letter ${widget.item.letter} makes the "${widget.item.phonemeSound}" sound. Tap the picture that starts with ${widget.item.letter}!',
-                              );
+                              .speak(AudioPhonicsWidget.promptFor(widget.item));
                         },
                         borderRadius: BorderRadius.circular(
                           DesignTokens.radiusLg,
@@ -174,9 +178,7 @@ class _AudioPhonicsWidgetState extends ConsumerState<AudioPhonicsWidget> {
                       onPressed: () {
                         ref
                             .read(preReaderProvider.notifier)
-                            .speak(
-                              'The letter ${widget.item.letter} makes the "${widget.item.phonemeSound}" sound. Tap the picture that starts with ${widget.item.letter}!',
-                            );
+                            .speak(AudioPhonicsWidget.promptFor(widget.item));
                       },
                     ),
                   ],

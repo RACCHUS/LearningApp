@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/phonics_item.dart';
 import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/screens/literacy/watch_how_screen.dart';
 import 'package:learning_pwa/services/community/field_pilot_service.dart';
 import 'package:learning_pwa/services/community/outcome_assessment_service.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
@@ -351,6 +352,15 @@ class _FoundationalLiteracyScreenState
               mainAxisSize: MainAxisSize.min,
               children: [
                 ListTile(
+                  key: const Key('literacy-watch-how'),
+                  leading: const Icon(Icons.smart_display_rounded),
+                  title: const Text(WatchHowScreen.label),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    context.push(WatchHowScreen.pathFor(_track));
+                  },
+                ),
+                ListTile(
                   key: const Key('literacy-change-who'),
                   leading: const Icon(Icons.people_alt_rounded),
                   title: const Text('Change who is learning'),
@@ -438,7 +448,7 @@ class _FoundationalLiteracyScreenState
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 720),
               child: onPictures
-                  ? _PicturePage(
+                  ? LiteracyPicturePage(
                       key: ValueKey(_showMore ? 'more' : 'start'),
                       tiles: _showMore
                           ? _moreTiles(profile.track)
@@ -561,7 +571,8 @@ class _FoundationalLiteracyScreenState
 
 /// A page of big pictures with nothing to scroll on a phone: up to three
 /// tiles (the first one wide) and a "More" button, or the "More" page.
-class _PicturePage extends StatelessWidget {
+/// Public so the "Watch how" demo can show the real start page.
+class LiteracyPicturePage extends StatelessWidget {
   final List<LiteracyHubTile> tiles;
   final bool firstIsCarryOn;
   final bool youth;
@@ -569,7 +580,7 @@ class _PicturePage extends StatelessWidget {
   final VoidCallback? onMore;
   final ValueChanged<LiteracyHubTile> onSpeakTile;
 
-  const _PicturePage({
+  const LiteracyPicturePage({
     super.key,
     required this.tiles,
     required this.firstIsCarryOn,

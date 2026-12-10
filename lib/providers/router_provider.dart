@@ -107,6 +107,8 @@ import 'package:learning_pwa/screens/taxonomy/occupation_detail_screen.dart'
 import 'package:learning_pwa/screens/literacy/foundational_literacy_screen.dart';
 import 'package:learning_pwa/screens/literacy/life_milestones_screen.dart';
 import 'package:learning_pwa/screens/literacy/life_domains_screen.dart';
+import 'package:learning_pwa/models/pre_reader_profile.dart';
+import 'package:learning_pwa/screens/literacy/watch_how_screen.dart';
 import 'package:learning_pwa/screens/literacy/who_is_learning_screen.dart';
 import 'package:learning_pwa/screens/simulation/simulation_screen.dart'
     deferred as simulation_screen;
@@ -443,6 +445,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'literacy-who',
         pageBuilder: (context, state) =>
             instantPage(state, const WhoIsLearningScreen()),
+      ),
+
+      // The pictures path's "Watch how" demonstration (rule 35), opened with
+      // `push` from who-is-learning and the start screen's helper menu.
+      GoRoute(
+        path: WatchHowScreen.path,
+        name: 'literacy-watch',
+        builder: (context, state) => WatchHowScreen(
+          track: state.uri.queryParameters['who'] == 'child'
+              ? PreReaderTrack.youth
+              : PreReaderTrack.adult,
+        ),
       ),
 
       // Foundational literacy route for pre-readers
@@ -796,7 +810,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'put-it-to-use-door',
         builder: (context, state) => DeferredLoaderWidget(
           loader: put_it_to_use.loadLibrary,
-          builder: () => put_it_to_use.PutToUseDoorScreen(doorId: state.pathParameters['door']!),
+          builder: () => put_it_to_use.PutToUseDoorScreen(
+            doorId: state.pathParameters['door']!,
+          ),
         ),
       ),
       // Paying for school (content.pathway_directory, NS-6). Empty while
