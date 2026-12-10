@@ -2,10 +2,10 @@
   "schema_version": 1,
   "about": "Readiness checklists (next-steps plan NS-1). Learner-facing text: needs the owner's approval before the switch learning.readiness_checklists is turned on. Published by the migration that calls public.publish_readiness_checklists with this exact JSON; validate with python tool/verify_readiness_checklists.py.",
   "check": {
-    "checked_at": "2026-12-08",
+    "checked_at": "2026-12-10",
     "checker_kind": "ai",
     "checker_label": "AI assistant",
-    "method": "Each item compared with the official page it cites on 2026-12-08; items with no source are general advice and say so."
+    "method": "Each item compared with the official page it cites on 2026-12-08; items with no source are general advice and say so. The FAFSA checklist's dates, offered for reminders, were checked again on studentaid.gov on 2026-12-10."
   },
   "checklists": [
     {
@@ -361,7 +361,7 @@
     },
     {
       "key": "fafsa",
-      "revision": 1,
+      "revision": 2,
       "title": "The FAFSA (federal student aid)",
       "summary": "Applying for federal student aid for the 2027–28 school year.",
       "suggested_for": [
@@ -455,6 +455,16 @@
             {
               "title": "StudentAid.gov: FAFSA Application Deadlines",
               "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
+            }
+          ],
+          "dates": [
+            {
+              "title": "Florida FAFSA deadline for 2027–28 aid",
+              "date": "2027-05-15"
+            },
+            {
+              "title": "Federal FAFSA deadline for 2027–28",
+              "date": "2028-06-30"
             }
           ]
         },

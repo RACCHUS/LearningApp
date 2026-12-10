@@ -89,6 +89,7 @@ abstract final class SiteFeatureKeys {
   static const String contentFederalJobs = 'content.federal_jobs';
   static const String learningDeadlineReminders =
       'learning.deadline_reminders';
+  static const String learningDateTools = 'learning.date_tools';
 
   static const Set<String> all = {
     telFast,
@@ -160,6 +161,7 @@ abstract final class SiteFeatureKeys {
     learningLearnedItems,
     contentFederalJobs,
     learningDeadlineReminders,
+    learningDateTools,
     contentSchoolsAndPrograms,
     contentPathwayDirectory,
   };

@@ -2,7 +2,7 @@
 
 ## Plan — v1.0 (2026-12-07)
 
-**Status:** NS-0 to NS-7 built and on. NS-0 to NS-3 since 2026-12-08: the readiness checklists (migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 to NS-7 since 2026-12-08 ("Yes for learner texts", migration `20261213340000`): résumé help from the app (#588, `learning.resume_from_app`); schools and programs from College Scorecard (#589, `content.schools_and_programs`; imported nationally, about 16 MB of database); paying for school (#590) and training & apprenticeships (#591), both behind `content.pathway_directory`. Engineering calls: the official Scorecard host refuses GitHub's runners (HTTP 403), so the one-time import ran from the official files staged on a draft release and checked against their pinned SHA-256; CareerOneStop's bulk downloads refuse automated access (HTTP 403, 2026-12-08), so nothing is imported from CareerOneStop and the occupation page links O*NET OnLine's lists and the official American Job Center finder. NS-8 (federal jobs from USAJOBS) and date reminders are built (§15, migration `20261213390000`). **Date reminders are on since 2026-12-10** (migration `20261213400000`): the owner approved the words and both privacy sentences (now in the privacy policy §2.1) and said "turn on reminders" (decisions 11–13). NS-8 stays off until the owner registers a free USAJOBS key (decision 7, setup in `docs/deployment/USAJOBS_FEDERAL_JOBS.md`). Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
+**Status:** NS-0 to NS-7 built and on. NS-0 to NS-3 since 2026-12-08: the readiness checklists (migration `20261213280000`), the *Getting the job* lesson (#583) and the résumé builder (#585, with its privacy-policy sentence in §2.3) ("Approve both", migration `20261213290000`). NS-4 to NS-7 since 2026-12-08 ("Yes for learner texts", migration `20261213340000`): résumé help from the app (#588, `learning.resume_from_app`); schools and programs from College Scorecard (#589, `content.schools_and_programs`; imported nationally, about 16 MB of database); paying for school (#590) and training & apprenticeships (#591), both behind `content.pathway_directory`. Engineering calls: the official Scorecard host refuses GitHub's runners (HTTP 403), so the one-time import ran from the official files staged on a draft release and checked against their pinned SHA-256; CareerOneStop's bulk downloads refuse automated access (HTTP 403, 2026-12-08), so nothing is imported from CareerOneStop and the occupation page links O*NET OnLine's lists and the official American Job Center finder. NS-8 (federal jobs from USAJOBS) and date reminders are built (§15, migration `20261213390000`). **Date reminders are on since 2026-12-10** (migration `20261213400000`): the owner approved the words and both privacy sentences (now in the privacy policy §2.1) and said "turn on reminders" (decisions 11–13). NS-8 stays off until the owner registers a free USAJOBS key (decision 7, setup in `docs/deployment/USAJOBS_FEDERAL_JOBS.md`). **Date tools** (§16, migration `20261213420000`, `learning.date_tools`): *Remind me* and *Add to calendar* next to checked dates, and repeating renewal reminders, built 2026-12-10 with the switch off until the owner approves the words and the privacy sentence (decisions 14–16). Engineering calls below are Claude's under the owner's delegation ("all your calls"). Learner-facing words, privacy text and turning any switch ON in production still need the owner's yes ([§11](#11-owner-decisions-needed)).
 
 **What the owner asked (2026-12-07):** "three things we might not be aggregating that we might need to add to our plans: schools, colleges, programs, jobs, companies, scholarships, other things related to that. We probably should also have a resume builder and best tips to job search how to best get there. Might need thorough research for that. A resume builder. Checklist of things likely needed for a job, college, program and so on."
 
@@ -55,8 +55,8 @@ Facts below were read from the publishers' pages on 2026-12-07 unless marked **t
 |---|---|---|---|---|
 | **College Scorecard** (US Dept. of Education) | A federal work, so US public domain (17 U.S.C. §105). Older data.gov entries label it CC0 ([data.gov](https://catalog.data.gov/dataset/college-scorecard); [federal open-licence guidance](https://resources.data.gov/open-licenses/)). No licence text on the Scorecard pages themselves: **to verify** on ed.gov's notices page | Bulk zips: most recent institution file (24 MB) and field-of-study file (34 MB). API at `api.data.gov/ed/collegescorecard/v1/schools`, key required, 1,000 requests an hour ([data page](https://collegescorecard.ed.gov/data/), [API docs](https://collegescorecard.ed.gov/data/api-documentation/)) | Several releases a year (2026: 23 Mar, 10 Jun, 15 Oct, 2 Nov) ([changelog](https://collegescorecard.ed.gov/data/changelog/)) | **Primary source for schools and programs.** Field-of-study rows are institution × credential level × 4-digit CIP, with debt at graduation and earnings 1, 5 and 7 years after. Institution rows have cost, completion rate and size. Includes non-degree schools ([changelog](https://collegescorecard.ed.gov/data/changelog/)). Use the **bulk files**, so no key is needed |
 | **IPEDS** (NCES) | NCES says its site may be reproduced or used without permission ([NCES help](https://nces.ed.gov/help)). Citation recommended | Zipped CSV and Access files ([use the data](https://nces.ed.gov/ipeds/use-the-data)) | Yearly survey components | Optional. Scorecard already carries the IPEDS fields we need. The P1 IPEDS completions import stays as it is |
-| **Credential Engine Registry** (CTDL) | Terms grant a licence to copy and share "for commercial or noncommercial purposes" ([terms](https://credentialengine.org/terms-of-use), updated 25 Nov 2026). The registry policy page refused reading: **to verify** | Search, or download in CTDL JSON-LD ([registry](https://credentialengine.org/credential-registry/)). Key and limits **to verify** | Continuous, publisher-driven | Later. Certificate and training programs that Scorecard lacks, when a provider has published them |
-| **Eligible Training Provider List** (WIOA, DOL) | **To verify.** The DOL page returned 404, and TrainingProviderResults.gov returned an empty page | **To verify** | Yearly performance reports | Later. Training that WIOA can pay for. Until then, link to the learner's American Job Center |
+| **Credential Engine Registry** (CTDL) | Terms grant a licence to copy and share "for commercial or noncommercial purposes" ([terms](https://credentialengine.org/terms-of-use), updated 25 Nov 2026). Resolved 2026-12-10 ([§12](#12-open-questions) 4): reuse allowed, but credentialfinder.org showed a bot-check page in a real browser, so nothing links to it yet | Search, or download in CTDL JSON-LD ([registry](https://credentialengine.org/credential-registry/)). Not used in v1 | Continuous, publisher-driven | Later. Certificate and training programs that Scorecard lacks, when a provider has published them |
+| **Eligible Training Provider List** (WIOA, DOL) | Resolved 2026-12-10 ([§12](#12-open-questions) 4): state lists differ in format and terms, so nothing is copied | The national [TrainingProviderResults.gov](https://www.trainingproviderresults.gov/) finder, linked with a fallback line | Yearly performance reports | *Training & apprenticeships* links the finder (`trainingproviderresults-gov.yaml`); the American Job Center link stays |
 
 ### 3.2 Jobs and occupations
 
@@ -85,9 +85,9 @@ Facts below were read from the publishers' pages on 2026-12-07 unless marked **t
 |---|---|---|
 | **CareerOneStop Scholarship Finder** (9,500+ awards) | Part of the data is **licensed from Gale (Cengage)**, and sponsors change deadlines without notice ([finder help](https://www.careeronestop.org/Toolkit/Training/scholarship-finder-help.aspx)). No API was found | **Link only.** Never copied |
 | Commercial scholarship sites | Proprietary | **Never** copied or scraped |
-| **Federal aid** (Pell Grant, FSEOG, Federal Work-Study, federal loans) and the FAFSA | Federal works, so public domain. studentaid.gov's notices page could not be read: **to verify** | **Hand-written short entries**, each with its official link and a check-by date (V3) |
+| **Federal aid** (Pell Grant, FSEOG, Federal Work-Study, federal loans) and the FAFSA | Federal works, so public domain; confirmed in a browser 2026-12-10 (`studentaid-gov.yaml`, `verified`) | **Hand-written short entries**, each with its official link and a check-by date (V3) |
 | **State aid** (the family's state first) | State terms vary. Florida public records are generally reusable: **to verify** per state | Hand-written, one state at a time ([§11](#11-owner-decisions-needed), decision 4) |
-| **FAFSA dates** | — | The 2027–28 FAFSA opened on **23 Sep 2026**, the earliest launch yet ([NASFAA](https://www.nasfaa.org/news-item/39879/FSA_Officially_Launches_2027-28_FAFSA), [news report](https://www.iheart.com/content/2026-09-23-fafsa-forms-release-earlier-than-usual/)). The federal deadline is reported as **30 Jun 2028**: **to verify** on studentaid.gov. Class V3, check-by is the next cycle's opening |
+| **FAFSA dates** | — | The 2027–28 FAFSA opened on **23 Sep 2026**, the earliest launch yet ([NASFAA](https://www.nasfaa.org/news-item/39879/FSA_Officially_Launches_2027-28_FAFSA), [news report](https://www.iheart.com/content/2026-09-23-fafsa-forms-release-earlier-than-usual/)). The federal deadline is **30 Jun 2028** (11:59 p.m. Central), and Florida's is **15 May 2027**, both confirmed on studentaid.gov's deadlines page on 2026-12-10 and offered as dates (§16). Class V3, check-by is the next cycle's opening |
 | **Scam rules** | FTC consumer pages, federal works | "Never pay to apply for a scholarship"; no one can guarantee one; the FAFSA is always free; never share your FSA ID ([FTC](https://consumer.ftc.gov/articles/how-avoid-scholarship-and-financial-aid-scams)) |
 
 ### 3.5 Companies and employers
@@ -130,7 +130,7 @@ Nothing goes on Learn. In **Library → Discover**, one new **Next steps** group
 ### 4.4 Training & apprenticeships
 
 - For an occupation: the Apprenticeship Job Finder (link), the state apprenticeship office, American Job Centers near a state or ZIP the learner types (looked up on the device from the downloaded list), the OOH "How to become one" page, and certifications linked by O*NET code (from the CareerOneStop list once its terms are confirmed, labelled "listed by CareerOneStop; requirements not checked by us").
-- Later: ETPL and Credential Engine programs, once their terms are confirmed.
+- ETPL: settled 2026-12-10, the national TrainingProviderResults.gov finder is linked; nothing is copied from state lists. Credential Engine: reuse allowed, but not linked while credentialfinder.org shows a bot-check page.
 
 ### 4.5 Licences
 
@@ -231,10 +231,10 @@ Each checklist is a **template**: content we author, check and version, never pe
 |---|---|---|
 | **Starting a job** | Proof of identity and permission to work: one List A document, or one List B plus one List C. The employer checks them within 3 business days of the first paid day. References (common practice). Your rights on background checks. If under 18: hour limits at 14–15 (3 hours on a school day, 18 a school week, 7 a.m.–7 p.m., to 9 p.m. 1 June–Labor Day); at 16–17 any hours, but no jobs declared hazardous. A licence, if the job needs one (→ licences). State work-permit rules: **to verify** per state | [USCIS acceptable documents](https://www.uscis.gov/i-9-central/form-i-9-acceptable-documents), [Section 2 timing](https://www.uscis.gov/i-9-central/complete-correct-form-i-9/completing-section-2-employer-review-and-attestation), [DOL YouthRules 14–15](https://www.dol.gov/agencies/whd/youthrules/young-workers/non-ag-14-15), [16–17](https://www.dol.gov/agencies/whd/youthrules/young-workers/non-ag-16-17), FTC |
 | **Applying for a job** | Résumé (→ builder), the posting saved, minimum requirements met in plain words, references asked first, interview practice (→ guide), the employer checked as real, scam signs checked | §5, §6, FTC |
-| **Applying to college** (first-year) | Transcript (sent by the counsellor), activities list, test scores where the college asks (many are test-optional), recommendations (each college sets its own), essays (optional or required per college), parent or guardian information, the application fee or a fee waiver (**to verify**), each college's deadline (learner enters), the FAFSA, the state aid application | [Common App first-year](https://www.commonapp.org/apply/first-year-students), studentaid.gov (**to verify**) |
-| **FAFSA** | An FSA ID for the student and each contributor (never shared); tax information; the school list; the deadlines. The 2027–28 form opened 23 Sep 2026 | studentaid.gov (**to verify**), FTC |
+| **Applying to college** (first-year) | Transcript (sent by the counsellor), activities list, test scores where the college asks (many are test-optional), recommendations (each college sets its own), essays (optional or required per college), parent or guardian information, the application fee or a fee waiver (**to verify**), each college's deadline (learner enters), the FAFSA, the state aid application | [Common App first-year](https://www.commonapp.org/apply/first-year-students), studentaid.gov (confirmed 2026-12-10) |
+| **FAFSA** | An FSA ID for the student and each contributor (never shared); tax information; the school list; the deadlines. The 2027–28 form opened 23 Sep 2026; the deadlines are offered as dates (§16) | studentaid.gov (confirmed 2026-12-10), FTC |
 | **A scholarship** | Its official page saved, eligibility read, essay, recommendations, transcript, deadline (learner enters), never pay a fee | FTC, the sponsor's page |
-| **A training program or apprenticeship** | Eligibility (age; registered apprentices are generally 16 or older: **to verify** at 29 CFR 29.5), diploma or GED where required (**to verify**), any entry test, how to pay (an American Job Center for WIOA funds), the application | DOL (**to verify**) |
+| **A training program or apprenticeship** | Eligibility (age: registered apprentices must be at least 16, confirmed at [29 CFR 29.5(b)(10)](https://www.ecfr.gov/current/title-29/subtitle-A/part-29/section-29.5) on 2026-12-10; eCFR showed pending changes to part 29, so the yearly re-check reads it again), a diploma or GED where the sponsor asks (the rule leaves entry requirements to each sponsor, confirmed the same day), any entry test, how to pay (an American Job Center for WIOA funds), the application | DOL, eCFR |
 | **A professional licence** | **Reuse** the existing pathway checklist (P2h) where a pathway exists. Otherwise the agency's official link and the general steps | P2 pathways |
 
 ### 7.2 How a checklist attaches to a goal
@@ -242,7 +242,7 @@ Each checklist is a **template**: content we author, check and version, never pe
 - A goal's type and reason pick the suggested checklists: a career goal → *Applying for a job* and *Starting a job*; a goal with reason "School or college credit" → *Applying to college* and *FAFSA*; a licence goal → its pathway checklist. The learner can add or remove any checklist on the goal page. Nothing is added to Learn.
 - **Ticks and personal dates stay on the device**, keyed by goal, like the P2h checklist (`PathwayReadinessService`). Guests can use it. No new personal table in v1.
 - **Never readiness evidence.** Ticks are shown apart from knowledge readiness and never move it (the P2h rule).
-- **No nagging.** Personal deadlines show on the goal page only. Reminders would come later, through the existing study-reminders switch, as a separate decision.
+- **No nagging.** Nothing reminds a learner unless they ask. Personal deadlines show on the goal page; since 2026-12-10 a learner may also add a date to *Dates to remember* (§15.2, opt-in, behind the study-reminders switch) and, with the date tools on, tap *Remind me* or *Add to calendar* next to a checked date (§16). No reminder is ever added for them.
 
 ### 7.3 How checklists are checked and dated
 
@@ -329,6 +329,9 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 | 11 | The words of *Federal jobs* and *Dates to remember* (`lib/models/pathways/federal_jobs.dart`, `lib/widgets/reminders/deadline_reminders_section.dart`, the notification text in `supabase/functions/send-study-reminders/dispatch.ts`, the new training entry) | Approve **Approved 2026-12-10.** |
 | 12 | The privacy policy sentences in §15.3 | Approve the wording before either switch goes on **Approved 2026-12-10**, in the privacy policy §2.1 |
 | 13 | Turning `learning.deadline_reminders` on, and `content.federal_jobs` once the key is set | After 11 and 12, and a walk as a guest and signed in. **Reminders approved 2026-12-10** (on, migration `20261213400000`); federal jobs waits for the key |
+| 14 | The words of the date tools (`lib/models/reminders/date_tools_texts.dart`, the repeat and lead-time choices in `deadline_reminders_section.dart`, the *Dates to remember* Help topic in `lib/data/help_topics.dart`, the dates shown on the FAFSA, Florida aid and Bright Futures entries) | Approve, then turn on |
+| 15 | The privacy policy changes in §16.4 | Approve the wording before `learning.date_tools` goes on |
+| 16 | Turning `learning.date_tools` on in production | After 14 and 15, and a walk as a guest and signed in |
 
 ---
 
@@ -336,7 +339,7 @@ One plan, built in batches; each batch is one PR, plus its guarded deploy where 
 
 1. **Resolved in NS-0 (2026-12-08): CareerOneStop data may be reused with a citation** (its "Cite this website" page, read in a browser). Its Web API takes no new registrations, so downloads are the route. The Scholarship Finder is licensed from Gale and stays a link only. Records: `data/research/sources/careeronestop-*.yaml`.
 2. **Resolved (2026-12-10): studentaid.gov** loaded in a browser on the retry. Its content is a U.S. government work in the public domain; we still state short facts in our own words with the official link, which is easier to read and date (`data/research/sources/studentaid-gov.yaml`, `verified`).
-3. **Scorecard size and coverage:** whether certificate-level programs are in the field-of-study file (the documentation PDFs were unreadable) and the loaded size. Both are settled in NS-5 before import.
+3. **Resolved in NS-5 (#589): Scorecard size and coverage.** Imported nationally, about 16 MB of database, field-of-study rows included at every credential level Scorecard publishes.
 4. **Resolved (2026-12-10), the recommended terms:** state ETPL lists differ in format and terms, so nothing is copied; *Training & apprenticeships* links the national **TrainingProviderResults.gov** finder (programs approved for job-training funds, with completion and job results), with a fallback line (`trainingproviderresults-gov.yaml`). Credential Engine allows reuse, but credentialfinder.org showed a bot-check page in a real browser, so nothing links to it yet (`credential-engine-registry.yaml`).
 5. **Apprenticeship.gov** offers no public API we could find. Links are enough for v1.
 6. **Resolved (2026-12-07): licence pathways now stay visible when overdue.** Migration `20261213240000_license_pathways_stay_visible_when_overdue.sql` (being built in another session at the owner's request) recreates the read policy without the 180-day clause. Overdue pathways stay visible with the freshness note, as freshness decision 2 requires. Publishing a new revision still needs a source check from the last 180 days. The reused licence checklist follows the same rule.
@@ -421,6 +424,50 @@ Also in §2.1:
 ### 15.4 Sources
 
 USAJOBS [authentication](https://developer.usajobs.gov/guides/authentication) and [search API](https://developer.usajobs.gov/api-reference/get-api-search) (read 2026-12-10); [TrainingProviderResults.gov](https://www.trainingproviderresults.gov/); [studentaid.gov](https://studentaid.gov/) notices; [Credential Engine terms](https://credentialengine.org/terms-of-use).
+
+## 16. Date tools (built 2026-12-10, switch off)
+
+**What the owner said (2026-12-10):** "Do 1 2 and 3 together" (*Remind me* on dated facts, *Add to calendar*, repeating licence and certificate renewals), then "Yes go, do it all".
+
+### 16.1 Checked dates (`learning.date_tools`)
+
+A checklist item or a directory entry may carry up to three checked dates (`dates: [{title, date}]`, validated by `private.content_dates_valid` and by `tool/verify_content_freshness.py`). The first three, each checked on its official page on 2026-12-10:
+
+| Where | Date | Source |
+|---|---|---|
+| *Paying for school* › Federal aid › FAFSA; the FAFSA checklist's deadlines item | Federal FAFSA deadline for 2027–28: 30 Jun 2028 | studentaid.gov, FAFSA deadlines page |
+| *Paying for school* › Florida aid › Florida FAFSA deadline; the FAFSA checklist's deadlines item | Florida FAFSA deadline for 2027–28 aid: 15 May 2027 | studentaid.gov, FAFSA deadlines page (state list) |
+| *Paying for school* › Florida aid › Bright Futures | Last day for 2027 graduates to file the FFAA: 31 Aug 2027 | Bright Futures Student Handbook, chapter 1 |
+
+With the switch on, each date that hasn't passed shows its day and title with **Add to calendar** (everyone, guests too) and **Remind me** (when the learner can keep dates: signed in, study reminders on, not a child's profile), plus "Check the date on the official site before you rely on it." *Remind me* opens the *Dates to remember* dialog prefilled; nothing is saved until the learner taps Save. A passed date is hidden. The dates are re-checked with their sections (federal-aid and florida-aid revision 2, the FAFSA checklist revision 2, migration `20261213420000`).
+
+### 16.2 Add to calendar
+
+An iCalendar (`.ics`) file made **on the device** and saved as a download (`lib/services/reminders/calendar_file.dart`): one all-day event, with an alarm at 9 a.m. on each chosen day before it and, for a repeating date, a yearly rule. Nothing is sent to LearningApp or anyone else. Offered next to checked dates, on each saved date, and in the add/edit dialog.
+
+### 16.3 Repeating dates and longer lead times
+
+With the switch on, a saved date may repeat every 1, 2, 3 or 4 years (`repeat_months` 12–48), and the choices add *2 months before* and *3 months before* (at most six). The server refuses both while the switch is off. A repeating date is not deleted when it passes: the day after, the sender's claim moves it to its next time (skipping any it missed) and sets its next reminder. While the switch is off a repeating date is kept as it is. In *What I've learned*, a licence or certificate has **Remind me to renew** in its menu: the dialog is prefilled with "Renew: <title>", two years after the date earned (moved ahead of today), every 2 years, 3 months and 30 days before. The learner checks the real renewal date with the board that issued it.
+
+### 16.4 Privacy policy changes (draft, for the owner's yes)
+
+In §2.1, *Dates to remember*, replace the second sentence with:
+
+> A date is deleted 30 days after it passes, when you delete it, or with your account; a date you set to repeat (like a licence renewal) moves to its next time instead, until you delete it.
+
+and add after the first sentence: "If you choose, we also keep how often it repeats."
+
+New bullet in §2.1:
+
+> **Add to calendar (when offered)**: the calendar file is made on your device and saved where your downloads go. Nothing about it is sent to us or anyone else.
+
+### 16.5 Engineering calls
+
+- One switch for all three tools: they share the dates, the dialog and the reminders table, and each is small.
+- Dates live in the checked content, not in code, so they are re-checked and re-dated with the facts around them.
+- The existing `save_deadline_reminder` call (five arguments) still works: the new `p_repeat_months` has a default, and the app sends it only when set.
+- Yearly re-check: the three dates, studentaid.gov's deadlines page and 29 CFR 29.5 (eCFR showed pending changes) are read again by the sections' check-by date, 2027-06-30; a passed date simply stops showing.
+- Not done: a guest-only calendar dialog on Settings › Reminders (guests get *Add to calendar* next to checked dates instead), and dates for other states' aid (decision 4: Florida first).
 
 ## Sources read for this plan (2026-12-07)
 

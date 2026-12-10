@@ -5,12 +5,12 @@
     "checked_at": "2026-12-10",
     "checker_kind": "ai",
     "checker_label": "AI assistant",
-    "method": "Each entry compared with the official page it links to: aid and training on 2026-12-08; jobs, tests to get in, licences, starting a business and hobbies on 2026-12-09 (usajobs.gov, careeronestop.org, the FTC, ged.com, College Board, ACT, ATI, fldoe.org, flhealthsource.gov, the Florida boards, sba.gov, irs.gov, sunbiz, usopc.org); the training-programs entry against trainingproviderresults.gov on 2026-12-10."
+    "method": "Each entry compared with the official page it links to: aid and training on 2026-12-08; jobs, tests, licences, business and hobbies on 2026-12-09 (usajobs.gov, careeronestop.org, the FTC, ged.com, College Board, ACT, ATI, fldoe.org, flhealthsource.gov, the Florida boards, sba.gov, irs.gov, sunbiz, usopc.org); TrainingProviderResults.gov and the reminder dates (studentaid.gov deadlines; the Bright Futures handbook, chapter 1) on 2026-12-10."
   },
   "sections": [
     {
       "key": "federal-aid",
-      "revision": 1,
+      "revision": 2,
       "topic": "paying",
       "region": "US",
       "title": "Federal student aid",
@@ -25,7 +25,13 @@
           "link": {
             "title": "StudentAid.gov: Filling Out the FAFSA Form",
             "url": "https://studentaid.gov/apply-for-aid/fafsa/filling-out"
-          }
+          },
+          "dates": [
+            {
+              "title": "Federal FAFSA deadline for 2027–28",
+              "date": "2028-06-30"
+            }
+          ]
         },
         {
           "id": "pell-grant",
@@ -106,7 +112,7 @@
     },
     {
       "key": "florida-aid",
-      "revision": 1,
+      "revision": 2,
       "topic": "paying",
       "region": "FL",
       "title": "Florida aid",
@@ -121,7 +127,13 @@
           "link": {
             "title": "StudentAid.gov: FAFSA Application Deadlines",
             "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
-          }
+          },
+          "dates": [
+            {
+              "title": "Florida FAFSA deadline for 2027–28 aid",
+              "date": "2027-05-15"
+            }
+          ]
         },
         {
           "id": "ffaa",
@@ -139,7 +151,13 @@
           "link": {
             "title": "Florida OSFA: Bright Futures Scholarship Program",
             "url": "https://www.floridastudentfinancialaidsg.org/SAPBFMAIN/SAPBFMAIN"
-          }
+          },
+          "dates": [
+            {
+              "title": "Bright Futures: last day for 2027 graduates to file the FFAA",
+              "date": "2027-08-31"
+            }
+          ]
         },
         {
           "id": "fsag",

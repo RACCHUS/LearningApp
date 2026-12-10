@@ -47,7 +47,7 @@ select ok((select relrowsecurity from pg_class where oid = 'public.learner_deadl
 select ok(not has_table_privilege('anon', 'public.learner_deadline_reminders', 'select'), 'visitors cannot read dates');
 select ok(not has_table_privilege('authenticated', 'public.learner_deadline_reminders', 'insert'), 'learners cannot insert directly');
 select ok(not has_table_privilege('authenticated', 'public.learner_deadline_reminders', 'update'), 'learners cannot update directly');
-select ok(not has_function_privilege('anon', 'public.save_deadline_reminder(text, date, smallint[], text, uuid)', 'execute'),
+select ok(not has_function_privilege('anon', 'public.save_deadline_reminder(text, date, smallint[], text, uuid, smallint)', 'execute'),
   'visitors cannot save a date');
 select ok(not has_function_privilege('authenticated', 'public.claim_due_deadline_reminders(integer)', 'execute'),
   'only the sender may claim');

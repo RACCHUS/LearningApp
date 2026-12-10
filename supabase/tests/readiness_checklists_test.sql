@@ -37,11 +37,13 @@ select is((select count(*)::int from private.readiness_checklist_versions where 
   'six checklists are published');
 select is((select count(*)::int from private.content_checks c
              join private.readiness_checklist_versions r on r.id::text = c.item_key
-            where c.item_kind = 'readiness_checklist' and c.checker_kind = 'ai' and c.result = 'confirmed'), 6,
+            where c.item_kind = 'readiness_checklist' and c.checker_kind = 'ai' and c.result = 'confirmed'
+              and r.publication_status = 'published'), 6,
   'each published checklist has a recorded AI check');
 select is((select check_by from private.content_checks c
              join private.readiness_checklist_versions r on r.id::text = c.item_key
-            where c.item_kind = 'readiness_checklist' and r.checklist_key = 'fafsa'), '2027-09-30'::date,
+            where c.item_kind = 'readiness_checklist' and r.checklist_key = 'fafsa'
+              and r.publication_status = 'published'), '2027-09-30'::date,
   'the FAFSA checklist keeps the check-by date it was given');
 
 -- Who may do what.
@@ -138,7 +140,7 @@ select is(public.publish_readiness_checklists(
                          'key', checklist_key, 'revision', revision, 'title', title, 'summary', summary,
                          'suggested_for', to_jsonb(suggested_for), 'volatility_class', volatility_class,
                          'check_by', '2027-09-30', 'items', items, 'sources', sources)))
-               from private.readiness_checklist_versions where checklist_key = 'fafsa'))->>'unchanged',
+               from private.readiness_checklist_versions where checklist_key = 'fafsa' and publication_status = 'published'))->>'unchanged',
   '1', 'publishing the same revision again changes nothing');
 select throws_ok($$ select public.publish_readiness_checklists(
             (select jsonb_build_object('schema_version', 1,
@@ -149,21 +151,21 @@ select throws_ok($$ select public.publish_readiness_checklists(
                          'summary', summary, 'suggested_for', to_jsonb(suggested_for),
                          'volatility_class', volatility_class, 'check_by', '2027-09-30',
                          'items', items, 'sources', sources)))
-               from private.readiness_checklist_versions where checklist_key = 'fafsa')) $$,
+               from private.readiness_checklist_versions where checklist_key = 'fafsa' and publication_status = 'published')) $$,
   '22023', null, 'changed content under the same revision is refused');
 
 create temp table old_fafsa as
-  select id from private.readiness_checklist_versions where checklist_key = 'fafsa' and revision = 1;
+  select id from private.readiness_checklist_versions where checklist_key = 'fafsa' and publication_status = 'published';
 select is(public.publish_readiness_checklists(
             (select jsonb_build_object('schema_version', 1,
                       'check', jsonb_build_object('checked_at', '2026-12-08', 'checker_kind', 'person',
                                                   'checker_label', 'Test reviewer', 'method', 'Compared again.'),
                       'checklists', jsonb_build_array(jsonb_build_object(
-                         'key', checklist_key, 'revision', 2, 'title', 'Filling out the FAFSA, again',
+                         'key', checklist_key, 'revision', revision + 1, 'title', 'Filling out the FAFSA, again',
                          'summary', summary, 'suggested_for', to_jsonb(suggested_for),
                          'volatility_class', volatility_class, 'check_by', '2027-09-30',
                          'items', items, 'sources', sources)))
-               from private.readiness_checklist_versions where checklist_key = 'fafsa'))->>'published',
+               from private.readiness_checklist_versions where checklist_key = 'fafsa' and publication_status = 'published'))->>'published',
   '1', 'a new revision is published');
 select is((select publication_status from private.readiness_checklist_versions where id = (select id from old_fafsa)),
   'retired', 'and the revision it replaces is retired');
@@ -173,7 +175,7 @@ select is((select count(*)::int from private.readiness_checklist_versions
 
 -- Freshness: labels, the review list and reports know the new kind.
 create temp table new_fafsa as
-  select id from private.readiness_checklist_versions where checklist_key = 'fafsa' and revision = 2;
+  select id from private.readiness_checklist_versions where checklist_key = 'fafsa' and publication_status = 'published';
 grant select on old_fafsa, new_fafsa to anon, authenticated;
 select pg_temp.as_visitor();
 set local role anon;

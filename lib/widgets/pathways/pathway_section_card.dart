@@ -7,6 +7,7 @@ import '../../models/pathways/pathway_directory.dart';
 import '../../models/pathways/pathway_texts.dart';
 import '../../theme/design_tokens.dart';
 import '../content/freshness_label.dart';
+import '../reminders/content_date_actions.dart';
 
 /// One directory section: its entries with their official links and the
 /// section's freshness label (with the report button). The FTC scam rules
@@ -78,6 +79,8 @@ class PathwaySectionCard extends StatelessWidget {
                           key: Key('pathway-fallback-${section.key}-${e.id}'),
                           style: theme.textTheme.bodySmall?.copyWith(
                               color: scam ? theme.colorScheme.onErrorContainer : theme.colorScheme.onSurfaceVariant)),
+                    if (e.dates.isNotEmpty)
+                      ContentDateActions(dates: e.dates, keyPrefix: 'pathway-${section.key}-${e.id}'),
                   ],
                 ),
               ),
