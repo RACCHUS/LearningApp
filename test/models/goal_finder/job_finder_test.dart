@@ -139,4 +139,33 @@ void main() {
       );
     });
   });
+
+  test("a goal's linked jobs: each code's own job, specialties only when "
+      "it has none", () {
+    final jobs = [
+      _job('15-2051.00', 'Data Scientists'),
+      _job('15-2051.01', 'Business Intelligence Analysts'),
+      _job('15-2051.02', 'Clinical Data Managers'),
+      _job('15-1252.00', 'Software Developers'),
+      _job('11-9199.01', 'Regulatory Affairs Managers'),
+      _job('11-9199.02', 'Compliance Managers'),
+    ];
+    expect(
+      [
+        for (final j in jobsForCodes([
+          '15-2051',
+          '15-1252.00',
+          '11-9199',
+        ], jobs))
+          j.title,
+      ],
+      [
+        'Data Scientists',
+        'Software Developers',
+        'Regulatory Affairs Managers',
+        'Compliance Managers',
+      ],
+    );
+    expect(jobsForCodes(['99-9999'], jobs), isEmpty);
+  });
 }

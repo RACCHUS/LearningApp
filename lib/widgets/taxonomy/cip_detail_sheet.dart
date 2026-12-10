@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../models/goal_finder/figure_it_out_start.dart';
 import '../../models/taxonomy/taxonomy.dart';
+import '../../providers/goal_finder/goal_finder_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../error_retry_view.dart';
 
@@ -22,6 +24,21 @@ class CipDetailSheet extends ConsumerWidget {
       backgroundColor: Colors.transparent,
       builder: (ctx) => CipDetailSheet(cipNode: cipNode),
     );
+  }
+
+  Future<void> _helpMeChoose(BuildContext context, WidgetRef ref) async {
+    final router = GoRouter.of(context);
+    var areas = const <String>[];
+    try {
+      final map = await ref.read(questionMapProvider.future);
+      final jobs =
+          await ref.read(occupationsForCipProvider(cipNode.code).future);
+      areas = map.tilesForJobs(jobs.map((o) => o.occupationCode));
+    } catch (_) {
+      // Start at the area question instead.
+    }
+    if (context.mounted) Navigator.of(context).pop();
+    router.push(FigureItOutStart.route(areas: areas));
   }
 
   @override
@@ -175,6 +192,18 @@ class CipDetailSheet extends ConsumerWidget {
                   controller: scrollController,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                   children: [
+                    // Help me figure it out from this field
+                    // (learning.goal_finder, FIO-3): "I know the area I
+                    // like", with the areas its jobs fall in picked.
+                    if (ref.watch(goalFinderEnabledProvider)) ...[
+                      OutlinedButton.icon(
+                        key: const Key('cip-help-me-choose'),
+                        onPressed: () => _helpMeChoose(context, ref),
+                        icon: const Icon(Icons.explore_outlined),
+                        label: const Text('Help me choose'),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
                     // Definition section
                     if (cipNode.definition != null &&
                         cipNode.definition!.isNotEmpty) ...[

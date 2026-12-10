@@ -142,7 +142,8 @@ class MapQuestion {
   /// pick_tiles: how many may be picked.
   final int? max;
 
-  /// suggestions: "jobs", "goals", "credentials", or null for directions.
+  /// suggestions: "jobs", "goals", "credentials", "goal_jobs" (the jobs the
+  /// picked goal leads to), or null for directions.
   final String? suggest;
 
   /// search: what it searches ("jobs", "goals", "credentials", ...).
@@ -271,6 +272,23 @@ class QuestionMap {
       if (t.id == id) return t;
     }
     return null;
+  }
+
+  /// The tiles whose job groups hold the most of [jobCodes] (SOC or O*NET
+  /// codes), most first; tiles with none are left out. For opening the
+  /// interview from a field of study.
+  List<String> tilesForJobs(Iterable<String> jobCodes) {
+    final groups = [
+      for (final c in jobCodes)
+        if (c.length >= 2) c.substring(0, 2),
+    ];
+    final counts = {
+      for (final t in tiles) t.id: groups.where(t.jobGroups.contains).length,
+    };
+    return [
+      for (final t in tiles)
+        if (counts[t.id]! > 0) t.id,
+    ]..sort((a, b) => counts[b]!.compareTo(counts[a]!));
   }
 
   /// `end:plan_card` → the plan_card end; a question id → null.
