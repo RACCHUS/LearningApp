@@ -73,6 +73,13 @@ class YourPlansScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        // Opened from a link or after a reload there is nothing to pop:
+        // Back goes to Library, where Your plans lives.
+        leading: BackButton(
+          key: const Key('your-plans-back'),
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/library'),
+        ),
         title: const Text('Your plans'),
         actions: const [HelpAction()],
       ),

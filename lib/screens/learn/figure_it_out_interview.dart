@@ -63,6 +63,10 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
   /// or job page starts part-way, and Back goes back to that page.
   int _floor = 1;
 
+  /// Opened from Your plans: Back on its plan card goes back there, and
+  /// **Change my answers** is the way into the questions.
+  bool _openedSaved = false;
+
   @override
   void initState() {
     super.initState();
@@ -87,11 +91,12 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
     }
   }
 
-  void _back(InterviewEngine engine) {
+  bool _leavesOnBack(InterviewState? s) =>
+      s == null || (s.finished ? _openedSaved : s.trail.length <= _floor);
+
+  void _back(InterviewEngine engine, {bool change = false}) {
     final s = _state;
-    final previous = s == null || (!s.finished && s.trail.length <= _floor)
-        ? null
-        : engine.back(s);
+    final previous = !change && _leavesOnBack(s) ? null : engine.back(s!);
     if (previous == null) {
       _leave();
     } else {
@@ -122,6 +127,7 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
       if (s != null) {
         _state = s;
         _searchWords = saved.searchWords;
+        _openedSaved = s.finished;
         return;
       }
       // The questions changed since it was saved: start again, and save
@@ -196,7 +202,7 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
     final engine = map == null ? null : InterviewEngine(map);
     if (engine != null && _state == null && !_loadingPlan) _begin(engine);
     final s = _state;
-    final atStart = s == null || (s.trail.length <= _floor && !s.finished);
+    final atStart = _leavesOnBack(s);
 
     final Widget body;
     if (mapAsync.hasError) {
@@ -222,12 +228,13 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
         onSave: (plan) => _save(s, plan),
         onShown: (plan) => _shown(s, plan),
         onToggleDone: _toggleDone,
-        onChange: () => _back(engine),
+        onChange: () => _back(engine, change: true),
         onRestart: () => setState(() {
           _state = InterviewState.start(map!);
           _searchWords = null;
           _saved = null;
           _floor = 1;
+          _openedSaved = false;
         }),
       );
     } else {
@@ -680,19 +687,17 @@ class _Suggestions extends ConsumerWidget {
     if (linked.isLoading || words.isLoading || finder.isLoading) {
       return const _Loading();
     }
-    final codes = {
+    final codes = <String>{
       for (final o in linked.valueOrNull ?? const []) o.occupationCode,
     };
     final byZone = finder.valueOrNull?.byCode;
     final jobs =
-        [
-          for (final j in words.valueOrNull?.jobs ?? const <OnetJob>[])
-            if (codes.any((c) => j.code == c || j.code.startsWith('$c.'))) j,
-        ]..sort((a, b) {
-          final za = byZone?[a.code]?.zone ?? 6;
-          final zb = byZone?[b.code]?.zone ?? 6;
-          return za != zb ? za.compareTo(zb) : a.title.compareTo(b.title);
-        });
+        jobsForCodes(codes, words.valueOrNull?.jobs ?? const <OnetJob>[])
+          ..sort((a, b) {
+            final za = byZone?[a.code]?.zone ?? 6;
+            final zb = byZone?[b.code]?.zone ?? 6;
+            return za != zb ? za.compareTo(zb) : a.title.compareTo(b.title);
+          });
     if (jobs.isEmpty) return const _Message(text: _noLinkedJobs);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

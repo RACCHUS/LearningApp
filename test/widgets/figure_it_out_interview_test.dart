@@ -407,6 +407,19 @@ void main() {
         find.byKey(const Key('figure-plan-done-0')),
       );
       expect(tick.label, 'Done: See what the job takes');
+
+      // Change my answers goes into the questions; Back from the plan card
+      // goes back to Your plans.
+      await tap(tester, 'figure-plan-change');
+      expect(find.text('Where are you with it now?'), findsOneWidget);
+      await tap(tester, 'figure-answer-brand_new');
+      r.go('/your-plans');
+      await tester.pumpAndSettle();
+      r.push('/figure-it-out?plan=$id');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('figure-plan-heading')), findsOneWidget);
+      await tap(tester, 'figure-back-button');
+      expect(r.state.uri.toString(), '/your-plans');
     });
 
     testWidgets('Your plans: rename and delete (it asks first)', (
@@ -439,6 +452,11 @@ void main() {
       expect(find.text('My nursing plan'), findsNothing);
       expect(find.byKey(const Key('your-plans-start')), findsOneWidget);
       expect(await SavedPlanStore(SavedPlanStore.guestOwner).list(), isEmpty);
+
+      // Opened straight from a link, Back goes to Library.
+      final r = await pump(tester, at: '/your-plans');
+      await tap(tester, 'your-plans-back');
+      expect(r.state.uri.toString(), '/library');
     });
 
     testWidgets('switch off: Your plans sends you to Library', (tester) async {
