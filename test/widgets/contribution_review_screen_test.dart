@@ -34,9 +34,14 @@ class FakeService extends LessonContributionService {
   final calls = <String>[];
   ContributionException? error;
 
+  /// How many times the list was requested (a guest must cause none).
+  int listRequests = 0;
+
   @override
-  Future<List<ContributionQueueItem>> fetchQueue(List<String> statuses) async =>
-      [for (final s in statuses) ...?byStatus[s]];
+  Future<List<ContributionQueueItem>> fetchQueue(List<String> statuses) async {
+    listRequests++;
+    return [for (final s in statuses) ...?byStatus[s]];
+  }
 
   Future<void> _record(String call) async {
     calls.add(call);
@@ -96,9 +101,31 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('non-moderators are refused', (tester) async {
+  testWidgets('non-moderators are refused and never request the list', (
+    tester,
+  ) async {
+    service.byStatus['submitted'] = [item('a', 'submitted')];
     await pump(tester, moderator: false);
     expect(find.byKey(const Key('contribution_review_denied')), findsOne);
+    expect(
+      find.text('Only moderators and admins can review contributions.'),
+      findsOneWidget,
+    );
+    expect(service.listRequests, 0);
+    expect(
+      tester
+          .widget<IconButton>(find.widgetWithIcon(IconButton, Icons.refresh))
+          .onPressed,
+      isNull,
+    );
+    expect(find.byKey(const Key('open_catalog_duplicates')), findsNothing);
+  });
+
+  testWidgets('moderators get the list', (tester) async {
+    service.byStatus['submitted'] = [item('a', 'submitted')];
+    await pump(tester);
+    expect(service.listRequests, greaterThan(0));
+    expect(find.textContaining('CC-BY-4.0 · AI-assisted'), findsOneWidget);
   });
 
   testWidgets('shows the frozen snapshot with the marked answer', (

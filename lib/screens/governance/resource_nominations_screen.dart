@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:learning_pwa/providers/lesson_contribution_provider.dart';
 import 'package:learning_pwa/services/companion/resource_nominations.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/companion/suggest_for_catalog.dart';
@@ -26,7 +27,18 @@ class _ResourceNominationsScreenState extends ConsumerState<ResourceNominationsS
   @override
   void initState() {
     super.initState();
-    _load();
+    _loadIfModerator();
+  }
+
+  /// Loads the queue only after the server says the caller is a moderator,
+  /// so a guest never requests it.
+  Future<void> _loadIfModerator() async {
+    try {
+      final roles = await ref.read(contributionRolesProvider.future);
+      if (roles.moderator && mounted) await _load();
+    } catch (_) {
+      // The build shows "Only moderators can review suggestions."
+    }
   }
 
   Future<void> _load() async {
@@ -62,9 +74,20 @@ class _ResourceNominationsScreenState extends ConsumerState<ResourceNominationsS
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final items = _items;
+    final roles = ref.watch(contributionRolesProvider);
+    final allowed = roles.valueOrNull?.moderator == true;
     return Scaffold(
       appBar: AppBar(title: const Text('Suggested outside resources')),
-      body: _error != null
+      body: !allowed
+          ? roles.isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : const Center(
+                    child: Text(
+                      'Only moderators can review suggestions.',
+                      key: Key('nominations_denied'),
+                    ),
+                  )
+          : _error != null
           ? Center(child: Text(_error!, key: const Key('nominations_error')))
           : items == null
           ? const Center(child: CircularProgressIndicator())

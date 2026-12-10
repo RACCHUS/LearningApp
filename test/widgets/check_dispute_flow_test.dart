@@ -34,8 +34,15 @@ class FakeDisputeService extends CheckDisputeService {
   @override
   Future<Set<CheckRef>> quarantined() async => quarantine;
 
+  /// How many times the queue was requested (a guest or an OFF switch must
+  /// cause none).
+  int queueRequests = 0;
+
   @override
-  Future<List<DisputedCheck>> openQueue() async => queue;
+  Future<List<DisputedCheck>> openQueue() async {
+    queueRequests++;
+    return queue;
+  }
 
   @override
   Future<int> decide(CheckRef ref, {required bool uphold, String? note}) async {
@@ -311,23 +318,28 @@ void main() {
     testWidgets('non-moderators and the OFF switch see a message only', (
       tester,
     ) async {
-      await openReview(
-        tester,
-        FakeDisputeService(queue: queue),
-        moderator: false,
-      );
+      final guest = FakeDisputeService(queue: queue);
+      await openReview(tester, guest, moderator: false);
       expect(
         find.byKey(const Key('dispute_review_not_moderator')),
         findsOneWidget,
       );
       expect(find.byKey(const Key('dispute_uphold_sp-check-2')), findsNothing);
+      expect(guest.queueRequests, 0);
 
-      await openReview(
-        tester,
-        FakeDisputeService(queue: queue),
-        enabled: false,
-      );
+      final off = FakeDisputeService(queue: queue);
+      await openReview(tester, off, enabled: false);
       expect(find.byKey(const Key('dispute_review_disabled')), findsOneWidget);
+      expect(off.queueRequests, 0);
+    });
+
+    testWidgets('a moderator with the switch ON gets the queue once', (
+      tester,
+    ) async {
+      final service = FakeDisputeService(queue: queue);
+      await openReview(tester, service);
+      expect(service.queueRequests, 1);
+      expect(find.byKey(const Key('dispute_uphold_sp-check-2')), findsOneWidget);
     });
   });
 }

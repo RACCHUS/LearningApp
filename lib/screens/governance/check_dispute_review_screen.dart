@@ -30,7 +30,19 @@ class _CheckDisputeReviewScreenState
   @override
   void initState() {
     super.initState();
-    _load();
+    _loadIfModerator();
+  }
+
+  /// Loads the queue only when the switch is on and the server says the
+  /// caller is a moderator. Otherwise no list request is made.
+  Future<void> _loadIfModerator() async {
+    if (!ref.read(checkDisputesEnabledProvider)) return;
+    try {
+      final roles = await ref.read(contributionRolesProvider.future);
+      if (roles.moderator && mounted) await _load();
+    } catch (_) {
+      // The build shows the not-moderator message.
+    }
   }
 
   Future<void> _load() async {
@@ -170,7 +182,9 @@ class _CheckDisputeReviewScreenState
           IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: 'Refresh',
-            onPressed: _busy ? null : _load,
+            onPressed: _busy || roles.valueOrNull?.moderator != true
+                ? null
+                : _load,
           ),
         ],
       ),

@@ -118,6 +118,7 @@ import 'package:learning_pwa/widgets/app_shell.dart';
 import 'package:learning_pwa/widgets/content/freshness_report_back.dart';
 import 'package:learning_pwa/widgets/site_feature_refresh_observer.dart';
 import 'package:learning_pwa/widgets/deferred_loader_widget.dart';
+import 'package:learning_pwa/widgets/governance/admin_only_gate.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/simulation/simulation_navigation.dart';
 import 'package:learning_pwa/widgets/software_learning/excel_upload_card.dart';
@@ -863,57 +864,78 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/admin/freshness',
         name: 'curriculum-freshness',
-        builder: (context, state) => DeferredLoaderWidget(
-          loader: curriculum_freshness.loadLibrary,
-          builder: () => curriculum_freshness.CurriculumFreshnessScreen(),
+        builder: (context, state) => AdminOnlyGate(
+          title: 'Curriculum freshness',
+          child: DeferredLoaderWidget(
+            loader: curriculum_freshness.loadLibrary,
+            builder: () => curriculum_freshness.CurriculumFreshnessScreen(),
+          ),
         ),
       ),
       GoRoute(
         path: '/admin/prompt-signals',
         name: 'prompt-pack-signals',
-        builder: (context, state) => DeferredLoaderWidget(
-          loader: prompt_pack_signals.loadLibrary,
-          builder: () => prompt_pack_signals.PromptPackSignalsScreen(),
+        builder: (context, state) => AdminOnlyGate(
+          title: 'Prompt pack signals',
+          child: DeferredLoaderWidget(
+            loader: prompt_pack_signals.loadLibrary,
+            builder: () => prompt_pack_signals.PromptPackSignalsScreen(),
+          ),
         ),
       ),
       GoRoute(
         path: '/admin/coverage',
         name: 'coverage-matrix',
-        builder: (context, state) => DeferredLoaderWidget(
-          loader: coverage_matrix.loadLibrary,
-          builder: () => coverage_matrix.CoverageMatrixScreen(),
+        builder: (context, state) => AdminOnlyGate(
+          title: 'Coverage matrix',
+          child: DeferredLoaderWidget(
+            loader: coverage_matrix.loadLibrary,
+            builder: () => coverage_matrix.CoverageMatrixScreen(),
+          ),
         ),
       ),
       GoRoute(
         path: '/admin/learner-signals',
         name: 'learner-signals',
-        builder: (context, state) => DeferredLoaderWidget(
-          loader: learner_signals.loadLibrary,
-          builder: () => learner_signals.LearnerSignalsScreen(),
+        builder: (context, state) => AdminOnlyGate(
+          title: 'Learner signals',
+          child: DeferredLoaderWidget(
+            loader: learner_signals.loadLibrary,
+            builder: () => learner_signals.LearnerSignalsScreen(),
+          ),
         ),
       ),
       GoRoute(
         path: '/admin/companion-outcomes',
         name: 'companion-outcomes',
-        builder: (context, state) => DeferredLoaderWidget(
-          loader: companion_outcome.loadLibrary,
-          builder: () => companion_outcome.CompanionOutcomeScreen(),
+        builder: (context, state) => AdminOnlyGate(
+          title: 'Outside study outcomes',
+          child: DeferredLoaderWidget(
+            loader: companion_outcome.loadLibrary,
+            builder: () => companion_outcome.CompanionOutcomeScreen(),
+          ),
         ),
       ),
       GoRoute(
         path: '/admin/support',
         name: 'support-summary',
-        builder: (context, state) => DeferredLoaderWidget(
-          loader: support_summary.loadLibrary,
-          builder: () => support_summary.SupportSummaryScreen(),
+        builder: (context, state) => AdminOnlyGate(
+          title: 'Support and costs',
+          child: DeferredLoaderWidget(
+            loader: support_summary.loadLibrary,
+            builder: () => support_summary.SupportSummaryScreen(),
+          ),
         ),
       ),
       GoRoute(
         path: '/admin/schools',
         name: 'school-agreements',
-        builder: (context, state) => DeferredLoaderWidget(
-          loader: school_agreements.loadLibrary,
-          builder: () => school_agreements.SchoolAgreementsScreen(),
+        builder: (context, state) => AdminOnlyGate(
+          title: 'Schools',
+          child: DeferredLoaderWidget(
+            loader: school_agreements.loadLibrary,
+            builder: () => school_agreements.SchoolAgreementsScreen(),
+          ),
         ),
       ),
       GoRoute(
