@@ -287,10 +287,11 @@ class PlanBuilder {
     // Start here is the top of the goal's best free ways (§6.3): an outside
     // course when it scores better than ours. Its link is on the goal page.
     if (best != null && !best.ours && level != 'done_it') {
+      final why = best.reasons.take(3).join(' · ');
       return PlanStep(
         label: 'Start with ${best.title} from ${best.publisher}',
         detail:
-            "${best.reasons.take(3).join(' · ')}. It's first on the "
+            "${why[0].toUpperCase()}${why.substring(1)}. It's first on the "
             '${goal.title} page, with the other free ways.',
         route: '/target/${goal.id}',
       );

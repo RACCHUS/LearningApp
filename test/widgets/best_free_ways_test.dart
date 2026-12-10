@@ -48,7 +48,10 @@ const ours = FreeWay(
 
 Widget card(BestFreeWays? list, {VoidCallback? onStart, bool ours = true}) =>
     ProviderScope(
-      overrides: [bestFreeWaysProvider(goal).overrideWith((ref) async => list)],
+      overrides: [
+        bestFreeWaysProvider(goal).overrideWith((ref) async => list),
+        targetCurriculumNodesProvider('v1').overrideWith((ref) async => []),
+      ],
       child: MaterialApp(
         home: Scaffold(
           body: SingleChildScrollView(

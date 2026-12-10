@@ -256,6 +256,7 @@ void main() {
         'Start with College Algebra from Modern States',
       );
       expect(plan.steps.first.detail, contains('pays the \$97 CLEP fee'));
+      expect(plan.steps.first.detail, startsWith('Free course · '));
       expect(plan.steps.first.route, '/target/clep');
 
       // Ours on top: the usual step.
