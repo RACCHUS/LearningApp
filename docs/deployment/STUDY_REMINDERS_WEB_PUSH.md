@@ -22,7 +22,7 @@ set up, and nothing is sent.
 
 With the gate OFF the claim returns no rows, so scheduled runs send nothing.
 
-**Date reminders** (`learning.deadline_reminders`, OFF; plan
+**Date reminders** (`learning.deadline_reminders`, on since 2026-12-10; plan
 `LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md` §15.2): learners add a
 date and the days before it to hear about it; the server sets `next_fire_at`
 to 9 a.m. in their time zone. The same function, after the study reminders,

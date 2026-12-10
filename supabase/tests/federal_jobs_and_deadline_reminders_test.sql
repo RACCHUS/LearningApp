@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(38);
+select plan(39);
 
 create function pg_temp.as_visitor() returns void language sql as $$
   select set_config('request.jwt.claims', '{"role":"anon"}', true);
@@ -27,11 +27,18 @@ values ('d1500000-0000-4000-8000-000000000004', 'd1500000-0000-4000-8000-0000000
 insert into public.push_subscriptions (user_id, endpoint, p256dh, auth_secret) values
   ('d1500000-0000-4000-8000-000000000001', 'https://fcm.googleapis.com/fcm/send/dates-a', 'p256dh-key-0123456789abcdef', 'auth-secret-01');
 
--- Switches: both seeded off; federal jobs is not in the public snapshot as on.
+-- Switches: federal jobs stays off (no USAJOBS key); date reminders were
+-- turned on by 20261213400000, with one audit row. The tests below turn it
+-- off again to check the gates.
 select ok((select not enabled and not release_ready from private.site_feature_controls
             where feature_key = 'content.federal_jobs'), 'federal jobs is seeded off');
-select ok((select not enabled and not release_ready from private.site_feature_controls
-            where feature_key = 'learning.deadline_reminders'), 'date reminders are seeded off');
+select ok((select enabled and release_ready from private.site_feature_controls
+            where feature_key = 'learning.deadline_reminders'), 'date reminders are on (20261213400000)');
+select is((select count(*)::int from private.site_feature_change_audit
+            where feature_key = 'learning.deadline_reminders' and next_enabled and reason like '%20261213400000%'), 1,
+  'turning date reminders on left one audit row');
+update private.site_feature_controls set enabled = false, release_ready = false
+ where feature_key = 'learning.deadline_reminders';
 select ok(not coalesce((public.get_site_feature_snapshot() -> 'content.federal_jobs' ->> 'enabled')::boolean, false),
   'the public snapshot reports federal jobs off (the function refuses)');
 
