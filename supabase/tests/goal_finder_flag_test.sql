@@ -13,7 +13,7 @@ select is(
      from private.site_feature_controls
     where feature_key = 'learning.goal_finder'),
   row(false, false, 'release', 'experimental')::text,
-  'learning.goal_finder is seeded off and not release-ready (20261213390000)');
+  'learning.goal_finder is seeded off and not release-ready (20261213400000)');
 
 select is(
   (get_site_feature_snapshot() -> 'learning.goal_finder' ->> 'enabled')::boolean,

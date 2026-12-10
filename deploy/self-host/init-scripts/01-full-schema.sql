@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 264 immutable migrations
--- Generated: 2026-12-10T08:03:45.675974Z
+-- Generated: 2026-12-10T08:10:49.391186Z
 -- ====================================================================
 
 BEGIN;
@@ -81254,7 +81254,7 @@ FROM before b JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213380000', 'activate_put_it_to_use') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [264/264] Migration: 20261213390000_goal_finder_flag.sql
+-- [264/264] Migration: 20261213400000_goal_finder_flag.sql
 -- --------------------------------------------------------------------
 -- Help me figure it out: the read-and-tap interview (plan
 -- LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md §3, §5.1, §5.2, step FIO-2).
@@ -81274,7 +81274,7 @@ VALUES
    'Help me figure it out as a short interview: where you are, what you want, where you are with it now, then a plan card with a first step. Fixed questions, at most six taps, no AI; a parent choosing for a child under 13 gets no outside links and no pay. Answers stay on the device; nothing is sent. Off: the current Help me figure it out screen')
 ON CONFLICT (feature_key) DO NOTHING;
 
-INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213390000', 'goal_finder_flag') ON CONFLICT (version) DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213400000', 'goal_finder_flag') ON CONFLICT (version) DO NOTHING;
 
 COMMIT;
 
