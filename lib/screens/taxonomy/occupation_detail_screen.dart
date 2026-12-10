@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../models/learning_context.dart';
+import '../../models/goal_finder/figure_it_out_start.dart';
 import '../../models/taxonomy/taxonomy.dart';
 import '../../providers/learning_context_provider.dart';
+import '../../providers/goal_finder/goal_finder_provider.dart';
 import '../../providers/learning_target_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../../theme/design_tokens.dart';
@@ -151,6 +153,25 @@ class OccupationDetailScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
+                // Help me figure it out from this job (learning.goal_finder,
+                // FIO-3): "I know the job I want", with this job picked.
+                if (ref.watch(goalFinderEnabledProvider)) ...[
+                  const SizedBox(height: DesignTokens.space3),
+                  OutlinedButton.icon(
+                    key: const Key('occupation-help-me-choose'),
+                    onPressed: () => context.push(
+                      FigureItOutStart.route(
+                        // The device's job list uses O*NET codes.
+                        jobCode: occ.code.contains('.')
+                            ? occ.code
+                            : '${occ.code}.00',
+                        title: occ.title,
+                      ),
+                    ),
+                    icon: const Icon(Icons.explore_outlined),
+                    label: const Text('Help me choose'),
+                  ),
+                ],
                 const SizedBox(height: DesignTokens.space4),
 
                 // Job Zone Card

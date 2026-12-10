@@ -90,6 +90,23 @@ extension _LibraryBrowseSections on _LibraryScreenState {
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push('/resume'),
         ),
+      // Your plans from Help me figure it out (learning.goal_finder, FIO-3),
+      // kept on this device.
+      if (ref.watch(goalFinderEnabledProvider))
+        ListTile(
+          key: const Key('library-your-plans'),
+          leading: const Icon(Icons.flag_outlined),
+          title: const Text('Your plans'),
+          subtitle: Text(
+            switch (ref.watch(savedPlansProvider).valueOrNull?.length ?? 0) {
+              0 => 'Plans you save from Help me figure it out',
+              1 => '1 plan, on this device',
+              final n => '$n plans, on this device',
+            },
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/your-plans'),
+        ),
       // Put it to use (learning.put_it_to_use, NS-9): everything for after
       // learning, near the top instead of below the catalog.
       if (ref.watch(putItToUseEnabledProvider))
@@ -103,6 +120,23 @@ extension _LibraryBrowseSections on _LibraryScreenState {
         ),
       const SizedBox(height: DesignTokens.space5),
 
+      // Help me choose (learning.goal_finder, FIO-3): the top of Discover.
+      if (ref.watch(goalFinderEnabledProvider)) ...[
+        Card(
+          key: const Key('library-help-me-choose'),
+          margin: EdgeInsets.zero,
+          child: ListTile(
+            leading: const Text('🧭', style: TextStyle(fontSize: 28)),
+            title: const Text('Help me choose'),
+            subtitle: const Text(
+              'Not sure what to learn? Answer a few taps and get a plan.',
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/figure-it-out'),
+          ),
+        ),
+        const SizedBox(height: DesignTokens.space4),
+      ],
       if (_selectedCategory != 'course') ...[
         // Knowledge Clusters Section (CIP / Canonical Field Domains)
         Consumer(

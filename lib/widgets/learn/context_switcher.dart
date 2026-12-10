@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/learning_context.dart';
+import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 
@@ -84,6 +85,26 @@ class ContextSwitcher extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+
+  /// "+ Help me choose something" (learning.goal_finder, FIO-3): opens Help
+  /// me figure it out. Learn keeps its one primary action; this is a row in
+  /// the switcher, like "Add something".
+  static Widget? _helpMeChoose(
+    BuildContext context,
+    WidgetRef ref,
+    BuildContext sheetContext,
+  ) {
+    if (!ref.read(goalFinderEnabledProvider)) return null;
+    return ListTile(
+      key: const Key('help-me-choose-something'),
+      leading: const Icon(Icons.explore_outlined),
+      title: const Text('Help me choose something'),
+      onTap: () {
+        Navigator.of(sheetContext).pop();
+        context.push('/figure-it-out');
+      },
     );
   }
 
@@ -189,6 +210,7 @@ class ContextSwitcher extends ConsumerWidget {
                     context.go('/library');
                   },
                 ),
+                ?_helpMeChoose(context, ref, sheetContext),
               ],
             ),
           ),
@@ -373,6 +395,7 @@ class ContextSwitcher extends ConsumerWidget {
                     context.go('/library');
                   },
                 ),
+                ?_helpMeChoose(context, ref, sheetContext),
               ],
             ),
           ),

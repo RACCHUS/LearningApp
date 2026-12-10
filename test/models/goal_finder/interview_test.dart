@@ -50,7 +50,7 @@ void main() {
 
   group('the map', () {
     test('reads every question, with templates filled in', () {
-      expect(map.questions, hasLength(46));
+      expect(map.questions, hasLength(48));
       expect(map.tiles, hasLength(13));
       final level = map.questions['c_overview_level']!;
       expect(level.template, 'level');
