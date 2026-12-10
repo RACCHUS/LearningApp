@@ -201,6 +201,8 @@ def check(map_: dict, ctx: Context) -> list[str]:
             problems.append(f"{qid}: a {kind} question needs answers")
         if KINDS[kind]["next"] and not q.get("next"):
             problems.append(f"{qid}: a {kind} question needs next")
+        if q.get("purpose") and kind != "pick_one":
+            problems.append(f"{qid}: only a pick_one question can be a purpose question")
         if kind == "pick_tiles" and not (isinstance(q.get("max"), int) and q["max"] >= 1):
             problems.append(f"{qid}: pick_tiles needs max")
         if qid != start and not q.get("skip"):
