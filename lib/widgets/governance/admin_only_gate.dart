@@ -1,15 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-
-/// Asks the server whether the signed-in caller is an admin (`is_admin()`).
-/// A guest, a non-admin or a failed check all count as not admin.
-Future<bool> serverSaysAdmin() async {
-  try {
-    return await Supabase.instance.client.rpc('is_admin') == true;
-  } catch (_) {
-    return false;
-  }
-}
+import 'package:learning_pwa/services/governance/moderation_service.dart';
 
 enum _Access { checking, allowed, denied }
 
@@ -24,15 +14,16 @@ class AdminOnlyGate extends StatefulWidget {
     super.key,
     required this.title,
     required this.child,
-    this.check,
+    this.moderation,
   });
 
   /// Shown in the app bar while checking and when access is denied.
   final String title;
   final Widget child;
 
-  /// Test seam; defaults to [serverSaysAdmin].
-  final Future<bool> Function()? check;
+  /// Test seam; defaults to a [ModerationService]. Its `isAdmin()` makes no
+  /// server call when nobody is signed in.
+  final ModerationService? moderation;
 
   @override
   State<AdminOnlyGate> createState() => _AdminOnlyGateState();
@@ -50,7 +41,7 @@ class _AdminOnlyGateState extends State<AdminOnlyGate> {
   Future<void> _check() async {
     var allowed = false;
     try {
-      allowed = await (widget.check ?? serverSaysAdmin)();
+      allowed = await (widget.moderation ?? ModerationService()).isAdmin();
     } catch (_) {
       allowed = false;
     }

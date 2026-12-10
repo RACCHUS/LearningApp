@@ -2,7 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_pwa/services/governance/moderation_service.dart';
 import 'package:learning_pwa/widgets/governance/admin_only_gate.dart';
+
+import '../test_helpers/fake_supabase_client.dart';
 
 /// Stands in for an admin screen: counts how many times it was built, which
 /// is when its own data requests would start.
@@ -27,17 +30,27 @@ class _ProbeState extends State<_Probe> {
       const Text('admin screen', key: Key('probe_screen'));
 }
 
+/// A moderation service whose admin answer the test controls.
+class _FakeAdmin extends ModerationService {
+  _FakeAdmin(this._answer);
+
+  final Future<bool> Function() _answer;
+
+  @override
+  Future<bool> isAdmin() => _answer();
+}
+
 void main() {
   Future<int> pump(
     WidgetTester tester, {
-    required Future<bool> Function() check,
+    required ModerationService moderation,
   }) async {
     var built = 0;
     await tester.pumpWidget(
       MaterialApp(
         home: AdminOnlyGate(
           title: 'Coverage matrix',
-          check: check,
+          moderation: moderation,
           child: _Probe(onBuilt: () => built++),
         ),
       ),
@@ -46,21 +59,33 @@ void main() {
     return built;
   }
 
-  testWidgets('a guest is refused and the admin screen is never built', (
-    tester,
-  ) async {
-    final built = await pump(tester, check: () async => false);
-    expect(built, 0, reason: 'no data request may start for a guest');
-    expect(find.byKey(const Key('admin_gate_denied')), findsOneWidget);
-    expect(find.text('Admins only.'), findsOneWidget);
-    expect(find.byKey(const Key('probe_screen')), findsNothing);
-    expect(find.text('Coverage matrix'), findsOneWidget);
-  });
+  testWidgets(
+    'a guest makes no is_admin call, is refused and the screen is not built',
+    (tester) async {
+      // No user is signed in, so the service must answer without the server.
+      final client = FakeSupabaseClient();
+      var adminCalls = 0;
+      client.rpcHandler = (fn, {params}) {
+        if (fn == 'is_admin') adminCalls++;
+        return true;
+      };
+      final built = await pump(
+        tester,
+        moderation: ModerationService(supabase: client),
+      );
+      expect(adminCalls, 0, reason: 'a guest must not reach is_admin');
+      expect(built, 0, reason: 'no data request may start for a guest');
+      expect(find.byKey(const Key('admin_gate_denied')), findsOneWidget);
+      expect(find.text('Admins only.'), findsOneWidget);
+      expect(find.byKey(const Key('probe_screen')), findsNothing);
+      expect(find.text('Coverage matrix'), findsOneWidget);
+    },
+  );
 
   testWidgets('a failed access check counts as not admin', (tester) async {
     final built = await pump(
       tester,
-      check: () async => throw StateError('offline'),
+      moderation: _FakeAdmin(() => Future.error(StateError('offline'))),
     );
     expect(built, 0);
     expect(find.byKey(const Key('admin_gate_denied')), findsOneWidget);
@@ -73,7 +98,7 @@ void main() {
       MaterialApp(
         home: AdminOnlyGate(
           title: 'Schools',
-          check: () => answer.future,
+          moderation: _FakeAdmin(() => answer.future),
           child: _Probe(onBuilt: () => built++),
         ),
       ),
@@ -85,10 +110,14 @@ void main() {
     answer.complete(false);
     await tester.pumpAndSettle();
     expect(built, 0);
+    expect(find.text('Admins only.'), findsOneWidget);
   });
 
   testWidgets('an admin gets the screen, built once', (tester) async {
-    final built = await pump(tester, check: () async => true);
+    final built = await pump(
+      tester,
+      moderation: _FakeAdmin(() => Future.value(true)),
+    );
     expect(built, 1);
     expect(find.byKey(const Key('probe_screen')), findsOneWidget);
     expect(find.byKey(const Key('admin_gate_denied')), findsNothing);
