@@ -372,7 +372,7 @@ The next rules from the pictures-path research, inside the path itself: rule 35,
 
 ### 1.34 Changes in v1.31 (2026-12-10)
 
-Best free ways to learn a goal (figure-it-out plan FIO-9, §6), behind `content.free_first_ranking`, still OFF.
+Best free ways to learn a goal (figure-it-out plan FIO-9, §6), behind `content.free_first_ranking`, seeded OFF; the owner approved the words and turned it on on 2026-12-10 (`20261213480000`).
 
 | # | Finding | Resolution |
 |---|---|---|
