@@ -736,6 +736,10 @@ class GapReportView extends StatelessWidget {
             AnalyticsFigure('Open', '${r.openRequests}'),
             AnalyticsFigure('Waiting for review', '${r.requestsToReview}'),
             const _ScreenLink('Open the Wanted Board', '/community/wanted'),
+            const _ScreenLink(
+              'Open Ask us to add this requests',
+              '/admin/goal-requests',
+            ),
           ],
         ),
         AnalyticsSection(

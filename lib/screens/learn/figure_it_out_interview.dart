@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/goal_finder/deep_dive.dart';
 import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
+import 'package:learning_pwa/models/goal_finder/goal_request.dart';
 import 'package:learning_pwa/models/goal_finder/interview.dart';
 import 'package:learning_pwa/models/goal_finder/job_finder.dart';
 import 'package:learning_pwa/models/goal_finder/our_checks.dart';
@@ -34,6 +35,7 @@ import 'package:learning_pwa/screens/learn/ai_chat_screen.dart';
 import 'package:learning_pwa/screens/learn/interest_quiz_screen.dart';
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/widgets/goal_finder/ask_us_to_add_this.dart';
 import 'package:learning_pwa/widgets/goal_finder/book_picture_answer.dart';
 import 'package:learning_pwa/widgets/goal_finder/deep_dive_flow.dart';
 import 'package:learning_pwa/widgets/goal_finder/interview_speaker.dart';
@@ -1389,6 +1391,21 @@ class _PlanView extends ConsumerWidget {
                         ? null
                         : () => context.push(step.route!),
                   ),
+                // Ask us to add this and what was made since (FIO-6).
+                PlanCardRequest(
+                  need: planCardNeed(
+                    jobCode: child ? null : job?.code,
+                    jobTitle: job?.title,
+                    goalId: goal?.id,
+                    goalTitle: goal?.title,
+                    tileIds: [for (final t in engine.tiles(state)) t.id],
+                    tilesLabel: plan.aim,
+                    searchWords: searchWords,
+                    purpose: builder.purposes(state).lastOrNull?.label,
+                  ),
+                  noLessons: plan.noLessons,
+                  forChild: child,
+                ),
                 if (job != null && !child)
                   _Credit(wordsAsync.requireValue.credit),
               ],
