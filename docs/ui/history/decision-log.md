@@ -393,3 +393,11 @@ Help me figure it out for people learning to read (figure-it-out plan FIO-5, §3
 | # | Finding | Resolution |
 |---|---|---|
 | **F6** | **The interview's way into the pictures path was an emoji card like the others, the interview had no way to hear it, and the pictures path had no way to ask what a grown-up wants to learn for**, so a goal such as driving never showed next to the basics it needs (plan §13.2; non-reader research rules 2, 10, 15, 17, 25, 31). | [`../learn.md`](../learn.md) §5.1A and §5.1G. The book card is the reading card's open book in the path's colours, same size and place. A speaker left of Help reads the screen only when tapped. Inside the path, grown-ups get **My goal** on the More page: picture-only pages, three a page, spoken, then "the basics first, then your goal" (book and goal numbered 1 and 2, the first filled; goals that work without reading first). The goal stays on the device and the start screen shows both steps. The child path never gets the question. New words wait for the owner's yes (plan §15.4). |
+
+### 1.37 Changes in v1.34 (2026-12-10)
+
+Ask us to add this (figure-it-out plan FIO-6, §5.3 and §5.4), behind the new `content.goal_finder_requests`, OFF.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **F7** | **When nothing good and free existed, the plan card could only point to Library and Make your own**, job pages said "No lessons here yet." with nowhere to go, and nothing told the owner what people wanted, so the next person with the same answers hit the same dead end (plan §5.2–§5.4). | [`../learn.md`](../learn.md) §5.1A. **Ask us to add this** on the plan card's no-lessons ending, a job page with nothing to study, a goal page with no lessons and a field sheet. It keeps only the words and the path, says so before sending, and is rate-limited on the server. The owner's review list (`/admin/goal-requests`) counts repeats and copies them as internal demand for the ingestion plan's research files. What gets made is linked back and shows as "Added since someone asked" wherever the need came from; signed-in learners see Things you asked for and hear once when it is added. Off: the plan card's button is greyed out with "Not available yet"; the other pages are unchanged. |

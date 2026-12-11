@@ -69,6 +69,12 @@ abstract final class SiteFeatureKeys {
   /// resources never listed. Off: "Other ways to study this" stays.
   static const String contentFreeFirstRanking = 'content.free_first_ranking';
 
+  /// Ask us to add this (figure-it-out plan FIO-6, §5.3-§5.4): the only
+  /// server write of the goal finder, gated inside the request RPC. Off:
+  /// the button says "Not available yet" and the server refuses requests.
+  static const String contentGoalFinderRequests =
+      'content.goal_finder_requests';
+
   static const String contentFreshnessLabels = 'content.freshness_labels';
   static const String contentFreshnessReports = 'content.freshness_reports';
   static const String contentSchoolsAndPrograms = 'content.schools_and_programs';
@@ -148,6 +154,7 @@ abstract final class SiteFeatureKeys {
     contentResourceRecommendations,
     contentResourceNominations,
     contentFreeFirstRanking,
+    contentGoalFinderRequests,
     contentFreshnessLabels,
     contentFreshnessReports,
     accountSelfServiceDeletion,

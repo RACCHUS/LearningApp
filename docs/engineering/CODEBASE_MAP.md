@@ -25,6 +25,8 @@ Three destinations (Learn, Library, Progress). Routes live in the router; the bu
 - Contract: `lib/services/next_action_engine.dart` (content-neutral ranking), wired by `lib/providers/next_action_provider.dart`.
 <!-- map-ref path="test/services/next_action_engine_test.dart" role="test" -->
 - Tests: `test/services/next_action_engine_test.dart`, `test/providers/next_action_provider_test.dart`, `test/widgets/direct_access_rule_test.dart`.
+<!-- map-ref path="lib/widgets/goal_finder/ask_us_to_add_this.dart" role="owner" -->
+- FIO-6 Ask us to add this (`content.goal_finder_requests`): this, `goal_request_service.dart`, `/admin/goal-requests`. Tests `goal_request_test`, `ask_us_to_add_this_test`, `goal_finder_requests_test.sql`.
 
 ## Library catalog and source filter {#library}
 

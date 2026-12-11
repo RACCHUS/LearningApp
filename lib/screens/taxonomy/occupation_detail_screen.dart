@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../models/learning_context.dart';
 import '../../models/goal_finder/figure_it_out_start.dart';
+import '../../models/goal_finder/goal_request.dart';
 import '../../models/taxonomy/taxonomy.dart';
 import '../../providers/learning_context_provider.dart';
 import '../../providers/goal_finder/goal_finder_provider.dart';
 import '../../providers/learning_target_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../../theme/design_tokens.dart';
+import '../../widgets/goal_finder/ask_us_to_add_this.dart';
 import '../../widgets/pathways/federal_jobs_section.dart';
 import '../../widgets/pathways/program_card.dart';
 import '../../widgets/pathways/training_for_occupation_section.dart';
@@ -20,6 +22,14 @@ import '../../widgets/error_retry_view.dart';
 /// crosswalked educational programs (CIP), and connected Learning Targets.
 class OccupationDetailScreen extends ConsumerWidget {
   final String occupationCode;
+
+  /// No linked goal has anything to study (unknown counts as having some).
+  static bool _nothingToStudy(
+          List<OccupationTargetLink>? targets, Set<String>? withContent) =>
+      targets != null &&
+      (targets.isEmpty ||
+          (withContent != null &&
+              targets.every((t) => !withContent.contains(t.targetId))));
 
   const OccupationDetailScreen({
     super.key,
@@ -402,6 +412,17 @@ class OccupationDetailScreen extends ConsumerWidget {
                       }).toList(),
                     );
                   },
+                ),
+                // What was made since someone asked, and Ask us to add this
+                // when nothing here can be studied yet (FIO-6, §5.3; only
+                // with content.goal_finder_requests on).
+                GoalRequestSection(
+                  need: GoalNeed.job(occ.code, occ.title,
+                      path: goalRequestPath(['job page', occ.title])),
+                  askable: _nothingToStudy(
+                    targetsAsync.valueOrNull,
+                    ref.watch(targetIdsWithContentProvider).valueOrNull,
+                  ),
                 ),
                 const SizedBox(height: DesignTokens.space4),
 

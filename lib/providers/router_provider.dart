@@ -14,6 +14,8 @@ import 'package:learning_pwa/screens/governance/coverage_matrix_screen.dart'
     deferred as coverage_matrix;
 import 'package:learning_pwa/screens/governance/curriculum_freshness_screen.dart'
     deferred as curriculum_freshness;
+import 'package:learning_pwa/screens/governance/goal_requests_review_screen.dart'
+    deferred as goal_requests_review;
 import 'package:learning_pwa/screens/governance/prompt_pack_signals_screen.dart'
     deferred as prompt_pack_signals;
 import 'package:learning_pwa/screens/governance/learner_signals_screen.dart'
@@ -78,6 +80,7 @@ import 'package:learning_pwa/models/pathways/pathway_texts.dart';
 import 'package:learning_pwa/screens/settings/product_analytics_privacy_screen.dart'
     deferred as product_analytics_privacy;
 import 'package:learning_pwa/screens/settings/freshness_reports_screen.dart';
+import 'package:learning_pwa/screens/learn/goal_requests_screen.dart';
 import 'package:learning_pwa/screens/settings/motivation_settings_screen.dart';
 import 'package:learning_pwa/screens/settings/study_reminders_screen.dart';
 import 'package:learning_pwa/screens/lessons/manual_generation_v2_screen.dart';
@@ -124,6 +127,8 @@ import 'package:learning_pwa/providers/product_telemetry_provider.dart';
 import 'package:learning_pwa/widgets/account/guest_adoption_prompt.dart';
 import 'package:learning_pwa/widgets/app_shell.dart';
 import 'package:learning_pwa/widgets/content/freshness_report_back.dart';
+import 'package:learning_pwa/widgets/goal_finder/ask_us_to_add_this.dart';
+import 'package:learning_pwa/widgets/goal_finder/goal_request_report_back.dart';
 import 'package:learning_pwa/widgets/site_feature_refresh_observer.dart';
 import 'package:learning_pwa/widgets/deferred_loader_widget.dart';
 import 'package:learning_pwa/widgets/governance/admin_only_gate.dart';
@@ -211,7 +216,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           state,
           SiteFeatureRefreshObserver(
             child: FreshnessReportBack(
-              child: GuestAdoptionPrompt(child: AppShell(child: child)),
+              child: GoalRequestReportBack(
+                child: GuestAdoptionPrompt(child: AppShell(child: child)),
+              ),
             ),
           ),
         ),
@@ -806,6 +813,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const FreshnessReportsScreen(),
       ),
       GoRoute(
+        path: goalRequestsRoute,
+        name: 'settings-asked-for',
+        builder: (context, state) => const GoalRequestsScreen(),
+      ),
+      GoRoute(
         path: '/settings/reminders',
         name: 'settings-reminders',
         builder: (context, state) => const StudyRemindersScreen(),
@@ -972,6 +984,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           child: DeferredLoaderWidget(
             loader: curriculum_freshness.loadLibrary,
             builder: () => curriculum_freshness.CurriculumFreshnessScreen(),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/admin/goal-requests',
+        name: 'goal-requests-review',
+        builder: (context, state) => AdminOnlyGate(
+          title: 'Ask us to add this: requests',
+          child: DeferredLoaderWidget(
+            loader: goal_requests_review.loadLibrary,
+            builder: () => goal_requests_review.GoalRequestsReviewScreen(),
           ),
         ),
       ),
