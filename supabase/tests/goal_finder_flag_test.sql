@@ -6,18 +6,25 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(5);
+select plan(6);
 
+-- Seeded off in 20261213400000, turned on by the owner in 20261213510000.
 select is(
   (select row(enabled, release_ready, kind, maturity)::text
      from private.site_feature_controls
     where feature_key = 'learning.goal_finder'),
-  row(false, false, 'release', 'experimental')::text,
-  'learning.goal_finder is seeded off and not release-ready (20261213400000)');
+  row(true, true, 'release', 'experimental')::text,
+  'learning.goal_finder is on, release-ready and still Experimental (20261213510000)');
+
+select is(
+  (select count(*)::int from private.site_feature_change_audit
+    where feature_key = 'learning.goal_finder' and next_enabled
+      and reason like '%20261213510000%'),
+  1, 'turning it on left one audit row');
 
 select is(
   (get_site_feature_snapshot() -> 'learning.goal_finder' ->> 'enabled')::boolean,
-  false, 'the public snapshot reports it off');
+  true, 'the public snapshot reports it on');
 
 select is(
   (select count(*)::int from pg_catalog.pg_class as c

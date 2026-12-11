@@ -626,9 +626,11 @@ The UI rules change in the same PR as the code (docs/ui are the current design, 
 | **FIO-11** ✅ 2026-12-10 | **Our own checks** (§10): the ORVIS-based quick interest quiz, the basics check, the self-check list from an outline; fallback when an outside site is down. *Built:* the quiz `/figure-it-out/quiz` (`interest_quiz.dart`: 24 reworded ORVIS items, three per scale, five faces, scored on the device into areas, interest tiles and jobs by O*NET interest scores, one per length of training, quickest first, none for a child), offered under "What do you enjoy?" as **Not sure? Try a quick quiz**, whose **Use these** picks the tiles; "Can you do this?" `/figure-it-out/self-check/<goal>` (`self_check.dart`: the outline's parts, or one tick per topic past 30, then **Start with** the first "Not yet"), added to the plan card at "I know a little", "I've done some" and "I'm close", with the goal's short check offered first where it has one; the basics check `/literacy/basics-check` (`basics_check.dart`: three sounds from the learner's track, three letters, three numbers; ends on the book or "Carry on", never a score or level; grown-ups who miss only numbers get a helper line to Prealgebra); the fallback rule `our_checks.dart` (`outsideOrOurs`: an outside card shows only when not marked broken, online, not "It didn't help" and not a child's plan; ours is always offered) for FIO-4's hand-off cards to follow. ORVIS recorded in the source registry (§10.1). Nothing is stored or sent. The pictures path links to the basics check from its More page (**The basics**, added with FIO-5). New words in §15.5 | M | `learning.goal_finder` |
 | **FIO-12** | **Ask an AI chat** (§9): the fixed prompt, three links, the paste-back reader for the fixed headings, the "not checked" plan card, routes to the companion, Create and nominations. Adults only | M | new `learning.ai_chat_handoff` OFF |
 | **FIO-13** | **Sources** (§8, §11): record each source with its reuse terms, add the first copyable ones (USCIS civics, CFPB money, MedlinePlus health) through ingestion (GJ-7) | L (content, ongoing) | per-goal publishing as today |
-| **FIO-8** | Walk with real people before switch-on: two or three family members including someone who can't read well, a parent with a child, and a guest and signed-in walk of every Step 1 card at phone and desktop width | — | Owner's yes to turn on |
+| **FIO-8** ⏭ 2026-12-11 | Walk with real people before switch-on: two or three family members including someone who can't read well, a parent with a child, and a guest and signed-in walk of every Step 1 card at phone and desktop width. **Replaced as the gate by the owner's yes** ("I approve switch on", 2026-12-11, confirmed as "Turn on after FIO-4 merges"); `learning.goal_finder` turned on in `20261213510000` after the web release carrying FIO-4. The walk is still worth doing with the switch on | — | Owner's yes to turn on (given) |
 
-#### 15.1 New words in FIO-3 (need the owner's yes before switch-on)
+#### 15.1 New words in FIO-3 (approved 2026-12-11, switch on)
+
+Approved by the owner as built ("I approve switch on", 2026-12-11, confirmed as "Turn on after FIO-4 merges"); `learning.goal_finder` goes on in `20261213510000`.
 
 - Plan card: **Save this plan**; "Saved in Your plans, on this device. Tick each step when you do it."; snackbar "Saved in Your plans, on this device only. Find it in Library."
 - Your plans: title **Your plans**; "Kept on this device only. Anyone who uses this browser can see them."; "No plans yet. Answer a few questions and save the plan."; "*n* of *m* steps done · Last changed *date*"; **Rename** / **Delete**; "Rename this plan"; "Delete this plan?" / "*name* will be removed from this device." / **Keep it** / **Delete**; "Your plans are not available right now."
@@ -649,7 +651,9 @@ The owner approved these words on 2026-12-10 ("approve FIO-9 wording") and then 
 - Plan card: **Start with *title* from *publisher***, with the first three why items (the first letter a capital) and "It's first on the *goal* page, with the other free ways."
 - Catalog values: Modern States `condition` "pass the course" and `not_covered` "any test centre or remote proctoring administration fee".
 
-#### 15.3 New words in FIO-4 (need the owner's yes before switch-on)
+#### 15.3 New words in FIO-4 (approved 2026-12-11, switch on)
+
+Approved by the owner as built ("I approve switch on", 2026-12-11, confirmed as "Turn on after FIO-4 merges"); `learning.goal_finder` goes on in `20261213510000`.
 
 - At **Not sure**: "Not sure? That's fine." / "Pick what would help."; **Show me the best few options**; **Help me dig into this** ("About 10 minutes"); **Keep going without it**. Above a plan that ended on a Not sure: **Not sure? Help me dig into this (about 10 minutes)**.
 - Deep dive: "What are you unsure about?"; **Other ways to dig in**. The topic and option labels are in `content/figure_it_out/question_map.json` under `deep_dives` (for example "What field or job suits me", "Quick (here, about 5 minutes)", "Official (Department of Labor site, about 10 minutes)", "Schools and programs (here)", "The short check for *goal* (here)").
@@ -658,7 +662,9 @@ The owner approved these words on 2026-12-10 ("approve FIO-9 wording") and then 
 - Coming back: "I'm back: what did you find?" / "From *site*."; "Tap your top areas: one to three." (or ": one."); "Tap what they liked: one to three."; "Pick the job you liked from our list." / "Pick what you found from our list."; "Type a job" / "Type its name"; **Continue**; **Carry on**; **I didn't finish**; **It didn't help**; **Open *site* again**; 'Nothing matches "*words*" here yet. Try other words, or tap It didn't help.'; snackbar "Saved on this device. We'll ask about *site* next time."
 - On Learn and Your plans: "You went to *site*. What did you find?"; **Pick what I found**; the cross's tooltip "Dismiss".
 
-#### 15.4 New words in FIO-5 (need the owner's yes before switch-on)
+#### 15.4 New words in FIO-5 (approved 2026-12-11, switch on)
+
+Approved by the owner as built ("I approve switch on", 2026-12-11, confirmed as "Turn on after FIO-4 merges"); `learning.goal_finder` goes on in `20261213510000`.
 
 - Interview: the speaker's tooltip **Read this aloud** (and **Stop** while it talks, as in the pictures path). It reads only words already on the screen or already approved in the question map.
 - Pictures path, More page: **My goal**, spoken "Something you want to do, like driving or money."
@@ -672,7 +678,9 @@ The owner approved these words on 2026-12-10 ("approve FIO-9 wording") and then 
 - More page, both tracks: **The basics**, spoken "Pictures and sound: letters, sounds and numbers." (FIO-11's line for its card), opening FIO-11's basics check.
 - Which goals count as working without reading (money, work safety) is also the owner's call.
 
-#### 15.5 New words in FIO-11 (need the owner's yes before switch-on)
+#### 15.5 New words in FIO-11 (approved 2026-12-11, switch on)
+
+Approved by the owner as built ("I approve switch on", 2026-12-11, confirmed as "Turn on after FIO-4 merges"); `learning.goal_finder` goes on in `20261213510000`.
 
 - Interview, under the interest tiles: **Not sure? Try a quick quiz (about 5 minutes)**.
 - Quiz page **What do you like doing?**: "A quick guide, not a test"; "24 short questions, about 5 minutes. For each one, pick how much you would like it." (or "they would like it") "There are no right answers."; "The answers stay on this device and are gone when you leave."; **Start**; "*n* of 24"; "Would you like to" / "Would they like to"; **Hear it**; **Skip this one**.
@@ -690,18 +698,18 @@ Order:
 3. FIO-4, FIO-5 and FIO-11 can run side by side.
 4. Then FIO-6, FIO-12 and FIO-7.
 5. FIO-10 and FIO-13 keep going as content work.
-6. FIO-8 comes before any switch goes on, except `content.free_first_ranking`, which the owner turned on on 2026-12-10 (a goal-page feature, independent of the interview).
+6. FIO-8 comes before any switch goes on, except `content.free_first_ranking`, which the owner turned on on 2026-12-10 (a goal-page feature, independent of the interview). On 2026-12-11 the owner's yes replaced FIO-8 for `learning.goal_finder` too (`20261213510000`).
 
 ---
 
 ## 16. Feature controls, privacy, analytics
 
 - **`learning.goal_finder`** (FLAG-010):
-  - Key and seed row: default OFF, release-ready after FIO-8.
+  - Key and seed row: default OFF, release-ready after FIO-8. **Turned on 2026-12-11** in `20261213510000` on the owner's yes, in place of the FIO-8 walk.
   - Owner: the app owner.
   - Safe OFF fallback: today's screen, plus the FIO-0 fixes.
   - Privacy: answers and plans stay on the device. Cost: zero.
-  - Release evidence: the FIO-8 walk.
+  - Release evidence: the owner's yes and the merge walks of FIO-2 to FIO-5 and FIO-11 (guest and signed in, phone and desktop); the FIO-8 walk with real people is still to do.
 - **There are no server writes in FIO-1 to FIO-5.** The interview reads public catalog data and the device asset. The switch is read through the site-feature snapshot. With the switch off, the code never builds the new screen, so there is no server call to gate.
 - **`content.goal_finder_requests`** (FIO-6) gates the only new server write. It gets a server gate inside the RPC, tests for bypass attempts with the switch off, and visitor and account rate limits.
 - **`content.free_first_ranking`** (FIO-9) is a client feature reading public catalog data. When it's off, today's "Other ways to study this" card stays. On since 2026-12-10 (`20261213480000`, owner-approved words and turn-on).
