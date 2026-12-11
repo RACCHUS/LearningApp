@@ -3,8 +3,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/literacy/picture_goal.dart';
 import 'package:learning_pwa/models/phonics_item.dart';
 import 'package:learning_pwa/models/pre_reader_profile.dart';
+import 'package:learning_pwa/providers/picture_goal_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/screens/literacy/watch_how_screen.dart';
 import 'package:learning_pwa/services/picture_path_sounds/picture_path_sounds.dart';
@@ -43,7 +45,8 @@ enum LiteracyHubSection {
 }
 
 /// One big picture on the start screen. [subTab] 1 opens Letters at finger
-/// tracing ("Draw").
+/// tracing ("Draw"). A tile with a [route] opens that page instead of a
+/// section: the learner's goal and "My goal" (FIO-5).
 class LiteracyHubTile {
   final String id;
   final LiteracyHubSection section;
@@ -52,6 +55,7 @@ class LiteracyHubTile {
   final String spokenName;
   final IconData? icon;
   final String? glyph;
+  final String? route;
 
   const LiteracyHubTile({
     required this.id,
@@ -61,6 +65,7 @@ class LiteracyHubTile {
     this.subTab = 0,
     this.icon,
     this.glyph,
+    this.route,
   });
 }
 
@@ -134,6 +139,51 @@ const Map<PreReaderTrack, List<LiteracyHubTile>> literacyHubMore = {
   PreReaderTrack.adult: [_draw, _myName, _stories, _lifeSkills, _check],
   PreReaderTrack.youth: [_words, _signs, _myName, _lifeSkills, _check],
 };
+
+/// "My goal" on the More page: opens "What do you want to do?" (figure-it-out
+/// plan §13.2, FIO-5). Only for grown-ups, and only while
+/// `learning.goal_finder` is on.
+const LiteracyHubTile literacyWantTile = LiteracyHubTile(
+  id: 'want',
+  section: LiteracyHubSection.topics,
+  label: PictureGoalWords.tileLabel,
+  spokenName: PictureGoalWords.tileSpoken,
+  icon: Icons.explore_rounded,
+  route: '/literacy/want',
+);
+
+/// The id of the learner's goal on the start screen.
+const String literacyGoalTileId = 'goal';
+
+/// A goal from "What do you want to do?" as a start screen picture. It opens
+/// the goal's page, or one of the path's own sections ("Help my child" opens
+/// Stories).
+LiteracyHubTile literacyGoalTile(
+  PictureGoal goal, {
+  String id = literacyGoalTileId,
+}) {
+  final hub = _allTiles.where((t) => t.id == goal.hubTile).firstOrNull;
+  return LiteracyHubTile(
+    id: id,
+    section: hub?.section ?? LiteracyHubSection.topics,
+    subTab: hub?.subTab ?? 0,
+    label: goal.label,
+    spokenName: goal.spokenName,
+    icon: goal.icon,
+    route: goal.route,
+  );
+}
+
+/// Sections that are the basics (reading, writing, signs, stories): the
+/// first step of a goal that needs reading.
+const Set<LiteracyHubSection> _basicsSections = {
+  LiteracyHubSection.letters,
+  LiteracyHubSection.blending,
+  LiteracyHubSection.survival,
+  LiteracyHubSection.personalId,
+  LiteracyHubSection.stories,
+};
+
 const List<LiteracyHubTile> _allTiles = [
   _letters,
   _draw,
@@ -166,12 +216,21 @@ class FoundationalLiteracyScreen extends ConsumerStatefulWidget {
   final FieldPilotService? pilotService;
   final OutcomeAssessmentService? outcomeService;
 
+  /// A picture to open as the screen arrives, as if tapped:
+  /// [openBasics] or [literacyGoalTileId] (from "the basics first, then
+  /// your goal", FIO-5). The first try still comes first.
+  final String? openTile;
+
   const FoundationalLiteracyScreen({
     super.key,
     this.initialSection,
     this.pilotService,
     this.outcomeService,
+    this.openTile,
   });
+
+  /// [openTile]: the basics picture (Carry on, or Letters).
+  static const String openBasics = 'basics';
 
   static const String lastTileKey = 'pre_reader_last_tile';
 
@@ -230,13 +289,41 @@ class _FoundationalLiteracyScreenState
       vsync: this,
       duration: const Duration(milliseconds: 1800),
     );
-    _loadCarryOn();
-    _loadFirstTry();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    // The prompt names the goal (FIO-5), so it waits for it to be read.
+    final loaded = Future.wait([
+      _loadCarryOn(),
+      _loadFirstTry(),
+      ref.read(pictureGoalStoreProvider.notifier).loaded,
+    ]);
+    final opening = widget.openTile != null && widget.initialSection == null;
+    if (opening) loaded.then((_) => _openOnArrival());
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       _pulse.forward(from: 0);
-      if (ref.read(preReaderProvider).autoSpeakScreens) _announce();
+      // A picture opening on arrival speaks its own page instead.
+      if (opening) return;
+      await loaded;
+      if (mounted && ref.read(preReaderProvider).autoSpeakScreens) {
+        _announce();
+      }
     });
+  }
+
+  /// Opens [FoundationalLiteracyScreen.openTile] once the saved place and
+  /// the first try are known.
+  void _openOnArrival() {
+    if (!mounted) return;
+    final goal = ref.read(activePictureGoalProvider);
+    final tile = switch (widget.openTile) {
+      FoundationalLiteracyScreen.openBasics => _basicsTile,
+      literacyGoalTileId => goal == null ? null : literacyGoalTile(goal),
+      _ => null,
+    };
+    if (tile == null) {
+      if (ref.read(preReaderProvider).autoSpeakScreens) _announce();
+      return;
+    }
+    _openTile(tile);
   }
 
   @override
@@ -293,20 +380,52 @@ class _FoundationalLiteracyScreenState
 
   PreReaderTrack get _track => ref.read(preReaderProvider).track;
 
+  /// The grown-up's goal from "What do you want to do?", while
+  /// `learning.goal_finder` is on (FIO-5).
+  PictureGoal? get _goal => ref.read(activePictureGoalProvider);
+
+  /// The basics step of a goal: "Carry on" when that is one of the basics,
+  /// otherwise Letters.
+  LiteracyHubTile get _basicsTile {
+    final carryOn = _carryOn;
+    return carryOn != null && _basicsSections.contains(carryOn.section)
+        ? carryOn
+        : _letters;
+  }
+
   /// The start page's pictures: "Carry on" (if any) and then the track's
-  /// main pictures without it, three in all.
-  List<LiteracyHubTile> _startTiles(PreReaderTrack track) {
+  /// main pictures without it, three in all. With a goal (FIO-5): the
+  /// basics, then the goal (the goal first when it works without reading),
+  /// then one more.
+  List<LiteracyHubTile> _startTiles(PreReaderTrack track, PictureGoal? goal) {
     final main = literacyHubMain[track]!;
     final carryOn = _carryOn;
+    if (goal != null) {
+      final basics = _basicsTile;
+      final goalTile = literacyGoalTile(goal);
+      return [
+        if (goal.worksWithoutReading) ...[goalTile, basics],
+        if (!goal.worksWithoutReading) ...[basics, goalTile],
+        main.firstWhere((t) => t.id != basics.id),
+      ];
+    }
     if (carryOn == null) return main;
     return [carryOn, ...main.where((t) => t.id != carryOn.id)].take(3).toList();
   }
 
-  /// Everything not on the start page.
-  List<LiteracyHubTile> _moreTiles(PreReaderTrack track) {
-    final shown = _startTiles(track).map((t) => t.id).toSet();
-    return _allTiles.where((t) => !shown.contains(t.id)).toList();
+  /// Everything not on the start page, with "My goal" first while it is
+  /// offered.
+  List<LiteracyHubTile> _moreTiles(PreReaderTrack track, PictureGoal? goal) {
+    final shown = _startTiles(track, goal).map((t) => t.id).toSet();
+    return [
+      if (ref.read(pictureGoalsOfferedProvider)) literacyWantTile,
+      ..._allTiles.where((t) => !shown.contains(t.id)),
+    ];
   }
+
+  /// Whether the start page's first picture is "Carry on".
+  bool _firstIsCarryOn(PictureGoal? goal) =>
+      _carryOn != null && _startTiles(_track, goal).first.id == _carryOn!.id;
 
   /// One short instruction per page, action last, in one pattern
   /// (rules 15–16).
@@ -319,6 +438,8 @@ class _FoundationalLiteracyScreenState
     final section = _activeSection;
     if (section == null) {
       if (_showMore) return FoundationalLiteracyScreen.startPrompt;
+      final goal = _goal;
+      if (goal != null) return PictureGoalWords.startScreen(goal);
       if (_carryOn != null) return FoundationalLiteracyScreen.carryOnPrompt;
       return _track == PreReaderTrack.youth
           ? FoundationalLiteracyScreen.startPromptYouth
@@ -356,7 +477,11 @@ class _FoundationalLiteracyScreenState
   String _instructionTarget() {
     if (_firstTryFor != null) return _firstTryPicture;
     if (_activeSection != null) return 'instruction';
-    if (!_showMore && _carryOn != null) return 'carry-on';
+    if (!_showMore) {
+      final goal = _goal;
+      if (_firstIsCarryOn(goal)) return 'carry-on';
+      if (goal != null) return 'tile-${_startTiles(_track, goal).first.id}';
+    }
     return _allPictures;
   }
 
@@ -398,8 +523,11 @@ class _FoundationalLiteracyScreenState
 
   void _openTile(LiteracyHubTile tile) {
     _sounds.tap();
-    _saveCarryOn(tile);
-    _carryOn = tile;
+    // The goal and "My goal" open other pages: they are never "Carry on".
+    if (tile.route == null && tile.id != literacyGoalTileId) {
+      _saveCarryOn(tile);
+      _carryOn = tile;
+    }
     if (!_firstTryDone.contains(_track)) {
       // Rule 36: the very first thing is a sure success.
       setState(() {
@@ -413,6 +541,11 @@ class _FoundationalLiteracyScreenState
   }
 
   void _enterTile(LiteracyHubTile tile) {
+    final route = tile.route;
+    if (route != null) {
+      context.push(route);
+      return;
+    }
     setState(() {
       _activeSection = tile.section;
       if (tile.section == LiteracyHubSection.letters) {
@@ -471,49 +604,64 @@ class _FoundationalLiteracyScreenState
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      // Sized to its items: with the goal's item it is taller than the
+      // default half screen on a small phone.
+      isScrollControlled: true,
       builder: (sheetContext) => Consumer(
         builder: (context, ref, _) {
           final autoSpeak = ref.watch(preReaderProvider).autoSpeakScreens;
           return SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ListTile(
-                  key: const Key('literacy-watch-how'),
-                  leading: const Icon(Icons.smart_display_rounded),
-                  title: const Text(WatchHowScreen.label),
-                  onTap: () {
-                    Navigator.of(sheetContext).pop();
-                    context.push(WatchHowScreen.pathFor(_track));
-                  },
-                ),
-                ListTile(
-                  key: const Key('literacy-change-who'),
-                  leading: const Icon(Icons.people_alt_rounded),
-                  title: const Text('Change who is learning'),
-                  onTap: () {
-                    Navigator.of(sheetContext).pop();
-                    context.push('/literacy/who');
-                  },
-                ),
-                SwitchListTile(
-                  key: const Key('literacy-auto-speak'),
-                  secondary: const Icon(Icons.record_voice_over_rounded),
-                  title: const Text('Speak each screen by itself'),
-                  value: autoSpeak,
-                  onChanged: (_) =>
-                      ref.read(preReaderProvider.notifier).toggleAutoSpeak(),
-                ),
-                ListTile(
-                  key: const Key('literacy-caseworker-btn'),
-                  leading: const Icon(Icons.admin_panel_settings_outlined),
-                  title: const Text('Helper setup (shared device)'),
-                  onTap: () {
-                    Navigator.of(sheetContext).pop();
-                    CaseworkerSetupDialog.show(context);
-                  },
-                ),
-              ],
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ListTile(
+                    key: const Key('literacy-watch-how'),
+                    leading: const Icon(Icons.smart_display_rounded),
+                    title: const Text(WatchHowScreen.label),
+                    onTap: () {
+                      Navigator.of(sheetContext).pop();
+                      context.push(WatchHowScreen.pathFor(_track));
+                    },
+                  ),
+                  ListTile(
+                    key: const Key('literacy-change-who'),
+                    leading: const Icon(Icons.people_alt_rounded),
+                    title: const Text('Change who is learning'),
+                    onTap: () {
+                      Navigator.of(sheetContext).pop();
+                      context.push('/literacy/who');
+                    },
+                  ),
+                  SwitchListTile(
+                    key: const Key('literacy-auto-speak'),
+                    secondary: const Icon(Icons.record_voice_over_rounded),
+                    title: const Text('Speak each screen by itself'),
+                    value: autoSpeak,
+                    onChanged: (_) =>
+                        ref.read(preReaderProvider.notifier).toggleAutoSpeak(),
+                  ),
+                  if (ref.watch(activePictureGoalProvider) != null)
+                    ListTile(
+                      key: const Key('literacy-remove-goal'),
+                      leading: const Icon(Icons.flag_outlined),
+                      title: const Text(PictureGoalWords.remove),
+                      onTap: () {
+                        Navigator.of(sheetContext).pop();
+                        ref.read(pictureGoalStoreProvider.notifier).clear();
+                      },
+                    ),
+                  ListTile(
+                    key: const Key('literacy-caseworker-btn'),
+                    leading: const Icon(Icons.admin_panel_settings_outlined),
+                    title: const Text('Helper setup (shared device)'),
+                    onTap: () {
+                      Navigator.of(sheetContext).pop();
+                      CaseworkerSetupDialog.show(context);
+                    },
+                  ),
+                ],
+              ),
             ),
           );
         },
@@ -524,6 +672,8 @@ class _FoundationalLiteracyScreenState
   @override
   Widget build(BuildContext context) {
     final profile = ref.watch(preReaderProvider);
+    final goal = ref.watch(activePictureGoalProvider);
+    ref.watch(pictureGoalsOfferedProvider);
     final firstTry = _firstTryFor;
     final onPictures = _activeSection == null && firstTry == null;
     final onStartPage = onPictures && !_showMore;
@@ -610,9 +760,11 @@ class _FoundationalLiteracyScreenState
                     ? LiteracyPicturePage(
                         key: ValueKey(_showMore ? 'more' : 'start'),
                         tiles: _showMore
-                            ? _moreTiles(profile.track)
-                            : _startTiles(profile.track),
-                        firstIsCarryOn: !_showMore && _carryOn != null,
+                            ? _moreTiles(profile.track, goal)
+                            : _startTiles(profile.track, goal),
+                        firstIsCarryOn: !_showMore && _firstIsCarryOn(goal),
+                        // The basics and the goal are steps 1 and 2.
+                        numbered: !_showMore && goal != null,
                         youth: profile.track == PreReaderTrack.youth,
                         onOpen: _openTile,
                         onMore: _showMore ? null : _showMorePage,
@@ -750,6 +902,9 @@ class LiteracyPicturePage extends StatelessWidget {
   final ValueChanged<LiteracyHubTile> onOpen;
   final VoidCallback? onMore;
 
+  /// Shows "1" and "2" on the first two pictures: the steps of a goal.
+  final bool numbered;
+
   /// Says [spoken] about the tile whose glow id is the first argument.
   final void Function(String target, String spoken) onSpeakTile;
 
@@ -765,6 +920,7 @@ class LiteracyPicturePage extends StatelessWidget {
     required this.onMore,
     required this.onSpeakTile,
     required this.glowing,
+    this.numbered = false,
   });
 
   @override
@@ -772,6 +928,7 @@ class LiteracyPicturePage extends StatelessWidget {
     final colors = ReadingPathColors.of(context);
 
     Widget tile(LiteracyHubTile t, {bool carryOn = false}) {
+      final index = tiles.indexOf(t);
       final target = carryOn ? 'carry-on' : 'tile-${t.id}';
       return PicturePathGlow(
         key: Key('literacy-glow-${carryOn ? 'carry-on' : t.id}'),
@@ -783,6 +940,7 @@ class LiteracyPicturePage extends StatelessWidget {
           ),
           tile: t,
           carryOn: carryOn,
+          step: numbered && index >= 0 && index < 2 ? index + 1 : null,
           colors: colors,
           big: youth,
           onTap: () => onOpen(t),
@@ -881,6 +1039,9 @@ class LiteracyPicturePage extends StatelessWidget {
 class _HubTileButton extends StatelessWidget {
   final LiteracyHubTile tile;
   final bool carryOn;
+
+  /// The step number in the top corner (FIO-5), or null.
+  final int? step;
   final bool big;
   final ReadingPathColors colors;
   final VoidCallback onTap;
@@ -890,6 +1051,7 @@ class _HubTileButton extends StatelessWidget {
     super.key,
     required this.tile,
     required this.carryOn,
+    this.step,
     required this.big,
     required this.colors,
     required this.onTap,
@@ -974,6 +1136,12 @@ class _HubTileButton extends StatelessWidget {
               ),
             ),
           ),
+          if (step != null)
+            Positioned(
+              top: DesignTokens.space2,
+              left: DesignTokens.space2,
+              child: PicturePathStepNumber(step: step!, colors: colors),
+            ),
           Positioned(
             top: 0,
             right: 0,
@@ -986,6 +1154,45 @@ class _HubTileButton extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A step number in a round badge ("1", "2"): the order of a goal's steps
+/// (FIO-5). Numbers need no reading (research rule 25).
+class PicturePathStepNumber extends StatelessWidget {
+  final int step;
+  final ReadingPathColors colors;
+
+  /// On a filled picture: light badge, dark number.
+  final bool inverted;
+
+  const PicturePathStepNumber({
+    super.key,
+    required this.step,
+    required this.colors,
+    this.inverted = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: Key('literacy-step-$step'),
+      width: 32,
+      height: 32,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: inverted ? colors.onButton : colors.button,
+        shape: BoxShape.circle,
+      ),
+      child: Text(
+        '$step',
+        style: TextStyle(
+          color: inverted ? colors.button : colors.onButton,
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
+        ),
       ),
     );
   }

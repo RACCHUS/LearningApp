@@ -25,6 +25,8 @@ import 'package:learning_pwa/providers/taxonomy_provider.dart'
     show targetCrosswalkOccupationsProvider;
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/widgets/goal_finder/book_picture_answer.dart';
+import 'package:learning_pwa/widgets/goal_finder/interview_speaker.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 
 /// Help me figure it out as a short interview (figure-it-out plan §3, FIO-2),
@@ -67,6 +69,9 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
   /// Opened from Your plans: Back on its plan card goes back there, and
   /// **Change my answers** is the way into the questions.
   bool _openedSaved = false;
+
+  /// What the app bar's speaker reads (FIO-5).
+  final _readAloud = GlobalKey();
 
   @override
   void initState() {
@@ -260,8 +265,12 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
             onPressed: () => engine == null ? _leave() : _back(engine),
           ),
           title: const Text('Help me figure it out'),
-          // Help stays in the top-right chrome on every screen.
-          actions: const [HelpAction()],
+          // The speaker reads the screen aloud, only when tapped (plan
+          // §3.2). Help stays in the top-right chrome on every screen.
+          actions: [
+            InterviewSpeaker(readFrom: _readAloud),
+            const HelpAction(),
+          ],
         ),
         body: SafeArea(
           child: Align(
@@ -270,7 +279,7 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
               constraints: const BoxConstraints(maxWidth: 720),
               child: ListView(
                 padding: const EdgeInsets.all(DesignTokens.space4),
-                children: [body],
+                children: [KeyedSubtree(key: _readAloud, child: body)],
               ),
             ),
           ),
@@ -405,16 +414,27 @@ class _QuestionViewState extends ConsumerState<_QuestionView> {
       for (final a in q.answers)
         Padding(
           padding: const EdgeInsets.only(bottom: DesignTokens.space2),
-          child: _PictureCard(
-            key: Key('figure-answer-${a.id}'),
-            picture: a.picture,
-            label: a.label,
-            spoken: a.spoken,
-            onTap: () => widget.onMove(engine.pickOne(s, a)),
-          ),
+          // The pictures path's answer is its own book picture (FIO-5).
+          child: _leadsToPictures(a)
+              ? BookPictureAnswer(
+                  key: Key('figure-answer-${a.id}'),
+                  label: a.label,
+                  spoken: a.spoken,
+                  onTap: () => widget.onMove(engine.pickOne(s, a)),
+                )
+              : _PictureCard(
+                  key: Key('figure-answer-${a.id}'),
+                  picture: a.picture,
+                  label: a.label,
+                  spoken: a.spoken,
+                  onTap: () => widget.onMove(engine.pickOne(s, a)),
+                ),
         ),
     ],
   );
+
+  bool _leadsToPictures(MapAnswer a) =>
+      engine.map.endFor(a.next ?? '')?.route?.startsWith('/literacy') ?? false;
 
   Widget _tiles() {
     final max = q.max ?? 1;
