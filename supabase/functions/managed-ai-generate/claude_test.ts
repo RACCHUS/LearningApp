@@ -43,7 +43,10 @@ function message(extra: Record<string, unknown> = {}) {
   };
 }
 
-const error = (type: string, msg: string) => ({ type: 'error', error: { type, message: msg } });
+const error = (type: string, msg: string, errorCode?: string) => ({
+  type: 'error',
+  error: { type, message: msg, ...(errorCode ? { details: { error_code: errorCode } } : {}) },
+});
 
 Deno.test('sends the key as a header to Anthropic with the chosen settings', async () => {
   const seen: Seen = { calls: 0 };
@@ -176,6 +179,14 @@ Deno.test('errors are classified without retrying', async () => {
         'invalid_request_error',
         'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing.',
       ),
+      'credit_low',
+    ],
+    // Spend limits and billing problems stop Claude like a used-up credit.
+    [400, error('invalid_request_error', 'You have reached your workspace spend limit.'), 'credit_low'],
+    [402, error('billing_error', 'There is an issue with your billing.'), 'credit_low'],
+    [
+      429,
+      error('rate_limit_error', 'Monthly spend cap reached.', 'enforced_spend_limit_reached'),
       'credit_low',
     ],
     [429, error('rate_limit_error', 'slow down'), 'rate_limited', { 'retry-after': '12' }],

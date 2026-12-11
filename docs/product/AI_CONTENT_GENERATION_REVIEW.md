@@ -2,7 +2,9 @@
 
 Review of 2026-12-11. Scope: every prompt that asks an AI to write learning content, the checks on what comes back, and what would be needed to have the Claude API (paid from the Max credit, `docs/product/CLAUDE_MANAGED_AI_PLAN.md`) build reusable content for the app: fields, careers, courses, lessons, skills, links, mapping, and the material before and after a lesson.
 
-Nothing here changes the app. The proposals at the end need the owner's choices (§6).
+Nothing here changes the app. The proposals at the end need the owner's choices (§6). Follow-ups:
+- `docs/engineering/CLAUDE_API_GUIDE.md`: how to use the API, from the live docs.
+- `docs/product/CLAUDE_CONTENT_BUILDER_PLAN.md`: the build plan.
 
 ## 1. Verdict
 
