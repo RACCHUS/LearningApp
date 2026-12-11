@@ -355,7 +355,7 @@ A blank Learn screen found while testing M3.
 
 ### 1.32 Changes in v1.29 (2026-12-10)
 
-Saved plans and the ways into Help me figure it out (figure-it-out plan FIO-3), behind `learning.goal_finder`, still OFF.
+Saved plans and the ways into Help me figure it out (figure-it-out plan FIO-3), behind `learning.goal_finder`, seeded OFF; turned on 2026-12-11 (`20261213510000`).
 
 | # | Finding | Resolution |
 |---|---|---|
@@ -380,7 +380,7 @@ Best free ways to learn a goal (figure-it-out plan FIO-9, §6), behind `content.
 
 ### 1.35 Changes in v1.32 (2026-12-10)
 
-Help me dig into this, the hand-off cards and the four ways back (figure-it-out plan FIO-4, §4), behind `learning.goal_finder`, still OFF.
+Help me dig into this, the hand-off cards and the four ways back (figure-it-out plan FIO-4, §4), behind `learning.goal_finder`, seeded OFF; turned on 2026-12-11 (`20261213510000`).
 
 | # | Finding | Resolution |
 |---|---|---|
@@ -388,7 +388,7 @@ Help me dig into this, the hand-off cards and the four ways back (figure-it-out 
 
 ### 1.36 Changes in v1.33 (2026-12-10)
 
-Help me figure it out for people learning to read (figure-it-out plan FIO-5, §3.2 and §13.2), behind `learning.goal_finder`, still OFF.
+Help me figure it out for people learning to read (figure-it-out plan FIO-5, §3.2 and §13.2), behind `learning.goal_finder`, seeded OFF; turned on 2026-12-11 (`20261213510000`).
 
 | # | Finding | Resolution |
 |---|---|---|
@@ -396,8 +396,8 @@ Help me figure it out for people learning to read (figure-it-out plan FIO-5, §3
 
 ### 1.37 Changes in v1.34 (2026-12-10)
 
-Job pages in plain words (figure-it-out plan FIO-7, §15), behind `learning.goal_finder`, still OFF.
+Job pages in plain words (figure-it-out plan FIO-7, §15), behind `learning.goal_finder` (on since 2026-12-11).
 
 | # | Finding | Resolution |
 |---|---|---|
-| **F7** | **The job pages led with federal codes and labels** ("15-1252", "DETAILED OCCUPATION", "Job Zone 4: Considerable Preparation Needed", "CIP 11.0701", "Careers & SOC", "Zone 4 (B.S./B.A.)"), which mean nothing to most learners, while the interview already says how long a job takes to get into in plain words (plan §3.4 B). A job with no Job Zone showed "Standard Preparation Level", which says nothing, and the explorer's "Zone 1–2" filter listed jobs with no Job Zone. | [`../library.md`](../library.md) §5.4, **Job pages in plain words**. The occupation page and the explorer say how much preparation a job needs, how long it usually takes to get into (the plan card's approved line) and what people in it usually have; the codes stay in a small details line for anyone who needs them. Unknown is said plainly and never filtered as quick. Pay waits for GJ-4. The new words need the owner's yes before switch-on (plan §15.6). Also, with the switch on or off: the page's level label no longer runs past the edge on a phone. |
+| **F7** | **The job pages led with federal codes and labels** ("15-1252", "DETAILED OCCUPATION", "Job Zone 4: Considerable Preparation Needed", "CIP 11.0701", "Careers & SOC", "Zone 4 (B.S./B.A.)"), which mean nothing to most learners, while the interview already says how long a job takes to get into in plain words (plan §3.4 B). A job with no Job Zone showed "Standard Preparation Level", which says nothing, and the explorer's "Zone 1–2" filter listed jobs with no Job Zone. | [`../library.md`](../library.md) §5.4, **Job pages in plain words**. The occupation page and the explorer say how much preparation a job needs, how long it usually takes to get into (the plan card's approved line) and what people in it usually have; the codes stay in a small details line for anyone who needs them. Unknown is said plainly and never filtered as quick. Pay waits for GJ-4. The new words need the owner's yes before this merges, since the switch is already on (plan §15.6). Also, with the switch on or off: the page's level label no longer runs past the edge on a phone. |
