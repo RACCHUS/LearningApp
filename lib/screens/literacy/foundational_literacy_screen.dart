@@ -313,8 +313,14 @@ class _FoundationalLiteracyScreenState
   /// the first try are known.
   void _openOnArrival() {
     if (!mounted) return;
+    _openPicture(widget.openTile);
+  }
+
+  /// Opens the basics or the goal: on arrival, or as "What do you want to
+  /// do?" answers when it closes over this page.
+  void _openPicture(String? id) {
     final goal = ref.read(activePictureGoalProvider);
-    final tile = switch (widget.openTile) {
+    final tile = switch (id) {
       FoundationalLiteracyScreen.openBasics => _basicsTile,
       literacyGoalTileId => goal == null ? null : literacyGoalTile(goal),
       _ => null,
@@ -528,7 +534,9 @@ class _FoundationalLiteracyScreenState
       _saveCarryOn(tile);
       _carryOn = tile;
     }
-    if (!_firstTryDone.contains(_track)) {
+    // "My goal" only asks a question: the first try waits for the first
+    // activity it leads to.
+    if (!_firstTryDone.contains(_track) && tile.id != literacyWantTile.id) {
       // Rule 36: the very first thing is a sure success.
       setState(() {
         _firstTryFor = tile;
@@ -543,7 +551,7 @@ class _FoundationalLiteracyScreenState
   void _enterTile(LiteracyHubTile tile) {
     final route = tile.route;
     if (route != null) {
-      context.push(route);
+      _push(route);
       return;
     }
     setState(() {
@@ -553,6 +561,16 @@ class _FoundationalLiteracyScreenState
       }
     });
     _afterPageChange();
+  }
+
+  Future<void> _push(String route) async {
+    final open = await context.push<String>(route);
+    if (!mounted || open == null) return;
+    setState(() {
+      _showMore = false;
+      _activeSection = null;
+    });
+    _openPicture(open);
   }
 
   void _firstTryTapped() {

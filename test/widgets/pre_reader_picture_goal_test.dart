@@ -342,6 +342,51 @@ void main() {
     expect(find.byType(FirstTryPage), findsOneWidget);
   });
 
+  testWidgets('from the start screen: My goal asks first, the first try '
+      'comes before the basics, and Back shows steps 1 and 2', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final r = await pump(tester);
+    await tap(tester, 'literacy-more');
+    await tap(tester, 'literacy-tile-want');
+    // The goal question is not an activity: no first try in front of it.
+    expect(find.byType(FirstTryPage), findsNothing);
+    expect(r.state.uri.path, WhatDoYouWantScreen.path);
+
+    await tap(tester, 'literacy-tile-goal-drive');
+    await tap(tester, 'want-basics');
+    // Back on the page underneath: it opens the basics, not More.
+    expect(r.state.uri.toString(), '/literacy');
+    expect(find.byType(FirstTryPage), findsOneWidget);
+    await tap(tester, 'first-try-picture');
+    await tap(tester, 'first-try-go-on');
+    expect(find.byKey(const Key('literacy-current-letter')), findsOneWidget);
+
+    await tap(tester, 'literacy-back');
+    expect(find.byKey(const Key('literacy-more')), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('literacy-tile-carry-on')),
+        matching: find.byKey(const Key('literacy-step-1')),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('literacy-tile-goal')),
+        matching: find.byKey(const Key('literacy-step-2')),
+      ),
+      findsOneWidget,
+    );
+
+    // The same answer again opens it again.
+    await tap(tester, 'literacy-more');
+    await tap(tester, 'literacy-tile-want');
+    await tap(tester, 'literacy-tile-goal-drive');
+    await tap(tester, 'want-basics');
+    expect(find.byType(FirstTryPage), findsNothing);
+    expect(find.byKey(const Key('literacy-current-letter')), findsOneWidget);
+  });
+
   testWidgets('the helper menu takes the goal off the start screen', (
     tester,
   ) async {

@@ -121,7 +121,8 @@ class _WhatDoYouWantScreenState extends ConsumerState<WhatDoYouWantScreen>
     context.canPop() ? context.pop() : context.go('/literacy');
   }
 
-  /// Keeps the goal and opens the basics or the goal from the start screen.
+  /// Keeps the goal and opens the basics or the goal from the start screen:
+  /// the start screen underneath gets it as the answer, or opens with it.
   Future<void> _start(PictureGoal goal, {required bool basics}) async {
     _sounds.tap();
     ref.read(preReaderProvider.notifier).stop();
@@ -130,7 +131,7 @@ class _WhatDoYouWantScreenState extends ConsumerState<WhatDoYouWantScreen>
     final open = basics
         ? FoundationalLiteracyScreen.openBasics
         : literacyGoalTileId;
-    context.go('/literacy?open=$open');
+    context.canPop() ? context.pop(open) : context.go('/literacy?open=$open');
   }
 
   @override
