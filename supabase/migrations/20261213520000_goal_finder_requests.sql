@@ -40,7 +40,7 @@ INSERT INTO private.site_feature_controls
   (feature_key, label, category, kind, enabled, maturity, release_ready, description)
 VALUES
  ('content.goal_finder_requests', 'Ask us to add this', 'Content', 'release', false, 'experimental', false,
-  'Lets visitors, guests and signed-in learners ask for something LearningApp has no lessons for, from Help me figure it out, a job page or a goal page. Keeps only the words and the path they came from; rate-limited; requests land on the owner''s review list and what gets made is linked back. Off: the button says Not available yet and the server refuses requests')
+  'Lets visitors, guests and signed-in learners ask for something LearningApp has no lessons for, from Help me figure it out, a job page or a goal page. Keeps only the words and the path they came from; rate-limited; requests land on the owner''s review list and what gets made is linked back. Off: nothing about it shows and the server refuses requests')
 ON CONFLICT (feature_key) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS private.goal_finder_needs (

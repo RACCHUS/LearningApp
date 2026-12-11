@@ -13,18 +13,13 @@ const goalRequestsRoute = '/settings/asked-for';
 
 /// **Ask us to add this** (figure-it-out plan §5.4, FIO-6). Sends only the
 /// need's words and path, after saying so. While
-/// `content.goal_finder_requests` is off it shows nothing, or, with
-/// [showWhenOff], the button greyed out with "Not available yet" (the plan
-/// card, which offers Make your own beside it).
+/// `content.goal_finder_requests` is off it shows nothing at all: no
+/// greyed-out button, since `learning.goal_finder` is already on and a dead
+/// control would reach every learner.
 class AskUsToAddThis extends ConsumerStatefulWidget {
-  const AskUsToAddThis({
-    super.key,
-    required this.need,
-    this.showWhenOff = false,
-  });
+  const AskUsToAddThis({super.key, required this.need});
 
   final GoalNeed need;
-  final bool showWhenOff;
 
   @override
   ConsumerState<AskUsToAddThis> createState() => _AskUsToAddThisState();
@@ -99,28 +94,10 @@ class _AskUsToAddThisState extends ConsumerState<AskUsToAddThis> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final muted = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    final on = ref.watch(goalFinderRequestsEnabledProvider);
-    if (!on) {
-      if (!widget.showWhenOff) return const SizedBox.shrink();
-      return Column(
-        key: const Key('ask-us-off'),
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const OutlinedButton(
-            onPressed: null,
-            child: Text('Ask us to add this'),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: DesignTokens.space1),
-            child: Text('Not available yet.', style: muted),
-          ),
-        ],
-      );
+    if (!ref.watch(goalFinderRequestsEnabledProvider)) {
+      return const SizedBox.shrink();
     }
+    final theme = Theme.of(context);
     final need = widget.need;
     if (!need.sendable) return const SizedBox.shrink();
     final asked =
@@ -299,9 +276,7 @@ class GoalRequestSection extends ConsumerWidget {
 
 /// On the plan card: what was made for these answers (§5.3), and on the
 /// "nothing good and free yet" ending, **Ask us to add this** (§5.2, §5.4).
-/// With the switch off the ending shows the button greyed out with "Not
-/// available yet", next to Make your own. A child's plan has no Make your
-/// own, so it shows nothing while off.
+/// With the switch off it shows nothing.
 class PlanCardRequest extends ConsumerWidget {
   const PlanCardRequest({
     super.key,
@@ -325,7 +300,7 @@ class PlanCardRequest extends ConsumerWidget {
         MadeForThis(need: need, forChild: forChild),
         if (noLessons && !_madeSomething(ref, need)) ...[
           const SizedBox(height: DesignTokens.space2),
-          AskUsToAddThis(need: need, showWhenOff: !forChild),
+          AskUsToAddThis(need: need),
         ],
       ],
     );

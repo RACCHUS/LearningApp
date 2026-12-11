@@ -140,33 +140,51 @@ void main() {
       expect(service.calls, 0);
     });
 
-    testWidgets('the plan card says Not available yet', (tester) async {
-      final service = _FakeService();
+    testWidgets('nothing about it renders anywhere and nothing is called', (
+      tester,
+    ) async {
+      // Something was made, this browser asked, and the learner is signed
+      // in: with the switch off none of it may show (learning.goal_finder is
+      // already on, so a greyed-out control would reach every learner).
+      final service = _FakeService(
+        made: const [
+          GoalMadeLink(kind: 'goal', ref: 'g9', title: 'Nursing basics'),
+        ],
+        requests: [_request('made')],
+      );
       await tester.pumpWidget(
         _host(
-          PlanCardRequest(need: _need, noLessons: true, forChild: false),
+          GoalRequestReportBack(
+            child: Column(
+              children: [
+                PlanCardRequest(need: _need, noLessons: true, forChild: false),
+                PlanCardRequest(need: _need, noLessons: true, forChild: true),
+                GoalRequestSection(need: _need, askable: true),
+                MadeForThis(need: _need),
+                AskUsToAddThis(need: _need),
+              ],
+            ),
+          ),
           on: false,
+          signedIn: true,
           service: service,
+          store: _FakeStore(asked: {'job:29-1141'}),
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('ask-us-off')), findsOneWidget);
-      expect(find.text('Not available yet.'), findsOneWidget);
-      final button = tester.widget<OutlinedButton>(find.byType(OutlinedButton));
-      expect(button.onPressed, isNull);
+      for (final words in [
+        'Ask us to add this',
+        'Not available yet.',
+        'Added since someone asked',
+        'Nursing basics',
+        'Things you asked for',
+        'You asked us to add this.',
+      ]) {
+        expect(find.textContaining(words), findsNothing, reason: words);
+      }
+      expect(find.byType(OutlinedButton), findsNothing);
+      expect(find.byType(SnackBar), findsNothing);
       expect(service.calls, 0);
-    });
-
-    testWidgets("a child's plan shows nothing while off", (tester) async {
-      await tester.pumpWidget(
-        _host(
-          PlanCardRequest(need: _need, noLessons: true, forChild: true),
-          on: false,
-          service: _FakeService(),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('ask-us-off')), findsNothing);
     });
 
     testWidgets('Things you asked for says it is not available', (

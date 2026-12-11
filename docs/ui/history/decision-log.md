@@ -396,8 +396,16 @@ Help me figure it out for people learning to read (figure-it-out plan FIO-5, §3
 
 ### 1.37 Changes in v1.34 (2026-12-10)
 
+Job pages in plain words (figure-it-out plan FIO-7, §15), behind `learning.goal_finder` (on since 2026-12-11).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **F7** | **The job pages led with federal codes and labels** ("15-1252", "DETAILED OCCUPATION", "Job Zone 4: Considerable Preparation Needed", "CIP 11.0701", "Careers & SOC", "Zone 4 (B.S./B.A.)"), which mean nothing to most learners, while the interview already says how long a job takes to get into in plain words (plan §3.4 B). A job with no Job Zone showed "Standard Preparation Level", which says nothing, and the explorer's "Zone 1–2" filter listed jobs with no Job Zone. | [`../library.md`](../library.md) §5.4, **Job pages in plain words**. The occupation page and the explorer say how much preparation a job needs, how long it usually takes to get into (the plan card's approved line) and what people in it usually have; the codes stay in a small details line for anyone who needs them. Unknown is said plainly and never filtered as quick. Pay waits for GJ-4. The owner approved the new words on 2026-12-11 (plan §15.6). Also, with the switch on or off: the page's level label no longer runs past the edge on a phone. |
+
+### 1.38 Changes in v1.35 (2026-12-11)
+
 Ask us to add this (figure-it-out plan FIO-6, §5.3 and §5.4), behind the new `content.goal_finder_requests`, OFF.
 
 | # | Finding | Resolution |
 |---|---|---|
-| **F7** | **When nothing good and free existed, the plan card could only point to Library and Make your own**, job pages said "No lessons here yet." with nowhere to go, and nothing told the owner what people wanted, so the next person with the same answers hit the same dead end (plan §5.2–§5.4). | [`../learn.md`](../learn.md) §5.1A. **Ask us to add this** on the plan card's no-lessons ending, a job page with nothing to study, a goal page with no lessons and a field sheet. It keeps only the words and the path, says so before sending, and is rate-limited on the server. The owner's review list (`/admin/goal-requests`) counts repeats and copies them as internal demand for the ingestion plan's research files. What gets made is linked back and shows as "Added since someone asked" wherever the need came from; signed-in learners see Things you asked for and hear once when it is added. Off: the plan card's button is greyed out with "Not available yet"; the other pages are unchanged. |
+| **F8** | **When nothing good and free existed, the plan card could only point to Library and Make your own**, job pages said "No lessons here yet." with nowhere to go, and nothing told the owner what people wanted, so the next person with the same answers hit the same dead end (plan §5.2–§5.4). | [`../learn.md`](../learn.md) §5.1A. **Ask us to add this** on the plan card's no-lessons ending, a job page with nothing to study, a goal page with no lessons and a field sheet. It keeps only the words and the path, says so before sending, and is rate-limited on the server. The owner's review list (`/admin/goal-requests`) counts repeats and copies them as internal demand for the ingestion plan's research files. What gets made is linked back and shows as "Added since someone asked" wherever the need came from; signed-in learners see Things you asked for and hear once when it is added. Off: nothing about it shows anywhere (no greyed-out button, since `learning.goal_finder` is already on). |

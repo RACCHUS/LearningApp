@@ -71,7 +71,7 @@ abstract final class SiteFeatureKeys {
 
   /// Ask us to add this (figure-it-out plan FIO-6, §5.3-§5.4): the only
   /// server write of the goal finder, gated inside the request RPC. Off:
-  /// the button says "Not available yet" and the server refuses requests.
+  /// nothing about it shows and the server refuses requests.
   static const String contentGoalFinderRequests =
       'content.goal_finder_requests';
 

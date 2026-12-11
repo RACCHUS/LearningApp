@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/goal_finder/job_page_words.dart';
 import 'package:learning_pwa/models/taxonomy/taxonomy.dart';
+import '../../providers/goal_finder/goal_finder_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../../providers/verified_destinations_provider.dart';
 import '../../widgets/analytics/official_link.dart';
@@ -65,6 +67,9 @@ class _TaxonomyExplorerScreenState
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isSearching = _searchQuery.trim().isNotEmpty;
+    // Friendlier job list (FIO-7, learning.goal_finder): plain words in
+    // place of SOC, CIP and "Job Zone"; codes in a small details line.
+    final plain = ref.watch(goalFinderEnabledProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -118,20 +123,20 @@ class _TaxonomyExplorerScreenState
                   controller: _tabController,
                   isScrollable: true,
                   tabAlignment: TabAlignment.start,
-                  tabs: const [
+                  tabs: [
                     Tab(
-                      icon: Icon(Icons.work_outline, size: 18),
-                      text: 'Careers & SOC',
+                      icon: const Icon(Icons.work_outline, size: 18),
+                      text: plain ? JobPageWords.jobsTab : 'Careers & SOC',
                     ),
                     Tab(
-                      icon: Icon(Icons.school_outlined, size: 18),
-                      text: 'CIP Programs',
+                      icon: const Icon(Icons.school_outlined, size: 18),
+                      text: plain ? JobPageWords.fieldsTab : 'CIP Programs',
                     ),
-                    Tab(
+                    const Tab(
                       icon: Icon(Icons.category_outlined, size: 18),
                       text: 'Disciplines',
                     ),
-                    Tab(
+                    const Tab(
                       icon: Icon(Icons.verified_outlined, size: 18),
                       text: 'Credentials & exams',
                     ),
@@ -157,12 +162,12 @@ class _TaxonomyExplorerScreenState
         ),
       ),
       body: isSearching
-          ? _buildSearchResults(theme)
+          ? _buildSearchResults(theme, plain: plain)
           : TabBarView(
               controller: _tabController,
               children: [
-                _buildOccupationsTab(theme),
-                _buildCipTab(theme),
+                _buildOccupationsTab(theme, plain: plain),
+                _buildCipTab(theme, plain: plain),
                 _buildClustersTab(theme),
                 _buildVerifiedDestinationsTab(theme),
               ],
@@ -174,7 +179,7 @@ class _TaxonomyExplorerScreenState
   // Tab 1: Occupations & Labor Taxonomy (BLS SOC + O*NET)
   // --------------------------------------------------------------------------
 
-  Widget _buildOccupationsTab(ThemeData theme) {
+  Widget _buildOccupationsTab(ThemeData theme, {required bool plain}) {
     final occupationsAsync = ref.watch(occupationNodesProvider(null));
 
     return Column(
@@ -189,7 +194,7 @@ class _TaxonomyExplorerScreenState
           child: Row(
             children: [
               FilterChip(
-                label: const Text('All Zones'),
+                label: Text(plain ? JobPageWords.anyPreparation : 'All Zones'),
                 selected: _selectedJobZone == null,
                 onSelected: (val) {
                   if (val) setState(() => _selectedJobZone = null);
@@ -197,7 +202,7 @@ class _TaxonomyExplorerScreenState
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('Zone 1–2 (Entry/Cert)'),
+                label: Text(plain ? JobPageWords.filter(2) : 'Zone 1–2 (Entry/Cert)'),
                 selected: _selectedJobZone == 2,
                 onSelected: (val) {
                   setState(() => _selectedJobZone = val ? 2 : null);
@@ -205,7 +210,7 @@ class _TaxonomyExplorerScreenState
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('Zone 3 (Voc/Assoc)'),
+                label: Text(plain ? JobPageWords.filter(3) : 'Zone 3 (Voc/Assoc)'),
                 selected: _selectedJobZone == 3,
                 onSelected: (val) {
                   setState(() => _selectedJobZone = val ? 3 : null);
@@ -213,7 +218,7 @@ class _TaxonomyExplorerScreenState
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('Zone 4 (B.S./B.A.)'),
+                label: Text(plain ? JobPageWords.filter(4) : 'Zone 4 (B.S./B.A.)'),
                 selected: _selectedJobZone == 4,
                 onSelected: (val) {
                   setState(() => _selectedJobZone = val ? 4 : null);
@@ -221,7 +226,7 @@ class _TaxonomyExplorerScreenState
               ),
               const SizedBox(width: 8),
               FilterChip(
-                label: const Text('Zone 5 (Grad/Doc)'),
+                label: Text(plain ? JobPageWords.filter(5) : 'Zone 5 (Grad/Doc)'),
                 selected: _selectedJobZone == 5,
                 onSelected: (val) {
                   setState(() => _selectedJobZone = val ? 5 : null);
@@ -244,14 +249,26 @@ class _TaxonomyExplorerScreenState
               var list = allOccupations;
               if (_selectedJobZone != null) {
                 if (_selectedJobZone == 2) {
-                  list = list.where((o) => (o.jobZone ?? 0) <= 2).toList();
+                  // Plain words (FIO-7): a job whose preparation isn't
+                  // known is not "a year or less".
+                  list = list
+                      .where((o) => plain
+                          ? (o.jobZone != null && o.jobZone! <= 2)
+                          : (o.jobZone ?? 0) <= 2)
+                      .toList();
                 } else {
                   list = list.where((o) => o.jobZone == _selectedJobZone).toList();
                 }
               }
 
               if (list.isEmpty) {
-                return const Center(child: Text('No occupations match filter.'));
+                return Center(
+                  child: Text(
+                    plain
+                        ? JobPageWords.noJobsMatch
+                        : 'No occupations match filter.',
+                  ),
+                );
               }
 
               return ListView.separated(
@@ -260,13 +277,83 @@ class _TaxonomyExplorerScreenState
                 separatorBuilder: (_, __) => const SizedBox(height: 10),
                 itemBuilder: (context, index) {
                   final occ = list[index];
-                  return _buildOccupationCard(theme, occ);
+                  return plain
+                      ? _buildPlainOccupationCard(theme, occ)
+                      : _buildOccupationCard(theme, occ);
                 },
               );
             },
           ),
         ),
       ],
+    );
+  }
+
+  /// A job in plain words (FIO-7): title, what you'd do, how long it
+  /// usually takes to get into, then the codes in a small details line.
+  Widget _buildPlainOccupationCard(ThemeData theme, OccupationNode occ) {
+    final zone = occ.jobZone;
+    final muted = theme.colorScheme.onSurfaceVariant;
+    return Card(
+      key: Key('taxonomy-job-${occ.code}'),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: theme.dividerColor.withValues(alpha: 0.6)),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => context.push('/taxonomy/occupation/${occ.code}'),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                occ.title,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 15,
+                ),
+              ),
+              if (zone != null && zone >= 1 && zone <= 5) ...[
+                const SizedBox(height: 4),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.schedule,
+                        size: 16, color: theme.colorScheme.primary),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        JobPageWords.takes(zone),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+              if (occ.description != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  occ.description!,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                ),
+              ],
+              const SizedBox(height: 6),
+              Text(
+                JobPageWords.jobDetails(occ.code, zone),
+                style: theme.textTheme.labelSmall?.copyWith(color: muted),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -372,7 +459,7 @@ class _TaxonomyExplorerScreenState
   // Tab 2: CIP Educational Programs (NCES CIP 2020)
   // --------------------------------------------------------------------------
 
-  Widget _buildCipTab(ThemeData theme) {
+  Widget _buildCipTab(ThemeData theme, {required bool plain}) {
     final cipNodesAsync = ref.watch(externalClassificationNodesProvider(null));
 
     return cipNodesAsync.when(
@@ -384,7 +471,11 @@ class _TaxonomyExplorerScreenState
       ),
       data: (nodes) {
         if (nodes.isEmpty) {
-          return const Center(child: Text('No CIP programs available.'));
+          return Center(
+            child: Text(
+              plain ? JobPageWords.noFieldsListed : 'No CIP programs available.',
+            ),
+          );
         }
 
         return ListView.separated(
@@ -411,7 +502,16 @@ class _TaxonomyExplorerScreenState
                   horizontal: 14,
                   vertical: 6,
                 ),
-                leading: Container(
+                leading: plain
+                    ? Icon(
+                        isSeries
+                            ? Icons.folder_outlined
+                            : Icons.school_outlined,
+                        color: isSeries
+                            ? theme.colorScheme.primary
+                            : theme.colorScheme.secondary,
+                      )
+                    : Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 7,
                     vertical: 3,
@@ -441,7 +541,13 @@ class _TaxonomyExplorerScreenState
                     fontSize: isSeries ? 15 : 14,
                   ),
                 ),
-                subtitle: cip.definition != null
+                subtitle: plain
+                    ? _plainSubtitle(
+                        theme,
+                        cip.definition,
+                        JobPageWords.fieldDetails(cip.code),
+                      )
+                    : cip.definition != null
                     ? Padding(
                         padding: const EdgeInsets.only(top: 4.0),
                         child: Text(
@@ -789,7 +895,32 @@ class _TaxonomyExplorerScreenState
   // Unified Search Results View
   // --------------------------------------------------------------------------
 
-  Widget _buildSearchResults(ThemeData theme) {
+  /// A definition (two lines at most) over a small codes line (FIO-7).
+  Widget _plainSubtitle(ThemeData theme, String? text, String details) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 4.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (text != null)
+            Text(
+              text,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall,
+            ),
+          Text(
+            details,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSearchResults(ThemeData theme, {required bool plain}) {
     final searchAsync = ref.watch(taxonomySearchProvider(_searchQuery));
     final reviewed = ref.watch(verifiedDestinationsProvider).asData?.value ?? [];
     final matched = reviewed.where((d) => d.matches(_searchQuery)).take(12).toList();
@@ -854,7 +985,14 @@ class _TaxonomyExplorerScreenState
                   horizontal: 14,
                   vertical: 6,
                 ),
-                leading: Container(
+                leading: plain
+                    ? Icon(
+                        isOcc ? Icons.work_outline : Icons.school_outlined,
+                        color: isOcc
+                            ? theme.colorScheme.primary
+                            : theme.colorScheme.secondary,
+                      )
+                    : Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: isOcc
@@ -878,7 +1016,17 @@ class _TaxonomyExplorerScreenState
                   item.title,
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                 ),
-                subtitle: item.description != null
+                subtitle: plain
+                    ? _plainSubtitle(
+                        theme,
+                        item.description,
+                        isOcc
+                            ? JobPageWords.jobDetails(item.code, null)
+                            : item.kind == TaxonomyItemKind.cipProgram
+                            ? JobPageWords.fieldDetails(item.code)
+                            : item.code,
+                      )
+                    : item.description != null
                     ? Text(
                         item.description!,
                         maxLines: 2,

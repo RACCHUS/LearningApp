@@ -233,6 +233,8 @@ Gates `people.manager_mode` (RPCs), `.assignments_in_learn` (Learn), `.note_repl
 - Owner: `lib/services/taxonomy/taxonomy_crosswalk_service.dart` (offline samples: `taxonomy_crosswalk_fallbacks.dart`); official sources `official_taxonomy_sources.dart`. Read `CANONICAL_TAXONOMY_ARCHITECTURE.md` for taxonomy policy.
 <!-- map-ref path="test/services/taxonomy_crosswalk_service_test.dart" role="test" -->
 - Tests: `test/services/taxonomy_crosswalk_service_test.dart`, `test/services/official_taxonomy_sources_test.dart`.
+<!-- map-ref path="lib/screens/taxonomy/occupation_detail_screen.dart" role="owner" -->
+- Job pages: that file and the explorer `taxonomy_explorer_screen.dart`; plain words while `learning.goal_finder` is on in `lib/models/goal_finder/job_page_words.dart` (FIO-7). Tests `test/screens/taxonomy/`.
 
 ## Curriculum ingestion (protected) {#ingestion}
 
