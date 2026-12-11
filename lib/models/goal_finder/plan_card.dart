@@ -2,6 +2,7 @@ import 'package:learning_pwa/models/companion/best_free_ways.dart';
 import 'package:learning_pwa/models/goal_finder/interview.dart';
 import 'package:learning_pwa/models/goal_finder/job_finder.dart';
 import 'package:learning_pwa/models/goal_finder/question_map.dart';
+import 'package:learning_pwa/models/goal_finder/topic_directory.dart';
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/models/pathways/pathway_texts.dart';
 import 'package:learning_pwa/models/resume/resume_from_app.dart';
@@ -46,6 +47,10 @@ class PlanCard {
   final bool noLessons;
 }
 
+/// The topic directory page for an entry (FIO-10).
+String topicRoute(String id) =>
+    '/figure-it-out/topic/${Uri.encodeComponent(id)}';
+
 /// O*NET Job Zone in plain words (plan §3.4 B).
 String jobZoneInWords(int zone) => switch (zone) {
   1 => 'a few months or less',
@@ -68,6 +73,7 @@ class PlanFacts {
     this.schoolsOn = false,
     this.trainingOn = false,
     this.bestFreeWay,
+    this.topic,
   });
 
   final OnetJob? job;
@@ -90,6 +96,10 @@ class PlanFacts {
   /// with (FIO-9; null while that switch is off or nothing free is known).
   /// When it is an outside course, **Start here** is that course.
   final FreeWay? bestFreeWay;
+
+  /// The topic directory entry the learner picked (FIO-10). Its goal of
+  /// ours, if any, comes in [goal].
+  final DirectoryEntry? topic;
 }
 
 class PlanBuilder {
@@ -118,6 +128,20 @@ class PlanBuilder {
     return (jobCode: jobCode, targetId: targetId, title: title);
   }
 
+  /// The topic directory entry picked on the trail (FIO-10), when it is the
+  /// last thing picked.
+  String? pickedTopic(InterviewState s) {
+    String? topicId;
+    for (final e in s.onTrail) {
+      if (e.value.topicId != null) {
+        topicId = e.value.topicId;
+      } else if (e.value.jobCode != null || e.value.targetId != null) {
+        topicId = null;
+      }
+    }
+    return topicId;
+  }
+
   /// What it's for and what they need: the answers to the questions the
   /// map marks as purpose questions, in order.
   List<MapAnswer> purposes(InterviewState s) => [
@@ -142,7 +166,42 @@ class PlanBuilder {
 
     final goal = facts.goal;
     final job = facts.job;
-    if (goal != null) {
+    final topic = facts.topic;
+    if (topic != null) {
+      aim = topic.name;
+      aimDetail = topic.kindLabel;
+      if (goal != null && facts.goalHasContent) {
+        steps.add(_goalStep(goal, level, facts.bestFreeWay));
+        steps.addAll(_selfCheck(goal, level));
+      } else if (topic.route != null) {
+        steps.add(
+          PlanStep(
+            label: 'Practise in LearningApp: ${topic.routeTitle}',
+            route: topic.route,
+          ),
+        );
+      }
+      // Outside links live on the topic page, never on a child's plan.
+      if (!child && topic.freeWays.isNotEmpty) {
+        final first = topic.freeWays.first;
+        steps.add(
+          steps.isEmpty
+              ? PlanStep(
+                  label:
+                      'Start with ${first.title} from ${first.source.publisher}',
+                  detail:
+                      "It's first on the ${topic.name} page, with the "
+                      'other free ways.',
+                  route: topicRoute(topic.id),
+                )
+              : PlanStep(
+                  label: 'Other free ways to learn it',
+                  route: topicRoute(topic.id),
+                ),
+        );
+      }
+      noLessons = steps.isEmpty;
+    } else if (goal != null) {
       aim = goal.title;
       aimDetail = goal.targetType.displayName;
       if (facts.goalHasContent || facts.bestFreeWay != null) {
@@ -251,19 +310,26 @@ class PlanBuilder {
     if (noLessons) {
       // Ending 5.2: say it plainly, then what's close and how to make it.
       final words =
+          facts.topic?.name ??
           facts.searchWords ??
           facts.goal?.title ??
           (child ? null : facts.job?.title);
-      steps
-        ..clear()
-        ..add(
-          PlanStep(
-            label: 'Look for something close in Library',
-            route: words == null || words.isEmpty
-                ? '/library'
-                : '/library?search=${Uri.encodeQueryComponent(words)}',
-          ),
+      steps.clear();
+      if (topic != null && !child) {
+        // The topic page still names its official credential and offers
+        // "Ask us to add this" (plan §7).
+        steps.add(
+          PlanStep(label: 'About ${topic.name}', route: topicRoute(topic.id)),
         );
+      }
+      steps.add(
+        PlanStep(
+          label: 'Look for something close in Library',
+          route: words == null || words.isEmpty
+              ? '/library'
+              : '/library?search=${Uri.encodeQueryComponent(words)}',
+        ),
+      );
       if (!child) {
         steps.add(
           const PlanStep(

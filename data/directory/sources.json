@@ -1,0 +1,836 @@
+{
+  "schema_version": 1,
+  "about": "Who runs each outside site the topic directory links to, and what we may do with it (figure-it-out plan §11, FIO-10). Reliable kinds only. reuse: public_domain (may copy and ingest, credit anyway), copy_with_credit (CC BY or CC BY-SA), link_only (everything else). Statements are short paraphrases of the linked terms, not legal advice. Checked by tool/verify_topic_directory.py.",
+  "sources": [
+    {
+      "id": "uscis",
+      "publisher": "U.S. Citizenship and Immigration Services",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.uscis.gov/"
+      ],
+      "reuse": "public_domain",
+      "reuse_evidence": {
+        "url": "https://www.uscis.gov/website-policies",
+        "checked_at": "2026-12-11",
+        "statement": "Public information that may be copied; USCIS asks for credit and photos are credited separately."
+      }
+    },
+    {
+      "id": "medlineplus",
+      "publisher": "MedlinePlus, U.S. National Library of Medicine",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://medlineplus.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://medlineplus.gov/about/using/usingcontent/",
+        "checked_at": "2026-12-11",
+        "statement": "Health topic summaries are public domain, but the encyclopedia, drug pages and many images are licensed: linked only here."
+      }
+    },
+    {
+      "id": "american-heart-association",
+      "publisher": "American Heart Association",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://cpr.heart.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr",
+        "checked_at": "2026-12-11",
+        "statement": "Copyrighted nonprofit pages and videos, free to watch: linked only."
+      }
+    },
+    {
+      "id": "american-red-cross",
+      "publisher": "American Red Cross",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://www.redcross.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/mobile-apps.html",
+        "checked_at": "2026-12-11",
+        "statement": "Copyrighted nonprofit pages and free apps: linked only."
+      }
+    },
+    {
+      "id": "fda",
+      "publisher": "U.S. Food and Drug Administration",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.fda.gov/"
+      ],
+      "reuse": "public_domain",
+      "reuse_evidence": {
+        "url": "https://www.fda.gov/about-fda/about-website/website-policies",
+        "checked_at": "2026-12-11",
+        "statement": "U.S. federal government work, not copyrighted; credit FDA anyway."
+      }
+    },
+    {
+      "id": "foodsafety-gov",
+      "publisher": "FoodSafety.gov, U.S. Department of Health and Human Services",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.foodsafety.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.foodsafety.gov/",
+        "checked_at": "2026-12-11",
+        "statement": "Federal site, but its reuse terms were not confirmed: linked only until someone checks them (plan §8)."
+      }
+    },
+    {
+      "id": "osha",
+      "publisher": "Occupational Safety and Health Administration",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.osha.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.osha.gov/training",
+        "checked_at": "2026-12-11",
+        "statement": "Federal site; safety rules are high stakes (T3), so linked only, never copied."
+      }
+    },
+    {
+      "id": "boatus-foundation",
+      "publisher": "BoatUS Foundation",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://boatus.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://boatus.org/free-courses/free-boating-safety-course/",
+        "checked_at": "2026-12-11",
+        "statement": "Copyrighted nonprofit course, free to take with an account: linked only."
+      }
+    },
+    {
+      "id": "dmv-al",
+      "publisher": "Alabama Law Enforcement Agency",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.alea.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.alea.gov/dps/driver-license/driver-license-manuals",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ak",
+      "publisher": "Division of Motor Vehicles, State of Alaska",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.alaska.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.alaska.gov/credential-services/drivermanual/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-az",
+      "publisher": "Arizona Department of Transportation Motor Vehicle Division",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://azdot.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://azdot.gov/mvd/services/driver-services/tests-manuals-and-driving-schools/manuals",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ar",
+      "publisher": "Arkansas Department of Public Safety",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dps.arkansas.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dps.arkansas.gov/law-enforcement/arkansas-state-police/services-programs/driver-examination/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ca",
+      "publisher": "State of California Department of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.dmv.ca.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-co",
+      "publisher": "Colorado Department of Revenue, Division of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.colorado.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.colorado.gov/drivereducation",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ct",
+      "publisher": "Connecticut Department of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://portal.ct.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://portal.ct.gov/dmv/licenses-permits-ids/ct-drivers-manuals",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-de",
+      "publisher": "Delaware Division of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.de.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.de.gov/forms/index.shtml",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-dc",
+      "publisher": "District of Columbia Department of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.dc.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.dc.gov/publication/dc-dmv-automobile-driver-manual",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-fl",
+      "publisher": "Florida Department of Highway Safety and Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.flhsmv.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.flhsmv.gov/resources/handbooks-manuals/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ga",
+      "publisher": "Georgia Department of Driver Services",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dds.georgia.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dds.georgia.gov/drivers-manual",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-hi",
+      "publisher": "Hawaii Department of Transportation, Motor Vehicle Safety Office",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://hidot.hawaii.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://hidot.hawaii.gov/highways/library/motor-vehicle-safety-office/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-id",
+      "publisher": "Idaho Transportation Department",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://itd.idaho.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://itd.idaho.gov/guide/driving-handbooks/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-il",
+      "publisher": "Illinois Secretary of State",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.ilsos.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.ilsos.gov/content/dam/publications/pdf_publications/dsd_a112.pdf",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-in",
+      "publisher": "Indiana Bureau of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.in.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.in.gov/bmv/licenses-permits-ids/learners-permits-and-drivers-licenses-overview/learners-permit/drivers-manual",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ia",
+      "publisher": "Iowa Department of Transportation",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://iowadot.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://iowadot.gov/drivers-licenses-ids/driver-education/manuals-practice-tests",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ks",
+      "publisher": "Kansas Department of Revenue, Division of Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.ksrevenue.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.ksrevenue.gov/dovdrlic.html",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ky",
+      "publisher": "Kentucky State Police",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.kentuckystatepolice.ky.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.kentuckystatepolice.ky.gov/driver-testing",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-la",
+      "publisher": "Louisiana Office of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://expresslane.la.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://expresslane.la.gov/omv/resources/driver-manuals/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-me",
+      "publisher": "Maine Bureau of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.maine.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.maine.gov/sos/bmv/driver-licenses-and-ids/car-license/driver-license-manual-and-Maine-motorist-handbook-and-study-guide",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-md",
+      "publisher": "MDOT Motor Vehicle Administration",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://mva.maryland.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://mva.maryland.gov/licenses-ids/driver-education-safety/maryland-drivers-manuals",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ma",
+      "publisher": "Massachusetts Registry of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.mass.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.mass.gov/lists/drivers-manuals",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-mi",
+      "publisher": "Michigan Department of State",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.michigan.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.michigan.gov/sos/resources/forms/what-every-driver-must-know",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-mn",
+      "publisher": "Minnesota Department of Public Safety, Driver and Vehicle Services",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dps.mn.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dps.mn.gov/divisions/dvs/license-and-id/class-d-regular-dl/class-d-dl-forms-documents-and-manuals",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ms",
+      "publisher": "Mississippi Department of Public Safety, Driver Service Bureau",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.driverservicebureau.dps.ms.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.driverservicebureau.dps.ms.gov/node/356",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-mo",
+      "publisher": "Missouri Department of Revenue",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dor.mo.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dor.mo.gov/driver-license/guide/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-mt",
+      "publisher": "Montana Motor Vehicle Division",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://mvdmt.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://mvdmt.gov/forms-driver-license/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ne",
+      "publisher": "Nebraska Department of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.nebraska.gov/",
+        "https://www.nebraska.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.nebraska.gov/manuals",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-nv",
+      "publisher": "Nevada Department of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.nv.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.nv.gov/dlhandbook.htm",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-nh",
+      "publisher": "New Hampshire Department of Safety, Division of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.dmv.nh.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.dmv.nh.gov/forms",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-nj",
+      "publisher": "New Jersey Motor Vehicle Commission",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.nj.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.nj.gov/mvc/about/manuals.htm",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-nm",
+      "publisher": "New Mexico Motor Vehicle Division",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.mvd.newmexico.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.mvd.newmexico.gov/mvd-drivers-license-manuals/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ny",
+      "publisher": "New York State Department of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.ny.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.ny.gov/new-york-state-drivers-manual-practice-tests",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-nc",
+      "publisher": "North Carolina Division of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.ncdot.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Pages/handbooks.aspx",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-nd",
+      "publisher": "North Dakota Department of Transportation",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.dot.nd.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.dot.nd.gov/driver/noncommercial-driver-license-manual",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-oh",
+      "publisher": "Ohio Bureau of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://publicsafety.ohio.gov/",
+        "https://www.bmv.ohio.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://publicsafety.ohio.gov/who-we-are/resources/digest-of-motor-vehicle-laws",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ok",
+      "publisher": "Service Oklahoma",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://oklahoma.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://oklahoma.gov/service/all-pages/driver-study-hub.html",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-or",
+      "publisher": "Oregon Driver & Motor Vehicle Services",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.oregon.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.oregon.gov/odot/dmv/pages/form/manuals.aspx",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-pa",
+      "publisher": "Pennsylvania Department of Transportation, Driver and Vehicle Services",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.pa.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ri",
+      "publisher": "Rhode Island Division of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.ri.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.ri.gov/licenses-permits-ids/permits-tests/operator-manuals",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-sc",
+      "publisher": "South Carolina Department of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.sc.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.sc.gov/forms-and-manuals",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-sd",
+      "publisher": "South Dakota Department of Public Safety",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dps.sd.gov/",
+        "https://www.sd.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.sd.gov/dps?id=kb_article_view&sysparm_article=KB0043733",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-tn",
+      "publisher": "Tennessee Department of Safety and Homeland Security",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.tn.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.tn.gov/content/dam/tn/safety/documents/DL_Manual.pdf",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-tx",
+      "publisher": "Texas Department of Public Safety",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.dps.texas.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.dps.texas.gov/InternetForms/home/Details/304",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-ut",
+      "publisher": "Utah Driver License Division",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dld.utah.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dld.utah.gov/resources/",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-vt",
+      "publisher": "Vermont Department of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.vermont.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.vermont.gov/document/drivers-license-manual",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-va",
+      "publisher": "Virginia Department of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.dmv.virginia.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.dmv.virginia.gov/licenses-ids/exams/manual",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-wa",
+      "publisher": "Washington State Department of Licensing",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dol.wa.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dol.wa.gov/driver-licenses-and-permits/driver-training-and-testing/driver-guides",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-wv",
+      "publisher": "West Virginia Division of Motor Vehicles",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://dmv.wv.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://dmv.wv.gov/driver-services/drivers/drivers-licensing-handbooks",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-wi",
+      "publisher": "Wisconsin Department of Transportation",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://widmv-practice-tests.wi.gov/",
+        "https://wisconsindot.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://wisconsindot.gov/Pages/dmv/license-drvs/how-to-apply/handbook.aspx",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    },
+    {
+      "id": "dmv-wy",
+      "publisher": "Wyoming Department of Transportation",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.dot.state.wy.us/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.dot.state.wy.us/home/driver_license_records/formsapplications/driver-manuals.html",
+        "checked_at": "2026-12-11",
+        "statement": "State government handbook; reuse terms vary by state, so it is linked only."
+      }
+    }
+  ]
+}

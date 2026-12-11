@@ -13,6 +13,7 @@ import 'package:learning_pwa/models/goal_finder/pending_hand_off.dart';
 import 'package:learning_pwa/models/goal_finder/plan_card.dart';
 import 'package:learning_pwa/models/goal_finder/question_map.dart';
 import 'package:learning_pwa/models/goal_finder/saved_plan.dart';
+import 'package:learning_pwa/models/goal_finder/topic_directory.dart';
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/models/pathways/pathway_texts.dart';
 import 'package:learning_pwa/models/resume/resume_from_app.dart';
@@ -21,6 +22,7 @@ import 'package:learning_pwa/providers/goal_finder/ai_chat_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/deep_dive_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
+import 'package:learning_pwa/providers/goal_finder/topic_directory_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/pathway_directory_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
@@ -762,11 +764,14 @@ class _QuestionViewState extends ConsumerState<_QuestionView> {
               ? _SearchResults(
                   query: _query,
                   jobs: jobs,
-                  goals: q.search.any((k) => k != 'jobs'),
+                  goals: q.search.any((k) => k != 'jobs' && k != 'directory'),
+                  directory: q.search.contains('directory'),
                   onJob: (j) =>
                       _answer(InterviewAnswer(jobCode: j.code, title: j.title)),
                   onGoal: (t) =>
                       _answer(InterviewAnswer(targetId: t.id, title: t.title)),
+                  onTopic: (e) =>
+                      _answer(InterviewAnswer(topicId: e.id, title: e.name)),
                 )
               : const SizedBox(),
         ),
@@ -977,13 +982,19 @@ class _SearchResults extends ConsumerWidget {
     required this.goals,
     required this.onJob,
     required this.onGoal,
+    this.directory = false,
+    this.onTopic,
   });
 
   final String query;
   final bool jobs;
   final bool goals;
+
+  /// Also search the topic directory (FIO-10).
+  final bool directory;
   final ValueChanged<OnetJob> onJob;
   final ValueChanged<LearningTarget> onGoal;
+  final ValueChanged<DirectoryEntry>? onTopic;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -997,9 +1008,11 @@ class _SearchResults extends ConsumerWidget {
     final withContent = goals
         ? ref.watch(targetIdsWithContentProvider).valueOrNull
         : null;
+    final directoryAsync = directory ? ref.watch(topicDirectoryProvider) : null;
     if ((wordsAsync?.isLoading ?? false) ||
         (finderAsync?.isLoading ?? false) ||
-        (targetsAsync?.isLoading ?? false)) {
+        (targetsAsync?.isLoading ?? false) ||
+        (directoryAsync?.isLoading ?? false)) {
       return const _Loading();
     }
     final words = wordsAsync?.valueOrNull;
@@ -1011,7 +1024,16 @@ class _SearchResults extends ConsumerWidget {
         .where((t) => withContent == null || withContent.contains(t.id))
         .take(6)
         .toList();
-    if (jobMatches.isEmpty && goalMatches.isEmpty) {
+    // A topic whose goal of ours is already listed shows only once.
+    final goalSlugs = {for (final g in goalMatches) g.slug};
+    final topicHits = [
+      for (final h
+          in directoryAsync?.valueOrNull?.search(query) ??
+              const <DirectoryHit>[])
+        if (h.entry?.goalSlug == null || !goalSlugs.contains(h.entry!.goalSlug))
+          h,
+    ];
+    if (jobMatches.isEmpty && goalMatches.isEmpty && topicHits.isEmpty) {
       return _Message(
         text:
             'Nothing matches "$query" yet. Try other words, or skip and '
@@ -1031,6 +1053,40 @@ class _SearchResults extends ConsumerWidget {
               onTap: () => onGoal(g),
             ),
           ),
+        for (final h in topicHits)
+          if (h.entry case final e?)
+            Card(
+              key: Key('figure-search-topic-${e.id}'),
+              child: ListTile(
+                leading: _TopicPicture(e.picture),
+                title: Text(e.name),
+                subtitle: Text(
+                  h.alsoCalled == null
+                      ? e.kindLabel
+                      : '${e.kindLabel} · Also called ${h.alsoCalled}',
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => onTopic?.call(e),
+              ),
+            )
+          else
+            Card(
+              key: Key('figure-search-group-${h.group!.id}'),
+              child: ExpansionTile(
+                leading: _TopicPicture(h.group!.picture),
+                title: Text(h.group!.name),
+                subtitle: const Text('Pick your state'),
+                children: [
+                  for (final e in h.entries)
+                    ListTile(
+                      key: Key('figure-search-topic-${e.id}'),
+                      title: Text(e.name),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => onTopic?.call(e),
+                    ),
+                ],
+              ),
+            ),
         for (final m in jobMatches)
           Card(
             key: Key('figure-search-job-${m.job.code}'),
@@ -1048,6 +1104,18 @@ class _SearchResults extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// A directory entry's picture, read aloud by the row's own text instead.
+class _TopicPicture extends StatelessWidget {
+  const _TopicPicture(this.picture);
+
+  final String picture;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Text(picture, style: const TextStyle(fontSize: 24)),
+  );
 }
 
 /// The topics of the goal picked on the trail, to tick what's hard.
@@ -1156,6 +1224,14 @@ class _PlanView extends ConsumerWidget {
     final builder = PlanBuilder(engine);
     final picked = builder.picked(state);
     final child = engine.forChild(state);
+    final topicId = builder.pickedTopic(state);
+    final directoryAsync = topicId == null
+        ? null
+        : ref.watch(topicDirectoryProvider);
+    final topic = directoryAsync?.valueOrNull?.byId[topicId];
+    final topicGoalAsync = topic?.goalSlug == null
+        ? null
+        : ref.watch(goalBySlugProvider(topic!.goalSlug!));
 
     final wordsAsync = ref.watch(onetJobWordsProvider);
     final finderAsync = picked.jobCode == null
@@ -1169,9 +1245,11 @@ class _PlanView extends ConsumerWidget {
       for (final t in engine.tiles(state)) ...t.fields,
     }.toList()..sort()).join(',');
     final areaAsync = ref.watch(areaGoalsProvider(slugs));
+    final topicGoal = topicGoalAsync?.valueOrNull;
     // The goal the plan starts with, for its best free way (FIO-9).
-    final startId =
-        picked.targetId ?? areaAsync.valueOrNull?.firstOrNull?.id;
+    final startId = topicId != null
+        ? topicGoal?.id
+        : picked.targetId ?? areaAsync.valueOrNull?.firstOrNull?.id;
     final bestAsync = startId == null
         ? null
         : ref.watch(
@@ -1184,6 +1262,8 @@ class _PlanView extends ConsumerWidget {
     if ((picked.jobCode != null &&
             (wordsAsync.isLoading || finderAsync!.isLoading)) ||
         (goalAsync?.isLoading ?? false) ||
+        (directoryAsync?.isLoading ?? false) ||
+        (topicGoalAsync?.isLoading ?? false) ||
         withContent.isLoading ||
         areaAsync.isLoading ||
         (bestAsync?.isLoading ?? false)) {
@@ -1196,7 +1276,7 @@ class _PlanView extends ConsumerWidget {
         if (j.code == picked.jobCode) job = j;
       }
     }
-    final goal = goalAsync?.valueOrNull;
+    final goal = topicId != null ? topicGoal : goalAsync?.valueOrNull;
     final contentIds = withContent.valueOrNull;
     final plan = builder.build(
       state,
@@ -1216,6 +1296,7 @@ class _PlanView extends ConsumerWidget {
         schoolsOn: ref.watch(schoolsProgramsEnabledProvider),
         trainingOn: ref.watch(pathwayDirectoryEnabledProvider),
         bestFreeWay: bestAsync?.valueOrNull?.ways.firstOrNull,
+        topic: topic,
       ),
     );
 
