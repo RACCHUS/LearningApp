@@ -99,6 +99,8 @@ import 'package:learning_pwa/models/learning_strategy.dart';
 import 'package:learning_pwa/screens/concepts/concept_detail_screen.dart';
 import 'package:learning_pwa/screens/learn/start_learning_screen.dart';
 import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
+import 'package:learning_pwa/screens/learn/interest_quiz_screen.dart';
+import 'package:learning_pwa/screens/learn/self_check_screen.dart';
 import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
 import 'package:learning_pwa/screens/learn/your_plans_screen.dart';
 import 'package:learning_pwa/screens/review_screen.dart';
@@ -106,6 +108,7 @@ import 'package:learning_pwa/screens/taxonomy/taxonomy_explorer_screen.dart'
     deferred as taxonomy_explorer;
 import 'package:learning_pwa/screens/taxonomy/occupation_detail_screen.dart'
     deferred as occupation_detail;
+import 'package:learning_pwa/screens/literacy/basics_check_screen.dart';
 import 'package:learning_pwa/screens/literacy/foundational_literacy_screen.dart';
 import 'package:learning_pwa/screens/literacy/life_milestones_screen.dart';
 import 'package:learning_pwa/screens/literacy/life_domains_screen.dart';
@@ -400,6 +403,23 @@ final routerProvider = Provider<GoRouter>((ref) {
           start: FigureItOutStart.fromQuery(state.uri.queryParameters),
         ),
       ),
+      // Our own checks (figure-it-out plan §10, FIO-11), behind
+      // learning.goal_finder: the quick interest quiz and the "Can you do
+      // this?" list from a goal's outline. Both offer only Library while the
+      // switch is off.
+      GoRoute(
+        path: '/figure-it-out/quiz',
+        name: 'figure-it-out-quiz',
+        builder: (context, state) => InterestQuizScreen(
+          who: QuizFor.parse(state.uri.queryParameters['who']),
+        ),
+      ),
+      GoRoute(
+        path: '/figure-it-out/self-check/:targetId',
+        name: 'figure-it-out-self-check',
+        builder: (context, state) =>
+            SelfCheckScreen(targetId: state.pathParameters['targetId']!),
+      ),
       // Your plans from Help me figure it out (learning.goal_finder, FIO-3),
       // kept on this device. The screen sends you to Library while the
       // switch is off.
@@ -468,6 +488,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'literacy-want',
         pageBuilder: (context, state) =>
             instantPage(state, const WhatDoYouWantScreen()),
+      ),
+
+      // The basics check inside the pictures path (figure-it-out plan §10.2,
+      // FIO-11): sounds, letters and numbers by picture and sound. Goes to
+      // the pictures path's start while learning.goal_finder is off.
+      GoRoute(
+        path: BasicsCheckScreen.path,
+        name: 'literacy-basics-check',
+        pageBuilder: (context, state) =>
+            instantPage(state, const BasicsCheckScreen()),
       ),
 
       // The pictures path's "Watch how" demonstration (rule 35), opened with

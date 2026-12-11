@@ -147,6 +147,7 @@ class PlanBuilder {
       aimDetail = goal.targetType.displayName;
       if (facts.goalHasContent || facts.bestFreeWay != null) {
         steps.add(_goalStep(goal, level, facts.bestFreeWay));
+        if (facts.goalHasContent) steps.addAll(_selfCheck(goal, level));
       } else {
         noLessons = true;
       }
@@ -173,6 +174,7 @@ class PlanBuilder {
           : 'An area to explore';
       if (facts.areaGoals.isNotEmpty) {
         steps.add(_goalStep(facts.areaGoals.first, level, facts.bestFreeWay));
+        steps.addAll(_selfCheck(facts.areaGoals.first, level));
         for (final g in facts.areaGoals.skip(1).take(2)) {
           steps.add(
             PlanStep(label: 'Or: ${g.title}', route: '/target/${g.id}'),
@@ -309,6 +311,23 @@ class PlanBuilder {
     };
     return PlanStep(label: label, route: route);
   }
+
+  /// "Can you do this?" from the goal's outline (FIO-11, plan §10.2), for
+  /// learners who know some of it: it offers the short check where there
+  /// is one, and otherwise the list stands in for it.
+  List<PlanStep> _selfCheck(LearningTarget goal, String? level) =>
+      const {'know_little', 'done_some', 'close'}.contains(level)
+      ? [
+          PlanStep(
+            label: 'Can you do this? Tick what you know in ${goal.title}',
+            detail:
+                'A quick list from its outline, to see where to start. '
+                'Your own word, kept on this device.',
+            route:
+                '/figure-it-out/self-check/${Uri.encodeComponent(goal.id)}',
+          ),
+        ]
+      : const [];
 
   String? _why(List<InterestTile> tiles, List<MapAnswer> purposes) {
     final parts = <String>[
