@@ -65,7 +65,7 @@ With both switches on, free AI asks **Claude Sonnet 5.5** first and Gemini only 
 | Switch off means zero calls | `public.ai_claude_reserve` refuses before any request, and the function never builds an Anthropic request (`providers.ts`) |
 | Spend ceiling, $80 a credit cycle | `cycle_ceiling_micros`. The worst case is reserved before each call and the real usage settled after, so parallel calls can't pass it. When it is reached, Claude pauses until the next cycle and Gemini answers if it is set up |
 | Cycle follows the credit | The Max plan renews on the 24th, and the app cycle starts on the 25th, UTC (`cycle_anchor_day`) |
-| Credit used up at Anthropic | "Credit balance is too low" pauses Claude for 6 hours, then the next request tries again. A refused request costs nothing |
+| Credit or spend limit used up at Anthropic | "Credit balance is too low", a Console spend limit (organization or workspace, 400), a billing problem (402) or the tier's monthly cap (`enforced_spend_limit_reached`) pauses Claude for 6 hours, then the next request tries again. A refused request costs nothing |
 | Per-learner Claude cap (default 5 a day) | `per_user_daily_limit` in `private.ai_claude_settings`, counted in `private.ai_managed_usage.claude_requests`, inside the existing 10-a-day free-AI cap |
 | Children never reach Claude | `ai_claude_reserve` refuses child profiles, as `ai_managed_admit` does |
 | What is stored | One `public.usage_events` row per call: models, token totals, cost. Never prompts or replies |
@@ -83,7 +83,7 @@ update private.ai_claude_settings set model = 'claude-haiku-5-5', updated_at = n
 
 **Turn it on (owner's yes needed):**
 1. Deploy the migration with the guarded deploy and the function with `supabase functions deploy managed-ai-generate`.
-2. Turn `ai.managed` and `ai.managed_claude` on in `/admin/features`.
+2. Turn `ai.managed`, `ai.managed_claude` and the master switch `ai.claude` on in `/admin/features`. `ai.claude` covers every Claude use: free AI needs it since 2026-12-11 (migration `20261213580000`).
 3. Make one real request yourself, and check that `ai_claude_admin_summary` shows its cost (a few cents). If anything looks wrong, switch `ai.managed_claude` off.
 
-To stop it at once, turn `ai.managed_claude` off; Gemini keeps working. Without the database: disable the key in the Console.
+To stop it at once, turn `ai.managed_claude` off; Gemini keeps working. Turning `ai.claude` off stops every Claude use, the content builder included. Without the database: disable the key in the Console.

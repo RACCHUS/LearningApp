@@ -31,6 +31,7 @@ Work down this list and stop at the first step that works.
    |---|---|
    | Free AI (`ai.managed`) | Delete or restrict the Gemini key in Google AI Studio |
    | Claude for free AI (`ai.managed_claude`) | In the Claude Console, disable the `learningapp-supabase` key (LearningApp workspace), or set the workspace spend limit to $0 |
+   | Claude content builder (`ai.claude_content_builder`), all Claude uses (`ai.claude`) | The builder refuses on its own when it cannot reach the database. To be certain, delete the Edge Function `claude-builder`, or disable the key in the Claude Console as above |
    | Study reminders (`learning.study_reminders`) | Pause the scheduler job that calls `send-study-reminders` |
    | Public MCP (`mcp.remote`), support webhook (`support.donations`) | Delete the deployed Edge Function in the Supabase dashboard |
    | Excel workbook check (`learning.excel_workbook_check`) | It refuses on its own when it cannot reach the database. To be certain, delete the Edge Function `excel-workbook-check` in the Supabase dashboard |
