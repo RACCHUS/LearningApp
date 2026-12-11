@@ -115,6 +115,151 @@
       }
     },
     {
+      "id": "college-board",
+      "publisher": "College Board",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://accuplacer.collegeboard.org/",
+        "https://apstudents.collegeboard.org/",
+        "https://satsuite.collegeboard.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://privacy.collegeboard.org/student-legal-terms",
+        "checked_at": "2026-12-11",
+        "statement": "Non-commercial use only; no copying without written permission. Linked only."
+      }
+    },
+    {
+      "id": "khan-academy",
+      "publisher": "Khan Academy",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://www.khanacademy.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.khanacademy.org/about/docs/khan-academy-terms-of-service",
+        "checked_at": "2026-12-11",
+        "statement": "Free nonprofit courses for personal, non-commercial use; no redistribution. Linked only."
+      }
+    },
+    {
+      "id": "openstax",
+      "publisher": "OpenStax, Rice University",
+      "kind": "open_textbook",
+      "url_prefixes": [
+        "https://openstax.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://openstax.org/blog/openstax-licensing",
+        "checked_at": "2026-12-11",
+        "statement": "Free open textbooks; new and updated books are CC BY-NC-SA, so linked only here (imports use data/content_sources.json)."
+      }
+    },
+    {
+      "id": "ck12",
+      "publisher": "CK-12 Foundation",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://flexbooks.ck12.org/",
+        "https://www.ck12.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://info.ck12.org/curriculum-materials-license",
+        "checked_at": "2026-12-11",
+        "statement": "Free for educational use with credit, changes shared alike. Linked only."
+      }
+    },
+    {
+      "id": "umn-open-textbooks",
+      "publisher": "University of Minnesota Libraries Publishing",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://open.lib.umn.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://open.lib.umn.edu/publicspeaking/",
+        "checked_at": "2026-12-11",
+        "statement": "Free open textbook from a public university. Linked only."
+      }
+    },
+    {
+      "id": "ged-testing-service",
+      "publisher": "GED Testing Service",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.ged.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.ged.com/terms.html",
+        "checked_at": "2026-12-11",
+        "statement": "Personal non-commercial viewing; no copying or republishing. Linked only."
+      }
+    },
+    {
+      "id": "act",
+      "publisher": "ACT",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.act.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.act.org/content/act/en/terms-of-use.html",
+        "checked_at": "2026-12-11",
+        "statement": "Non-commercial use; linking is welcome (ACT asks to be told of the linking page). Linked only."
+      }
+    },
+    {
+      "id": "asvab",
+      "publisher": "U.S. Department of Defense, ASVAB Testing Program",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.asvabprogram.com/",
+        "https://www.officialasvab.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.officialasvab.com/applicants/asvab-test-preparation-disclaimer/",
+        "checked_at": "2026-12-11",
+        "statement": "No reuse terms posted and all rights reserved; it points to free prep. Linked only."
+      }
+    },
+    {
+      "id": "college-board-clep",
+      "publisher": "College Board",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://clep.collegeboard.org/"
+      ],
+      "reuse": "link_only",
+      "content_sources_id": "college-board-clep",
+      "reuse_evidence": {
+        "url": "https://clep.collegeboard.org/",
+        "checked_at": "2026-12-11",
+        "statement": "Recorded in data/content_sources.json as College Board proprietary, link and reference only. Linked only."
+      }
+    },
+    {
+      "id": "modern-states",
+      "publisher": "Modern States Education Alliance",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://modernstates.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://modernstates.org/terms-of-service/",
+        "checked_at": "2026-12-11",
+        "statement": "Free courses with a free account, personal use only. Its terms limit deep links; course pages are already linked app-wide (owner-approved, #622)."
+      }
+    },
+    {
       "id": "dmv-al",
       "publisher": "Alabama Law Enforcement Agency",
       "kind": "state_government",

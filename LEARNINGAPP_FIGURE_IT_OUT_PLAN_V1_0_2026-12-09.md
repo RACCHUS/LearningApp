@@ -727,6 +727,19 @@ The owner approved these words as written on 2026-12-11 ("Yes, approve them", ty
 - The card: **From your AI chat — not checked by LearningApp**; "AI chats often get licences, rules and costs wrong. Check anything important with the people who run it."; "We found *n* of the 6 parts. Not in the answer: *parts*."; "The answer was very long, so we read only the start."; the six part names as shown: What it is · Official certificate, licence or degree · Best free ways to learn it · Steps from where you are · Safety, rules or costs · How to check you've learned it; **Confirm with the official issuer.**; **Open *site***; "Run by *who* · *site* · sign-up needed / no sign-up" or "no web address given"; "The answer named no free ways."; **Study it alongside**; "Suggest one to us: use Study it alongside, then tap "Suggest this for other learners" on it. If the maintainers approve it, the next learner finds it without an AI chat."; **Make it into a lesson**; **Delete what I pasted**; "Deleted from this device."; "Couldn't open it, so the link was copied."
 - Switch off or a child's profile: "This is not available right now." (FIO-11's line) and **Browse Library →**.
 
+#### 15.9 New words in FIO-10 wave 2 (need the owner's yes before merge: `learning.goal_finder` is on)
+
+Wave 2 of the topic directory (life tests and school) shows in the interview's searches "Which one?" (card D) and "What do you want to learn?" (card F), on the plan card and on a new topic page. Entry names, other names, credential names, issuers and page titles come from the files in `data/directory/` and are shown as-is (official names and titles); the words below are new.
+
+- Search results: the kind of thing under each name: **Life test** · **Driving test** · **Safety training** · **High-school equivalency test** · **Exam** · **AP exam** · **CLEP exam** · **School subject** · **College course**; "*kind* · Also called *other name*" when another name matched (the job search's pattern). Every state's permit test shares one row, **Driver's permit test**, with "Pick your state"; it opens to the states' tests.
+- Plan card for a topic: the aim is its name, with its kind under it. Steps:
+  - "Practise in LearningApp: *our page's title*" (a page of ours, e.g. US Citizenship (2025)); or our goal's step as today;
+  - with nothing of ours: "Start with *page* from *who runs it*" and "It's first on the *topic* page, with the other free ways." (FIO-9's approved words);
+  - after something of ours: **Other free ways to learn it**;
+  - nothing at all to learn from: today's "We don't have lessons for this yet." ending, with **About *topic*** first.
+- The topic page (`/figure-it-out/topic/…`): its name and kind; "Also called *a, b*"; **Official credential**: "*credential*, from *issuer*" with **Official page (leaves LearningApp)**, or "No official credential."; **In LearningApp**: our goal's or page's title; **Best free ways to learn this**: "*page* · *who runs it*", "Free." or "Free, with a free account.", "Not affiliated with *who runs it*." and **Open (leaves LearningApp)** (the goal page's words), or "We don't know a good free way to learn this yet."; **What usually comes next**; the freshness label (its own words); **Ask us to add this** (FIO-6's words, only while its switch is on) when nothing of ours exists.
+- Not found: "We couldn't find this topic." and **Help me figure it out**. Switch off: "This page is not available right now." and **Browse Library →**.
+
 Order:
 1. FIO-0 first, on its own.
 2. Then FIO-1 → FIO-2 → FIO-3 → FIO-9 as one usable release, with the first wave of FIO-10 (jobs and programs).

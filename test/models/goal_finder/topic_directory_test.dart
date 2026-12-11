@@ -20,7 +20,14 @@ void main() {
     expect([...topicDirectoryFiles]..sort(), onDisk);
     final pubspec = File('pubspec.yaml').readAsStringSync();
     for (final path in topicDirectoryFiles) {
-      expect(pubspec, contains('    - $path\n'), reason: path);
+      expect(
+        RegExp(
+          '^ +- ${RegExp.escape(path)}\\s*\$',
+          multiLine: true,
+        ).hasMatch(pubspec),
+        isTrue,
+        reason: path,
+      );
     }
   });
 
@@ -111,6 +118,25 @@ void main() {
     final rows = shipped.search('permit test');
     expect(rows.first.group?.id, 'drivers-permit');
     expect(rows.first.entries, hasLength(51));
+  });
+
+  test('the shipped directory: school exams and subjects by their names', () {
+    expect(shipped.search('GED').first.entry?.id, 'ged');
+    expect(shipped.search('high school equivalency').first.entry?.id, 'ged');
+    expect(
+      shipped.search('clep college algebra').first.entry?.goalSlug,
+      'clep-college-algebra',
+    );
+    expect(
+      shipped.search('Advanced Placement Biology').first.entry?.id,
+      'ap-biology',
+    );
+    final psychology = shipped.entries.firstWhere((e) => e.id == 'psychology');
+    expect(
+      shipped.next(psychology).map((e) => e.id),
+      contains('clep-introductory-psychology'),
+    );
+    expect(shipped.gaps.map((e) => e.id), contains('toefl'));
   });
 }
 
