@@ -105,6 +105,7 @@ import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
 import 'package:learning_pwa/screens/learn/interest_quiz_screen.dart';
 import 'package:learning_pwa/screens/learn/ai_chat_screen.dart';
 import 'package:learning_pwa/screens/learn/self_check_screen.dart';
+import 'package:learning_pwa/screens/learn/topic_screen.dart';
 import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
 import 'package:learning_pwa/screens/learn/your_plans_screen.dart';
 import 'package:learning_pwa/screens/review_screen.dart';
@@ -421,6 +422,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => InterestQuizScreen(
           who: QuizFor.parse(state.uri.queryParameters['who']),
         ),
+      ),
+      // One topic of the directory (figure-it-out plan §7, FIO-10): its
+      // official credential and best free ways. Not available while
+      // learning.goal_finder is off.
+      GoRoute(
+        path: '/figure-it-out/topic/:topicId',
+        name: 'figure-it-out-topic',
+        builder: (context, state) =>
+            TopicScreen(topicId: state.pathParameters['topicId']!),
       ),
       GoRoute(
         path: '/figure-it-out/self-check/:targetId',
