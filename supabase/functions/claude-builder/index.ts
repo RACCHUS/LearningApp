@@ -2,7 +2,9 @@
 // Claude at half price (docs/product/CLAUDE_CONTENT_BUILDER_PLAN.md §3).
 //
 // Callers: only the service role (the owner's GitHub Actions build workflow
-// holds that key). The caller's key is used for every database call, and
+// holds that key). Send the key as both `apikey` and `Authorization: Bearer`:
+// the gateway drops a `Bearer sb_...` secret key and passes on the role of
+// the `apikey` instead, while a legacy service_role JWT passes as it is. The caller's key is used for every database call, and
 // every builder database function is granted to the service role alone, so
 // anyone else is refused before anything is reserved or sent.
 //

@@ -76,7 +76,7 @@ The workflow never holds the Anthropic key. It calls a new **admin-only Edge Fun
 - **Worst-case reservation:** batch price (half), with every prompt token priced as a one-hour cache write (twice the input price) and full `max_tokens`. Settlement uses the real usage.
 - **If Anthropic does not answer a submit:** the room stays held, because the batch may exist. Check the Console, then call `release` if no batch was created.
 
-Call it with the service-role key: `POST <SUPABASE_URL>/functions/v1/claude-builder` with `Authorization: Bearer <service key>` and a JSON body:
+Call it with the service-role key: `POST <SUPABASE_URL>/functions/v1/claude-builder` with the service key as both `apikey` and `Authorization: Bearer` (the gateway passes a new-style `sb_secret_` key on through `apikey`, and a legacy service-role JWT through `Authorization`), and a JSON body:
 - `{"action":"submit","label":"...","requests":[{"custom_id":"...","params":{...}}]}`
 - `{"action":"status"|"results"|"cancel"|"release","batch":"<id>"}`
 
