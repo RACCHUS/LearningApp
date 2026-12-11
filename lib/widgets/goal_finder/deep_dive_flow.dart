@@ -43,19 +43,33 @@ List<DeepDiveTopic> digTopicsFor(
   InterviewState s,
   String questionId, {
   Set<String> ours = const {},
+  Map<String, String> ownCheckRoutes = const {},
 }) {
   final picked = PlanBuilder(engine).picked(s);
   return dives.topicsAt(
     questionId,
     DigContext(
       inAppOn: digInAppOn(ref),
-      ours: ours,
+      ours: {
+        ...ours,
+        ...ownChecksAvailable(ownCheckRoutes, targetId: picked.targetId),
+      },
       jobCode: picked.jobCode,
       targetId: picked.targetId,
       child: engine.forChild(s),
     ),
   );
 }
+
+/// The ids of our own check screens that can open now: one that needs the
+/// goal (`{targetId}` in its route) only once a goal is picked.
+Iterable<String> ownChecksAvailable(
+  Map<String, String> routes, {
+  String? targetId,
+}) => [
+  for (final e in routes.entries)
+    if (!e.value.contains('{targetId}') || targetId != null) e.key,
+];
 
 enum DigStart {
   /// "Not sure? That's fine.": best options, dig in, or keep going.
@@ -157,8 +171,7 @@ class _DeepDiveFlowState extends ConsumerState<DeepDiveFlow> {
     inAppOn: digInAppOn(ref),
     ours: {
       ...widget.ownChecks.keys,
-      for (final e in widget.ownCheckRoutes.entries)
-        if (!e.value.contains('{targetId}') || _picked.targetId != null) e.key,
+      ...ownChecksAvailable(widget.ownCheckRoutes, targetId: _picked.targetId),
     },
     jobCode: _picked.jobCode,
     targetId: _picked.targetId,
@@ -213,7 +226,10 @@ class _DeepDiveFlowState extends ConsumerState<DeepDiveFlow> {
 
   Future<void> _openOwnCheck(String route) async {
     final picked = await context.push<List<String>>(
-      route.replaceAll('{targetId}', _picked.targetId ?? ''),
+      route.replaceAll(
+        '{targetId}',
+        Uri.encodeComponent(_picked.targetId ?? ''),
+      ),
     );
     if (picked != null && picked.isNotEmpty && mounted) {
       await _result(DigTiles(picked));

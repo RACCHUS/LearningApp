@@ -138,7 +138,18 @@ void main() {
         path: '/your-plans',
         builder: (context, state) => const YourPlansScreen(),
       ),
+      // FIO-11's own checks: the quiz gives back two tiles.
+      GoRoute(
+        path: '/figure-it-out/quiz',
+        builder: (context, state) => Scaffold(
+          body: TextButton(
+            onPressed: () => context.pop(['caring', 'teaching_kids']),
+            child: Text('Quiz ${state.uri.query}'),
+          ),
+        ),
+      ),
       for (final path in [
+        '/figure-it-out/self-check/:targetId',
         '/library',
         '/target/:id',
         '/taxonomy/occupation/:code',
@@ -219,10 +230,16 @@ void main() {
       expect(
         find.byKey(const Key('dig-topic-work_values')),
         findsNothing,
-        reason: 'our own six questions come with FIO-11',
+        reason: 'we have no work-values check of our own yet',
       );
 
       await tap(tester, 'dig-topic-suits_me');
+      expect(
+        find.byKey(const Key('dig-option-interest_quiz')),
+        findsOneWidget,
+        reason: 'our own quick quiz (FIO-11) sits next to it',
+      );
+      await tap(tester, 'dig-option-interest_profiler');
       expect(find.text('O*NET Interest Profiler'), findsOneWidget);
       expect(
         find.textContaining("LearningApp doesn't run this site"),
@@ -265,6 +282,7 @@ void main() {
     await tap(tester, 'figure-not-sure');
     await tap(tester, 'dig-in');
     await tap(tester, 'dig-topic-suits_me');
+    await tap(tester, 'dig-option-interest_profiler');
     await tap(tester, 'handoff-go');
     await tap(tester, 'handoff-not-finished');
     expect(find.text('Which of these sounds right?'), findsOneWidget);
@@ -498,5 +516,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(done!.current, 'a_direction');
     expect(done!.answers['a_enjoy']!.picks, ['caring', 'teaching_kids']);
+  });
+
+  testWidgets('in the interview, our quick quiz opens from the deep dive and '
+      'its tiles answer "What do you enjoy?"', (tester) async {
+    await pump(tester, size: const Size(390, 844));
+    await toDirections(tester);
+    await tap(tester, 'figure-not-sure');
+    await tap(tester, 'dig-in');
+    await tap(tester, 'dig-topic-suits_me');
+    await tap(tester, 'dig-option-interest_quiz');
+    expect(find.text('Quiz '), findsOneWidget, reason: 'for me: no ?who=');
+    await tester.tap(find.text('Quiz '));
+    await tester.pumpAndSettle();
+    expect(find.text('Which of these sounds right?'), findsOneWidget);
+    expect(await pending(), isNull, reason: 'ours is no trip away');
+    // Caring for people leads now.
+    expect(find.text('Registered Nurses'), findsOneWidget);
+  });
+
+  testWidgets('"Can you do this?" is offered under My level only once a goal '
+      'is picked, and opens for that goal', (tester) async {
+    final r = await pump(tester);
+    await tap(tester, 'figure-answer-in_program');
+    await tester.enterText(
+      find.byKey(const Key('figure-interview-search')),
+      'algebra',
+    );
+    await tester.pumpAndSettle();
+    await tap(tester, 'figure-search-goal-clep-algebra');
+    expect(find.text("What's giving you trouble?"), findsOneWidget);
+    await tap(tester, 'figure-not-sure');
+    await tap(tester, 'dig-in');
+    await tap(tester, 'dig-topic-my_level');
+    expect(find.byKey(const Key('dig-option-goal_check')), findsOneWidget);
+    await tap(tester, 'dig-option-self_check');
+    expect(r.state.uri.toString(), '/figure-it-out/self-check/clep-algebra');
   });
 }

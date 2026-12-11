@@ -8,6 +8,7 @@ import 'package:learning_pwa/models/goal_finder/deep_dive.dart';
 import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
 import 'package:learning_pwa/models/goal_finder/interview.dart';
 import 'package:learning_pwa/models/goal_finder/job_finder.dart';
+import 'package:learning_pwa/models/goal_finder/our_checks.dart';
 import 'package:learning_pwa/models/goal_finder/pending_hand_off.dart';
 import 'package:learning_pwa/models/goal_finder/plan_card.dart';
 import 'package:learning_pwa/models/goal_finder/question_map.dart';
@@ -119,7 +120,14 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
     final dives = ref.read(deepDiveMapProvider).valueOrNull;
     final next = engine.notSure(s);
     if (dives == null ||
-        digTopicsFor(ref, engine, dives, s, s.current).isEmpty) {
+        digTopicsFor(
+          ref,
+          engine,
+          dives,
+          s,
+          s.current,
+          ownCheckRoutes: _ownCheckRoutes(engine, s),
+        ).isEmpty) {
       _moveTo(engine, next);
       return;
     }
@@ -140,12 +148,33 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
   ) {
     for (final e in s.onTrail.toList().reversed) {
       if (e.value.notSure &&
-          digTopicsFor(ref, engine, dives, s, e.key).isNotEmpty) {
+          digTopicsFor(
+            ref,
+            engine,
+            dives,
+            s,
+            e.key,
+            ownCheckRoutes: _ownCheckRoutes(engine, s),
+          ).isNotEmpty) {
         return e.key;
       }
     }
     return null;
   }
+
+  /// Our own checks (FIO-11) a deep dive can open, by the id the question
+  /// map uses: the quick interest quiz (worded for whoever the run is for)
+  /// and "Can you do this?" for the goal picked so far.
+  Map<String, String> _ownCheckRoutes(
+    InterviewEngine engine,
+    InterviewState s,
+  ) => {
+    'interest_quiz': OurCheck.interestQuiz.route(
+      child: engine.forChild(s),
+      forThem: s.answerTo(engine.map.start)?.answerId == 'for_someone',
+    )!,
+    'self_check': '/figure-it-out/self-check/{targetId}',
+  };
 
   void _leave() {
     if (context.canPop()) {
@@ -314,6 +343,7 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
               start: dig.start,
               returnTo: dig.returnTo,
               planId: _saved?.id,
+              ownCheckRoutes: _ownCheckRoutes(engine, s),
               onBestOptions: () => setState(() {
                 _dig = null;
                 _state = DigResume(
