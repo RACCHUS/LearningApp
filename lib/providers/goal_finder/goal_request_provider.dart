@@ -7,9 +7,9 @@ import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/services/goal_finder/goal_request_service.dart';
 import 'package:learning_pwa/services/governance/site_feature_service.dart';
 
-/// `content.goal_finder_requests` (figure-it-out plan FIO-6). Default OFF
-/// and fails closed: nothing about it shows, and no request, read or
-/// made-for lookup reaches the server.
+/// `content.goal_finder_requests` (figure-it-out plan FIO-6). Seeded OFF,
+/// on since 2026-12-11; fails closed: nothing about it shows, and no
+/// request, read or made-for lookup reaches the server.
 final goalFinderRequestsEnabledProvider = Provider<bool>((ref) {
   return isSiteFeatureEnabled(
     ref.watch(siteFeatureSnapshotProvider).valueOrNull,

@@ -249,13 +249,16 @@ Future<void> useCatalogResource(
       for (final i in g.items) i.code ?? i.key: i.key,
   };
   // The map's parts, once each in order, with the objectives each covers.
+  // A part that only introduces an objective stays on the list, but it does
+  // not count as covering that objective, the same rule the ranking uses.
   final parts = <String, Set<String>>{};
   final starts = <String, int?>{};
   for (final e in map.coverage.entries) {
     final key = keyByCode[e.key];
     if (key == null) continue;
     for (final s in e.value) {
-      (parts[s.label] ??= <String>{}).add(key);
+      final keys = parts.putIfAbsent(s.label, () => <String>{});
+      if (s.depth != 'introduces') keys.add(key);
       starts.putIfAbsent(s.label, () => s.startSeconds);
     }
   }
