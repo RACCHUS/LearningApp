@@ -1,4 +1,5 @@
--- pgTAP: learning.ai_chat_handoff (figure-it-out plan FIO-12) keeps the AI
+-- pgTAP: learning.ai_chat_handoff (figure-it-out plan FIO-12), seeded off in
+-- 20261213530000 and turned on by the owner in 20261213550000, keeps the AI
 -- chat hand-off on the device. The learner copies the prompt themselves and
 -- the pasted answer is read and kept in the browser, so there is nothing on
 -- the server to gate. These checks fail if an AI-chat table, view, function
@@ -7,18 +8,24 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(5);
+select plan(6);
 
 select is(
   (select row(enabled, release_ready, kind, maturity)::text
      from private.site_feature_controls
     where feature_key = 'learning.ai_chat_handoff'),
-  row(false, false, 'release', 'experimental')::text,
-  'learning.ai_chat_handoff is seeded off and not release-ready (20261213530000)');
+  row(true, true, 'release', 'experimental')::text,
+  'learning.ai_chat_handoff is on, release-ready and still Experimental (20261213550000)');
+
+select is(
+  (select count(*)::int from private.site_feature_change_audit
+    where feature_key = 'learning.ai_chat_handoff' and next_enabled
+      and actor_id is null and reason like '%20261213550000%'),
+  1, 'turning it on left one audit row');
 
 select is(
   (get_site_feature_snapshot() -> 'learning.ai_chat_handoff' ->> 'enabled')::boolean,
-  false, 'the public snapshot reports it off');
+  true, 'the public snapshot reports it on');
 
 select is(
   (select count(*)::int from pg_catalog.pg_class as c
