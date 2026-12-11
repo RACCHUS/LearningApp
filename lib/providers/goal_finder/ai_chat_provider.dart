@@ -6,8 +6,8 @@ import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/services/goal_finder/ai_chat_answer_store.dart';
 import 'package:learning_pwa/services/governance/site_feature_service.dart';
 
-/// `learning.ai_chat_handoff` (figure-it-out plan §9, FIO-12). Default OFF and
-/// fails closed. Part of Help me figure it out, so it needs
+/// `learning.ai_chat_handoff` (figure-it-out plan §9, FIO-12). Seeded OFF, on
+/// since 2026-12-11; fails closed. Part of Help me figure it out, so it needs
 /// `learning.goal_finder` too, and it is never offered on a child's profile.
 /// Nothing reaches the server either way: the prompt is copied by the
 /// learner and the pasted answer stays on the device.
