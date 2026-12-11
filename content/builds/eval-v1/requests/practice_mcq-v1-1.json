@@ -1,0 +1,2505 @@
+{
+  "label": "eval v1 practice_mcq",
+  "requests": [
+    {
+      "custom_id": "practice_mcq-v1-math-percent",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. A percent is a number out of 100, so 15% means 15/100.\nF2. A price after a p% discount is the original price times (1 - p/100).\n</facts>\n\nCourse: CLEP College Mathematics\nObjective: Solve problems with percents in everyday situations\nConcept: percent decrease\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-math-linear-equation",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Doing the same operation to both sides of an equation keeps it true.\nF2. To solve ax + b = c, subtract b from both sides, then divide both sides by a.\n</facts>\n\nCourse: CLEP College Mathematics\nObjective: Solve linear equations in one variable\nConcept: two-step linear equations\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-math-probability",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. When all outcomes are equally likely, P(event) = (number of favorable outcomes) / (total number of outcomes).\nF2. A standard six-sided die has the faces 1, 2, 3, 4, 5 and 6.\nF3. P(not A) = 1 - P(A).\n</facts>\n\nCourse: CLEP College Mathematics\nObjective: Find probabilities of simple events\nConcept: equally likely outcomes\nLevel: intermediate\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-math-simple-interest",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Simple interest I = P * r * t, where P is the principal, r the yearly rate as a decimal and t the time in years.\nF2. The amount owed at the end is A = P + I.\n</facts>\n\nCourse: CLEP College Mathematics\nObjective: Apply simple interest\nConcept: simple interest formula\nLevel: intermediate\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-math-median",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. The mean is the sum of the values divided by how many values there are.\nF2. The median is the middle value when the values are in order; with an even number of values it is the mean of the two middle values.\nF3. One very large value moves the mean more than the median.\n</facts>\n\nCourse: CLEP College Mathematics\nObjective: Describe data with measures of center\nConcept: mean and median\nLevel: intermediate\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-concept-classical-conditioning",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. In classical conditioning, a neutral stimulus is paired repeatedly with an unconditioned stimulus that naturally causes a response.\nF2. After pairing, the once-neutral stimulus alone causes the response; it is then called the conditioned stimulus.\nF3. Pavlov's dogs salivated to a sound that had been paired with food.\n</facts>\n\nCourse: CLEP Introductory Psychology\nObjective: Explain classical conditioning\nConcept: conditioned stimulus\nLevel: intermediate\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-concept-separation-of-powers",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Congress (the legislative branch) makes federal laws.\nF2. The President (the executive branch) carries out federal laws.\nF3. The federal courts (the judicial branch) decide what laws mean.\nF4. The President can veto a bill, and Congress can override a veto with a two-thirds vote in each chamber.\n</facts>\n\nCourse: U.S. civics\nObjective: Describe the three branches of the federal government\nConcept: separation of powers\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-concept-supply-demand",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. When the quantity people want to buy is greater than the quantity offered at a price, there is a shortage, and the price tends to rise.\nF2. When the quantity offered is greater than the quantity people want to buy, there is a surplus, and the price tends to fall.\n</facts>\n\nCourse: Introductory economics\nObjective: Predict how prices respond to changes in supply and demand\nConcept: shortage and surplus\nLevel: intermediate\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-concept-photosynthesis",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Photosynthesis uses light energy, water and carbon dioxide.\nF2. Photosynthesis makes sugar (glucose) and releases oxygen.\nF3. In most plants, photosynthesis happens mainly in the leaves.\n</facts>\n\nCourse: Everyday science\nObjective: Describe what plants need for photosynthesis\nConcept: inputs and outputs of photosynthesis\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-concept-credit-utilization",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Credit utilization is the share of your available revolving credit that you are using, usually shown as a percent.\nF2. Using $300 of a $1,000 credit limit is a utilization of 30%.\nF3. Lower utilization is generally better for credit scores.\n</facts>\n\nCourse: Credit reports and scores\nObjective: Explain what credit utilization is\nConcept: credit utilization ratio\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-software-absolute-reference",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. A relative reference such as A1 changes when a formula is copied to another cell.\nF2. An absolute reference such as $A$1 does not change when the formula is copied.\nF3. Pressing F4 while editing a reference in Excel for Windows cycles through absolute and relative forms.\n</facts>\n\nCourse: Excel fundamentals\nObjective: Use relative and absolute cell references\nConcept: absolute references\nLevel: intermediate\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-software-sum-function",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. =SUM(B2:B6) adds the values in cells B2 through B6.\nF2. A range written as B2:B6 includes both end cells and every cell between them.\n</facts>\n\nCourse: Excel fundamentals\nObjective: Add numbers with functions\nConcept: SUM over a range\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-software-word-styles",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. A style is a named set of formatting, such as Heading 1 or Normal.\nF2. Changing a style's formatting updates every paragraph that uses that style.\nF3. Word can build a table of contents from paragraphs that use heading styles.\n</facts>\n\nCourse: Word fundamentals\nObjective: Format a document with styles\nConcept: heading styles\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-software-sheets-sharing",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. In Google Sheets, people can be given Viewer, Commenter or Editor access.\nF2. Viewers can see but not change the sheet; Commenters can add comments; Editors can change the content.\n</facts>\n\nCourse: Google Sheets fundamentals\nObjective: Share a spreadsheet safely\nConcept: sharing permissions\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-software-slide-master",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. The slide master holds the shared design of a presentation, such as fonts, colors and placeholder positions.\nF2. A change made on the slide master appears on every slide that uses its layouts.\n</facts>\n\nCourse: PowerPoint fundamentals\nObjective: Keep slides consistent\nConcept: slide master\nLevel: intermediate\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-career-star-method",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. STAR stands for Situation, Task, Action, Result.\nF2. A STAR answer describes a real past example and ends with what happened as a result.\n</facts>\n\nCourse: Getting hired\nObjective: Answer behavioral interview questions\nConcept: the STAR method\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-career-resume-bullets",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. A strong resume bullet starts with an action verb.\nF2. Adding a number, such as how many or how much, shows the size of a result.\n</facts>\n\nCourse: Getting hired\nObjective: Write resume bullet points\nConcept: results-focused bullets\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-career-osha-right-to-know",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Employers in the U.S. must tell workers about hazardous chemicals they work with.\nF2. Safety Data Sheets (SDS) describe a chemical's hazards and how to handle it safely.\n</facts>\n\nCourse: Workplace basics\nObjective: Know your basic safety rights at work\nConcept: hazard communication\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-career-customer-complaint",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Listening fully before answering helps you understand the real problem.\nF2. Acknowledging the customer's feelings (\"I understand this is frustrating\") lowers tension.\nF3. Offering a clear next step, and following up, resolves the complaint.\n</facts>\n\nCourse: Customer service basics\nObjective: Handle an upset customer\nConcept: listen, acknowledge, solve\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "practice_mcq-v1-career-pay-stub",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 6000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write original practice questions for LearningApp, a free learning app for adults who are\nstudying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some\nread English as a second language, and most study on a phone in short sessions. A good question\nhelps them find out what they really understand, and the explanation teaches them something even\nwhen they answer correctly.\n\nHow to write the question:\n- Test exactly the objective and concept you are given, at the level you are given. A question that\n  drifts to a neighbouring idea gives the learner a wrong signal about what they know.\n- Base every claim on the numbered facts you are given, and list the facts you used in `support`\n  (for example [\"F1\", \"F3\"]). If the facts are not enough for a fair question, write the simplest fair\n  question they do support rather than adding outside facts, because outside facts cannot be checked.\n- Write plain, short sentences at about an 8th-grade reading level. Use everyday names and\n  situations. Avoid idioms, double negatives and \"all of the following except\" wording, which test\n  reading rather than the idea.\n- Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real\n  learner would make (a common misconception or a typical slip), so that choosing it tells the learner\n  something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.\n- Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use\n  \"all of the above\" or \"none of the above\".\n- Put the correct answer at a position that is not predictable; any of the four is fine.\n- The explanation says why the correct answer is right and names the mistake behind the most\n  tempting wrong option, in two to four sentences.\n- For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`\n  is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy\n  value in the same order (for example \"Rational(1,4)\" or \"sqrt(2)\"). For anything that is not a single\n  numeric answer, set `verify` to null.\n- Write something new. Do not copy a question from a textbook, a test or a website.\n\nBefore you finish, check the question against each rule above, and that the option at\n`correct_index` really is the only correct one.\n\n<examples>\n<example label=\"good (math)\">\n{\"prompt\": \"A jacket costs $\\\\$80$ and is on sale for $25\\\\%$ off. What is the sale price?\",\n \"options\": [\"$\\\\$60$\", \"$\\\\$55$\", \"$\\\\$20$\", \"$\\\\$100$\"], \"correct_index\": 0,\n \"explanation\": \"25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.\",\n \"misconceptions\": [\"Subtracted 25 dollars instead of 25 percent\", \"Gave the discount, not the sale price\", \"Added the discount instead of subtracting it\"],\n \"difficulty\": \"foundational\", \"cognitive_level\": \"application\", \"support\": [\"F1\"],\n \"verify\": {\"expression\": \"80 - Rational(25,100)*80\", \"options\": [\"60\", \"55\", \"20\", \"100\"]}}\n</example>\n<example label=\"bad (what is wrong - the wrong options are not real mistakes, and \"all of the above\" gives a clue)\">\n{\"prompt\": \"What is 25% of 80?\", \"options\": [\"20\", \"banana\", \"1,000,000\", \"All of the above\"], \"correct_index\": 0, ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Gross pay is the total earned before deductions.\nF2. Net pay is what is left after deductions such as taxes and benefits.\nF3. Net pay = gross pay - total deductions.\n</facts>\n\nCourse: Money at work\nObjective: Read a pay stub\nConcept: gross pay and net pay\nLevel: foundational\n\nWrite one practice question for this objective and concept, using only the facts above."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "correct_index": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "misconceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": [
+                    "foundational",
+                    "intermediate",
+                    "advanced"
+                  ]
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "understanding",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "support": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "verify": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "expression": {
+                          "type": "string"
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "expression",
+                        "options"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt",
+                "options",
+                "correct_index",
+                "explanation",
+                "misconceptions",
+                "difficulty",
+                "cognitive_level",
+                "support",
+                "verify"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "batches": [],
+  "items": {
+    "smoke:hello": {
+      "custom_id": "smoke-v1-hello",
+      "fingerprint": "ba085e5c2aca8ba39f3fb8e24353ebce",
+      "inputs": {
+        "topic": "why the sky looks blue"
+      },
+      "item": "hello",
+      "model": "claude-haiku-5-5",
+      "pack": "smoke",
+      "pack_version": 1,
+      "request_file": "requests/smoke-v1-2.json",
+      "status": "pending"
+    }
+  }
+}

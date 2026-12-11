@@ -1,0 +1,123 @@
+# One original single-choice practice question for one objective, in the
+# shape of content/practice/*.yaml (prompt, four options, correct_index,
+# explanation, difficulty, cognitive_level, verify). Grounded in numbered
+# facts; math items carry a SymPy check. A different model answers each item
+# blind (blind_answer pack) before review.
+id: practice_mcq
+version: 1
+kind: practice_item
+model: claude-sonnet-5-5
+effort: low
+max_tokens: 6000
+thinking: adaptive
+inputs:
+- course
+- objective
+- concept
+- level
+- facts
+system: |
+  You write original practice questions for LearningApp, a free learning app for adults who are
+  studying for a course, a credit-by-exam test or a new job. Many of them left school years ago, some
+  read English as a second language, and most study on a phone in short sessions. A good question
+  helps them find out what they really understand, and the explanation teaches them something even
+  when they answer correctly.
+
+  How to write the question:
+  - Test exactly the objective and concept you are given, at the level you are given. A question that
+    drifts to a neighbouring idea gives the learner a wrong signal about what they know.
+  - Base every claim on the numbered facts you are given, and list the facts you used in `support`
+    (for example ["F1", "F3"]). If the facts are not enough for a fair question, write the simplest fair
+    question they do support rather than adding outside facts, because outside facts cannot be checked.
+  - Write plain, short sentences at about an 8th-grade reading level. Use everyday names and
+    situations. Avoid idioms, double negatives and "all of the following except" wording, which test
+    reading rather than the idea.
+  - Give exactly four options. Exactly one is correct. Each wrong option must be a mistake a real
+    learner would make (a common misconception or a typical slip), so that choosing it tells the learner
+    something. In `misconceptions`, say for each wrong option, in order, which mistake it represents.
+  - Keep options similar in length and form, so the answer cannot be guessed from its look. Do not use
+    "all of the above" or "none of the above".
+  - Put the correct answer at a position that is not predictable; any of the four is fine.
+  - The explanation says why the correct answer is right and names the mistake behind the most
+    tempting wrong option, in two to four sentences.
+  - For math, write expressions in LaTeX between single dollar signs, and fill `verify`: `expression`
+    is a SymPy expression that computes the correct answer, and `options` lists each option as a SymPy
+    value in the same order (for example "Rational(1,4)" or "sqrt(2)"). For anything that is not a single
+    numeric answer, set `verify` to null.
+  - Write something new. Do not copy a question from a textbook, a test or a website.
+
+  Before you finish, check the question against each rule above, and that the option at
+  `correct_index` really is the only correct one.
+examples:
+- label: good (math)
+  text: |
+    {"prompt": "A jacket costs $\\$80$ and is on sale for $25\\%$ off. What is the sale price?",
+     "options": ["$\\$60$", "$\\$55$", "$\\$20$", "$\\$100$"], "correct_index": 0,
+     "explanation": "25% of 80 is 20, so the price drops by $20 to $60. Choosing $20 means you found the discount but not the new price.",
+     "misconceptions": ["Subtracted 25 dollars instead of 25 percent", "Gave the discount, not the sale price", "Added the discount instead of subtracting it"],
+     "difficulty": "foundational", "cognitive_level": "application", "support": ["F1"],
+     "verify": {"expression": "80 - Rational(25,100)*80", "options": ["60", "55", "20", "100"]}}
+- label: bad (what is wrong - the wrong options are not real mistakes, and "all of the above" gives a clue)
+  text: |
+    {"prompt": "What is 25% of 80?", "options": ["20", "banana", "1,000,000", "All of the above"], "correct_index": 0, ...}
+task: |
+  <facts>
+  {facts}
+  </facts>
+
+  Course: {course}
+  Objective: {objective}
+  Concept: {concept}
+  Level: {level}
+
+  Write one practice question for this objective and concept, using only the facts above.
+output_schema:
+  type: object
+  properties:
+    prompt:
+      type: string
+    options:
+      type: array
+      items:
+        type: string
+    correct_index:
+      type: integer
+      enum: [0, 1, 2, 3]
+    explanation:
+      type: string
+    misconceptions:
+      type: array
+      items:
+        type: string
+    difficulty:
+      type: string
+      enum: [foundational, intermediate, advanced]
+    cognitive_level:
+      type: string
+      enum: [recall, understanding, application, analysis]
+    support:
+      type: array
+      items:
+        type: string
+    verify:
+      anyOf:
+      - type: 'null'
+      - type: object
+        properties:
+          expression:
+            type: string
+          options:
+            type: array
+            items:
+              type: string
+        required: [expression, options]
+        additionalProperties: false
+  required: [prompt, options, correct_index, explanation, misconceptions, difficulty, cognitive_level, support, verify]
+  additionalProperties: false
+checks:
+- options_count: 4
+- options_unique: true
+- misconceptions_count: 3
+- support_known: true
+- sympy_verify: true
+- banned_phrases: ['all of the above', 'none of the above']

@@ -1,6 +1,6 @@
 # Claude content builder: plan v0.2
 
-Status: **plan, 2026-12-11. P1a built 2026-12-11 (switches OFF); nothing else built.**
+Status: **plan, 2026-12-11. P1a live 2026-12-11 (#642, switches OFF); P1b built 2026-12-11; nothing sent to Claude yet.**
 
 v0.2 has the owner's answers:
 - one shared budget, no separate builder cap;
@@ -165,6 +165,26 @@ Templates for College Mathematics, in order of value:
 
 The first template (loan and savings) is its own PR: widget, schema, validator and tests. Scenario generation follows once it is merged.
 
+### Built in P1b (2026-12-11)
+
+- **Prompt packs** (`content/prompt_packs/`, format in its README):
+  - `smoke` v1: one Haiku request, to prove the whole path;
+  - `practice_mcq` v1: one practice question in the shape of `content/practice/*.yaml`, with fact codes and a SymPy check for math;
+  - `blind_answer` v1: Haiku answers without the key.
+- **Tool `tool/claude_builder.py`:**
+  - `render` (fingerprints, so nothing is generated twice);
+  - `estimate`, `call`, `import` (schema and checks, provenance per output, ledger), `blind`, `score`, `check-packs`;
+  - tests in `tool/tests/test_claude_builder.py`;
+  - CI checks every pack, and checks that committed request files still match their packs.
+- **Workflow `.github/workflows/claude-builder.yml`:**
+  - manual, from `main`, by the owner, behind the `supabase-production-deployment` approval;
+  - holds no Anthropic key, and sends only request files already on `main`;
+  - repository settings stop Actions from opening PRs, so results are kept as a 30-day artifact and imported into a PR with the tool.
+- **Builds** (`content/builds/`, README there):
+  - `smoke`: 1 request, worst case $0.0003;
+  - `eval-v1`: the 20 evaluation topics for `practice_mcq`, worst case about $0.78; the real cost is expected to be well under that.
+- **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
+
 ## 7. Evaluation set (built before the pilot)
 
 - **What it is:** 20 topics, of 4 kinds: math (checkable), conceptual (psychology-like), software (Excel-like) and a career. Each topic has the expected objectives and a few known-good items.
@@ -182,7 +202,8 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
 |---|---|---|
 | P0 | This plan, the API guide, the content review, the spend-error fix (this PR) | $0 |
 | P1a (built 2026-12-11) | Master switch `ai.claude` (checked by free AI too), builder switch, `claude-builder` Edge Function with batch reservations, a ledger tag per use; all off | $0 |
-| P1b | Provenance stored on saved AI lessons; prompt pack format; evaluation set and runner; builder workflow. A 1-request test batch first, to confirm structured outputs work in batches (the docs disagree) | about $3 for the first evaluation run |
+| P1b (built 2026-12-11) | Prompt pack format; evaluation set and scorer; builder workflow. A 1-request test batch first, to confirm structured outputs work in batches (the docs disagree) | under $0.01 for the smoke test, under $1 for the first evaluation round |
+| P1c | Provenance stored on learners' saved free-AI lessons (provider, model, pack, date) | $0 |
 | P2 | College Mathematics stages 1–2 (blueprint and concept map) for owner review | under $1 |
 | P3 | Stages 3–5 and 8: lessons, items, before and after; the course behind its switch | about $4–6 with review and one fix round (Batch prices) |
 | P4 | Stage 6, link proposals for College Mathematics | about $1 |
@@ -200,8 +221,8 @@ Answered 2026-12-11:
 - **The API is mainly for content generation for now.**
 
 Still open:
-1. **Go-ahead for P1b** (workflow, evaluation set). P1a: go-ahead given and built 2026-12-11.
-2. **Turning on the master switch and the builder switch** in production, once P1 is merged and deployed.
+1. Go-ahead for P1a and P1b: given 2026-12-11; both built.
+2. **Turning on the master switch and the builder switch** in production, once P1b is merged. The first spend after that is the smoke batch (worst case $0.0003), then the evaluation round (`eval-v1` plus its blind answers, worst case under $1).
 3. **Blueprint approval.** The owner (or an AI review the owner accepts) approves the College Mathematics blueprint before lessons are written.
 4. **When the course goes live.** Its switch stays off until the owner says yes, as with every course so far.
 

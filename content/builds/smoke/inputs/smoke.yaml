@@ -1,0 +1,6 @@
+# The first real batch: one Haiku request with structured output, to prove
+# the builder end to end (plan §8, P1b).
+items:
+- id: hello
+  inputs:
+    topic: why the sky looks blue

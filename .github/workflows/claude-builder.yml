@@ -1,0 +1,121 @@
+# MANUAL, OWNER-APPROVED ONLY: sends one action to the claude-builder Edge
+# Function (docs/product/CLAUDE_CONTENT_BUILDER_PLAN.md §3). `submit` spends
+# Claude credit, so it needs the owner's yes, the switches ai.claude and
+# ai.claude_content_builder ON, and a reviewer of the
+# supabase-production-deployment environment.
+# It never runs on push, PR or schedule, only from main, and only sends a
+# request file that is already on main (reviewed in a PR). It holds no
+# Anthropic key: the Edge Function does. Results are kept as a 30-day
+# artifact; tool/claude_builder.py imports them into a PR. Logs show ids,
+# counts, codes and money only, never prompts or replies.
+name: Claude content builder (owner-approved)
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'submit, status, results, cancel or release'
+        required: true
+        type: choice
+        options: [status, submit, results, cancel, release]
+      request_file:
+        description: 'For submit: a request file on main, content/builds/<slug>/requests/<file>.json'
+        required: false
+        default: ''
+        type: string
+      batch:
+        description: 'For status, results, cancel or release: the batch id that submit printed'
+        required: false
+        default: ''
+        type: string
+      confirm_project_ref:
+        description: 'Type the hosted Supabase project ref xzvkdwebtbxlrxagtzlv'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: learningapp-claude-builder
+  cancel-in-progress: false
+
+jobs:
+  builder:
+    if: ${{ github.repository == 'RACCHUS/LearningApp' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'RACCHUS' }}
+    name: Claude builder ${{ inputs.action }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: supabase-production-deployment
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install PyYAML
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
+      - name: Fail closed on wrong project, key or inputs
+        env:
+          CONFIRM: ${{ inputs.confirm_project_ref }}
+          ACTION: ${{ inputs.action }}
+          REQUEST_FILE: ${{ inputs.request_file }}
+          BATCH: ${{ inputs.batch }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ "$CONFIRM" != 'xzvkdwebtbxlrxagtzlv' ]]; then
+            echo "::error::Project ref not confirmed"
+            exit 2
+          fi
+          if [[ "${SUPABASE_URL%/}" != 'https://xzvkdwebtbxlrxagtzlv.supabase.co' ]]; then
+            echo "::error::Wrong or missing Learning App Supabase URL"
+            exit 2
+          fi
+          if [[ "$SUPABASE_SERVICE_ROLE_KEY" != sb_secret_* ]]; then
+            echo "::error::Expected modern sb_secret_ backend key"
+            exit 2
+          fi
+          if [[ "$ACTION" == 'submit' ]]; then
+            if [[ ! "$REQUEST_FILE" =~ ^content/builds/[a-z0-9][a-z0-9-]*/requests/[a-z0-9_]+-v[0-9]+-[0-9]+\.json$ ]]; then
+              echo "::error::request_file must be content/builds/<slug>/requests/<pack>-v<version>-<n>.json"
+              exit 2
+            fi
+            if [[ ! -f "$REQUEST_FILE" ]]; then
+              echo "::error::request_file is not on main"
+              exit 2
+            fi
+          elif [[ ! "$BATCH" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
+            echo "::error::batch must be the id that submit printed"
+            exit 2
+          fi
+      - name: Worst case this request reserves
+        if: ${{ inputs.action == 'submit' }}
+        env:
+          REQUEST_FILE: ${{ inputs.request_file }}
+        run: python tool/claude_builder.py estimate "$REQUEST_FILE"
+      - name: Call the claude-builder function
+        env:
+          ACTION: ${{ inputs.action }}
+          REQUEST_FILE: ${{ inputs.request_file }}
+          BATCH: ${{ inputs.batch }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ "$ACTION" == 'submit' ]]; then
+            python tool/claude_builder.py call submit --request "$REQUEST_FILE"
+          else
+            python tool/claude_builder.py call "$ACTION" --batch "$BATCH" --out batch-results
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ inputs.action == 'results' }}
+        with:
+          name: claude-batch-results
+          path: batch-results/
+          retention-days: 30
+          if-no-files-found: error
