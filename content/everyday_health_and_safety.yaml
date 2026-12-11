@@ -145,6 +145,15 @@ domains:
         block_type: markdown
         content:
           text: '**Source:** MedlinePlus, National Library of Medicine. *Food Safety*, https://medlineplus.gov/foodsafety.html. The summary credits the United States Department of Agriculture. The summary is in the public domain. Changes: rewritten in plain words and shortened, with practice added. This lesson was written for LearningApp with AI and has not been reviewed by a person, so it has no graded questions. LearningApp is not part of NLM or endorsed by it.'
+      terms:
+      - term: Clean
+        definition: Always wash your hands, fruits and vegetables, counters and cooking tools.
+      - term: Separate
+        definition: Keep raw foods away from other foods, because germs can spread from one food to another.
+      - term: Cook
+        definition: 'Food needs to get hot and stay hot: heat kills germs.'
+      - term: Chill
+        definition: Put fresh food in the refrigerator right away.
   - code: HEALTH-2
     title: First aid basics
     description: When to call 911, and the first care for common injuries before help arrives.
@@ -222,6 +231,15 @@ domains:
         block_type: markdown
         content:
           text: '**Source:** MedlinePlus, National Library of Medicine. *First Aid*, https://medlineplus.gov/firstaid.html. The summary is in the public domain. Changes: rewritten in plain words and shortened, with practice added. This lesson was written for LearningApp with AI and has not been reviewed by a person, so it has no graded questions. LearningApp is not part of NLM or endorsed by it.'
+      terms:
+      - term: First aid
+        definition: The care you give right away for an injury or sudden illness, before medical help arrives.
+      - term: CPR (cardiopulmonary resuscitation)
+        definition: Can help someone whose heart or breathing has stopped. You learn it in a class, by practising.
+      - term: AED (automated external defibrillator)
+        definition: Used with CPR for someone in cardiac arrest. Often found in gyms, airports and offices.
+      - term: Poison Control
+        definition: '1-800-222-1222. Call if someone swallows something dangerous: they can help you decide what to do.'
   - code: HEALTH-3
     title: Sun safety
     description: How ultraviolet (UV) rays harm skin and eyes, and how to protect yourself.
@@ -293,3 +311,10 @@ domains:
         block_type: markdown
         content:
           text: '**Source:** MedlinePlus, National Library of Medicine. *Sun Exposure*, https://medlineplus.gov/sunexposure.html. The summary credits the Food and Drug Administration. The summary is in the public domain. Changes: rewritten in plain words and shortened, with practice added. This lesson was written for LearningApp with AI and has not been reviewed by a person, so it has no graded questions. LearningApp is not part of NLM or endorsed by it.'
+      terms:
+      - term: Ultraviolet (UV) rays
+        definition: Invisible radiation from the sun. They pass through your skin and damage skin cells.
+      - term: Sunburn
+        definition: A sign of skin damage.
+      - term: Sunscreen
+        definition: Use one with an SPF of 15 or higher.
