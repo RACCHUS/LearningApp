@@ -8,6 +8,17 @@ abstract final class PathwayTexts {
   static const payingIntro =
       'Public aid only: federal grants, work-study and loans, the FAFSA and Florida\'s own programs. '
       'Each fact links to its official page. LearningApp does not list private scholarships or say who qualifies.';
+  // Every state's own offices (content.state_directory). Learner-facing:
+  // owner approval before the switch is turned on.
+  static const payingEntrySubtitleStates =
+      'Federal and state aid, the FAFSA, free places to look and how to spot aid scams.';
+  static const payingIntroStates =
+      'Public aid only: federal grants, work-study and loans, the FAFSA and your state\'s own programs. '
+      'Each fact links to its official page. LearningApp does not list private scholarships or say who qualifies.';
+  static const yourStateLabel = 'Your state';
+  static const stateNone = 'Not chosen';
+  static const stateNote = "Pick your state to see its own offices. Your choice stays on this device.";
+
   static const directoryFailed = "This list couldn't load. Try again later.";
   static const directoryEmpty = 'Nothing is listed here yet.';
   static const officialPage = 'Official page';
@@ -124,5 +135,11 @@ abstract final class PathwayTexts {
     'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming',
     'AS': 'American Samoa', 'FM': 'Micronesia', 'GU': 'Guam', 'MH': 'Marshall Islands',
     'MP': 'Northern Mariana Islands', 'PR': 'Puerto Rico', 'PW': 'Palau', 'VI': 'US Virgin Islands',
+  };
+
+  /// The states the pathway directory has sections for: the 50 states and DC.
+  static final Set<String> directoryStates = {
+    for (final code in states.keys)
+      if (!const {'AS', 'FM', 'GU', 'MH', 'MP', 'PR', 'PW', 'VI'}.contains(code)) code,
   };
 }

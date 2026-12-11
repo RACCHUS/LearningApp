@@ -58,7 +58,7 @@ class FakeDirectory extends PathwayDirectoryService {
   final calls = <String>[];
 
   @override
-  Future<List<PathwaySection>> load(String topic) async {
+  Future<List<PathwaySection>> load(String topic, {String? region}) async {
     calls.add(topic);
     if (fail) throw Exception('offline');
     return empty ? const [] : PathwaySection.listFromJson(_sections);
