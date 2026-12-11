@@ -394,6 +394,14 @@ Help me figure it out for people learning to read (figure-it-out plan FIO-5, §3
 |---|---|---|
 | **F6** | **The interview's way into the pictures path was an emoji card like the others, the interview had no way to hear it, and the pictures path had no way to ask what a grown-up wants to learn for**, so a goal such as driving never showed next to the basics it needs (plan §13.2; non-reader research rules 2, 10, 15, 17, 25, 31). | [`../learn.md`](../learn.md) §5.1A and §5.1G. The book card is the reading card's open book in the path's colours, same size and place. A speaker left of Help reads the screen only when tapped. Inside the path, grown-ups get **My goal** on the More page: picture-only pages, three a page, spoken, then "the basics first, then your goal" (book and goal numbered 1 and 2, the first filled; goals that work without reading first). The goal stays on the device and the start screen shows both steps. The child path never gets the question. New words wait for the owner's yes (plan §15.4). |
 
+### 1.37 Changes in v1.34 (2026-12-10)
+
+Job pages in plain words (figure-it-out plan FIO-7, §15), behind `learning.goal_finder` (on since 2026-12-11).
+
+| # | Finding | Resolution |
+|---|---|---|
+| **F7** | **The job pages led with federal codes and labels** ("15-1252", "DETAILED OCCUPATION", "Job Zone 4: Considerable Preparation Needed", "CIP 11.0701", "Careers & SOC", "Zone 4 (B.S./B.A.)"), which mean nothing to most learners, while the interview already says how long a job takes to get into in plain words (plan §3.4 B). A job with no Job Zone showed "Standard Preparation Level", which says nothing, and the explorer's "Zone 1–2" filter listed jobs with no Job Zone. | [`../library.md`](../library.md) §5.4, **Job pages in plain words**. The occupation page and the explorer say how much preparation a job needs, how long it usually takes to get into (the plan card's approved line) and what people in it usually have; the codes stay in a small details line for anyone who needs them. Unknown is said plainly and never filtered as quick. Pay waits for GJ-4. The owner approved the new words on 2026-12-11 (plan §15.6). Also, with the switch on or off: the page's level label no longer runs past the edge on a phone. |
+
 ### 1.38 Changes in v1.35 (2026-12-11)
 
 Ask an AI chat about this (figure-it-out plan FIO-12, §9), behind `learning.ai_chat_handoff`, OFF.

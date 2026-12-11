@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../models/learning_context.dart';
 import '../../models/goal_finder/figure_it_out_start.dart';
+import '../../models/goal_finder/job_page_words.dart';
 import '../../models/taxonomy/taxonomy.dart';
 import '../../providers/learning_context_provider.dart';
 import '../../providers/goal_finder/goal_finder_provider.dart';
@@ -34,10 +35,13 @@ class OccupationDetailScreen extends ConsumerWidget {
         ref.watch(cipCrosswalksForOccupationProvider(occupationCode));
     final targetsAsync =
         ref.watch(targetsForOccupationProvider(occupationCode));
+    // Friendlier job page (FIO-7): plain words in place of SOC, CIP and
+    // "Job Zone", codes kept in a small details line. Off: as before.
+    final plain = ref.watch(goalFinderEnabledProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Occupation Details'),
+        title: Text(plain ? JobPageWords.appBarTitle : 'Occupation Details'),
       ),
       body: occAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -88,6 +92,7 @@ class OccupationDetailScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (!plain) ...[
                           Row(
                             children: [
                               Container(
@@ -131,23 +136,39 @@ class OccupationDetailScreen extends ConsumerWidget {
                                   ),
                                 ),
                               ],
-                              const Spacer(),
-                              Text(
-                                occ.level.replaceAll('_', ' ').toUpperCase(),
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  fontWeight: FontWeight.w600,
-                                  color: theme.colorScheme.onSurfaceVariant,
+                              // Expanded, not a Spacer: on a phone the label
+                              // pushed past the edge (FIO-7's 375 px test).
+                              Expanded(
+                                child: Text(
+                                  occ.level.replaceAll('_', ' ').toUpperCase(),
+                                  textAlign: TextAlign.end,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
                                 ),
                               ),
                             ],
                           ),
                           const SizedBox(height: 6),
+                          ],
                           Text(
                             occ.title,
                             style: theme.textTheme.headlineSmall?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
                           ),
+                          if (plain) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              JobPageWords.jobDetails(occ.code, occ.jobZone),
+                              key: const Key('occupation-details-line'),
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -175,13 +196,15 @@ class OccupationDetailScreen extends ConsumerWidget {
                 const SizedBox(height: DesignTokens.space4),
 
                 // Job Zone Card
-                _buildJobZoneCard(theme, occ.jobZone),
+                plain
+                    ? _buildPreparationCard(theme, occ.jobZone)
+                    : _buildJobZoneCard(theme, occ.jobZone),
                 const SizedBox(height: DesignTokens.space4),
 
                 // Description
                 if (occ.description != null && occ.description!.isNotEmpty) ...[
                   Text(
-                    'Official Description',
+                    plain ? JobPageWords.whatYoudDo : 'Official Description',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -410,14 +433,18 @@ class OccupationDetailScreen extends ConsumerWidget {
 
                 // Crosswalked CIP Educational Programs
                 Text(
-                  'Crosswalked Educational Programs (NCES CIP 2020)',
+                  plain
+                      ? JobPageWords.fieldsHeading
+                      : 'Crosswalked Educational Programs (NCES CIP 2020)',
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Official instructional disciplines leading to this occupation:',
+                  plain
+                      ? JobPageWords.fieldsIntro
+                      : 'Official instructional disciplines leading to this occupation:',
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -452,7 +479,9 @@ class OccupationDetailScreen extends ConsumerWidget {
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
-                                  'No direct CIP educational program crosswalk recorded.',
+                                  plain
+                                      ? JobPageWords.fieldsNone
+                                      : 'No direct CIP educational program crosswalk recorded.',
                                   style: TextStyle(color: theme.disabledColor),
                                 ),
                               ),
@@ -474,7 +503,12 @@ class OccupationDetailScreen extends ConsumerWidget {
                             ),
                           ),
                           child: ListTile(
-                            leading: Container(
+                            leading: plain
+                                ? Icon(
+                                    Icons.school_outlined,
+                                    color: theme.colorScheme.secondary,
+                                  )
+                                : Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 6,
                                 vertical: 2,
@@ -501,7 +535,29 @@ class OccupationDetailScreen extends ConsumerWidget {
                                 fontSize: 14,
                               ),
                             ),
-                            subtitle: cip.definition != null
+                            subtitle: plain
+                                ? Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      if (cip.definition != null)
+                                        Text(
+                                          cip.definition!,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.bodySmall,
+                                        ),
+                                      Text(
+                                        JobPageWords.fieldDetails(cip.code),
+                                        style: theme.textTheme.labelSmall
+                                            ?.copyWith(
+                                          color: theme
+                                              .colorScheme.onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                : cip.definition != null
                                 ? Text(
                                     cip.definition!,
                                     maxLines: 2,
@@ -545,11 +601,76 @@ class OccupationDetailScreen extends ConsumerWidget {
                 FederalJobsSection(keyword: occ.title),
 
                 // Pedagogical safeguards notice
-                _buildPedagogicalSafeguardsNotice(theme),
+                _buildPedagogicalSafeguardsNotice(theme, plain: plain),
               ],
             ),
           );
         },
+      ),
+    );
+  }
+
+  /// How much preparation the job usually needs, in plain words (FIO-7).
+  Widget _buildPreparationCard(ThemeData theme, int? jobZone) {
+    final zone = (jobZone != null && jobZone >= 1 && jobZone <= 5)
+        ? jobZone
+        : null;
+    final color = switch (zone) {
+      1 => Colors.amber.shade700,
+      2 => Colors.blue.shade700,
+      3 => Colors.indigo.shade600,
+      4 => Colors.teal.shade700,
+      5 => Colors.purple.shade700,
+      _ => theme.colorScheme.primary,
+    };
+    final muted = theme.colorScheme.onSurfaceVariant;
+
+    return Container(
+      key: const Key('occupation-preparation-card'),
+      width: double.infinity,
+      padding: const EdgeInsets.all(DesignTokens.space3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            JobPageWords.preparationHeading,
+            style: theme.textTheme.labelMedium?.copyWith(color: muted),
+          ),
+          const SizedBox(height: 4),
+          if (zone == null)
+            Text(JobPageWords.preparationUnknown,
+                style: theme.textTheme.bodyMedium)
+          else ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.schedule, color: color, size: 20),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    JobPageWords.preparation(zone),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: color,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(JobPageWords.takes(zone), style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 4),
+            Text(
+              JobPageWords.usuallyHave(zone),
+              style: theme.textTheme.bodySmall?.copyWith(color: muted),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -651,7 +772,10 @@ class OccupationDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildPedagogicalSafeguardsNotice(ThemeData theme) {
+  Widget _buildPedagogicalSafeguardsNotice(
+    ThemeData theme, {
+    required bool plain,
+  }) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -669,7 +793,9 @@ class OccupationDetailScreen extends ConsumerWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Crosswalk alignments derive from published federal qualitative matrices (NCES/BLS). They reflect educational-to-labor associations and do not represent individual hiring guarantees.',
+              plain
+                  ? JobPageWords.crosswalkNote
+                  : 'Crosswalk alignments derive from published federal qualitative matrices (NCES/BLS). They reflect educational-to-labor associations and do not represent individual hiring guarantees.',
               style: theme.textTheme.labelSmall?.copyWith(
                 color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.7),
                 height: 1.3,
