@@ -21,6 +21,17 @@ class LinkCheckTests(unittest.TestCase):
         self.assertIn("question_map.json", files)
         self.assertIn("https://www.onetinterestprofiler.org/", urls)
 
+    def test_collects_the_topic_directory(self):
+        urls = c.collect_urls()
+        self.assertIn("life_tests.json", {f for fs in urls.values() for f in fs})
+
+    def test_directory_links_refused_to_scripts_are_unsure_not_dead(self):
+        self.assertTrue(c.is_unsure(403, ["life_tests.json"]))
+        self.assertTrue(c.is_unsure(503, ["life_tests.json"]))
+        self.assertFalse(c.is_unsure(404, ["life_tests.json"]))
+        self.assertFalse(c.is_unsure(403, ["life_tests.json", "question_map.json"]))
+        self.assertFalse(c.is_unsure(403, ["x.companion.json"]))
+
     def test_dead_means_an_error_status_or_no_response(self):
         self.assertFalse(c.is_dead(200))
         self.assertFalse(c.is_dead(301))

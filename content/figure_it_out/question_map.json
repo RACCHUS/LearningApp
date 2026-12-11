@@ -184,7 +184,7 @@
     "c_exam_date": {"use": "date", "next": "end:plan_card", "skip": "end:plan_card"},
 
     "d_which": {
-      "kind": "search", "search": ["goals", "credentials", "programs"],
+      "kind": "search", "search": ["goals", "credentials", "programs", "directory"],
       "text": "Which one?", "spoken": "Which course, certificate or program? Type its name.",
       "next": "d_need", "skip": "d_need"
     },
@@ -235,7 +235,7 @@
     "e_level": {"use": "level", "next": "end:plan_card", "skip": "end:plan_card"},
 
     "f_what": {
-      "kind": "search", "search": ["lessons", "goals"],
+      "kind": "search", "search": ["lessons", "goals", "directory"],
       "text": "What do you want to learn?", "spoken": "What do you want to learn? Type it, or tap an example.",
       "next": "end:one_thing", "skip": "end:one_thing",
       "answers": [
