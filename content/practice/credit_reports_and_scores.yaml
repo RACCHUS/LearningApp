@@ -32,6 +32,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The CFPB defines a credit report as a statement of your credit activity and current credit situation; the first option describes a credit score, and the others are not reports.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cr-1-b
   objective: CREDIT-1
   concepts:
@@ -53,6 +61,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The CFPB page says credit reporting companies, also known as credit bureaus or consumer reporting agencies, collect and store the data creditors submit.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cr-1-c
   objective: CREDIT-1
   concepts:
@@ -74,6 +90,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says most people have more than one credit report and that creditors are not required to report to every credit reporting company; reports are kept by private companies.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cr-1-d
   objective: CREDIT-1
   concepts:
@@ -95,6 +119,14 @@ items:
   verify:
     conceptual: true
     key_rationale: Loans sent to collections are listed under collection items on the CFPB page; the other three are not among the kinds of information it lists.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cr-1-e
   objective: CREDIT-1
   concepts:
@@ -116,6 +148,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page names landlords deciding whether to approve a rental application; the other three are not uses it describes.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cs-1-a
   objective: CREDIT-1
   concepts:
@@ -137,6 +177,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The CFPB defines a credit score as a prediction of your credit behavior based on information from your credit reports.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cs-1-b
   objective: CREDIT-1
   concepts:
@@ -158,6 +206,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says companies use a mathematical formula called a scoring model to create the score from credit report information.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cs-1-c
   objective: CREDIT-1
   concepts:
@@ -179,6 +235,14 @@ items:
   verify:
     conceptual: true
     key_rationale: Bill-paying history is the first factor on the CFPB's list; the other options are not factors it lists.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cs-1-d
   objective: CREDIT-1
   concepts:
@@ -200,6 +264,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says most credit scores range from 300-850.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cs-1-e
   objective: CREDIT-1
   concepts:
@@ -221,6 +293,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says you do not have just one credit score; each depends on the data, the scoring model, the data source and the day it was calculated.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cs-1-f
   objective: CREDIT-1
   concepts:
@@ -242,6 +322,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says a higher score usually makes it easier to qualify for a loan and may result in a better interest rate or loan terms.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cs-1-g
   objective: CREDIT-1
   concepts:
@@ -263,18 +351,26 @@ items:
   verify:
     conceptual: true
     key_rationale: The CFPB page says most credit scores consider repayment history as the number one factor.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cs-1-h
   objective: CREDIT-1
   concepts:
   - building-credit
   citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get and keep a good credit score? (2026-10-29) (original item)'
   interaction_type: single_choice
-  prompt: Many experts recommend using less than what share of your total credit limit?
+  prompt: Many experts give a figure for how much of your total credit limit to use, at most. What is that figure?
   response_spec:
     options:
-    - 90 percent
-    - 75 percent
-    - 50 percent
+    - 100 percent
+    - 80 percent
+    - 60 percent
     - 30 percent
   scoring_spec:
     correct_index: 3
@@ -284,6 +380,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says many experts recommend using less than 30 percent of your total credit limit.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cs-1-i
   objective: CREDIT-1
   concepts:
@@ -305,6 +409,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says you don't need to carry a balance to get a good score, and that paying off the balance in full each month helps get the best scores.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-cs-1-j
   objective: CREDIT-1
   concepts:
@@ -320,12 +432,20 @@ items:
     - It sets your interest rate to the highest level
   scoring_spec:
     correct_index: 0
-  explanation: Scoring formulas read recent applications as a sign that you need credit, so many at once can look like financial setbacks. Only apply for credit you need.
+  explanation: Scoring formulas look at your recent credit activity as a signal of your need for credit. If you apply for a lot of credit in a short time, it may look to lenders like you are dealing with financial setbacks.
   difficulty: beginner
   cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The page says applying for a lot of credit over a short period may appear to lenders as if you are dealing with financial setbacks.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-fr-2-a
   objective: CREDIT-2
   concepts:
@@ -347,6 +467,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The CFPB page says that to get the free credit report authorized by law, go to AnnualCreditReport.com or call (877) 322-8228.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-fr-2-b
   objective: CREDIT-2
   concepts:
@@ -368,6 +496,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page names Equifax, Experian and TransUnion as the three major consumer reporting companies.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-fr-2-c
   objective: CREDIT-2
   concepts:
@@ -389,6 +525,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says you can view your credit reports online for free once a week.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-fr-2-d
   objective: CREDIT-2
   concepts:
@@ -410,6 +554,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page tells readers to be cautious of websites that claim to offer free reports and points to AnnualCreditReport.com or (877) 322-8228.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-de-2-a
   objective: CREDIT-2
   concepts:
@@ -431,6 +583,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The CFPB page says fixing an error generally means contacting both the credit reporting company and the company that provided the information.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-de-2-b
   objective: CREDIT-2
   concepts:
@@ -452,6 +612,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says that if you identify an error, you should start by disputing it with the credit reporting company.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-de-2-c
   objective: CREDIT-2
   concepts:
@@ -473,6 +641,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says credit reporting companies gather information from other companies called furnishers, such as your bank, landlord and credit card company.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-de-2-d
   objective: CREDIT-2
   concepts:
@@ -494,6 +670,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page lists copies (not originals) of documents that support your position among what a mailed dispute should include.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-de-2-e
   objective: CREDIT-2
   concepts:
@@ -515,6 +699,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says you can send the letter by certified mail and ask for a return receipt so that you have a record that your letter was received.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-de-2-f
   objective: CREDIT-2
   concepts:
@@ -536,6 +728,14 @@ items:
   verify:
     conceptual: true
     key_rationale: The page says that in that case you can contact the credit reporting companies again and ask them to include a statement explaining the dispute.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: cfpb-de-2-g
   objective: CREDIT-2
   concepts:
@@ -557,3 +757,11 @@ items:
   verify:
     conceptual: true
     key_rationale: The page's tip says to visit IdentityTheft.gov if you suspect the error is a result of identity theft.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved

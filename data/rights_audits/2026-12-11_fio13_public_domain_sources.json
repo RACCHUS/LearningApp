@@ -8,7 +8,7 @@
       "id": "uscis",
       "terms": {
         "url": "https://www.uscis.gov/website-policies",
-        "section": "Multimedia Terms of Use (an accordion under 'Other Policies')",
+        "section": "Multimedia Terms of Use (a tab under 'Other Policies'; the second quote is from the 'External Websites on USCIS.gov' tab)",
         "checked_at": "2026-12-11",
         "quotes": [
           "Information presented on this WWW site is considered public information and may be distributed or copied. Use of appropriate byline/photo/image credit is requested. Some of the images on USCIS.gov have been licensed for use by USCIS on a non-exclusive and non-transferable basis. All other rights to these images, including without limitation and copyright, are retained by the owner of the images. They are not in the public domain and should not be used except as they appear as part of this website. If you are interested in using one of these images, please contact the USCIS Web Unit.",
@@ -72,7 +72,7 @@
           "title": "What is the difference between a credit report and a credit score?",
           "last_reviewed": "2020-09-01",
           "checked_at": "2026-12-11",
-          "third_party_material": "None marked. Older page: only its definitions are used, which match the two newer pages."
+          "third_party_material": "None marked. Older page: only its definitions are used, which match the two newer pages. Read to check the two definitions; no lesson cites it, so it has no source release."
         },
         {
           "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-and-keep-a-good-credit-score-en-318/",
@@ -129,7 +129,7 @@
           "last_updated": "2019-06-04",
           "checked_at": "2026-12-11",
           "summary_credit_line": "United States Department of Agriculture (a federal agency)",
-          "third_party_material": "Summary not marked as copyrighted. Topic image unattributed (stock): not copied. Only the summary is used."
+          "third_party_material": "Summary not marked as copyrighted. Topic image FoodSafety.jpg shows no credit on the page (checked in a browser): filed under medlineplus-images as link only, not copied. Only the summary is used."
         },
         {
           "url": "https://medlineplus.gov/firstaid.html",

@@ -26,18 +26,26 @@ items:
   prompt: What is the form of government of the United States?
   response_spec:
     options:
-    - Republic
     - Monarchy
+    - Republic
     - Dictatorship
     - Theocracy
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'The people elect leaders who govern for them, under a constitution. USCIS list (question 1): Republic · Constitution-based federal republic · Representative democracy.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 1 lists "Republic" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 1.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q002
   objective: AMGOV-A
   concepts:
@@ -50,17 +58,25 @@ items:
   response_spec:
     options:
     - Declaration of Independence
-    - U.S. Constitution
     - Articles of Confederation
     - Emancipation Proclamation
+    - U.S. Constitution
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Every law in the country, federal or state, must follow the Constitution. USCIS list (question 2): (U.S.) Constitution.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 2 lists "(U.S.) Constitution" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 2.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q003
   objective: AMGOV-A
   concepts:
@@ -74,16 +90,24 @@ items:
     options:
     - Sets the prices of goods
     - Lists every federal law
-    - Defines powers of government
     - Names each state's governor
+    - Defines powers of government
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'The Constitution sets up the government and limits what it can do; laws and officials come later, through elections and Congress. USCIS list (question 3): Forms the government · Defines powers of government · Defines the parts of government · Protects the rights of the people.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 3 lists "Defines powers of government" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 3.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q004
   objective: AMGOV-A
   concepts:
@@ -97,16 +121,24 @@ items:
     options:
     - Rule by a king or queen
     - Rule by the army
-    - Rule by the richest people
     - Self-government
+    - Rule by the richest people
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: 'The government''s power comes from the people. USCIS list (question 4): Self-government · Popular sovereignty · Consent of the governed · People should govern themselves · (Example of) social contract.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 4 lists "Self-government" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 4.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q005
   objective: AMGOV-A
   concepts:
@@ -118,18 +150,26 @@ items:
   prompt: How are changes made to the U.S. Constitution?
   response_spec:
     options:
-    - Amendments
     - Executive orders
     - Presidential vetoes
+    - Amendments
     - State elections
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'An amendment is a change or addition to the Constitution. USCIS list (question 5): Amendments · The amendment process.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 5 lists "Amendments" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 5.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q006
   objective: AMGOV-A
   concepts:
@@ -141,18 +181,26 @@ items:
   prompt: What does the Bill of Rights protect?
   response_spec:
     options:
-    - The powers of the President
     - The basic rights of Americans
+    - The powers of the President
     - The borders of the states
     - The rules for trade abroad
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: 'The Bill of Rights is the first ten amendments. USCIS list (question 6): (The basic) rights of Americans · (The basic) rights of people living in the United States.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 6 lists "(The basic) rights of Americans" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 6.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q007
   objective: AMGOV-A
   concepts:
@@ -165,17 +213,25 @@ items:
   response_spec:
     options:
     - Ten (10)
-    - Thirteen (13)
     - Twenty-seven (27)
+    - Thirteen (13)
     - Fifty (50)
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: 'Ten is the number in the Bill of Rights, not the total. USCIS list (question 7): Twenty-seven (27).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 7 lists "Twenty-seven (27)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 7.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q008
   objective: AMGOV-A
   concepts:
@@ -189,16 +245,24 @@ items:
     options:
     - It set up the three branches of government.
     - It ended slavery in the United States.
-    - It created the first national bank.
     - It says America is free from British control.
+    - It created the first national bank.
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: 'The Declaration of Independence was adopted on July 4, 1776. The three branches come from the Constitution. USCIS list (question 8): It says America is free from British control. · It says all people are created equal. · It identifies inherent rights. · It identifies individual freedoms..'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 8 lists "It says America is free from British control." as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 8.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q009
   objective: AMGOV-A
   concepts:
@@ -210,18 +274,26 @@ items:
   prompt: What founding document said the American colonies were free from Britain?
   response_spec:
     options:
-    - Declaration of Independence
     - U.S. Constitution
     - Bill of Rights
+    - Declaration of Independence
     - Federalist Papers
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'The Constitution came later, in 1787. USCIS list (question 9): Declaration of Independence.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 9 lists "Declaration of Independence" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 9.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q010
   objective: AMGOV-A
   concepts:
@@ -234,17 +306,25 @@ items:
   response_spec:
     options:
     - Monarchy
-    - Liberty
     - One-party rule
     - Rule by the military
+    - Liberty
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'The test asks you to name two of these ideas. USCIS list (question 10): Equality · Liberty · Social contract · Natural rights · Limited government · Self-government.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 10 lists "Liberty" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 10.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q011
   objective: AMGOV-A
   concepts:
@@ -258,16 +338,24 @@ items:
     options:
     - U.S. Constitution
     - Bill of Rights
-    - Declaration of Independence
     - Gettysburg Address
+    - Declaration of Independence
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'These words come right after "all men are created equal". USCIS list (question 11): Declaration of Independence.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 11 lists "Declaration of Independence" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 11.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q012
   objective: AMGOV-A
   concepts:
@@ -279,18 +367,26 @@ items:
   prompt: What is the economic system of the United States?
   response_spec:
     options:
+    - Capitalism
     - Communism
     - Socialism
     - Feudalism
-    - Capitalism
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'People and businesses own property and decide what to make and sell. USCIS list (question 12): Capitalism · Free market economy.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 12 lists "Capitalism" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 12.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q013
   objective: AMGOV-A
   concepts:
@@ -302,18 +398,26 @@ items:
   prompt: What is the rule of law?
   response_spec:
     options:
-    - No one is above the law.
     - The President makes all laws.
     - Only judges must obey the law.
     - States may ignore federal law.
+    - No one is above the law.
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: 'Leaders and the government must obey the law too. USCIS list (question 13): Everyone must follow the law. · Leaders must obey the law. · Government must obey the law. · No one is above the law..'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 13 lists "No one is above the law." as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 13.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q014
   objective: AMGOV-A
   concepts:
@@ -326,17 +430,25 @@ items:
   response_spec:
     options:
     - Emancipation Proclamation
-    - Articles of Confederation
     - Gettysburg Address
     - Monroe Doctrine
+    - Articles of Confederation
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'The Articles of Confederation were the first plan of government. The other three came after 1787, so they could not have influenced it. USCIS list (question 14): Declaration of Independence · Articles of Confederation · Federalist Papers · Anti-Federalist Papers · Virginia Declaration of Rights · Fundamental Orders of Connecticut · Mayflower Compact · Iroquois Great Law of Peace.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 14 lists "Articles of Confederation" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 14.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q015
   objective: AMGOV-A
   concepts:
@@ -350,16 +462,24 @@ items:
     options:
     - To give each state its own army
     - To let the President decide everything
-    - Checks and balances
     - To keep taxes low
+    - Checks and balances
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'Each branch can limit the others, so no part becomes too powerful. USCIS list (question 15): So one part does not become too powerful · Checks and balances · Separation of powers.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 15 lists "Checks and balances" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 15.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q016
   objective: AMGOV-B
   concepts:
@@ -372,17 +492,25 @@ items:
   response_spec:
     options:
     - Federal, state, and local
+    - Legislative, executive, and judicial
     - Senate, House, and Cabinet
     - Army, Navy, and Air Force
-    - Legislative, executive, and judicial
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Also accepted: Congress, president, and the courts. USCIS list (question 16): Legislative, executive, and judicial · Congress, president, and the courts.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 16 lists "Legislative, executive, and judicial" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 16.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q017
   objective: AMGOV-B
   concepts:
@@ -406,6 +534,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 17 lists "Executive branch" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 17.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q018
   objective: AMGOV-B
   concepts:
@@ -417,18 +553,26 @@ items:
   prompt: What part of the federal government writes laws?
   response_spec:
     options:
-    - The Supreme Court
     - U.S. Congress
+    - The Supreme Court
     - The President's Cabinet
     - The state governors
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: 'Congress is the legislative branch. USCIS list (question 18): (U.S.) Congress · (U.S. or national) legislature · Legislative branch.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 18 lists "(U.S.) Congress" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 18.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q019
   objective: AMGOV-B
   concepts:
@@ -440,18 +584,26 @@ items:
   prompt: What are the two parts of the U.S. Congress?
   response_spec:
     options:
+    - Senate and House of Representatives
     - Senate and Supreme Court
     - House and the Cabinet
-    - Senate and House of Representatives
     - President and Vice President
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Congress has two parts, the Senate and the House. USCIS list (question 19): Senate and House (of Representatives).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 19 lists "Senate and House (of Representatives)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 19.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q020
   objective: AMGOV-B
   concepts:
@@ -465,16 +617,24 @@ items:
     options:
     - Vetoes bills
     - Appoints federal judges
-    - Commands the military
     - Declares war
+    - Commands the military
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: 'Vetoing bills, appointing federal judges and commanding the military are the President''s powers. USCIS list (question 20): Writes laws · Declares war · Makes the federal budget.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 20 lists "Declares war" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 20.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q021
   objective: AMGOV-B
   concepts:
@@ -486,18 +646,26 @@ items:
   prompt: How many U.S. senators are there?
   response_spec:
     options:
-    - One hundred (100)
     - Fifty (50)
+    - One hundred (100)
     - Four hundred thirty-five (435)
     - Two hundred (200)
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'Two senators for each of the 50 states. USCIS list (question 21): One hundred (100).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 21 lists "One hundred (100)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 21.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q022
   objective: AMGOV-B
   concepts:
@@ -509,18 +677,26 @@ items:
   prompt: How long is a term for a U.S. senator?
   response_spec:
     options:
-    - Two (2) years
     - Six (6) years
+    - Two (2) years
     - Four (4) years
     - Eight (8) years
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: 'Representatives serve two years; the President, four. USCIS list (question 22): Six (6) years.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 22 lists "Six (6) years" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 22.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q024
   objective: AMGOV-B
   concepts:
@@ -533,17 +709,25 @@ items:
   response_spec:
     options:
     - One hundred (100)
-    - Five hundred (500)
     - Four hundred thirty-five (435)
+    - Five hundred (500)
     - Three hundred (300)
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: 'One hundred is the number of senators. USCIS list (question 24): Four hundred thirty-five (435).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 24 lists "Four hundred thirty-five (435)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 24.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q025
   objective: AMGOV-B
   concepts:
@@ -555,18 +739,26 @@ items:
   prompt: How long is a term for a member of the House of Representatives?
   response_spec:
     options:
+    - Two (2) years
     - Four (4) years
     - Six (6) years
     - One (1) year
-    - Two (2) years
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'Senators serve six years. USCIS list (question 25): Two (2) years.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 25 lists "Two (2) years" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 25.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q026
   objective: AMGOV-B
   concepts:
@@ -578,18 +770,26 @@ items:
   prompt: Why do U.S. representatives serve shorter terms than U.S. senators?
   response_spec:
     options:
-    - To more closely follow public opinion
     - Because they have less work to do
     - To save money on elections
     - Because the President picks them
+    - To more closely follow public opinion
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: 'Elections every two years keep representatives close to what voters want now. USCIS list (question 26): To more closely follow public opinion.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 26 lists "To more closely follow public opinion" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 26.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q027
   objective: AMGOV-B
   concepts:
@@ -602,17 +802,25 @@ items:
   response_spec:
     options:
     - One (1)
-    - Two (2)
     - Four (4)
+    - Two (2)
     - It depends on its population
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: 'Every state has two senators, whatever its size. The number of representatives depends on population. USCIS list (question 27): Two (2).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 27 lists "Two (2)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 27.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q028
   objective: AMGOV-B
   concepts:
@@ -626,16 +834,24 @@ items:
     options:
     - So each party gets one seat
     - Because large states asked for it
-    - Equal representation for small states
     - To match the number of governors
+    - Equal representation for small states
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'Also accepted: the Great Compromise (Connecticut Compromise). USCIS list (question 28): Equal representation (for small states) · The Great Compromise (Connecticut Compromise).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 28 lists "Equal representation (for small states)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 28.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q031
   objective: AMGOV-B
   concepts:
@@ -659,6 +875,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 31 lists "Citizens of their state" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 31.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q032
   objective: AMGOV-B
   concepts:
@@ -670,18 +894,26 @@ items:
   prompt: Who elects U.S. senators?
   response_spec:
     options:
-    - Citizens from their state
     - The state governor
     - The President
     - The Supreme Court
+    - Citizens from their state
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: 'Voters in each state elect their own senators. USCIS list (question 32): Citizens from their state.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 32 lists "Citizens from their state" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 32.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q033
   objective: AMGOV-B
   concepts:
@@ -705,6 +937,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 33 lists "Citizens in their (congressional) district" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 33.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q034
   objective: AMGOV-B
   concepts:
@@ -728,6 +968,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 34 lists "Citizens from their (congressional) district" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 34.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q035
   objective: AMGOV-B
   concepts:
@@ -739,18 +987,26 @@ items:
   prompt: Some states have more representatives than other states. Why?
   response_spec:
     options:
+    - Because of the state's population
     - Because of the state's land area
     - Because of the state's age
     - Because of the state's wealth
-    - Because of the state's population
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'Seats in the House are shared out by population. USCIS list (question 35): (Because of) the state''s population · (Because) they have more people · (Because) some states have more people.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 35 lists "(Because of) the state's population" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 35.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q036
   objective: AMGOV-B
   concepts:
@@ -762,18 +1018,26 @@ items:
   prompt: The President of the United States is elected for how many years?
   response_spec:
     options:
-    - Four (4) years
     - Two (2) years
+    - Four (4) years
     - Six (6) years
     - Eight (8) years
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'Eight years is the most a president can usually serve: two terms. USCIS list (question 36): Four (4) years.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 36 lists "Four (4) years" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 36.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q037
   objective: AMGOV-B
   concepts:
@@ -785,18 +1049,26 @@ items:
   prompt: The President of the United States can serve only two terms. Why?
   response_spec:
     options:
-    - Because of the 1st Amendment
     - Because of the 22nd Amendment
+    - Because of the 1st Amendment
     - Because of the 19th Amendment
     - Because of the Bill of Rights
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: 'Also accepted: to keep the president from becoming too powerful. USCIS list (question 37): (Because of) the 22nd Amendment · To keep the president from becoming too powerful.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 37 lists "(Because of) the 22nd Amendment" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 37.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q040
   objective: AMGOV-B
   concepts:
@@ -808,18 +1080,26 @@ items:
   prompt: If the president can no longer serve, who becomes president?
   response_spec:
     options:
+    - The Vice President
     - The Speaker of the House
     - The Chief Justice
-    - The Vice President
     - The Secretary of State
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'The Vice President is first in line. USCIS list (question 40): The Vice President (of the United States).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 40 lists "The Vice President (of the United States)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 40.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q041
   objective: AMGOV-B
   concepts:
@@ -833,16 +1113,24 @@ items:
     options:
     - Declares war
     - Writes laws
-    - Decides Supreme Court cases
     - Vetoes bills
+    - Decides Supreme Court cases
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: 'Congress writes laws and declares war; the courts decide cases. USCIS list (question 41): Signs bills into law · Vetoes bills · Enforces laws · Commander in Chief (of the military) · Chief diplomat · Appoints federal judges.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 41 lists "Vetoes bills" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 41.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q042
   objective: AMGOV-B
   concepts:
@@ -866,6 +1154,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 42 lists "The President (of the United States)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 42.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q043
   objective: AMGOV-B
   concepts:
@@ -889,6 +1185,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 43 lists "The President (of the United States)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 43.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q044
   objective: AMGOV-B
   concepts:
@@ -901,17 +1205,25 @@ items:
   response_spec:
     options:
     - The Vice President
-    - The Supreme Court
     - The President
+    - The Supreme Court
     - The Speaker of the House
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: 'A veto is the President''s refusal to sign a bill. USCIS list (question 44): The President (of the United States).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 44 lists "The President (of the United States)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 44.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q045
   objective: AMGOV-B
   concepts:
@@ -925,16 +1237,24 @@ items:
     options:
     - The Speaker of the House
     - The state governors
-    - The Chief Justice
     - The President
+    - The Chief Justice
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: 'The President chooses federal judges; the Senate must approve them. USCIS list (question 45): The President (of the United States).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 45 lists "The President (of the United States)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 45.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q046
   objective: AMGOV-B
   concepts:
@@ -958,6 +1278,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 46 lists "Cabinet" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 46.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q047
   objective: AMGOV-B
   concepts:
@@ -969,18 +1297,26 @@ items:
   prompt: What does the President's Cabinet do?
   response_spec:
     options:
-    - Writes federal laws
     - Advises the President
+    - Writes federal laws
     - Decides court cases
     - Elects the President
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: 'The Cabinet is made up of the heads of the federal departments and other top officials. USCIS list (question 47): Advises the President (of the United States).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 47 lists "Advises the President (of the United States)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 47.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q048
   objective: AMGOV-B
   concepts:
@@ -994,16 +1330,24 @@ items:
     options:
     - Speaker of the House
     - Chief Justice
-    - Secretary of State
     - Senate Majority Leader
+    - Secretary of State
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'The Speaker and the Majority Leader are in Congress; the Chief Justice heads the Supreme Court. USCIS list (question 48): 22 answers, including Attorney General, Secretary of Agriculture, Secretary of Commerce, Secretary of Education, Secretary of Energy, Secretary of Health and Human Services.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 48 lists "Secretary of State" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 48.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q049
   objective: AMGOV-B
   concepts:
@@ -1016,17 +1360,25 @@ items:
   response_spec:
     options:
     - It writes the rules for Congress.
+    - It decides who is elected president.
     - It picks the Supreme Court justices.
     - It counts the people in the census.
-    - It decides who is elected president.
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Also accepted: it is a compromise between a popular vote and Congress choosing the president. USCIS list (question 49): It decides who is elected president. · It provides a compromise between the popular election of the president and congressional selection..'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 49 lists "It decides who is elected president." as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 49.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q050
   objective: AMGOV-B
   concepts:
@@ -1038,18 +1390,26 @@ items:
   prompt: What is one part of the judicial branch?
   response_spec:
     options:
-    - Supreme Court
     - Senate
     - Cabinet
+    - Supreme Court
     - House of Representatives
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Also accepted: federal courts. USCIS list (question 50): Supreme Court · Federal Courts.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 50 lists "Supreme Court" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 50.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q051
   objective: AMGOV-B
   concepts:
@@ -1073,6 +1433,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 51 lists "Explains laws" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 51.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q052
   objective: AMGOV-B
   concepts:
@@ -1086,16 +1454,24 @@ items:
     options:
     - Court of Appeals
     - District Court
-    - Supreme Court
     - Tax Court
+    - Supreme Court
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'The Court of Appeals and District Courts are lower federal courts. USCIS list (question 52): Supreme Court.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 52 lists "Supreme Court" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 52.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q053
   objective: AMGOV-B
   concepts:
@@ -1108,17 +1484,25 @@ items:
   response_spec:
     options:
     - Seven (7)
+    - Nine (9)
     - Twelve (12)
     - Fifteen (15)
-    - Nine (9)
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Nine justices sit on the Supreme Court. USCIS list (question 53): Nine (9).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 53 lists "Nine (9)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 53.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q054
   objective: AMGOV-B
   concepts:
@@ -1130,18 +1514,26 @@ items:
   prompt: How many Supreme Court justices are usually needed to decide a case?
   response_spec:
     options:
-    - Five (5)
     - Nine (9)
     - Three (3)
     - Seven (7)
+    - Five (5)
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: 'Five of nine is a majority. USCIS list (question 54): Five (5).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 54 lists "Five (5)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 54.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q055
   objective: AMGOV-B
   concepts:
@@ -1153,18 +1545,26 @@ items:
   prompt: How long do Supreme Court justices serve?
   response_spec:
     options:
-    - For ten years
     - For life
+    - For ten years
     - For four years
     - Until the next election
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: 'Also accepted: lifetime appointment, until retirement. USCIS list (question 55): (For) life · Lifetime appointment · (Until) retirement.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 55 lists "(For) life" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 55.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q056
   objective: AMGOV-B
   concepts:
@@ -1188,6 +1588,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 56 lists "To be independent (of politics)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 56.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q058
   objective: AMGOV-B
   concepts:
@@ -1199,18 +1607,26 @@ items:
   prompt: Which of these is a power that is only for the federal government?
   response_spec:
     options:
+    - Print paper money
     - Give a driver's license
     - Provide schooling
     - Approve zoning and land use
-    - Print paper money
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'Driver''s licenses, schooling and zoning are powers of the states. USCIS list (question 58): Print paper money · Mint coins · Declare war · Create an army · Make treaties · Set foreign policy.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 58 lists "Print paper money" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 58.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q059
   objective: AMGOV-B
   concepts:
@@ -1222,18 +1638,26 @@ items:
   prompt: Which of these is a power that is only for the states?
   response_spec:
     options:
-    - Give a driver's license
     - Print paper money
+    - Give a driver's license
     - Declare war
     - Make treaties
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'Printing money, declaring war and making treaties belong to the federal government. USCIS list (question 59): Provide schooling and education · Provide protection (police) · Provide safety (fire departments) · Give a driver''s license · Approve zoning and land use.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 59 lists "Give a driver's license" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 59.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q060
   objective: AMGOV-B
   concepts:
@@ -1257,6 +1681,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 60 lists "(It states that the) powers not given to the federal government belong to the states or to the people." as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 60.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q063
   objective: AMGOV-C
   concepts:
@@ -1268,18 +1700,26 @@ items:
   prompt: There are four amendments to the U.S. Constitution about who can vote. Which of these describes one of them?
   response_spec:
     options:
+    - Citizens eighteen (18) and older can vote.
     - Only people who own land can vote.
     - Voters must pass a reading test.
-    - Citizens eighteen (18) and older can vote.
     - Only men born in the U.S. can vote.
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'The other three: no poll tax to vote, women and men can vote, and a male citizen of any race can vote. USCIS list (question 63): Citizens eighteen (18) and older (can vote). · You don''t have to pay (a poll tax) to vote. · Any citizen can vote. (Women and men can vote.) · A male citizen of any race (can vote)..'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 63 lists "Citizens eighteen (18) and older (can vote)." as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 63.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q064
   objective: AMGOV-C
   concepts:
@@ -1292,17 +1732,25 @@ items:
   response_spec:
     options:
     - Everyone living in the U.S.
+    - U.S. citizens
     - Permanent residents
     - Anyone with a U.S. job
-    - U.S. citizens
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Voting in federal elections, running for federal office and serving on a jury are for citizens only. USCIS list (question 64): Citizens · Citizens of the United States · U.S. citizens.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 64 lists "U.S. citizens" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 64.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q065
   objective: AMGOV-C
   concepts:
@@ -1314,18 +1762,26 @@ items:
   prompt: Which of these is a right of everyone living in the United States?
   response_spec:
     options:
-    - Freedom of speech
     - Voting in federal elections
+    - Freedom of speech
     - Running for federal office
     - Serving on a federal jury
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'Voting, running for federal office and jury service are for citizens only. USCIS list (question 65): Freedom of expression · Freedom of speech · Freedom of assembly · Freedom to petition the government · Freedom of religion · The right to bear arms.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 65 lists "Freedom of speech" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 65.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q066
   objective: AMGOV-C
   concepts:
@@ -1338,17 +1794,25 @@ items:
   response_spec:
     options:
     - The President
-    - The United States
     - The state governor
     - The Congress
+    - The United States
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Also accepted: the flag. USCIS list (question 66): The United States · The flag.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 66 lists "The United States" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 66.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q067
   objective: AMGOV-C
   concepts:
@@ -1361,17 +1825,25 @@ items:
   response_spec:
     options:
     - Vote in every election
-    - Learn a second language
     - Obey the laws of the United States
+    - Learn a second language
     - Live in one state for life
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: 'The test asks you to name two of the promises. USCIS list (question 67): Give up loyalty to other countries · Defend the (U.S.) Constitution · Obey the laws of the United States · Serve in the military (if needed) · Serve (help, do important work for) the nation (if needed) · Be loyal to the United States.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 67 lists "Obey the laws of the United States" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 67.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q068
   objective: AMGOV-C
   concepts:
@@ -1395,6 +1867,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 68 lists "Naturalize" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 68.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q069
   objective: AMGOV-C
   concepts:
@@ -1406,18 +1886,26 @@ items:
   prompt: Which of these is an example of civic participation in the United States?
   response_spec:
     options:
-    - Contact elected officials
     - Go to the movies
     - Take a long vacation
     - Buy new clothes
+    - Contact elected officials
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: 'The test asks you to name two examples. USCIS list (question 69): 10 answers, including Vote, Run for office, Join a political party, Help with a campaign, Join a civic group, Join a community group.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 69 lists "Contact elected officials" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 69.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q070
   objective: AMGOV-C
   concepts:
@@ -1429,18 +1917,26 @@ items:
   prompt: Which of these is one way Americans can serve their country?
   response_spec:
     options:
-    - Skip jury duty
     - Pay taxes
+    - Skip jury duty
     - Ignore the law
     - Stop voting
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: 'Others: vote, obey the law, serve in the military, run for office, work for government. USCIS list (question 70): Vote · Pay taxes · Obey the law · Serve in the military · Run for office · Work for local, state, or federal government.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 70 lists "Pay taxes" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 70.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q071
   objective: AMGOV-C
   concepts:
@@ -1454,16 +1950,24 @@ items:
     options:
     - To receive a passport
     - To be allowed to drive
-    - Required by law
     - To join a political party
+    - Required by law
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'Also accepted: all people pay to fund the federal government; required by the Constitution (16th Amendment); civic duty. USCIS list (question 71): Required by law · All people pay to fund the federal government · Required by the (U.S.) Constitution (16th Amendment) · Civic duty.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 71 lists "Required by law" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 71.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q072
   objective: AMGOV-C
   concepts:
@@ -1477,16 +1981,24 @@ items:
     options:
     - To earn extra money
     - To pick a political party
-    - To choose a state to live in
     - Makes the draft fair, if needed
+    - To choose a state to live in
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: 'Also accepted: required by law; civic duty. USCIS list (question 72): Required by law · Civic duty · Makes the draft fair, if needed.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 72 lists "Makes the draft fair, if needed" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 72.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q073
   objective: AMHIST-A
   concepts:
@@ -1498,18 +2010,26 @@ items:
   prompt: The colonists came to America for many reasons. Which of these is one?
   response_spec:
     options:
-    - Religious freedom
     - To escape the Civil War
     - To join the United Nations
+    - Religious freedom
     - To fight in World War I
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'The other three happened long after the colonies were founded. USCIS list (question 73): Freedom · Political liberty · Religious freedom · Economic opportunity · Escape persecution.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 73 lists "Religious freedom" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 73.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q074
   objective: AMHIST-A
   concepts:
@@ -1533,6 +2053,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 74 lists "American Indians" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 74.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q075
   objective: AMHIST-A
   concepts:
@@ -1556,6 +2084,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 75 lists "Africans" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 75.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q076
   objective: AMHIST-A
   concepts:
@@ -1569,16 +2105,24 @@ items:
     options:
     - Civil War
     - War of 1812
-    - Spanish-American War
     - American Revolution
+    - Spanish-American War
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: 'Also called the Revolutionary War or War for Independence. USCIS list (question 76): American Revolution · The (American) Revolutionary War · War for (American) Independence.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 76 lists "American Revolution" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 76.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q077
   objective: AMHIST-A
   concepts:
@@ -1590,18 +2134,26 @@ items:
   prompt: Which of these is one reason why the Americans declared independence from Britain?
   response_spec:
     options:
-    - High taxes
     - Too many states
+    - High taxes
     - The Civil War
     - Pearl Harbor
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'Others: taxation without representation, soldiers quartered in houses, no self-government. USCIS list (question 77): 10 answers, including High taxes, Taxation without representation, British soldiers stayed in Americans'' houses (boarding, quartering), They did not have self-government, Boston Massacre, Boston Tea Party (Tea Act).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 77 lists "High taxes" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 77.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q078
   objective: AMHIST-A
   concepts:
@@ -1614,17 +2166,25 @@ items:
   response_spec:
     options:
     - George Washington
-    - Thomas Jefferson
     - Abraham Lincoln
     - James Monroe
+    - Thomas Jefferson
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Jefferson later became the third president. USCIS list (question 78): (Thomas) Jefferson.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 78 lists "(Thomas) Jefferson" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 78.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q079
   objective: AMHIST-A
   concepts:
@@ -1648,6 +2208,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 79 lists "July 4, 1776" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 79.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q080
   objective: AMHIST-A
   concepts:
@@ -1659,18 +2227,26 @@ items:
   prompt: The American Revolution had many important events. Which of these is one?
   response_spec:
     options:
+    - Battle of Yorktown
     - Battle of Gettysburg
     - Pearl Harbor
     - Battle of Vicksburg
-    - Battle of Yorktown
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'Gettysburg and Vicksburg were Civil War battles; Pearl Harbor was in World War II. USCIS list (question 80): (Battle of) Bunker Hill · Declaration of Independence · Washington Crossing the Delaware (Battle of Trenton) · (Battle of) Saratoga · Valley Forge (Encampment) · (Battle of) Yorktown (British surrender at Yorktown).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 80 lists "(Battle of) Yorktown (British surrender at Yorktown)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 80.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q081
   objective: AMHIST-A
   concepts:
@@ -1682,18 +2258,26 @@ items:
   prompt: There were 13 original states. Which of these was one of them?
   response_spec:
     options:
-    - Georgia
     - Vermont
     - Maine
+    - Georgia
     - Florida
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'The test asks you to name five of the 13. USCIS list (question 81): 13 answers, including New Hampshire, Massachusetts, Rhode Island, Connecticut, New York, New Jersey.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 81 lists "Georgia" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 81.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q082
   objective: AMHIST-A
   concepts:
@@ -1706,17 +2290,25 @@ items:
   response_spec:
     options:
     - Declaration of Independence
-    - U.S. Constitution
     - Emancipation Proclamation
+    - U.S. Constitution
     - Bill of Rights
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: 'The Declaration was 1776; the Bill of Rights was added later. USCIS list (question 82): (U.S.) Constitution.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 82 lists "(U.S.) Constitution" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 82.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q083
   objective: AMHIST-A
   concepts:
@@ -1728,18 +2320,26 @@ items:
   prompt: The Federalist Papers supported the passage of the U.S. Constitution. Which of these was one of the writers?
   response_spec:
     options:
+    - James Madison
     - Thomas Jefferson
     - George Washington
-    - James Madison
     - Benjamin Franklin
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'The writers were Madison, Hamilton and Jay, under the name Publius. USCIS list (question 83): (James) Madison · (Alexander) Hamilton · (John) Jay · Publius.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 83 lists "(James) Madison" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 83.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q084
   objective: AMHIST-A
   concepts:
@@ -1753,16 +2353,24 @@ items:
     options:
     - They declared war on Britain.
     - They freed the enslaved people.
-    - They set up the first national bank.
     - They supported passing the U.S. Constitution.
+    - They set up the first national bank.
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: 'Also accepted: they helped people understand the Constitution. USCIS list (question 84): They helped people understand the (U.S.) Constitution. · They supported passing the (U.S.) Constitution..'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 84 lists "They supported passing the (U.S.) Constitution." as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 84.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q085
   objective: AMHIST-A
   concepts:
@@ -1786,6 +2394,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 85 lists "U.S. diplomat" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 85.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q086
   objective: AMHIST-A
   concepts:
@@ -1797,18 +2413,26 @@ items:
   prompt: George Washington is famous for many things. Which of these is one?
   response_spec:
     options:
-    - Sixteenth president of the United States
     - First president of the United States
+    - Sixteenth president of the United States
     - Writer of the Declaration of Independence
     - First Chief Justice of the United States
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: 'Washington also led the Continental Army and the Constitutional Convention. USCIS list (question 86): "Father of Our Country" · First president of the United States · General of the Continental Army · President of the Constitutional Convention.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 86 lists "First president of the United States" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 86.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q087
   objective: AMHIST-A
   concepts:
@@ -1832,6 +2456,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 87 lists "Third president of the United States" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 87.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q088
   objective: AMHIST-A
   concepts:
@@ -1843,18 +2475,26 @@ items:
   prompt: James Madison is famous for many things. Which of these is one?
   response_spec:
     options:
+    - Father of the Constitution
     - Father of Our Country
     - President during the Civil War
     - First Secretary of the Treasury
-    - Father of the Constitution
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: '"Father of Our Country" is George Washington. USCIS list (question 88): "Father of the Constitution" · Fourth president of the United States · President during the War of 1812 · One of the writers of the Federalist Papers.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 88 lists ""Father of the Constitution"" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 88.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q089
   objective: AMHIST-A
   concepts:
@@ -1866,18 +2506,26 @@ items:
   prompt: Alexander Hamilton is famous for many things. Which of these is one?
   response_spec:
     options:
-    - First Secretary of the Treasury
     - Third president of the United States
+    - First Secretary of the Treasury
     - Father of the Constitution
     - First Chief Justice
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'Hamilton also helped set up the First Bank of the United States and wrote Federalist Papers. USCIS list (question 89): First Secretary of the Treasury · One of the writers of the Federalist Papers · Helped establish the First Bank of the United States · Aide to General George Washington · Member of the Continental Congress.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 89 lists "First Secretary of the Treasury" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 89.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q090
   objective: AMHIST-B
   concepts:
@@ -1890,17 +2538,25 @@ items:
   response_spec:
     options:
     - Alaska
-    - Louisiana Territory
     - Florida
+    - Louisiana Territory
     - Texas
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: 'The Louisiana Purchase of 1803 doubled the size of the country. USCIS list (question 90): Louisiana Territory · Louisiana.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 90 lists "Louisiana Territory" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 90.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q091
   objective: AMHIST-B
   concepts:
@@ -1924,6 +2580,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 91 lists "Civil War" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 91.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q092
   objective: AMHIST-B
   concepts:
@@ -1935,18 +2599,26 @@ items:
   prompt: Name the U.S. war between the North and the South.
   response_spec:
     options:
+    - The Civil War
     - The Revolutionary War
     - The War of 1812
     - The Mexican-American War
-    - The Civil War
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'The Civil War was fought from 1861 to 1865. USCIS list (question 92): The Civil War.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 92 lists "The Civil War" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 92.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q093
   objective: AMHIST-B
   concepts:
@@ -1970,6 +2642,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 93 lists "(Battle of) Gettysburg" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 93.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q094
   objective: AMHIST-B
   concepts:
@@ -1982,17 +2662,25 @@ items:
   response_spec:
     options:
     - Wrote the Declaration of Independence
-    - Saved the Union
     - Bought the Louisiana Territory
+    - Saved the Union
     - Led the Continental Army
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: 'Lincoln also freed the slaves (Emancipation Proclamation) and gave the Gettysburg Address. USCIS list (question 94): Freed the slaves (Emancipation Proclamation) · Saved (or preserved) the Union · Led the United States during the Civil War · 16th president of the United States · Delivered the Gettysburg Address.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 94 lists "Saved (or preserved) the Union" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 94.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q095
   objective: AMHIST-B
   concepts:
@@ -2006,16 +2694,24 @@ items:
     options:
     - Gave women the right to vote
     - Ended the Revolutionary War
-    - Freed the slaves
     - Bought Alaska from Russia
+    - Freed the slaves
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'It freed the slaves in the Confederate states. USCIS list (question 95): Freed the slaves · Freed slaves in the Confederacy · Freed slaves in the Confederate states · Freed slaves in most Southern states.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 95 lists "Freed the slaves" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 95.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q096
   objective: AMHIST-B
   concepts:
@@ -2027,18 +2723,26 @@ items:
   prompt: What U.S. war ended slavery?
   response_spec:
     options:
+    - The Civil War
     - The Revolutionary War
     - World War I
     - The War of 1812
-    - The Civil War
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'The 13th Amendment ended slavery after the war. USCIS list (question 96): The Civil War.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 96 lists "The Civil War" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 96.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q097
   objective: AMHIST-B
   concepts:
@@ -2050,18 +2754,26 @@ items:
   prompt: What amendment says all persons born or naturalized in the United States, and subject to the jurisdiction thereof, are U.S. citizens?
   response_spec:
     options:
-    - 14th Amendment
     - 1st Amendment
+    - 14th Amendment
     - 19th Amendment
     - 22nd Amendment
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'The 19th Amendment is women''s right to vote; the 22nd limits presidents to two terms. USCIS list (question 97): 14th Amendment.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 97 lists "14th Amendment" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 97.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q098
   objective: AMHIST-B
   concepts:
@@ -2073,18 +2785,26 @@ items:
   prompt: When did all men get the right to vote?
   response_spec:
     options:
-    - After World War II
-    - After the Civil War
+    - During the Great Depression
     - Before the American Revolution
+    - After the Civil War
     - In 1920
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: 'Also accepted: during Reconstruction, with the 15th Amendment, 1870. Women got the vote in 1920. USCIS list (question 98): After the Civil War · During Reconstruction · (With the) 15th Amendment · 1870.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 98 lists "After the Civil War" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 98.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q099
   objective: AMHIST-B
   concepts:
@@ -2097,17 +2817,25 @@ items:
   response_spec:
     options:
     - Martin Luther King, Jr.
-    - Benjamin Franklin
     - Susan B. Anthony
+    - Benjamin Franklin
     - Dwight Eisenhower
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: 'Others: Elizabeth Cady Stanton, Sojourner Truth, Harriet Tubman, Lucretia Mott, Lucy Stone. USCIS list (question 99): Susan B. Anthony · Elizabeth Cady Stanton · Sojourner Truth · Harriet Tubman · Lucretia Mott · Lucy Stone.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 99 lists "Susan B. Anthony" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 99.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q100
   objective: AMHIST-C
   concepts:
@@ -2120,17 +2848,25 @@ items:
   response_spec:
     options:
     - Civil War
+    - World War II
     - War of 1812
     - Mexican-American War
-    - World War II
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'The other three were fought in the 1800s. USCIS list (question 100): World War I · World War II · Korean War · Vietnam War · (Persian) Gulf War.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 100 lists "World War II" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 100.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q101
   objective: AMHIST-C
   concepts:
@@ -2142,18 +2878,26 @@ items:
   prompt: Why did the United States enter World War I?
   response_spec:
     options:
-    - To support the Allied Powers
     - Because Japan attacked Pearl Harbor
     - To stop the spread of communism
     - To force Iraq out of Kuwait
+    - To support the Allied Powers
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: 'Also accepted: because Germany attacked U.S. ships. Pearl Harbor led to World War II. USCIS list (question 101): Because Germany attacked U.S. (civilian) ships · To support the Allied Powers (England, France, Italy, and Russia) · To oppose the Central Powers (Germany, Austria-Hungary, the Ottoman Empire, and Bulgaria).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 101 lists "To support the Allied Powers (England, France, Italy, and Russia)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 101.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q102
   objective: AMHIST-C
   concepts:
@@ -2165,18 +2909,26 @@ items:
   prompt: When did all women get the right to vote?
   response_spec:
     options:
-    - '1776'
     - '1920'
+    - '1776'
     - '1865'
     - '1965'
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: 'With the 19th Amendment, after World War I. USCIS list (question 102): 1920 · After World War I · (With the) 19th Amendment.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 102 lists "1920" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 102.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q103
   objective: AMHIST-C
   concepts:
@@ -2189,17 +2941,25 @@ items:
   response_spec:
     options:
     - A war between the North and the South
-    - A movement to end racial discrimination
     - Longest economic recession in modern history
+    - A movement to end racial discrimination
     - A time of fast growth in farming
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: 'It began with the stock market crash of 1929. USCIS list (question 103): Longest economic recession in modern history.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 103 lists "Longest economic recession in modern history" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 103.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q104
   objective: AMHIST-C
   concepts:
@@ -2223,6 +2983,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 104 lists "Stock market crash of 1929" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 104.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q105
   objective: AMHIST-C
   concepts:
@@ -2234,18 +3002,26 @@ items:
   prompt: Who was president during the Great Depression and World War II?
   response_spec:
     options:
-    - Franklin Roosevelt
     - Abraham Lincoln
     - Dwight Eisenhower
+    - Franklin Roosevelt
     - Woodrow Wilson
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Franklin Roosevelt led the country through both. USCIS list (question 105): (Franklin) Roosevelt.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 105 lists "(Franklin) Roosevelt" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 105.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q106
   objective: AMHIST-C
   concepts:
@@ -2258,17 +3034,25 @@ items:
   response_spec:
     options:
     - To stop the spread of communism
-    - Japanese attacked Pearl Harbor
     - To force Iraq out of Kuwait
+    - Japanese attacked Pearl Harbor
     - To win independence from Britain
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: 'Also accepted: to support the Allied Powers, to oppose the Axis Powers. USCIS list (question 106): (Bombing of) Pearl Harbor · Japanese attacked Pearl Harbor · To support the Allied Powers (England, France, and Russia) · To oppose the Axis Powers (Germany, Italy, and Japan).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 106 lists "Japanese attacked Pearl Harbor" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 106.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q107
   objective: AMHIST-C
   concepts:
@@ -2282,16 +3066,24 @@ items:
     options:
     - President during the Civil War
     - Writer of the Constitution
-    - General during World War II
     - First Secretary of State
+    - General during World War II
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'Eisenhower was also the 34th president and signed the law that created the Interstate highways. USCIS list (question 107): General during World War II · President at the end of (during) the Korean War · 34th president of the United States · Signed the Federal-Aid Highway Act of 1956 (Created the Interstate System).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 107 lists "General during World War II" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 107.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q108
   objective: AMHIST-C
   concepts:
@@ -2315,6 +3107,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 108 lists "Soviet Union" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 108.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q109
   objective: AMHIST-C
   concepts:
@@ -2326,18 +3126,26 @@ items:
   prompt: During the Cold War, what was one main concern of the United States?
   response_spec:
     options:
-    - Communism
     - Slavery
     - High taxes from Britain
+    - Communism
     - The Great Depression
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Also accepted: nuclear war. USCIS list (question 109): Communism · Nuclear war.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 109 lists "Communism" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 109.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q110
   objective: AMHIST-C
   concepts:
@@ -2350,17 +3158,25 @@ items:
   response_spec:
     options:
     - To force Iraq out of Kuwait
-    - To stop the spread of communism
     - Because Germany attacked U.S. ships
     - To win independence from Britain
+    - To stop the spread of communism
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'The same answer is given for the Vietnam War. USCIS list (question 110): To stop the spread of communism.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 110 lists "To stop the spread of communism" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 110.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q111
   objective: AMHIST-C
   concepts:
@@ -2374,16 +3190,24 @@ items:
     options:
     - Because Japan attacked Pearl Harbor
     - To buy land from France
-    - To stop the spread of communism
     - To end the Great Depression
+    - To stop the spread of communism
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'The same answer is given for the Korean War. USCIS list (question 111): To stop the spread of communism.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 111 lists "To stop the spread of communism" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 111.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q112
   objective: AMHIST-C
   concepts:
@@ -2397,16 +3221,24 @@ items:
     options:
     - Fought for independence from Britain
     - Fought to end the Cold War
-    - Fought to lower federal taxes
     - Fought to end racial discrimination
+    - Fought to lower federal taxes
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: 'Martin Luther King, Jr. was one of its leaders. USCIS list (question 112): Fought to end racial discrimination.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 112 lists "Fought to end racial discrimination" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 112.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q113
   objective: AMHIST-C
   concepts:
@@ -2418,18 +3250,26 @@ items:
   prompt: Martin Luther King, Jr. is famous for many things. Which of these is one?
   response_spec:
     options:
-    - Fought for civil rights
     - Wrote the Declaration of Independence
     - Led the Union Army
     - Bought the Louisiana Territory
+    - Fought for civil rights
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: 'Also accepted: worked for equality for all Americans. USCIS list (question 113): Fought for civil rights · Worked for equality for all Americans · Worked to ensure that people would "not be judged by the color of their skin, but by the content of their character".'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 113 lists "Fought for civil rights" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 113.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q114
   objective: AMHIST-C
   concepts:
@@ -2453,6 +3293,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 114 lists "To force the Iraqi military from Kuwait" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 114.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q115
   objective: AMHIST-C
   concepts:
@@ -2466,16 +3314,24 @@ items:
     options:
     - Japan attacked Pearl Harbor
     - The stock market crashed
-    - Terrorists attacked the United States
     - The Civil War began
+    - Terrorists attacked the United States
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 'Terrorists crashed planes into the World Trade Center, the Pentagon and a field in Pennsylvania. USCIS list (question 115): Terrorists attacked the United States · Terrorists took over two planes and crashed them into the World Trade Center in New York City · Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia · Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 115 lists "Terrorists attacked the United States" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 115.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q116
   objective: AMHIST-C
   concepts:
@@ -2499,6 +3355,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 116 lists "War in Afghanistan" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 116.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q117
   objective: AMHIST-C
   concepts:
@@ -2510,18 +3374,26 @@ items:
   prompt: Which of these is an American Indian tribe in the United States?
   response_spec:
     options:
-    - Cherokee
     - Zulu
     - Maori
+    - Cherokee
     - Inca
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'The Zulu are in southern Africa, the Maori in New Zealand, and the Inca empire was in South America. USCIS list (question 117): 25 answers, including Apache, Blackfeet, Cayuga, Cherokee, Cheyenne, Chippewa.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 117 lists "Cherokee" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 117.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q118
   objective: AMHIST-C
   concepts:
@@ -2545,6 +3417,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 118 lists "Light bulb" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 118.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q119
   objective: SYMHOL-1
   concepts:
@@ -2556,18 +3436,26 @@ items:
   prompt: What is the capital of the United States?
   response_spec:
     options:
+    - Washington, D.C.
     - New York City
     - Chicago
-    - Washington, D.C.
     - Boston
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'D.C. stands for District of Columbia. USCIS list (question 119): Washington, D.C..'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 119 lists "Washington, D.C." as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 119.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q120
   objective: SYMHOL-1
   concepts:
@@ -2579,18 +3467,26 @@ items:
   prompt: Where is the Statue of Liberty?
   response_spec:
     options:
+    - New York Harbor
     - Boston Harbor
     - San Francisco Bay
     - Los Angeles
-    - New York Harbor
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'It stands on Liberty Island. USCIS list (question 120): New York (Harbor) · Liberty Island [Also acceptable are New Jersey, near New York City, and on the Hudson (River).].'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 120 lists "New York (Harbor)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 120.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q121
   objective: SYMHOL-1
   concepts:
@@ -2614,6 +3510,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 121 lists "(Because there were) 13 original colonies" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 121.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q122
   objective: SYMHOL-1
   concepts:
@@ -2626,17 +3530,25 @@ items:
   response_spec:
     options:
     - One star for each president
-    - One star for each state
     - One star for each war
     - One star for each amendment
+    - One star for each state
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'There are 50 states. USCIS list (question 122): (Because there is) one star for each state · (Because) each star represents a state · (Because there are) 50 states.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 122 lists "(Because there is) one star for each state" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 122.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q123
   objective: SYMHOL-1
   concepts:
@@ -2649,17 +3561,25 @@ items:
   response_spec:
     options:
     - America the Beautiful
-    - God Bless America
     - The Star-Spangled Banner
+    - God Bless America
     - My Country, 'Tis of Thee
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: 'The other three are well-known patriotic songs, not the anthem. USCIS list (question 123): The Star-Spangled Banner.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 123 lists "The Star-Spangled Banner" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 123.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q124
   objective: SYMHOL-1
   concepts:
@@ -2671,18 +3591,26 @@ items:
   prompt: The Nation's first motto was "E Pluribus Unum." What does that mean?
   response_spec:
     options:
+    - Out of many, one
     - Liberty for all
     - Land of the free
     - In God we trust
-    - Out of many, one
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: '"In God we trust" is a different motto. USCIS list (question 124): Out of many, one · We all become one.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 124 lists "Out of many, one" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 124.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q125
   objective: SYMHOL-1
   concepts:
@@ -2694,18 +3622,26 @@ items:
   prompt: What is Independence Day?
   response_spec:
     options:
-    - A holiday to celebrate U.S. independence
     - A holiday to honor soldiers who died
+    - A holiday to celebrate U.S. independence
     - A holiday to honor workers
     - A holiday to give thanks for the harvest
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'Independence Day is July 4. Also accepted: the country''s birthday. USCIS list (question 125): A holiday to celebrate U.S. independence (from Britain) · The country''s birthday.'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 125 lists "A holiday to celebrate U.S. independence (from Britain)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 125.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q126
   objective: SYMHOL-1
   concepts:
@@ -2729,6 +3665,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 126 lists "Labor Day" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 126.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q127
   objective: SYMHOL-1
   concepts:
@@ -2752,6 +3696,14 @@ items:
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 127 lists "A holiday to honor soldiers who died in military service" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 127.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved
 - id: civ25-q128
   objective: SYMHOL-1
   concepts:
@@ -2764,14 +3716,22 @@ items:
   response_spec:
     options:
     - A holiday to honor soldiers who died in military service
+    - A holiday to honor people who have served in the U.S. military
     - A holiday to celebrate U.S. independence
     - A holiday to honor the first president
-    - A holiday to honor people who have served in the U.S. military
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Veterans Day honors everyone who served; Memorial Day honors those who died. USCIS list (question 128): A holiday to honor people in the (U.S.) military · A holiday to honor people who have served (in the U.S. military).'
   difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
     key_rationale: USCIS M-1778 (2025) question 128 lists "A holiday to honor people who have served (in the U.S. military)" as an answer, and the key restates it. None of the other options is on USCIS's list of answers for question 128.
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-sonnet-5-5
+    reviewer_ref: ai-review:claude-sonnet-5-5
+    reviewer_qualification: 'Separate model from the author; answered every item blind from keyless copies before opening the keys, then checked each key against the official USCIS list (data/source_texts/uscis-civics-2025-m1778.json) or the cited CFPB page, and each distractor for being arguably right; two passes. Rights: USCIS and CFPB public-domain text, registry entries approved. Evidence: content/practice/reviews/2026-12-11/fio13/'
+    reviewed_on: '2026-12-11'
+    rights_review_status: approved
+    review_status: approved

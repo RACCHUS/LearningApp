@@ -374,11 +374,11 @@ domains:
         - building-credit
         citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get and keep a good credit score? (2026-10-29)'
       - id: cfpb-cs-1-h
-        question_text: Many experts recommend using less than what share of your total credit limit?
+        question_text: Many experts give a figure for how much of your total credit limit to use, at most. What is that figure?
         options:
-        - 90 percent
-        - 75 percent
-        - 50 percent
+        - 100 percent
+        - 80 percent
+        - 60 percent
         - 30 percent
         correct_answer: 3
         type: mcq
@@ -408,7 +408,7 @@ domains:
         - It sets your interest rate to the highest level
         correct_answer: 0
         type: mcq
-        explanation: Scoring formulas read recent applications as a sign that you need credit, so many at once can look like financial setbacks. Only apply for credit you need.
+        explanation: Scoring formulas look at your recent credit activity as a signal of your need for credit. If you apply for a lot of credit in a short time, it may look to lenders like you are dealing with financial setbacks.
         concept_slugs:
         - building-credit
         citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get and keep a good credit score? (2026-10-29)'

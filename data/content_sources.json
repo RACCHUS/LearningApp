@@ -438,9 +438,9 @@
       ],
       "attribution": "Source: U.S. Citizenship and Immigration Services, {title}, {section_url}. Changes: {changes}.",
       "reuse_terms_audit": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
-      "status": "proposed",
-      "decided_by": null,
-      "notes": "Under the policy's 'Multimedia Terms of Use' section. Answers that change with elections or appointments (the President, Vice President, Speaker, Chief Justice, your senators, representative and governor, your state capital) are never copied as answers: lessons point to https://www.uscis.gov/citizenship/testupdates. Not legal advice and not affiliated with USCIS."
+      "status": "approved",
+      "decided_by": "AI 2026-12-11 under the owner's delegation (FIO-13): terms page read and quoted in data/rights_audits/2026-12-11_fio13_public_domain_sources.json; independent review by a different model data/external_resources/reviews/2026-12-11_fio13-sources.json",
+      "notes": "Under the policy's 'Multimedia Terms of Use' tab (in 'Other Policies'; checked in a browser on 2026-12-11). The page says 'public information' and 'may be distributed or copied'; with 17 U.S.C. 105 (works of the U.S. government have no copyright) that is the public-domain basis. The prefix covers the whole site because licensed images have no path of their own: LearningApp copies no images from uscis.gov. Answers that change with elections or appointments (the President, Vice President, Speaker, Chief Justice, your senators, representative and governor, your state capital) are never copied as answers: lessons point to https://www.uscis.gov/citizenship/testupdates. Not legal advice and not affiliated with USCIS."
     },
     {
       "id": "cfpb",
@@ -474,8 +474,8 @@
       ],
       "attribution": "Source: Consumer Financial Protection Bureau, {title}, {section_url}. Changes: {changes}.",
       "reuse_terms_audit": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
-      "status": "proposed",
-      "decided_by": null,
+      "status": "approved",
+      "decided_by": "AI 2026-12-11 under the owner's delegation (FIO-13): terms page read and quoted in data/rights_audits/2026-12-11_fio13_public_domain_sources.json; independent review by a different model data/external_resources/reviews/2026-12-11_fio13-sources.json",
       "notes": "Policy section 'Copyright and trademark' (page revised December 2023, last modified 2024-12-12). Money rules and limits in the guides change (for example how often credit reports are free), so lessons built on them carry the page's last-reviewed date and are checked again at the manifest's review date. Not financial or legal advice and not affiliated with the CFPB."
     },
     {
@@ -483,13 +483,14 @@
       "publisher": "MedlinePlus, U.S. National Library of Medicine",
       "title": "MedlinePlus public-domain content (health topic summaries, medical tests, genetics summaries, healthy recipes, NLM illustrations and videos)",
       "url_prefixes": [
-        "https://medlineplus.gov/"
+        "https://medlineplus.gov/",
+        "https://www.nlm.nih.gov/medlineplus/"
       ],
       "license": "public_domain_us_gov",
       "license_evidence": {
         "url": "https://medlineplus.gov/about/using/usingcontent/",
         "checked_at": "2026-12-11",
-        "statement": "Works produced by the federal government are not copyrighted under U.S. law. You may reproduce, redistribute, and link freely to non-copyrighted content, including on social media. MedlinePlus information that is in the public domain includes the following areas, in both English and Spanish: MedlinePlus homepage; Summaries on health topic pages; Medical test information; Summaries on Genetics pages, including health condition, gene, and chromosome pages and the Help Me Understand Genetics handbook.; Illustrations with the \"U.S. National Library of Medicine\" watermark and credit.; Healthy recipes; MedlinePlus videos; Tutorials: Understanding Medical Words and Evaluating Health Information"
+        "statement": "Works produced by the federal government are not copyrighted under U.S. law. You may reproduce, redistribute, and link freely to non-copyrighted content, including on social media. [...] MedlinePlus information that is in the public domain includes the following areas, in both English and Spanish: MedlinePlus homepage [...] Summaries on health topic pages [...] Medical test information [...] Summaries on Genetics pages, including health condition, gene, and chromosome pages and the Help Me Understand Genetics handbook. [...] Illustrations with the \"U.S. National Library of Medicine\" watermark and credit. [...] Healthy recipes [...] MedlinePlus videos [...] Tutorials: Understanding Medical Words and Evaluating Health Information"
       },
       "allowed_uses": [
         "link",
@@ -500,7 +501,7 @@
         "ai_transform"
       ],
       "may_copy": [
-        "Only the areas the terms page lists as public domain: the summaries on health topic pages, medical test information, the summaries on Genetics pages and the Help Me Understand Genetics handbook, illustrations with the NLM watermark and credit, healthy recipes, MedlinePlus videos, and the two tutorials",
+        "Only the areas the terms page lists as public domain: the summaries on health topic pages, medical test information, the summaries on Genetics pages and the Help Me Understand Genetics handbook, healthy recipes, MedlinePlus videos, and the two tutorials. Illustrations with the NLM watermark and credit are public domain too, but this registry files every MedlinePlus image as link only (medlineplus-images), so none are copied",
         "Credit as the page asks: \"Source: MedlinePlus, National Library of Medicine.\""
       ],
       "link_only": [
@@ -512,8 +513,8 @@
       ],
       "attribution": "Source: MedlinePlus, National Library of Medicine. {title}, {section_url}. Changes: {changes}.",
       "reuse_terms_audit": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
-      "status": "proposed",
-      "decided_by": null,
+      "status": "approved",
+      "decided_by": "AI 2026-12-11 under the owner's delegation (FIO-13): terms page read and quoted in data/rights_audits/2026-12-11_fio13_public_domain_sources.json; independent review by a different model data/external_resources/reviews/2026-12-11_fio13-sources.json",
       "notes": "Health is high stakes (ingestion plan v1.2 §9.2, T3): lessons built on these summaries stay teaching-only, with no graded checks, until a person reviews them. The longer prefixes below register the copyrighted parts of the site as link only. The terms also forbid framing MedlinePlus so it appears under another address, and loading its copyrighted content into a health IT system. Not medical advice and not endorsed by NLM."
     },
     {
@@ -522,7 +523,9 @@
       "title": "A.D.A.M. Medical Encyclopedia on MedlinePlus",
       "url_prefixes": [
         "https://medlineplus.gov/ency/",
-        "https://medlineplus.gov/spanish/ency/"
+        "https://medlineplus.gov/spanish/ency/",
+        "https://www.nlm.nih.gov/medlineplus/ency/",
+        "https://www.nlm.nih.gov/medlineplus/spanish/ency/"
       ],
       "license": "proprietary",
       "license_evidence": {
@@ -546,7 +549,9 @@
       "title": "MedlinePlus drug, herb and supplement information",
       "url_prefixes": [
         "https://medlineplus.gov/druginfo/",
-        "https://medlineplus.gov/spanish/druginfo/"
+        "https://medlineplus.gov/spanish/druginfo/",
+        "https://www.nlm.nih.gov/medlineplus/druginfo/",
+        "https://www.nlm.nih.gov/medlineplus/spanish/druginfo/"
       ],
       "license": "proprietary",
       "license_evidence": {
@@ -570,7 +575,9 @@
       "title": "Images on MedlinePlus pages",
       "url_prefixes": [
         "https://medlineplus.gov/images/",
-        "https://medlineplus.gov/ency/images/"
+        "https://medlineplus.gov/spanish/images/",
+        "https://medlineplus.gov/ency/images/",
+        "https://www.nlm.nih.gov/medlineplus/images/"
       ],
       "license": "proprietary",
       "license_evidence": {

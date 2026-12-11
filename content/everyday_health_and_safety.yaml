@@ -110,7 +110,7 @@ domains:
         block_type: markdown
         content:
           text: |-
-            Germs in food can make people sick (foodborne illness). Safe steps when you shop, store, prepare and cook food prevent most of it. There are **four basic steps** at home:
+            Germs in food can make people sick (foodborne illness). Safe steps when you shop, store, prepare and cook food can prevent foodborne illness. There are **four basic steps** at home:
 
             | Step | What to do |
             |---|---|
@@ -130,7 +130,7 @@ domains:
         block_type: practice_prompt
         content:
           prompt: You've just cut raw chicken on a cutting board. You want to slice tomatoes for a salad next. What should you do first?
-          answer: 'Separate: don''t let germs from the raw chicken reach the tomatoes. Use a different board, or Clean the board, knife and your hands well before slicing the tomatoes.'
+          answer: 'Separate: keep raw foods away from other foods, because germs can spread from one food to another. Clean: wash your hands, counters and cooking tools.'
       - sort_order: 4
         block_type: practice_prompt
         content:
