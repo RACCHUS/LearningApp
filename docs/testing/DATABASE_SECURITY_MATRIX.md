@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 172 test files, 4705 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 173 test files, 4710 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -28,12 +28,13 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 4 | 465 | 4 | 0 | 223 | 19 | 3 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 84 | 2244 | 31 | 47 | 616 | 177 | 9 |
+| Other | 85 | 2249 | 31 | 47 | 616 | 177 | 9 |
 
 ## Files with no security signal
 
 No denial, privilege or RLS check and fewer than two identity switches. These may be integrity, performance or contract tests rather than security tests. Review whether their area needs a negative-path check.
 
+- `ai_chat_handoff_flag_test.sql` (Other, 5 assertions)
 - `ana_001a_legacy_progress_repro_test.sql` (Learner progress & events, 5 assertions)
 - `ana_006_rls_initplan_test.sql` (Other, 4 assertions)
 - `assessment_numeric_entry_grading_test.sql` (Assessment, grading & simulation, 14 assertions)
@@ -146,6 +147,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `manager_mode_schools_test.sql` | People & Manager mode | 146 | anon, authenticated | 1 | 68 | 3 | 0 |
 | `manager_mode_test.sql` | People & Manager mode | 91 | anon, authenticated | 1 | 45 | 5 | 1 |
 | `schema_drift_backfill_test.sql` | Schema integrity | 8 | — | 0 | 0 | 0 | 0 |
+| `ai_chat_handoff_flag_test.sql` | Other | 5 | — | 0 | 0 | 0 | 0 |
 | `ai_managed_free_tier_test.sql` | Other | 29 | anon, authenticated | 3 | 6 | 0 | 0 |
 | `ana_006_rls_initplan_test.sql` | Other | 4 | — | 0 | 0 | 0 | 0 |
 | `ana_007_account_erasure_test.sql` | Other | 34 | anon, authenticated | 3 | 8 | 1 | 0 |

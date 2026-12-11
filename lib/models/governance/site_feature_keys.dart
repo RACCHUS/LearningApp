@@ -104,6 +104,7 @@ abstract final class SiteFeatureKeys {
       'learning.deadline_reminders';
   static const String learningDateTools = 'learning.date_tools';
   static const String learningGoalFinder = 'learning.goal_finder';
+  static const String learningAiChatHandoff = 'learning.ai_chat_handoff';
 
   static const Set<String> all = {
     telFast,
@@ -179,6 +180,7 @@ abstract final class SiteFeatureKeys {
     learningDeadlineReminders,
     learningDateTools,
     learningGoalFinder,
+    learningAiChatHandoff,
     contentSchoolsAndPrograms,
     contentPathwayDirectory,
     contentStateDirectory,
