@@ -1,0 +1,1474 @@
+{
+  "schema_version": 1,
+  "wave": 3,
+  "area": "hobbies",
+  "about": "Topic directory, hobbies, arts and music, and games (figure-it-out plan §7, FIO-10 wave 3). Our own reviewed list: there is no official one. Names and page titles are shown as-is. Every link was opened on the date in checked. Sources only under plan §11; publishers whose terms forbid linking without permission are not linked. Checked by tool/verify_topic_directory.py.",
+  "entries": [
+    {
+      "id": "gardening",
+      "name": "Gardening",
+      "also_called": [
+        "Home gardening",
+        "Yard and garden",
+        "Backyard gardening"
+      ],
+      "picture": "🌻",
+      "spoken": "Gardening",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Guides for beginning gardeners",
+          "url": "https://extension.oregonstate.edu/collection/guides-beginning-gardeners",
+          "source": "oregon-state-university",
+          "signup": false
+        },
+        {
+          "title": "Gardening in Minnesota",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota",
+          "source": "university-of-minnesota",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "growing-vegetables",
+        "composting",
+        "houseplants"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "growing-vegetables",
+      "name": "Growing vegetables",
+      "also_called": [
+        "Vegetable gardening",
+        "Veggie garden",
+        "Kitchen garden",
+        "Growing food"
+      ],
+      "picture": "🥕",
+      "spoken": "Growing vegetables",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Vegetables for the Home Garden",
+          "url": "https://extension.umd.edu/resource/vegetables-home-garden/",
+          "source": "university-of-maryland-extension",
+          "signup": false
+        },
+        {
+          "title": "Guides for beginning gardeners",
+          "url": "https://extension.oregonstate.edu/collection/guides-beginning-gardeners",
+          "source": "oregon-state-university",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "canning-and-preserving"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "houseplants",
+      "name": "Houseplants",
+      "also_called": [
+        "Indoor plants",
+        "House plants",
+        "Caring for houseplants",
+        "Plant care"
+      ],
+      "picture": "🪴",
+      "spoken": "Houseplants",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Care | Houseplants",
+          "url": "https://extension.illinois.edu/houseplants/care",
+          "source": "university-of-illinois-extension",
+          "signup": false
+        },
+        {
+          "title": "Houseplant Care",
+          "url": "https://extension.okstate.edu/fact-sheets/houseplant-care",
+          "source": "oklahoma-state-university",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "composting",
+      "name": "Composting",
+      "also_called": [
+        "Home composting",
+        "Compost",
+        "Backyard composting",
+        "Worm composting"
+      ],
+      "picture": "♻️",
+      "spoken": "Composting",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Composting At Home",
+          "url": "https://www.epa.gov/recycle/composting-home",
+          "source": "us-environmental-protection",
+          "signup": false
+        },
+        {
+          "title": "Home Composting: A Guide for Home Gardeners",
+          "url": "https://extension.psu.edu/home-composting-a-guide-for-home-gardeners",
+          "source": "penn-state-extension",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "baking",
+      "name": "Baking",
+      "also_called": [
+        "Bread baking",
+        "Home baking",
+        "Learn to bake",
+        "Baking bread"
+      ],
+      "picture": "🍞",
+      "spoken": "Baking",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "canning-and-preserving",
+      "name": "Canning and preserving food",
+      "also_called": [
+        "Canning",
+        "Home canning",
+        "Food preservation",
+        "Pickling",
+        "Making jam"
+      ],
+      "picture": "🫙",
+      "spoken": "Canning and preserving food",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Canning",
+          "url": "https://nchfp.uga.edu/how/can",
+          "source": "national-center-for-home-food",
+          "signup": false
+        },
+        {
+          "title": "About the USDA Guide to Home Canning, 2015 revision",
+          "url": "https://nchfp.uga.edu/resources/entry/about-the-usda-guide-to-home-canning-2015-revision",
+          "source": "national-center-for-home-food",
+          "signup": false
+        },
+        {
+          "title": "Jams & Jellies",
+          "url": "https://nchfp.uga.edu/how/make-jam-jelly",
+          "source": "national-center-for-home-food",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "sewing",
+      "name": "Sewing",
+      "also_called": [
+        "Learn to sew",
+        "Machine sewing",
+        "Hand sewing",
+        "Mending clothes"
+      ],
+      "picture": "🧵",
+      "spoken": "Sewing",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "leads_to": [
+        "quilting"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "knitting",
+      "name": "Knitting",
+      "also_called": [
+        "Learn to knit",
+        "Knit",
+        "Hand knitting"
+      ],
+      "picture": "🧶",
+      "spoken": "Knitting",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "leads_to": [
+        "crochet"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "crochet",
+      "name": "Crochet",
+      "also_called": [
+        "Crocheting",
+        "Learn to crochet",
+        "Amigurumi"
+      ],
+      "picture": "🧶",
+      "spoken": "Crochet",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "quilting",
+      "name": "Quilting",
+      "also_called": [
+        "Quilt making",
+        "Patchwork",
+        "Quilts"
+      ],
+      "picture": "🪡",
+      "spoken": "Quilting",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "woodworking",
+      "name": "Woodworking",
+      "also_called": [
+        "Woodwork",
+        "Carpentry",
+        "Wood crafts",
+        "Furniture making"
+      ],
+      "picture": "🪚",
+      "spoken": "Woodworking",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "home-repair",
+      "name": "Home repair (DIY)",
+      "also_called": [
+        "DIY",
+        "Home maintenance",
+        "Fixing things at home",
+        "Handyman skills"
+      ],
+      "picture": "🔨",
+      "spoken": "Home repair (DIY)",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Preventative Home Maintenance",
+          "url": "https://content.ces.ncsu.edu/preventative-home-maintenance",
+          "source": "nc-state-extension",
+          "signup": false
+        },
+        {
+          "title": "Home maintenance and safety",
+          "url": "https://extension.umn.edu/garden-and-home/home-maintenance/home-maintenance-and-safety",
+          "source": "university-of-minnesota",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "car-maintenance",
+      "name": "Car maintenance",
+      "also_called": [
+        "Car care",
+        "Auto maintenance",
+        "Basic car repair",
+        "Vehicle maintenance"
+      ],
+      "picture": "🚗",
+      "spoken": "Car maintenance",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Winter Weather Driving Tips: Prepare Your Vehicle",
+          "url": "https://www.nhtsa.gov/winter-driving-tips",
+          "source": "national-highway-traffic-safety",
+          "signup": false
+        },
+        {
+          "title": "Tire Safety Ratings and Awareness",
+          "url": "https://www.nhtsa.gov/vehicle-safety/tires",
+          "source": "national-highway-traffic-safety",
+          "signup": false
+        },
+        {
+          "title": "Auto Repair Basics",
+          "url": "https://consumer.ftc.gov/articles/0211-auto-repair-basics",
+          "source": "ftc",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "also_called": [
+        "Digital photography",
+        "Taking photos",
+        "Camera skills",
+        "Photo taking"
+      ],
+      "picture": "📷",
+      "spoken": "Photography",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Learning Digital Photography",
+          "url": "https://idaho.pressbooks.pub/learningdigitalphotography/",
+          "source": "north-idaho-college",
+          "signup": false
+        },
+        {
+          "title": "Process and Product: Photography",
+          "url": "https://www.nga.gov/educational-resources/process-and-product/process-and-product-photography",
+          "source": "national-gallery-of-art",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "birdwatching",
+      "name": "Birdwatching",
+      "also_called": [
+        "Birding",
+        "Bird watching",
+        "Bird identification",
+        "Birder"
+      ],
+      "picture": "🐦",
+      "spoken": "Birdwatching",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Building Skills: The 4 Keys to Bird Identification",
+          "url": "https://www.allaboutbirds.org/news/building-skills-the-4-keys-to-bird-identification/",
+          "source": "cornell-lab-of-ornithology",
+          "signup": false
+        },
+        {
+          "title": "eBird Essentials",
+          "url": "https://academy.allaboutbirds.org/product/ebird-essentials/",
+          "source": "cornell-lab-of-ornithology",
+          "signup": true
+        },
+        {
+          "title": "How to Start Birding",
+          "url": "https://www.audubon.org/birding/how-to-start-birding",
+          "source": "national-audubon-society",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "photography"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "stargazing",
+      "name": "Stargazing (astronomy)",
+      "also_called": [
+        "Amateur astronomy",
+        "Skywatching",
+        "Night sky"
+      ],
+      "picture": "🔭",
+      "spoken": "Stargazing (astronomy)",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Skywatching Tips From NASA",
+          "url": "https://science.nasa.gov/skywatching/",
+          "source": "nasa",
+          "signup": false
+        },
+        {
+          "title": "Skywatching | Tips & Guides",
+          "url": "https://science.nasa.gov/skywatching/tips-guides/",
+          "source": "nasa",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "fishing",
+      "name": "Fishing",
+      "also_called": [
+        "Learn to fish",
+        "Angling",
+        "Freshwater fishing"
+      ],
+      "picture": "🎣",
+      "spoken": "Fishing",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "A Guide to Fishing for the First Time",
+          "url": "https://www.fws.gov/story/guide-fishing-first-time",
+          "source": "us-fish-wildlife-service",
+          "signup": false
+        },
+        {
+          "title": "Fishing Tips and Videos",
+          "url": "https://secure.in.gov/dnr/fish-and-wildlife/education-programs/learn-to-fish/fishing-tips-and-videos/",
+          "source": "indiana-department-of-natural",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "camping",
+      "name": "Camping",
+      "also_called": [
+        "Tent camping",
+        "Campground camping",
+        "Backcountry camping"
+      ],
+      "picture": "🏕️",
+      "spoken": "Camping",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "How to Camp",
+          "url": "https://www.nps.gov/subjects/camping/how-to-camp.htm",
+          "source": "national-park-service",
+          "signup": false
+        },
+        {
+          "title": "Camping",
+          "url": "https://www.nps.gov/subjects/camping/index.htm",
+          "source": "national-park-service",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "hiking"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "hiking",
+      "name": "Hiking",
+      "also_called": [
+        "Trail hiking",
+        "Day hiking",
+        "Backpacking"
+      ],
+      "picture": "🥾",
+      "spoken": "Hiking",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Hike Smart",
+          "url": "https://www.nps.gov/articles/hiking-safety.htm",
+          "source": "national-park-service",
+          "signup": false
+        },
+        {
+          "title": "Ten Essentials",
+          "url": "https://www.nps.gov/articles/10essentials.htm",
+          "source": "national-park-service",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "geocaching",
+        "camping"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "geocaching",
+      "name": "Geocaching",
+      "also_called": [
+        "GPS treasure hunt",
+        "Caching"
+      ],
+      "picture": "🧭",
+      "spoken": "Geocaching",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Geocaching",
+          "url": "https://www.pa.gov/agencies/dcnr/recreation/what-to-do/geocaching",
+          "source": "pennsylvania-department-of",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "genealogy",
+      "name": "Genealogy (family history)",
+      "also_called": [
+        "Family history",
+        "Family tree",
+        "Ancestry research"
+      ],
+      "picture": "🌳",
+      "spoken": "Genealogy (family history)",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Learning Center and Resources",
+          "url": "https://www.familysearch.org/en/help/helpcenter/learning-center",
+          "source": "familysearch",
+          "signup": false
+        },
+        {
+          "title": "Start Your Genealogy Research",
+          "url": "https://www.archives.gov/research/genealogy/start-research",
+          "source": "national-archives-and-records",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "beekeeping",
+      "name": "Beekeeping",
+      "also_called": [
+        "Backyard bees",
+        "Honey bees",
+        "Apiculture"
+      ],
+      "picture": "🐝",
+      "spoken": "Beekeeping",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Getting Started in Beekeeping",
+          "url": "https://beelab.umn.edu/startbeekeeping",
+          "source": "university-of-minnesota",
+          "signup": false
+        },
+        {
+          "title": "Beekeeping",
+          "url": "https://extension.psu.edu/insects-pests-and-diseases/pollinators/beekeeping",
+          "source": "penn-state-extension",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "backyard-chickens",
+      "name": "Raising backyard chickens",
+      "also_called": [
+        "Backyard chickens",
+        "Keeping chickens",
+        "Backyard poultry",
+        "Chicken coop"
+      ],
+      "picture": "🐔",
+      "spoken": "Raising backyard chickens",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Raising chickens for eggs",
+          "url": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/raising-chickens-for-eggs",
+          "source": "university-of-minnesota",
+          "signup": false
+        },
+        {
+          "title": "Raising Backyard Poultry",
+          "url": "https://extension.usu.edu/poultry/backyard",
+          "source": "utah-state-university-extension",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "volunteering",
+      "name": "Volunteering",
+      "also_called": [
+        "Volunteer work",
+        "Community service",
+        "Volunteer",
+        "Giving back"
+      ],
+      "picture": "🤝",
+      "spoken": "Volunteering",
+      "kind": "hobby",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Volunteer",
+          "url": "https://www.americorps.gov/serve/volunteer",
+          "source": "americorps",
+          "signup": false
+        },
+        {
+          "title": "Volunteer.gov",
+          "url": "https://www.volunteer.gov/s/",
+          "source": "volunteer-gov",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "drawing",
+      "name": "Drawing",
+      "also_called": [
+        "Sketching",
+        "Learn to draw",
+        "Drawing basics",
+        "Pencil drawing"
+      ],
+      "picture": "✏️",
+      "spoken": "Drawing",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Process and Product: Drawing",
+          "url": "https://www.nga.gov/educational-resources/process-and-product/process-and-product-drawing",
+          "source": "national-gallery-of-art",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "painting"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "painting",
+      "name": "Painting",
+      "also_called": [
+        "Learn to paint",
+        "Watercolor",
+        "Acrylic painting",
+        "Oil painting"
+      ],
+      "picture": "🎨",
+      "spoken": "Painting",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Process and Product: Painting",
+          "url": "https://www.nga.gov/educational-resources/process-and-product/process-and-product-painting",
+          "source": "national-gallery-of-art",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "art-history"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "art-history",
+      "name": "Art history",
+      "also_called": [
+        "History of art",
+        "Art appreciation",
+        "Western art",
+        "Famous paintings"
+      ],
+      "picture": "🖼️",
+      "spoken": "Art history",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Art history",
+          "url": "https://www.khanacademy.org/humanities/art-history",
+          "source": "khan-academy",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "pottery",
+      "name": "Pottery and ceramics",
+      "also_called": [
+        "Pottery",
+        "Ceramics",
+        "Clay",
+        "Wheel throwing"
+      ],
+      "picture": "🏺",
+      "spoken": "Pottery and ceramics",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "calligraphy",
+      "name": "Calligraphy and hand lettering",
+      "also_called": [
+        "Calligraphy",
+        "Hand lettering",
+        "Brush lettering",
+        "Penmanship"
+      ],
+      "picture": "🖋️",
+      "spoken": "Calligraphy and hand lettering",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "creative-writing",
+      "name": "Creative writing",
+      "also_called": [
+        "Fiction writing",
+        "Short stories",
+        "Writing stories",
+        "Story writing"
+      ],
+      "picture": "📝",
+      "spoken": "Creative writing",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Creative Writing Introduction",
+          "url": "https://owl.purdue.edu/owl/subject_specific_writing/creative_writing/index.html",
+          "source": "purdue-online-writing-lab",
+          "signup": false
+        },
+        {
+          "title": "Writing and Reading Short Stories",
+          "url": "https://ocw.mit.edu/courses/21w-755-writing-and-reading-short-stories-spring-2012/",
+          "source": "mit-opencourseware",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "poetry"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "poetry",
+      "name": "Poetry",
+      "also_called": [
+        "Writing poetry",
+        "Poems",
+        "Poetry writing",
+        "Reading poetry"
+      ],
+      "picture": "📜",
+      "spoken": "Poetry",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Writing and Reading Poems",
+          "url": "https://ocw.mit.edu/courses/21w-756-writing-and-reading-poems-fall-2006/",
+          "source": "mit-opencourseware",
+          "signup": false
+        },
+        {
+          "title": "Glossary of Poetic Terms",
+          "url": "https://poets.org/glossary",
+          "source": "academy-of-american-poets",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "music-theory",
+      "name": "Music theory",
+      "also_called": [
+        "Reading music",
+        "Music notation",
+        "Theory of music",
+        "Sheet music"
+      ],
+      "picture": "🎼",
+      "spoken": "Music theory",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Open Music Theory",
+          "url": "https://viva.pressbooks.pub/openmusictheory/",
+          "source": "open-music-theory",
+          "signup": false
+        },
+        {
+          "title": "Understanding Basic Music Theory (Schmidt-Jones)",
+          "url": "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Understanding_Basic_Music_Theory_(Schmidt-Jones)",
+          "source": "libretexts",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "guitar",
+        "piano"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "guitar",
+      "name": "Guitar",
+      "also_called": [
+        "Learn guitar",
+        "Acoustic guitar",
+        "Guitar lessons"
+      ],
+      "picture": "🎸",
+      "spoken": "Guitar",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Sight-Reading for Guitar",
+          "url": "https://press.rebus.community/sightreadingforguitar/",
+          "source": "rebus-community",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "ukulele"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "piano",
+      "name": "Piano",
+      "also_called": [
+        "Learn piano",
+        "Keyboard",
+        "Piano lessons"
+      ],
+      "picture": "🎹",
+      "spoken": "Piano",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "singing",
+      "name": "Singing",
+      "also_called": [
+        "Voice lessons",
+        "Learn to sing",
+        "Vocals",
+        "Choir singing"
+      ],
+      "picture": "🎤",
+      "spoken": "Singing",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ukulele",
+      "name": "Ukulele",
+      "also_called": [
+        "Uke",
+        "Learn ukulele"
+      ],
+      "picture": "🎶",
+      "spoken": "Ukulele",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "also_called": [
+        "Drumming",
+        "Drum kit",
+        "Percussion",
+        "Learn drums"
+      ],
+      "picture": "🥁",
+      "spoken": "Drums",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "making-music-on-a-computer",
+      "name": "Making music on a computer",
+      "also_called": [
+        "Music production",
+        "Beat making",
+        "Digital audio workstation",
+        "Electronic music",
+        "Home recording"
+      ],
+      "picture": "🎧",
+      "spoken": "Making music on a computer",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "EarSketch",
+          "url": "https://earsketch.gatech.edu/landing/",
+          "source": "earsketch",
+          "signup": false
+        },
+        {
+          "title": "Music and Technology: Recording Techniques and Audio Production",
+          "url": "https://ocw.mit.edu/courses/21m-380-music-and-technology-recording-techniques-and-audio-production-fall-2016/",
+          "source": "mit-opencourseware",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "dance",
+      "name": "Dance",
+      "also_called": [
+        "Dancing",
+        "Learn to dance",
+        "Ballroom dance",
+        "Dance lessons"
+      ],
+      "picture": "💃",
+      "spoken": "Dance",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "acting-and-theater",
+      "name": "Acting and theater",
+      "also_called": [
+        "Acting",
+        "Theatre",
+        "Drama",
+        "Stage acting"
+      ],
+      "picture": "🎭",
+      "spoken": "Acting and theater",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Foundations of Theater Practice",
+          "url": "https://ocw.mit.edu/courses/21m-611-foundations-of-theater-practice-fall-2009/",
+          "source": "mit-opencourseware",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "filmmaking",
+      "name": "Filmmaking",
+      "also_called": [
+        "Making films",
+        "Video production",
+        "Movie making",
+        "Animation"
+      ],
+      "picture": "🎬",
+      "spoken": "Filmmaking",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Pixar in a Box",
+          "url": "https://www.khanacademy.org/computing/pixar",
+          "source": "khan-academy",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "origami",
+      "name": "Origami",
+      "also_called": [
+        "Paper folding",
+        "Paper crafts"
+      ],
+      "picture": "🦢",
+      "spoken": "Origami",
+      "kind": "art_music",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Diagrams - Free",
+          "url": "https://origamiusa.org/diagrams/free",
+          "source": "origamiusa",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "chess",
+      "name": "Chess",
+      "also_called": [
+        "Learn chess",
+        "Chess rules",
+        "How to play chess",
+        "Chess for beginners"
+      ],
+      "picture": "♟️",
+      "spoken": "Chess",
+      "kind": "game",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Learn chess - by playing!",
+          "url": "https://lichess.org/learn",
+          "source": "lichess",
+          "signup": false
+        },
+        {
+          "title": "Practice - makes your chess perfect",
+          "url": "https://lichess.org/practice",
+          "source": "lichess",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "go"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "also_called": [
+        "Contract bridge",
+        "Bridge card game",
+        "Duplicate bridge"
+      ],
+      "picture": "🃏",
+      "spoken": "Bridge",
+      "kind": "game",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Learn",
+          "url": "https://acbl.org/learn/",
+          "source": "american-contract-bridge-league",
+          "signup": false
+        },
+        {
+          "title": "Play Bridge",
+          "url": "https://acbl.org/playbridge/",
+          "source": "american-contract-bridge-league",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "go",
+      "name": "Go (the board game)",
+      "also_called": [
+        "Baduk",
+        "Weiqi",
+        "Igo"
+      ],
+      "picture": "⚫",
+      "spoken": "Go (the board game)",
+      "kind": "game",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Learn to Play Go",
+          "url": "https://usgo.org/content.aspx?page_id=22&club_id=454497&module_id=550339",
+          "source": "american-go-association",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "checkers",
+      "name": "Checkers",
+      "also_called": [
+        "Draughts",
+        "English draughts",
+        "Checkers rules"
+      ],
+      "picture": "🔴",
+      "spoken": "Checkers",
+      "kind": "game",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "scrabble",
+      "name": "Scrabble",
+      "also_called": [
+        "Scrabble rules",
+        "Word games",
+        "Competitive Scrabble"
+      ],
+      "picture": "🔤",
+      "spoken": "Scrabble",
+      "kind": "game",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "crossword-puzzles",
+      "name": "Crossword puzzles",
+      "also_called": [
+        "Crosswords",
+        "Crossword",
+        "Cryptic crosswords"
+      ],
+      "picture": "📰",
+      "spoken": "Crossword puzzles",
+      "kind": "game",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "sudoku",
+      "name": "Sudoku",
+      "also_called": [
+        "Number puzzles",
+        "Logic puzzles"
+      ],
+      "picture": "🔢",
+      "spoken": "Sudoku",
+      "kind": "game",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "making-video-games",
+      "name": "Making video games",
+      "also_called": [
+        "Game development",
+        "Game design",
+        "Coding games",
+        "Game making"
+      ],
+      "picture": "🎮",
+      "spoken": "Making video games",
+      "kind": "game",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Scratch - Ideas",
+          "url": "https://scratch.mit.edu/ideas",
+          "source": "scratch-foundation",
+          "signup": false
+        },
+        {
+          "title": "Advanced JS: Games & Visualizations",
+          "url": "https://www.khanacademy.org/computing/computer-programming/programming-games-visualizations",
+          "source": "khan-academy",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "coding-for-beginners"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    }
+  ]
+}

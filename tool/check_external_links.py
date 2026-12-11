@@ -82,14 +82,16 @@ def collect_urls(root: Path = REPO) -> dict[str, list[str]]:
 
 
 def check(url: str) -> int | str:
-    """HTTP status, or an error name. HEAD first; some sites refuse HEAD."""
+    """HTTP status, or an error name. HEAD first; any HEAD error is tried
+    again with GET, since some sites answer HEAD with 404 or 405 for pages
+    that open fine."""
     for method in ("HEAD", "GET"):
         req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
         try:
             with urllib.request.urlopen(req, timeout=20) as resp:
                 return resp.status
         except urllib.error.HTTPError as e:
-            if method == "HEAD" and e.code in (403, 405):
+            if method == "HEAD":
                 continue
             return e.code
         except (urllib.error.URLError, TimeoutError) as e:
@@ -107,7 +109,7 @@ def is_dead(status: int | str) -> bool:
 # sites send them to every script, so for directory links they are listed
 # as unsure (a person or Claude opens those by hand), as in the monthly
 # official-link check; only a page that is clearly gone fails the run.
-UNSURE = {401, 403, 429}
+UNSURE = {401, 403, 405, 429}
 
 
 def is_unsure(status: int | str, files: list[str], root: Path = REPO) -> bool:

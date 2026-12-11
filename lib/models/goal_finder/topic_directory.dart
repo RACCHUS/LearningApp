@@ -13,6 +13,9 @@ const topicDirectoryFiles = [
   'data/directory/sources.json',
   'data/directory/life_tests.json',
   'data/directory/school.json',
+  'data/directory/skills.json',
+  'data/directory/hobbies.json',
+  'data/directory/sports.json',
 ];
 
 /// What kind of thing an entry is, in plain words.
@@ -34,6 +37,7 @@ const topicKindLabels = {
   'art_music': 'Art and music',
   'sport': 'Sport',
   'game': 'Game',
+  'language': 'Language',
 };
 
 /// Who runs an outside site, and what we may do with it (plan §11).

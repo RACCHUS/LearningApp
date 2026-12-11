@@ -99,6 +99,10 @@ class _TopicBody extends ConsumerWidget {
         ? null
         : ref.watch(goalBySlugProvider(entry.goalSlug!));
     final goal = goalAsync?.valueOrNull;
+    // Ours only once it is really there: a goal that isn't in the catalog
+    // yet (not imported, or not public) counts as nothing of ours.
+    final oursHere = entry.route != null || goal != null;
+    final oursLoading = goalAsync?.isLoading ?? false;
     final cred = entry.credential;
     final next = directory.next(entry);
     final labelsOn = ref.watch(contentFreshnessLabelsEnabledProvider);
@@ -157,7 +161,7 @@ class _TopicBody extends ConsumerWidget {
               ),
             ),
         ],
-        if (entry.hasOurs) ...[
+        if (oursHere) ...[
           const SizedBox(height: DesignTokens.space4),
           _Label('In LearningApp'),
           if (entry.route != null)
@@ -209,7 +213,7 @@ class _TopicBody extends ConsumerWidget {
         // Ask us to add this (FIO-6; only with content.goal_finder_requests
         // on): asked by the topic's name, so the same topic searched in the
         // interview counts once on the review list.
-        if (!entry.hasOurs) ...[
+        if (!oursHere && !oursLoading) ...[
           const SizedBox(height: DesignTokens.space3),
           GoalRequestSection(
             need: GoalNeed.search(

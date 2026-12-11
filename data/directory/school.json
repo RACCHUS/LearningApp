@@ -1012,7 +1012,7 @@
       "credential": {
         "name": "CLEP History of the United States I: Early Colonization to 1877 exam",
         "issuer": "College Board",
-        "url": "https://clep.collegeboard.org/clep-exams/history-united-states-1",
+        "url": "https://clep.collegeboard.org/clep-exams/history-of-the-us-1",
         "source": "college-board-clep"
       },
       "free_ways": [
@@ -1043,7 +1043,7 @@
       "credential": {
         "name": "CLEP History of the United States II: 1865 to the Present exam",
         "issuer": "College Board",
-        "url": "https://clep.collegeboard.org/clep-exams/history-united-states-2",
+        "url": "https://clep.collegeboard.org/clep-exams/history-of-the-us-2",
         "source": "college-board-clep"
       },
       "free_ways": [
@@ -3667,8 +3667,7 @@
       "name": "Personal finance",
       "also_called": [
         "Money management",
-        "Financial literacy",
-        "Budgeting"
+        "Financial literacy"
       ],
       "picture": "💵",
       "spoken": "Personal finance",
@@ -3689,7 +3688,10 @@
         "check_by": "2027-12-11"
       },
       "leads_to": [
-        "ap-business-with-personal-finance"
+        "ap-business-with-personal-finance",
+        "budgeting",
+        "credit-reports-and-scores",
+        "investing-basics"
       ]
     },
     {

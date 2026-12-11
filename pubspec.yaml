@@ -82,6 +82,9 @@ flutter:
     - data/directory/sources.json
     - data/directory/life_tests.json
     - data/directory/school.json
+    - data/directory/skills.json
+    - data/directory/hobbies.json
+    - data/directory/sports.json
     - content/bridges/fraction_decimal.bridge.json
     - content/bridges/percent_change.bridge.json
     - content/bridges/percent_of_number.bridge.json

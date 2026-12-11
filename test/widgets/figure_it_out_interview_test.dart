@@ -14,6 +14,7 @@ import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/canonical_taxonomy_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
+import 'package:learning_pwa/models/goal_finder/topic_directory.dart';
 import 'package:learning_pwa/providers/goal_finder/topic_directory_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/pathway_directory_provider.dart';
@@ -111,12 +112,7 @@ List<Override> _overrides({bool on = true}) => [
 
 /// The shipped topic directory (FIO-10), read once outside the test clock.
 final _directory = {
-  for (final path in [
-    'data/directory/sources.json',
-    'data/directory/life_tests.json',
-    'data/directory/school.json',
-  ])
-    path: File(path).readAsStringSync(),
+  for (final path in topicDirectoryFiles) path: File(path).readAsStringSync(),
 };
 
 /// Help me figure it out as an interview (figure-it-out plan §3, FIO-2),
