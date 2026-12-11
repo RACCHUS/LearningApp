@@ -1,0 +1,177 @@
+{
+  "about": "Reuse terms of the first copyable sources for Help me figure it out (figure-it-out plan v1.0, FIO-13; plan sections 8 and 11): what each source lets LearningApp copy, what may only be linked to, and how to credit it, read from each publisher's own terms page, plus a check of every page the first lessons use. Maintainers' reading of published terms, not legal advice.",
+  "audited_on": "2026-12-11",
+  "audited_by": "AI (Claude Opus 5.5) under the owner's delegation of plan decisions (2026-11-24) and the FIO-13 task; independent AI review: data/external_resources/reviews/2026-12-11_fio13-sources.json",
+  "method": "Each terms page and each page used was opened on 2026-12-11 in a browser (the desktop app's built-in browser) and its text read from the page; quotes below are copied from that text. The USCIS question list was read from the PDF itself (SHA-256 recorded). Each page used was checked for anything marked as from another organization or under copyright, and for images or videos (never copied).",
+  "sources": [
+    {
+      "id": "uscis",
+      "terms": {
+        "url": "https://www.uscis.gov/website-policies",
+        "section": "Multimedia Terms of Use (an accordion under 'Other Policies')",
+        "checked_at": "2026-12-11",
+        "quotes": [
+          "Information presented on this WWW site is considered public information and may be distributed or copied. Use of appropriate byline/photo/image credit is requested. Some of the images on USCIS.gov have been licensed for use by USCIS on a non-exclusive and non-transferable basis. All other rights to these images, including without limitation and copyright, are retained by the owner of the images. They are not in the public domain and should not be used except as they appear as part of this website. If you are interested in using one of these images, please contact the USCIS Web Unit.",
+          "External websites listed on our pages are not under the control of DHS. Therefore, we are not responsible for the content of these sites, and their listing does not indicate DHS endorsement of any of these sites."
+        ]
+      },
+      "reading": "A U.S. federal agency's text is not protected by copyright (17 U.S.C. 105), and the policy says the site's information may be distributed or copied, with credit. Licensed images are the stated exception.",
+      "may_copy": "Text, including the civics test questions and answers, with credit.",
+      "link_only": "Licensed images (we copy no images at all); seals and logos (never used); other sites linked from uscis.gov.",
+      "credit": "Source: U.S. Citizenship and Immigration Services, <title>, <link>. Changes: <what we changed>.",
+      "pages_used": [
+        {
+          "url": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf",
+          "title": "128 Civics Questions and Answers (2025 version), M-1778 (09/25)",
+          "checked_at": "2026-12-11",
+          "sha256": "f280608c0fb6dc1eba344b4746a7ba52d02fe411fba30cedd4371819f0abe11c",
+          "third_party_material": "None marked. Text only, no images.",
+          "use": "Questions and official answers copied word for word (data/source_texts/uscis-civics-2025-m1778.json, content/uscis_civics_2025.yaml flashcards); the lessons and practice questions are written by LearningApp (AI) from them."
+        },
+        {
+          "url": "https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test",
+          "title": "Study for the Test",
+          "checked_at": "2026-12-11",
+          "third_party_material": "None used. Facts only: who takes which test (Form N-400 filed before or on and after 2025-10-20), 20 of 128 asked with 12 to pass, the 65/20 rule.",
+          "use": "Facts restated in our own words in the lessons."
+        }
+      ]
+    },
+    {
+      "id": "cfpb",
+      "terms": {
+        "url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+        "section": "Legal notices: Copyright and trademark (page revised December 2023, last modified 2024-12-12)",
+        "checked_at": "2026-12-11",
+        "quotes": [
+          "Website content: Information created by the CFPB is in the public domain and you may reproduce, publish, or otherwise use it without the Bureau’s permission. Please consider appropriate citation to the Bureau as the source. Copyrighted materials created by entities outside of the Bureau also may appear on this website, or may be reached through a link on this website. Copyright and other intellectual property laws may apply to your use of those materials.",
+          "Bureau trademarks: The Bureau’s logo, as well as the names Consumer Financial Protection Bureau and CFPB are registered trademarks. Your use of them, and any other registered trademarks, must comply with intellectual property laws."
+        ]
+      },
+      "reading": "What the CFPB wrote is public domain; material by others that appears on or is linked from the site is not covered, so each page is checked before use. The logo and names are trademarks.",
+      "may_copy": "Information created by the CFPB, with citation to the Bureau.",
+      "link_only": "Material by other organizations; the logo; images and videos (not copied).",
+      "credit": "Source: Consumer Financial Protection Bureau, <title>, <link>. Changes: <what we changed>.",
+      "pages_used": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-report-en-309/",
+          "title": "What is a credit report?",
+          "last_reviewed": "2026-10-29",
+          "checked_at": "2026-12-11",
+          "third_party_material": "None marked. No images."
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-score-en-315/",
+          "title": "What is a credit score?",
+          "last_reviewed": "2026-09-02",
+          "checked_at": "2026-12-11",
+          "third_party_material": "None marked. One unattributed image on files.consumerfinance.gov: not copied."
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-credit-report-and-a-credit-score-en-2069/",
+          "title": "What is the difference between a credit report and a credit score?",
+          "last_reviewed": "2020-09-01",
+          "checked_at": "2026-12-11",
+          "third_party_material": "None marked. Older page: only its definitions are used, which match the two newer pages."
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-and-keep-a-good-credit-score-en-318/",
+          "title": "How do I get and keep a good credit score?",
+          "last_reviewed": "2026-10-29",
+          "checked_at": "2026-12-11",
+          "third_party_material": "None marked."
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-free-copy-of-my-credit-reports-en-5/",
+          "title": "How do I get a free copy of my credit reports?",
+          "last_reviewed": "2026-10-15",
+          "checked_at": "2026-12-11",
+          "third_party_material": "None marked. An embedded CFPB video: not copied."
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
+          "title": "How do I dispute an error on my credit report?",
+          "last_reviewed": "2026-09-02",
+          "checked_at": "2026-12-11",
+          "third_party_material": "None marked. Links to the three credit reporting companies, IdentityTheft.gov and CFPB sample letters: linked to, not copied."
+        }
+      ],
+      "not_used": "https://www.consumerfinance.gov/ask-cfpb/does-checking-my-credit-report-hurt-my-credit-score-en-1229/ (last reviewed 2024-05-14) still describes an Equifax offer that runs 'until December 2026', so it is out of date and not used."
+    },
+    {
+      "id": "medlineplus",
+      "terms": {
+        "url": "https://medlineplus.gov/about/using/usingcontent/",
+        "section": "Linking to and Using Content from MedlinePlus: 'Content that is not copyrighted' and 'Copyrighted content' (page says last updated 2026-11-23)",
+        "checked_at": "2026-12-11",
+        "quotes": [
+          "Some of the content on MedlinePlus is in the public domain (not copyrighted), and other content is copyrighted and licensed specifically for use on MedlinePlus.",
+          "Works produced by the federal government are not copyrighted under U.S. law. You may reproduce, redistribute, and link freely to non-copyrighted content, including on social media.",
+          "MedlinePlus information that is in the public domain includes the following areas, in both English and Spanish: MedlinePlus homepage / Summaries on health topic pages / Medical test information / Summaries on Genetics pages, including health condition, gene, and chromosome pages and the Help Me Understand Genetics handbook. / Illustrations with the \"U.S. National Library of Medicine\" watermark and credit. / Healthy recipes / MedlinePlus videos / Tutorials: Understanding Medical Words and Evaluating Health Information",
+          "Please acknowledge MedlinePlus as the source of the information by including the phrase \"Courtesy of MedlinePlus from the National Library of Medicine\" or \"Source: MedlinePlus, National Library of Medicine.\"",
+          "The following materials on MedlinePlus, in both English and Spanish, are protected by U.S. copyright laws: Any content from the A.D.A.M. Medical Encyclopedia, including but not limited to articles and videos / Drug monographs from the American Society of Health-System Pharmacists / Herbs and supplements monographs from Natural Medicines Comprehensive Database Consumer Version / Images, illustrations, and photos, except those noted above, may be copyright protected",
+          "Copyrighted materials are labeled, generally near the bottom of the page, with the copyright holder and date of copyright.",
+          "It is allowable to make single direct links to the materials listed above.",
+          "Images on Health Topic and Genetics pages with no attribution: These are stock images licensed expressly for MedlinePlus; you may not reproduce or redistribute these images.",
+          "You may not ingest and/or brand the copyrighted content found on MedlinePlus in an EHR, patient portal, or other health IT system.",
+          "You may not frame or manipulate web addresses (URLs) so that MedlinePlus pages appear on a URL other than www.nlm.nih.gov or medlineplus.gov."
+        ]
+      },
+      "reading": "Only the listed areas are public domain. On a health topic page that means the summary at the top, not the rest of the page (lists of links to other organizations) and not the topic image (unattributed stock, may not be reproduced). The encyclopedia, drug and herb pages are copyrighted: link only, registered as separate sources.",
+      "may_copy": "The summaries on health topic pages and the other listed public-domain areas, crediting 'Source: MedlinePlus, National Library of Medicine.'",
+      "link_only": "A.D.A.M. Medical Encyclopedia (medlineplus-ency); drug, herb and supplement monographs (medlineplus-druginfo); images without the NLM watermark and credit (medlineplus-images); the rest of each topic page; anything labelled with another copyright holder.",
+      "credit": "Source: MedlinePlus, National Library of Medicine. <title>, <link>. Changes: <what we changed>.",
+      "high_stakes": "Health is T3 in the ingestion plan (v1.2 section 9.2): AI review is not enough, so these lessons are teaching-only (no graded checks) until a person reviews them.",
+      "pages_used": [
+        {
+          "url": "https://medlineplus.gov/foodsafety.html",
+          "title": "Food Safety",
+          "last_updated": "2019-06-04",
+          "checked_at": "2026-12-11",
+          "summary_credit_line": "United States Department of Agriculture (a federal agency)",
+          "third_party_material": "Summary not marked as copyrighted. Topic image unattributed (stock): not copied. Only the summary is used."
+        },
+        {
+          "url": "https://medlineplus.gov/firstaid.html",
+          "title": "First Aid",
+          "last_updated": "2026-07-22",
+          "checked_at": "2026-12-11",
+          "summary_credit_line": "none",
+          "third_party_material": "Summary not marked as copyrighted. Topic image unattributed (stock): not copied. Only the summary is used."
+        },
+        {
+          "url": "https://medlineplus.gov/sunexposure.html",
+          "title": "Sun Exposure",
+          "last_updated": "2026-08-25",
+          "checked_at": "2026-12-11",
+          "summary_credit_line": "Food and Drug Administration (a federal agency)",
+          "third_party_material": "Summary not marked as copyrighted. Topic image unattributed (stock): not copied. The 'Sun's effect on skin' video is A.D.A.M. encyclopedia content: not used. Only the summary is used."
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-ency",
+      "reading": "Copyrighted (A.D.A.M.). Link only.",
+      "terms": {
+        "url": "https://medlineplus.gov/about/using/usingcontent/",
+        "checked_at": "2026-12-11"
+      }
+    },
+    {
+      "id": "medlineplus-druginfo",
+      "reading": "Copyrighted (ASHP; Natural Medicines). Link only.",
+      "terms": {
+        "url": "https://medlineplus.gov/about/using/usingcontent/",
+        "checked_at": "2026-12-11"
+      }
+    },
+    {
+      "id": "medlineplus-images",
+      "reading": "Unattributed stock images may not be reproduced; others may be copyrighted. Link only.",
+      "terms": {
+        "url": "https://medlineplus.gov/about/using/usingcontent/",
+        "checked_at": "2026-12-11"
+      }
+    }
+  ]
+}

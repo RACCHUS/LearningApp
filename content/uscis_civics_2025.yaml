@@ -1,0 +1,2832 @@
+# U.S. Citizenship Civics Test, 2025 version (figure-it-out plan FIO-13, 2026-12-11).
+# Source: USCIS form M-1778 (09/25), public domain (data/content_sources.json: uscis;
+# rights audit data/rights_audits/2026-12-11_fio13_public_domain_sources.json).
+# - Flashcards: every one of the 128 questions with its official answers, word for
+#   word; tool/tests/test_uscis_civics_manifest.py checks them against
+#   data/source_texts/uscis-civics-2025-m1778.json.
+# - Practice: one question per official question with a fixed answer (120). The
+#   8 whose answers change (officials, your state) are practice prompts that point
+#   to the USCIS test updates page and are never graded. Items and their reviews
+#   are in content/practice/uscis_civics_2025.yaml (D-14, D-16).
+# - Lessons were written with AI from the list; not reviewed by a person.
+# - V1: the question list changes only by a new USCIS notice; review_by is set
+#   earlier (6 months) because USCIS has changed the test several times.
+source_release:
+  id: uscis-civics-2025-m1778
+  publisher: U.S. Citizenship and Immigration Services
+  title: 128 Civics Questions and Answers (2025 version)
+  version: M-1778 (09/25)
+  source_url: https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf
+  retrieved_at: '2026-12-11T00:00:00Z'
+  license: Public domain (U.S. Government Work), 17 U.S.C. 105
+  license_name: U.S. Government Work
+  sha256: f280608c0fb6dc1eba344b4746a7ba52d02fe411fba30cedd4371819f0abe11c
+  rights_note: 'The questions and official answers are copied word for word (flashcard fronts and backs; data/source_texts/uscis-civics-2025-m1778.json). Lessons, explanations and practice questions were written for LearningApp with AI. No USCIS images, seals or logos. Answers that change with elections are not copied: lessons point to the USCIS test updates page.'
+  metadata:
+    use: redistribute
+    also_uses:
+    - ai_transform
+    use_evidence: data/rights_audits/2026-12-11_fio13_public_domain_sources.json
+    tier: 'T2: official question list with fixed answers; practice questions independently AI-reviewed (D-16); answers that change are never graded'
+target:
+  slug: us-citizenship-civics-test-2025
+  title: U.S. Citizenship Civics Test (2025 version)
+  target_type: standardized_exam
+  needs_first:
+  - reading
+  version_code: USCIS-CIVICS-2025-R1
+  version_title: The 128 civics questions
+  version_description: 'Study the 128 questions of the 2025 naturalization civics test: the official USCIS questions and answers word for word, plain explanations, and a practice question for every question with a fixed answer. Not affiliated with USCIS and not legal advice.'
+  volatility_class: V1
+  review_by: '2027-06-11'
+domains:
+- code: AMGOV
+  title: American Government
+  description: 72 of the 128 questions on the 2025 civics test.
+  weight: 0.5625
+  sort_order: 1
+  importance: core
+  source_release_id: uscis-civics-2025-m1778
+  citation: 'USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25): American Government'
+  objectives:
+  - code: AMGOV-A
+    title: Principles of American Government
+    description: The ideas the country was founded on and the documents that hold them.
+    importance: core
+    sort_order: 1
+    source_release_id: uscis-civics-2025-m1778
+    citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 1-15
+    concepts:
+    - slug: us-civics-founding-documents
+      name: Founding documents
+      emoji: 📜
+      short_definition: The Declaration of Independence and the U.S. Constitution, what each one says and why it matters.
+      description: USCIS 2025 civics test, questions 2-3, 5-11 and 14.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 2-3, 5-11 and 14
+      prerequisites: []
+    - slug: us-civics-principles-of-government
+      name: Principles of government
+      emoji: ⚖️
+      short_definition: Self-government, the rule of law, the separation of powers and the U.S. economic system.
+      description: USCIS 2025 civics test, questions 1, 4, 12-13 and 15.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 1, 4, 12-13 and 15
+      prerequisites: []
+    flashcards:
+    - front: What is the form of government of the United States?
+      back: 'Official answers (any of these): Republic · Constitution-based federal republic · Representative democracy'
+      concept_slugs:
+      - us-civics-principles-of-government
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 1
+    - front: What is the supreme law of the land?
+      back: 'Official answer: (U.S.) Constitution (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-founding-documents
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 2
+    - front: Name one thing the U.S. Constitution does.
+      back: 'Official answers (any of these): Forms the government · Defines powers of government · Defines the parts of government · Protects the rights of the people'
+      concept_slugs:
+      - us-civics-founding-documents
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 3
+    - front: The U.S. Constitution starts with the words "We the People." What does "We the People" mean?
+      back: 'Official answers (any of these): Self-government · Popular sovereignty · Consent of the governed · People should govern themselves · (Example of) social contract'
+      concept_slugs:
+      - us-civics-principles-of-government
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 4
+    - front: How are changes made to the U.S. Constitution?
+      back: 'Official answers (any of these): Amendments · The amendment process'
+      concept_slugs:
+      - us-civics-founding-documents
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 5
+    - front: What does the Bill of Rights protect?
+      back: 'Official answers (any of these): (The basic) rights of Americans · (The basic) rights of people living in the United States'
+      concept_slugs:
+      - us-civics-founding-documents
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 6
+    - front: How many amendments does the U.S. Constitution have?
+      back: 'Official answer: Twenty-seven (27) (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-founding-documents
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 7
+    - front: Why is the Declaration of Independence important?
+      back: 'Official answers (any of these): It says America is free from British control. · It says all people are created equal. · It identifies inherent rights. · It identifies individual freedoms.'
+      concept_slugs:
+      - us-civics-founding-documents
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 8
+    - front: What founding document said the American colonies were free from Britain?
+      back: 'Official answer: Declaration of Independence'
+      concept_slugs:
+      - us-civics-founding-documents
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 9
+    - front: Name two important ideas from the Declaration of Independence and the U.S. Constitution.
+      back: 'Official answers (any of these): Equality · Liberty · Social contract · Natural rights · Limited government · Self-government'
+      concept_slugs:
+      - us-civics-founding-documents
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 10
+    - front: The words "Life, Liberty, and the pursuit of Happiness" are in what founding document?
+      back: 'Official answer: Declaration of Independence'
+      concept_slugs:
+      - us-civics-founding-documents
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 11
+    - front: What is the economic system of the United States?
+      back: 'Official answers (any of these): Capitalism · Free market economy (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-principles-of-government
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 12
+    - front: What is the rule of law?
+      back: 'Official answers (any of these): Everyone must follow the law. · Leaders must obey the law. · Government must obey the law. · No one is above the law.'
+      concept_slugs:
+      - us-civics-principles-of-government
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 13
+    - front: Many documents influenced the U.S. Constitution. Name one.
+      back: 'Official answers (any of these): Declaration of Independence · Articles of Confederation · Federalist Papers · Anti-Federalist Papers · Virginia Declaration of Rights · Fundamental Orders of Connecticut · Mayflower Compact · Iroquois Great Law of Peace'
+      concept_slugs:
+      - us-civics-founding-documents
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 14
+    - front: There are three branches of government. Why?
+      back: 'Official answers (any of these): So one part does not become too powerful · Checks and balances · Separation of powers'
+      concept_slugs:
+      - us-civics-principles-of-government
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 15
+    lessons:
+    - title: How the civics test works, and the founding ideas
+      description: Questions 1-15 of the 2025 civics test, explained, with practice.
+      emoji: 🗽
+      tags:
+      - civics
+      - citizenship
+      - uscis
+      - ai-generated
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 1-15
+      concept_slugs:
+      - us-civics-founding-documents
+      - us-civics-principles-of-government
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            The civics test is part of the interview for U.S. citizenship (naturalization). It is spoken: a USCIS officer asks the questions out loud and you answer out loud.
+
+            - **The 2025 test** is for people who filed Form N-400 on or after October 20, 2025. The officer asks up to 20 of these 128 questions. You pass with 12 right answers. The officer stops once you have 12 right, or 9 wrong.
+            - **The 2008 test** is for people who filed before October 20, 2025. It uses a different list of 100 questions. This course covers the 2025 list only.
+            - **65/20:** if you are 65 or older and have been a permanent resident for 20 years or more, you can study just the 20 questions marked with a star (*) on the USCIS list. The officer asks 10 of them, and you need 6 right. You may also take the test in the language you choose.
+
+            USCIS says some other answers may also be right, but it encourages you to use the answers on its list. This course teaches those answers.
+      - sort_order: 2
+        block_type: markdown
+        content:
+          text: |-
+            **The founding ideas.** In 1776 the Declaration of Independence said the American colonies were free from British control. It says all people are created equal and have rights such as "Life, Liberty, and the pursuit of Happiness."
+
+            In 1787 the U.S. Constitution set up the government. It is the supreme law of the land: it forms the government, gives it its powers, divides it into parts and protects people's rights. It begins with "We the People", which means the people govern themselves (self-government).
+
+            The Constitution is changed by **amendments**. There are 27 of them. The first ten are the Bill of Rights, which protects the basic rights of Americans and of everyone living in the United States.
+
+            Three branches share the power, so no one part becomes too powerful: this is **checks and balances** and the **separation of powers**. Under the **rule of law**, everyone, leaders included, must follow the law. The United States is a **republic** (a representative democracy), and its economic system is **capitalism**, a free market economy.
+      - sort_order: 3
+        block_type: markdown
+        content:
+          text: |-
+            **Source:** U.S. Citizenship and Immigration Services (USCIS), *128 Civics Questions and Answers (2025 version)*, form M-1778 (09/25), https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf. A U.S. government work, in the public domain.
+
+            The questions and official answers are copied word for word. The explanations and the practice questions were written for LearningApp with AI, checked against the USCIS list by a second AI, and not yet reviewed by a person. LearningApp is not part of USCIS or endorsed by it, and this is not legal advice. Some answers change with elections and appointments: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates.
+      questions:
+      - id: civ25-q001
+        question_text: What is the form of government of the United States?
+        options:
+        - Republic
+        - Monarchy
+        - Dictatorship
+        - Theocracy
+        correct_answer: 0
+        type: mcq
+        explanation: 'The people elect leaders who govern for them, under a constitution. USCIS list (question 1): Republic · Constitution-based federal republic · Representative democracy.'
+        concept_slugs:
+        - us-civics-principles-of-government
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 1
+      - id: civ25-q002
+        question_text: What is the supreme law of the land?
+        options:
+        - Declaration of Independence
+        - U.S. Constitution
+        - Articles of Confederation
+        - Emancipation Proclamation
+        correct_answer: 1
+        type: mcq
+        explanation: 'Every law in the country, federal or state, must follow the Constitution. USCIS list (question 2): (U.S.) Constitution.'
+        concept_slugs:
+        - us-civics-founding-documents
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 2
+      - id: civ25-q003
+        question_text: Which of these is one thing the U.S. Constitution does?
+        options:
+        - Sets the prices of goods
+        - Lists every federal law
+        - Defines powers of government
+        - Names each state's governor
+        correct_answer: 2
+        type: mcq
+        explanation: 'The Constitution sets up the government and limits what it can do; laws and officials come later, through elections and Congress. USCIS list (question 3): Forms the government · Defines powers of government · Defines the parts of government · Protects the rights of the people.'
+        concept_slugs:
+        - us-civics-founding-documents
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 3
+      - id: civ25-q004
+        question_text: The U.S. Constitution starts with the words "We the People." What does "We the People" mean?
+        options:
+        - Rule by a king or queen
+        - Rule by the army
+        - Rule by the richest people
+        - Self-government
+        correct_answer: 3
+        type: mcq
+        explanation: 'The government''s power comes from the people. USCIS list (question 4): Self-government · Popular sovereignty · Consent of the governed · People should govern themselves · (Example of) social contract.'
+        concept_slugs:
+        - us-civics-principles-of-government
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 4
+      - id: civ25-q005
+        question_text: How are changes made to the U.S. Constitution?
+        options:
+        - Amendments
+        - Executive orders
+        - Presidential vetoes
+        - State elections
+        correct_answer: 0
+        type: mcq
+        explanation: 'An amendment is a change or addition to the Constitution. USCIS list (question 5): Amendments · The amendment process.'
+        concept_slugs:
+        - us-civics-founding-documents
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 5
+      - id: civ25-q006
+        question_text: What does the Bill of Rights protect?
+        options:
+        - The powers of the President
+        - The basic rights of Americans
+        - The borders of the states
+        - The rules for trade abroad
+        correct_answer: 1
+        type: mcq
+        explanation: 'The Bill of Rights is the first ten amendments. USCIS list (question 6): (The basic) rights of Americans · (The basic) rights of people living in the United States.'
+        concept_slugs:
+        - us-civics-founding-documents
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 6
+      - id: civ25-q007
+        question_text: How many amendments does the U.S. Constitution have?
+        options:
+        - Ten (10)
+        - Thirteen (13)
+        - Twenty-seven (27)
+        - Fifty (50)
+        correct_answer: 2
+        type: mcq
+        explanation: 'Ten is the number in the Bill of Rights, not the total. USCIS list (question 7): Twenty-seven (27).'
+        concept_slugs:
+        - us-civics-founding-documents
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 7
+      - id: civ25-q008
+        question_text: Why is the Declaration of Independence important?
+        options:
+        - It set up the three branches of government.
+        - It ended slavery in the United States.
+        - It created the first national bank.
+        - It says America is free from British control.
+        correct_answer: 3
+        type: mcq
+        explanation: 'The Declaration of Independence was adopted on July 4, 1776. The three branches come from the Constitution. USCIS list (question 8): It says America is free from British control. · It says all people are created equal. · It identifies inherent rights. · It identifies individual freedoms..'
+        concept_slugs:
+        - us-civics-founding-documents
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 8
+      - id: civ25-q009
+        question_text: What founding document said the American colonies were free from Britain?
+        options:
+        - Declaration of Independence
+        - U.S. Constitution
+        - Bill of Rights
+        - Federalist Papers
+        correct_answer: 0
+        type: mcq
+        explanation: 'The Constitution came later, in 1787. USCIS list (question 9): Declaration of Independence.'
+        concept_slugs:
+        - us-civics-founding-documents
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 9
+      - id: civ25-q010
+        question_text: Which of these is an important idea from the Declaration of Independence and the U.S. Constitution?
+        options:
+        - Monarchy
+        - Liberty
+        - One-party rule
+        - Rule by the military
+        correct_answer: 1
+        type: mcq
+        explanation: 'The test asks you to name two of these ideas. USCIS list (question 10): Equality · Liberty · Social contract · Natural rights · Limited government · Self-government.'
+        concept_slugs:
+        - us-civics-founding-documents
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 10
+      - id: civ25-q011
+        question_text: The words "Life, Liberty, and the pursuit of Happiness" are in what founding document?
+        options:
+        - U.S. Constitution
+        - Bill of Rights
+        - Declaration of Independence
+        - Gettysburg Address
+        correct_answer: 2
+        type: mcq
+        explanation: 'These words come right after "all men are created equal". USCIS list (question 11): Declaration of Independence.'
+        concept_slugs:
+        - us-civics-founding-documents
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 11
+      - id: civ25-q012
+        question_text: What is the economic system of the United States?
+        options:
+        - Communism
+        - Socialism
+        - Feudalism
+        - Capitalism
+        correct_answer: 3
+        type: mcq
+        explanation: 'People and businesses own property and decide what to make and sell. USCIS list (question 12): Capitalism · Free market economy.'
+        concept_slugs:
+        - us-civics-principles-of-government
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 12
+      - id: civ25-q013
+        question_text: What is the rule of law?
+        options:
+        - No one is above the law.
+        - The President makes all laws.
+        - Only judges must obey the law.
+        - States may ignore federal law.
+        correct_answer: 0
+        type: mcq
+        explanation: 'Leaders and the government must obey the law too. USCIS list (question 13): Everyone must follow the law. · Leaders must obey the law. · Government must obey the law. · No one is above the law..'
+        concept_slugs:
+        - us-civics-principles-of-government
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 13
+      - id: civ25-q014
+        question_text: Which of these documents influenced the U.S. Constitution?
+        options:
+        - Emancipation Proclamation
+        - Articles of Confederation
+        - Gettysburg Address
+        - Monroe Doctrine
+        correct_answer: 1
+        type: mcq
+        explanation: 'The Articles of Confederation were the first plan of government. The other three came after 1787, so they could not have influenced it. USCIS list (question 14): Declaration of Independence · Articles of Confederation · Federalist Papers · Anti-Federalist Papers · Virginia Declaration of Rights · Fundamental Orders of Connecticut · Mayflower Compact · Iroquois Great Law of Peace.'
+        concept_slugs:
+        - us-civics-founding-documents
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 14
+      - id: civ25-q015
+        question_text: There are three branches of government. Why?
+        options:
+        - To give each state its own army
+        - To let the President decide everything
+        - Checks and balances
+        - To keep taxes low
+        correct_answer: 2
+        type: mcq
+        explanation: 'Each branch can limit the others, so no part becomes too powerful. USCIS list (question 15): So one part does not become too powerful · Checks and balances · Separation of powers.'
+        concept_slugs:
+        - us-civics-principles-of-government
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 15
+  - code: AMGOV-B
+    title: System of Government
+    description: Congress, the President, the courts, and what the states do.
+    importance: core
+    sort_order: 2
+    source_release_id: uscis-civics-2025-m1778
+    citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 16-62
+    concepts:
+    - slug: us-civics-congress
+      name: Congress
+      emoji: 🏛️
+      short_definition: 'The legislative branch: the Senate and the House of Representatives.'
+      description: USCIS 2025 civics test, questions 16-35.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 16-35
+      prerequisites: []
+    - slug: us-civics-executive-branch
+      name: The President and the executive branch
+      emoji: 🦅
+      short_definition: The President, the Vice President, the Cabinet and the Electoral College.
+      description: USCIS 2025 civics test, questions 36-49.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 36-49
+      prerequisites: []
+    - slug: us-civics-courts-and-states
+      name: The courts and the states
+      emoji: 👩‍⚖️
+      short_definition: The Supreme Court and federal courts, and the powers that belong to the states.
+      description: USCIS 2025 civics test, questions 50-62.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 50-62
+      prerequisites: []
+    flashcards:
+    - front: Name the three branches of government.
+      back: 'Official answers (any of these): Legislative, executive, and judicial · Congress, president, and the courts'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 16
+    - front: The President of the United States is in charge of which branch of government?
+      back: 'Official answer: Executive branch'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 17
+    - front: What part of the federal government writes laws?
+      back: 'Official answers (any of these): (U.S.) Congress · (U.S. or national) legislature · Legislative branch'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 18
+    - front: What are the two parts of the U.S. Congress?
+      back: 'Official answer: Senate and House (of Representatives)'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 19
+    - front: Name one power of the U.S. Congress.
+      back: 'Official answers (any of these): Writes laws · Declares war · Makes the federal budget (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 20
+    - front: How many U.S. senators are there?
+      back: 'Official answer: One hundred (100)'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 21
+    - front: How long is a term for a U.S. senator?
+      back: 'Official answer: Six (6) years'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 22
+    - front: Who is one of your state's U.S. senators now?
+      back: Answers will vary. [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. senators.] Find your two U.S. senators on the official list that the USCIS test updates page links to (senate.gov). If you live in D.C. or a U.S. territory, the answer is that it has no U.S. senators.
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 23
+    - front: How many voting members are in the House of Representatives?
+      back: 'Official answer: Four hundred thirty-five (435)'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 24
+    - front: How long is a term for a member of the House of Representatives?
+      back: 'Official answer: Two (2) years'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 25
+    - front: Why do U.S. representatives serve shorter terms than U.S. senators?
+      back: 'Official answer: To more closely follow public opinion'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 26
+    - front: How many senators does each state have?
+      back: 'Official answer: Two (2)'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 27
+    - front: Why does each state have two senators?
+      back: 'Official answers (any of these): Equal representation (for small states) · The Great Compromise (Connecticut Compromise)'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 28
+    - front: Name your U.S. representative.
+      back: Answers will vary. [Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) representatives in Congress.] Find your representative on the official list that the USCIS test updates page links to (house.gov). In a territory with a nonvoting Delegate or Resident Commissioner, you may name that person, or say the territory has no voting representative in Congress.
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 29
+    - front: What is the name of the Speaker of the House of Representatives now?
+      back: 'Visit uscis.gov/citizenship/testupdates for the name of the Speaker of the House of Representatives. Say the name of the person who is Speaker on the day of your interview. (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 30
+    - front: Who does a U.S. senator represent?
+      back: 'Official answers (any of these): Citizens of their state · People of their state'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 31
+    - front: Who elects U.S. senators?
+      back: 'Official answer: Citizens from their state'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 32
+    - front: Who does a member of the House of Representatives represent?
+      back: 'Official answers (any of these): Citizens in their (congressional) district · Citizens in their district · People from their (congressional) district · People in their district'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 33
+    - front: Who elects members of the House of Representatives?
+      back: 'Official answer: Citizens from their (congressional) district'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 34
+    - front: Some states have more representatives than other states. Why?
+      back: 'Official answers (any of these): (Because of) the state''s population · (Because) they have more people · (Because) some states have more people'
+      concept_slugs:
+      - us-civics-congress
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 35
+    - front: The President of the United States is elected for how many years?
+      back: 'Official answer: Four (4) years (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 36
+    - front: The President of the United States can serve only two terms. Why?
+      back: 'Official answers (any of these): (Because of) the 22nd Amendment · To keep the president from becoming too powerful'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 37
+    - front: What is the name of the President of the United States now?
+      back: 'Visit uscis.gov/citizenship/testupdates for the name of the President of the United States. Say the name of the person who is President on the day of your interview. (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 38
+    - front: What is the name of the Vice President of the United States now?
+      back: 'Visit uscis.gov/citizenship/testupdates for the name of the Vice President of the United States. Say the name of the person who is Vice President on the day of your interview. (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 39
+    - front: If the president can no longer serve, who becomes president?
+      back: 'Official answer: The Vice President (of the United States)'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 40
+    - front: Name one power of the president.
+      back: 'Official answers (any of these): Signs bills into law · Vetoes bills · Enforces laws · Commander in Chief (of the military) · Chief diplomat · Appoints federal judges'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 41
+    - front: Who is Commander in Chief of the U.S. military?
+      back: 'Official answer: The President (of the United States)'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 42
+    - front: Who signs bills to become laws?
+      back: 'Official answer: The President (of the United States)'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 43
+    - front: Who vetoes bills?
+      back: 'Official answer: The President (of the United States) (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 44
+    - front: Who appoints federal judges?
+      back: 'Official answer: The President (of the United States)'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 45
+    - front: The executive branch has many parts. Name one.
+      back: 'Official answers (any of these): President (of the United States) · Cabinet · Federal departments and agencies'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 46
+    - front: What does the President's Cabinet do?
+      back: 'Official answer: Advises the President (of the United States)'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 47
+    - front: What are two Cabinet-level positions?
+      back: 'Official answers (any of these): Attorney General · Secretary of Agriculture · Secretary of Commerce · Secretary of Education · Secretary of Energy · Secretary of Health and Human Services · Secretary of Homeland Security · Secretary of Housing and Urban Development · Secretary of the Interior · Secretary of Labor · Secretary of State · Secretary of Transportation · Secretary of the Treasury · Secretary of Veterans Affairs · Secretary of War (Defense) · Vice-President · Administrator of the Environmental Protection Agency · Administrator of the Small Business Administration · Director of the Central Intelligence Agency · Director of the Office of Management and Budget · Director of National Intelligence · United States Trade Representative'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 48
+    - front: Why is the Electoral College important?
+      back: 'Official answers (any of these): It decides who is elected president. · It provides a compromise between the popular election of the president and congressional selection.'
+      concept_slugs:
+      - us-civics-executive-branch
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 49
+    - front: What is one part of the judicial branch?
+      back: 'Official answers (any of these): Supreme Court · Federal Courts'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 50
+    - front: What does the judicial branch do?
+      back: 'Official answers (any of these): Reviews laws · Explains laws · Resolves disputes (disagreements) about the law · Decides if a law goes against the (U.S.) Constitution'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 51
+    - front: What is the highest court in the United States?
+      back: 'Official answer: Supreme Court (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 52
+    - front: How many seats are on the Supreme Court?
+      back: 'Official answer: Nine (9)'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 53
+    - front: How many Supreme Court justices are usually needed to decide a case?
+      back: 'Official answer: Five (5)'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 54
+    - front: How long do Supreme Court justices serve?
+      back: 'Official answers (any of these): (For) life · Lifetime appointment · (Until) retirement'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 55
+    - front: Supreme Court justices serve for life. Why?
+      back: 'Official answers (any of these): To be independent (of politics) · To limit outside (political) influence'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 56
+    - front: Who is the Chief Justice of the United States now?
+      back: Visit uscis.gov/citizenship/testupdates for the name of the Chief Justice of the United States. Say the name of the person who is Chief Justice on the day of your interview.
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 57
+    - front: Name one power that is only for the federal government.
+      back: 'Official answers (any of these): Print paper money · Mint coins · Declare war · Create an army · Make treaties · Set foreign policy'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 58
+    - front: Name one power that is only for the states.
+      back: 'Official answers (any of these): Provide schooling and education · Provide protection (police) · Provide safety (fire departments) · Give a driver''s license · Approve zoning and land use'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 59
+    - front: What is the purpose of the 10th Amendment?
+      back: 'Official answer: (It states that the) powers not given to the federal government belong to the states or to the people.'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 60
+    - front: Who is the governor of your state now?
+      back: 'Answers will vary. [District of Columbia residents should answer that D.C. does not have a governor.] Say the name of your state''s governor on the day of your interview. In D.C., the answer is that D.C. does not have a governor. (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 61
+    - front: What is the capital of your state?
+      back: Answers will vary. [District of Columbia residents should answer that D.C. is not a state and does not have a capital. Residents of U.S. territories should name the capital of the territory.] Say the capital of your state. In D.C., the answer is that D.C. is not a state and has no capital; in a U.S. territory, name the territory's capital.
+      concept_slugs:
+      - us-civics-courts-and-states
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 62
+    lessons:
+    - title: Congress
+      description: Questions 16-35 of the 2025 civics test, explained, with practice.
+      emoji: 🏛️
+      tags:
+      - civics
+      - citizenship
+      - uscis
+      - ai-generated
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 16-35
+      concept_slugs:
+      - us-civics-congress
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            The federal government has three branches: **legislative** (Congress), **executive** (the President) and **judicial** (the courts).
+
+            **Congress writes the laws.** It has two parts, the **Senate** and the **House of Representatives**. Congress also declares war and makes the federal budget.
+
+            | | Senate | House of Representatives |
+            |---|---|---|
+            | How many | 100: two from every state | 435 voting members |
+            | Term | 6 years | 2 years |
+            | Represents | the people of their state | the people of their district |
+            | Elected by | citizens of their state | citizens of their district |
+
+            Every state has two senators, so small states are represented equally: this was the Great Compromise. Bigger states have more representatives, because the House is shared out by population. Representatives serve shorter terms so they follow public opinion more closely.
+      - sort_order: 2
+        block_type: callout
+        content:
+          type: info
+          title: Answers that change
+          body: 'Some answers depend on who holds office on the day of your interview, or on where you live. USCIS says to answer with the name of the official serving at the time of your interview. LearningApp does not list these names, because they change: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates, which also links to the official lists of senators, representatives and governors.'
+      - sort_order: 3
+        block_type: practice_prompt
+        content:
+          prompt: Who is one of your state's U.S. senators now?
+          answer: Find your two U.S. senators on the official list that the USCIS test updates page links to (senate.gov). If you live in D.C. or a U.S. territory, the answer is that it has no U.S. senators.
+      - sort_order: 4
+        block_type: practice_prompt
+        content:
+          prompt: Name your U.S. representative.
+          answer: Find your representative on the official list that the USCIS test updates page links to (house.gov). In a territory with a nonvoting Delegate or Resident Commissioner, you may name that person, or say the territory has no voting representative in Congress.
+      - sort_order: 5
+        block_type: practice_prompt
+        content:
+          prompt: What is the name of the Speaker of the House of Representatives now?
+          answer: Say the name of the person who is Speaker on the day of your interview. USCIS lists the current name at its test updates page.
+      - sort_order: 6
+        block_type: markdown
+        content:
+          text: |-
+            **Source:** U.S. Citizenship and Immigration Services (USCIS), *128 Civics Questions and Answers (2025 version)*, form M-1778 (09/25), https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf. A U.S. government work, in the public domain.
+
+            The questions and official answers are copied word for word. The explanations and the practice questions were written for LearningApp with AI, checked against the USCIS list by a second AI, and not yet reviewed by a person. LearningApp is not part of USCIS or endorsed by it, and this is not legal advice. Some answers change with elections and appointments: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates.
+      questions:
+      - id: civ25-q016
+        question_text: Name the three branches of government.
+        options:
+        - Federal, state, and local
+        - Senate, House, and Cabinet
+        - Army, Navy, and Air Force
+        - Legislative, executive, and judicial
+        correct_answer: 3
+        type: mcq
+        explanation: 'Also accepted: Congress, president, and the courts. USCIS list (question 16): Legislative, executive, and judicial · Congress, president, and the courts.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 16
+      - id: civ25-q017
+        question_text: The President of the United States is in charge of which branch of government?
+        options:
+        - Executive branch
+        - Legislative branch
+        - Judicial branch
+        - State branch
+        correct_answer: 0
+        type: mcq
+        explanation: 'The executive branch carries out and enforces the laws. USCIS list (question 17): Executive branch.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 17
+      - id: civ25-q018
+        question_text: What part of the federal government writes laws?
+        options:
+        - The Supreme Court
+        - U.S. Congress
+        - The President's Cabinet
+        - The state governors
+        correct_answer: 1
+        type: mcq
+        explanation: 'Congress is the legislative branch. USCIS list (question 18): (U.S.) Congress · (U.S. or national) legislature · Legislative branch.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 18
+      - id: civ25-q019
+        question_text: What are the two parts of the U.S. Congress?
+        options:
+        - Senate and Supreme Court
+        - House and the Cabinet
+        - Senate and House of Representatives
+        - President and Vice President
+        correct_answer: 2
+        type: mcq
+        explanation: 'Congress has two parts, the Senate and the House. USCIS list (question 19): Senate and House (of Representatives).'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 19
+      - id: civ25-q020
+        question_text: Which of these is a power of the U.S. Congress?
+        options:
+        - Vetoes bills
+        - Appoints federal judges
+        - Commands the military
+        - Declares war
+        correct_answer: 3
+        type: mcq
+        explanation: 'Vetoing bills, appointing federal judges and commanding the military are the President''s powers. USCIS list (question 20): Writes laws · Declares war · Makes the federal budget.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 20
+      - id: civ25-q021
+        question_text: How many U.S. senators are there?
+        options:
+        - One hundred (100)
+        - Fifty (50)
+        - Four hundred thirty-five (435)
+        - Two hundred (200)
+        correct_answer: 0
+        type: mcq
+        explanation: 'Two senators for each of the 50 states. USCIS list (question 21): One hundred (100).'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 21
+      - id: civ25-q022
+        question_text: How long is a term for a U.S. senator?
+        options:
+        - Two (2) years
+        - Six (6) years
+        - Four (4) years
+        - Eight (8) years
+        correct_answer: 1
+        type: mcq
+        explanation: 'Representatives serve two years; the President, four. USCIS list (question 22): Six (6) years.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 22
+      - id: civ25-q024
+        question_text: How many voting members are in the House of Representatives?
+        options:
+        - One hundred (100)
+        - Five hundred (500)
+        - Four hundred thirty-five (435)
+        - Three hundred (300)
+        correct_answer: 2
+        type: mcq
+        explanation: 'One hundred is the number of senators. USCIS list (question 24): Four hundred thirty-five (435).'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 24
+      - id: civ25-q025
+        question_text: How long is a term for a member of the House of Representatives?
+        options:
+        - Four (4) years
+        - Six (6) years
+        - One (1) year
+        - Two (2) years
+        correct_answer: 3
+        type: mcq
+        explanation: 'Senators serve six years. USCIS list (question 25): Two (2) years.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 25
+      - id: civ25-q026
+        question_text: Why do U.S. representatives serve shorter terms than U.S. senators?
+        options:
+        - To more closely follow public opinion
+        - Because they have less work to do
+        - To save money on elections
+        - Because the President picks them
+        correct_answer: 0
+        type: mcq
+        explanation: 'Elections every two years keep representatives close to what voters want now. USCIS list (question 26): To more closely follow public opinion.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 26
+      - id: civ25-q027
+        question_text: How many senators does each state have?
+        options:
+        - One (1)
+        - Two (2)
+        - Four (4)
+        - It depends on its population
+        correct_answer: 1
+        type: mcq
+        explanation: 'Every state has two senators, whatever its size. The number of representatives depends on population. USCIS list (question 27): Two (2).'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 27
+      - id: civ25-q028
+        question_text: Why does each state have two senators?
+        options:
+        - So each party gets one seat
+        - Because large states asked for it
+        - Equal representation for small states
+        - To match the number of governors
+        correct_answer: 2
+        type: mcq
+        explanation: 'Also accepted: the Great Compromise (Connecticut Compromise). USCIS list (question 28): Equal representation (for small states) · The Great Compromise (Connecticut Compromise).'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 28
+      - id: civ25-q031
+        question_text: Who does a U.S. senator represent?
+        options:
+        - Only the people of their city
+        - Citizens of the whole country
+        - Only members of their party
+        - Citizens of their state
+        correct_answer: 3
+        type: mcq
+        explanation: 'A senator represents the whole state. USCIS list (question 31): Citizens of their state · People of their state.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 31
+      - id: civ25-q032
+        question_text: Who elects U.S. senators?
+        options:
+        - Citizens from their state
+        - The state governor
+        - The President
+        - The Supreme Court
+        correct_answer: 0
+        type: mcq
+        explanation: 'Voters in each state elect their own senators. USCIS list (question 32): Citizens from their state.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 32
+      - id: civ25-q033
+        question_text: Who does a member of the House of Representatives represent?
+        options:
+        - Citizens of the whole country
+        - Citizens in their congressional district
+        - Only the people who voted for them
+        - The governor of their state
+        correct_answer: 1
+        type: mcq
+        explanation: 'Each representative has a district inside a state. USCIS list (question 33): Citizens in their (congressional) district · Citizens in their district · People from their (congressional) district · People in their district.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 33
+      - id: civ25-q034
+        question_text: Who elects members of the House of Representatives?
+        options:
+        - Members of the Senate
+        - The President of the United States
+        - Citizens from their congressional district
+        - Only members of their political party
+        correct_answer: 2
+        type: mcq
+        explanation: 'Voters in the district elect the representative. USCIS list (question 34): Citizens from their (congressional) district.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 34
+      - id: civ25-q035
+        question_text: Some states have more representatives than other states. Why?
+        options:
+        - Because of the state's land area
+        - Because of the state's age
+        - Because of the state's wealth
+        - Because of the state's population
+        correct_answer: 3
+        type: mcq
+        explanation: 'Seats in the House are shared out by population. USCIS list (question 35): (Because of) the state''s population · (Because) they have more people · (Because) some states have more people.'
+        concept_slugs:
+        - us-civics-congress
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 35
+    - title: The President and the executive branch
+      description: Questions 36-49 of the 2025 civics test, explained, with practice.
+      emoji: 🦅
+      tags:
+      - civics
+      - citizenship
+      - uscis
+      - ai-generated
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 36-49
+      concept_slugs:
+      - us-civics-executive-branch
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            **The President is in charge of the executive branch**, which enforces the laws. The President is elected for four years and, because of the 22nd Amendment, can serve only two terms.
+
+            The President signs bills into law and can veto them, is Commander in Chief of the military, is the chief diplomat and appoints federal judges. If the President can no longer serve, the Vice President becomes President.
+
+            The **Cabinet** advises the President. Cabinet-level positions include the Attorney General and the Secretaries of State, the Treasury, Agriculture, Labor and other departments.
+
+            The **Electoral College** decides who is elected President. It is a compromise between a popular vote and Congress choosing the President.
+      - sort_order: 2
+        block_type: callout
+        content:
+          type: info
+          title: Answers that change
+          body: 'Some answers depend on who holds office on the day of your interview, or on where you live. USCIS says to answer with the name of the official serving at the time of your interview. LearningApp does not list these names, because they change: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates, which also links to the official lists of senators, representatives and governors.'
+      - sort_order: 3
+        block_type: practice_prompt
+        content:
+          prompt: What is the name of the President of the United States now?
+          answer: Say the name of the person who is President on the day of your interview. USCIS lists the current name at its test updates page.
+      - sort_order: 4
+        block_type: practice_prompt
+        content:
+          prompt: What is the name of the Vice President of the United States now?
+          answer: Say the name of the person who is Vice President on the day of your interview. USCIS lists the current name at its test updates page.
+      - sort_order: 5
+        block_type: markdown
+        content:
+          text: |-
+            **Source:** U.S. Citizenship and Immigration Services (USCIS), *128 Civics Questions and Answers (2025 version)*, form M-1778 (09/25), https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf. A U.S. government work, in the public domain.
+
+            The questions and official answers are copied word for word. The explanations and the practice questions were written for LearningApp with AI, checked against the USCIS list by a second AI, and not yet reviewed by a person. LearningApp is not part of USCIS or endorsed by it, and this is not legal advice. Some answers change with elections and appointments: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates.
+      questions:
+      - id: civ25-q036
+        question_text: The President of the United States is elected for how many years?
+        options:
+        - Four (4) years
+        - Two (2) years
+        - Six (6) years
+        - Eight (8) years
+        correct_answer: 0
+        type: mcq
+        explanation: 'Eight years is the most a president can usually serve: two terms. USCIS list (question 36): Four (4) years.'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 36
+      - id: civ25-q037
+        question_text: The President of the United States can serve only two terms. Why?
+        options:
+        - Because of the 1st Amendment
+        - Because of the 22nd Amendment
+        - Because of the 19th Amendment
+        - Because of the Bill of Rights
+        correct_answer: 1
+        type: mcq
+        explanation: 'Also accepted: to keep the president from becoming too powerful. USCIS list (question 37): (Because of) the 22nd Amendment · To keep the president from becoming too powerful.'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 37
+      - id: civ25-q040
+        question_text: If the president can no longer serve, who becomes president?
+        options:
+        - The Speaker of the House
+        - The Chief Justice
+        - The Vice President
+        - The Secretary of State
+        correct_answer: 2
+        type: mcq
+        explanation: 'The Vice President is first in line. USCIS list (question 40): The Vice President (of the United States).'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 40
+      - id: civ25-q041
+        question_text: Which of these is a power of the president?
+        options:
+        - Declares war
+        - Writes laws
+        - Decides Supreme Court cases
+        - Vetoes bills
+        correct_answer: 3
+        type: mcq
+        explanation: 'Congress writes laws and declares war; the courts decide cases. USCIS list (question 41): Signs bills into law · Vetoes bills · Enforces laws · Commander in Chief (of the military) · Chief diplomat · Appoints federal judges.'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 41
+      - id: civ25-q042
+        question_text: Who is Commander in Chief of the U.S. military?
+        options:
+        - The President
+        - The Secretary of War
+        - The Vice President
+        - The Speaker of the House
+        correct_answer: 0
+        type: mcq
+        explanation: 'The President is Commander in Chief of the military. USCIS list (question 42): The President (of the United States).'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 42
+      - id: civ25-q043
+        question_text: Who signs bills to become laws?
+        options:
+        - The Chief Justice
+        - The President
+        - The Speaker of the House
+        - The Senate Majority Leader
+        correct_answer: 1
+        type: mcq
+        explanation: 'Congress passes a bill; the President signs it into law. USCIS list (question 43): The President (of the United States).'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 43
+      - id: civ25-q044
+        question_text: Who vetoes bills?
+        options:
+        - The Vice President
+        - The Supreme Court
+        - The President
+        - The Speaker of the House
+        correct_answer: 2
+        type: mcq
+        explanation: 'A veto is the President''s refusal to sign a bill. USCIS list (question 44): The President (of the United States).'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 44
+      - id: civ25-q045
+        question_text: Who appoints federal judges?
+        options:
+        - The Speaker of the House
+        - The state governors
+        - The Chief Justice
+        - The President
+        correct_answer: 3
+        type: mcq
+        explanation: 'The President chooses federal judges; the Senate must approve them. USCIS list (question 45): The President (of the United States).'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 45
+      - id: civ25-q046
+        question_text: The executive branch has many parts. Which of these is one?
+        options:
+        - Cabinet
+        - Senate
+        - Supreme Court
+        - House of Representatives
+        correct_answer: 0
+        type: mcq
+        explanation: 'The Senate and House are Congress; the Supreme Court is the judicial branch. USCIS list (question 46): President (of the United States) · Cabinet · Federal departments and agencies.'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 46
+      - id: civ25-q047
+        question_text: What does the President's Cabinet do?
+        options:
+        - Writes federal laws
+        - Advises the President
+        - Decides court cases
+        - Elects the President
+        correct_answer: 1
+        type: mcq
+        explanation: 'The Cabinet is made up of the heads of the federal departments and other top officials. USCIS list (question 47): Advises the President (of the United States).'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 47
+      - id: civ25-q048
+        question_text: Which of these is a Cabinet-level position?
+        options:
+        - Speaker of the House
+        - Chief Justice
+        - Secretary of State
+        - Senate Majority Leader
+        correct_answer: 2
+        type: mcq
+        explanation: 'The Speaker and the Majority Leader are in Congress; the Chief Justice heads the Supreme Court. USCIS list (question 48): 22 answers, including Attorney General, Secretary of Agriculture, Secretary of Commerce, Secretary of Education, Secretary of Energy, Secretary of Health and Human Services.'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 48
+      - id: civ25-q049
+        question_text: Why is the Electoral College important?
+        options:
+        - It writes the rules for Congress.
+        - It picks the Supreme Court justices.
+        - It counts the people in the census.
+        - It decides who is elected president.
+        correct_answer: 3
+        type: mcq
+        explanation: 'Also accepted: it is a compromise between a popular vote and Congress choosing the president. USCIS list (question 49): It decides who is elected president. · It provides a compromise between the popular election of the president and congressional selection..'
+        concept_slugs:
+        - us-civics-executive-branch
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 49
+    - title: The courts, the states, and answers that change
+      description: Questions 50-62 of the 2025 civics test, explained, with practice.
+      emoji: 👩‍⚖️
+      tags:
+      - civics
+      - citizenship
+      - uscis
+      - ai-generated
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 50-62
+      concept_slugs:
+      - us-civics-courts-and-states
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            **The judicial branch** is the Supreme Court and the other federal courts. It reviews and explains laws, settles disagreements about the law, and decides if a law goes against the Constitution. The Supreme Court is the highest court. It has nine seats, and five justices are usually needed to decide a case. Justices serve for life, so they can be independent of politics.
+
+            **Federal and state powers.** Only the federal government prints money, mints coins, declares war, creates an army, makes treaties and sets foreign policy. Only the states provide schooling, police and fire protection, give driver's licenses and approve zoning. The 10th Amendment says powers not given to the federal government belong to the states or to the people.
+      - sort_order: 2
+        block_type: callout
+        content:
+          type: info
+          title: Answers that change
+          body: 'Some answers depend on who holds office on the day of your interview, or on where you live. USCIS says to answer with the name of the official serving at the time of your interview. LearningApp does not list these names, because they change: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates, which also links to the official lists of senators, representatives and governors.'
+      - sort_order: 3
+        block_type: practice_prompt
+        content:
+          prompt: Who is the Chief Justice of the United States now?
+          answer: Say the name of the person who is Chief Justice on the day of your interview. USCIS lists the current name at its test updates page.
+      - sort_order: 4
+        block_type: practice_prompt
+        content:
+          prompt: Who is the governor of your state now?
+          answer: Say the name of your state's governor on the day of your interview. In D.C., the answer is that D.C. does not have a governor.
+      - sort_order: 5
+        block_type: practice_prompt
+        content:
+          prompt: What is the capital of your state?
+          answer: Say the capital of your state. In D.C., the answer is that D.C. is not a state and has no capital; in a U.S. territory, name the territory's capital.
+      - sort_order: 6
+        block_type: markdown
+        content:
+          text: |-
+            **Source:** U.S. Citizenship and Immigration Services (USCIS), *128 Civics Questions and Answers (2025 version)*, form M-1778 (09/25), https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf. A U.S. government work, in the public domain.
+
+            The questions and official answers are copied word for word. The explanations and the practice questions were written for LearningApp with AI, checked against the USCIS list by a second AI, and not yet reviewed by a person. LearningApp is not part of USCIS or endorsed by it, and this is not legal advice. Some answers change with elections and appointments: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates.
+      questions:
+      - id: civ25-q050
+        question_text: What is one part of the judicial branch?
+        options:
+        - Supreme Court
+        - Senate
+        - Cabinet
+        - House of Representatives
+        correct_answer: 0
+        type: mcq
+        explanation: 'Also accepted: federal courts. USCIS list (question 50): Supreme Court · Federal Courts.'
+        concept_slugs:
+        - us-civics-courts-and-states
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 50
+      - id: civ25-q051
+        question_text: What does the judicial branch do?
+        options:
+        - Signs bills
+        - Explains laws
+        - Writes laws
+        - Collects taxes
+        correct_answer: 1
+        type: mcq
+        explanation: 'The courts review and explain laws and decide if a law goes against the Constitution. USCIS list (question 51): Reviews laws · Explains laws · Resolves disputes (disagreements) about the law · Decides if a law goes against the (U.S.) Constitution.'
+        concept_slugs:
+        - us-civics-courts-and-states
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 51
+      - id: civ25-q052
+        question_text: What is the highest court in the United States?
+        options:
+        - Court of Appeals
+        - District Court
+        - Supreme Court
+        - Tax Court
+        correct_answer: 2
+        type: mcq
+        explanation: 'The Court of Appeals and District Courts are lower federal courts. USCIS list (question 52): Supreme Court.'
+        concept_slugs:
+        - us-civics-courts-and-states
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 52
+      - id: civ25-q053
+        question_text: How many seats are on the Supreme Court?
+        options:
+        - Seven (7)
+        - Twelve (12)
+        - Fifteen (15)
+        - Nine (9)
+        correct_answer: 3
+        type: mcq
+        explanation: 'Nine justices sit on the Supreme Court. USCIS list (question 53): Nine (9).'
+        concept_slugs:
+        - us-civics-courts-and-states
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 53
+      - id: civ25-q054
+        question_text: How many Supreme Court justices are usually needed to decide a case?
+        options:
+        - Five (5)
+        - Nine (9)
+        - Three (3)
+        - Seven (7)
+        correct_answer: 0
+        type: mcq
+        explanation: 'Five of nine is a majority. USCIS list (question 54): Five (5).'
+        concept_slugs:
+        - us-civics-courts-and-states
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 54
+      - id: civ25-q055
+        question_text: How long do Supreme Court justices serve?
+        options:
+        - For ten years
+        - For life
+        - For four years
+        - Until the next election
+        correct_answer: 1
+        type: mcq
+        explanation: 'Also accepted: lifetime appointment, until retirement. USCIS list (question 55): (For) life · Lifetime appointment · (Until) retirement.'
+        concept_slugs:
+        - us-civics-courts-and-states
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 55
+      - id: civ25-q056
+        question_text: Supreme Court justices serve for life. Why?
+        options:
+        - Because voters elect them
+        - So they can run for President
+        - To be independent of politics
+        - Because the job pays little
+        correct_answer: 2
+        type: mcq
+        explanation: 'Judges who do not face elections can decide cases without political pressure. USCIS list (question 56): To be independent (of politics) · To limit outside (political) influence.'
+        concept_slugs:
+        - us-civics-courts-and-states
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 56
+      - id: civ25-q058
+        question_text: Which of these is a power that is only for the federal government?
+        options:
+        - Give a driver's license
+        - Provide schooling
+        - Approve zoning and land use
+        - Print paper money
+        correct_answer: 3
+        type: mcq
+        explanation: 'Driver''s licenses, schooling and zoning are powers of the states. USCIS list (question 58): Print paper money · Mint coins · Declare war · Create an army · Make treaties · Set foreign policy.'
+        concept_slugs:
+        - us-civics-courts-and-states
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 58
+      - id: civ25-q059
+        question_text: Which of these is a power that is only for the states?
+        options:
+        - Give a driver's license
+        - Print paper money
+        - Declare war
+        - Make treaties
+        correct_answer: 0
+        type: mcq
+        explanation: 'Printing money, declaring war and making treaties belong to the federal government. USCIS list (question 59): Provide schooling and education · Provide protection (police) · Provide safety (fire departments) · Give a driver''s license · Approve zoning and land use.'
+        concept_slugs:
+        - us-civics-courts-and-states
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 59
+      - id: civ25-q060
+        question_text: What is the purpose of the 10th Amendment?
+        options:
+        - It gives all women in the United States the right to vote.
+        - Powers not given to the federal government belong to the states or to the people.
+        - It says the President can serve only two terms in office.
+        - It sets the number of Supreme Court justices at nine.
+        correct_answer: 1
+        type: mcq
+        explanation: 'Women''s vote is the 19th Amendment and the two-term limit the 22nd; the number of justices is set by an ordinary law, not an amendment. USCIS list (question 60): (It states that the) powers not given to the federal government belong to the states or to the people..'
+        concept_slugs:
+        - us-civics-courts-and-states
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 60
+  - code: AMGOV-C
+    title: Rights and Responsibilities
+    description: Voting, the rights of everyone in the country, and what citizens promise and do.
+    importance: core
+    sort_order: 3
+    source_release_id: uscis-civics-2025-m1778
+    citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 63-72
+    concepts:
+    - slug: us-civics-rights
+      name: Rights
+      emoji: 🗳️
+      short_definition: Who can vote, and the rights of everyone living in the United States.
+      description: USCIS 2025 civics test, questions 63-65.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 63-65
+      prerequisites: []
+    - slug: us-civics-citizen-responsibilities
+      name: Citizens' responsibilities
+      emoji: 🤝
+      short_definition: The Oath of Allegiance, becoming a citizen, and taking part in civic life.
+      description: USCIS 2025 civics test, questions 66-72.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 66-72
+      prerequisites: []
+    flashcards:
+    - front: There are four amendments to the U.S. Constitution about who can vote. Describe one of them.
+      back: 'Official answers (any of these): Citizens eighteen (18) and older (can vote). · You don''t have to pay (a poll tax) to vote. · Any citizen can vote. (Women and men can vote.) · A male citizen of any race (can vote).'
+      concept_slugs:
+      - us-civics-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 63
+    - front: Who can vote in federal elections, run for federal office, and serve on a jury in the United States?
+      back: 'Official answers (any of these): Citizens · Citizens of the United States · U.S. citizens'
+      concept_slugs:
+      - us-civics-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 64
+    - front: What are three rights of everyone living in the United States?
+      back: 'Official answers (any of these): Freedom of expression · Freedom of speech · Freedom of assembly · Freedom to petition the government · Freedom of religion · The right to bear arms'
+      concept_slugs:
+      - us-civics-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 65
+    - front: What do we show loyalty to when we say the Pledge of Allegiance?
+      back: 'Official answers (any of these): The United States · The flag (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-citizen-responsibilities
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 66
+    - front: Name two promises that new citizens make in the Oath of Allegiance.
+      back: 'Official answers (any of these): Give up loyalty to other countries · Defend the (U.S.) Constitution · Obey the laws of the United States · Serve in the military (if needed) · Serve (help, do important work for) the nation (if needed) · Be loyal to the United States'
+      concept_slugs:
+      - us-civics-citizen-responsibilities
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 67
+    - front: How can people become United States citizens?
+      back: 'Official answers (any of these): Be born in the United States, under the conditions set by the 14th Amendment · Naturalize · Derive citizenship (under conditions set by Congress)'
+      concept_slugs:
+      - us-civics-citizen-responsibilities
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 68
+    - front: What are two examples of civic participation in the United States?
+      back: 'Official answers (any of these): Vote · Run for office · Join a political party · Help with a campaign · Join a civic group · Join a community group · Give an elected official your opinion (on an issue) · Contact elected officials · Support or oppose an issue or policy · Write to a newspaper'
+      concept_slugs:
+      - us-civics-citizen-responsibilities
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 69
+    - front: What is one way Americans can serve their country?
+      back: 'Official answers (any of these): Vote · Pay taxes · Obey the law · Serve in the military · Run for office · Work for local, state, or federal government'
+      concept_slugs:
+      - us-civics-citizen-responsibilities
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 70
+    - front: Why is it important to pay federal taxes?
+      back: 'Official answers (any of these): Required by law · All people pay to fund the federal government · Required by the (U.S.) Constitution (16th Amendment) · Civic duty'
+      concept_slugs:
+      - us-civics-citizen-responsibilities
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 71
+    - front: It is important for all men age 18 through 25 to register for the Selective Service. Name one reason why.
+      back: 'Official answers (any of these): Required by law · Civic duty · Makes the draft fair, if needed'
+      concept_slugs:
+      - us-civics-citizen-responsibilities
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 72
+    lessons:
+    - title: Rights and responsibilities
+      description: Questions 63-72 of the 2025 civics test, explained, with practice.
+      emoji: 🗳️
+      tags:
+      - civics
+      - citizenship
+      - uscis
+      - ai-generated
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 63-72
+      concept_slugs:
+      - us-civics-citizen-responsibilities
+      - us-civics-rights
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            **Voting.** Four amendments are about who can vote: citizens 18 and older can vote; no one has to pay a poll tax to vote; women and men can vote; and a male citizen of any race can vote. Only citizens can vote in federal elections, run for federal office and serve on a jury.
+
+            **Everyone living in the United States** has freedom of expression, speech, assembly and religion, the freedom to petition the government, and the right to bear arms.
+
+            **Becoming a citizen.** People become citizens by being born in the United States (under the 14th Amendment), by naturalizing, or by deriving citizenship. In the Oath of Allegiance, new citizens promise, among other things, to give up loyalty to other countries, defend the Constitution, obey the laws, and serve the nation or the military if needed. The Pledge of Allegiance shows loyalty to the United States and the flag.
+
+            **Taking part.** Voting, joining a civic or community group, helping with a campaign and contacting elected officials are civic participation. Americans also serve their country by paying taxes, obeying the law and serving in the military. Paying federal taxes is required by law. Men aged 18 through 25 must register for the Selective Service, which makes a draft fair if one is ever needed.
+      - sort_order: 2
+        block_type: markdown
+        content:
+          text: |-
+            **Source:** U.S. Citizenship and Immigration Services (USCIS), *128 Civics Questions and Answers (2025 version)*, form M-1778 (09/25), https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf. A U.S. government work, in the public domain.
+
+            The questions and official answers are copied word for word. The explanations and the practice questions were written for LearningApp with AI, checked against the USCIS list by a second AI, and not yet reviewed by a person. LearningApp is not part of USCIS or endorsed by it, and this is not legal advice. Some answers change with elections and appointments: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates.
+      questions:
+      - id: civ25-q063
+        question_text: There are four amendments to the U.S. Constitution about who can vote. Which of these describes one of them?
+        options:
+        - Only people who own land can vote.
+        - Voters must pass a reading test.
+        - Citizens eighteen (18) and older can vote.
+        - Only men born in the U.S. can vote.
+        correct_answer: 2
+        type: mcq
+        explanation: 'The other three: no poll tax to vote, women and men can vote, and a male citizen of any race can vote. USCIS list (question 63): Citizens eighteen (18) and older (can vote). · You don''t have to pay (a poll tax) to vote. · Any citizen can vote. (Women and men can vote.) · A male citizen of any race (can vote)..'
+        concept_slugs:
+        - us-civics-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 63
+      - id: civ25-q064
+        question_text: Who can vote in federal elections, run for federal office, and serve on a jury in the United States?
+        options:
+        - Everyone living in the U.S.
+        - Permanent residents
+        - Anyone with a U.S. job
+        - U.S. citizens
+        correct_answer: 3
+        type: mcq
+        explanation: 'Voting in federal elections, running for federal office and serving on a jury are for citizens only. USCIS list (question 64): Citizens · Citizens of the United States · U.S. citizens.'
+        concept_slugs:
+        - us-civics-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 64
+      - id: civ25-q065
+        question_text: Which of these is a right of everyone living in the United States?
+        options:
+        - Freedom of speech
+        - Voting in federal elections
+        - Running for federal office
+        - Serving on a federal jury
+        correct_answer: 0
+        type: mcq
+        explanation: 'Voting, running for federal office and jury service are for citizens only. USCIS list (question 65): Freedom of expression · Freedom of speech · Freedom of assembly · Freedom to petition the government · Freedom of religion · The right to bear arms.'
+        concept_slugs:
+        - us-civics-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 65
+      - id: civ25-q066
+        question_text: What do we show loyalty to when we say the Pledge of Allegiance?
+        options:
+        - The President
+        - The United States
+        - The state governor
+        - The Congress
+        correct_answer: 1
+        type: mcq
+        explanation: 'Also accepted: the flag. USCIS list (question 66): The United States · The flag.'
+        concept_slugs:
+        - us-civics-citizen-responsibilities
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 66
+      - id: civ25-q067
+        question_text: Which of these is a promise new citizens make in the Oath of Allegiance?
+        options:
+        - Vote in every election
+        - Learn a second language
+        - Obey the laws of the United States
+        - Live in one state for life
+        correct_answer: 2
+        type: mcq
+        explanation: 'The test asks you to name two of the promises. USCIS list (question 67): Give up loyalty to other countries · Defend the (U.S.) Constitution · Obey the laws of the United States · Serve in the military (if needed) · Serve (help, do important work for) the nation (if needed) · Be loyal to the United States.'
+        concept_slugs:
+        - us-civics-citizen-responsibilities
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 67
+      - id: civ25-q068
+        question_text: Which of these is one way people can become United States citizens?
+        options:
+        - Buy a home in the U.S.
+        - Visit the U.S. for a year
+        - Open a U.S. bank account
+        - Naturalize
+        correct_answer: 3
+        type: mcq
+        explanation: 'Also accepted: be born in the United States under the 14th Amendment, or derive citizenship. USCIS list (question 68): Be born in the United States, under the conditions set by the 14th Amendment · Naturalize · Derive citizenship (under conditions set by Congress).'
+        concept_slugs:
+        - us-civics-citizen-responsibilities
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 68
+      - id: civ25-q069
+        question_text: Which of these is an example of civic participation in the United States?
+        options:
+        - Contact elected officials
+        - Go to the movies
+        - Take a long vacation
+        - Buy new clothes
+        correct_answer: 0
+        type: mcq
+        explanation: 'The test asks you to name two examples. USCIS list (question 69): 10 answers, including Vote, Run for office, Join a political party, Help with a campaign, Join a civic group, Join a community group.'
+        concept_slugs:
+        - us-civics-citizen-responsibilities
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 69
+      - id: civ25-q070
+        question_text: Which of these is one way Americans can serve their country?
+        options:
+        - Skip jury duty
+        - Pay taxes
+        - Ignore the law
+        - Stop voting
+        correct_answer: 1
+        type: mcq
+        explanation: 'Others: vote, obey the law, serve in the military, run for office, work for government. USCIS list (question 70): Vote · Pay taxes · Obey the law · Serve in the military · Run for office · Work for local, state, or federal government.'
+        concept_slugs:
+        - us-civics-citizen-responsibilities
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 70
+      - id: civ25-q071
+        question_text: Why is it important to pay federal taxes?
+        options:
+        - To receive a passport
+        - To be allowed to drive
+        - Required by law
+        - To join a political party
+        correct_answer: 2
+        type: mcq
+        explanation: 'Also accepted: all people pay to fund the federal government; required by the Constitution (16th Amendment); civic duty. USCIS list (question 71): Required by law · All people pay to fund the federal government · Required by the (U.S.) Constitution (16th Amendment) · Civic duty.'
+        concept_slugs:
+        - us-civics-citizen-responsibilities
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 71
+      - id: civ25-q072
+        question_text: It is important for all men age 18 through 25 to register for the Selective Service. Which of these is one reason why?
+        options:
+        - To earn extra money
+        - To pick a political party
+        - To choose a state to live in
+        - Makes the draft fair, if needed
+        correct_answer: 3
+        type: mcq
+        explanation: 'Also accepted: required by law; civic duty. USCIS list (question 72): Required by law · Civic duty · Makes the draft fair, if needed.'
+        concept_slugs:
+        - us-civics-citizen-responsibilities
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 72
+- code: AMHIST
+  title: American History
+  description: 46 of the 128 questions on the 2025 civics test.
+  weight: 0.359375
+  sort_order: 2
+  importance: core
+  source_release_id: uscis-civics-2025-m1778
+  citation: 'USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25): American History'
+  objectives:
+  - code: AMHIST-A
+    title: Colonial Period and Independence
+    description: From the first colonies to the founders and the Constitution.
+    importance: core
+    sort_order: 1
+    source_release_id: uscis-civics-2025-m1778
+    citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 73-89
+    concepts:
+    - slug: us-civics-colonies-and-revolution
+      name: The colonies and the Revolution
+      emoji: ⛵
+      short_definition: Who lived in America, why colonists came, and the war for independence.
+      description: USCIS 2025 civics test, questions 73-82.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 73-82
+      prerequisites: []
+    - slug: us-civics-founders
+      name: The founders
+      emoji: ✒️
+      short_definition: Franklin, Washington, Jefferson, Madison, Hamilton and the Federalist Papers.
+      description: USCIS 2025 civics test, questions 83-89.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 83-89
+      prerequisites: []
+    flashcards:
+    - front: The colonists came to America for many reasons. Name one.
+      back: 'Official answers (any of these): Freedom · Political liberty · Religious freedom · Economic opportunity · Escape persecution'
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 73
+    - front: Who lived in America before the Europeans arrived?
+      back: 'Official answers (any of these): American Indians · Native Americans (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 74
+    - front: What group of people was taken and sold as slaves?
+      back: 'Official answers (any of these): Africans · People from Africa'
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 75
+    - front: What war did the Americans fight to win independence from Britain?
+      back: 'Official answers (any of these): American Revolution · The (American) Revolutionary War · War for (American) Independence'
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 76
+    - front: Name one reason why the Americans declared independence from Britain.
+      back: 'Official answers (any of these): High taxes · Taxation without representation · British soldiers stayed in Americans'' houses (boarding, quartering) · They did not have self-government · Boston Massacre · Boston Tea Party (Tea Act) · Stamp Act · Sugar Act · Townshend Acts · Intolerable (Coercive) Acts'
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 77
+    - front: Who wrote the Declaration of Independence?
+      back: 'Official answer: (Thomas) Jefferson (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 78
+    - front: When was the Declaration of Independence adopted?
+      back: 'Official answer: July 4, 1776'
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 79
+    - front: The American Revolution had many important events. Name one.
+      back: 'Official answers (any of these): (Battle of) Bunker Hill · Declaration of Independence · Washington Crossing the Delaware (Battle of Trenton) · (Battle of) Saratoga · Valley Forge (Encampment) · (Battle of) Yorktown (British surrender at Yorktown)'
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 80
+    - front: There were 13 original states. Name five.
+      back: 'Official answers (any of these): New Hampshire · Massachusetts · Rhode Island · Connecticut · New York · New Jersey · Pennsylvania · Delaware · Maryland · Virginia · North Carolina · South Carolina · Georgia'
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 81
+    - front: What founding document was written in 1787?
+      back: 'Official answer: (U.S.) Constitution'
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 82
+    - front: The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.
+      back: 'Official answers (any of these): (James) Madison · (Alexander) Hamilton · (John) Jay · Publius'
+      concept_slugs:
+      - us-civics-founders
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 83
+    - front: Why were the Federalist Papers important?
+      back: 'Official answers (any of these): They helped people understand the (U.S.) Constitution. · They supported passing the (U.S.) Constitution.'
+      concept_slugs:
+      - us-civics-founders
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 84
+    - front: Benjamin Franklin is famous for many things. Name one.
+      back: 'Official answers (any of these): Founded the first free public libraries · First Postmaster General of the United States · Helped write the Declaration of Independence · Inventor · U.S. diplomat'
+      concept_slugs:
+      - us-civics-founders
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 85
+    - front: George Washington is famous for many things. Name one.
+      back: 'Official answers (any of these): "Father of Our Country" · First president of the United States · General of the Continental Army · President of the Constitutional Convention (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-founders
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 86
+    - front: Thomas Jefferson is famous for many things. Name one.
+      back: 'Official answers (any of these): Writer of the Declaration of Independence · Third president of the United States · Doubled the size of the United States (Louisiana Purchase) · First Secretary of State · Founded the University of Virginia · Writer of the Virginia Statute on Religious Freedom'
+      concept_slugs:
+      - us-civics-founders
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 87
+    - front: James Madison is famous for many things. Name one.
+      back: 'Official answers (any of these): "Father of the Constitution" · Fourth president of the United States · President during the War of 1812 · One of the writers of the Federalist Papers'
+      concept_slugs:
+      - us-civics-founders
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 88
+    - front: Alexander Hamilton is famous for many things. Name one.
+      back: 'Official answers (any of these): First Secretary of the Treasury · One of the writers of the Federalist Papers · Helped establish the First Bank of the United States · Aide to General George Washington · Member of the Continental Congress'
+      concept_slugs:
+      - us-civics-founders
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 89
+    lessons:
+    - title: The colonies, independence and the founders
+      description: Questions 73-89 of the 2025 civics test, explained, with practice.
+      emoji: ⛵
+      tags:
+      - civics
+      - citizenship
+      - uscis
+      - ai-generated
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 73-89
+      concept_slugs:
+      - us-civics-colonies-and-revolution
+      - us-civics-founders
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            **Before the Europeans**, American Indians (Native Americans) lived in America. Colonists came for freedom, religious freedom, economic opportunity and to escape persecution. Africans were taken and sold as slaves.
+
+            **Independence.** The colonists objected to high taxes and taxation without representation, British soldiers in their houses, and having no self-government. Thomas Jefferson wrote the Declaration of Independence, adopted on July 4, 1776. Americans won independence from Britain in the American Revolution, with events such as Bunker Hill, Saratoga, Valley Forge and the British surrender at Yorktown. The 13 original states were New Hampshire, Massachusetts, Rhode Island, Connecticut, New York, New Jersey, Pennsylvania, Delaware, Maryland, Virginia, North Carolina, South Carolina and Georgia.
+
+            **The founders.** The Constitution was written in 1787. The Federalist Papers, by James Madison, Alexander Hamilton and John Jay (writing as "Publius"), supported passing it.
+
+            | Founder | Famous for (some of the USCIS answers) |
+            |---|---|
+            | Benjamin Franklin | U.S. diplomat; first Postmaster General; inventor; founded the first free public libraries |
+            | George Washington | "Father of Our Country"; first president; general of the Continental Army |
+            | Thomas Jefferson | wrote the Declaration of Independence; third president; Louisiana Purchase |
+            | James Madison | "Father of the Constitution"; fourth president; president during the War of 1812 |
+            | Alexander Hamilton | first Secretary of the Treasury; helped set up the First Bank of the United States |
+      - sort_order: 2
+        block_type: markdown
+        content:
+          text: |-
+            **Source:** U.S. Citizenship and Immigration Services (USCIS), *128 Civics Questions and Answers (2025 version)*, form M-1778 (09/25), https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf. A U.S. government work, in the public domain.
+
+            The questions and official answers are copied word for word. The explanations and the practice questions were written for LearningApp with AI, checked against the USCIS list by a second AI, and not yet reviewed by a person. LearningApp is not part of USCIS or endorsed by it, and this is not legal advice. Some answers change with elections and appointments: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates.
+      questions:
+      - id: civ25-q073
+        question_text: The colonists came to America for many reasons. Which of these is one?
+        options:
+        - Religious freedom
+        - To escape the Civil War
+        - To join the United Nations
+        - To fight in World War I
+        correct_answer: 0
+        type: mcq
+        explanation: 'The other three happened long after the colonies were founded. USCIS list (question 73): Freedom · Political liberty · Religious freedom · Economic opportunity · Escape persecution.'
+        concept_slugs:
+        - us-civics-colonies-and-revolution
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 73
+      - id: civ25-q074
+        question_text: Who lived in America before the Europeans arrived?
+        options:
+        - The British
+        - American Indians
+        - The Spanish
+        - The French
+        correct_answer: 1
+        type: mcq
+        explanation: 'Also accepted: Native Americans. USCIS list (question 74): American Indians · Native Americans.'
+        concept_slugs:
+        - us-civics-colonies-and-revolution
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 74
+      - id: civ25-q075
+        question_text: What group of people was taken and sold as slaves?
+        options:
+        - Canadians
+        - The British
+        - Africans
+        - The Dutch
+        correct_answer: 2
+        type: mcq
+        explanation: 'Also accepted: people from Africa. USCIS list (question 75): Africans · People from Africa.'
+        concept_slugs:
+        - us-civics-colonies-and-revolution
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 75
+      - id: civ25-q076
+        question_text: What war did the Americans fight to win independence from Britain?
+        options:
+        - Civil War
+        - War of 1812
+        - Spanish-American War
+        - American Revolution
+        correct_answer: 3
+        type: mcq
+        explanation: 'Also called the Revolutionary War or War for Independence. USCIS list (question 76): American Revolution · The (American) Revolutionary War · War for (American) Independence.'
+        concept_slugs:
+        - us-civics-colonies-and-revolution
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 76
+      - id: civ25-q077
+        question_text: Which of these is one reason why the Americans declared independence from Britain?
+        options:
+        - High taxes
+        - Too many states
+        - The Civil War
+        - Pearl Harbor
+        correct_answer: 0
+        type: mcq
+        explanation: 'Others: taxation without representation, soldiers quartered in houses, no self-government. USCIS list (question 77): 10 answers, including High taxes, Taxation without representation, British soldiers stayed in Americans'' houses (boarding, quartering), They did not have self-government, Boston Massacre, Boston Tea Party (Tea Act).'
+        concept_slugs:
+        - us-civics-colonies-and-revolution
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 77
+      - id: civ25-q078
+        question_text: Who wrote the Declaration of Independence?
+        options:
+        - George Washington
+        - Thomas Jefferson
+        - Abraham Lincoln
+        - James Monroe
+        correct_answer: 1
+        type: mcq
+        explanation: 'Jefferson later became the third president. USCIS list (question 78): (Thomas) Jefferson.'
+        concept_slugs:
+        - us-civics-colonies-and-revolution
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 78
+      - id: civ25-q079
+        question_text: When was the Declaration of Independence adopted?
+        options:
+        - July 4, 1787
+        - September 17, 1787
+        - July 4, 1776
+        - December 7, 1941
+        correct_answer: 2
+        type: mcq
+        explanation: 'The Constitution was written in 1787. USCIS list (question 79): July 4, 1776.'
+        concept_slugs:
+        - us-civics-colonies-and-revolution
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 79
+      - id: civ25-q080
+        question_text: The American Revolution had many important events. Which of these is one?
+        options:
+        - Battle of Gettysburg
+        - Pearl Harbor
+        - Battle of Vicksburg
+        - Battle of Yorktown
+        correct_answer: 3
+        type: mcq
+        explanation: 'Gettysburg and Vicksburg were Civil War battles; Pearl Harbor was in World War II. USCIS list (question 80): (Battle of) Bunker Hill · Declaration of Independence · Washington Crossing the Delaware (Battle of Trenton) · (Battle of) Saratoga · Valley Forge (Encampment) · (Battle of) Yorktown (British surrender at Yorktown).'
+        concept_slugs:
+        - us-civics-colonies-and-revolution
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 80
+      - id: civ25-q081
+        question_text: There were 13 original states. Which of these was one of them?
+        options:
+        - Georgia
+        - Vermont
+        - Maine
+        - Florida
+        correct_answer: 0
+        type: mcq
+        explanation: 'The test asks you to name five of the 13. USCIS list (question 81): 13 answers, including New Hampshire, Massachusetts, Rhode Island, Connecticut, New York, New Jersey.'
+        concept_slugs:
+        - us-civics-colonies-and-revolution
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 81
+      - id: civ25-q082
+        question_text: What founding document was written in 1787?
+        options:
+        - Declaration of Independence
+        - U.S. Constitution
+        - Emancipation Proclamation
+        - Bill of Rights
+        correct_answer: 1
+        type: mcq
+        explanation: 'The Declaration was 1776; the Bill of Rights was added later. USCIS list (question 82): (U.S.) Constitution.'
+        concept_slugs:
+        - us-civics-colonies-and-revolution
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 82
+      - id: civ25-q083
+        question_text: The Federalist Papers supported the passage of the U.S. Constitution. Which of these was one of the writers?
+        options:
+        - Thomas Jefferson
+        - George Washington
+        - James Madison
+        - Benjamin Franklin
+        correct_answer: 2
+        type: mcq
+        explanation: 'The writers were Madison, Hamilton and Jay, under the name Publius. USCIS list (question 83): (James) Madison · (Alexander) Hamilton · (John) Jay · Publius.'
+        concept_slugs:
+        - us-civics-founders
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 83
+      - id: civ25-q084
+        question_text: Why were the Federalist Papers important?
+        options:
+        - They declared war on Britain.
+        - They freed the enslaved people.
+        - They set up the first national bank.
+        - They supported passing the U.S. Constitution.
+        correct_answer: 3
+        type: mcq
+        explanation: 'Also accepted: they helped people understand the Constitution. USCIS list (question 84): They helped people understand the (U.S.) Constitution. · They supported passing the (U.S.) Constitution..'
+        concept_slugs:
+        - us-civics-founders
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 84
+      - id: civ25-q085
+        question_text: Benjamin Franklin is famous for many things. Which of these is one?
+        options:
+        - U.S. diplomat
+        - Third president
+        - Civil War general
+        - Chief Justice
+        correct_answer: 0
+        type: mcq
+        explanation: 'Franklin was also an inventor, the first Postmaster General and a founder of free public libraries. USCIS list (question 85): Founded the first free public libraries · First Postmaster General of the United States · Helped write the Declaration of Independence · Inventor · U.S. diplomat.'
+        concept_slugs:
+        - us-civics-founders
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 85
+      - id: civ25-q086
+        question_text: George Washington is famous for many things. Which of these is one?
+        options:
+        - Sixteenth president of the United States
+        - First president of the United States
+        - Writer of the Declaration of Independence
+        - First Chief Justice of the United States
+        correct_answer: 1
+        type: mcq
+        explanation: 'Washington also led the Continental Army and the Constitutional Convention. USCIS list (question 86): "Father of Our Country" · First president of the United States · General of the Continental Army · President of the Constitutional Convention.'
+        concept_slugs:
+        - us-civics-founders
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 86
+      - id: civ25-q087
+        question_text: Thomas Jefferson is famous for many things. Which of these is one?
+        options:
+        - First president of the United States
+        - A general in the Civil War
+        - Third president of the United States
+        - Founder of the first free public library
+        correct_answer: 2
+        type: mcq
+        explanation: 'Jefferson also wrote the Declaration of Independence and made the Louisiana Purchase. USCIS list (question 87): Writer of the Declaration of Independence · Third president of the United States · Doubled the size of the United States (Louisiana Purchase) · First Secretary of State · Founded the University of Virginia · Writer of the Virginia Statute on Religious Freedom.'
+        concept_slugs:
+        - us-civics-founders
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 87
+      - id: civ25-q088
+        question_text: James Madison is famous for many things. Which of these is one?
+        options:
+        - Father of Our Country
+        - President during the Civil War
+        - First Secretary of the Treasury
+        - Father of the Constitution
+        correct_answer: 3
+        type: mcq
+        explanation: '"Father of Our Country" is George Washington. USCIS list (question 88): "Father of the Constitution" · Fourth president of the United States · President during the War of 1812 · One of the writers of the Federalist Papers.'
+        concept_slugs:
+        - us-civics-founders
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 88
+      - id: civ25-q089
+        question_text: Alexander Hamilton is famous for many things. Which of these is one?
+        options:
+        - First Secretary of the Treasury
+        - Third president of the United States
+        - Father of the Constitution
+        - First Chief Justice
+        correct_answer: 0
+        type: mcq
+        explanation: 'Hamilton also helped set up the First Bank of the United States and wrote Federalist Papers. USCIS list (question 89): First Secretary of the Treasury · One of the writers of the Federalist Papers · Helped establish the First Bank of the United States · Aide to General George Washington · Member of the Continental Congress.'
+        concept_slugs:
+        - us-civics-founders
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 89
+  - code: AMHIST-B
+    title: 1800s
+    description: Growth, the Civil War, and the fight for the right to vote.
+    importance: core
+    sort_order: 2
+    source_release_id: uscis-civics-2025-m1778
+    citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 90-99
+    concepts:
+    - slug: us-civics-1800s-expansion-and-wars
+      name: Growth and wars of the 1800s
+      emoji: 🗺️
+      short_definition: The Louisiana Purchase and the wars of the 1800s.
+      description: USCIS 2025 civics test, questions 90-91.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 90-91
+      prerequisites: []
+    - slug: us-civics-civil-war-and-rights
+      name: The Civil War and voting rights
+      emoji: 🕊️
+      short_definition: The Civil War, the end of slavery, and the right to vote.
+      description: USCIS 2025 civics test, questions 92-99.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 92-99
+      prerequisites: []
+    flashcards:
+    - front: What territory did the United States buy from France in 1803?
+      back: 'Official answers (any of these): Louisiana Territory · Louisiana'
+      concept_slugs:
+      - us-civics-1800s-expansion-and-wars
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 90
+    - front: Name one war fought by the United States in the 1800s.
+      back: 'Official answers (any of these): War of 1812 · Mexican-American War · Civil War · Spanish-American War'
+      concept_slugs:
+      - us-civics-1800s-expansion-and-wars
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 91
+    - front: Name the U.S. war between the North and the South.
+      back: 'Official answer: The Civil War'
+      concept_slugs:
+      - us-civics-civil-war-and-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 92
+    - front: The Civil War had many important events. Name one.
+      back: 'Official answers (any of these): (Battle of) Fort Sumter · Emancipation Proclamation · (Battle of) Vicksburg · (Battle of) Gettysburg · Sherman''s March · (Surrender at) Appomattox · (Battle of) Antietam/Sharpsburg · Lincoln was assassinated.'
+      concept_slugs:
+      - us-civics-civil-war-and-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 93
+    - front: Abraham Lincoln is famous for many things. Name one.
+      back: 'Official answers (any of these): Freed the slaves (Emancipation Proclamation) · Saved (or preserved) the Union · Led the United States during the Civil War · 16th president of the United States · Delivered the Gettysburg Address (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-civil-war-and-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 94
+    - front: What did the Emancipation Proclamation do?
+      back: 'Official answers (any of these): Freed the slaves · Freed slaves in the Confederacy · Freed slaves in the Confederate states · Freed slaves in most Southern states'
+      concept_slugs:
+      - us-civics-civil-war-and-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 95
+    - front: What U.S. war ended slavery?
+      back: 'Official answer: The Civil War'
+      concept_slugs:
+      - us-civics-civil-war-and-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 96
+    - front: What amendment says all persons born or naturalized in the United States, and subject to the jurisdiction thereof, are U.S. citizens?
+      back: 'Official answer: 14th Amendment'
+      concept_slugs:
+      - us-civics-civil-war-and-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 97
+    - front: When did all men get the right to vote?
+      back: 'Official answers (any of these): After the Civil War · During Reconstruction · (With the) 15th Amendment · 1870'
+      concept_slugs:
+      - us-civics-civil-war-and-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 98
+    - front: Name one leader of the women's rights movement in the 1800s.
+      back: 'Official answers (any of these): Susan B. Anthony · Elizabeth Cady Stanton · Sojourner Truth · Harriet Tubman · Lucretia Mott · Lucy Stone'
+      concept_slugs:
+      - us-civics-civil-war-and-rights
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 99
+    lessons:
+    - title: The 1800s
+      description: Questions 90-99 of the 2025 civics test, explained, with practice.
+      emoji: 🗺️
+      tags:
+      - civics
+      - citizenship
+      - uscis
+      - ai-generated
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 90-99
+      concept_slugs:
+      - us-civics-1800s-expansion-and-wars
+      - us-civics-civil-war-and-rights
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            In 1803 the United States bought the **Louisiana Territory** from France. Wars of the 1800s include the War of 1812, the Mexican-American War, the Civil War and the Spanish-American War.
+
+            **The Civil War** (1861-1865) was fought between the North and the South. Its events include Fort Sumter, the Emancipation Proclamation, Vicksburg, Gettysburg, Sherman's March, Antietam and the surrender at Appomattox. President Abraham Lincoln led the country through it, saved the Union, freed the slaves with the Emancipation Proclamation and gave the Gettysburg Address. The war ended slavery.
+
+            **Citizenship and the vote.** The 14th Amendment says all persons born or naturalized in the United States, and subject to its jurisdiction, are citizens. All men got the right to vote after the Civil War, with the 15th Amendment in 1870. Leaders of the women's rights movement in the 1800s included Susan B. Anthony, Elizabeth Cady Stanton, Sojourner Truth, Harriet Tubman, Lucretia Mott and Lucy Stone.
+      - sort_order: 2
+        block_type: markdown
+        content:
+          text: |-
+            **Source:** U.S. Citizenship and Immigration Services (USCIS), *128 Civics Questions and Answers (2025 version)*, form M-1778 (09/25), https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf. A U.S. government work, in the public domain.
+
+            The questions and official answers are copied word for word. The explanations and the practice questions were written for LearningApp with AI, checked against the USCIS list by a second AI, and not yet reviewed by a person. LearningApp is not part of USCIS or endorsed by it, and this is not legal advice. Some answers change with elections and appointments: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates.
+      questions:
+      - id: civ25-q090
+        question_text: What territory did the United States buy from France in 1803?
+        options:
+        - Alaska
+        - Louisiana Territory
+        - Florida
+        - Texas
+        correct_answer: 1
+        type: mcq
+        explanation: 'The Louisiana Purchase of 1803 doubled the size of the country. USCIS list (question 90): Louisiana Territory · Louisiana.'
+        concept_slugs:
+        - us-civics-1800s-expansion-and-wars
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 90
+      - id: civ25-q091
+        question_text: Which of these is a war fought by the United States in the 1800s?
+        options:
+        - World War I
+        - Korean War
+        - Civil War
+        - Vietnam War
+        correct_answer: 2
+        type: mcq
+        explanation: 'Others: the War of 1812, the Mexican-American War and the Spanish-American War. USCIS list (question 91): War of 1812 · Mexican-American War · Civil War · Spanish-American War.'
+        concept_slugs:
+        - us-civics-1800s-expansion-and-wars
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 91
+      - id: civ25-q092
+        question_text: Name the U.S. war between the North and the South.
+        options:
+        - The Revolutionary War
+        - The War of 1812
+        - The Mexican-American War
+        - The Civil War
+        correct_answer: 3
+        type: mcq
+        explanation: 'The Civil War was fought from 1861 to 1865. USCIS list (question 92): The Civil War.'
+        concept_slugs:
+        - us-civics-civil-war-and-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 92
+      - id: civ25-q093
+        question_text: The Civil War had many important events. Which of these is one?
+        options:
+        - Battle of Gettysburg
+        - Battle of Yorktown
+        - Boston Tea Party
+        - Pearl Harbor
+        correct_answer: 0
+        type: mcq
+        explanation: 'Yorktown and the Boston Tea Party belong to the Revolution; Pearl Harbor to World War II. USCIS list (question 93): (Battle of) Fort Sumter · Emancipation Proclamation · (Battle of) Vicksburg · (Battle of) Gettysburg · Sherman''s March · (Surrender at) Appomattox · (Battle of) Antietam/Sharpsburg · Lincoln was assassinated..'
+        concept_slugs:
+        - us-civics-civil-war-and-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 93
+      - id: civ25-q094
+        question_text: Abraham Lincoln is famous for many things. Which of these is one?
+        options:
+        - Wrote the Declaration of Independence
+        - Saved the Union
+        - Bought the Louisiana Territory
+        - Led the Continental Army
+        correct_answer: 1
+        type: mcq
+        explanation: 'Lincoln also freed the slaves (Emancipation Proclamation) and gave the Gettysburg Address. USCIS list (question 94): Freed the slaves (Emancipation Proclamation) · Saved (or preserved) the Union · Led the United States during the Civil War · 16th president of the United States · Delivered the Gettysburg Address.'
+        concept_slugs:
+        - us-civics-civil-war-and-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 94
+      - id: civ25-q095
+        question_text: What did the Emancipation Proclamation do?
+        options:
+        - Gave women the right to vote
+        - Ended the Revolutionary War
+        - Freed the slaves
+        - Bought Alaska from Russia
+        correct_answer: 2
+        type: mcq
+        explanation: 'It freed the slaves in the Confederate states. USCIS list (question 95): Freed the slaves · Freed slaves in the Confederacy · Freed slaves in the Confederate states · Freed slaves in most Southern states.'
+        concept_slugs:
+        - us-civics-civil-war-and-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 95
+      - id: civ25-q096
+        question_text: What U.S. war ended slavery?
+        options:
+        - The Revolutionary War
+        - World War I
+        - The War of 1812
+        - The Civil War
+        correct_answer: 3
+        type: mcq
+        explanation: 'The 13th Amendment ended slavery after the war. USCIS list (question 96): The Civil War.'
+        concept_slugs:
+        - us-civics-civil-war-and-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 96
+      - id: civ25-q097
+        question_text: What amendment says all persons born or naturalized in the United States, and subject to the jurisdiction thereof, are U.S. citizens?
+        options:
+        - 14th Amendment
+        - 1st Amendment
+        - 19th Amendment
+        - 22nd Amendment
+        correct_answer: 0
+        type: mcq
+        explanation: 'The 19th Amendment is women''s right to vote; the 22nd limits presidents to two terms. USCIS list (question 97): 14th Amendment.'
+        concept_slugs:
+        - us-civics-civil-war-and-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 97
+      - id: civ25-q098
+        question_text: When did all men get the right to vote?
+        options:
+        - After World War II
+        - After the Civil War
+        - Before the American Revolution
+        - In 1920
+        correct_answer: 1
+        type: mcq
+        explanation: 'Also accepted: during Reconstruction, with the 15th Amendment, 1870. Women got the vote in 1920. USCIS list (question 98): After the Civil War · During Reconstruction · (With the) 15th Amendment · 1870.'
+        concept_slugs:
+        - us-civics-civil-war-and-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 98
+      - id: civ25-q099
+        question_text: Which of these was a leader of the women's rights movement in the 1800s?
+        options:
+        - Martin Luther King, Jr.
+        - Benjamin Franklin
+        - Susan B. Anthony
+        - Dwight Eisenhower
+        correct_answer: 2
+        type: mcq
+        explanation: 'Others: Elizabeth Cady Stanton, Sojourner Truth, Harriet Tubman, Lucretia Mott, Lucy Stone. USCIS list (question 99): Susan B. Anthony · Elizabeth Cady Stanton · Sojourner Truth · Harriet Tubman · Lucretia Mott · Lucy Stone.'
+        concept_slugs:
+        - us-civics-civil-war-and-rights
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 99
+  - code: AMHIST-C
+    title: Recent American History and Other Important Historical Information
+    description: The 1900s and 2000s, American Indian tribes, and American inventions.
+    importance: core
+    sort_order: 3
+    source_release_id: uscis-civics-2025-m1778
+    citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 100-118
+    concepts:
+    - slug: us-civics-world-wars-and-depression
+      name: The world wars and the Great Depression
+      emoji: 🌍
+      short_definition: World War I, the Great Depression and World War II.
+      description: USCIS 2025 civics test, questions 100-107.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 100-107
+      prerequisites: []
+    - slug: us-civics-cold-war-to-today
+      name: From the Cold War to today
+      emoji: 🕰️
+      short_definition: The Cold War, the civil rights movement, the Gulf War and September 11.
+      description: USCIS 2025 civics test, questions 108-116.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 108-116
+      prerequisites: []
+    - slug: us-civics-tribes-and-innovations
+      name: American Indian tribes and innovations
+      emoji: 💡
+      short_definition: American Indian tribes and American inventions.
+      description: USCIS 2025 civics test, questions 117-118.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 117-118
+      prerequisites: []
+    flashcards:
+    - front: Name one war fought by the United States in the 1900s.
+      back: 'Official answers (any of these): World War I · World War II · Korean War · Vietnam War · (Persian) Gulf War'
+      concept_slugs:
+      - us-civics-world-wars-and-depression
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 100
+    - front: Why did the United States enter World War I?
+      back: 'Official answers (any of these): Because Germany attacked U.S. (civilian) ships · To support the Allied Powers (England, France, Italy, and Russia) · To oppose the Central Powers (Germany, Austria-Hungary, the Ottoman Empire, and Bulgaria)'
+      concept_slugs:
+      - us-civics-world-wars-and-depression
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 101
+    - front: When did all women get the right to vote?
+      back: 'Official answers (any of these): 1920 · After World War I · (With the) 19th Amendment'
+      concept_slugs:
+      - us-civics-world-wars-and-depression
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 102
+    - front: What was the Great Depression?
+      back: 'Official answer: Longest economic recession in modern history'
+      concept_slugs:
+      - us-civics-world-wars-and-depression
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 103
+    - front: When did the Great Depression start?
+      back: 'Official answers (any of these): The Great Crash (1929) · Stock market crash of 1929'
+      concept_slugs:
+      - us-civics-world-wars-and-depression
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 104
+    - front: Who was president during the Great Depression and World War II?
+      back: 'Official answer: (Franklin) Roosevelt'
+      concept_slugs:
+      - us-civics-world-wars-and-depression
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 105
+    - front: Why did the United States enter World War II?
+      back: 'Official answers (any of these): (Bombing of) Pearl Harbor · Japanese attacked Pearl Harbor · To support the Allied Powers (England, France, and Russia) · To oppose the Axis Powers (Germany, Italy, and Japan)'
+      concept_slugs:
+      - us-civics-world-wars-and-depression
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 106
+    - front: Dwight Eisenhower is famous for many things. Name one.
+      back: 'Official answers (any of these): General during World War II · President at the end of (during) the Korean War · 34th president of the United States · Signed the Federal-Aid Highway Act of 1956 (Created the Interstate System)'
+      concept_slugs:
+      - us-civics-world-wars-and-depression
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 107
+    - front: Who was the United States' main rival during the Cold War?
+      back: 'Official answers (any of these): Soviet Union · USSR · Russia'
+      concept_slugs:
+      - us-civics-cold-war-to-today
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 108
+    - front: During the Cold War, what was one main concern of the United States?
+      back: 'Official answers (any of these): Communism · Nuclear war'
+      concept_slugs:
+      - us-civics-cold-war-to-today
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 109
+    - front: Why did the United States enter the Korean War?
+      back: 'Official answer: To stop the spread of communism'
+      concept_slugs:
+      - us-civics-cold-war-to-today
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 110
+    - front: Why did the United States enter the Vietnam War?
+      back: 'Official answer: To stop the spread of communism'
+      concept_slugs:
+      - us-civics-cold-war-to-today
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 111
+    - front: What did the civil rights movement do?
+      back: 'Official answer: Fought to end racial discrimination'
+      concept_slugs:
+      - us-civics-cold-war-to-today
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 112
+    - front: Martin Luther King, Jr. is famous for many things. Name one.
+      back: 'Official answers (any of these): Fought for civil rights · Worked for equality for all Americans · Worked to ensure that people would "not be judged by the color of their skin, but by the content of their character" (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-cold-war-to-today
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 113
+    - front: Why did the United States enter the Persian Gulf War?
+      back: 'Official answer: To force the Iraqi military from Kuwait'
+      concept_slugs:
+      - us-civics-cold-war-to-today
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 114
+    - front: What major event happened on September 11, 2001 in the United States?
+      back: 'Official answers (any of these): Terrorists attacked the United States · Terrorists took over two planes and crashed them into the World Trade Center in New York City · Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia · Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-cold-war-to-today
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 115
+    - front: Name one U.S. military conflict after the September 11, 2001 attacks.
+      back: 'Official answers (any of these): (Global) War on Terror · War in Afghanistan · War in Iraq'
+      concept_slugs:
+      - us-civics-cold-war-to-today
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 116
+    - front: Name one American Indian tribe in the United States.
+      back: 'Official answers (any of these): Apache · Blackfeet · Cayuga · Cherokee · Cheyenne · Chippewa · Choctaw · Creek · Crow · Hopi · Huron · Inupiat · Lakota · Mohawk · Mohegan · Navajo · Oneida · Onondaga · Pueblo · Seminole · Seneca · Shawnee · Sioux · Teton · Tuscarora For a complete list of tribes, please visit bia.gov.'
+      concept_slugs:
+      - us-civics-tribes-and-innovations
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 117
+    - front: Name one example of an American innovation.
+      back: 'Official answers (any of these): Light bulb · Automobile (cars, internal combustion engine) · Skyscrapers · Airplane · Assembly line · Landing on the moon · Integrated circuit (IC)'
+      concept_slugs:
+      - us-civics-tribes-and-innovations
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 118
+    lessons:
+    - title: Recent American history
+      description: Questions 100-118 of the 2025 civics test, explained, with practice.
+      emoji: 🌍
+      tags:
+      - civics
+      - citizenship
+      - uscis
+      - ai-generated
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 100-118
+      concept_slugs:
+      - us-civics-cold-war-to-today
+      - us-civics-tribes-and-innovations
+      - us-civics-world-wars-and-depression
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            **The world wars and the Depression.** The United States entered World War I because Germany attacked U.S. ships and to support the Allied Powers. All women got the right to vote in 1920, with the 19th Amendment. The Great Depression, the longest economic recession in modern history, began with the stock market crash of 1929. Franklin Roosevelt was president during the Depression and World War II. The country entered World War II after Japan attacked Pearl Harbor. Dwight Eisenhower was a general in World War II and later the 34th president.
+
+            **The Cold War.** The main rival was the Soviet Union, and the main worries were communism and nuclear war. The United States entered the Korean War and the Vietnam War to stop the spread of communism. The civil rights movement fought to end racial discrimination; Martin Luther King, Jr. was one of its leaders.
+
+            **Since then.** The Persian Gulf War (1991) forced the Iraqi military from Kuwait. On September 11, 2001, terrorists attacked the United States; after that came the War on Terror and the wars in Afghanistan and Iraq.
+
+            **Also on the test:** American Indian tribes such as the Cherokee, Navajo, Sioux, Apache and many more (USCIS lists 25), and American innovations such as the light bulb, the automobile, the airplane, the assembly line, the moon landing and the integrated circuit.
+      - sort_order: 2
+        block_type: markdown
+        content:
+          text: |-
+            **Source:** U.S. Citizenship and Immigration Services (USCIS), *128 Civics Questions and Answers (2025 version)*, form M-1778 (09/25), https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf. A U.S. government work, in the public domain.
+
+            The questions and official answers are copied word for word. The explanations and the practice questions were written for LearningApp with AI, checked against the USCIS list by a second AI, and not yet reviewed by a person. LearningApp is not part of USCIS or endorsed by it, and this is not legal advice. Some answers change with elections and appointments: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates.
+      questions:
+      - id: civ25-q100
+        question_text: Which of these is a war fought by the United States in the 1900s?
+        options:
+        - Civil War
+        - War of 1812
+        - Mexican-American War
+        - World War II
+        correct_answer: 3
+        type: mcq
+        explanation: 'The other three were fought in the 1800s. USCIS list (question 100): World War I · World War II · Korean War · Vietnam War · (Persian) Gulf War.'
+        concept_slugs:
+        - us-civics-world-wars-and-depression
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 100
+      - id: civ25-q101
+        question_text: Why did the United States enter World War I?
+        options:
+        - To support the Allied Powers
+        - Because Japan attacked Pearl Harbor
+        - To stop the spread of communism
+        - To force Iraq out of Kuwait
+        correct_answer: 0
+        type: mcq
+        explanation: 'Also accepted: because Germany attacked U.S. ships. Pearl Harbor led to World War II. USCIS list (question 101): Because Germany attacked U.S. (civilian) ships · To support the Allied Powers (England, France, Italy, and Russia) · To oppose the Central Powers (Germany, Austria-Hungary, the Ottoman Empire, and Bulgaria).'
+        concept_slugs:
+        - us-civics-world-wars-and-depression
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 101
+      - id: civ25-q102
+        question_text: When did all women get the right to vote?
+        options:
+        - '1776'
+        - '1920'
+        - '1865'
+        - '1965'
+        correct_answer: 1
+        type: mcq
+        explanation: 'With the 19th Amendment, after World War I. USCIS list (question 102): 1920 · After World War I · (With the) 19th Amendment.'
+        concept_slugs:
+        - us-civics-world-wars-and-depression
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 102
+      - id: civ25-q103
+        question_text: What was the Great Depression?
+        options:
+        - A war between the North and the South
+        - A movement to end racial discrimination
+        - Longest economic recession in modern history
+        - A time of fast growth in farming
+        correct_answer: 2
+        type: mcq
+        explanation: 'It began with the stock market crash of 1929. USCIS list (question 103): Longest economic recession in modern history.'
+        concept_slugs:
+        - us-civics-world-wars-and-depression
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 103
+      - id: civ25-q104
+        question_text: When did the Great Depression start?
+        options:
+        - Attack on Pearl Harbor
+        - End of World War I
+        - Fall of the Berlin Wall
+        - Stock market crash of 1929
+        correct_answer: 3
+        type: mcq
+        explanation: 'Also accepted: the Great Crash (1929). USCIS list (question 104): The Great Crash (1929) · Stock market crash of 1929.'
+        concept_slugs:
+        - us-civics-world-wars-and-depression
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 104
+      - id: civ25-q105
+        question_text: Who was president during the Great Depression and World War II?
+        options:
+        - Franklin Roosevelt
+        - Abraham Lincoln
+        - Dwight Eisenhower
+        - Woodrow Wilson
+        correct_answer: 0
+        type: mcq
+        explanation: 'Franklin Roosevelt led the country through both. USCIS list (question 105): (Franklin) Roosevelt.'
+        concept_slugs:
+        - us-civics-world-wars-and-depression
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 105
+      - id: civ25-q106
+        question_text: Why did the United States enter World War II?
+        options:
+        - To stop the spread of communism
+        - Japanese attacked Pearl Harbor
+        - To force Iraq out of Kuwait
+        - To win independence from Britain
+        correct_answer: 1
+        type: mcq
+        explanation: 'Also accepted: to support the Allied Powers, to oppose the Axis Powers. USCIS list (question 106): (Bombing of) Pearl Harbor · Japanese attacked Pearl Harbor · To support the Allied Powers (England, France, and Russia) · To oppose the Axis Powers (Germany, Italy, and Japan).'
+        concept_slugs:
+        - us-civics-world-wars-and-depression
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 106
+      - id: civ25-q107
+        question_text: Dwight Eisenhower is famous for many things. Which of these is one?
+        options:
+        - President during the Civil War
+        - Writer of the Constitution
+        - General during World War II
+        - First Secretary of State
+        correct_answer: 2
+        type: mcq
+        explanation: 'Eisenhower was also the 34th president and signed the law that created the Interstate highways. USCIS list (question 107): General during World War II · President at the end of (during) the Korean War · 34th president of the United States · Signed the Federal-Aid Highway Act of 1956 (Created the Interstate System).'
+        concept_slugs:
+        - us-civics-world-wars-and-depression
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 107
+      - id: civ25-q108
+        question_text: Who was the United States' main rival during the Cold War?
+        options:
+        - Germany
+        - Japan
+        - Mexico
+        - Soviet Union
+        correct_answer: 3
+        type: mcq
+        explanation: 'Also accepted: USSR, Russia. USCIS list (question 108): Soviet Union · USSR · Russia.'
+        concept_slugs:
+        - us-civics-cold-war-to-today
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 108
+      - id: civ25-q109
+        question_text: During the Cold War, what was one main concern of the United States?
+        options:
+        - Communism
+        - Slavery
+        - High taxes from Britain
+        - The Great Depression
+        correct_answer: 0
+        type: mcq
+        explanation: 'Also accepted: nuclear war. USCIS list (question 109): Communism · Nuclear war.'
+        concept_slugs:
+        - us-civics-cold-war-to-today
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 109
+      - id: civ25-q110
+        question_text: Why did the United States enter the Korean War?
+        options:
+        - To force Iraq out of Kuwait
+        - To stop the spread of communism
+        - Because Germany attacked U.S. ships
+        - To win independence from Britain
+        correct_answer: 1
+        type: mcq
+        explanation: 'The same answer is given for the Vietnam War. USCIS list (question 110): To stop the spread of communism.'
+        concept_slugs:
+        - us-civics-cold-war-to-today
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 110
+      - id: civ25-q111
+        question_text: Why did the United States enter the Vietnam War?
+        options:
+        - Because Japan attacked Pearl Harbor
+        - To buy land from France
+        - To stop the spread of communism
+        - To end the Great Depression
+        correct_answer: 2
+        type: mcq
+        explanation: 'The same answer is given for the Korean War. USCIS list (question 111): To stop the spread of communism.'
+        concept_slugs:
+        - us-civics-cold-war-to-today
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 111
+      - id: civ25-q112
+        question_text: What did the civil rights movement do?
+        options:
+        - Fought for independence from Britain
+        - Fought to end the Cold War
+        - Fought to lower federal taxes
+        - Fought to end racial discrimination
+        correct_answer: 3
+        type: mcq
+        explanation: 'Martin Luther King, Jr. was one of its leaders. USCIS list (question 112): Fought to end racial discrimination.'
+        concept_slugs:
+        - us-civics-cold-war-to-today
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 112
+      - id: civ25-q113
+        question_text: Martin Luther King, Jr. is famous for many things. Which of these is one?
+        options:
+        - Fought for civil rights
+        - Wrote the Declaration of Independence
+        - Led the Union Army
+        - Bought the Louisiana Territory
+        correct_answer: 0
+        type: mcq
+        explanation: 'Also accepted: worked for equality for all Americans. USCIS list (question 113): Fought for civil rights · Worked for equality for all Americans · Worked to ensure that people would "not be judged by the color of their skin, but by the content of their character".'
+        concept_slugs:
+        - us-civics-cold-war-to-today
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 113
+      - id: civ25-q114
+        question_text: Why did the United States enter the Persian Gulf War?
+        options:
+        - To stop the spread of communism
+        - To force the Iraqi military from Kuwait
+        - Because Japan attacked Pearl Harbor
+        - To support the Allied Powers in Europe
+        correct_answer: 1
+        type: mcq
+        explanation: 'The Persian Gulf War was in 1991. USCIS list (question 114): To force the Iraqi military from Kuwait.'
+        concept_slugs:
+        - us-civics-cold-war-to-today
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 114
+      - id: civ25-q115
+        question_text: What major event happened on September 11, 2001 in the United States?
+        options:
+        - Japan attacked Pearl Harbor
+        - The stock market crashed
+        - Terrorists attacked the United States
+        - The Civil War began
+        correct_answer: 2
+        type: mcq
+        explanation: 'Terrorists crashed planes into the World Trade Center, the Pentagon and a field in Pennsylvania. USCIS list (question 115): Terrorists attacked the United States · Terrorists took over two planes and crashed them into the World Trade Center in New York City · Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia · Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania.'
+        concept_slugs:
+        - us-civics-cold-war-to-today
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 115
+      - id: civ25-q116
+        question_text: Which of these is a U.S. military conflict after the September 11, 2001 attacks?
+        options:
+        - Korean War
+        - Vietnam War
+        - Persian Gulf War
+        - War in Afghanistan
+        correct_answer: 3
+        type: mcq
+        explanation: 'Also accepted: the War on Terror, the War in Iraq. The Persian Gulf War was in 1991. USCIS list (question 116): (Global) War on Terror · War in Afghanistan · War in Iraq.'
+        concept_slugs:
+        - us-civics-cold-war-to-today
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 116
+      - id: civ25-q117
+        question_text: Which of these is an American Indian tribe in the United States?
+        options:
+        - Cherokee
+        - Zulu
+        - Maori
+        - Inca
+        correct_answer: 0
+        type: mcq
+        explanation: 'The Zulu are in southern Africa, the Maori in New Zealand, and the Inca empire was in South America. USCIS list (question 117): 25 answers, including Apache, Blackfeet, Cayuga, Cherokee, Cheyenne, Chippewa.'
+        concept_slugs:
+        - us-civics-tribes-and-innovations
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 117
+      - id: civ25-q118
+        question_text: Which of these is an example of an American innovation?
+        options:
+        - The printing press
+        - Light bulb
+        - Paper
+        - The compass
+        correct_answer: 1
+        type: mcq
+        explanation: 'Others: the automobile, skyscrapers, the airplane, the assembly line, the moon landing, the integrated circuit. USCIS list (question 118): Light bulb · Automobile (cars, internal combustion engine) · Skyscrapers · Airplane · Assembly line · Landing on the moon · Integrated circuit (IC).'
+        concept_slugs:
+        - us-civics-tribes-and-innovations
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 118
+- code: SYMHOL
+  title: Symbols and Holidays
+  description: 10 of the 128 questions on the 2025 civics test.
+  weight: 0.078125
+  sort_order: 3
+  importance: core
+  source_release_id: uscis-civics-2025-m1778
+  citation: 'USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25): Symbols and Holidays'
+  objectives:
+  - code: SYMHOL-1
+    title: Symbols and Holidays
+    description: The capital, the flag, the anthem, the motto and national holidays.
+    importance: core
+    sort_order: 1
+    source_release_id: uscis-civics-2025-m1778
+    citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 119-128
+    concepts:
+    - slug: us-civics-symbols
+      name: National symbols
+      emoji: 🇺🇸
+      short_definition: The capital, the Statue of Liberty, the flag, the anthem and the motto.
+      description: USCIS 2025 civics test, questions 119-124.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 119-124
+      prerequisites: []
+    - slug: us-civics-holidays
+      name: National holidays
+      emoji: 🎆
+      short_definition: Independence Day, Memorial Day, Veterans Day and the other national holidays.
+      description: USCIS 2025 civics test, questions 125-128.
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 125-128
+      prerequisites: []
+    flashcards:
+    - front: What is the capital of the United States?
+      back: 'Official answer: Washington, D.C.'
+      concept_slugs:
+      - us-civics-symbols
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 119
+    - front: Where is the Statue of Liberty?
+      back: 'Official answers (any of these): New York (Harbor) · Liberty Island [Also acceptable are New Jersey, near New York City, and on the Hudson (River).]'
+      concept_slugs:
+      - us-civics-symbols
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 120
+    - front: Why does the flag have 13 stripes?
+      back: 'Official answers (any of these): (Because there were) 13 original colonies · (Because the stripes) represent the original colonies (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-symbols
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 121
+    - front: Why does the flag have 50 stars?
+      back: 'Official answers (any of these): (Because there is) one star for each state · (Because) each star represents a state · (Because there are) 50 states'
+      concept_slugs:
+      - us-civics-symbols
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 122
+    - front: What is the name of the national anthem?
+      back: 'Official answer: The Star-Spangled Banner'
+      concept_slugs:
+      - us-civics-symbols
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 123
+    - front: The Nation's first motto was "E Pluribus Unum." What does that mean?
+      back: 'Official answers (any of these): Out of many, one · We all become one'
+      concept_slugs:
+      - us-civics-symbols
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 124
+    - front: What is Independence Day?
+      back: 'Official answers (any of these): A holiday to celebrate U.S. independence (from Britain) · The country''s birthday'
+      concept_slugs:
+      - us-civics-holidays
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 125
+    - front: Name three national U.S. holidays.
+      back: 'Official answers (any of these): New Year''s Day · Martin Luther King, Jr. Day · Presidents Day (Washington''s Birthday) · Memorial Day · Juneteenth · Independence Day · Labor Day · Columbus Day · Veterans Day · Thanksgiving Day · Christmas Day (65/20: one of the 20 starred questions.)'
+      concept_slugs:
+      - us-civics-holidays
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 126
+    - front: What is Memorial Day?
+      back: 'Official answer: A holiday to honor soldiers who died in military service'
+      concept_slugs:
+      - us-civics-holidays
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 127
+    - front: What is Veterans Day?
+      back: 'Official answers (any of these): A holiday to honor people in the (U.S.) military · A holiday to honor people who have served (in the U.S. military)'
+      concept_slugs:
+      - us-civics-holidays
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 128
+    lessons:
+    - title: Symbols and holidays
+      description: Questions 119-128 of the 2025 civics test, explained, with practice.
+      emoji: 🇺🇸
+      tags:
+      - civics
+      - citizenship
+      - uscis
+      - ai-generated
+      source_release_id: uscis-civics-2025-m1778
+      citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), questions 119-128
+      concept_slugs:
+      - us-civics-holidays
+      - us-civics-symbols
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            **Symbols.** The capital is Washington, D.C. The Statue of Liberty stands in New York Harbor, on Liberty Island. The flag has 13 stripes for the 13 original colonies and 50 stars, one for each state. The national anthem is "The Star-Spangled Banner". The nation's first motto, "E Pluribus Unum", means "Out of many, one".
+
+            **Holidays.** Independence Day (July 4) celebrates independence from Britain. Memorial Day honors soldiers who died in military service; Veterans Day honors everyone who has served in the military. The national holidays are New Year's Day, Martin Luther King, Jr. Day, Presidents Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day and Christmas Day.
+      - sort_order: 2
+        block_type: markdown
+        content:
+          text: |-
+            **Source:** U.S. Citizenship and Immigration Services (USCIS), *128 Civics Questions and Answers (2025 version)*, form M-1778 (09/25), https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf. A U.S. government work, in the public domain.
+
+            The questions and official answers are copied word for word. The explanations and the practice questions were written for LearningApp with AI, checked against the USCIS list by a second AI, and not yet reviewed by a person. LearningApp is not part of USCIS or endorsed by it, and this is not legal advice. Some answers change with elections and appointments: check them at https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates.
+      questions:
+      - id: civ25-q119
+        question_text: What is the capital of the United States?
+        options:
+        - New York City
+        - Chicago
+        - Washington, D.C.
+        - Boston
+        correct_answer: 2
+        type: mcq
+        explanation: 'D.C. stands for District of Columbia. USCIS list (question 119): Washington, D.C..'
+        concept_slugs:
+        - us-civics-symbols
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 119
+      - id: civ25-q120
+        question_text: Where is the Statue of Liberty?
+        options:
+        - Boston Harbor
+        - San Francisco Bay
+        - Los Angeles
+        - New York Harbor
+        correct_answer: 3
+        type: mcq
+        explanation: 'It stands on Liberty Island. USCIS list (question 120): New York (Harbor) · Liberty Island [Also acceptable are New Jersey, near New York City, and on the Hudson (River).].'
+        concept_slugs:
+        - us-civics-symbols
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 120
+      - id: civ25-q121
+        question_text: Why does the flag have 13 stripes?
+        options:
+        - Because there were 13 original colonies
+        - Because there are 13 amendments
+        - Because the war lasted 13 years
+        - Because there were 13 senators
+        correct_answer: 0
+        type: mcq
+        explanation: 'Each stripe stands for one of the original colonies. USCIS list (question 121): (Because there were) 13 original colonies · (Because the stripes) represent the original colonies.'
+        concept_slugs:
+        - us-civics-symbols
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 121
+      - id: civ25-q122
+        question_text: Why does the flag have 50 stars?
+        options:
+        - One star for each president
+        - One star for each state
+        - One star for each war
+        - One star for each amendment
+        correct_answer: 1
+        type: mcq
+        explanation: 'There are 50 states. USCIS list (question 122): (Because there is) one star for each state · (Because) each star represents a state · (Because there are) 50 states.'
+        concept_slugs:
+        - us-civics-symbols
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 122
+      - id: civ25-q123
+        question_text: What is the name of the national anthem?
+        options:
+        - America the Beautiful
+        - God Bless America
+        - The Star-Spangled Banner
+        - My Country, 'Tis of Thee
+        correct_answer: 2
+        type: mcq
+        explanation: 'The other three are well-known patriotic songs, not the anthem. USCIS list (question 123): The Star-Spangled Banner.'
+        concept_slugs:
+        - us-civics-symbols
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 123
+      - id: civ25-q124
+        question_text: The Nation's first motto was "E Pluribus Unum." What does that mean?
+        options:
+        - Liberty for all
+        - Land of the free
+        - In God we trust
+        - Out of many, one
+        correct_answer: 3
+        type: mcq
+        explanation: '"In God we trust" is a different motto. USCIS list (question 124): Out of many, one · We all become one.'
+        concept_slugs:
+        - us-civics-symbols
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 124
+      - id: civ25-q125
+        question_text: What is Independence Day?
+        options:
+        - A holiday to celebrate U.S. independence
+        - A holiday to honor soldiers who died
+        - A holiday to honor workers
+        - A holiday to give thanks for the harvest
+        correct_answer: 0
+        type: mcq
+        explanation: 'Independence Day is July 4. Also accepted: the country''s birthday. USCIS list (question 125): A holiday to celebrate U.S. independence (from Britain) · The country''s birthday.'
+        concept_slugs:
+        - us-civics-holidays
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 125
+      - id: civ25-q126
+        question_text: Which of these is a national U.S. holiday?
+        options:
+        - Flag Day
+        - Labor Day
+        - Earth Day
+        - Valentine's Day
+        correct_answer: 1
+        type: mcq
+        explanation: 'The test asks you to name three national holidays. USCIS list (question 126): 11 answers, including New Year''s Day, Martin Luther King, Jr. Day, Presidents Day (Washington''s Birthday), Memorial Day, Juneteenth, Independence Day.'
+        concept_slugs:
+        - us-civics-holidays
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 126
+      - id: civ25-q127
+        question_text: What is Memorial Day?
+        options:
+        - A holiday to honor people who have served in the military
+        - A holiday to celebrate U.S. independence
+        - A holiday to honor soldiers who died in military service
+        - A holiday to honor American workers
+        correct_answer: 2
+        type: mcq
+        explanation: 'Memorial Day honors those who died; Veterans Day honors everyone who served. USCIS list (question 127): A holiday to honor soldiers who died in military service.'
+        concept_slugs:
+        - us-civics-holidays
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 127
+      - id: civ25-q128
+        question_text: What is Veterans Day?
+        options:
+        - A holiday to honor soldiers who died in military service
+        - A holiday to celebrate U.S. independence
+        - A holiday to honor the first president
+        - A holiday to honor people who have served in the U.S. military
+        correct_answer: 3
+        type: mcq
+        explanation: 'Veterans Day honors everyone who served; Memorial Day honors those who died. USCIS list (question 128): A holiday to honor people in the (U.S.) military · A holiday to honor people who have served (in the U.S. military).'
+        concept_slugs:
+        - us-civics-holidays
+        citation: USCIS, 128 Civics Questions and Answers (2025 version), M-1778 (09/25), question 128

@@ -1,0 +1,559 @@
+# Practice questions for Credit Reports and Credit Scores (FIO-13).
+#
+# ORIGINAL items written for LearningApp by AI (Claude Opus 5.5) from the CFPB's
+# public-domain Ask CFPB pages (cited on each item). Only items whose `review`
+# is approved by an INDEPENDENT reviewer (D-16) are in the manifest's lesson
+# questions (tool/verify_practice_items.py checks it). Numbers that are legal
+# limits or deadlines are not asked.
+target_slug: credit-reports-and-scores
+manifest: content/credit_reports_and_scores.yaml
+min_practice_per_objective: 10
+author_ref: ai-drafted-by-claude-opus-5-5
+ai_drafted: true
+items:
+- id: cfpb-cr-1-a
+  objective: CREDIT-1
+  concepts:
+  - credit-report
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit report? (2026-10-29) (original item)'
+  interaction_type: single_choice
+  prompt: What is a credit report?
+  response_spec:
+    options:
+    - A number that predicts how likely you are to repay
+    - A statement of your credit activity and current credit situation
+    - A monthly bill from a credit card company
+    - A list of the interest rates your bank offers on savings and loans
+  scoring_spec:
+    correct_index: 1
+  explanation: A credit report records your credit activity, such as your loan payment history and the status of your accounts. The number that predicts repayment is a credit score.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The CFPB defines a credit report as a statement of your credit activity and current credit situation; the first option describes a credit score, and the others are not reports.
+- id: cfpb-cr-1-b
+  objective: CREDIT-1
+  concepts:
+  - credit-report
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit report? (2026-10-29) (original item)'
+  interaction_type: single_choice
+  prompt: Who collects and stores the information in your credit reports?
+  response_spec:
+    options:
+    - The payroll office of the company you work for
+    - Your state's motor vehicle office
+    - Credit reporting companies (credit bureaus)
+    - The Internal Revenue Service
+  scoring_spec:
+    correct_index: 2
+  explanation: Credit reporting companies (credit bureaus or consumer reporting agencies) collect information that lenders, card companies and other creditors send them.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The CFPB page says credit reporting companies, also known as credit bureaus or consumer reporting agencies, collect and store the data creditors submit.
+- id: cfpb-cr-1-c
+  objective: CREDIT-1
+  concepts:
+  - credit-report
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit report? (2026-10-29) (original item)'
+  interaction_type: single_choice
+  prompt: Which statement about credit reports is true?
+  response_spec:
+    options:
+    - Most people have more than one credit report.
+    - Everyone has exactly one credit report.
+    - The federal government keeps your credit report.
+    - Creditors must report to every credit bureau.
+  scoring_spec:
+    correct_index: 0
+  explanation: There are several credit reporting companies, and creditors don't have to report to all of them, so most people have more than one report.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says most people have more than one credit report and that creditors are not required to report to every credit reporting company; reports are kept by private companies.
+- id: cfpb-cr-1-d
+  objective: CREDIT-1
+  concepts:
+  - credit-report
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit report? (2026-10-29) (original item)'
+  interaction_type: single_choice
+  prompt: Which of these can appear in a credit report?
+  response_spec:
+    options:
+    - The grades you got in high school and college
+    - The stores you like best
+    - Your medical test results
+    - Loans that were sent to collections
+  scoring_spec:
+    correct_index: 3
+  explanation: Credit reports can list personal details, credit accounts, collection items such as missed payments and loans sent to collections, bankruptcies, and companies that looked at your report.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: Loans sent to collections are listed under collection items on the CFPB page; the other three are not among the kinds of information it lists.
+- id: cfpb-cr-1-e
+  objective: CREDIT-1
+  concepts:
+  - credit-report
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit report? (2026-10-29) (original item)'
+  interaction_type: single_choice
+  prompt: Besides lenders, who else might use your credit report?
+  response_spec:
+    options:
+    - A landlord deciding on a rental application
+    - A library deciding to lend you a book
+    - A store deciding to let you browse
+    - A post office deciding to deliver your mail
+  scoring_spec:
+    correct_index: 0
+  explanation: Landlords, insurers, and cable, internet, utility and phone companies may use credit reports. An employer may too, if you agree.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page names landlords deciding whether to approve a rental application; the other three are not uses it describes.
+- id: cfpb-cs-1-a
+  objective: CREDIT-1
+  concepts:
+  - credit-score
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit score? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: What is a credit score?
+  response_spec:
+    options:
+    - The total amount of money you owe on all your loans and cards
+    - Your yearly income after taxes
+    - A prediction, from your credit reports, of how you'll repay
+    - The interest rate on your newest loan
+  scoring_spec:
+    correct_index: 2
+  explanation: A credit score predicts how likely you are to pay a loan back on time, using information from your credit reports.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The CFPB defines a credit score as a prediction of your credit behavior based on information from your credit reports.
+- id: cfpb-cs-1-b
+  objective: CREDIT-1
+  concepts:
+  - credit-score
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit score? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: What is a credit scoring model?
+  response_spec:
+    options:
+    - A form you fill in and sign when you apply for a loan or a card
+    - A government list of approved lenders
+    - A chart of this month's interest rates
+    - A math formula that turns report information into a score
+  scoring_spec:
+    correct_index: 3
+  explanation: Companies use a scoring model, a mathematical formula, to create your score from the information in your credit report.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says companies use a mathematical formula called a scoring model to create the score from credit report information.
+- id: cfpb-cs-1-c
+  objective: CREDIT-1
+  concepts:
+  - credit-score
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit score? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: Which of these do credit scoring models typically take into account?
+  response_spec:
+    options:
+    - Your bill-paying history
+    - The kind of phone you own
+    - Your eye color
+    - Your favorite store
+  scoring_spec:
+    correct_index: 0
+  explanation: Typical factors include your bill-paying history, unpaid debt, the number and type of loan accounts, how long they've been open, how much available credit you use, new applications, and any collections, foreclosure or bankruptcy.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: Bill-paying history is the first factor on the CFPB's list; the other options are not factors it lists.
+- id: cfpb-cs-1-d
+  objective: CREDIT-1
+  concepts:
+  - credit-score
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit score? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: Most credit scores fall within which range?
+  response_spec:
+    options:
+    - 0 to 100
+    - 300 to 850
+    - 1 to 10
+    - 1,000 to 5,000
+  scoring_spec:
+    correct_index: 1
+  explanation: Most credit scores range from 300 to 850. A higher score usually makes it easier to qualify for a loan.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says most credit scores range from 300-850.
+- id: cfpb-cs-1-e
+  objective: CREDIT-1
+  concepts:
+  - credit-score
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit score? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: Why can two of your credit scores be different?
+  response_spec:
+    options:
+    - Each bank picks a score at random
+    - Your score changes only when you move to a new address
+    - They can use different data, models and dates
+    - A score is fixed when you turn 18
+  scoring_spec:
+    correct_index: 2
+  explanation: 'You don''t have just one score: each depends on the data used, the scoring model, where the data came from, and even the day it was calculated.'
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says you do not have just one credit score; each depends on the data, the scoring model, the data source and the day it was calculated.
+- id: cfpb-cs-1-f
+  objective: CREDIT-1
+  concepts:
+  - building-credit
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: What is a credit score? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: What does a higher credit score usually do?
+  response_spec:
+    options:
+    - Makes it easier to get a loan, maybe at a better rate
+    - Makes every loan and credit card cost more in interest
+    - Stops you from opening a credit card
+    - Has no effect on loans or interest rates
+  scoring_spec:
+    correct_index: 0
+  explanation: A higher score usually makes it easier to qualify for a loan and may bring a better interest rate or loan terms.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says a higher score usually makes it easier to qualify for a loan and may result in a better interest rate or loan terms.
+- id: cfpb-cs-1-g
+  objective: CREDIT-1
+  concepts:
+  - building-credit
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get and keep a good credit score? (2026-10-29) (original item)'
+  interaction_type: single_choice
+  prompt: According to the CFPB, what do most credit scores treat as the number one factor?
+  response_spec:
+    options:
+    - How many credit cards you have
+    - Paying your loans on time
+    - How old your bank account is
+    - How much money you earn
+  scoring_spec:
+    correct_index: 1
+  explanation: Most credit scores consider repayment history the number one factor, so set up automatic payments or reminders, and if you've missed payments, get current and stay current.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The CFPB page says most credit scores consider repayment history as the number one factor.
+- id: cfpb-cs-1-h
+  objective: CREDIT-1
+  concepts:
+  - building-credit
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get and keep a good credit score? (2026-10-29) (original item)'
+  interaction_type: single_choice
+  prompt: Many experts recommend using less than what share of your total credit limit?
+  response_spec:
+    options:
+    - 90 percent
+    - 75 percent
+    - 50 percent
+    - 30 percent
+  scoring_spec:
+    correct_index: 3
+  explanation: 'Keep balances low: many experts recommend using less than 30 percent of your total limit, and people with the highest scores often use less than 10 percent.'
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says many experts recommend using less than 30 percent of your total credit limit.
+- id: cfpb-cs-1-i
+  objective: CREDIT-1
+  concepts:
+  - building-credit
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get and keep a good credit score? (2026-10-29) (original item)'
+  interaction_type: single_choice
+  prompt: Do you need to carry a balance on a credit card to get a good score?
+  response_spec:
+    options:
+    - Yes, you must always owe at least a little
+    - 'No: paying in full each month helps'
+    - Yes, at least half of the limit
+    - Only during your first year
+  scoring_spec:
+    correct_index: 1
+  explanation: You don't need to carry a balance or have any debt at all. Paying the balance in full each month helps get the best scores and keeps interest costs low.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says you don't need to carry a balance to get a good score, and that paying off the balance in full each month helps get the best scores.
+- id: cfpb-cs-1-j
+  objective: CREDIT-1
+  concepts:
+  - building-credit
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get and keep a good credit score? (2026-10-29) (original item)'
+  interaction_type: single_choice
+  prompt: Why can applying for a lot of credit in a short time count against you?
+  response_spec:
+    options:
+    - It may look to lenders like you have money problems
+    - It automatically closes the accounts you already have
+    - It erases your payment history
+    - It sets your interest rate to the highest level
+  scoring_spec:
+    correct_index: 0
+  explanation: Scoring formulas read recent applications as a sign that you need credit, so many at once can look like financial setbacks. Only apply for credit you need.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says applying for a lot of credit over a short period may appear to lenders as if you are dealing with financial setbacks.
+- id: cfpb-fr-2-a
+  objective: CREDIT-2
+  concepts:
+  - free-credit-reports
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get a free copy of my credit reports? (2026-10-15) (original item)'
+  interaction_type: single_choice
+  prompt: Where does the CFPB say to get the free credit reports the law provides?
+  response_spec:
+    options:
+    - The Internal Revenue Service website
+    - AnnualCreditReport.com
+    - Your state's motor vehicle office
+    - The Social Security office
+  scoring_spec:
+    correct_index: 1
+  explanation: The free credit reports authorized by law are at AnnualCreditReport.com, or by phone at (877) 322-8228.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The CFPB page says that to get the free credit report authorized by law, go to AnnualCreditReport.com or call (877) 322-8228.
+- id: cfpb-fr-2-b
+  objective: CREDIT-2
+  concepts:
+  - free-credit-reports
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get a free copy of my credit reports? (2026-10-15) (original item)'
+  interaction_type: single_choice
+  prompt: Which three are the major nationwide credit reporting companies?
+  response_spec:
+    options:
+    - Visa, Mastercard and American Express
+    - The IRS, the FDIC and the SEC
+    - Equifax, Experian and TransUnion
+    - Moody's, Fitch and Standard & Poor's
+  scoring_spec:
+    correct_index: 2
+  explanation: Equifax, Experian and TransUnion are the three major consumer reporting companies, and you can get a free report from each.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page names Equifax, Experian and TransUnion as the three major consumer reporting companies.
+- id: cfpb-fr-2-c
+  objective: CREDIT-2
+  concepts:
+  - free-credit-reports
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get a free copy of my credit reports? (2026-10-15) (original item)'
+  interaction_type: single_choice
+  prompt: How often can you view your credit reports online for free at AnnualCreditReport.com?
+  response_spec:
+    options:
+    - Once every ten years
+    - Only when you apply for a loan
+    - 'Never: it always costs money'
+    - Once a week
+  scoring_spec:
+    correct_index: 3
+  explanation: You can view them online for free once a week, from one, two or all three companies. (CFPB page last reviewed October 15, 2026.)
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says you can view your credit reports online for free once a week.
+- id: cfpb-fr-2-d
+  objective: CREDIT-2
+  concepts:
+  - free-credit-reports
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I get a free copy of my credit reports? (2026-10-15) (original item)'
+  interaction_type: single_choice
+  prompt: A website offers a free credit report, but only if you buy something first. What does the CFPB advise?
+  response_spec:
+    options:
+    - Be cautious, and use AnnualCreditReport.com
+    - Buy it, since credit reports always cost money
+    - Give the site your bank login to check
+    - Stop checking your credit reports
+  scoring_spec:
+    correct_index: 0
+  explanation: Some sites give a free report only if you buy other products, or bill you later for services you must cancel. Use AnnualCreditReport.com instead.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page tells readers to be cautious of websites that claim to offer free reports and points to AnnualCreditReport.com or (877) 322-8228.
+- id: cfpb-de-2-a
+  objective: CREDIT-2
+  concepts:
+  - credit-report-disputes
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I dispute an error on my credit report? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: Fixing an error on your credit report generally means contacting which two?
+  response_spec:
+    options:
+    - Your employer's payroll office and your own bank
+    - The credit bureau and the company that reported it
+    - The local police station and the small claims court
+    - The CFPB and the Internal Revenue Service
+  scoring_spec:
+    correct_index: 1
+  explanation: Contact both the credit reporting company and the company that provided the information (the furnisher).
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The CFPB page says fixing an error generally means contacting both the credit reporting company and the company that provided the information.
+- id: cfpb-de-2-b
+  objective: CREDIT-2
+  concepts:
+  - credit-report-disputes
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I dispute an error on my credit report? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: You find an error on your credit report. Where does the CFPB say to start?
+  response_spec:
+    options:
+    - With the credit reporting company that shows it
+    - With your employer's payroll office
+    - With the company that made the phone you use every day
+    - With your local police station
+  scoring_spec:
+    correct_index: 0
+  explanation: Start by disputing it with the credit reporting company (Experian, Equifax and/or TransUnion), in writing, saying what is wrong and why.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says that if you identify an error, you should start by disputing it with the credit reporting company.
+- id: cfpb-de-2-c
+  objective: CREDIT-2
+  concepts:
+  - credit-report-disputes
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I dispute an error on my credit report? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: In credit reporting, what is a furnisher?
+  response_spec:
+    options:
+    - A store that sells furniture on credit
+    - A judge who decides credit disputes
+    - A company that reports your accounts to credit bureaus
+    - A government office that sets everyone's credit scores
+  scoring_spec:
+    correct_index: 2
+  explanation: Furnishers are the companies that send information about you to the credit reporting companies, such as your bank, landlord or credit card company.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says credit reporting companies gather information from other companies called furnishers, such as your bank, landlord and credit card company.
+- id: cfpb-de-2-d
+  objective: CREDIT-2
+  concepts:
+  - credit-report-disputes
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I dispute an error on my credit report? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: What should you send with a dispute letter?
+  response_spec:
+    options:
+    - Your original documents, for the company to keep
+    - Your online banking password
+    - A payment for the investigation
+    - Copies of documents that support your dispute
+  scoring_spec:
+    correct_index: 3
+  explanation: Send copies, not originals, of documents that support your position, plus the part of your report with the error marked. Keep copies of everything you send.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page lists copies (not originals) of documents that support your position among what a mailed dispute should include.
+- id: cfpb-de-2-e
+  objective: CREDIT-2
+  concepts:
+  - credit-report-disputes
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I dispute an error on my credit report? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: Why might you send a dispute letter by certified mail with a return receipt?
+  response_spec:
+    options:
+    - Because regular mail is not accepted
+    - So you have a record that it was received
+    - So the company pays your postage
+    - Because it makes the investigation shorter
+  scoring_spec:
+    correct_index: 1
+  explanation: A return receipt gives you a record that your letter was received.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says you can send the letter by certified mail and ask for a return receipt so that you have a record that your letter was received.
+- id: cfpb-de-2-f
+  objective: CREDIT-2
+  concepts:
+  - credit-report-disputes
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I dispute an error on my credit report? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: The furnisher says the information is accurate. What can you still do?
+  response_spec:
+    options:
+    - 'Nothing: the decision is final and can''t be questioned'
+    - Delete the account from your credit report yourself
+    - Ask the bureaus to add a statement about your dispute
+    - Pay the furnisher a fee to have the information removed
+  scoring_spec:
+    correct_index: 2
+  explanation: You can ask the credit reporting companies to include a statement explaining your dispute; it goes to anyone who asks for your report later.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page says that in that case you can contact the credit reporting companies again and ask them to include a statement explaining the dispute.
+- id: cfpb-de-2-g
+  objective: CREDIT-2
+  concepts:
+  - credit-report-disputes
+  citation: 'Consumer Financial Protection Bureau, Ask CFPB: How do I dispute an error on my credit report? (2026-09-02) (original item)'
+  interaction_type: single_choice
+  prompt: You think an error on your report comes from identity theft. Which site does the CFPB point you to?
+  response_spec:
+    options:
+    - IdentityTheft.gov
+    - AnnualCreditReport.com
+    - IRS.gov
+    - USA.gov/benefits
+  scoring_spec:
+    correct_index: 0
+  explanation: IdentityTheft.gov is the federal government's one-stop resource to report and recover from identity theft.
+  difficulty: beginner
+  cognitive_level: comprehension
+  verify:
+    conceptual: true
+    key_rationale: The page's tip says to visit IdentityTheft.gov if you suspect the error is a result of identity theft.
