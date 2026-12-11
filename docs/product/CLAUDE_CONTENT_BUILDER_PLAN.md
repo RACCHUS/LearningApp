@@ -1,6 +1,6 @@
 # Claude content builder: plan v0.2
 
-Status: **plan, 2026-12-11. Nothing built.**
+Status: **plan, 2026-12-11. P1a built 2026-12-11 (switches OFF); nothing else built.**
 
 v0.2 has the owner's answers:
 - one shared budget, no separate builder cap;
@@ -56,6 +56,31 @@ The workflow never holds the Anthropic key. It calls a new **admin-only Edge Fun
   - Batch reservations live up to 25 hours, not the 15 minutes used for free-AI calls.
   - `results` settles the real usage. Errored, cancelled and expired requests are released, because Anthropic doesn't bill them.
 - **Output:** the workflow writes the results into `content/builds/<slug>/` and opens a PR. CI checks it like any content change.
+
+### Built in P1a (2026-12-11)
+
+- **Migration `20261213580000`:**
+  - the switches `ai.claude` and `ai.claude_content_builder`, both OFF and ready for owner activation;
+  - free AI now needs `ai.claude` too;
+  - `private.ai_claude_use_spend` (spend per use);
+  - `private.ai_claude_batches`;
+  - service-role-only functions `ai_claude_builder_state`, `_reserve`, `_submitted`, `_release`, `_batch`, `_settle`;
+  - `ai_claude_admin_summary` shows the switches, spend per use and open batches.
+- **Edge Function `supabase/functions/claude-builder/`:** `builder.ts` (logic, tested in `builder_test.ts` without network) and `index.ts`.
+- **Tests:** `supabase/tests/claude_builder_test.sql`; `managed_ai_claude_test.sql` covers the master switch.
+- **Limits per batch:**
+  - Sonnet, Haiku or Opus 5.5;
+  - up to 1,000 requests;
+  - up to 32,000 output and about 100,000 prompt tokens per request;
+  - only `model`, `max_tokens`, `messages`, `system`, `thinking`, `output_config`, `stop_sequences`, `cache_control` and `metadata`. No tools until stage 6 adds a search budget.
+- **Worst-case reservation:** batch price (half), with every prompt token priced as a one-hour cache write (twice the input price) and full `max_tokens`. Settlement uses the real usage.
+- **If Anthropic does not answer a submit:** the room stays held, because the batch may exist. Check the Console, then call `release` if no batch was created.
+
+Call it with the service-role key: `POST <SUPABASE_URL>/functions/v1/claude-builder` with `Authorization: Bearer <service key>` and a JSON body:
+- `{"action":"submit","label":"...","requests":[{"custom_id":"...","params":{...}}]}`
+- `{"action":"status"|"results"|"cancel"|"release","batch":"<id>"}`
+
+`results` returns every result and settles the spend once.
 
 ## 3A. Switches, and the method that always stays
 
@@ -156,7 +181,7 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
 | Phase | What | Rough API cost |
 |---|---|---|
 | P0 | This plan, the API guide, the content review, the spend-error fix (this PR) | $0 |
-| P1a | Master switch `ai.claude` (checked by free AI too), builder switch, `claude-builder` Edge Function with batch reservations, a ledger tag per use; all off | $0 |
+| P1a (built 2026-12-11) | Master switch `ai.claude` (checked by free AI too), builder switch, `claude-builder` Edge Function with batch reservations, a ledger tag per use; all off | $0 |
 | P1b | Provenance stored on saved AI lessons; prompt pack format; evaluation set and runner; builder workflow. A 1-request test batch first, to confirm structured outputs work in batches (the docs disagree) | about $3 for the first evaluation run |
 | P2 | College Mathematics stages 1–2 (blueprint and concept map) for owner review | under $1 |
 | P3 | Stages 3–5 and 8: lessons, items, before and after; the course behind its switch | about $4–6 with review and one fix round (Batch prices) |
@@ -175,7 +200,7 @@ Answered 2026-12-11:
 - **The API is mainly for content generation for now.**
 
 Still open:
-1. **Go-ahead for P1a and P1b** (switches, builder function, workflow, evaluation set).
+1. **Go-ahead for P1b** (workflow, evaluation set). P1a: go-ahead given and built 2026-12-11.
 2. **Turning on the master switch and the builder switch** in production, once P1 is merged and deployed.
 3. **Blueprint approval.** The owner (or an AI review the owner accepts) approves the College Mathematics blueprint before lessons are written.
 4. **When the course goes live.** Its switch stays off until the owner says yes, as with every course so far.

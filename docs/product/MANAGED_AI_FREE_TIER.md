@@ -83,7 +83,7 @@ update private.ai_claude_settings set model = 'claude-haiku-5-5', updated_at = n
 
 **Turn it on (owner's yes needed):**
 1. Deploy the migration with the guarded deploy and the function with `supabase functions deploy managed-ai-generate`.
-2. Turn `ai.managed` and `ai.managed_claude` on in `/admin/features`.
+2. Turn `ai.managed`, `ai.managed_claude` and the master switch `ai.claude` on in `/admin/features`. `ai.claude` covers every Claude use: free AI needs it since 2026-12-11 (migration `20261213580000`).
 3. Make one real request yourself, and check that `ai_claude_admin_summary` shows its cost (a few cents). If anything looks wrong, switch `ai.managed_claude` off.
 
-To stop it at once, turn `ai.managed_claude` off; Gemini keeps working. Without the database: disable the key in the Console.
+To stop it at once, turn `ai.managed_claude` off; Gemini keeps working. Turning `ai.claude` off stops every Claude use, the content builder included. Without the database: disable the key in the Console.
