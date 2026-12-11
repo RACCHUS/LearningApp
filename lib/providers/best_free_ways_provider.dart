@@ -10,8 +10,8 @@ import 'package:learning_pwa/services/governance/site_feature_service.dart';
 import 'package:learning_pwa/widgets/companion/ways_to_study_card.dart'
     show resourceCatalogProvider;
 
-/// Switch `content.free_first_ranking` (figure-it-out plan FIO-9, default
-/// OFF): "Best free ways to learn this" on a goal. A client feature reading
+/// Switch `content.free_first_ranking` (figure-it-out plan FIO-9, seeded
+/// OFF, on since 2026-12-10): "Best free ways to learn this" on a goal. A client feature reading
 /// public catalog data; off, "Other ways to study this" stays.
 final freeFirstRankingEnabledProvider = Provider<bool>((ref) {
   return isSiteFeatureEnabled(
