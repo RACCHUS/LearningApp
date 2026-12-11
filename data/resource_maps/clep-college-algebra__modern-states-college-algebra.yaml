@@ -4,10 +4,15 @@ target_slug: clep-college-algebra
 resource_id: modern-states-college-algebra
 method: Matched by hand from the module list on the publisher's course page (read 2026-12-10), which numbers
   its topics to the exam outline; titles only, nothing copied from the course. Sections are behind the course
-  account, so they have no links, and practice per section is unknown.
+  account, so they have no links, and practice per section is unknown. Not covered means no section title
+  matched the objective; the sections themselves were not read.
 authored_by: ai-drafted-by-claude
 review:
-  status: pending
+  status: approved
+  reviewer_kind: ai
+  reviewer_model: claude-sonnet-5-5
+  reviewed_on: '2026-12-10'
+  notes: 'Independent AI review (different model from the author) of the record and map against the publisher''s pages. First pass: changes required (method to say what not covered means; 4.1.2 Integers added for 4.1). Second pass: approved. Modern States returns 403 to automated fetches, so its page facts rest on the author''s browser captures; the reviewer confirmed the $97 CLEP fee on College Board''s page. Evidence: data/external_resources/reviews/2026-12-10_modern-states-clep.json'
 coverage:
 - objective: '1.1'
   covered: true
@@ -305,6 +310,13 @@ coverage:
     depth: teaches
     has_practice: null
     confidence: medium
+  - label: '4.1.2 Integers'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: introduces
+    has_practice: null
+    confidence: low
   - label: '4.1.3 Rational Numbers'
     locator: null
     start_seconds: null

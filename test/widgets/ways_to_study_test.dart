@@ -268,7 +268,7 @@ void main() {
     );
 
     test(
-      'the bundled catalog parses, and only reviewed entries would show',
+      'the bundled catalog parses, with its reviewed entries approved',
       () {
         final c = ResourceCatalog.fromJson(
           jsonDecode(
@@ -300,11 +300,19 @@ void main() {
           startsWith('https://openstax.org/books/college-algebra/pages/'),
           reason: 'the 1st edition the map was checked against, not the 2e',
         );
+        // Approved 2026-12-10 by an independent AI review (FIO-9).
+        final ms = c.resources.singleWhere(
+          (r) => r.id == 'modern-states-college-algebra',
+        );
+        expect(ms.approved, isTrue);
+        expect(ms.reviewerKind, 'ai');
         expect(
-          c.resources
-              .singleWhere((r) => r.id == 'modern-states-college-algebra')
+          c.maps
+              .singleWhere(
+                (m) => m.resourceId == 'modern-states-college-algebra',
+              )
               .approved,
-          isFalse,
+          isTrue,
         );
       },
     );

@@ -31,7 +31,7 @@ const modernStates = FreeWay(
     exam: 'CLEP',
     feeUsd: 97,
     condition: 'pass the course',
-    notCovered: 'test centre or online proctoring fee',
+    notCovered: 'any test centre or remote proctoring administration fee',
   ),
 );
 
@@ -87,7 +87,7 @@ void main() {
     expect(
       find.text(
         'free course · pays the \$97 CLEP fee when you pass the course · '
-        'test centre or online proctoring fee not covered · covers about 90% '
+        'any test centre or remote proctoring administration fee not covered · covers about 90% '
         'of this goal · free sign-up, 13+',
       ),
       findsOneWidget,
