@@ -126,6 +126,12 @@ Only Claude-written, reviewed and approved items may enter the shared catalog. L
    - Reusing them would need a notice change and a check that no personal details are in them.
 2. **Budget for owner builds:** a separate ceiling (for example $10 a cycle) inside the same $100 Max credit, so course builds never eat the learners' free-AI allowance.
 3. **Gemini output:** keep it private-only (recommended), or review Google's terms before any reuse.
-4. **First pilot course or field** for the builder.
+4. **First pilot course or field** for the builder. *Owner left the choice to Claude (2026-12-11):* **CLEP College Mathematics** (`clep-college-mathematics`, status `planned` in `data/catalog/clep_official_catalog_2026.json`). Why:
+   - It has an official College Board outline, so the blueprint stage can be checked against it.
+   - Its answers can be checked by SymPy, the strongest automatic check we have.
+   - It overlaps the existing Prealgebra and College Algebra concepts, so it tests concept reuse rather than duplication.
+   - Open CC BY math texts exist for links.
+   - It earns real college credit for learners, which fits the free Modern States path already approved.
+   - It is low-risk: no legal, medical or licensing advice.
 
 Sources for API features: the Claude API reference bundled with Claude Code (structured outputs, prompt caching, Batch API, web search and web fetch tools, model prices for Sonnet 5.5, Haiku 5.5 and Opus 5.5), checked 2026-12-11.
