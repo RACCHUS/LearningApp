@@ -151,10 +151,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('ask-us-off')), findsOneWidget);
-      expect(
-        find.text('Not available yet. You can make your own.'),
-        findsOneWidget,
-      );
+      expect(find.text('Not available yet.'), findsOneWidget);
       final button = tester.widget<OutlinedButton>(find.byType(OutlinedButton));
       expect(button.onPressed, isNull);
       expect(service.calls, 0);

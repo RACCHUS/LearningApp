@@ -116,10 +116,7 @@ class _AskUsToAddThisState extends ConsumerState<AskUsToAddThis> {
           ),
           Padding(
             padding: const EdgeInsets.only(top: DesignTokens.space1),
-            child: Text(
-              'Not available yet. You can make your own.',
-              style: muted,
-            ),
+            child: Text('Not available yet.', style: muted),
           ),
         ],
       );

@@ -355,7 +355,7 @@ A blank Learn screen found while testing M3.
 
 ### 1.32 Changes in v1.29 (2026-12-10)
 
-Saved plans and the ways into Help me figure it out (figure-it-out plan FIO-3), behind `learning.goal_finder`, still OFF.
+Saved plans and the ways into Help me figure it out (figure-it-out plan FIO-3), behind `learning.goal_finder`, seeded OFF; turned on 2026-12-11 (`20261213510000`).
 
 | # | Finding | Resolution |
 |---|---|---|
@@ -380,7 +380,7 @@ Best free ways to learn a goal (figure-it-out plan FIO-9, §6), behind `content.
 
 ### 1.35 Changes in v1.32 (2026-12-10)
 
-Help me dig into this, the hand-off cards and the four ways back (figure-it-out plan FIO-4, §4), behind `learning.goal_finder`, still OFF.
+Help me dig into this, the hand-off cards and the four ways back (figure-it-out plan FIO-4, §4), behind `learning.goal_finder`, seeded OFF; turned on 2026-12-11 (`20261213510000`).
 
 | # | Finding | Resolution |
 |---|---|---|
@@ -388,7 +388,7 @@ Help me dig into this, the hand-off cards and the four ways back (figure-it-out 
 
 ### 1.36 Changes in v1.33 (2026-12-10)
 
-Help me figure it out for people learning to read (figure-it-out plan FIO-5, §3.2 and §13.2), behind `learning.goal_finder`, still OFF.
+Help me figure it out for people learning to read (figure-it-out plan FIO-5, §3.2 and §13.2), behind `learning.goal_finder`, seeded OFF; turned on 2026-12-11 (`20261213510000`).
 
 | # | Finding | Resolution |
 |---|---|---|
