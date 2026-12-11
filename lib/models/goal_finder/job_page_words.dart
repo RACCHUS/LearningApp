@@ -3,8 +3,8 @@ import 'plan_card.dart';
 /// Plain words for the job pages (figure-it-out plan FIO-7, behind
 /// `learning.goal_finder`): the occupation page and the job explorer list
 /// say how much preparation a job usually needs instead of "Job Zone", and
-/// keep the SOC and CIP codes in a small details line. The words need the
-/// owner's yes before switch-on (plan §15.6). Pay waits for GJ-4.
+/// keep the SOC and CIP codes in a small details line. The owner approved
+/// the words on 2026-12-11 (plan §15.6). Pay waits for GJ-4.
 abstract final class JobPageWords {
   static const appBarTitle = 'About this job';
   static const whatYoudDo = "What you'd do";
