@@ -96,6 +96,7 @@ GRANT SELECT ON staff_only TO authenticated;
 --   exm03_has_protected_binding          policy helper: is this item protected
 --   get_assessment_questions_for_taking  questions without the answer column
 --   get_content_freshness                dates and checker of published items; feature-gated
+--   get_goal_finder_made_for             titles of public goals and lessons linked to a need; feature-gated (FIO-6)
 --   get_learner_summary                  wrapper; the api function checks the caller
 --   get_programs_for_occupation          published College Scorecard programs; feature-gated (pay
 --                                        hidden for a stated teen inside the private helper)
@@ -124,7 +125,7 @@ SELECT is(
         || '|private\.manager_require_caller\(\)|private\.child_profiles_require_parent\(\)'
         || '|private\.school_caller\(\)')),
   ARRAY['exm03_has_protected_binding', 'get_assessment_questions_for_taking',
-        'get_content_freshness', 'get_learner_summary', 'get_pathway_directory', 'get_programs_for_occupation',
+        'get_content_freshness', 'get_goal_finder_made_for', 'get_learner_summary', 'get_pathway_directory', 'get_programs_for_occupation',
         'get_readiness_checklists',
         'get_site_feature_snapshot', 'get_support_link',
         'lesson_replacement', 'list_published_contributions', 'quarantined_check_items',

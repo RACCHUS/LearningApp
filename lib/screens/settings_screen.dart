@@ -8,6 +8,8 @@ import 'package:learning_pwa/providers/daily_plan_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/providers/content_freshness_provider.dart';
+import 'package:learning_pwa/providers/goal_finder/goal_request_provider.dart';
+import 'package:learning_pwa/widgets/goal_finder/ask_us_to_add_this.dart';
 import 'package:learning_pwa/widgets/content/freshness_report_back.dart';
 import 'package:learning_pwa/providers/theme_provider.dart';
 import 'package:learning_pwa/screens/settings/audio_settings_screen.dart';
@@ -309,6 +311,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 subtitle: const Text('What happened to facts you said looked out of date'),
                 trailing: const Icon(Icons.arrow_forward_ios),
                 onTap: () => context.push(freshnessReportsRoute),
+              ),
+
+            // FIO-6: what happened to things a signed-in learner asked us to add.
+            if (ref.watch(goalFinderRequestsEnabledProvider) &&
+                ref.watch(goalRequestHearsBackProvider))
+              ListTile(
+                key: const Key('settings-asked-for'),
+                leading: const Icon(Icons.add_comment_outlined),
+                title: const Text('Things you asked for'),
+                subtitle: const Text('What happened to things you asked us to add'),
+                trailing: const Icon(Icons.arrow_forward_ios),
+                onTap: () => context.push(goalRequestsRoute),
               ),
 
             ListTile(
