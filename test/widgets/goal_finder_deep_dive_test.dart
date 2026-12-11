@@ -107,6 +107,7 @@ void main() {
     targetDetailProvider.overrideWith(
       (ref, id) async => id == _algebra.id ? _algebra : null,
     ),
+    targetVersionProvider.overrideWith((ref, id) async => null),
     catalogClustersProvider.overrideWith((ref) async => const []),
     targetCrosswalkOccupationsProvider.overrideWith((ref, id) async => []),
     schoolsProgramsEnabledProvider.overrideWithValue(false),
