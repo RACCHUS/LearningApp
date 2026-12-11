@@ -1,0 +1,3897 @@
+{
+  "schema_version": 1,
+  "wave": 2,
+  "area": "school",
+  "about": "Topic directory, school subjects and exams (figure-it-out plan §7, FIO-10 wave 2): high-school equivalency (GED, HiSET), college entrance and placement exams, every CLEP exam (Modern States first, §6.4), every AP exam, and common K-12 and first-year college subjects. Names and page titles are shown as-is. Every link was opened on the date in checked. TOEFL and HiSET carry no links: their publishers' terms forbid linking without written permission. Checked by tool/verify_topic_directory.py.",
+  "entries": [
+    {
+      "id": "ged",
+      "name": "GED test",
+      "also_called": [
+        "GED",
+        "General Educational Development",
+        "High school equivalency",
+        "HSE test",
+        "GED diploma"
+      ],
+      "picture": "🎓",
+      "spoken": "The G E D test",
+      "kind": "equivalency_exam",
+      "region": "US",
+      "credential": {
+        "name": "High school equivalency credential (GED®)",
+        "issuer": "GED Testing Service",
+        "url": "https://www.ged.com/about-test/test-subjects.html",
+        "source": "ged-testing-service"
+      },
+      "free_ways": [
+        {
+          "title": "Test Previews",
+          "url": "https://www.ged.com/study/free-online-ged-test.html",
+          "source": "ged-testing-service",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "ged-math",
+        "ged-rla",
+        "ged-science",
+        "ged-social-studies"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ged-math",
+      "name": "GED Mathematical Reasoning",
+      "also_called": [
+        "GED math"
+      ],
+      "picture": "🔢",
+      "spoken": "The G E D Mathematical Reasoning test",
+      "kind": "equivalency_exam",
+      "region": "US",
+      "credential": {
+        "name": "GED® Mathematical Reasoning test",
+        "issuer": "GED Testing Service",
+        "url": "https://www.ged.com/about-test/test-subjects/math.html",
+        "source": "ged-testing-service"
+      },
+      "free_ways": [
+        {
+          "title": "Test Previews",
+          "url": "https://www.ged.com/study/free-online-ged-test.html",
+          "source": "ged-testing-service",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ged-science",
+      "name": "GED Science",
+      "also_called": [
+        "GED science test"
+      ],
+      "picture": "🔬",
+      "spoken": "The G E D Science test",
+      "kind": "equivalency_exam",
+      "region": "US",
+      "credential": {
+        "name": "GED® Science test",
+        "issuer": "GED Testing Service",
+        "url": "https://www.ged.com/about-test/test-subjects/science.html",
+        "source": "ged-testing-service"
+      },
+      "free_ways": [
+        {
+          "title": "Test Previews",
+          "url": "https://www.ged.com/study/free-online-ged-test.html",
+          "source": "ged-testing-service",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ged-social-studies",
+      "name": "GED Social Studies",
+      "also_called": [
+        "GED social studies test"
+      ],
+      "picture": "🗺️",
+      "spoken": "The G E D Social Studies test",
+      "kind": "equivalency_exam",
+      "region": "US",
+      "credential": {
+        "name": "GED® Social Studies test",
+        "issuer": "GED Testing Service",
+        "url": "https://www.ged.com/about-test/test-subjects/social-studies.html",
+        "source": "ged-testing-service"
+      },
+      "free_ways": [
+        {
+          "title": "Test Previews",
+          "url": "https://www.ged.com/study/free-online-ged-test.html",
+          "source": "ged-testing-service",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ged-rla",
+      "name": "GED Reasoning Through Language Arts",
+      "also_called": [
+        "GED reading",
+        "GED language arts",
+        "GED RLA",
+        "GED writing"
+      ],
+      "picture": "📖",
+      "spoken": "The G E D Reasoning Through Language Arts test",
+      "kind": "equivalency_exam",
+      "region": "US",
+      "credential": {
+        "name": "GED® Reasoning Through Language Arts test",
+        "issuer": "GED Testing Service",
+        "url": "https://www.ged.com/about-test/test-subjects/language-arts.html",
+        "source": "ged-testing-service"
+      },
+      "free_ways": [
+        {
+          "title": "Test Previews",
+          "url": "https://www.ged.com/study/free-online-ged-test.html",
+          "source": "ged-testing-service",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "ours": {
+        "route": "/milestones?category=ged",
+        "title": "GED® Reading Bridge"
+      }
+    },
+    {
+      "id": "hiset",
+      "name": "HiSET exam",
+      "also_called": [
+        "HiSET",
+        "High School Equivalency Test",
+        "HSE exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The HiSET exam",
+      "kind": "equivalency_exam",
+      "region": "US",
+      "credential": {
+        "name": "High school equivalency credential (HiSET®)",
+        "issuer": "PSI"
+      },
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "sat",
+      "name": "SAT",
+      "also_called": [
+        "SAT test",
+        "Scholastic Aptitude Test",
+        "Digital SAT"
+      ],
+      "picture": "📝",
+      "spoken": "The SAT",
+      "kind": "exam",
+      "region": "US",
+      "credential": {
+        "name": "SAT score report",
+        "issuer": "College Board",
+        "url": "https://satsuite.collegeboard.org/sat",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "Full-Length SAT Suite Practice Tests",
+          "url": "https://satsuite.collegeboard.org/practice/practice-tests",
+          "source": "college-board",
+          "signup": false
+        },
+        {
+          "title": "SAT Math",
+          "url": "https://www.khanacademy.org/test-prep/v2-sat-math",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "SAT Reading and Writing",
+          "url": "https://www.khanacademy.org/test-prep/sat-reading-and-writing",
+          "source": "khan-academy",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "psat",
+      "name": "PSAT/NMSQT",
+      "also_called": [
+        "PSAT",
+        "National Merit Scholarship test",
+        "PSAT 10"
+      ],
+      "picture": "📝",
+      "spoken": "The PSAT/NMSQT",
+      "kind": "exam",
+      "region": "US",
+      "credential": {
+        "name": "PSAT/NMSQT score report",
+        "issuer": "College Board",
+        "url": "https://satsuite.collegeboard.org/in-school-assessments/whats-on-the-test/psat-nmsqt",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "Full-Length SAT Suite Practice Tests",
+          "url": "https://satsuite.collegeboard.org/practice/practice-tests",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "act",
+      "name": "ACT",
+      "also_called": [
+        "ACT test",
+        "American College Test"
+      ],
+      "picture": "📝",
+      "spoken": "The ACT",
+      "kind": "exam",
+      "region": "US",
+      "credential": {
+        "name": "ACT score report",
+        "issuer": "ACT",
+        "url": "https://www.act.org/content/act/en/products-and-services/the-act.html",
+        "source": "act"
+      },
+      "free_ways": [
+        {
+          "title": "Free ACT Practice Tests and Prep",
+          "url": "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep.html",
+          "source": "act",
+          "signup": false
+        },
+        {
+          "title": "Online ACT Practice Sample Questions & Quizzes",
+          "url": "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep/act-online-test-sample-questions.html",
+          "source": "act",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "asvab",
+      "name": "ASVAB",
+      "also_called": [
+        "Armed Services Vocational Aptitude Battery",
+        "Military entrance test",
+        "AFQT"
+      ],
+      "picture": "🎖️",
+      "spoken": "The ASVAB",
+      "kind": "exam",
+      "region": "US",
+      "credential": {
+        "name": "ASVAB scores",
+        "issuer": "U.S. Department of Defense",
+        "url": "https://www.officialasvab.com/applicants/",
+        "source": "asvab"
+      },
+      "free_ways": [
+        {
+          "title": "Sample Questions",
+          "url": "https://www.officialasvab.com/applicants/sample-questions/",
+          "source": "asvab",
+          "signup": false
+        },
+        {
+          "title": "Understand the ASVAB",
+          "url": "https://www.asvabprogram.com/student",
+          "source": "asvab",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "accuplacer",
+      "name": "ACCUPLACER",
+      "also_called": [
+        "College placement test",
+        "Accuplacer test",
+        "Placement test"
+      ],
+      "picture": "🧭",
+      "spoken": "The ACCUPLACER",
+      "kind": "exam",
+      "region": "US",
+      "credential": {
+        "name": "ACCUPLACER placement scores",
+        "issuer": "College Board",
+        "url": "https://accuplacer.collegeboard.org/students",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "Free ACCUPLACER Practice Resources",
+          "url": "https://accuplacer.collegeboard.org/students/prepare-for-accuplacer/practice",
+          "source": "college-board",
+          "signup": false
+        },
+        {
+          "title": "Download and practice with free sample questions",
+          "url": "https://accuplacer.collegeboard.org/students/prepare-for-accuplacer/practice-download",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "toefl",
+      "name": "TOEFL iBT",
+      "also_called": [
+        "TOEFL",
+        "Test of English as a Foreign Language",
+        "English test for college"
+      ],
+      "picture": "🗣️",
+      "spoken": "The TOEFL test",
+      "kind": "exam",
+      "region": "US",
+      "credential": {
+        "name": "TOEFL iBT score report",
+        "issuer": "ETS"
+      },
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-american-literature",
+      "name": "CLEP American Literature",
+      "also_called": [
+        "American Literature CLEP exam",
+        "CLEP American Literature exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP American Literature exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP American Literature exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/american-literature",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "American Literature",
+          "url": "https://modernstates.org/course/american-literature/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-analyzing-and-interpreting-literature",
+      "name": "CLEP Analyzing and Interpreting Literature",
+      "also_called": [
+        "Analyzing and Interpreting Literature CLEP exam",
+        "CLEP Analyzing and Interpreting Literature exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Analyzing and Interpreting Literature exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Analyzing and Interpreting Literature exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/analyzing-interpreting-literature",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Analyzing and Interpreting Literature",
+          "url": "https://modernstates.org/course/analyzing-and-interpreting-literature/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-college-composition",
+      "name": "CLEP College Composition",
+      "also_called": [
+        "College Composition CLEP exam",
+        "CLEP College Composition exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP College Composition exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP College Composition exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/college-composition",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "College Composition",
+          "url": "https://modernstates.org/course/college-composition/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-college-composition-modular",
+      "name": "CLEP College Composition Modular",
+      "also_called": [
+        "College Composition Modular CLEP exam",
+        "CLEP College Composition Modular exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP College Composition Modular exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP College Composition Modular exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/college-composition-modular",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "College Composition",
+          "url": "https://modernstates.org/course/college-composition/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-english-literature",
+      "name": "CLEP English Literature",
+      "also_called": [
+        "English Literature CLEP exam",
+        "CLEP English Literature exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP English Literature exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP English Literature exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/english-literature",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "English Literature",
+          "url": "https://modernstates.org/course/english-literature/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-humanities",
+      "name": "CLEP Humanities",
+      "also_called": [
+        "Humanities CLEP exam",
+        "CLEP Humanities exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Humanities exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Humanities exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/humanities",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Humanities",
+          "url": "https://modernstates.org/course/humanities/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-biology",
+      "name": "CLEP Biology",
+      "also_called": [
+        "Biology CLEP exam",
+        "CLEP Biology exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Biology exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Biology exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/biology",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Biology",
+          "url": "https://modernstates.org/course/biology/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-calculus",
+      "name": "CLEP Calculus",
+      "also_called": [
+        "Calculus CLEP exam",
+        "CLEP Calculus exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Calculus exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Calculus exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/calculus",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Calculus",
+          "url": "https://modernstates.org/course/calculus/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-chemistry",
+      "name": "CLEP Chemistry",
+      "also_called": [
+        "Chemistry CLEP exam",
+        "CLEP Chemistry exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Chemistry exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Chemistry exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/chemistry",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Chemistry",
+          "url": "https://modernstates.org/course/chemistry/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-college-algebra",
+      "name": "CLEP College Algebra",
+      "also_called": [
+        "College Algebra CLEP exam",
+        "CLEP College Algebra exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP College Algebra exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP College Algebra exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/college-algebra",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "College Algebra",
+          "url": "https://modernstates.org/course/college_algebra/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "ours": {
+        "goal": "clep-college-algebra"
+      }
+    },
+    {
+      "id": "clep-college-mathematics",
+      "name": "CLEP College Mathematics",
+      "also_called": [
+        "College Mathematics CLEP exam",
+        "CLEP College Mathematics exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP College Mathematics exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP College Mathematics exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/college-mathematics",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "College Mathematics",
+          "url": "https://modernstates.org/course/college-mathematics/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-natural-sciences",
+      "name": "CLEP Natural Sciences",
+      "also_called": [
+        "Natural Sciences CLEP exam",
+        "CLEP Natural Sciences exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Natural Sciences exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Natural Sciences exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/natural-sciences",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Natural Sciences",
+          "url": "https://modernstates.org/course/natural-sciences/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-precalculus",
+      "name": "CLEP Precalculus",
+      "also_called": [
+        "Precalculus CLEP exam",
+        "CLEP Precalculus exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Precalculus exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Precalculus exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/precalculus",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Precalculus",
+          "url": "https://modernstates.org/course/precalculus/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-financial-accounting",
+      "name": "CLEP Financial Accounting",
+      "also_called": [
+        "Financial Accounting CLEP exam",
+        "CLEP Financial Accounting exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Financial Accounting exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Financial Accounting exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/financial-accounting",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Financial Accounting",
+          "url": "https://modernstates.org/course/financial-accounting/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-information-systems",
+      "name": "CLEP Information Systems",
+      "also_called": [
+        "Information Systems CLEP exam",
+        "CLEP Information Systems exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Information Systems exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Information Systems exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/information-systems",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Information Systems",
+          "url": "https://modernstates.org/course/information-systems/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-introductory-business-law",
+      "name": "CLEP Introductory Business Law",
+      "also_called": [
+        "Introductory Business Law CLEP exam",
+        "CLEP Introductory Business Law exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Introductory Business Law exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Introductory Business Law exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/introductory-business-law",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Introductory Business Law",
+          "url": "https://modernstates.org/course/introductory-business-law/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-principles-of-management",
+      "name": "CLEP Principles of Management",
+      "also_called": [
+        "Principles of Management CLEP exam",
+        "CLEP Principles of Management exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Principles of Management exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Principles of Management exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/principles-management",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Principles of Management",
+          "url": "https://modernstates.org/course/principles-of-management/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-principles-of-marketing",
+      "name": "CLEP Principles of Marketing",
+      "also_called": [
+        "Principles of Marketing CLEP exam",
+        "CLEP Principles of Marketing exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Principles of Marketing exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Principles of Marketing exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/principles-marketing",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Principles of Marketing",
+          "url": "https://modernstates.org/course/principles-of-marketing/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-american-government",
+      "name": "CLEP American Government",
+      "also_called": [
+        "American Government CLEP exam",
+        "CLEP American Government exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP American Government exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP American Government exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/american-government",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "American Government",
+          "url": "https://modernstates.org/course/american-government/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-history-of-the-united-states-i-early-colonization-to-1877",
+      "name": "CLEP History of the United States I: Early Colonization to 1877",
+      "also_called": [
+        "History of the United States I: Early Colonization to 1877 CLEP exam",
+        "CLEP History of the United States I: Early Colonization to 1877 exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP History of the United States I: Early Colonization to 1877 exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP History of the United States I: Early Colonization to 1877 exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/history-united-states-1",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "History of the United States I",
+          "url": "https://modernstates.org/course/history-of-the-united-states-i/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-history-of-the-united-states-ii-1865-to-the-present",
+      "name": "CLEP History of the United States II: 1865 to the Present",
+      "also_called": [
+        "History of the United States II: 1865 to the Present CLEP exam",
+        "CLEP History of the United States II: 1865 to the Present exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP History of the United States II: 1865 to the Present exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP History of the United States II: 1865 to the Present exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/history-united-states-2",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "History of the United States II",
+          "url": "https://modernstates.org/course/history-of-the-united-states-ii/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-human-growth-and-development",
+      "name": "CLEP Human Growth and Development",
+      "also_called": [
+        "Human Growth and Development CLEP exam",
+        "CLEP Human Growth and Development exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Human Growth and Development exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Human Growth and Development exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/human-growth-development",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Human Growth and Development",
+          "url": "https://modernstates.org/course/human-growth-and-development/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-introduction-to-educational-psychology",
+      "name": "CLEP Introduction to Educational Psychology",
+      "also_called": [
+        "Introduction to Educational Psychology CLEP exam",
+        "CLEP Introduction to Educational Psychology exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Introduction to Educational Psychology exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Introduction to Educational Psychology exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/introduction-educational-psychology",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Introduction to Educational Psychology",
+          "url": "https://modernstates.org/course/introduction-to-educational-psychology/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-introductory-psychology",
+      "name": "CLEP Introductory Psychology",
+      "also_called": [
+        "Introductory Psychology CLEP exam",
+        "CLEP Introductory Psychology exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Introductory Psychology exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Introductory Psychology exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/introductory-psychology",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Introductory Psychology",
+          "url": "https://modernstates.org/course/introductory-psychology/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "ours": {
+        "goal": "clep-introductory-psychology"
+      }
+    },
+    {
+      "id": "clep-introductory-sociology",
+      "name": "CLEP Introductory Sociology",
+      "also_called": [
+        "Introductory Sociology CLEP exam",
+        "CLEP Introductory Sociology exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Introductory Sociology exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Introductory Sociology exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/introductory-sociology",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Introductory Sociology",
+          "url": "https://modernstates.org/course/introductory-sociology/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-principles-of-macroeconomics",
+      "name": "CLEP Principles of Macroeconomics",
+      "also_called": [
+        "Principles of Macroeconomics CLEP exam",
+        "CLEP Principles of Macroeconomics exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Principles of Macroeconomics exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Principles of Macroeconomics exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/principles-macroeconomics",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Principles of Macroeconomics",
+          "url": "https://modernstates.org/course/principles-of-macroeconomics/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-principles-of-microeconomics",
+      "name": "CLEP Principles of Microeconomics",
+      "also_called": [
+        "Principles of Microeconomics CLEP exam",
+        "CLEP Principles of Microeconomics exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Principles of Microeconomics exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Principles of Microeconomics exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/principles-microeconomics",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Principles of Microeconomics",
+          "url": "https://modernstates.org/course/principles-of-microeconomics/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-social-sciences-and-history",
+      "name": "CLEP Social Sciences and History",
+      "also_called": [
+        "Social Sciences and History CLEP exam",
+        "CLEP Social Sciences and History exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Social Sciences and History exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Social Sciences and History exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/social-sciences-history",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Social Sciences and History",
+          "url": "https://modernstates.org/course/social-sciences-and-history/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-western-civilization-i-ancient-near-east-to-1648",
+      "name": "CLEP Western Civilization I: Ancient Near East to 1648",
+      "also_called": [
+        "Western Civilization I: Ancient Near East to 1648 CLEP exam",
+        "CLEP Western Civilization I: Ancient Near East to 1648 exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Western Civilization I: Ancient Near East to 1648 exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Western Civilization I: Ancient Near East to 1648 exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/western-civilization-1",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Western Civilization I: Ancient Near East to 1648",
+          "url": "https://modernstates.org/course/western-civilization-i-ancient-near-east-to-1648/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-western-civilization-ii-1648-to-the-present",
+      "name": "CLEP Western Civilization II: 1648 to the Present",
+      "also_called": [
+        "Western Civilization II: 1648 to the Present CLEP exam",
+        "CLEP Western Civilization II: 1648 to the Present exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Western Civilization II: 1648 to the Present exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Western Civilization II: 1648 to the Present exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/western-civilization-2",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Western Civilization II: 1648 to the Present",
+          "url": "https://modernstates.org/course/western-civilization-ii-1648-to-the-present/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-french-language-levels-1-and-2",
+      "name": "CLEP French Language (Levels 1 and 2)",
+      "also_called": [
+        "French Language (Levels 1 and 2) CLEP exam",
+        "CLEP French Language (Levels 1 and 2) exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP French Language (Levels 1 and 2) exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP French Language (Levels 1 and 2) exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/french-language",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "French Language",
+          "url": "https://modernstates.org/course/french-language/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-german-language-levels-1-and-2",
+      "name": "CLEP German Language (Levels 1 and 2)",
+      "also_called": [
+        "German Language (Levels 1 and 2) CLEP exam",
+        "CLEP German Language (Levels 1 and 2) exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP German Language (Levels 1 and 2) exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP German Language (Levels 1 and 2) exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/german-language",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "German Language",
+          "url": "https://modernstates.org/course/german-language/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-spanish-language-levels-1-and-2",
+      "name": "CLEP Spanish Language (Levels 1 and 2)",
+      "also_called": [
+        "Spanish Language (Levels 1 and 2) CLEP exam",
+        "CLEP Spanish Language (Levels 1 and 2) exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Spanish Language (Levels 1 and 2) exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Spanish Language (Levels 1 and 2) exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/spanish-language",
+        "source": "college-board-clep"
+      },
+      "free_ways": [
+        {
+          "title": "Spanish Language",
+          "url": "https://modernstates.org/course/spanish-language/",
+          "source": "modern-states",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "clep-spanish-with-writing-levels-1-and-2",
+      "name": "CLEP Spanish with Writing (Levels 1 and 2)",
+      "also_called": [
+        "Spanish with Writing (Levels 1 and 2) CLEP exam",
+        "CLEP Spanish with Writing (Levels 1 and 2) exam"
+      ],
+      "picture": "🎓",
+      "spoken": "The CLEP Spanish with Writing (Levels 1 and 2) exam",
+      "kind": "clep_exam",
+      "region": "US",
+      "credential": {
+        "name": "CLEP Spanish with Writing (Levels 1 and 2) exam",
+        "issuer": "College Board",
+        "url": "https://clep.collegeboard.org/clep-exams/spanish-with-writing",
+        "source": "college-board-clep"
+      },
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-2-d-art-and-design",
+      "name": "AP 2-D Art and Design",
+      "also_called": [
+        "AP 2-D Art and Design exam",
+        "Advanced Placement 2-D Art and Design"
+      ],
+      "picture": "🎨",
+      "spoken": "A P 2-D Art and Design",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP 2-D Art and Design exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-2-d-art-and-design",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP 2-D Art and Design",
+          "url": "https://apstudents.collegeboard.org/courses/ap-2-d-art-and-design",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-3-d-art-and-design",
+      "name": "AP 3-D Art and Design",
+      "also_called": [
+        "AP 3-D Art and Design exam",
+        "Advanced Placement 3-D Art and Design"
+      ],
+      "picture": "🎨",
+      "spoken": "A P 3-D Art and Design",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP 3-D Art and Design exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-3-d-art-and-design",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP 3-D Art and Design",
+          "url": "https://apstudents.collegeboard.org/courses/ap-3-d-art-and-design",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-drawing",
+      "name": "AP Drawing",
+      "also_called": [
+        "AP Drawing exam",
+        "Advanced Placement Drawing"
+      ],
+      "picture": "🎨",
+      "spoken": "A P Drawing",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Drawing exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-drawing",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Drawing",
+          "url": "https://apstudents.collegeboard.org/courses/ap-drawing",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-art-history",
+      "name": "AP Art History",
+      "also_called": [
+        "AP Art History exam",
+        "Advanced Placement Art History"
+      ],
+      "picture": "🎨",
+      "spoken": "A P Art History",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Art History exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-art-history",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP® Art History",
+          "url": "https://www.khanacademy.org/humanities/ap-art-history",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Art History",
+          "url": "https://apstudents.collegeboard.org/courses/ap-art-history",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-music-theory",
+      "name": "AP Music Theory",
+      "also_called": [
+        "AP Music Theory exam",
+        "Advanced Placement Music Theory"
+      ],
+      "picture": "🎵",
+      "spoken": "A P Music Theory",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Music Theory exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-music-theory",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Music Theory",
+          "url": "https://apstudents.collegeboard.org/courses/ap-music-theory",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-english-language-and-composition",
+      "name": "AP English Language and Composition",
+      "also_called": [
+        "AP English Language and Composition exam",
+        "Advanced Placement English Language and Composition"
+      ],
+      "picture": "📝",
+      "spoken": "A P English Language and Composition",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP English Language and Composition exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-english-language-and-composition",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP English Language and Composition",
+          "url": "https://apstudents.collegeboard.org/courses/ap-english-language-and-composition",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-english-literature-and-composition",
+      "name": "AP English Literature and Composition",
+      "also_called": [
+        "AP English Literature and Composition exam",
+        "Advanced Placement English Literature and Composition"
+      ],
+      "picture": "📝",
+      "spoken": "A P English Literature and Composition",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP English Literature and Composition exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-english-literature-and-composition",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP English Literature and Composition",
+          "url": "https://apstudents.collegeboard.org/courses/ap-english-literature-and-composition",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-african-american-studies",
+      "name": "AP African American Studies",
+      "also_called": [
+        "AP African American Studies exam",
+        "Advanced Placement African American Studies"
+      ],
+      "picture": "📚",
+      "spoken": "A P African American Studies",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP African American Studies exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-african-american-studies",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP African American Studies",
+          "url": "https://apstudents.collegeboard.org/courses/ap-african-american-studies",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-comparative-government-and-politics",
+      "name": "AP Comparative Government and Politics",
+      "also_called": [
+        "AP Comparative Government and Politics exam",
+        "Advanced Placement Comparative Government and Politics"
+      ],
+      "picture": "🏛️",
+      "spoken": "A P Comparative Government and Politics",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Comparative Government and Politics exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-comparative-government-and-politics",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Comparative Government and Politics",
+          "url": "https://apstudents.collegeboard.org/courses/ap-comparative-government-and-politics",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-european-history",
+      "name": "AP European History",
+      "also_called": [
+        "AP European History exam",
+        "Advanced Placement European History"
+      ],
+      "picture": "🏺",
+      "spoken": "A P European History",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP European History exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-european-history",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP European History",
+          "url": "https://apstudents.collegeboard.org/courses/ap-european-history",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-human-geography",
+      "name": "AP Human Geography",
+      "also_called": [
+        "AP Human Geography exam",
+        "Advanced Placement Human Geography"
+      ],
+      "picture": "🗺️",
+      "spoken": "A P Human Geography",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Human Geography exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-human-geography",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Human Geography",
+          "url": "https://apstudents.collegeboard.org/courses/ap-human-geography",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-macroeconomics",
+      "name": "AP Macroeconomics",
+      "also_called": [
+        "AP Macroeconomics exam",
+        "Advanced Placement Macroeconomics"
+      ],
+      "picture": "💹",
+      "spoken": "A P Macroeconomics",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Macroeconomics exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-macroeconomics",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP® Macroeconomics",
+          "url": "https://www.khanacademy.org/economics-finance-domain/ap-macroeconomics",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Macroeconomics",
+          "url": "https://apstudents.collegeboard.org/courses/ap-macroeconomics",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-microeconomics",
+      "name": "AP Microeconomics",
+      "also_called": [
+        "AP Microeconomics exam",
+        "Advanced Placement Microeconomics"
+      ],
+      "picture": "💹",
+      "spoken": "A P Microeconomics",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Microeconomics exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-microeconomics",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP® Microeconomics",
+          "url": "https://www.khanacademy.org/economics-finance-domain/ap-microeconomics",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Microeconomics",
+          "url": "https://apstudents.collegeboard.org/courses/ap-microeconomics",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-psychology",
+      "name": "AP Psychology",
+      "also_called": [
+        "AP Psychology exam",
+        "Advanced Placement Psychology"
+      ],
+      "picture": "🧠",
+      "spoken": "A P Psychology",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Psychology exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-psychology",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Psychology",
+          "url": "https://apstudents.collegeboard.org/courses/ap-psychology",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-united-states-government-and-politics",
+      "name": "AP United States Government and Politics",
+      "also_called": [
+        "AP United States Government and Politics exam",
+        "Advanced Placement United States Government and Politics"
+      ],
+      "picture": "🏛️",
+      "spoken": "A P United States Government and Politics",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP United States Government and Politics exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-united-states-government-and-politics",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP® US Government & Politics (College-level)",
+          "url": "https://www.khanacademy.org/humanities/ap-us-government-and-politics",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP United States Government and Politics",
+          "url": "https://apstudents.collegeboard.org/courses/ap-united-states-government-and-politics",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-united-states-history",
+      "name": "AP United States History",
+      "also_called": [
+        "AP United States History exam",
+        "Advanced Placement United States History"
+      ],
+      "picture": "🏺",
+      "spoken": "A P United States History",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP United States History exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-united-states-history",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP® US History",
+          "url": "https://www.khanacademy.org/humanities/ap-us-history",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP United States History",
+          "url": "https://apstudents.collegeboard.org/courses/ap-united-states-history",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-world-history-modern",
+      "name": "AP World History: Modern",
+      "also_called": [
+        "AP World History: Modern exam",
+        "Advanced Placement World History: Modern"
+      ],
+      "picture": "🏺",
+      "spoken": "A P World History: Modern",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP World History: Modern exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-world-history-modern",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP®/College World History",
+          "url": "https://www.khanacademy.org/humanities/world-history-project-ap",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP World History: Modern",
+          "url": "https://apstudents.collegeboard.org/courses/ap-world-history-modern",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-calculus-ab",
+      "name": "AP Calculus AB",
+      "also_called": [
+        "AP Calculus AB exam",
+        "Advanced Placement Calculus AB"
+      ],
+      "picture": "∫",
+      "spoken": "A P Calculus AB",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Calculus AB exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-calculus-ab",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP® Calculus AB",
+          "url": "https://www.khanacademy.org/math/ap-calculus-ab",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Calculus AB",
+          "url": "https://apstudents.collegeboard.org/courses/ap-calculus-ab",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-calculus-bc",
+      "name": "AP Calculus BC",
+      "also_called": [
+        "AP Calculus BC exam",
+        "Advanced Placement Calculus BC"
+      ],
+      "picture": "∫",
+      "spoken": "A P Calculus BC",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Calculus BC exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-calculus-bc",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP®/College Calculus BC",
+          "url": "https://www.khanacademy.org/math/ap-calculus-bc",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Calculus BC",
+          "url": "https://apstudents.collegeboard.org/courses/ap-calculus-bc",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-computer-science-a",
+      "name": "AP Computer Science A",
+      "also_called": [
+        "AP Computer Science A exam",
+        "Advanced Placement Computer Science A"
+      ],
+      "picture": "💻",
+      "spoken": "A P Computer Science A",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Computer Science A exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-computer-science-a",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Computer Science A",
+          "url": "https://apstudents.collegeboard.org/courses/ap-computer-science-a",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-computer-science-principles",
+      "name": "AP Computer Science Principles",
+      "also_called": [
+        "AP Computer Science Principles exam",
+        "Advanced Placement Computer Science Principles"
+      ],
+      "picture": "💻",
+      "spoken": "A P Computer Science Principles",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Computer Science Principles exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-computer-science-principles",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP® Computer Science Principles (AP® CSP)",
+          "url": "https://www.khanacademy.org/computing/ap-computer-science-principles",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Computer Science Principles",
+          "url": "https://apstudents.collegeboard.org/courses/ap-computer-science-principles",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-precalculus",
+      "name": "AP Precalculus",
+      "also_called": [
+        "AP Precalculus exam",
+        "Advanced Placement Precalculus"
+      ],
+      "picture": "📉",
+      "spoken": "A P Precalculus",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Precalculus exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-precalculus",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP®/College Precalculus",
+          "url": "https://www.khanacademy.org/math/ap-precalculus",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Precalculus",
+          "url": "https://apstudents.collegeboard.org/courses/ap-precalculus",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-statistics",
+      "name": "AP Statistics",
+      "also_called": [
+        "AP Statistics exam",
+        "Advanced Placement Statistics"
+      ],
+      "picture": "📊",
+      "spoken": "A P Statistics",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Statistics exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-statistics",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP® Statistics",
+          "url": "https://www.khanacademy.org/math/ap-statistics",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Statistics",
+          "url": "https://apstudents.collegeboard.org/courses/ap-statistics",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-biology",
+      "name": "AP Biology",
+      "also_called": [
+        "AP Biology exam",
+        "Advanced Placement Biology"
+      ],
+      "picture": "🧬",
+      "spoken": "A P Biology",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Biology exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-biology",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP®/College Biology",
+          "url": "https://www.khanacademy.org/science/ap-biology",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Biology",
+          "url": "https://apstudents.collegeboard.org/courses/ap-biology",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-chemistry",
+      "name": "AP Chemistry",
+      "also_called": [
+        "AP Chemistry exam",
+        "Advanced Placement Chemistry"
+      ],
+      "picture": "⚗️",
+      "spoken": "A P Chemistry",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Chemistry exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-chemistry",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP®/College Chemistry",
+          "url": "https://www.khanacademy.org/science/ap-chemistry-beta",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Chemistry",
+          "url": "https://apstudents.collegeboard.org/courses/ap-chemistry",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-environmental-science",
+      "name": "AP Environmental Science",
+      "also_called": [
+        "AP Environmental Science exam",
+        "Advanced Placement Environmental Science"
+      ],
+      "picture": "🌱",
+      "spoken": "A P Environmental Science",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Environmental Science exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-environmental-science",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP®/College Environmental science",
+          "url": "https://www.khanacademy.org/science/ap-college-environmental-science",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Environmental Science",
+          "url": "https://apstudents.collegeboard.org/courses/ap-environmental-science",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-physics-1-algebra-based",
+      "name": "AP Physics 1: Algebra-Based",
+      "also_called": [
+        "AP Physics 1: Algebra-Based exam",
+        "Advanced Placement Physics 1: Algebra-Based"
+      ],
+      "picture": "🧲",
+      "spoken": "A P Physics 1: Algebra-Based",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Physics 1: Algebra-Based exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-physics-1-algebra-based",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP®/College Physics 1",
+          "url": "https://www.khanacademy.org/science/ap-college-physics-1",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Physics 1: Algebra-Based",
+          "url": "https://apstudents.collegeboard.org/courses/ap-physics-1-algebra-based",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-physics-2-algebra-based",
+      "name": "AP Physics 2: Algebra-Based",
+      "also_called": [
+        "AP Physics 2: Algebra-Based exam",
+        "Advanced Placement Physics 2: Algebra-Based"
+      ],
+      "picture": "🧲",
+      "spoken": "A P Physics 2: Algebra-Based",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Physics 2: Algebra-Based exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-physics-2-algebra-based",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP®/College Physics 2",
+          "url": "https://www.khanacademy.org/science/ap-physics-2",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Physics 2: Algebra-Based",
+          "url": "https://apstudents.collegeboard.org/courses/ap-physics-2-algebra-based",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-physics-c-electricity-and-magnetism",
+      "name": "AP Physics C: Electricity and Magnetism",
+      "also_called": [
+        "AP Physics C: Electricity and Magnetism exam",
+        "Advanced Placement Physics C: Electricity and Magnetism"
+      ],
+      "picture": "🧲",
+      "spoken": "A P Physics C: Electricity and Magnetism",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Physics C: Electricity and Magnetism exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-physics-c-electricity-and-magnetism",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Physics C: Electricity and Magnetism",
+          "url": "https://apstudents.collegeboard.org/courses/ap-physics-c-electricity-and-magnetism",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-physics-c-mechanics",
+      "name": "AP Physics C: Mechanics",
+      "also_called": [
+        "AP Physics C: Mechanics exam",
+        "Advanced Placement Physics C: Mechanics"
+      ],
+      "picture": "🧲",
+      "spoken": "A P Physics C: Mechanics",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Physics C: Mechanics exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-physics-c-mechanics",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP®/College Physics C: Mechanics",
+          "url": "https://www.khanacademy.org/science/ap-physics-c-mechanics",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "AP Physics C: Mechanics",
+          "url": "https://apstudents.collegeboard.org/courses/ap-physics-c-mechanics",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-chinese-language-and-culture",
+      "name": "AP Chinese Language and Culture",
+      "also_called": [
+        "AP Chinese Language and Culture exam",
+        "Advanced Placement Chinese Language and Culture"
+      ],
+      "picture": "🗣️",
+      "spoken": "A P Chinese Language and Culture",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Chinese Language and Culture exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-chinese-language-and-culture",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Chinese Language and Culture",
+          "url": "https://apstudents.collegeboard.org/courses/ap-chinese-language-and-culture",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-french-language-and-culture",
+      "name": "AP French Language and Culture",
+      "also_called": [
+        "AP French Language and Culture exam",
+        "Advanced Placement French Language and Culture"
+      ],
+      "picture": "🗣️",
+      "spoken": "A P French Language and Culture",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP French Language and Culture exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-french-language-and-culture",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP French Language and Culture",
+          "url": "https://apstudents.collegeboard.org/courses/ap-french-language-and-culture",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-german-language-and-culture",
+      "name": "AP German Language and Culture",
+      "also_called": [
+        "AP German Language and Culture exam",
+        "Advanced Placement German Language and Culture"
+      ],
+      "picture": "🗣️",
+      "spoken": "A P German Language and Culture",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP German Language and Culture exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-german-language-and-culture",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP German Language and Culture",
+          "url": "https://apstudents.collegeboard.org/courses/ap-german-language-and-culture",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-italian-language-and-culture",
+      "name": "AP Italian Language and Culture",
+      "also_called": [
+        "AP Italian Language and Culture exam",
+        "Advanced Placement Italian Language and Culture"
+      ],
+      "picture": "🗣️",
+      "spoken": "A P Italian Language and Culture",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Italian Language and Culture exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-italian-language-and-culture",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Italian Language and Culture",
+          "url": "https://apstudents.collegeboard.org/courses/ap-italian-language-and-culture",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-japanese-language-and-culture",
+      "name": "AP Japanese Language and Culture",
+      "also_called": [
+        "AP Japanese Language and Culture exam",
+        "Advanced Placement Japanese Language and Culture"
+      ],
+      "picture": "🗣️",
+      "spoken": "A P Japanese Language and Culture",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Japanese Language and Culture exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-japanese-language-and-culture",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Japanese Language and Culture",
+          "url": "https://apstudents.collegeboard.org/courses/ap-japanese-language-and-culture",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-latin",
+      "name": "AP Latin",
+      "also_called": [
+        "AP Latin exam",
+        "Advanced Placement Latin"
+      ],
+      "picture": "🏛️",
+      "spoken": "A P Latin",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Latin exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-latin",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Latin",
+          "url": "https://apstudents.collegeboard.org/courses/ap-latin",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-spanish-language-and-culture",
+      "name": "AP Spanish Language and Culture",
+      "also_called": [
+        "AP Spanish Language and Culture exam",
+        "Advanced Placement Spanish Language and Culture"
+      ],
+      "picture": "🗣️",
+      "spoken": "A P Spanish Language and Culture",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Spanish Language and Culture exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-spanish-language-and-culture",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Spanish Language and Culture",
+          "url": "https://apstudents.collegeboard.org/courses/ap-spanish-language-and-culture",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-spanish-literature-and-culture",
+      "name": "AP Spanish Literature and Culture",
+      "also_called": [
+        "AP Spanish Literature and Culture exam",
+        "Advanced Placement Spanish Literature and Culture"
+      ],
+      "picture": "📚",
+      "spoken": "A P Spanish Literature and Culture",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Spanish Literature and Culture exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-spanish-literature-and-culture",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Spanish Literature and Culture",
+          "url": "https://apstudents.collegeboard.org/courses/ap-spanish-literature-and-culture",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-research",
+      "name": "AP Research",
+      "also_called": [
+        "AP Research exam",
+        "Advanced Placement Research"
+      ],
+      "picture": "🔎",
+      "spoken": "A P Research",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Research exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-research",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Research",
+          "url": "https://apstudents.collegeboard.org/courses/ap-research",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-seminar",
+      "name": "AP Seminar",
+      "also_called": [
+        "AP Seminar exam",
+        "Advanced Placement Seminar"
+      ],
+      "picture": "💬",
+      "spoken": "A P Seminar",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Seminar exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-seminar",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Seminar",
+          "url": "https://apstudents.collegeboard.org/courses/ap-seminar",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-business-with-personal-finance",
+      "name": "AP Business with Personal Finance",
+      "also_called": [
+        "AP Business with Personal Finance exam",
+        "Advanced Placement Business with Personal Finance"
+      ],
+      "picture": "💼",
+      "spoken": "A P Business with Personal Finance",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Business with Personal Finance exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-business-personal-finance",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Business with Personal Finance",
+          "url": "https://apstudents.collegeboard.org/courses/ap-business-personal-finance",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ap-cybersecurity",
+      "name": "AP Cybersecurity",
+      "also_called": [
+        "AP Cybersecurity exam",
+        "Advanced Placement Cybersecurity"
+      ],
+      "picture": "🔐",
+      "spoken": "A P Cybersecurity",
+      "kind": "ap_exam",
+      "region": "US",
+      "credential": {
+        "name": "AP Cybersecurity exam score",
+        "issuer": "College Board",
+        "url": "https://apstudents.collegeboard.org/courses/ap-cybersecurity",
+        "source": "college-board"
+      },
+      "free_ways": [
+        {
+          "title": "AP Cybersecurity",
+          "url": "https://apstudents.collegeboard.org/courses/ap-cybersecurity",
+          "source": "college-board",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "elementary-math",
+      "name": "Elementary school math",
+      "also_called": [
+        "Grade school math",
+        "Math for kids",
+        "K-5 math",
+        "Arithmetic"
+      ],
+      "picture": "🔢",
+      "spoken": "Elementary school math",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Math: pre-k - 8th grade",
+          "url": "https://www.khanacademy.org/math/k-8-grades",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Grade 1 Elementary Math Games & Problems",
+          "url": "https://www.ck12.org/elementary-math-grade-1",
+          "source": "ck12",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "middle-school-math"
+      ]
+    },
+    {
+      "id": "middle-school-math",
+      "name": "Middle school math",
+      "also_called": [
+        "Grade 6 math",
+        "Grade 7 math",
+        "Grade 8 math",
+        "Junior high math"
+      ],
+      "picture": "➗",
+      "spoken": "Middle school math",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "6th Grade Math",
+          "url": "https://www.khanacademy.org/math/cc-sixth-grade-math",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "CK-12 Interactive Middle School Math 6",
+          "url": "https://flexbooks.ck12.org/cbook/ck-12-interactive-middle-school-math-6-for-ccss/",
+          "source": "ck12",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "pre-algebra"
+      ]
+    },
+    {
+      "id": "pre-algebra",
+      "name": "Pre-algebra",
+      "also_called": [
+        "Prealgebra",
+        "Basic algebra"
+      ],
+      "picture": "🧮",
+      "spoken": "Pre-algebra",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Pre-algebra",
+          "url": "https://www.khanacademy.org/math/pre-algebra",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Prealgebra 2e",
+          "url": "https://openstax.org/details/books/prealgebra-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "algebra-1"
+      ],
+      "ours": {
+        "goal": "open-openstax-prealgebra-1e"
+      }
+    },
+    {
+      "id": "algebra-1",
+      "name": "Algebra 1",
+      "also_called": [
+        "Algebra I",
+        "Beginning algebra",
+        "Elementary algebra"
+      ],
+      "picture": "✖️",
+      "spoken": "Algebra 1",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Algebra 1",
+          "url": "https://www.khanacademy.org/math/algebra",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Algebra 1",
+          "url": "https://openstax.org/details/books/algebra-1",
+          "source": "openstax",
+          "signup": false
+        },
+        {
+          "title": "Elementary Algebra 2e",
+          "url": "https://openstax.org/details/books/elementary-algebra-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "geometry",
+        "algebra-2"
+      ]
+    },
+    {
+      "id": "geometry",
+      "name": "Geometry",
+      "also_called": [
+        "High school geometry"
+      ],
+      "picture": "📐",
+      "spoken": "Geometry",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "High School Geometry",
+          "url": "https://www.khanacademy.org/math/geometry",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "CK-12 Geometry",
+          "url": "https://www.ck12.org/c/geometry/",
+          "source": "ck12",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "algebra-2"
+      ]
+    },
+    {
+      "id": "algebra-2",
+      "name": "Algebra 2",
+      "also_called": [
+        "Algebra II",
+        "Intermediate algebra"
+      ],
+      "picture": "📈",
+      "spoken": "Algebra 2",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Algebra 2",
+          "url": "https://www.khanacademy.org/math/algebra2",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Intermediate Algebra 2e",
+          "url": "https://openstax.org/details/books/intermediate-algebra-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "trigonometry",
+        "precalculus"
+      ]
+    },
+    {
+      "id": "trigonometry",
+      "name": "Trigonometry",
+      "also_called": [
+        "Trig"
+      ],
+      "picture": "📐",
+      "spoken": "Trigonometry",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Trigonometry",
+          "url": "https://www.khanacademy.org/math/trigonometry",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Algebra and Trigonometry 2e",
+          "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+          "source": "openstax",
+          "signup": false
+        },
+        {
+          "title": "CK-12 Trigonometry",
+          "url": "https://www.ck12.org/c/trigonometry/",
+          "source": "ck12",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "precalculus"
+      ]
+    },
+    {
+      "id": "precalculus",
+      "name": "Precalculus",
+      "also_called": [
+        "Pre-calculus",
+        "Pre-calc"
+      ],
+      "picture": "📉",
+      "spoken": "Precalculus",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Precalculus",
+          "url": "https://www.khanacademy.org/math/precalculus",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Precalculus 2e",
+          "url": "https://openstax.org/details/books/precalculus-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "calculus",
+        "ap-precalculus",
+        "clep-precalculus"
+      ]
+    },
+    {
+      "id": "calculus",
+      "name": "Calculus",
+      "also_called": [
+        "Calculus 1",
+        "Calc",
+        "Differential calculus",
+        "Integral calculus"
+      ],
+      "picture": "∫",
+      "spoken": "Calculus",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Calculus 1",
+          "url": "https://www.khanacademy.org/math/calculus-1",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Calculus Volume 1",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-calculus-ab",
+        "clep-calculus"
+      ]
+    },
+    {
+      "id": "statistics",
+      "name": "Statistics and probability",
+      "also_called": [
+        "Statistics",
+        "Probability",
+        "Stats",
+        "Intro to statistics"
+      ],
+      "picture": "📊",
+      "spoken": "Statistics and probability",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Statistics and Probability",
+          "url": "https://www.khanacademy.org/math/statistics-probability",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Introductory Statistics 2e",
+          "url": "https://openstax.org/details/books/introductory-statistics-2e",
+          "source": "openstax",
+          "signup": false
+        },
+        {
+          "title": "Statistics",
+          "url": "https://openstax.org/details/books/statistics",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-statistics"
+      ]
+    },
+    {
+      "id": "reading-language-arts",
+      "name": "Reading and language arts",
+      "also_called": [
+        "Reading",
+        "English language arts",
+        "ELA",
+        "Reading comprehension"
+      ],
+      "picture": "📖",
+      "spoken": "Reading and language arts",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "ELA practice",
+          "url": "https://www.khanacademy.org/ela",
+          "source": "khan-academy",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "grammar",
+        "english-composition"
+      ]
+    },
+    {
+      "id": "grammar",
+      "name": "Grammar",
+      "also_called": [
+        "English grammar",
+        "Punctuation",
+        "Parts of speech"
+      ],
+      "picture": "✏️",
+      "spoken": "Grammar",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Grammar overview",
+          "url": "https://www.khanacademy.org/humanities/grammar",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Writing Guide with Handbook",
+          "url": "https://openstax.org/details/books/writing-guide",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "english-composition"
+      ]
+    },
+    {
+      "id": "biology",
+      "name": "Biology",
+      "also_called": [
+        "Life science",
+        "High school biology"
+      ],
+      "picture": "🧬",
+      "spoken": "Biology",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "High school biology",
+          "url": "https://www.khanacademy.org/science/hs-bio",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Biology 2e",
+          "url": "https://openstax.org/details/books/biology-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "anatomy-physiology",
+        "ap-biology",
+        "clep-biology"
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "also_called": [
+        "High school chemistry",
+        "General chemistry"
+      ],
+      "picture": "⚗️",
+      "spoken": "Chemistry",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "High school chemistry",
+          "url": "https://www.khanacademy.org/science/hs-chemistry",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Chemistry 2e",
+          "url": "https://openstax.org/details/books/chemistry-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-chemistry",
+        "clep-chemistry"
+      ]
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "also_called": [
+        "High school physics",
+        "General physics"
+      ],
+      "picture": "🧲",
+      "spoken": "Physics",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "High school physics",
+          "url": "https://www.khanacademy.org/science/highschool-physics",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Physics",
+          "url": "https://openstax.org/details/books/physics",
+          "source": "openstax",
+          "signup": false
+        },
+        {
+          "title": "College Physics 2e",
+          "url": "https://openstax.org/details/books/college-physics-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-physics-1-algebra-based"
+      ]
+    },
+    {
+      "id": "earth-space-science",
+      "name": "Earth and space science",
+      "also_called": [
+        "Earth science",
+        "Astronomy",
+        "Space science"
+      ],
+      "picture": "🌍",
+      "spoken": "Earth and space science",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Middle school Earth and space science",
+          "url": "https://www.khanacademy.org/science/middle-school-earth-and-space-science",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "CK-12 Earth Science for Middle School",
+          "url": "https://flexbooks.ck12.org/cbook/ck-12-middle-school-earth-science-flexbook-2.0/",
+          "source": "ck12",
+          "signup": false
+        },
+        {
+          "title": "Astronomy 2e",
+          "url": "https://openstax.org/details/books/astronomy-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "anatomy-physiology",
+      "name": "Anatomy and physiology",
+      "also_called": [
+        "Anatomy",
+        "Physiology",
+        "A&P",
+        "Human body"
+      ],
+      "picture": "🫀",
+      "spoken": "Anatomy and physiology",
+      "kind": "college_course",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Human biology",
+          "url": "https://www.khanacademy.org/science/biology/human-biology",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Anatomy and Physiology 2e",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "us-history",
+      "name": "U.S. history",
+      "also_called": [
+        "American history",
+        "US history",
+        "United States history"
+      ],
+      "picture": "🗽",
+      "spoken": "U.S. history",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "US history",
+          "url": "https://www.khanacademy.org/humanities/us-history",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "U.S. History",
+          "url": "https://openstax.org/details/books/us-history",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "us-government",
+        "ap-united-states-history",
+        "clep-history-of-the-united-states-i-early-colonization-to-1877"
+      ]
+    },
+    {
+      "id": "world-history",
+      "name": "World history",
+      "also_called": [
+        "Global history",
+        "World civilizations"
+      ],
+      "picture": "🌐",
+      "spoken": "World history",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "World history",
+          "url": "https://www.khanacademy.org/humanities/world-history",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "World History, Volume 1: to 1500",
+          "url": "https://openstax.org/details/books/world-history-volume-1",
+          "source": "openstax",
+          "signup": false
+        },
+        {
+          "title": "World History, Volume 2: from 1400",
+          "url": "https://openstax.org/details/books/world-history-volume-2",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-world-history-modern"
+      ]
+    },
+    {
+      "id": "us-government",
+      "name": "U.S. government and civics",
+      "also_called": [
+        "Civics",
+        "American government",
+        "Government"
+      ],
+      "picture": "🏛️",
+      "spoken": "U.S. government and civics",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "US government and civics",
+          "url": "https://www.khanacademy.org/humanities/us-government-and-civics",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "American Government 4e",
+          "url": "https://openstax.org/details/books/american-government-4e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-united-states-government-and-politics",
+        "clep-american-government"
+      ]
+    },
+    {
+      "id": "economics",
+      "name": "Economics",
+      "also_called": [
+        "Microeconomics",
+        "Macroeconomics",
+        "Econ"
+      ],
+      "picture": "💹",
+      "spoken": "Economics",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Microeconomics",
+          "url": "https://www.khanacademy.org/economics-finance-domain/microeconomics",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Principles of Economics 3e",
+          "url": "https://openstax.org/details/books/principles-economics-3e",
+          "source": "openstax",
+          "signup": false
+        },
+        {
+          "title": "Principles of Microeconomics 3e",
+          "url": "https://openstax.org/details/books/principles-microeconomics-3e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-macroeconomics",
+        "ap-microeconomics",
+        "clep-principles-of-macroeconomics",
+        "clep-principles-of-microeconomics"
+      ]
+    },
+    {
+      "id": "personal-finance",
+      "name": "Personal finance",
+      "also_called": [
+        "Money management",
+        "Financial literacy",
+        "Budgeting"
+      ],
+      "picture": "💵",
+      "spoken": "Personal finance",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Personal finance",
+          "url": "https://www.khanacademy.org/college-careers-more/personal-finance",
+          "source": "khan-academy",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-business-with-personal-finance"
+      ]
+    },
+    {
+      "id": "computer-programming",
+      "name": "Computer programming",
+      "also_called": [
+        "Coding",
+        "Computer science",
+        "Programming"
+      ],
+      "picture": "💻",
+      "spoken": "Computer programming",
+      "kind": "school_subject",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Computer programming - JavaScript and the web",
+          "url": "https://www.khanacademy.org/computing/computer-programming",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Introduction to Python Programming",
+          "url": "https://openstax.org/details/books/introduction-python-programming",
+          "source": "openstax",
+          "signup": false
+        },
+        {
+          "title": "Introduction to Computer Science",
+          "url": "https://openstax.org/details/books/introduction-computer-science",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-computer-science-principles",
+        "ap-computer-science-a"
+      ]
+    },
+    {
+      "id": "english-composition",
+      "name": "English composition",
+      "also_called": [
+        "College writing",
+        "Composition",
+        "Essay writing",
+        "Writing"
+      ],
+      "picture": "📝",
+      "spoken": "English composition",
+      "kind": "college_course",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Writing Guide with Handbook",
+          "url": "https://openstax.org/details/books/writing-guide",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-english-language-and-composition",
+        "clep-college-composition"
+      ]
+    },
+    {
+      "id": "public-speaking",
+      "name": "Public speaking",
+      "also_called": [
+        "Speech",
+        "Presentation skills",
+        "Oral communication"
+      ],
+      "picture": "🎤",
+      "spoken": "Public speaking",
+      "kind": "college_course",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Stand up, Speak out",
+          "url": "https://open.lib.umn.edu/publicspeaking/",
+          "source": "umn-open-textbooks",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "sociology",
+      "name": "Sociology",
+      "also_called": [
+        "Intro to sociology",
+        "Introduction to sociology"
+      ],
+      "picture": "👥",
+      "spoken": "Sociology",
+      "kind": "college_course",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Introduction to Sociology 3e",
+          "url": "https://openstax.org/details/books/introduction-sociology-3e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "clep-introductory-sociology"
+      ]
+    },
+    {
+      "id": "psychology",
+      "name": "Psychology",
+      "also_called": [
+        "Intro to psychology",
+        "Introduction to psychology",
+        "Psych"
+      ],
+      "picture": "🧠",
+      "spoken": "Psychology",
+      "kind": "college_course",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Psychology 2e",
+          "url": "https://openstax.org/details/books/psychology-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "ap-psychology",
+        "clep-introductory-psychology"
+      ]
+    },
+    {
+      "id": "college-algebra-course",
+      "name": "College algebra",
+      "also_called": [
+        "College algebra course",
+        "Math 101"
+      ],
+      "picture": "📐",
+      "spoken": "College algebra",
+      "kind": "college_course",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "College Algebra",
+          "url": "https://www.khanacademy.org/math/college-algebra",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "College Algebra 2e",
+          "url": "https://openstax.org/details/books/college-algebra-2e",
+          "source": "openstax",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      },
+      "leads_to": [
+        "precalculus",
+        "clep-college-algebra"
+      ],
+      "ours": {
+        "goal": "open-openstax-college-algebra-1e"
+      }
+    }
+  ]
+}

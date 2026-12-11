@@ -1,0 +1,2088 @@
+{
+  "schema_version": 1,
+  "wave": 2,
+  "area": "life_tests",
+  "about": "Topic directory, life tests (figure-it-out plan §7, FIO-10 wave 2): citizenship, every state's driver's permit test, food handler, CPR, first aid and other safety cards. Names and page titles are shown as-is. Every link was opened on the date in checked. Checked by tool/verify_topic_directory.py.",
+  "groups": {
+    "drivers-permit": {
+      "name": "Driver's permit test",
+      "spoken": "The driver's permit test, for your state",
+      "picture": "🚗"
+    }
+  },
+  "entries": [
+    {
+      "id": "us-citizenship-test",
+      "name": "U.S. citizenship test",
+      "also_called": [
+        "Naturalization test",
+        "Civics test",
+        "Citizenship interview",
+        "USCIS civics test",
+        "Citizenship exam",
+        "English test for citizenship"
+      ],
+      "picture": "🇺🇸",
+      "spoken": "The U.S. citizenship test",
+      "kind": "life_test",
+      "region": "US",
+      "credential": {
+        "name": "Certificate of Naturalization",
+        "issuer": "U.S. Citizenship and Immigration Services",
+        "url": "https://www.uscis.gov/citizenship/learn-about-citizenship/the-naturalization-interview-and-test",
+        "source": "uscis"
+      },
+      "free_ways": [
+        {
+          "title": "Study for the Test",
+          "url": "https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test",
+          "source": "uscis",
+          "signup": false
+        }
+      ],
+      "ours": {
+        "route": "/milestones?category=citizenship",
+        "title": "US Citizenship (2025)"
+      },
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "cpr",
+      "name": "CPR",
+      "also_called": [
+        "Cardiopulmonary resuscitation",
+        "CPR certification",
+        "Hands-only CPR",
+        "CPR class"
+      ],
+      "picture": "❤️",
+      "spoken": "C P R",
+      "kind": "safety_training",
+      "region": "US",
+      "credential": {
+        "name": "CPR certification card",
+        "issuer": "Course providers such as the American Heart Association and the American Red Cross"
+      },
+      "free_ways": [
+        {
+          "title": "Hands-Only CPR",
+          "url": "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr",
+          "source": "american-heart-association",
+          "signup": false
+        },
+        {
+          "title": "CPR",
+          "url": "https://medlineplus.gov/cpr.html",
+          "source": "medlineplus",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "first-aid"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "first-aid",
+      "name": "First aid",
+      "also_called": [
+        "First aid certification",
+        "First aid class",
+        "First aid course"
+      ],
+      "picture": "🩹",
+      "spoken": "First aid",
+      "kind": "safety_training",
+      "region": "US",
+      "credential": {
+        "name": "First aid certification card",
+        "issuer": "Course providers such as the American Red Cross and the American Heart Association"
+      },
+      "free_ways": [
+        {
+          "title": "First Aid",
+          "url": "https://medlineplus.gov/firstaid.html",
+          "source": "medlineplus",
+          "signup": false
+        },
+        {
+          "title": "Mobile Apps & Voice-Enabled Skills",
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/mobile-apps.html",
+          "source": "american-red-cross",
+          "signup": false
+        }
+      ],
+      "ours": {
+        "route": "/domains?category=firstaid",
+        "title": "Health & First Aid"
+      },
+      "leads_to": [
+        "cpr"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "food-handler-card",
+      "name": "Food handler card",
+      "also_called": [
+        "Food handler's permit",
+        "Food handlers license",
+        "Food safety test",
+        "Food worker card"
+      ],
+      "picture": "🍳",
+      "spoken": "A food handler card",
+      "kind": "safety_training",
+      "region": "US",
+      "credential": {
+        "name": "Food handler card",
+        "issuer": "Your state or local health department"
+      },
+      "free_ways": [
+        {
+          "title": "Retail Food Protection: Employee Health and Personal Hygiene Handbook",
+          "url": "https://www.fda.gov/food/retail-food-industryregulatory-assistance-training/retail-food-protection-employee-health-and-personal-hygiene-handbook",
+          "source": "fda",
+          "signup": false
+        },
+        {
+          "title": "FoodSafety.gov",
+          "url": "https://www.foodsafety.gov/",
+          "source": "foodsafety-gov",
+          "signup": false
+        }
+      ],
+      "ours": {
+        "route": "/domains?category=food",
+        "title": "Food Safety (FDA)"
+      },
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "osha-10",
+      "name": "OSHA 10-hour safety card",
+      "also_called": [
+        "OSHA 10",
+        "OSHA card",
+        "OSHA 30",
+        "Workplace safety training",
+        "Construction safety card"
+      ],
+      "picture": "🦺",
+      "spoken": "The OSHA 10-hour safety card",
+      "kind": "safety_training",
+      "region": "US",
+      "credential": {
+        "name": "Outreach Training Program card",
+        "issuer": "Occupational Safety and Health Administration, through authorized trainers",
+        "url": "https://www.osha.gov/training/outreach",
+        "source": "osha"
+      },
+      "free_ways": [
+        {
+          "title": "Training",
+          "url": "https://www.osha.gov/training",
+          "source": "osha",
+          "signup": false
+        }
+      ],
+      "ours": {
+        "route": "/domains",
+        "title": "Workplace Safety (OSHA)"
+      },
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "boater-education-card",
+      "name": "Boater education card",
+      "also_called": [
+        "Boating license",
+        "Boating safety course",
+        "Boater safety certificate",
+        "Boat license"
+      ],
+      "picture": "⛵",
+      "spoken": "A boater education card",
+      "kind": "safety_training",
+      "region": "US",
+      "credential": {
+        "name": "Boater education card",
+        "issuer": "Your state's boating agency"
+      },
+      "free_ways": [
+        {
+          "title": "Free Boating Safety Course",
+          "url": "https://boatus.org/free-courses/free-boating-safety-course/",
+          "source": "boatus-foundation",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "hunter-education",
+      "name": "Hunter education",
+      "also_called": [
+        "Hunter safety course",
+        "Hunting license course",
+        "Hunter education card",
+        "Hunter safety card"
+      ],
+      "picture": "🦌",
+      "spoken": "Hunter education",
+      "kind": "safety_training",
+      "region": "US",
+      "credential": {
+        "name": "Hunter education certificate",
+        "issuer": "Your state's wildlife agency"
+      },
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-al",
+      "name": "Alabama driver's permit test",
+      "also_called": [
+        "Alabama learner license",
+        "Alabama DMV written test",
+        "Alabama knowledge test",
+        "Alabama driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Alabama driver's permit test",
+      "kind": "driving_test",
+      "region": "AL",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Alabama driver's license",
+        "issuer": "Alabama Law Enforcement Agency",
+        "url": "https://www.alea.gov/",
+        "source": "dmv-al"
+      },
+      "free_ways": [
+        {
+          "title": "Driver License Manuals",
+          "url": "https://www.alea.gov/dps/driver-license/driver-license-manuals",
+          "source": "dmv-al",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ak",
+      "name": "Alaska driver's permit test",
+      "also_called": [
+        "Alaska instruction permit",
+        "Alaska DMV written test",
+        "Alaska knowledge test",
+        "Alaska driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Alaska driver's permit test",
+      "kind": "driving_test",
+      "region": "AK",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Alaska driver's license",
+        "issuer": "Division of Motor Vehicles, State of Alaska",
+        "url": "https://dmv.alaska.gov/",
+        "source": "dmv-ak"
+      },
+      "free_ways": [
+        {
+          "title": "Driver Manuals",
+          "url": "https://dmv.alaska.gov/credential-services/drivermanual/",
+          "source": "dmv-ak",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-az",
+      "name": "Arizona driver's permit test",
+      "also_called": [
+        "Arizona instruction permit",
+        "Arizona DMV written test",
+        "Arizona knowledge test",
+        "Arizona driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Arizona driver's permit test",
+      "kind": "driving_test",
+      "region": "AZ",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Arizona driver's license",
+        "issuer": "Arizona Department of Transportation Motor Vehicle Division",
+        "url": "https://azdot.gov/mvd/",
+        "source": "dmv-az"
+      },
+      "free_ways": [
+        {
+          "title": "Manuals",
+          "url": "https://azdot.gov/mvd/services/driver-services/tests-manuals-and-driving-schools/manuals",
+          "source": "dmv-az",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ar",
+      "name": "Arkansas driver's permit test",
+      "also_called": [
+        "Arkansas learner's license",
+        "Arkansas DMV written test",
+        "Arkansas knowledge test",
+        "Arkansas driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Arkansas driver's permit test",
+      "kind": "driving_test",
+      "region": "AR",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Arkansas driver's license",
+        "issuer": "Arkansas Department of Public Safety",
+        "url": "https://dps.arkansas.gov/",
+        "source": "dmv-ar"
+      },
+      "free_ways": [
+        {
+          "title": "Driver Examination",
+          "url": "https://dps.arkansas.gov/law-enforcement/arkansas-state-police/services-programs/driver-examination/",
+          "source": "dmv-ar",
+          "signup": false
+        },
+        {
+          "title": "Official Arkansas Driver License Practice Test",
+          "url": "https://dps.arkansas.gov/law-enforcement/arkansas-state-police/services-programs/driver-examination/official-arkansas-driver-license-practice-test/",
+          "source": "dmv-ar",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ca",
+      "name": "California driver's permit test",
+      "also_called": [
+        "California instruction permit",
+        "California DMV written test",
+        "California knowledge test",
+        "California driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The California driver's permit test",
+      "kind": "driving_test",
+      "region": "CA",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "California driver's license",
+        "issuer": "State of California Department of Motor Vehicles",
+        "url": "https://www.dmv.ca.gov/",
+        "source": "dmv-ca"
+      },
+      "free_ways": [
+        {
+          "title": "California Driver's Handbook",
+          "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/",
+          "source": "dmv-ca",
+          "signup": false
+        },
+        {
+          "title": "Practice Tests",
+          "url": "https://www.dmv.ca.gov/portal/driver-education-and-safety/educational-materials/sample-driver-license-dl-knowledge-tests/",
+          "source": "dmv-ca",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-co",
+      "name": "Colorado driver's permit test",
+      "also_called": [
+        "Colorado instruction permit",
+        "Colorado DMV written test",
+        "Colorado knowledge test",
+        "Colorado driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Colorado driver's permit test",
+      "kind": "driving_test",
+      "region": "CO",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Colorado driver's license",
+        "issuer": "Colorado Department of Revenue, Division of Motor Vehicles",
+        "url": "https://dmv.colorado.gov/",
+        "source": "dmv-co"
+      },
+      "free_ways": [
+        {
+          "title": "Driver Education",
+          "url": "https://dmv.colorado.gov/drivereducation",
+          "source": "dmv-co",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ct",
+      "name": "Connecticut driver's permit test",
+      "also_called": [
+        "Connecticut learner's permit",
+        "Connecticut DMV written test",
+        "Connecticut knowledge test",
+        "Connecticut driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Connecticut driver's permit test",
+      "kind": "driving_test",
+      "region": "CT",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Connecticut driver's license",
+        "issuer": "Connecticut Department of Motor Vehicles",
+        "url": "https://portal.ct.gov/dmv/",
+        "source": "dmv-ct"
+      },
+      "free_ways": [
+        {
+          "title": "The State of Connecticut driver's manuals",
+          "url": "https://portal.ct.gov/dmv/licenses-permits-ids/ct-drivers-manuals",
+          "source": "dmv-ct",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-de",
+      "name": "Delaware driver's permit test",
+      "also_called": [
+        "Delaware learner's permit",
+        "Delaware DMV written test",
+        "Delaware knowledge test",
+        "Delaware driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Delaware driver's permit test",
+      "kind": "driving_test",
+      "region": "DE",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Delaware driver's license",
+        "issuer": "Delaware Division of Motor Vehicles",
+        "url": "https://dmv.de.gov/",
+        "source": "dmv-de"
+      },
+      "free_ways": [
+        {
+          "title": "Forms & Manuals",
+          "url": "https://dmv.de.gov/forms/index.shtml",
+          "source": "dmv-de",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-dc",
+      "name": "District of Columbia driver's permit test",
+      "also_called": [
+        "District of Columbia learner permit",
+        "District of Columbia DMV written test",
+        "District of Columbia knowledge test",
+        "District of Columbia driver's handbook",
+        "DC driver's permit test"
+      ],
+      "picture": "🚗",
+      "spoken": "The District of Columbia driver's permit test",
+      "kind": "driving_test",
+      "region": "DC",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "District of Columbia driver's license",
+        "issuer": "District of Columbia Department of Motor Vehicles",
+        "url": "https://dmv.dc.gov/",
+        "source": "dmv-dc"
+      },
+      "free_ways": [
+        {
+          "title": "DC DMV Automobile Driver Manual",
+          "url": "https://dmv.dc.gov/publication/dc-dmv-automobile-driver-manual",
+          "source": "dmv-dc",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-fl",
+      "name": "Florida driver's permit test",
+      "also_called": [
+        "Florida learner's license",
+        "Florida DMV written test",
+        "Florida knowledge test",
+        "Florida driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Florida driver's permit test",
+      "kind": "driving_test",
+      "region": "FL",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Florida driver's license",
+        "issuer": "Florida Department of Highway Safety and Motor Vehicles",
+        "url": "https://www.flhsmv.gov/",
+        "source": "dmv-fl"
+      },
+      "free_ways": [
+        {
+          "title": "Handbooks & Manuals",
+          "url": "https://www.flhsmv.gov/resources/handbooks-manuals/",
+          "source": "dmv-fl",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      },
+      "ours": {
+        "route": "/milestones?category=driver",
+        "title": "Florida Driver's License"
+      }
+    },
+    {
+      "id": "drivers-permit-ga",
+      "name": "Georgia driver's permit test",
+      "also_called": [
+        "Georgia class C instructional permit (CP)",
+        "Georgia DMV written test",
+        "Georgia knowledge test",
+        "Georgia driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Georgia driver's permit test",
+      "kind": "driving_test",
+      "region": "GA",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Georgia driver's license",
+        "issuer": "Georgia Department of Driver Services",
+        "url": "https://dds.georgia.gov/",
+        "source": "dmv-ga"
+      },
+      "free_ways": [
+        {
+          "title": "Georgia Department of Driver Services Drivers' Manual",
+          "url": "https://dds.georgia.gov/drivers-manual",
+          "source": "dmv-ga",
+          "signup": false
+        },
+        {
+          "title": "Practice Tests & Guides",
+          "url": "https://dds.georgia.gov/testing-and-training/practice-test",
+          "source": "dmv-ga",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-hi",
+      "name": "Hawaii driver's permit test",
+      "also_called": [
+        "Hawaii instruction permit",
+        "Hawaii DMV written test",
+        "Hawaii knowledge test",
+        "Hawaii driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Hawaii driver's permit test",
+      "kind": "driving_test",
+      "region": "HI",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Hawaii driver's license",
+        "issuer": "Hawaii Department of Transportation, Motor Vehicle Safety Office",
+        "url": "https://hidot.hawaii.gov/",
+        "source": "dmv-hi"
+      },
+      "free_ways": [
+        {
+          "title": "Motor Vehicle Safety Office",
+          "url": "https://hidot.hawaii.gov/highways/library/motor-vehicle-safety-office/",
+          "source": "dmv-hi",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-id",
+      "name": "Idaho driver's permit test",
+      "also_called": [
+        "Idaho supervised instruction permit",
+        "Idaho DMV written test",
+        "Idaho knowledge test",
+        "Idaho driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Idaho driver's permit test",
+      "kind": "driving_test",
+      "region": "ID",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Idaho driver's license",
+        "issuer": "Idaho Transportation Department",
+        "url": "https://itd.idaho.gov/",
+        "source": "dmv-id"
+      },
+      "free_ways": [
+        {
+          "title": "Driving Handbooks",
+          "url": "https://itd.idaho.gov/guide/driving-handbooks/",
+          "source": "dmv-id",
+          "signup": false
+        },
+        {
+          "title": "Practice tests for Idaho's Class D driver's license knowledge test",
+          "url": "https://itd.idaho.gov/service/drivers-license-practice-tests/",
+          "source": "dmv-id",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-il",
+      "name": "Illinois driver's permit test",
+      "also_called": [
+        "Illinois instruction permit",
+        "Illinois DMV written test",
+        "Illinois knowledge test",
+        "Illinois driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Illinois driver's permit test",
+      "kind": "driving_test",
+      "region": "IL",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Illinois driver's license",
+        "issuer": "Illinois Secretary of State",
+        "url": "https://www.ilsos.gov/",
+        "source": "dmv-il"
+      },
+      "free_ways": [
+        {
+          "title": "Rules of the Road 2026",
+          "url": "https://www.ilsos.gov/content/dam/publications/pdf_publications/dsd_a112.pdf",
+          "source": "dmv-il",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-in",
+      "name": "Indiana driver's permit test",
+      "also_called": [
+        "Indiana learner's permit",
+        "Indiana DMV written test",
+        "Indiana knowledge test",
+        "Indiana driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Indiana driver's permit test",
+      "kind": "driving_test",
+      "region": "IN",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Indiana driver's license",
+        "issuer": "Indiana Bureau of Motor Vehicles",
+        "url": "https://www.in.gov/bmv/",
+        "source": "dmv-in"
+      },
+      "free_ways": [
+        {
+          "title": "Driver's Manual",
+          "url": "https://www.in.gov/bmv/licenses-permits-ids/learners-permits-and-drivers-licenses-overview/learners-permit/drivers-manual",
+          "source": "dmv-in",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ia",
+      "name": "Iowa driver's permit test",
+      "also_called": [
+        "Iowa instruction permit",
+        "Iowa DMV written test",
+        "Iowa knowledge test",
+        "Iowa driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Iowa driver's permit test",
+      "kind": "driving_test",
+      "region": "IA",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Iowa driver's license",
+        "issuer": "Iowa Department of Transportation",
+        "url": "https://iowadot.gov/",
+        "source": "dmv-ia"
+      },
+      "free_ways": [
+        {
+          "title": "Manuals & Practice Tests",
+          "url": "https://iowadot.gov/drivers-licenses-ids/driver-education/manuals-practice-tests",
+          "source": "dmv-ia",
+          "signup": false
+        },
+        {
+          "title": "Iowa Driver's License Practice Test",
+          "url": "https://iowadot.gov/drivers-licenses-ids/driver-education/manuals-practice-tests/take-practice-test",
+          "source": "dmv-ia",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ks",
+      "name": "Kansas driver's permit test",
+      "also_called": [
+        "Kansas instruction permit",
+        "Kansas DMV written test",
+        "Kansas knowledge test",
+        "Kansas driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Kansas driver's permit test",
+      "kind": "driving_test",
+      "region": "KS",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Kansas driver's license",
+        "issuer": "Kansas Department of Revenue, Division of Vehicles",
+        "url": "https://www.ksrevenue.gov/",
+        "source": "dmv-ks"
+      },
+      "free_ways": [
+        {
+          "title": "Driver's License Information",
+          "url": "https://www.ksrevenue.gov/dovdrlic.html",
+          "source": "dmv-ks",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ky",
+      "name": "Kentucky driver's permit test",
+      "also_called": [
+        "Kentucky permit",
+        "Kentucky DMV written test",
+        "Kentucky knowledge test",
+        "Kentucky driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Kentucky driver's permit test",
+      "kind": "driving_test",
+      "region": "KY",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Kentucky driver's license",
+        "issuer": "Kentucky State Police",
+        "url": "https://www.kentuckystatepolice.ky.gov/",
+        "source": "dmv-ky"
+      },
+      "free_ways": [
+        {
+          "title": "Kentucky State Police Driver Testing",
+          "url": "https://www.kentuckystatepolice.ky.gov/driver-testing",
+          "source": "dmv-ky",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-la",
+      "name": "Louisiana driver's permit test",
+      "also_called": [
+        "Louisiana temporary instructional permit",
+        "Louisiana DMV written test",
+        "Louisiana knowledge test",
+        "Louisiana driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Louisiana driver's permit test",
+      "kind": "driving_test",
+      "region": "LA",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Louisiana driver's license",
+        "issuer": "Louisiana Office of Motor Vehicles",
+        "url": "https://expresslane.la.gov/omv/",
+        "source": "dmv-la"
+      },
+      "free_ways": [
+        {
+          "title": "Driver Manuals",
+          "url": "https://expresslane.la.gov/omv/resources/driver-manuals/",
+          "source": "dmv-la",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-me",
+      "name": "Maine driver's permit test",
+      "also_called": [
+        "Maine learner's permit",
+        "Maine DMV written test",
+        "Maine knowledge test",
+        "Maine driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Maine driver's permit test",
+      "kind": "driving_test",
+      "region": "ME",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Maine driver's license",
+        "issuer": "Maine Bureau of Motor Vehicles",
+        "url": "https://www.maine.gov/sos/bmv/",
+        "source": "dmv-me"
+      },
+      "free_ways": [
+        {
+          "title": "Driver License Manual and Maine Motorist Handbook and Study Guide",
+          "url": "https://www.maine.gov/sos/bmv/driver-licenses-and-ids/car-license/driver-license-manual-and-Maine-motorist-handbook-and-study-guide",
+          "source": "dmv-me",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-md",
+      "name": "Maryland driver's permit test",
+      "also_called": [
+        "Maryland learner's permit",
+        "Maryland DMV written test",
+        "Maryland knowledge test",
+        "Maryland driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Maryland driver's permit test",
+      "kind": "driving_test",
+      "region": "MD",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Maryland driver's license",
+        "issuer": "MDOT Motor Vehicle Administration",
+        "url": "https://mva.maryland.gov/",
+        "source": "dmv-md"
+      },
+      "free_ways": [
+        {
+          "title": "Maryland Driver's Manuals",
+          "url": "https://mva.maryland.gov/licenses-ids/driver-education-safety/maryland-drivers-manuals",
+          "source": "dmv-md",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ma",
+      "name": "Massachusetts driver's permit test",
+      "also_called": [
+        "Massachusetts learner's permit",
+        "Massachusetts DMV written test",
+        "Massachusetts knowledge test",
+        "Massachusetts driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Massachusetts driver's permit test",
+      "kind": "driving_test",
+      "region": "MA",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Massachusetts driver's license",
+        "issuer": "Massachusetts Registry of Motor Vehicles",
+        "url": "https://www.mass.gov/orgs/massachusetts-registry-of-motor-vehicles/",
+        "source": "dmv-ma"
+      },
+      "free_ways": [
+        {
+          "title": "Driver's manuals",
+          "url": "https://www.mass.gov/lists/drivers-manuals",
+          "source": "dmv-ma",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-mi",
+      "name": "Michigan driver's permit test",
+      "also_called": [
+        "Michigan level 1 learner's license",
+        "Michigan DMV written test",
+        "Michigan knowledge test",
+        "Michigan driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Michigan driver's permit test",
+      "kind": "driving_test",
+      "region": "MI",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Michigan driver's license",
+        "issuer": "Michigan Department of State",
+        "url": "https://www.michigan.gov/sos/",
+        "source": "dmv-mi"
+      },
+      "free_ways": [
+        {
+          "title": "What Every Driver Must Know",
+          "url": "https://www.michigan.gov/sos/resources/forms/what-every-driver-must-know",
+          "source": "dmv-mi",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-mn",
+      "name": "Minnesota driver's permit test",
+      "also_called": [
+        "Minnesota instruction permit",
+        "Minnesota DMV written test",
+        "Minnesota knowledge test",
+        "Minnesota driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Minnesota driver's permit test",
+      "kind": "driving_test",
+      "region": "MN",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Minnesota driver's license",
+        "issuer": "Minnesota Department of Public Safety, Driver and Vehicle Services",
+        "url": "https://dps.mn.gov/divisions/dvs/",
+        "source": "dmv-mn"
+      },
+      "free_ways": [
+        {
+          "title": "Class D driver's license forms, documents and manuals",
+          "url": "https://dps.mn.gov/divisions/dvs/license-and-id/class-d-regular-dl/class-d-dl-forms-documents-and-manuals",
+          "source": "dmv-mn",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ms",
+      "name": "Mississippi driver's permit test",
+      "also_called": [
+        "Mississippi learner permit",
+        "Mississippi DMV written test",
+        "Mississippi knowledge test",
+        "Mississippi driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Mississippi driver's permit test",
+      "kind": "driving_test",
+      "region": "MS",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Mississippi driver's license",
+        "issuer": "Mississippi Department of Public Safety, Driver Service Bureau",
+        "url": "https://www.driverservicebureau.dps.ms.gov/",
+        "source": "dmv-ms"
+      },
+      "free_ways": [
+        {
+          "title": "Download Printable Driver's Manual",
+          "url": "https://www.driverservicebureau.dps.ms.gov/node/356",
+          "source": "dmv-ms",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-mo",
+      "name": "Missouri driver's permit test",
+      "also_called": [
+        "Missouri instruction permit",
+        "Missouri DMV written test",
+        "Missouri knowledge test",
+        "Missouri driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Missouri driver's permit test",
+      "kind": "driving_test",
+      "region": "MO",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Missouri driver's license",
+        "issuer": "Missouri Department of Revenue",
+        "url": "https://dor.mo.gov/",
+        "source": "dmv-mo"
+      },
+      "free_ways": [
+        {
+          "title": "Missouri Driver Guide",
+          "url": "https://dor.mo.gov/driver-license/guide/",
+          "source": "dmv-mo",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-mt",
+      "name": "Montana driver's permit test",
+      "also_called": [
+        "Montana instruction permit",
+        "Montana DMV written test",
+        "Montana knowledge test",
+        "Montana driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Montana driver's permit test",
+      "kind": "driving_test",
+      "region": "MT",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Montana driver's license",
+        "issuer": "Montana Motor Vehicle Division",
+        "url": "https://mvdmt.gov/",
+        "source": "dmv-mt"
+      },
+      "free_ways": [
+        {
+          "title": "Forms & Manuals: Driver Licensing",
+          "url": "https://mvdmt.gov/forms-driver-license/",
+          "source": "dmv-mt",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ne",
+      "name": "Nebraska driver's permit test",
+      "also_called": [
+        "Nebraska school permit (SCP)",
+        "Nebraska DMV written test",
+        "Nebraska knowledge test",
+        "Nebraska driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Nebraska driver's permit test",
+      "kind": "driving_test",
+      "region": "NE",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Nebraska driver's license",
+        "issuer": "Nebraska Department of Motor Vehicles",
+        "url": "https://dmv.nebraska.gov/",
+        "source": "dmv-ne"
+      },
+      "free_ways": [
+        {
+          "title": "Manuals",
+          "url": "https://dmv.nebraska.gov/manuals",
+          "source": "dmv-ne",
+          "signup": false
+        },
+        {
+          "title": "Online Practice Tests",
+          "url": "https://www.nebraska.gov/dmv_cgi/2003exam/practice_test.cgi",
+          "source": "dmv-ne",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-nv",
+      "name": "Nevada driver's permit test",
+      "also_called": [
+        "Nevada instruction permit",
+        "Nevada DMV written test",
+        "Nevada knowledge test",
+        "Nevada driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Nevada driver's permit test",
+      "kind": "driving_test",
+      "region": "NV",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Nevada driver's license",
+        "issuer": "Nevada Department of Motor Vehicles",
+        "url": "https://dmv.nv.gov/",
+        "source": "dmv-nv"
+      },
+      "free_ways": [
+        {
+          "title": "DMV Handbooks & Resources",
+          "url": "https://dmv.nv.gov/dlhandbook.htm",
+          "source": "dmv-nv",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-nh",
+      "name": "New Hampshire driver's license test",
+      "also_called": [
+        "New Hampshire driver's permit test",
+        "New Hampshire DMV written test",
+        "New Hampshire knowledge test",
+        "New Hampshire driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The New Hampshire driver's license test",
+      "kind": "driving_test",
+      "region": "NH",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "New Hampshire driver's license",
+        "issuer": "New Hampshire Department of Safety, Division of Motor Vehicles",
+        "url": "https://www.dmv.nh.gov/",
+        "source": "dmv-nh"
+      },
+      "free_ways": [
+        {
+          "title": "Forms",
+          "url": "https://www.dmv.nh.gov/forms",
+          "source": "dmv-nh",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-nj",
+      "name": "New Jersey driver's permit test",
+      "also_called": [
+        "New Jersey permit",
+        "New Jersey DMV written test",
+        "New Jersey knowledge test",
+        "New Jersey driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The New Jersey driver's permit test",
+      "kind": "driving_test",
+      "region": "NJ",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "New Jersey driver's license",
+        "issuer": "New Jersey Motor Vehicle Commission",
+        "url": "https://www.nj.gov/mvc/",
+        "source": "dmv-nj"
+      },
+      "free_ways": [
+        {
+          "title": "Driver Manuals",
+          "url": "https://www.nj.gov/mvc/about/manuals.htm",
+          "source": "dmv-nj",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-nm",
+      "name": "New Mexico driver's permit test",
+      "also_called": [
+        "New Mexico learner's permit",
+        "New Mexico DMV written test",
+        "New Mexico knowledge test",
+        "New Mexico driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The New Mexico driver's permit test",
+      "kind": "driving_test",
+      "region": "NM",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "New Mexico driver's license",
+        "issuer": "New Mexico Motor Vehicle Division",
+        "url": "https://www.mvd.newmexico.gov/",
+        "source": "dmv-nm"
+      },
+      "free_ways": [
+        {
+          "title": "MVD Driver's License Manuals",
+          "url": "https://www.mvd.newmexico.gov/mvd-drivers-license-manuals/",
+          "source": "dmv-nm",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ny",
+      "name": "New York driver's permit test",
+      "also_called": [
+        "New York learner permit",
+        "New York DMV written test",
+        "New York knowledge test",
+        "New York driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The New York driver's permit test",
+      "kind": "driving_test",
+      "region": "NY",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "New York driver's license",
+        "issuer": "New York State Department of Motor Vehicles",
+        "url": "https://dmv.ny.gov/",
+        "source": "dmv-ny"
+      },
+      "free_ways": [
+        {
+          "title": "New York State Driver's Manual and Practice Tests",
+          "url": "https://dmv.ny.gov/new-york-state-drivers-manual-practice-tests",
+          "source": "dmv-ny",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-nc",
+      "name": "North Carolina driver's permit test",
+      "also_called": [
+        "North Carolina limited learner permit",
+        "North Carolina DMV written test",
+        "North Carolina knowledge test",
+        "North Carolina driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The North Carolina driver's permit test",
+      "kind": "driving_test",
+      "region": "NC",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "North Carolina driver's license",
+        "issuer": "North Carolina Division of Motor Vehicles",
+        "url": "https://www.ncdot.gov/dmv/",
+        "source": "dmv-nc"
+      },
+      "free_ways": [
+        {
+          "title": "Handbooks",
+          "url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Pages/handbooks.aspx",
+          "source": "dmv-nc",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-nd",
+      "name": "North Dakota driver's permit test",
+      "also_called": [
+        "North Dakota instruction permit",
+        "North Dakota DMV written test",
+        "North Dakota knowledge test",
+        "North Dakota driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The North Dakota driver's permit test",
+      "kind": "driving_test",
+      "region": "ND",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "North Dakota driver's license",
+        "issuer": "North Dakota Department of Transportation",
+        "url": "https://www.dot.nd.gov/",
+        "source": "dmv-nd"
+      },
+      "free_ways": [
+        {
+          "title": "Noncommercial Driver License Manual",
+          "url": "https://www.dot.nd.gov/driver/noncommercial-driver-license-manual",
+          "source": "dmv-nd",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-oh",
+      "name": "Ohio driver's permit test",
+      "also_called": [
+        "Ohio temporary instruction permit identification card (TIPIC)",
+        "Ohio DMV written test",
+        "Ohio knowledge test",
+        "Ohio driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Ohio driver's permit test",
+      "kind": "driving_test",
+      "region": "OH",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Ohio driver's license",
+        "issuer": "Ohio Bureau of Motor Vehicles",
+        "url": "https://www.bmv.ohio.gov/",
+        "source": "dmv-oh"
+      },
+      "free_ways": [
+        {
+          "title": "Digest of Motor Vehicle Laws",
+          "url": "https://publicsafety.ohio.gov/who-we-are/resources/digest-of-motor-vehicle-laws",
+          "source": "dmv-oh",
+          "signup": false
+        },
+        {
+          "title": "Sample Knowledge Test",
+          "url": "https://www.bmv.ohio.gov/dl-sample-test.aspx",
+          "source": "dmv-oh",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ok",
+      "name": "Oklahoma driver's permit test",
+      "also_called": [
+        "Oklahoma learner permit",
+        "Oklahoma DMV written test",
+        "Oklahoma knowledge test",
+        "Oklahoma driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Oklahoma driver's permit test",
+      "kind": "driving_test",
+      "region": "OK",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Oklahoma driver's license",
+        "issuer": "Service Oklahoma",
+        "url": "https://oklahoma.gov/service/",
+        "source": "dmv-ok"
+      },
+      "free_ways": [
+        {
+          "title": "Driver Study Hub",
+          "url": "https://oklahoma.gov/service/all-pages/driver-study-hub.html",
+          "source": "dmv-ok",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-or",
+      "name": "Oregon driver's permit test",
+      "also_called": [
+        "Oregon instruction permit",
+        "Oregon DMV written test",
+        "Oregon knowledge test",
+        "Oregon driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Oregon driver's permit test",
+      "kind": "driving_test",
+      "region": "OR",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Oregon driver's license",
+        "issuer": "Oregon Driver & Motor Vehicle Services",
+        "url": "https://www.oregon.gov/odot/dmv/",
+        "source": "dmv-or"
+      },
+      "free_ways": [
+        {
+          "title": "DMV Manuals & Publications",
+          "url": "https://www.oregon.gov/odot/dmv/pages/form/manuals.aspx",
+          "source": "dmv-or",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-pa",
+      "name": "Pennsylvania driver's permit test",
+      "also_called": [
+        "Pennsylvania learner's permit",
+        "Pennsylvania DMV written test",
+        "Pennsylvania knowledge test",
+        "Pennsylvania driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Pennsylvania driver's permit test",
+      "kind": "driving_test",
+      "region": "PA",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Pennsylvania driver's license",
+        "issuer": "Pennsylvania Department of Transportation, Driver and Vehicle Services",
+        "url": "https://www.pa.gov/agencies/dmv/",
+        "source": "dmv-pa"
+      },
+      "free_ways": [
+        {
+          "title": "Pennsylvania Driver's Manual",
+          "url": "https://www.pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual",
+          "source": "dmv-pa",
+          "signup": false
+        },
+        {
+          "title": "Test Your Knowledge",
+          "url": "https://www.pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual/test-your-knowledge",
+          "source": "dmv-pa",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ri",
+      "name": "Rhode Island driver's permit test",
+      "also_called": [
+        "Rhode Island limited instruction permit",
+        "Rhode Island DMV written test",
+        "Rhode Island knowledge test",
+        "Rhode Island driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Rhode Island driver's permit test",
+      "kind": "driving_test",
+      "region": "RI",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Rhode Island driver's license",
+        "issuer": "Rhode Island Division of Motor Vehicles",
+        "url": "https://dmv.ri.gov/",
+        "source": "dmv-ri"
+      },
+      "free_ways": [
+        {
+          "title": "Operator Manuals",
+          "url": "https://dmv.ri.gov/licenses-permits-ids/permits-tests/operator-manuals",
+          "source": "dmv-ri",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-sc",
+      "name": "South Carolina driver's permit test",
+      "also_called": [
+        "South Carolina beginner's permit",
+        "South Carolina DMV written test",
+        "South Carolina knowledge test",
+        "South Carolina driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The South Carolina driver's permit test",
+      "kind": "driving_test",
+      "region": "SC",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "South Carolina driver's license",
+        "issuer": "South Carolina Department of Motor Vehicles",
+        "url": "https://dmv.sc.gov/",
+        "source": "dmv-sc"
+      },
+      "free_ways": [
+        {
+          "title": "Forms & Manuals",
+          "url": "https://dmv.sc.gov/forms-and-manuals",
+          "source": "dmv-sc",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-sd",
+      "name": "South Dakota driver's permit test",
+      "also_called": [
+        "South Dakota instruction permit",
+        "South Dakota DMV written test",
+        "South Dakota knowledge test",
+        "South Dakota driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The South Dakota driver's permit test",
+      "kind": "driving_test",
+      "region": "SD",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "South Dakota driver's license",
+        "issuer": "South Dakota Department of Public Safety",
+        "url": "https://dps.sd.gov/",
+        "source": "dmv-sd"
+      },
+      "free_ways": [
+        {
+          "title": "South Dakota Driver License and Motorcycle Manuals",
+          "url": "https://www.sd.gov/dps?id=kb_article_view&sysparm_article=KB0043733",
+          "source": "dmv-sd",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-tn",
+      "name": "Tennessee driver's permit test",
+      "also_called": [
+        "Tennessee learner permit",
+        "Tennessee DMV written test",
+        "Tennessee knowledge test",
+        "Tennessee driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Tennessee driver's permit test",
+      "kind": "driving_test",
+      "region": "TN",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Tennessee driver's license",
+        "issuer": "Tennessee Department of Safety and Homeland Security",
+        "url": "https://www.tn.gov/safety/",
+        "source": "dmv-tn"
+      },
+      "free_ways": [
+        {
+          "title": "Tennessee Comprehensive Driver License Manual",
+          "url": "https://www.tn.gov/content/dam/tn/safety/documents/DL_Manual.pdf",
+          "source": "dmv-tn",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-tx",
+      "name": "Texas driver's permit test",
+      "also_called": [
+        "Texas learner license",
+        "Texas DMV written test",
+        "Texas knowledge test",
+        "Texas driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Texas driver's permit test",
+      "kind": "driving_test",
+      "region": "TX",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Texas driver's license",
+        "issuer": "Texas Department of Public Safety",
+        "url": "https://www.dps.texas.gov/",
+        "source": "dmv-tx"
+      },
+      "free_ways": [
+        {
+          "title": "Driver Handbook",
+          "url": "https://www.dps.texas.gov/InternetForms/home/Details/304",
+          "source": "dmv-tx",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-ut",
+      "name": "Utah driver's permit test",
+      "also_called": [
+        "Utah learner permit",
+        "Utah DMV written test",
+        "Utah knowledge test",
+        "Utah driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Utah driver's permit test",
+      "kind": "driving_test",
+      "region": "UT",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Utah driver's license",
+        "issuer": "Utah Driver License Division",
+        "url": "https://dld.utah.gov/",
+        "source": "dmv-ut"
+      },
+      "free_ways": [
+        {
+          "title": "Resources",
+          "url": "https://dld.utah.gov/resources/",
+          "source": "dmv-ut",
+          "signup": false
+        },
+        {
+          "title": "Written Knowledge Practice Test",
+          "url": "https://dld.utah.gov/practice-test/",
+          "source": "dmv-ut",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-vt",
+      "name": "Vermont driver's permit test",
+      "also_called": [
+        "Vermont learner permit",
+        "Vermont DMV written test",
+        "Vermont knowledge test",
+        "Vermont driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Vermont driver's permit test",
+      "kind": "driving_test",
+      "region": "VT",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Vermont driver's license",
+        "issuer": "Vermont Department of Motor Vehicles",
+        "url": "https://dmv.vermont.gov/",
+        "source": "dmv-vt"
+      },
+      "free_ways": [
+        {
+          "title": "Driver's License Manual",
+          "url": "https://dmv.vermont.gov/document/drivers-license-manual",
+          "source": "dmv-vt",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-va",
+      "name": "Virginia driver's permit test",
+      "also_called": [
+        "Virginia learner's permit",
+        "Virginia DMV written test",
+        "Virginia knowledge test",
+        "Virginia driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Virginia driver's permit test",
+      "kind": "driving_test",
+      "region": "VA",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Virginia driver's license",
+        "issuer": "Virginia Department of Motor Vehicles",
+        "url": "https://www.dmv.virginia.gov/",
+        "source": "dmv-va"
+      },
+      "free_ways": [
+        {
+          "title": "Virginia DMV Driver's Manual",
+          "url": "https://www.dmv.virginia.gov/licenses-ids/exams/manual",
+          "source": "dmv-va",
+          "signup": false
+        },
+        {
+          "title": "Online Practice Exams",
+          "url": "https://www.dmv.virginia.gov/licenses-ids/exams/practice-exam",
+          "source": "dmv-va",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-wa",
+      "name": "Washington driver's permit test",
+      "also_called": [
+        "Washington instruction permit",
+        "Washington DMV written test",
+        "Washington knowledge test",
+        "Washington driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Washington driver's permit test",
+      "kind": "driving_test",
+      "region": "WA",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Washington driver's license",
+        "issuer": "Washington State Department of Licensing",
+        "url": "https://dol.wa.gov/",
+        "source": "dmv-wa"
+      },
+      "free_ways": [
+        {
+          "title": "Driver guides",
+          "url": "https://dol.wa.gov/driver-licenses-and-permits/driver-training-and-testing/driver-guides",
+          "source": "dmv-wa",
+          "signup": false
+        },
+        {
+          "title": "Online practice test",
+          "url": "https://dol.wa.gov/driver-licenses-and-permits/driver-training-and-testing/driver-training-online-practice-test",
+          "source": "dmv-wa",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-wv",
+      "name": "West Virginia driver's permit test",
+      "also_called": [
+        "West Virginia instruction permit",
+        "West Virginia DMV written test",
+        "West Virginia knowledge test",
+        "West Virginia driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The West Virginia driver's permit test",
+      "kind": "driving_test",
+      "region": "WV",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "West Virginia driver's license",
+        "issuer": "West Virginia Division of Motor Vehicles",
+        "url": "https://dmv.wv.gov/",
+        "source": "dmv-wv"
+      },
+      "free_ways": [
+        {
+          "title": "Driver's Licensing Handbooks",
+          "url": "https://dmv.wv.gov/driver-services/drivers/drivers-licensing-handbooks",
+          "source": "dmv-wv",
+          "signup": false
+        },
+        {
+          "title": "Sample Driver's Test",
+          "url": "https://dmv.wv.gov/driver-services/drivers/sample-drivers-test",
+          "source": "dmv-wv",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-wi",
+      "name": "Wisconsin driver's permit test",
+      "also_called": [
+        "Wisconsin instruction permit",
+        "Wisconsin DMV written test",
+        "Wisconsin knowledge test",
+        "Wisconsin driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Wisconsin driver's permit test",
+      "kind": "driving_test",
+      "region": "WI",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Wisconsin driver's license",
+        "issuer": "Wisconsin Department of Transportation",
+        "url": "https://wisconsindot.gov/",
+        "source": "dmv-wi"
+      },
+      "free_ways": [
+        {
+          "title": "Wisconsin Motorists' Handbook",
+          "url": "https://wisconsindot.gov/Pages/dmv/license-drvs/how-to-apply/handbook.aspx",
+          "source": "dmv-wi",
+          "signup": false
+        },
+        {
+          "title": "Online Knowledge and Road Signs Practice",
+          "url": "https://widmv-practice-tests.wi.gov/class-d-driver-license",
+          "source": "dmv-wi",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "drivers-permit-wy",
+      "name": "Wyoming driver's permit test",
+      "also_called": [
+        "Wyoming instruction permit",
+        "Wyoming DMV written test",
+        "Wyoming knowledge test",
+        "Wyoming driver's handbook"
+      ],
+      "picture": "🚗",
+      "spoken": "The Wyoming driver's permit test",
+      "kind": "driving_test",
+      "region": "WY",
+      "group": "drivers-permit",
+      "credential": {
+        "name": "Wyoming driver's license",
+        "issuer": "Wyoming Department of Transportation",
+        "url": "https://www.dot.state.wy.us/",
+        "source": "dmv-wy"
+      },
+      "free_ways": [
+        {
+          "title": "Driver Manuals",
+          "url": "https://www.dot.state.wy.us/home/driver_license_records/formsapplications/driver-manuals.html",
+          "source": "dmv-wy",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    }
+  ]
+}

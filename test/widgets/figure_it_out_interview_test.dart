@@ -14,6 +14,7 @@ import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/canonical_taxonomy_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
+import 'package:learning_pwa/providers/goal_finder/topic_directory_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/pathway_directory_provider.dart';
 import 'package:learning_pwa/providers/resume_from_app_provider.dart';
@@ -103,7 +104,20 @@ List<Override> _overrides({bool on = true}) => [
   ),
   schoolsProgramsEnabledProvider.overrideWithValue(false),
   pathwayDirectoryEnabledProvider.overrideWithValue(false),
+  topicDirectoryLoaderProvider.overrideWithValue(
+    (path) async => _directory[path]!,
+  ),
 ];
+
+/// The shipped topic directory (FIO-10), read once outside the test clock.
+final _directory = {
+  for (final path in [
+    'data/directory/sources.json',
+    'data/directory/life_tests.json',
+    'data/directory/school.json',
+  ])
+    path: File(path).readAsStringSync(),
+};
 
 /// Help me figure it out as an interview (figure-it-out plan §3, FIO-2),
 /// behind learning.goal_finder.
@@ -134,6 +148,8 @@ void main() {
         '/literacy/who',
         '/literacy',
         '/create-lesson',
+        '/figure-it-out/topic/:id',
+        '/milestones',
       ])
         GoRoute(
           path: path,
@@ -317,6 +333,60 @@ void main() {
     expect(find.text('Something to explore together'), findsOneWidget);
     expect(find.text('Make your own'), findsNothing);
     expect(find.byKey(const Key('figure-onet-credit')), findsNothing);
+  });
+
+  testWidgets('a topic from the directory: ours first, then its free ways '
+      '(FIO-10)', (tester) async {
+    final r = await pump(tester);
+    await tap(tester, 'figure-answer-one_thing');
+    await tester.enterText(
+      find.byKey(const Key('figure-interview-search')),
+      'naturalization',
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Also called Naturalization test'),
+      findsOneWidget,
+    );
+    await tap(tester, 'figure-search-topic-us-citizenship-test');
+    expect(find.byKey(const Key('figure-plan-heading')), findsOneWidget);
+    expect(find.text('U.S. citizenship test'), findsOneWidget);
+    expect(find.text('Life test'), findsOneWidget);
+    expect(
+      find.text('Practise in LearningApp: US Citizenship (2025)'),
+      findsOneWidget,
+    );
+    expect(find.text('Other free ways to learn it'), findsOneWidget);
+    expect(find.byKey(const Key('figure-plan-no-lessons')), findsNothing);
+    await tap(tester, 'figure-plan-start');
+    expect(r.state.uri.toString(), '/milestones?category=citizenship');
+  });
+
+  testWidgets('every state\'s permit test shares one row; nothing to learn '
+      'from still leads to the topic page (FIO-10)', (tester) async {
+    final r = await pump(tester);
+    await tap(tester, 'figure-answer-one_thing');
+    await tester.enterText(
+      find.byKey(const Key('figure-interview-search')),
+      'permit test',
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const Key('figure-search-group-drivers-permit')),
+      findsOneWidget,
+    );
+    expect(find.text('Pick your state'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('figure-interview-search')),
+      'hunter safety',
+    );
+    await tester.pumpAndSettle();
+    await tap(tester, 'figure-search-topic-hunter-education');
+    expect(find.byKey(const Key('figure-plan-no-lessons')), findsOneWidget);
+    expect(find.text('About Hunter education'), findsOneWidget);
+    await tap(tester, 'figure-plan-start');
+    expect(r.state.uri.toString(), '/figure-it-out/topic/hunter-education');
   });
 
   testWidgets('the book card opens the pictures path', (tester) async {

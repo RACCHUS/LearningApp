@@ -2,13 +2,15 @@
 §9.3): every source and companion URL in content/bridges and
 content/companions, every source of a readiness checklist in
 content/checklists and every hand-off card of Help me figure it out
-(content/figure_it_out/question_map.json, figure-it-out plan §4.2) must
-still respond, and so must every link of a catalog
+(content/figure_it_out/question_map.json, figure-it-out plan §4.2) and of
+the topic directory (data/directory/, §7) must still respond, and so must
+every link of a catalog
 resource that has an objective map (data/resource_maps/): only those can
 be recommended. A resource without a map is not checked, because some
 publishers refuse automated requests. Exits 1 when any link is dead, so
 the scheduled workflow fails and the owner is notified; nothing in the app
-changes automatically.
+changes automatically. A directory link that a site refuses to scripts
+(401, 403, 429 or a server error) is listed as unsure, not dead.
 
     python tool/check_external_links.py
 """
@@ -50,6 +52,16 @@ def collect_urls(root: Path = REPO) -> dict[str, list[str]]:
             url = card.get("url")
             if isinstance(url, str) and url.startswith("https://"):
                 found.setdefault(url, []).append(question_map.name)
+    # The topic directory (figure-it-out plan §7, FIO-10): every free way to
+    # learn an entry and every official credential page.
+    for path in sorted(glob.glob(str(root / "data" / "directory" / "*.json"))):
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        for entry in data.get("entries") or []:
+            links = [w.get("url") for w in entry.get("free_ways") or []]
+            links.append((entry.get("credential") or {}).get("url"))
+            for url in links:
+                if isinstance(url, str) and url.startswith("https://"):
+                    found.setdefault(url, []).append(Path(path).name)
     import yaml  # only the catalog part needs it
 
     mapped: dict[str, list[str]] = {}
@@ -91,14 +103,31 @@ def is_dead(status: int | str) -> bool:
     return not (isinstance(status, int) and status < 400)
 
 
+# Answers that only mean "this site does not like scripts". Many government
+# sites send them to every script, so for directory links they are listed
+# as unsure (a person or Claude opens those by hand), as in the monthly
+# official-link check; only a page that is clearly gone fails the run.
+UNSURE = {401, 403, 429}
+
+
+def is_unsure(status: int | str, files: list[str], root: Path = REPO) -> bool:
+    directory = {Path(p).name for p in glob.glob(str(root / "data" / "directory" / "*.json"))}
+    if not files or not set(files) <= directory:
+        return False
+    if isinstance(status, int):
+        return status in UNSURE or status >= 500
+    return status in {"timeout", "TimeoutError", "RemoteDisconnected"}
+
+
 def main() -> int:
     urls = collect_urls()
     dead = []
     for url, files in sorted(urls.items()):
         status = check(url)
-        mark = "DEAD" if is_dead(status) else "ok"
-        print(f"{mark:4} {status} {url}  ({', '.join(files)})")
-        if is_dead(status):
+        unsure = is_dead(status) and is_unsure(status, files)
+        mark = "unsure" if unsure else "DEAD" if is_dead(status) else "ok"
+        print(f"{mark:6} {status} {url}  ({', '.join(files)})")
+        if is_dead(status) and not unsure:
             dead.append(url)
     print(f"{len(urls)} link(s) checked, {len(dead)} dead.")
     return 1 if dead else 0

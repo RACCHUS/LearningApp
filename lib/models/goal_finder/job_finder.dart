@@ -143,6 +143,12 @@ List<String> jobSearchWords(String text) => RegExp(
   r'[a-z0-9]+',
 ).allMatches(text.toLowerCase()).map((m) => m.group(0)!).toList();
 
+/// The same forgiving match for other lists searched on the device (the
+/// topic directory, FIO-10): -1 when [target] is exactly the typed words,
+/// else as [_fit].
+int? searchWordsFit(List<String> typed, List<String> target) =>
+    _sameWords(typed, target) ? -1 : _fit(typed, target);
+
 /// How well every typed word matches [target]: 0 whole words, 1 some only
 /// at a word start, 2 some only with a typo allowance; null when some word
 /// doesn't match.

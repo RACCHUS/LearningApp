@@ -401,6 +401,17 @@ jobs:
           "$CI_TEST_PYTHON" tool/verify_figure_it_out.py
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_verify_figure_it_out.py' -v
 
+      # Help me figure it out FIO-10: the topic directory (data/directory/).
+      # Every link is https and on a recorded reliable source with its reuse
+      # terms, every entry has its spoken name, picture and freshness dates,
+      # "ours" names a real goal or page, and every state has one driving
+      # test. Overdue checks and gaps (nothing to learn from) are listed, not
+      # failed.
+      - name: Check the topic directory
+        run: |
+          "$CI_TEST_PYTHON" tool/verify_topic_directory.py --gaps
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_verify_topic_directory.py' -v
+
       # Next steps NS-5: the College Scorecard importer, offline, with small
       # made-up files (the real files are downloaded only by the one-time
       # import workflow, catalog-scorecard-import.yml).
