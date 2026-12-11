@@ -14,8 +14,8 @@ import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/services/goal_finder/saved_plan_store.dart';
 import 'package:learning_pwa/services/governance/site_feature_service.dart';
 
-/// `learning.goal_finder` (figure-it-out plan FIO-2). Default OFF and fails
-/// closed: today's Help me figure it out screen stays. Nothing reaches the
+/// `learning.goal_finder` (figure-it-out plan FIO-2). Seeded OFF, on since
+/// 2026-12-11; fails closed: today's Help me figure it out screen stays. Nothing reaches the
 /// server either way; the switch only decides which screen is shown.
 final goalFinderEnabledProvider = Provider<bool>((ref) {
   return isSiteFeatureEnabled(
