@@ -23,6 +23,7 @@ import 'package:learning_pwa/providers/resume_from_app_provider.dart';
 import 'package:learning_pwa/providers/schools_programs_provider.dart';
 import 'package:learning_pwa/providers/taxonomy_provider.dart'
     show targetCrosswalkOccupationsProvider;
+import 'package:learning_pwa/screens/learn/interest_quiz_screen.dart';
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
@@ -457,7 +458,34 @@ class _QuestionViewState extends ConsumerState<_QuestionView> {
               : () => _answer(InterviewAnswer(picks: _picks.toList())),
           child: const Text('Continue'),
         ),
+        if (max > 1)
+          Center(
+            child: TextButton(
+              key: const Key('figure-quiz'),
+              onPressed: () => _quiz(max),
+              child: const Text('Not sure? Try a quick quiz (about 5 minutes)'),
+            ),
+          ),
       ],
+    );
+  }
+
+  /// Our quick interest quiz (FIO-11): the tiles it suggests are picked
+  /// here, and the learner still presses Continue.
+  Future<void> _quiz(int max) async {
+    final who = engine.forChild(s)
+        ? QuizFor.child
+        : s.answerTo(engine.map.start)?.answerId == 'for_someone'
+        ? QuizFor.them
+        : QuizFor.me;
+    final tiles = await context.push<List<String>>(
+      InterestQuizScreen.route(who: who),
+    );
+    if (!mounted || tiles == null || tiles.isEmpty) return;
+    setState(
+      () => _picks
+        ..clear()
+        ..addAll(tiles.where((id) => engine.map.tile(id) != null).take(max)),
     );
   }
 
