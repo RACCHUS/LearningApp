@@ -7,6 +7,7 @@ import '../../models/goal_finder/goal_request.dart';
 import '../../models/taxonomy/taxonomy.dart';
 import '../../providers/learning_context_provider.dart';
 import '../../providers/goal_finder/goal_finder_provider.dart';
+import '../../providers/goal_finder/goal_request_provider.dart';
 import '../../providers/learning_target_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../../theme/design_tokens.dart';
@@ -419,10 +420,11 @@ class OccupationDetailScreen extends ConsumerWidget {
                 GoalRequestSection(
                   need: GoalNeed.job(occ.code, occ.title,
                       path: goalRequestPath(['job page', occ.title])),
-                  askable: _nothingToStudy(
-                    targetsAsync.valueOrNull,
-                    ref.watch(targetIdsWithContentProvider).valueOrNull,
-                  ),
+                  askable: ref.watch(goalFinderRequestsEnabledProvider) &&
+                      _nothingToStudy(
+                        targetsAsync.valueOrNull,
+                        ref.watch(targetIdsWithContentProvider).valueOrNull,
+                      ),
                 ),
                 const SizedBox(height: DesignTokens.space4),
 
