@@ -11,7 +11,9 @@
 --    other 49 states and DC (aid, training, jobs, adult school, licences,
 --    business, the arts), each office taken from a national list (ed.gov,
 --    Apprenticeship.gov, CareerOneStop, NCSBN, NASS, FTA, NASAA) and every
---    link opened on 2026-12-10. Existing sections are unchanged.
+--    link opened on 2026-12-10. Existing sections are unchanged, except the
+--    all-states FAFSA list A-M (revision 2): its Florida entry no longer points
+--    to the Florida aid section, which a picked state can replace.
 
 -- 1. The switch ------------------------------------------------------------------------
 INSERT INTO private.site_feature_controls
@@ -2648,7 +2650,7 @@ SELECT public.publish_pathway_directory($manifest$
     },
     {
       "key": "state-aid-deadlines-a-m",
-      "revision": 1,
+      "revision": 2,
       "topic": "paying",
       "region": "US",
       "title": "State aid deadlines: Alabama to Mississippi",
@@ -2804,7 +2806,7 @@ SELECT public.publish_pathway_directory($manifest$
         {
           "id": "florida",
           "title": "Florida",
-          "text": "File by 15 May 2027 (the date your form is processed). Florida's own programs are under Florida aid.",
+          "text": "File by 15 May 2027 (the date your form is processed). Florida's own programs, such as Bright Futures, have their own rules.",
           "link": {
             "title": "StudentAid.gov: FAFSA Application Deadlines",
             "url": "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines"
