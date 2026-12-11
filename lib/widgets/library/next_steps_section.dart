@@ -48,7 +48,11 @@ class NextStepsSection extends ConsumerWidget {
           key: const Key('library-next-steps-paying-for-school'),
           leading: const Text('💵', style: TextStyle(fontSize: 20)),
           title: const Text(PathwayTexts.payingTitle),
-          subtitle: const Text(PathwayTexts.payingEntrySubtitle),
+          subtitle: Text(
+            ref.watch(stateDirectoryEnabledProvider)
+                ? PathwayTexts.payingEntrySubtitleStates
+                : PathwayTexts.payingEntrySubtitle,
+          ),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push('/paying-for-school'),
         ),
