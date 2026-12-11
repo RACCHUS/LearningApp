@@ -10,7 +10,9 @@ be recommended. A resource without a map is not checked, because some
 publishers refuse automated requests. Exits 1 when any link is dead, so
 the scheduled workflow fails and the owner is notified; nothing in the app
 changes automatically. A directory link that a site refuses to scripts
-(401, 403, 429 or a server error) is listed as unsure, not dead.
+(401, 403, 429 or a server error) is listed as unsure, not dead. A link in
+BLOCKS_SCRIPTS below opens fine for a reader but not for a script; it is
+listed as "browser" and does not fail the run.
 
     python tool/check_external_links.py
 """
@@ -110,6 +112,41 @@ def is_dead(status: int | str) -> bool:
 UNSURE = {401, 403, 429}
 
 
+# Pages that open for a reader in a browser but refuse or time out for this
+# script (checked in the built-in browser, as a normal reader would). Keep one
+# line per URL: the date it was last opened by hand and why a script fails.
+# An entry here hides a real outage, so re-open the page when the date is old
+# and drop the entry as soon as the script gets a 2xx again.
+BLOCKS_SCRIPTS: dict[str, tuple[str, str]] = {
+    "https://www.uscis.gov/i-9-central/completing-form-i-9/completing-section-1-employee-information-and-attestation":
+        ("2026-12-11", "uscis.gov answers scripts with 403"),
+    "https://www.uscis.gov/i-9-central/completing-form-i-9/completing-section-2-employer-review-and-attestation":
+        ("2026-12-11", "uscis.gov answers scripts with 403"),
+    "https://www.uscis.gov/i-9-central/form-i-9-acceptable-documents":
+        ("2026-12-11", "uscis.gov answers scripts with 403"),
+    "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines":
+        ("2026-12-11", "studentaid.gov builds the page in the browser; a script times out"),
+    "https://studentaid.gov/apply-for-aid/fafsa/filling-out":
+        ("2026-12-11", "studentaid.gov builds the page in the browser; a script times out"),
+    "https://studentaid.gov/h/understand-aid/how-aid-works":
+        ("2026-12-11", "studentaid.gov builds the page in the browser; a script times out"),
+    "https://publicsafety.ohio.gov/who-we-are/resources/digest-of-motor-vehicle-laws":
+        ("2026-12-11", "Ohio answers scripts with 404; the digest opens in a browser"),
+    # The article moved to https://www.library.hbs.edu/working-knowledge/how-to-tap-the-talent-automated-hr-platforms-miss
+    # (a browser is sent there from the old address; a script gets 403). The
+    # checklist text is published by a migration, so the new address waits for
+    # the next checklist migration instead of a migration of its own.
+    "https://hbswk.hbs.edu/item/how-to-tap-the-talent-automated-hr-platforms-miss":
+        ("2026-12-11", "hbswk.hbs.edu answers scripts with 403 and sends browsers to library.hbs.edu"),
+    # Cloudflare asks every automated client to "verify you are human" (403,
+    # cf-mitigated: challenge). The built-in browser could not pass that
+    # check either, so this one was confirmed from a search engine's listing
+    # of the same URL as CareerOneStop's Scholarship Finder, not by reading it.
+    "https://www.careeronestop.org/Toolkit/Training/find-scholarships.aspx":
+        ("2026-12-11", "Cloudflare human check for automated clients"),
+}
+
+
 def is_unsure(status: int | str, files: list[str], root: Path = REPO) -> bool:
     directory = {Path(p).name for p in glob.glob(str(root / "data" / "directory" / "*.json"))}
     if not files or not set(files) <= directory:
@@ -124,6 +161,9 @@ def main() -> int:
     dead = []
     for url, files in sorted(urls.items()):
         status = check(url)
+        if is_dead(status) and url in BLOCKS_SCRIPTS:
+            print(f"browser {status} {url}  ({', '.join(files)}; opened by hand {BLOCKS_SCRIPTS[url][0]})")
+            continue
         unsure = is_dead(status) and is_unsure(status, files)
         mark = "unsure" if unsure else "DEAD" if is_dead(status) else "ok"
         print(f"{mark:6} {status} {url}  ({', '.join(files)})")

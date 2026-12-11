@@ -32,6 +32,13 @@ class LinkCheckTests(unittest.TestCase):
         self.assertFalse(c.is_unsure(403, ["life_tests.json", "question_map.json"]))
         self.assertFalse(c.is_unsure(403, ["x.companion.json"]))
 
+    def test_blocks_scripts_entries_are_dated_and_still_cited(self):
+        urls = c.collect_urls()
+        for url, (date, why) in c.BLOCKS_SCRIPTS.items():
+            self.assertRegex(date, r"^\d{4}-\d{2}-\d{2}$", url)
+            self.assertTrue(why, url)
+            self.assertIn(url, urls, f"no longer cited, drop it from BLOCKS_SCRIPTS: {url}")
+
     def test_dead_means_an_error_status_or_no_response(self):
         self.assertFalse(c.is_dead(200))
         self.assertFalse(c.is_dead(301))
