@@ -412,7 +412,7 @@ Ask an AI chat about this (figure-it-out plan FIO-12, §9), behind `learning.ai_
 
 ### 1.39 Changes in v1.36 (2026-12-11)
 
-Ask us to add this (figure-it-out plan FIO-6, §5.3 and §5.4), behind the new `content.goal_finder_requests`, OFF.
+Ask us to add this (figure-it-out plan FIO-6, §5.3 and §5.4), behind the new `content.goal_finder_requests`, seeded OFF; turned on 2026-12-11 (`20261213560000`, owner's yes to the words in figure-it-out plan §15.8).
 
 | # | Finding | Resolution |
 |---|---|---|
