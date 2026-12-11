@@ -49,7 +49,7 @@ class TopicScreen extends ConsumerWidget {
         text: "We couldn't find this topic.",
         action: FilledButton(
           key: const Key('topic-figure-it-out'),
-          onPressed: () => context.go('/figure-it-out'),
+          onPressed: () => context.push('/figure-it-out'),
           child: const Text('Help me figure it out'),
         ),
       );
