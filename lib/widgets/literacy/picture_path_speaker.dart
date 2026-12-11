@@ -17,6 +17,7 @@ class PicturePathSpeaker extends ConsumerStatefulWidget {
     super.key,
     required this.onHearAgain,
     this.filled = false,
+    this.hearTooltip = 'Hear this again',
     this.audioService,
   });
 
@@ -24,6 +25,10 @@ class PicturePathSpeaker extends ConsumerStatefulWidget {
 
   /// Tonal fill, for the start screen where the button also pulses.
   final bool filled;
+
+  /// The tooltip while it is quiet. Help me figure it out's speaker reads
+  /// the screen for the first time, so it says "Read this aloud".
+  final String hearTooltip;
 
   final AudioService? audioService;
 
@@ -58,7 +63,7 @@ class _PicturePathSpeakerState extends ConsumerState<PicturePathSpeaker> {
   @override
   Widget build(BuildContext context) {
     final icon = Icon(_talking ? Icons.stop_rounded : Icons.volume_up_rounded);
-    final tooltip = _talking ? 'Stop' : 'Hear this again';
+    final tooltip = _talking ? 'Stop' : widget.hearTooltip;
     void onPressed() {
       ref.read(picturePathSoundsProvider).tap();
       if (_talking) {

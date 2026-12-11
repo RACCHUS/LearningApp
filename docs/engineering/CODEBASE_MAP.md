@@ -177,6 +177,8 @@ Gate `learning.scratchpad` (OFF) plus a Settings opt-in. One blank pad per quest
 - State: that file (`autoSpeakScreens` persisted, default true in `pre_reader_profile.dart`); playback `pre_reader_audio_service.dart`.
 <!-- map-ref path="lib/screens/literacy/life_milestones_screen.dart" role="owner" lines="40-61" -->
 - Speak on open: `who_is_learning_`, `watch_how_`, `foundational_literacy_`, `life_milestones_`, `life_domains_screen.dart` 40-60.
+<!-- map-ref path="lib/screens/literacy/what_do_you_want_screen.dart" role="owner" -->
+- FIO-5 (`learning.goal_finder`): `/literacy/want`; goals `models/literacy/picture_goal.dart`; interview book and speaker `widgets/goal_finder/`. Tests `pre_reader_picture_goal_`, `figure_it_out_speaker_test.dart`.
 <!-- map-ref path="test/widgets/pre_reader_literacy_test.dart" role="test" -->
 - Tests: `pre_reader_pictures_path_test.dart` (§5.1F: `picture_path_feedback.dart`), `watch_how_demo_`, `phase_5_pwa_ux_`, `pre_reader_audio_service_test.dart`.
 
