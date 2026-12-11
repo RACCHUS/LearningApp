@@ -126,7 +126,7 @@ Only Claude-written, reviewed and approved items may enter the shared catalog. L
 
 1. **Who may create shared content?** Recommended: only owner-run builds (§5.2). Learner-requested lessons stay private, because they start from what a learner typed.
    - Reusing them would need a notice change and a check that no personal details are in them.
-2. **Budget for owner builds:** a separate ceiling (for example $10 a cycle) inside the same $100 Max credit, so course builds never eat the learners' free-AI allowance.
+2. **Budget for owner builds.** *Answered 2026-12-11:* one shared budget, the app ceiling ($80 now, up to $100), with every use tagged in the ledger. See `CLAUDE_CONTENT_BUILDER_PLAN.md` §2 and §3A.
 3. **Gemini output:** keep it private-only (recommended), or review Google's terms before any reuse.
 4. **First pilot course or field** for the builder. *Owner left the choice to Claude (2026-12-11):* **CLEP College Mathematics** (`clep-college-mathematics`, status `planned` in `data/catalog/clep_official_catalog_2026.json`). Why:
    - It has an official College Board outline, so the blueprint stage can be checked against it.

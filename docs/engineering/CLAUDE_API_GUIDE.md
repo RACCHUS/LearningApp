@@ -16,10 +16,11 @@ Related:
    - **The Console limits:** $80 on the LearningApp workspace and $100 on the organization.
    - **The credit itself:** $100 of Max credit each cycle, with auto-reload off.
 
-   Anything new that spends money must go through an app-side ceiling too, not rely on the Console alone.
-3. **Every call goes through the official SDK** (`npm:@anthropic-ai/sdk` in Deno, `anthropic` in Python tools), never a raw `fetch`.
-4. **Switches are real gates.** A Claude feature is off by default, refuses on the server when off, and has a test proving no request is built when off.
-5. **Store counts, never content, in usage records.** Generated content that we keep goes into reviewed content files, with its provenance (§9).
+   Anything new that spends money must go through the app ledger and ceiling too, not rely on the Console alone. Every use is tagged in the ledger.
+3. **Every Claude use has its own switch, off by default, under a master switch.** The method used today stays available whatever the switches say (`docs/product/CLAUDE_CONTENT_BUILDER_PLAN.md` §3A).
+4. **Every call goes through the official SDK** (`npm:@anthropic-ai/sdk` in Deno, `anthropic` in Python tools), never a raw `fetch`.
+5. **Switches are real gates.** A Claude feature is off by default, refuses on the server when off, and has a test proving no request is built when off.
+6. **Store counts, never content, in usage records.** Generated content that we keep goes into reviewed content files, with its provenance (§9).
 
 ## 2. Models and prices
 

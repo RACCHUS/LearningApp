@@ -1,6 +1,13 @@
-# Claude content builder: plan v0.1
+# Claude content builder: plan v0.2
 
-Status: **draft plan, 2026-12-11. Nothing built.** The owner's open choices are in §9.
+Status: **plan, 2026-12-11. Nothing built.**
+
+v0.2 has the owner's answers:
+- one shared budget, no separate builder cap;
+- a switch for every Claude use, off by default;
+- the method we use today always stays available.
+
+The decisions still open are in §9.
 
 Pilot: **CLEP College Mathematics** (`clep-college-mathematics`), chosen 2026-12-11.
 
@@ -27,19 +34,60 @@ Content is **generated once and kept**. Later runs only fix or extend what needs
    - `review_by` dates.
 4. **Generate once, fix only what fails** (§5).
 5. **Everything lands as a PR.** Nothing goes live without CI and the owner's approval, then the normal guarded deploy.
-6. **Spending is capped before Anthropic's limits.** There is a builder budget separate from the learners' $80 free-AI ceiling.
+6. **One budget, recorded in one ledger.**
+   - Builder spend and learner free-AI spend share the app ceiling (`cycle_ceiling_micros`, $80 now, and the owner may raise it to $100) and the Max credit.
+   - With auto-reload off, the credit is the hard stop.
+   - Every use is tagged, so `ai_claude_admin_summary()` shows spend per use.
+7. **Every Claude use has its own switch, off by default; the method we use today always stays** (§3A).
 
-## 3. Where it runs (owner choice, §9.1)
+## 3. Where it runs
 
-**Recommended:** a GitHub Actions workflow started by hand (`workflow_dispatch`), in a protected environment that the owner approves in chat, as for production runs today.
-- It uses a **separate Console workspace, "LearningApp builder", with its own key and its own spend limit** (for example $10 a month). Anthropic then enforces the builder budget, apart from free AI's $80.
-- The owner sets the key once with `gh secret set ANTHROPIC_BUILDER_KEY`, which reads it hidden from the terminal. I write the steps; the owner never pastes it into chat.
-- Each run ends by opening a PR with the generated files. CI checks it like any content change.
-- Batches take minutes to hours, so the workflow submits the batch, saves its id, and a second run (or a scheduled poll) collects the results.
+**A GitHub Actions workflow, started by hand** (`workflow_dispatch`), in the existing approval-gated `supabase-production-deployment` environment. The owner approves each run in chat, as for production runs today.
 
-**Alternatives:**
-- An admin-only Edge Function using the existing key. It shares the $80 workspace limit and is harder to turn into a PR.
-- A local script. It needs the key on this computer, which the owner doesn't want.
+The workflow never holds the Anthropic key. It calls a new **admin-only Edge Function, `claude-builder`**, which already has `ANTHROPIC_API_KEY`. **The owner never pastes the key again.**
+- **Who can call it:** only callers with the service-role key, which GitHub Actions already has as a secret. It refuses everyone else.
+- **What it does:** `submit`, `status`, `results`, `cancel` for one Message Batch. Each call is short, well inside the Edge Function time limit. Results are streamed through.
+- **Before submitting, it checks:**
+  - the master switch and the builder switch (§3A);
+  - an allowlist of models;
+  - a `max_tokens` cap;
+  - a request-count cap.
+- **Spend:** it reserves the batch's worst-case cost in the same ledger as free AI.
+  - Batch reservations live up to 25 hours, not the 15 minutes used for free-AI calls.
+  - `results` settles the real usage. Errored, cancelled and expired requests are released, because Anthropic doesn't bill them.
+- **Output:** the workflow writes the results into `content/builds/<slug>/` and opens a PR. CI checks it like any content change.
+
+## 3A. Switches, and the method that always stays
+
+**Two layers of switches**, all in the existing registry (`site_feature_keys.dart` and the `private.site_feature_controls` seed), checked on the server before any request is built:
+
+1. **Master switch for Claude (new key, for example `ai.claude`).** When it is off, nothing calls Anthropic: not the builder, not free AI, not any tool.
+2. **One switch per use**, each off by default.
+   - A use runs only when the master switch **and** its own switch are on.
+   - Each switch is added in the PR that builds its use, with tests that prove nothing is sent or spent when it is off.
+   - Each use's spend is tagged in the ledger, and a per-use cap can be added later if one use gets too costly.
+
+| Use | Switch (proposed) | Planned default | What stays available when it is off (never removed) |
+|---|---|---|---|
+| Content builder | `ai.claude_content_builder` | Off. On after the owner's yes (P1) | Hand-run Claude Code sessions with the same checkers (how CLEP was built) |
+| Free AI for learners | `ai.managed_claude` (exists) | Off | Copy the prompt into any AI chat and paste the reply (manual generation) |
+| Freshness re-checks | `ai.claude_freshness_recheck` | Off | The review list (FR-4), checked by hand |
+| Sorting learner reports | `ai.claude_report_triage` | Off | The report screens as now |
+| Catalog and pathway mapping | `ai.claude_catalog_mapping` | Off | Hand mapping in catalog scripts |
+| Reading-level versions | `ai.claude_reading_levels` | Off | The original lesson text |
+| Owner digest | `ai.claude_owner_digest` | Off | The analytics screens |
+| Explain my mistake (live) | `ai.claude_explain_mistake` | Off | Each item's written explanation (and pre-written ones from the builder) |
+| Long-answer feedback | `ai.claude_long_answer_feedback` | Off | The fixed-rule rubric checker |
+| Help me figure it out, direct | `ai.claude_figure_it_out` | Off | The copy-to-your-own-AI-chat prompt (FIO-12) |
+| Study plans | `ai.claude_study_plan` | Off | Checklists, pathways and next steps |
+| Help answers | `ai.claude_help_answers` | Off | Help search as it is now |
+
+**Rules:**
+- **The method used today is never hidden or removed because Claude exists.** AGENTS.md's legacy-parity rule applies.
+- **When a Claude switch is off,** the screen shows only today's method, with no greyed-out Claude button.
+- **When Claude is on but paused** (ceiling, credit or spend limit), the screen says so and offers today's method in the same place, as the free-AI screen already does.
+- **What Claude built stays usable when Claude is off.** Generated courses, explanations, reading-level versions and simulation scenarios are saved as normal reviewed content, and keep working with every Claude switch off.
+- **For now, only the master switch and the content builder are planned to be on,** after the owner's yes. Everything else stays off.
 
 ## 4. Pipeline
 
@@ -108,20 +156,30 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
 | Phase | What | Rough API cost |
 |---|---|---|
 | P0 | This plan, the API guide, the content review, the spend-error fix (this PR) | $0 |
-| P1 | Provenance stored on saved AI lessons; prompt pack format; evaluation set and runner; builder workflow skeleton (no calls until the key is set) | about $3 for the first evaluation run |
+| P1a | Master switch `ai.claude` (checked by free AI too), builder switch, `claude-builder` Edge Function with batch reservations, a ledger tag per use; all off | $0 |
+| P1b | Provenance stored on saved AI lessons; prompt pack format; evaluation set and runner; builder workflow. A 1-request test batch first, to confirm structured outputs work in batches (the docs disagree) | about $3 for the first evaluation run |
 | P2 | College Mathematics stages 1–2 (blueprint and concept map) for owner review | under $1 |
 | P3 | Stages 3–5 and 8: lessons, items, before and after; the course behind its switch | about $4–6 with review and one fix round (Batch prices) |
 | P4 | Stage 6, link proposals for College Mathematics | about $1 |
 | P5 | Loan and savings simulation template; then its scenarios | under $1 |
 | P6 | Free AI: prompt packs on the server, structured outputs, optional `concept_slug` mapping | $0 to build |
+| Later | Each extra use from §3A, one PR each, its switch off | Per use |
 
 These costs are estimates from list prices. Real costs will be recorded in the ledger and compared.
 
 ## 9. Owner decisions
 
-1. **Where the builder runs.** Recommended: GitHub Actions with a separate "LearningApp builder" workspace, key and spend limit (§3).
-2. **Builder budget.** Recommended: $10 a month on the builder workspace, inside the $100 Max credit. That leaves the learners' $80 untouched and $10 spare.
-3. **Shared content only from owner-run builds** (recommended), not from learners' requests.
-4. **Gemini output stays private** (recommended).
-5. **Blueprint approval.** The owner (or an AI review the owner accepts) approves the College Mathematics blueprint before lessons are written.
-6. **When the course goes live.** Its switch stays off until the owner says yes, as with every course so far.
+Answered 2026-12-11:
+- **One shared budget.** No separate builder cap; the app ceiling stays $80 for now, up to $100.
+- **A switch for every Claude use, off by default.** Today's method always stays available.
+- **The API is mainly for content generation for now.**
+
+Still open:
+1. **Go-ahead for P1a and P1b** (switches, builder function, workflow, evaluation set).
+2. **Turning on the master switch and the builder switch** in production, once P1 is merged and deployed.
+3. **Blueprint approval.** The owner (or an AI review the owner accepts) approves the College Mathematics blueprint before lessons are written.
+4. **When the course goes live.** Its switch stays off until the owner says yes, as with every course so far.
+
+Already recommended and not objected to:
+- shared content only from owner-run builds;
+- Gemini output stays private.
