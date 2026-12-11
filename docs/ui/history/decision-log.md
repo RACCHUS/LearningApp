@@ -404,7 +404,7 @@ Job pages in plain words (figure-it-out plan FIO-7, §15), behind `learning.goal
 
 ### 1.38 Changes in v1.35 (2026-12-11)
 
-Ask an AI chat about this (figure-it-out plan FIO-12, §9), behind `learning.ai_chat_handoff`, OFF.
+Ask an AI chat about this (figure-it-out plan FIO-12, §9), behind `learning.ai_chat_handoff`, seeded OFF; turned on 2026-12-11 (`20261213550000`, owner's yes to the words in figure-it-out plan §15.7).
 
 | # | Finding | Resolution |
 |---|---|---|
