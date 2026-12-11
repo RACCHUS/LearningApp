@@ -325,7 +325,7 @@ void main() {
         map('free', {
           '1.1': [section('1.2 Powers')],
           '1.2': [section('1.3 Roots'), section('1.2 Powers')],
-          '2.1': [],
+          '2.1': [section('2.1 Intro', depth: 'introduces')],
         }),
         map('pricey', {
           '1.1': [section('A')],
@@ -407,9 +407,15 @@ void main() {
         expect(saved.url, 'https://example.org/free');
         expect(
           [for (final s in saved.sections) s.title],
-          ['1.2 Powers', '1.3 Roots'],
+          ['1.2 Powers', '1.3 Roots', '2.1 Intro'],
+          reason: 'the introduce-only part is kept, not hidden',
         );
         expect(saved.sections.first.objectiveKeys, {'1.1', '1.2'});
+        expect(
+          saved.sections.last.objectiveKeys,
+          isEmpty,
+          reason: 'but it does not count toward coverage of 2.1',
+        );
         expect(saved.objectives.keys.toSet(), {'1.1', '1.2'});
         expect(saved.studiedCount, 0);
         expect(saved.catalogId, 'free', reason: 'remembers the catalog entry');
