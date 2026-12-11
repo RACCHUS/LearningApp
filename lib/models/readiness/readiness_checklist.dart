@@ -1,4 +1,5 @@
 import '../learning_target.dart';
+import '../reminders/content_date.dart';
 
 /// A checked list of what is usually needed for a next step (a job, college,
 /// the FAFSA, a scholarship, an apprenticeship). Next-steps plan NS-1,
@@ -74,6 +75,7 @@ class ReadinessChecklistItem {
     this.why,
     this.onlyIf,
     this.sources = const [],
+    this.dates = const [],
   });
 
   final String id;
@@ -84,6 +86,9 @@ class ReadinessChecklistItem {
   /// Empty for general advice: the screen says so instead of a source.
   final List<ReadinessChecklistSource> sources;
 
+  /// Checked dates offered for Remind me and Add to calendar (may be empty).
+  final List<ContentDate> dates;
+
   factory ReadinessChecklistItem.fromJson(Map<String, dynamic> json) {
     return ReadinessChecklistItem(
       id: '${json['id']}',
@@ -91,6 +96,7 @@ class ReadinessChecklistItem {
       why: json['why'] is String ? json['why'] as String : null,
       onlyIf: ReadinessChecklistCondition.parse(json['only_if']),
       sources: ReadinessChecklistSource.listFrom(json['sources']),
+      dates: ContentDate.listFrom(json['dates']),
     );
   }
 }

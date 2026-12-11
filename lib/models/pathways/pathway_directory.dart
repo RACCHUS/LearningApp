@@ -1,3 +1,5 @@
+import '../reminders/content_date.dart';
+
 /// A section of the pathway directory (`get_pathway_directory`, migration
 /// 20261213320000): short, checked facts with official links.
 class PathwayEntry {
@@ -8,6 +10,7 @@ class PathwayEntry {
     this.linkTitle,
     this.linkUrl,
     this.fallback,
+    this.dates = const [],
   });
 
   final String id;
@@ -18,6 +21,9 @@ class PathwayEntry {
 
   /// What to do when the link doesn't open ("search for ... on ..."), or null.
   final String? fallback;
+
+  /// Checked dates offered for Remind me and Add to calendar (may be empty).
+  final List<ContentDate> dates;
 
   static PathwayEntry? fromJson(Object? json) {
     if (json is! Map || json['id'] is! String || json['title'] is! String || json['text'] is! String) {
@@ -42,6 +48,7 @@ class PathwayEntry {
       fallback: json['fallback'] is String && (json['fallback'] as String).trim().isNotEmpty
           ? (json['fallback'] as String).trim()
           : null,
+      dates: ContentDate.listFrom(json['dates']),
     );
   }
 }
