@@ -1,7 +1,9 @@
 """Scheduled dead-link check for external resources (master plan v2.6 §7.5,
 §9.3): every source and companion URL in content/bridges and
-content/companions, and every source of a readiness checklist in
-content/checklists, must still respond, and so must every link of a catalog
+content/companions, every source of a readiness checklist in
+content/checklists and every hand-off card of Help me figure it out
+(content/figure_it_out/question_map.json, figure-it-out plan §4.2) must
+still respond, and so must every link of a catalog
 resource that has an objective map (data/resource_maps/): only those can
 be recommended. A resource without a map is not checked, because some
 publishers refuse automated requests. Exits 1 when any link is dead, so
@@ -41,6 +43,13 @@ def collect_urls(root: Path = REPO) -> dict[str, list[str]]:
                 url = src.get("url")
                 if isinstance(url, str) and url.startswith("https://"):
                     found.setdefault(url, []).append(Path(path).name)
+    question_map = root / "content" / "figure_it_out" / "question_map.json"
+    if question_map.exists():
+        data = json.loads(question_map.read_text(encoding="utf-8"))
+        for card in (data.get("hand_offs") or {}).values():
+            url = card.get("url")
+            if isinstance(url, str) and url.startswith("https://"):
+                found.setdefault(url, []).append(question_map.name)
     import yaml  # only the catalog part needs it
 
     mapped: dict[str, list[str]] = {}
