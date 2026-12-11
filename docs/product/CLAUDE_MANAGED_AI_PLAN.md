@@ -73,4 +73,4 @@ Yours, when ready, in this order:
 1. Claim the credits (claude.ai → Settings → Billing → *API credits*) into a Console organization with **no payment method and no auto-reload**.
 2. Create a *LearningApp* workspace with a spend limit and create a key in it.
 3. Set the key yourself with `supabase secrets set ANTHROPIC_API_KEY=… --project-ref xzvkdwebtbxlrxagtzlv`.
-4. Say yes to the short real check, then to turning `ai.managed` and `ai.managed_claude` ON in production.
+4. Say yes to the short real check, then to turning `ai.managed`, `ai.managed_claude` and the master switch `ai.claude` ON in production (`ai.claude` added 2026-12-11).

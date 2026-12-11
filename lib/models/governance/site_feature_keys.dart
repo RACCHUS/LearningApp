@@ -10,6 +10,8 @@ abstract final class SiteFeatureKeys {
   static const String aiByok = 'ai.byok';
   static const String aiManaged = 'ai.managed';
   static const String aiManagedClaude = 'ai.managed_claude';
+  static const String aiClaude = 'ai.claude';
+  static const String aiClaudeContentBuilder = 'ai.claude_content_builder';
   static const String aiExternalMcp = 'ai.external_mcp';
   static const String aiLocalExperimental = 'ai.local_experimental';
   static const String mcpRemote = 'mcp.remote';
@@ -118,6 +120,9 @@ abstract final class SiteFeatureKeys {
     telOverview,
     aiByok,
     aiManaged,
+    aiManagedClaude,
+    aiClaude,
+    aiClaudeContentBuilder,
     aiExternalMcp,
     aiLocalExperimental,
     mcpRemote,

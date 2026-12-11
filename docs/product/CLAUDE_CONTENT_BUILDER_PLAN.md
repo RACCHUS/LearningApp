@@ -1,0 +1,210 @@
+# Claude content builder: plan v0.2
+
+Status: **plan, 2026-12-11. P1a built 2026-12-11 (switches OFF); nothing else built.**
+
+v0.2 has the owner's answers:
+- one shared budget, no separate builder cap;
+- a switch for every Claude use, off by default;
+- the method we use today always stays available.
+
+The decisions still open are in §9.
+
+Pilot: **CLEP College Mathematics** (`clep-college-mathematics`), chosen 2026-12-11.
+
+Background:
+- `docs/product/AI_CONTENT_GENERATION_REVIEW.md`: why our current prompts can't build courses.
+- `docs/engineering/CLAUDE_API_GUIDE.md`: how to use the API.
+
+## 1. Goal
+
+Have the Claude API build reusable content for the app, whole courses and fields included. The material before and after each lesson, links, mapping and simulations are part of it. The quality bar is the one the hand-built CLEP courses already meet.
+
+Content is **generated once and kept**. Later runs only fix or extend what needs it.
+
+## 2. Principles
+
+1. **The owner runs it; learners don't.** Shared content only comes from builds the owner starts. Learners' free-AI lessons stay private.
+2. **One content format.** Output goes into `content/schema/curriculum_manifest.schema.json` and the existing practice, held-out, Bridge and resource files. No new parallel format.
+3. **The same checks as hand-built content.**
+   - The existing Python checkers run unchanged.
+   - A blind review by a separate model.
+   - SymPy for math.
+   - Separate held-out checks.
+   - Link checks.
+   - `review_by` dates.
+4. **Generate once, fix only what fails** (§5).
+5. **Everything lands as a PR.** Nothing goes live without CI and the owner's approval, then the normal guarded deploy.
+6. **One budget, recorded in one ledger.**
+   - Builder spend and learner free-AI spend share the app ceiling (`cycle_ceiling_micros`, $80 now, and the owner may raise it to $100) and the Max credit.
+   - With auto-reload off, the credit is the hard stop.
+   - Every use is tagged, so `ai_claude_admin_summary()` shows spend per use.
+7. **Every Claude use has its own switch, off by default; the method we use today always stays** (§3A).
+
+## 3. Where it runs
+
+**A GitHub Actions workflow, started by hand** (`workflow_dispatch`), in the existing approval-gated `supabase-production-deployment` environment. The owner approves each run in chat, as for production runs today.
+
+The workflow never holds the Anthropic key. It calls a new **admin-only Edge Function, `claude-builder`**, which already has `ANTHROPIC_API_KEY`. **The owner never pastes the key again.**
+- **Who can call it:** only callers with the service-role key, which GitHub Actions already has as a secret. It refuses everyone else.
+- **What it does:** `submit`, `status`, `results`, `cancel` for one Message Batch. Each call is short, well inside the Edge Function time limit. Results are streamed through.
+- **Before submitting, it checks:**
+  - the master switch and the builder switch (§3A);
+  - an allowlist of models;
+  - a `max_tokens` cap;
+  - a request-count cap.
+- **Spend:** it reserves the batch's worst-case cost in the same ledger as free AI.
+  - Batch reservations live up to 25 hours, not the 15 minutes used for free-AI calls.
+  - `results` settles the real usage. Errored, cancelled and expired requests are released, because Anthropic doesn't bill them.
+- **Output:** the workflow writes the results into `content/builds/<slug>/` and opens a PR. CI checks it like any content change.
+
+### Built in P1a (2026-12-11)
+
+- **Migration `20261213580000`:**
+  - the switches `ai.claude` and `ai.claude_content_builder`, both OFF and ready for owner activation;
+  - free AI now needs `ai.claude` too;
+  - `private.ai_claude_use_spend` (spend per use);
+  - `private.ai_claude_batches`;
+  - service-role-only functions `ai_claude_builder_state`, `_reserve`, `_submitted`, `_release`, `_batch`, `_settle`;
+  - `ai_claude_admin_summary` shows the switches, spend per use and open batches.
+- **Edge Function `supabase/functions/claude-builder/`:** `builder.ts` (logic, tested in `builder_test.ts` without network) and `index.ts`.
+- **Tests:** `supabase/tests/claude_builder_test.sql`; `managed_ai_claude_test.sql` covers the master switch.
+- **Limits per batch:**
+  - Sonnet, Haiku or Opus 5.5;
+  - up to 1,000 requests;
+  - up to 32,000 output and about 100,000 prompt tokens per request;
+  - only `model`, `max_tokens`, `messages`, `system`, `thinking`, `output_config`, `stop_sequences`, `cache_control` and `metadata`. No tools until stage 6 adds a search budget.
+- **Worst-case reservation:** batch price (half), with every prompt token priced as a one-hour cache write (twice the input price) and full `max_tokens`. Settlement uses the real usage.
+- **If Anthropic does not answer a submit:** the room stays held, because the batch may exist. Check the Console, then call `release` if no batch was created.
+
+Call it with the service-role key: `POST <SUPABASE_URL>/functions/v1/claude-builder` with the service key as both `apikey` and `Authorization: Bearer` (the gateway passes a new-style `sb_secret_` key on through `apikey`, and a legacy service-role JWT through `Authorization`), and a JSON body:
+- `{"action":"submit","label":"...","requests":[{"custom_id":"...","params":{...}}]}`
+- `{"action":"status"|"results"|"cancel"|"release","batch":"<id>"}`
+
+`results` returns every result and settles the spend once.
+
+## 3A. Switches, and the method that always stays
+
+**Two layers of switches**, all in the existing registry (`site_feature_keys.dart` and the `private.site_feature_controls` seed), checked on the server before any request is built:
+
+1. **Master switch for Claude (new key, for example `ai.claude`).** When it is off, nothing calls Anthropic: not the builder, not free AI, not any tool.
+2. **One switch per use**, each off by default.
+   - A use runs only when the master switch **and** its own switch are on.
+   - Each switch is added in the PR that builds its use, with tests that prove nothing is sent or spent when it is off.
+   - Each use's spend is tagged in the ledger, and a per-use cap can be added later if one use gets too costly.
+
+| Use | Switch (proposed) | Planned default | What stays available when it is off (never removed) |
+|---|---|---|---|
+| Content builder | `ai.claude_content_builder` | Off. On after the owner's yes (P1) | Hand-run Claude Code sessions with the same checkers (how CLEP was built) |
+| Free AI for learners | `ai.managed_claude` (exists) | Off | Copy the prompt into any AI chat and paste the reply (manual generation) |
+| Freshness re-checks | `ai.claude_freshness_recheck` | Off | The review list (FR-4), checked by hand |
+| Sorting learner reports | `ai.claude_report_triage` | Off | The report screens as now |
+| Catalog and pathway mapping | `ai.claude_catalog_mapping` | Off | Hand mapping in catalog scripts |
+| Reading-level versions | `ai.claude_reading_levels` | Off | The original lesson text |
+| Owner digest | `ai.claude_owner_digest` | Off | The analytics screens |
+| Explain my mistake (live) | `ai.claude_explain_mistake` | Off | Each item's written explanation (and pre-written ones from the builder) |
+| Long-answer feedback | `ai.claude_long_answer_feedback` | Off | The fixed-rule rubric checker |
+| Help me figure it out, direct | `ai.claude_figure_it_out` | Off | The copy-to-your-own-AI-chat prompt (FIO-12) |
+| Study plans | `ai.claude_study_plan` | Off | Checklists, pathways and next steps |
+| Help answers | `ai.claude_help_answers` | Off | Help search as it is now |
+
+**Rules:**
+- **The method used today is never hidden or removed because Claude exists.** AGENTS.md's legacy-parity rule applies.
+- **When a Claude switch is off,** the screen shows only today's method, with no greyed-out Claude button.
+- **When Claude is on but paused** (ceiling, credit or spend limit), the screen says so and offers today's method in the same place, as the free-AI screen already does.
+- **What Claude built stays usable when Claude is off.** Generated courses, explanations, reading-level versions and simulation scenarios are saved as normal reviewed content, and keep working with every Claude switch off.
+- **For now, only the master switch and the content builder are planned to be on,** after the owner's yes. Everything else stays off.
+
+## 4. Pipeline
+
+Each stage writes files under `content/builds/<slug>/`. Each records a **fingerprint**, the hash of its inputs, prompt pack version and model, and is skipped when the fingerprint hasn't changed.
+
+| Stage | Model and effort | In | Out | Checks |
+|---|---|---|---|---|
+| 1. Blueprint | Opus 5.5, `medium`, web fetch of the official outline | Official outline URL(s) | `blueprint.yaml`: domains, weights summing to 1, objectives with citations | Weights sum; every objective cites the official page; **owner approves before stage 2** |
+| 2. Concept map | Sonnet 5.5, `medium` | Blueprint + all existing concept slugs (from `content/*.yaml`) | `concept_map.yaml`: reused slugs, proposed new concepts, prerequisites | Every reused slug exists; no cycles; every objective has at least 1 concept; new concepts flagged for review |
+| 3. Lessons | Sonnet 5.5, `low` (failures retried at `high`), Batch, cached prefix | Blueprint, concept map, source excerpts (fact codes) | Lessons in the 10-element pattern + worked example + summary | Manifest schema, fact codes valid, reading level, length |
+| 4. Practice and held-out items | Sonnet 5.5 writes; Haiku 5.5 or Opus 5.5 answers blind | Lessons, concepts | `content/practice/<slug>.yaml`, `content/held_out/<slug>.yaml` (written in a separate run) | `verify_practice_items.py`, `verify_held_out_items.py`, SymPy, blind answers agree, no reuse across practice and held-out |
+| 5. Before and after | Sonnet 5.5, `low` | Concept map, lessons | Prerequisite checks for `needs_first`, Bridge drafts for missing prerequisites, diagnostic sample, flashcards, "put it to use" task, next-step links by slug | Bridge rules (`content/bridges/README.md`), templates only for Bridge checks, slugs exist |
+| 6. Links | Sonnet 5.5 with web search (`allowed_domains` = approved publishers) and web fetch | Objectives with fewer than 1 good resource | `data/external_resources/*.yaml` and `data/resource_maps/*` with `review_status: pending` | `verify_external_resources.py`, `check_external_links.py`, owner or AI review |
+| 7. Simulations | Sonnet 5.5, `low` | Template schema (§6) + objectives | Scenario files for built templates | Per-template validator + SymPy |
+| 8. Assemble | none (a script) | All of the above | `content/<slug>.yaml` via a generator script like `tool/generate_clep_*_course.py` | Full CI, then the PR |
+
+Every generated item carries the provenance fields from the API guide §9.
+
+## 5. Generate once, fix only what needs it
+
+- **Ledger.** `content/builds/<slug>/ledger.json` lists each stage's fingerprint and each item's id, version, model, pack, date and review state.
+- **Rerun.** A stage reruns only if its fingerprint changed. For example, if the College Board changes one objective, only that objective's lessons and items are rebuilt.
+- **Fix queue.** An item enters the queue when:
+  - it fails a checker;
+  - the blind review disagrees with its key;
+  - a learner reports it (`content.freshness_reports`);
+  - its `review_by` date passes;
+  - learner data shows it is far too easy or too hard (first-answer log, once there are enough answers).
+- **Fix run.** One batch request per queued item gets the item and its specific problem, and returns a revised item with `version + 1`. The old version is kept in history.
+- **Cost.** Fixes run in batches with the cached prefix, so a typical fix run costs cents.
+- **Prompt or model upgrades.** First run the evaluation set (§7). Regenerate only the item kinds whose scores improve, and only after the owner agrees.
+
+## 6. Simulations
+
+The framework rule stands (`docs/product/simulation/SIMULATION_VIRTUAL_LEARNING_FRAMEWORK.md`): **the AI writes scenarios and data for simulation templates that we build and review, never code.**
+
+- Each template is a native Flutter widget (tier T0), with a JSON schema for its scenarios and a validator.
+- Learners only see templates when `learning.simulations` and the build flag are on.
+- A simulation is learning evidence like any other item. It never creates its own mastery score.
+
+Templates for College Mathematics, in order of value:
+
+| Template | Learner does | Scenario data from Claude | Checked by |
+|---|---|---|---|
+| Loan and savings | Change the rate, term and payment; watch interest and balance | Story, starting values, 3–5 guided questions with exact answers | SymPy recomputes every answer |
+| Probability lab | Roll dice, flip coins, draw cards many times; compare with theory | Experiment, number of trials, questions on expected vs observed | Exact probabilities from SymPy |
+| Venn sets | Drag items into regions | Universe, sets, questions on unions, intersections and complements | Set operations recomputed |
+| Truth tables | Fill in or build a table | Statements and connectives, questions on validity | Truth table recomputed |
+| Data explorer | Move points; see mean, median and spread change | A small data set and questions | Statistics recomputed |
+
+The first template (loan and savings) is its own PR: widget, schema, validator and tests. Scenario generation follows once it is merged.
+
+## 7. Evaluation set (built before the pilot)
+
+- **What it is:** 20 topics, of 4 kinds: math (checkable), conceptual (psychology-like), software (Excel-like) and a career. Each topic has the expected objectives and a few known-good items.
+- **Scores:**
+  - share of items passing the checkers;
+  - blind-answer agreement;
+  - share of lessons citing valid fact codes;
+  - average fixes needed per item;
+  - cost per accepted item.
+- **When to use it:** run it in a batch before changing a prompt pack, model or effort, and record the scores next to the pack. Expected cost: a few dollars per full run.
+
+## 8. Phases (one PR each, one GitHub check at a time)
+
+| Phase | What | Rough API cost |
+|---|---|---|
+| P0 | This plan, the API guide, the content review, the spend-error fix (this PR) | $0 |
+| P1a (built 2026-12-11) | Master switch `ai.claude` (checked by free AI too), builder switch, `claude-builder` Edge Function with batch reservations, a ledger tag per use; all off | $0 |
+| P1b | Provenance stored on saved AI lessons; prompt pack format; evaluation set and runner; builder workflow. A 1-request test batch first, to confirm structured outputs work in batches (the docs disagree) | about $3 for the first evaluation run |
+| P2 | College Mathematics stages 1–2 (blueprint and concept map) for owner review | under $1 |
+| P3 | Stages 3–5 and 8: lessons, items, before and after; the course behind its switch | about $4–6 with review and one fix round (Batch prices) |
+| P4 | Stage 6, link proposals for College Mathematics | about $1 |
+| P5 | Loan and savings simulation template; then its scenarios | under $1 |
+| P6 | Free AI: prompt packs on the server, structured outputs, optional `concept_slug` mapping | $0 to build |
+| Later | Each extra use from §3A, one PR each, its switch off | Per use |
+
+These costs are estimates from list prices. Real costs will be recorded in the ledger and compared.
+
+## 9. Owner decisions
+
+Answered 2026-12-11:
+- **One shared budget.** No separate builder cap; the app ceiling stays $80 for now, up to $100.
+- **A switch for every Claude use, off by default.** Today's method always stays available.
+- **The API is mainly for content generation for now.**
+
+Still open:
+1. **Go-ahead for P1b** (workflow, evaluation set). P1a: go-ahead given and built 2026-12-11.
+2. **Turning on the master switch and the builder switch** in production, once P1 is merged and deployed.
+3. **Blueprint approval.** The owner (or an AI review the owner accepts) approves the College Mathematics blueprint before lessons are written.
+4. **When the course goes live.** Its switch stays off until the owner says yes, as with every course so far.
+
+Already recommended and not objected to:
+- shared content only from owner-run builds;
+- Gemini output stays private.

@@ -8,7 +8,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(60);
+select plan(64);
 
 insert into auth.users (id, email) values
  ('c1000000-0000-4000-8000-000000000001', 'claude1@example.invalid'),
@@ -85,7 +85,13 @@ select is(public.ai_managed_status() ->> 'claude', 'false',
 reset role;
 
 -- Switch ON (as the owner would), with a small learner cap for the test.
+-- The master switch ai.claude is still OFF: Claude stays closed.
 update private.site_feature_controls set enabled = true where feature_key = 'ai.managed_claude';
+select is(public.ai_claude_reserve('c1000000-0000-4000-8000-000000000001', 4000) ->> 'code',
+  'off', 'the master switch ai.claude OFF keeps free AI off Claude');
+select is((public.ai_managed_route() ->> 'claude_on')::boolean, false,
+  'route says Claude is off while the master switch is OFF');
+update private.site_feature_controls set enabled = true where feature_key = 'ai.claude';
 update private.ai_claude_settings set per_user_daily_limit = 2;
 select is((public.ai_managed_route() ->> 'claude_on')::boolean, true, 'route says Claude is on');
 select is(public.ai_managed_route() ->> 'order', 'claude_first', 'Claude is tried first');
@@ -218,6 +224,13 @@ reset role;
 update private.site_feature_controls set enabled = false where feature_key = 'ai.managed_claude';
 select is(public.ai_claude_reserve('c1000000-0000-4000-8000-000000000003', 4000) ->> 'code',
   'off', 'turning the switch OFF stops Claude immediately');
+update private.site_feature_controls set enabled = true where feature_key = 'ai.managed_claude';
+update private.site_feature_controls set enabled = false where feature_key = 'ai.claude';
+select is(public.ai_claude_reserve('c1000000-0000-4000-8000-000000000003', 4000) ->> 'code',
+  'off', 'turning the master switch OFF stops Claude immediately');
+select is((select spent_micros from private.ai_claude_use_spend
+           where use_key = 'free_ai' and cycle_start = private.ai_claude_cycle_start()), 22000::bigint,
+  'free AI spend is recorded on its own line');
 
 select * from finish();
 rollback;

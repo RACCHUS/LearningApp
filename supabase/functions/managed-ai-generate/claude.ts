@@ -130,13 +130,29 @@ export function classifyClaudeError(error: unknown): ClaudeResult {
   if (!(error instanceof Anthropic.APIError)) return { ok: false, code: 'network' };
 
   const status = error.status ?? 0;
-  const detail = String(
-    ((error.error as Record<string, unknown> | undefined)?.error as
-      | Record<string, unknown>
-      | undefined)?.message ?? error.message ?? '',
-  ).toLowerCase();
-  // The Max credit (or any prepaid balance) is used up. Not billed.
-  if (detail.includes('credit balance')) return { ok: false, code: 'credit_low' };
+  const body = (error.error as Record<string, unknown> | undefined)?.error as
+    | Record<string, unknown>
+    | undefined;
+  const detail = String(body?.message ?? error.message ?? '').toLowerCase();
+  const errorCode = String(
+    (body?.details as Record<string, unknown> | undefined)?.error_code ?? '',
+  );
+  // Money has run out, and asking again soon will not help. Not billed.
+  // - "credit balance is too low": the Max credit (or prepaid balance) is
+  //   used up.
+  // - 402 billing_error: a billing or payment problem.
+  // - error_code enforced_spend_limit_reached: a spend cap. The tier's
+  //   monthly cap comes back as 429 without retry-after.
+  // - A spend limit the owner set on the organization or the LearningApp
+  //   workspace comes back as 400.
+  if (
+    detail.includes('credit balance') ||
+    status === 402 ||
+    errorCode === 'enforced_spend_limit_reached' ||
+    (status === 400 && detail.includes('spend limit'))
+  ) {
+    return { ok: false, code: 'credit_low' };
+  }
   if (status === 429) {
     const raw = error.headers?.get?.('retry-after') ?? null;
     const seconds = raw === null ? NaN : parseFloat(raw);

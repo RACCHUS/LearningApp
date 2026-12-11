@@ -378,3 +378,12 @@ verify_jwt = false
 # is OFF (checked in the public switch snapshot on each call).
 [functions.usajobs-search]
 verify_jwt = false
+
+# claude-builder sends the owner's content-build Message Batches to Claude.
+# Only the service role may use it: the caller's key is used for every
+# database call and the builder functions are granted to the service role
+# alone. This project's secret keys are not JWTs, so the platform JWT check
+# is off. Submitting needs ai.claude and ai.claude_content_builder (both OFF
+# by default).
+[functions.claude-builder]
+verify_jwt = false
