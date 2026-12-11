@@ -8,6 +8,7 @@ import '../../providers/goal_finder/goal_finder_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../../providers/verified_destinations_provider.dart';
 import '../../widgets/analytics/official_link.dart';
+import '../../widgets/pathways/pay_and_demand_card.dart';
 import '../../widgets/targets/create_target_dialog.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/taxonomy/cip_detail_sheet.dart';
@@ -345,6 +346,8 @@ class _TaxonomyExplorerScreenState
                   style: theme.textTheme.bodySmall?.copyWith(color: muted),
                 ),
               ],
+              // Typical pay and openings (GJ-4, content.pay_and_demand).
+              PayAndDemandLines(occupationCode: occ.code),
               const SizedBox(height: 6),
               Text(
                 JobPageWords.jobDetails(occ.code, zone),
@@ -448,6 +451,7 @@ class _TaxonomyExplorerScreenState
                   ),
                 ),
               ],
+              PayAndDemandLines(occupationCode: occ.code),
             ],
           ),
         ),

@@ -40,6 +40,7 @@ import 'package:learning_pwa/widgets/goal_finder/book_picture_answer.dart';
 import 'package:learning_pwa/widgets/goal_finder/deep_dive_flow.dart';
 import 'package:learning_pwa/widgets/goal_finder/interview_speaker.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
+import 'package:learning_pwa/widgets/pathways/pay_and_demand_card.dart';
 
 /// Help me figure it out as a short interview (figure-it-out plan §3, FIO-2),
 /// shown when `learning.goal_finder` is on.
@@ -1332,6 +1333,10 @@ class _PlanView extends ConsumerWidget {
                 ),
                 if (plan.aimDetail != null && plan.aimDetail!.isNotEmpty)
                   Text(plan.aimDetail!, style: theme.textTheme.bodyMedium),
+                // Typical pay and openings for a job (GJ-4,
+                // content.pay_and_demand). Never on the child path.
+                if (job != null && !child)
+                  PayAndDemandLines(occupationCode: job.code),
                 if (plan.why != null) ...[
                   const SizedBox(height: DesignTokens.space3),
                   _Label('Why this fits'),

@@ -5,6 +5,7 @@ This directory contains reviewed source data and fixtures. It is **not** the can
 ## Layout
 
 - `catalog/` — source-backed catalog inputs and staged issuer/pathway manifests (for example Florida licensing and issuer-verified pilot data). Follow each manifest's review/provenance requirements.
+- `pay/` — the reviewed BLS pay file (OEWS national median annual wage per SOC code, GJ-4), pinned by SHA-256 in `tool/catalog_bls_pay.py` and imported by its owner-approved workflow.
 - `taxonomy/` — taxonomy source registry and source-access/rights review metadata.
 - `samples/` — lesson fixtures used by import/integration tests.
 - `source_texts/` — verbatim copies of public-domain source texts that a manifest is checked against, with retrieval URL, date and sha256 (for example `uscis-civics-2025-m1778.json`, the official 128 civics questions and answers, used by `tool/tests/test_uscis_civics_manifest.py`).

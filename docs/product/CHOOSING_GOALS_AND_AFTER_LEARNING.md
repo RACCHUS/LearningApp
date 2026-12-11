@@ -1,6 +1,6 @@
 # Choosing what to learn, and putting it to use
 
-**Status:** Plan, 2026-12-06. On 2026-12-06 the owner asked for this to go into our plans and delegated the calls ("decide, don't offer menus"). The [decisions](#decisions) below are Claude's under that delegation, and the owner can change any of them. Nothing is built yet.
+**Status:** Plan, 2026-12-06. On 2026-12-06 the owner asked for this to go into our plans and delegated the calls ("decide, don't offer menus"). The [decisions](#decisions) below are Claude's under that delegation, and the owner can change any of them. GJ-4 (pay and openings) is built behind `content.pay_and_demand`, which stays OFF until the owner approves its words ([Part 4A](#part-4a-gj-4-as-built-2026-12-11)); nothing else is built yet.
 **Why:** The app is strong in the middle: practice from memory, spaced review and an honest knowledge check. The start and the finish are thin. People rarely want "a certification" for its own sake. They want more money, a better job, to help their kids, a hobby, to perform or compete, or to pass a life test such as a driving or citizenship test. The app should help them **choose** with that reason in mind, and **use** what they learned once they reach the goal.
 
 ---
@@ -58,6 +58,56 @@ Pay and demand numbers come from public sources we can reuse: BLS wage data, whi
 
 This is public information, not personal financial advice. The wording must never say what a learner *will* earn.
 
+## Part 4A. GJ-4 as built (2026-12-11)
+
+**Switch:** `content.pay_and_demand`, seeded OFF (migration `20261213580000_pay_and_demand.sql`). It stays OFF until the owner approves the words below and production holds the data.
+
+**Data.**
+- **Pay:** the national median annual wage per detailed SOC 2018 occupation from the BLS Occupational Employment and Wage Statistics (OEWS), **May 2025** estimates, published 15 May 2026. BLS work is a federal work in the public domain; every figure cites BLS. The file `data/pay/bls_oews_national_may_2025.json` is fetched from the BLS public data API (series `OEUN0000000000000<soc>13`) for the 867 SOC 2018 detailed codes (Census copy of the SOC list, pinned by SHA-256), reviewed in the PR and pinned by SHA-256 in `tool/catalog_bls_pay.py`. CI runs `tool/catalog_bls_pay.py --check` offline. No OOH text or photographs are used.
+- **Jobs BLS reports only in a group** (for example home health and personal care aides, 31-1120): the job shows the group's figure and says so. Jobs with no figure at all show "BLS publishes no national pay figure for this job."
+- **Check-by:** the day BLS publishes the next yearly release, **8 April 2027** (May 2026 estimates), the freshness plan's yearly data class. Each import is recorded as an automatic content check (`labor_data_release`), so the release shows a freshness label, comes up on the review list when due and can be reported out of date.
+- **Openings (demand):** the BLS Employment Projections 2025–35 (published 27 Aug 2026), already imported privately in October 2026 (`tool/catalog_official_demand.py`). **Decision:** one occupation's projected openings a year may be shown next to that occupation, as a projection with its source and period. The observations table stays private; nothing lists, sorts or ranks jobs, fields, certifications or licences by it, and IPEDS awards stay private. The five BLS combined reporting codes are not shown for their component jobs (no allocation). Check-by 1 Sep 2027 (BLS publishes projections each late summer; the date is not announced yet).
+
+**Where it shows** (only while the switch is on, never on a child's profile):
+- the job page (`/taxonomy/occupation/<code>`): a **Pay and job openings** card after "How much preparation it needs", with each figure's description, source, "as of", freshness label and the fixed sentence;
+- one-line figures on job cards: the Library job list, the goal page's **Career & Labor Market Pathways** list, and the plan card's "What you're aiming for" for a job (Help me figure it out; never on the child path).
+
+**Never under 18.** The server read `get_pay_and_demand` leaves pay out (and says `pay_hidden`) for a signed-in learner whose stated age is under 18 (Manager mode teen accounts and too-young statements, `private.manager_age_band`), so no pay figure reaches the device; openings stay. A child's profile shows neither. A learner with no stated age is treated as an adult, as the app cannot know.
+
+**Never sorted by pay.** The read returns jobs in code order and no list is ordered by pay or openings (FIO plan §3, recommendation ethics).
+
+**Cost:** zero. One read per screen (job lists batch up to 50 jobs per call); the read returns at once without touching any table while the switch is off.
+
+### GJ-4 words: needs the owner's yes
+
+Every new learner-facing text, in `lib/models/pathways/pay_and_demand.dart` (`PayTexts`):
+
+| Where | Text |
+|---|---|
+| Card heading | Pay and job openings |
+| Pay label | Typical pay |
+| Pay value | $135,980 a year |
+| What the pay is | National median wage, United States, May 2025. |
+| Pay source | Source: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics. As of May 2025, published 15 May 2026. |
+| A job in a group | BLS reports this job together with similar jobs (group 31-1120). The figure is for the group. |
+| No pay figure | BLS publishes no national pay figure for this job. |
+| Openings label | Job openings |
+| Openings value | About 10,500 a year / Fewer than 50 a year |
+| What the openings are | Projected average openings a year, United States, 2025–35. |
+| Openings source | Source: U.S. Bureau of Labor Statistics, Employment Projections 2025–35. Published 27 Aug 2026. |
+| The fixed sentence (under every card and every set of job-card lines) | What employers list and what the job usually pays. Not a promise of a job or a wage. |
+| Job card, pay line | Typical pay: $135,980 a year (US median, May 2025, BLS) |
+| Job card, openings line | Job openings: about 10,500 a year (US projection, 2025–35, BLS) |
+| Freshness label | the existing FR-3 wording; the review list names the item "BLS pay and openings" |
+
+### Production import (the parent session runs it, with the owner's yes)
+
+After the PR is merged and the guarded deploy has applied `20261213580000`:
+
+1. Run the **BLS pay import (owner-approved)** workflow from `main` with `confirm_project_ref = xzvkdwebtbxlrxagtzlv` (`gh workflow run catalog-bls-pay-import.yml --ref main -f confirm_project_ref=xzvkdwebtbxlrxagtzlv`), and approve its `supabase-production-deployment` run. It runs `python tool/catalog_bls_pay.py --check`, then `python tool/catalog_bls_pay.py --import --confirm-project xzvkdwebtbxlrxagtzlv`: the wage release goes in, and the projections release already stored is published for the read.
+2. Check with the publishable key, switch still OFF: `get_pay_and_demand(['15-1252'])` returns no items (the zero-cost OFF path).
+3. Turning the switch on is a separate migration after the owner's yes to the words above, and after a web release that carries the screens.
+
 ## Part 5. After learning: a finish line for every goal
 
 A **"You're ready — what's next?"** screen appears when the existing readiness reaches its bar, or when the learner says they're done. Its content depends on the goal type (`TargetType`):
@@ -94,7 +144,7 @@ A **"You're ready — what's next?"** screen appears when the existing readiness
 | **GJ-1** | Replaced by the Help me figure it out plan (FIO-0 to FIO-8), [LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md](../../LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md) | — | Replaced 2026-12-09 |
 | **GJ-2** | Reason and optional date on the goal (learning context), shown on the goal page and in the switcher | S–M | Not started |
 | **GJ-3** | Exam finish line: book, checklist, "how did it go?", keep fresh. Mostly joins readiness and the stored official links | M | Not started |
-| **GJ-4** | Pay and demand data: import the yearly release with dates and checks, and show it on career and goal cards | M | Not started (needs FR-1 of the freshness plan) |
+| **GJ-4** | Pay and demand data: import the yearly release with dates and checks, and show it on career and goal cards | M | **Built 2026-12-11**, switch OFF: words need the owner's yes ([Part 4A](#part-4a-gj-4-as-built-2026-12-11)) |
 | **GJ-5** | Certification and licence finish line: how to show it, renewal dates | S–M | Not started |
 | **GJ-6** | Career job-ready kit. Worked out in detail, with schools and programs, aid, the résumé builder, job-search guidance and readiness checklists, in [LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md](../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) | L | Planned (2026-12-07) |
 | **GJ-7** | Hobby, performance and life-skills content, plus their finish lines | L (curriculum) | Not started |

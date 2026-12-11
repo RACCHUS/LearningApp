@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/taxonomy/taxonomy.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../error_retry_view.dart';
+import '../pathways/pay_and_demand_card.dart';
 
 /// Modal bottom sheet or embedded surface displaying authoritative
 /// educational-to-labor-market crosswalk connections for a learning target.
@@ -308,6 +309,12 @@ class CareerCrosswalkSheet extends ConsumerWidget {
                   ),
                 ),
               ],
+            ),
+
+            // Typical pay and openings (GJ-4, content.pay_and_demand).
+            PayAndDemandLines(
+              occupationCode: occ.occupationCode,
+              padding: const EdgeInsets.only(top: 6),
             ),
 
             if (occ.classificationTitle != null && occ.classificationCode != null) ...[

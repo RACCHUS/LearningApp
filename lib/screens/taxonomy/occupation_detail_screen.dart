@@ -14,6 +14,7 @@ import '../../providers/taxonomy_provider.dart';
 import '../../theme/design_tokens.dart';
 import '../../widgets/goal_finder/ask_us_to_add_this.dart';
 import '../../widgets/pathways/federal_jobs_section.dart';
+import '../../widgets/pathways/pay_and_demand_card.dart';
 import '../../widgets/pathways/program_card.dart';
 import '../../widgets/pathways/training_for_occupation_section.dart';
 import '../../widgets/taxonomy/cip_detail_sheet.dart';
@@ -211,6 +212,13 @@ class OccupationDetailScreen extends ConsumerWidget {
                     ? _buildPreparationCard(theme, occ.jobZone)
                     : _buildJobZoneCard(theme, occ.jobZone),
                 const SizedBox(height: DesignTokens.space4),
+
+                // Typical pay and job openings from BLS (GJ-4,
+                // content.pay_and_demand). Off, or nothing to show: no card.
+                PayAndDemandCard(
+                  occupationCode: occ.code,
+                  margin: const EdgeInsets.only(bottom: DesignTokens.space4),
+                ),
 
                 // Description
                 if (occ.description != null && occ.description!.isNotEmpty) ...[

@@ -19,6 +19,10 @@ NCES's [IPEDS download directory](https://nces.ed.gov/ipeds/datacenter/DataFiles
 
 The live imported rows remain invisible to learners and have a source SHA, source URL, release, metric period, unit, geography and taxonomy code. The P1 importer must not mutate existing learning targets, user accounts or courses. Idempotent repeat runs skip duplicate identities, and a different source checksum cannot silently overwrite an existing official release.
 
+## Shown to learners (GJ-4, 2026-12-11)
+
+The BLS 2025–35 projections release is published for one read only: `get_pay_and_demand` (migration `20261213580000`, behind `content.pay_and_demand`) shows one occupation's projected openings a year next to that occupation, with its source and period. `tool/catalog_bls_pay.py --import` publishes it (`pay_publish_projections_release`); the observations table itself stays private, and nothing lists, sorts or ranks by it. IPEDS awards stay private. Rules: [CHOOSING_GOALS_AND_AFTER_LEARNING.md](../product/CHOOSING_GOALS_AND_AFTER_LEARNING.md) Part 4A.
+
 ## IPEDS next step (blocked on verified source acquisition)
 
 Get the real 2025 provisional C2025_A ZIP and its data dictionary from NCES, record its exact retrieval URL and release status, then run:
