@@ -260,28 +260,33 @@ class _KaraokeStoryReaderWidgetState
                       ),
                       const SizedBox(width: DesignTokens.space3),
 
-                      // Play / Read Aloud Button
-                      FilledButton.icon(
-                        key: const Key('story-play-line-button'),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: Colors.amber.shade800,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: DesignTokens.space5,
-                            vertical: DesignTokens.space3,
+                      // Play / Read Aloud Button. Flexible so that on a
+                      // phone its words wrap instead of pushing the arrows
+                      // off the screen.
+                      Flexible(
+                        child: FilledButton.icon(
+                          key: const Key('story-play-line-button'),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: Colors.amber.shade800,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: DesignTokens.space4,
+                              vertical: DesignTokens.space3,
+                            ),
                           ),
-                        ),
-                        icon: Icon(
-                          _isPlaying ? Icons.volume_up : Icons.play_arrow,
-                        ),
-                        label: Text(
-                          _isPlaying ? 'Reading Line...' : 'Read Line Aloud',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
+                          icon: Icon(
+                            _isPlaying ? Icons.volume_up : Icons.play_arrow,
                           ),
+                          label: Text(
+                            _isPlaying ? 'Reading Line...' : 'Read Line Aloud',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          onPressed: _playCurrentLine,
                         ),
-                        onPressed: _playCurrentLine,
                       ),
                       const SizedBox(width: DesignTokens.space3),
 
