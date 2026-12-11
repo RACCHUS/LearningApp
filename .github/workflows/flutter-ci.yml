@@ -420,6 +420,7 @@ jobs:
         run: |
           "$CI_TEST_PYTHON" tool/ci/verify_content_sources.py
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_verify_content_sources.py' -v
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_uscis_civics_manifest.py' -v
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_check_external_links.py' -v
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_check_open_source_versions.py' -v
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_check_official_links.py' -v
