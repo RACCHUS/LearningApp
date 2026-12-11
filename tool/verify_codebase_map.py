@@ -37,8 +37,10 @@ DEFAULT_MAP = "docs/engineering/CODEBASE_MAP.md"
 # (Manager mode Phase 5, CP-1): the map had 5 bytes free.
 # Raised again from 285 / 24 KiB on 2026-12-09 for Put it to use (next steps
 # NS-9/NS-10): the map had 1 byte free.
-MAX_LINES = 295
-MAX_BYTES = 25 * 1024
+# Raised again from 295 / 25 KiB on 2026-12-10 for the pictures path's
+# "What do you want to do?" (figure-it-out plan FIO-5): 4 bytes free.
+MAX_LINES = 300
+MAX_BYTES = 26 * 1024
 
 REF = re.compile(
     r'^<!-- map-ref path="([^"]+)" role="(owner|contract|test|policy)"'

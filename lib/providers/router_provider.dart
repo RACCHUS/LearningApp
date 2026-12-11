@@ -114,6 +114,7 @@ import 'package:learning_pwa/screens/literacy/life_milestones_screen.dart';
 import 'package:learning_pwa/screens/literacy/life_domains_screen.dart';
 import 'package:learning_pwa/models/pre_reader_profile.dart';
 import 'package:learning_pwa/screens/literacy/watch_how_screen.dart';
+import 'package:learning_pwa/screens/literacy/what_do_you_want_screen.dart';
 import 'package:learning_pwa/screens/literacy/who_is_learning_screen.dart';
 import 'package:learning_pwa/screens/simulation/simulation_screen.dart'
     deferred as simulation_screen;
@@ -479,6 +480,16 @@ final routerProvider = Provider<GoRouter>((ref) {
             instantPage(state, const WhoIsLearningScreen()),
       ),
 
+      // The pictures path's "What do you want to do?" (figure-it-out plan
+      // §13.2, FIO-5): grown-ups only, while learning.goal_finder is on. The
+      // screen goes back to the start screen otherwise.
+      GoRoute(
+        path: WhatDoYouWantScreen.path,
+        name: 'literacy-want',
+        pageBuilder: (context, state) =>
+            instantPage(state, const WhatDoYouWantScreen()),
+      ),
+
       // The basics check inside the pictures path (figure-it-out plan §10.2,
       // FIO-11): sounds, letters and numbers by picture and sound. Goes to
       // the pictures path's start while learning.goal_finder is off.
@@ -523,7 +534,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           }
           return instantPage(
             state,
-            FoundationalLiteracyScreen(initialSection: initialSection),
+            FoundationalLiteracyScreen(
+              initialSection: initialSection,
+              // "The basics first, then your goal" opens its choice (FIO-5).
+              openTile: state.uri.queryParameters['open'],
+            ),
           );
         },
       ),

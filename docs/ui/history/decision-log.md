@@ -377,3 +377,11 @@ Best free ways to learn a goal (figure-it-out plan FIO-9, §6), behind `content.
 | # | Finding | Resolution |
 |---|---|---|
 | **F4** | **A goal page always led with our own Start Learning button**, and the free outside courses sat lower down in "Other ways to study this", even where one is better for the learner: Modern States' CLEP courses are free and pay the $97 exam fee (plan §6, §6.4). | [`../library.md`](../library.md) §5.4. One ranked list, **Best free ways to learn this**, first on the goal page and behind **Start here** on the plan card. Our lessons are an entry scored on the same measures (exam fee paid, coverage, who made and checked it, practice, captions), and lead only when they score better; paid resources are never listed; each entry says why. A test reads the ranking code, card and provider for placement words, and the catalog checker rejects any ranking field. New words need the owner's yes before the switch goes on. |
+
+### 1.36 Changes in v1.33 (2026-12-10)
+
+Help me figure it out for people learning to read (figure-it-out plan FIO-5, §3.2 and §13.2), behind `learning.goal_finder`, still OFF.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **F6** | **The interview's way into the pictures path was an emoji card like the others, the interview had no way to hear it, and the pictures path had no way to ask what a grown-up wants to learn for**, so a goal such as driving never showed next to the basics it needs (plan §13.2; non-reader research rules 2, 10, 15, 17, 25, 31). | [`../learn.md`](../learn.md) §5.1A and §5.1G. The book card is the reading card's open book in the path's colours, same size and place. A speaker left of Help reads the screen only when tapped. Inside the path, grown-ups get **My goal** on the More page: picture-only pages, three a page, spoken, then "the basics first, then your goal" (book and goal numbered 1 and 2, the first filled; goals that work without reading first). The goal stays on the device and the start screen shows both steps. The child path never gets the question. New words wait for the owner's yes (plan §15.4). |
