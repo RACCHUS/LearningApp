@@ -96,8 +96,9 @@ class PayPage {
     if (json is! Map) return empty;
     final items = <String, Map>{};
     for (final item in (json['items'] as List? ?? const [])) {
-      if (item is Map && item['code'] is String)
+      if (item is Map && item['code'] is String) {
         items[item['code'] as String] = item;
+      }
     }
     return PayPage(
       wages: PayRelease.fromJson(json['wages']),

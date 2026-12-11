@@ -80,7 +80,8 @@ class PayAndDemandCard extends ConsumerWidget {
                 style: theme.textTheme.bodyMedium,
               ),
             if (facts.hasOpenings) ...[
-              const SizedBox(height: DesignTokens.space3),
+              if (facts.hasPay || showPayNone)
+                const SizedBox(height: DesignTokens.space3),
               Text(PayTexts.openingsLabel, style: theme.textTheme.labelLarge),
               Text(
                 PayTexts.openingsValue(facts.openingsThousands!),
