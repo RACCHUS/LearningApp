@@ -104,7 +104,8 @@ final _files = {
       },
     ],
   }),
-  'data/directory/school.json': jsonEncode({'entries': <Object>[]}),
+  for (final area in ['school', 'skills', 'hobbies', 'sports'])
+    'data/directory/$area.json': jsonEncode({'entries': <Object>[]}),
 };
 
 final _goal = LearningTarget(

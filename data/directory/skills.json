@@ -1,0 +1,2444 @@
+{
+  "schema_version": 1,
+  "wave": 3,
+  "area": "skills",
+  "about": "Topic directory, everyday, phone and computer, money and health skills and languages (figure-it-out plan §7, FIO-10 wave 3). Checklist: LearnFree (GCFGlobal) and CFPB topics. Names and page titles are shown as-is. Every link was opened on the date in checked. Sources only under plan §11; publishers whose terms forbid linking without permission are not linked. Checked by tool/verify_topic_directory.py.",
+  "entries": [
+    {
+      "id": "computer-basics",
+      "name": "Computer basics",
+      "also_called": [
+        "Computer skills",
+        "Basic computer skills",
+        "Using a computer",
+        "Computer literacy"
+      ],
+      "picture": "💻",
+      "spoken": "Computer basics",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Computer Basics",
+          "url": "https://www.learnfree.org/series/computer-basics",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Digital Basics (28-day series)",
+          "url": "https://www.learnfree.org/series/28-day-digital-basics",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Basic Computer Skills",
+          "url": "https://www.learnfree.org/series/basic-computer-skills",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "internet-basics",
+        "email-basics",
+        "typing"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "using-a-smartphone",
+      "name": "Using a smartphone",
+      "also_called": [
+        "Smartphone basics",
+        "Cell phone basics",
+        "IPhone basics",
+        "Android basics",
+        "Mobile phone"
+      ],
+      "picture": "📱",
+      "spoken": "Using a smartphone",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Android Basics",
+          "url": "https://www.learnfree.org/series/android-basics",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "staying-safe-online"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "email-basics",
+      "name": "Email basics",
+      "also_called": [
+        "Email",
+        "E-mail",
+        "Gmail",
+        "Outlook",
+        "How to send an email"
+      ],
+      "picture": "📧",
+      "spoken": "Email basics",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Gmail training and help",
+          "url": "https://support.google.com/a/users/answer/9259748",
+          "source": "google",
+          "signup": false
+        },
+        {
+          "title": "Introduction to Microsoft Outlook",
+          "url": "https://www.learnfree.org/series/introduction-to-microsoft-outlook",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Internet Tips",
+          "url": "https://www.learnfree.org/series/internet-tips",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "internet-basics",
+      "name": "Internet basics",
+      "also_called": [
+        "Using the internet",
+        "Web browsing",
+        "Getting online",
+        "Internet 101"
+      ],
+      "picture": "🌐",
+      "spoken": "Internet basics",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Internet Basics",
+          "url": "https://www.learnfree.org/series/internet-basics",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Computers and the Internet",
+          "url": "https://www.khanacademy.org/computing/computers-and-internet",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Internet Tips",
+          "url": "https://www.learnfree.org/series/internet-tips",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "staying-safe-online",
+        "email-basics"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "staying-safe-online",
+      "name": "Staying safe online",
+      "also_called": [
+        "Online safety",
+        "Internet safety",
+        "Online privacy",
+        "Phishing",
+        "Online security"
+      ],
+      "picture": "🛡️",
+      "spoken": "Staying safe online",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Online Privacy and Security",
+          "url": "https://consumer.ftc.gov/identity-theft-and-online-security/online-privacy-and-security",
+          "source": "ftc",
+          "signup": false
+        },
+        {
+          "title": "How To Recognize and Avoid Phishing Scams",
+          "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+          "source": "ftc",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "passwords-and-two-step-login",
+        "avoiding-scams-and-fraud"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "passwords-and-two-step-login",
+      "name": "Passwords and two-step login",
+      "also_called": [
+        "Strong passwords",
+        "Two-factor authentication",
+        "2FA",
+        "Multi-factor authentication",
+        "MFA"
+      ],
+      "picture": "🔑",
+      "spoken": "Passwords and two-step login",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Creating Strong Passwords and Other Ways To Protect Your Accounts",
+          "url": "https://consumer.ftc.gov/articles/creating-strong-passwords-and-other-ways-protect-your-accounts",
+          "source": "ftc",
+          "signup": false
+        },
+        {
+          "title": "Use Two-Factor Authentication To Protect Your Accounts",
+          "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts",
+          "source": "ftc",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "video-calls",
+      "name": "Video calls",
+      "also_called": [
+        "Video chat",
+        "Zoom",
+        "Google Meet",
+        "Microsoft Teams",
+        "Video conferencing"
+      ],
+      "picture": "🎥",
+      "spoken": "Video calls",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Google Meet training and help",
+          "url": "https://support.google.com/a/users/answer/9282720",
+          "source": "google",
+          "signup": false
+        },
+        {
+          "title": "Introduction to Microsoft Teams",
+          "url": "https://www.learnfree.org/series/introduction-to-microsoft-teams",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "google-docs",
+      "name": "Google Docs",
+      "also_called": [
+        "Docs",
+        "Google Documents",
+        "Google Drive documents"
+      ],
+      "picture": "📄",
+      "spoken": "Google Docs",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Google Docs",
+          "url": "https://www.learnfree.org/series/google-docs",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Google Docs training and help",
+          "url": "https://support.google.com/a/users/answer/9282664",
+          "source": "google",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "google-sheets",
+        "google-slides"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "google-slides",
+      "name": "Google Slides",
+      "also_called": [
+        "Slides",
+        "Google presentations"
+      ],
+      "picture": "🖼️",
+      "spoken": "Google Slides",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Google Slides",
+          "url": "https://www.learnfree.org/series/google-slides",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Google Slides training and help",
+          "url": "https://support.google.com/a/users/answer/9282488",
+          "source": "google",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "typing",
+      "name": "Typing",
+      "also_called": [
+        "Touch typing",
+        "Keyboarding",
+        "Learn to type",
+        "Typing practice"
+      ],
+      "picture": "⌨️",
+      "spoken": "Typing",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Typing Tutorial",
+          "url": "https://www.learnfree.org/series/typing-tutorial",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "coding-for-beginners",
+      "name": "Coding for beginners",
+      "also_called": [
+        "Learn to code",
+        "Programming for beginners",
+        "Intro to computer science"
+      ],
+      "picture": "👩‍💻",
+      "spoken": "Coding for beginners",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "CS50's Introduction to Computer Science (CS50x)",
+          "url": "https://cs50.harvard.edu/x/",
+          "source": "harvard-university",
+          "signup": false
+        },
+        {
+          "title": "Computer programming - JavaScript and the web",
+          "url": "https://www.khanacademy.org/computing/computer-programming",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Express Course (2025)",
+          "url": "https://studio.code.org/courses/express-2025/units/1",
+          "source": "code-org",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "html-and-css",
+        "python-programming",
+        "javascript",
+        "making-video-games"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "html-and-css",
+      "name": "HTML and CSS (web pages)",
+      "also_called": [
+        "HTML",
+        "CSS",
+        "Web design",
+        "Making a website",
+        "Web development basics"
+      ],
+      "picture": "🧱",
+      "spoken": "HTML and CSS (web pages)",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Responsive Web Design Certification",
+          "url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/",
+          "source": "freecodecamp",
+          "signup": false
+        },
+        {
+          "title": "Intro to HTML/CSS: Making webpages",
+          "url": "https://www.khanacademy.org/computing/computer-programming/html-css",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Basic HTML",
+          "url": "https://www.learnfree.org/series/basic-html",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "javascript"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "python-programming",
+      "name": "Python programming",
+      "also_called": [
+        "Python",
+        "Learn Python",
+        "Python for beginners",
+        "Python coding"
+      ],
+      "picture": "🐍",
+      "spoken": "Python programming",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "CS50's Introduction to Programming with Python",
+          "url": "https://cs50.harvard.edu/python/",
+          "source": "harvard-university",
+          "signup": false
+        },
+        {
+          "title": "Python Certification",
+          "url": "https://www.freecodecamp.org/learn/python-v9/",
+          "source": "freecodecamp",
+          "signup": false
+        },
+        {
+          "title": "Intro to computer science - Python",
+          "url": "https://www.khanacademy.org/computing/intro-to-python-fundamentals",
+          "source": "khan-academy",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "computer-programming"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "also_called": [
+        "JS",
+        "Learn JavaScript",
+        "JavaScript for beginners",
+        "Javascript programming"
+      ],
+      "picture": "🟨",
+      "spoken": "JavaScript",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "JavaScript Certification",
+          "url": "https://www.freecodecamp.org/learn/javascript-v9/",
+          "source": "freecodecamp",
+          "signup": false
+        },
+        {
+          "title": "Intro to JS: Drawing & Animation",
+          "url": "https://www.khanacademy.org/computing/computer-programming/programming",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "CS50's Web Programming with Python and JavaScript",
+          "url": "https://cs50.harvard.edu/web/",
+          "source": "harvard-university",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "social-media-basics",
+      "name": "Social media basics",
+      "also_called": [
+        "Social media",
+        "Facebook basics",
+        "Using social media",
+        "LinkedIn",
+        "Social networking"
+      ],
+      "picture": "💬",
+      "spoken": "Social media basics",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "LinkedIn Basics",
+          "url": "https://www.learnfree.org/series/linkedin-basics",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "How To Recover Your Hacked Email or Social Media Account",
+          "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
+          "source": "ftc",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "using-ai-chatbots-safely",
+      "name": "Using AI chatbots safely",
+      "also_called": [
+        "AI chatbots",
+        "ChatGPT",
+        "Generative AI",
+        "Artificial intelligence basics",
+        "AI safety"
+      ],
+      "picture": "🤖",
+      "spoken": "Using AI chatbots safely",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "AI for education",
+          "url": "https://www.khanacademy.org/college-careers-more/ai-for-education",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "ChatGPT for Beginners - Part 1",
+          "url": "https://www.learnfree.org/series/chatgpt-for-beginners-part-1",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "cybersecurity-basics",
+      "name": "Cybersecurity basics",
+      "also_called": [
+        "Cybersecurity",
+        "Cyber security",
+        "Information security",
+        "Computer security"
+      ],
+      "picture": "🔒",
+      "spoken": "Cybersecurity basics",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": {
+        "name": "CompTIA Security+",
+        "issuer": "CompTIA",
+        "url": "https://www.comptia.org/en-us/certifications/security/",
+        "source": "comptia"
+      },
+      "free_ways": [
+        {
+          "title": "CS50's Introduction to Cybersecurity",
+          "url": "https://cs50.harvard.edu/cybersecurity/",
+          "source": "harvard-university",
+          "signup": false
+        },
+        {
+          "title": "Online Privacy and Security",
+          "url": "https://consumer.ftc.gov/identity-theft-and-online-security/online-privacy-and-security",
+          "source": "ftc",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "microsoft-word",
+      "name": "Microsoft Word",
+      "also_called": [
+        "Word",
+        "MS Word",
+        "Word processing",
+        "Microsoft 365 Word"
+      ],
+      "picture": "📝",
+      "spoken": "Microsoft Word",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": {
+        "name": "Microsoft Office Specialist: Associate (Microsoft 365 Apps)",
+        "issuer": "Microsoft (exams delivered by Certiport)",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/microsoft-office-specialist-associate-m365-apps/",
+        "source": "microsoft"
+      },
+      "free_ways": [
+        {
+          "title": "Word: Foundations",
+          "url": "https://www.learnfree.org/series/word-foundations",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Word help & learning",
+          "url": "https://support.microsoft.com/en-us/word/",
+          "source": "microsoft",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "microsoft-excel",
+        "microsoft-powerpoint"
+      ],
+      "ours": {
+        "goal": "software-word-fundamentals"
+      },
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "microsoft-excel",
+      "name": "Microsoft Excel",
+      "also_called": [
+        "Excel",
+        "MS Excel",
+        "Spreadsheets",
+        "Excel formulas"
+      ],
+      "picture": "📊",
+      "spoken": "Microsoft Excel",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": {
+        "name": "Microsoft Office Specialist: Associate (Microsoft 365 Apps)",
+        "issuer": "Microsoft (exams delivered by Certiport)",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/microsoft-office-specialist-associate-m365-apps/",
+        "source": "microsoft"
+      },
+      "free_ways": [
+        {
+          "title": "Excel: Foundations",
+          "url": "https://www.learnfree.org/series/excel-foundations",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Excel help & learning",
+          "url": "https://support.microsoft.com/en-us/excel/",
+          "source": "microsoft",
+          "signup": false
+        }
+      ],
+      "ours": {
+        "goal": "software-excel-fundamentals"
+      },
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "microsoft-powerpoint",
+      "name": "Microsoft PowerPoint",
+      "also_called": [
+        "PowerPoint",
+        "MS PowerPoint",
+        "Presentations",
+        "Slide shows"
+      ],
+      "picture": "📽️",
+      "spoken": "Microsoft PowerPoint",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": {
+        "name": "Microsoft Office Specialist: Associate (Microsoft 365 Apps)",
+        "issuer": "Microsoft (exams delivered by Certiport)",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/microsoft-office-specialist-associate-m365-apps/",
+        "source": "microsoft"
+      },
+      "free_ways": [
+        {
+          "title": "Powerpoint: Foundations",
+          "url": "https://www.learnfree.org/series/powerpoint-foundations",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "PowerPoint for Windows training",
+          "url": "https://support.microsoft.com/en-us/powerpoint/powerpoint-for-windows-training",
+          "source": "microsoft",
+          "signup": false
+        }
+      ],
+      "ours": {
+        "goal": "software-powerpoint-fundamentals"
+      },
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "google-sheets",
+      "name": "Google Sheets",
+      "also_called": [
+        "Sheets",
+        "Google spreadsheets",
+        "Google Sheets formulas"
+      ],
+      "picture": "📈",
+      "spoken": "Google Sheets",
+      "kind": "digital_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Google Sheets",
+          "url": "https://www.learnfree.org/series/google-sheets",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Google Sheets training and help",
+          "url": "https://support.google.com/a/users/answer/9282959",
+          "source": "google",
+          "signup": false
+        }
+      ],
+      "ours": {
+        "goal": "software-google-sheets-fundamentals"
+      },
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "budgeting",
+      "name": "Budgeting",
+      "also_called": [
+        "Budget",
+        "Making a budget",
+        "Personal budget",
+        "Spending plan"
+      ],
+      "picture": "🧾",
+      "spoken": "Budgeting",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Financial Literacy",
+          "url": "https://www.khanacademy.org/college-careers-more/financial-literacy",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Money Basics",
+          "url": "https://www.learnfree.org/series/money-basics",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Your Money, Your Goals toolkit",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+          "source": "cfpb",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "saving-money",
+        "bank-accounts",
+        "managing-debt"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "saving-money",
+      "name": "Saving money",
+      "also_called": [
+        "Saving",
+        "Emergency fund",
+        "How to save money",
+        "Savings"
+      ],
+      "picture": "🐷",
+      "spoken": "Saving money",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "An essential guide to building an emergency fund",
+          "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+          "source": "cfpb",
+          "signup": false
+        },
+        {
+          "title": "Save and Invest",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest",
+          "source": "u-s-securities-and-exchange",
+          "signup": false
+        },
+        {
+          "title": "Financial Literacy",
+          "url": "https://www.khanacademy.org/college-careers-more/financial-literacy",
+          "source": "khan-academy",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "investing-basics",
+        "saving-for-retirement"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "bank-accounts",
+      "name": "Bank accounts (checking and savings)",
+      "also_called": [
+        "Checking account",
+        "Savings account",
+        "Opening a bank account",
+        "Banking basics",
+        "Banking"
+      ],
+      "picture": "🏦",
+      "spoken": "Bank accounts (checking and savings)",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Bank accounts and services",
+          "url": "https://www.consumerfinance.gov/consumer-tools/bank-accounts/",
+          "source": "cfpb",
+          "signup": false
+        },
+        {
+          "title": "Money Basics",
+          "url": "https://www.learnfree.org/series/money-basics",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "credit-reports-and-scores"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "credit-reports-and-scores",
+      "name": "Credit reports and scores",
+      "also_called": [
+        "Credit score",
+        "Credit report",
+        "FICO score",
+        "Building credit",
+        "Free credit report"
+      ],
+      "picture": "📋",
+      "spoken": "Credit reports and scores",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Credit reports and scores",
+          "url": "https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/",
+          "source": "cfpb",
+          "signup": false
+        },
+        {
+          "title": "Free Credit Reports",
+          "url": "https://consumer.ftc.gov/articles/free-credit-reports",
+          "source": "ftc",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "managing-debt",
+        "buying-a-car",
+        "buying-a-home"
+      ],
+      "ours": {
+        "goal": "credit-reports-and-scores"
+      },
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "managing-debt",
+      "name": "Managing debt",
+      "also_called": [
+        "Debt",
+        "Getting out of debt",
+        "Debt collection",
+        "Credit card debt",
+        "Paying off debt"
+      ],
+      "picture": "⛓️",
+      "spoken": "Managing debt",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Credit and Debt",
+          "url": "https://consumer.ftc.gov/credit-loans-and-debt/credit-and-debt",
+          "source": "ftc",
+          "signup": false
+        },
+        {
+          "title": "Debt collection",
+          "url": "https://www.consumerfinance.gov/consumer-tools/debt-collection/",
+          "source": "cfpb",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "student-loans",
+      "name": "Student loans",
+      "also_called": [
+        "Student loan repayment",
+        "Federal student loans",
+        "Paying back student loans",
+        "Student debt"
+      ],
+      "picture": "🎓",
+      "spoken": "Student loans",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Student Loan Repayment",
+          "url": "https://studentaid.gov/manage-loans/repayment",
+          "source": "federal-student-aid",
+          "signup": false
+        },
+        {
+          "title": "Student loans",
+          "url": "https://www.consumerfinance.gov/consumer-tools/student-loans/",
+          "source": "cfpb",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "paying-for-college-fafsa",
+      "name": "Paying for college (FAFSA)",
+      "also_called": [
+        "FAFSA",
+        "Financial aid",
+        "College financial aid",
+        "Federal student aid",
+        "Pell Grant"
+      ],
+      "picture": "🏫",
+      "spoken": "Paying for college (FAFSA)",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "FAFSA Application",
+          "url": "https://studentaid.gov/h/apply-for-aid/fafsa",
+          "source": "federal-student-aid",
+          "signup": false
+        },
+        {
+          "title": "How Financial Aid Works",
+          "url": "https://studentaid.gov/h/understand-aid/how-aid-works",
+          "source": "federal-student-aid",
+          "signup": false
+        },
+        {
+          "title": "Paying for college",
+          "url": "https://www.consumerfinance.gov/paying-for-college/",
+          "source": "cfpb",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "student-loans"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "filing-taxes",
+      "name": "Filing taxes",
+      "also_called": [
+        "Taxes",
+        "Income tax",
+        "Tax return",
+        "How to file taxes",
+        "Free tax filing"
+      ],
+      "picture": "🧮",
+      "spoken": "Filing taxes",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Understanding Taxes",
+          "url": "https://apps.irs.gov/app/understandingTaxes/",
+          "source": "irs",
+          "signup": false
+        },
+        {
+          "title": "E-file: Do your taxes for free",
+          "url": "https://www.irs.gov/e-file-do-your-taxes-for-free",
+          "source": "irs",
+          "signup": false
+        },
+        {
+          "title": "Free tax return preparation for qualifying taxpayers",
+          "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers",
+          "source": "irs",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "buying-a-car",
+      "name": "Buying a car",
+      "also_called": [
+        "Car buying",
+        "Used car",
+        "Auto loan",
+        "Car financing",
+        "Buying a used car"
+      ],
+      "picture": "🚗",
+      "spoken": "Buying a car",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Buying and Owning a Car",
+          "url": "https://consumer.ftc.gov/shopping-and-donating/buying-and-owning-car",
+          "source": "ftc",
+          "signup": false
+        },
+        {
+          "title": "Auto loans",
+          "url": "https://www.consumerfinance.gov/consumer-tools/auto-loans/",
+          "source": "cfpb",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "renting-a-home",
+      "name": "Renting a home",
+      "also_called": [
+        "Renting",
+        "Tenant rights",
+        "Apartment hunting",
+        "Leases",
+        "Renters"
+      ],
+      "picture": "🏠",
+      "spoken": "Renting a home",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Rental Assistance Tenant Rights",
+          "url": "https://www.hud.gov/topics/rental_assistance/tenantrights",
+          "source": "hud",
+          "signup": false
+        },
+        {
+          "title": "Help for renters",
+          "url": "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/",
+          "source": "cfpb",
+          "signup": false
+        },
+        {
+          "title": "Money Basics",
+          "url": "https://www.learnfree.org/series/money-basics",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "buying-a-home"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "buying-a-home",
+      "name": "Buying a home",
+      "also_called": [
+        "Home buying",
+        "Buying a house",
+        "Mortgage",
+        "First-time home buyer",
+        "Mortgages"
+      ],
+      "picture": "🏡",
+      "spoken": "Buying a home",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Buying a house",
+          "url": "https://www.consumerfinance.gov/owning-a-home/",
+          "source": "cfpb",
+          "signup": false
+        },
+        {
+          "title": "Buying a Home",
+          "url": "https://www.hud.gov/topics/buying_a_home",
+          "source": "hud",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "saving-for-retirement",
+      "name": "Saving for retirement",
+      "also_called": [
+        "Retirement",
+        "401(k)",
+        "IRA",
+        "Retirement planning",
+        "Pension"
+      ],
+      "picture": "🏖️",
+      "spoken": "Saving for retirement",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Planning for retirement",
+          "url": "https://www.consumerfinance.gov/consumer-tools/retirement/",
+          "source": "cfpb",
+          "signup": false
+        },
+        {
+          "title": "Financial Literacy",
+          "url": "https://www.khanacademy.org/college-careers-more/financial-literacy",
+          "source": "khan-academy",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "investing-basics",
+      "name": "Investing basics",
+      "also_called": [
+        "Investing",
+        "Stocks",
+        "Stock market",
+        "Index funds",
+        "How to invest"
+      ],
+      "picture": "💹",
+      "spoken": "Investing basics",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Introduction to Investing",
+          "url": "https://www.investor.gov/introduction-investing",
+          "source": "u-s-securities-and-exchange",
+          "signup": false
+        },
+        {
+          "title": "Financial Literacy",
+          "url": "https://www.khanacademy.org/college-careers-more/financial-literacy",
+          "source": "khan-academy",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "saving-for-retirement"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "avoiding-scams-and-fraud",
+      "name": "Avoiding scams and fraud",
+      "also_called": [
+        "Scams",
+        "Fraud",
+        "Identity theft",
+        "Scam calls",
+        "Fraud prevention"
+      ],
+      "picture": "🚨",
+      "spoken": "Avoiding scams and fraud",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Scams",
+          "url": "https://consumer.ftc.gov/scams",
+          "source": "ftc",
+          "signup": false
+        },
+        {
+          "title": "Fraud and scams",
+          "url": "https://www.consumerfinance.gov/consumer-tools/fraud/",
+          "source": "cfpb",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "health-insurance-basics",
+      "name": "Health insurance basics",
+      "also_called": [
+        "Health insurance",
+        "Medical insurance",
+        "Deductibles and copays",
+        "ACA Marketplace",
+        "Obamacare"
+      ],
+      "picture": "🩺",
+      "spoken": "Health insurance basics",
+      "kind": "money_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Coverage to Care",
+          "url": "https://www.cms.gov/priorities/health-equity/c2c",
+          "source": "centers-for-medicare-medicaid",
+          "signup": false
+        },
+        {
+          "title": "Health Insurance",
+          "url": "https://medlineplus.gov/healthinsurance.html",
+          "source": "medlineplus",
+          "signup": false
+        },
+        {
+          "title": "Health insurance plan & network types: HMOs, PPOs, and more",
+          "url": "https://www.healthcare.gov/choose-a-plan/plan-types/",
+          "source": "centers-for-medicare-medicaid",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "healthy-eating",
+      "name": "Healthy eating (nutrition)",
+      "also_called": [
+        "Nutrition",
+        "Healthy diet",
+        "Eating healthy",
+        "Diet",
+        "MyPlate"
+      ],
+      "picture": "🥗",
+      "spoken": "Healthy eating (nutrition)",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Basic Nutrition",
+          "url": "https://www.nutrition.gov/topics/basic-nutrition",
+          "source": "nutrition-gov",
+          "signup": false
+        },
+        {
+          "title": "Dietary Guidelines for Americans",
+          "url": "https://www.dietaryguidelines.gov/",
+          "source": "dietary-guidelines-for-americans",
+          "signup": false
+        },
+        {
+          "title": "Nutrition",
+          "url": "https://medlineplus.gov/nutrition.html",
+          "source": "medlineplus",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "cooking-basics",
+        "getting-active"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "cooking-basics",
+      "name": "Cooking basics",
+      "also_called": [
+        "Cooking",
+        "Learn to cook",
+        "Meal planning",
+        "Recipes",
+        "Cooking on a budget"
+      ],
+      "picture": "🍳",
+      "spoken": "Cooking basics",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Cook",
+          "url": "https://spendsmart.extension.iastate.edu/cook/",
+          "source": "iowa-state-university-extension",
+          "signup": false
+        },
+        {
+          "title": "Shopping, Cooking and Meal Planning",
+          "url": "https://www.nutrition.gov/topics/shopping-cooking-and-meal-planning",
+          "source": "nutrition-gov",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "food-safety-at-home",
+        "baking"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "food-safety-at-home",
+      "name": "Food safety at home",
+      "also_called": [
+        "Food safety",
+        "Safe food handling",
+        "Food poisoning",
+        "Kitchen safety",
+        "Leftovers"
+      ],
+      "picture": "🧼",
+      "spoken": "Food safety at home",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "4 Steps to Food Safety",
+          "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "source": "foodsafety-gov",
+          "signup": false
+        },
+        {
+          "title": "Food Safety",
+          "url": "https://medlineplus.gov/foodsafety.html",
+          "source": "medlineplus",
+          "signup": false
+        }
+      ],
+      "ours": {
+        "goal": "everyday-health-and-safety"
+      },
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep",
+      "also_called": [
+        "Healthy sleep",
+        "Insomnia",
+        "Sleep hygiene",
+        "Better sleep",
+        "Sleep tips"
+      ],
+      "picture": "😴",
+      "spoken": "Sleep",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "How Sleep Works",
+          "url": "https://www.nhlbi.nih.gov/health/sleep",
+          "source": "nhlbi",
+          "signup": false
+        },
+        {
+          "title": "Healthy Sleep",
+          "url": "https://medlineplus.gov/healthysleep.html",
+          "source": "medlineplus",
+          "signup": false
+        },
+        {
+          "title": "Sleep",
+          "url": "https://www.cdc.gov/sleep/index.html",
+          "source": "cdc",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "getting-active",
+      "name": "Getting active (exercise)",
+      "also_called": [
+        "Exercise",
+        "Physical activity",
+        "Fitness",
+        "Working out",
+        "Walking for health"
+      ],
+      "picture": "🏃",
+      "spoken": "Getting active (exercise)",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Move Your Way",
+          "url": "https://odphp.health.gov/moveyourway",
+          "source": "odphp",
+          "signup": false
+        },
+        {
+          "title": "Exercise and Physical Fitness",
+          "url": "https://medlineplus.gov/exerciseandphysicalfitness.html",
+          "source": "medlineplus",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "stress-and-mental-health",
+      "name": "Stress and mental health",
+      "also_called": [
+        "Stress",
+        "Mental health",
+        "Anxiety",
+        "Self-care",
+        "Coping with stress"
+      ],
+      "picture": "🧠",
+      "spoken": "Stress and mental health",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Caring for Your Mental Health",
+          "url": "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health",
+          "source": "nimh",
+          "signup": false
+        },
+        {
+          "title": "I'm So Stressed Out! Fact Sheet",
+          "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet",
+          "source": "nimh",
+          "signup": false
+        },
+        {
+          "title": "Stress",
+          "url": "https://medlineplus.gov/stress.html",
+          "source": "medlineplus",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "quitting-smoking-or-vaping",
+      "name": "Quitting smoking or vaping",
+      "also_called": [
+        "Quit smoking",
+        "Quit vaping",
+        "Stop smoking",
+        "Nicotine",
+        "Smoking cessation"
+      ],
+      "picture": "🚭",
+      "spoken": "Quitting smoking or vaping",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Build a Plan to Quit Smoking or Vaping",
+          "url": "https://smokefree.gov/build-your-quit-plan",
+          "source": "smokefree-gov",
+          "signup": false
+        },
+        {
+          "title": "How to Quit Smoking",
+          "url": "https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/index.html",
+          "source": "cdc",
+          "signup": false
+        },
+        {
+          "title": "Quitting Smoking",
+          "url": "https://medlineplus.gov/quittingsmoking.html",
+          "source": "medlineplus",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "emergency-preparedness",
+      "name": "Emergency preparedness",
+      "also_called": [
+        "Disaster preparedness",
+        "Emergency kit",
+        "Emergency plan",
+        "Be prepared",
+        "Disaster supplies"
+      ],
+      "picture": "🎒",
+      "spoken": "Emergency preparedness",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Make A Plan",
+          "url": "https://www.ready.gov/plan",
+          "source": "fema",
+          "signup": false
+        },
+        {
+          "title": "Build A Kit",
+          "url": "https://www.ready.gov/kit",
+          "source": "fema",
+          "signup": false
+        },
+        {
+          "title": "How to Prepare For Emergencies",
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies.html",
+          "source": "american-red-cross",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "fire-safety-at-home",
+      "name": "Fire safety at home",
+      "also_called": [
+        "Fire safety",
+        "Smoke alarms",
+        "Home fire escape plan",
+        "Fire prevention",
+        "Fire extinguisher"
+      ],
+      "picture": "🔥",
+      "spoken": "Fire safety at home",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Prevent Home Fires",
+          "url": "https://www.usfa.fema.gov/prevention/home-fires/",
+          "source": "u-s-fire-administration",
+          "signup": false
+        },
+        {
+          "title": "Home Fires",
+          "url": "https://www.ready.gov/home-fires",
+          "source": "fema",
+          "signup": false
+        },
+        {
+          "title": "Home Fire Prevention & Safety Tips",
+          "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire.html",
+          "source": "american-red-cross",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "parenting-basics",
+      "name": "Parenting basics",
+      "also_called": [
+        "Parenting",
+        "Positive parenting",
+        "Raising kids",
+        "Child development",
+        "Parenting tips"
+      ],
+      "picture": "👨‍👩‍👧",
+      "spoken": "Parenting basics",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Positive Parenting Tips",
+          "url": "https://www.cdc.gov/child-development/positive-parenting-tips/index.html",
+          "source": "cdc",
+          "signup": false
+        },
+        {
+          "title": "Essentials for Parenting",
+          "url": "https://www.cdc.gov/parents/essentials/index.html",
+          "source": "cdc",
+          "signup": false
+        },
+        {
+          "title": "Parenting",
+          "url": "https://medlineplus.gov/parenting.html",
+          "source": "medlineplus",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "caring-for-an-older-relative",
+      "name": "Caring for an older relative",
+      "also_called": [
+        "Caregiving",
+        "Elder care",
+        "Caring for aging parents",
+        "Family caregiver",
+        "Senior care"
+      ],
+      "picture": "🤝",
+      "spoken": "Caring for an older relative",
+      "kind": "health_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Caregiving",
+          "url": "https://www.nia.nih.gov/health/caregiving",
+          "source": "nia",
+          "signup": false
+        },
+        {
+          "title": "Caregivers",
+          "url": "https://medlineplus.gov/caregivers.html",
+          "source": "medlineplus",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-06-11"
+      }
+    },
+    {
+      "id": "job-search",
+      "name": "Job search",
+      "also_called": [
+        "Finding a job",
+        "Job hunting",
+        "Looking for work",
+        "Job applications",
+        "Networking"
+      ],
+      "picture": "🔎",
+      "spoken": "Job search",
+      "kind": "everyday_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Job Search",
+          "url": "https://www.careeronestop.org/JobSearch/job-search.aspx",
+          "source": "careeronestop",
+          "signup": false
+        },
+        {
+          "title": "Job Search and Networking",
+          "url": "https://www.learnfree.org/series/job-search-and-networking",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Job Applications",
+          "url": "https://www.learnfree.org/series/job-applications",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "writing-a-resume",
+        "job-interviews"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "writing-a-resume",
+      "name": "Writing a résumé",
+      "also_called": [
+        "Resume",
+        "Résumé",
+        "CV",
+        "Resume writing",
+        "Cover letter"
+      ],
+      "picture": "📃",
+      "spoken": "Writing a résumé",
+      "kind": "everyday_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Resume Guide: Introduction",
+          "url": "https://www.careeronestop.org/JobSearch/Resumes/ResumeGuide/introduction.aspx",
+          "source": "careeronestop",
+          "signup": false
+        },
+        {
+          "title": "Resume Writing",
+          "url": "https://www.learnfree.org/series/resume-writing",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Resumes",
+          "url": "https://www.careeronestop.org/JobSearch/Resumes/resumes.aspx",
+          "source": "careeronestop",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "job-interviews",
+      "name": "Job interviews",
+      "also_called": [
+        "Interview",
+        "Interviewing",
+        "Interview tips",
+        "Interview questions",
+        "Preparing for an interview"
+      ],
+      "picture": "🗨️",
+      "spoken": "Job interviews",
+      "kind": "everyday_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Get ready to interview",
+          "url": "https://www.careeronestop.org/JobSearch/Interview/get-ready.aspx",
+          "source": "careeronestop",
+          "signup": false
+        },
+        {
+          "title": "Interviewing Skills",
+          "url": "https://www.learnfree.org/series/interviewing-skills",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "basic-math",
+      "name": "Basic math (arithmetic)",
+      "also_called": [
+        "Math basics",
+        "Fractions",
+        "Decimals",
+        "Adult basic math"
+      ],
+      "picture": "➗",
+      "spoken": "Basic math (arithmetic)",
+      "kind": "everyday_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Arithmetic",
+          "url": "https://www.khanacademy.org/math/arithmetic",
+          "source": "khan-academy",
+          "signup": false
+        },
+        {
+          "title": "Addition and Subtraction",
+          "url": "https://www.learnfree.org/series/addition-and-subtraction",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Fractions",
+          "url": "https://www.learnfree.org/series/fractions",
+          "source": "learnfree",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "pre-algebra"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "time-management",
+      "name": "Time management",
+      "also_called": [
+        "Managing time",
+        "Productivity",
+        "Procrastination",
+        "Planning your week",
+        "Organization skills"
+      ],
+      "picture": "⏰",
+      "spoken": "Time management",
+      "kind": "everyday_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Smarter Work Habits",
+          "url": "https://www.learnfree.org/series/28-day-smarter-work-habits-challenge",
+          "source": "learnfree",
+          "signup": false
+        },
+        {
+          "title": "Calendars and College",
+          "url": "https://learningcenter.unc.edu/tips-and-tools/using-planners/",
+          "source": "unc-chapel-hill-learning-center",
+          "signup": false
+        },
+        {
+          "title": "Procrastination",
+          "url": "https://learningcenter.unc.edu/tips-and-tools/how-to-tame-procrastination/",
+          "source": "unc-chapel-hill-learning-center",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "esl",
+      "name": "English for speakers of other languages (ESL)",
+      "also_called": [
+        "ESL",
+        "Learn English",
+        "English as a second language",
+        "ESOL",
+        "English classes"
+      ],
+      "picture": "🗣️",
+      "spoken": "English for speakers of other languages (ESL)",
+      "kind": "language",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "USA Learns",
+          "url": "https://www.usalearns.org/",
+          "source": "usa-learns",
+          "signup": true
+        },
+        {
+          "title": "VOA Learning English",
+          "url": "https://learningenglish.voanews.com/",
+          "source": "voa-learning-english",
+          "signup": false
+        },
+        {
+          "title": "A2 English for Developers Certification (Beta)",
+          "url": "https://www.freecodecamp.org/learn/a2-english-for-developers/",
+          "source": "freecodecamp",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "us-citizenship-test"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "american-sign-language",
+      "name": "American Sign Language",
+      "also_called": [
+        "ASL",
+        "Sign language",
+        "Learn sign language",
+        "Signing"
+      ],
+      "picture": "🤟",
+      "spoken": "American Sign Language",
+      "kind": "language",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "spanish",
+      "name": "Spanish",
+      "also_called": [
+        "Learn Spanish",
+        "Español",
+        "Spanish for beginners",
+        "Spanish language"
+      ],
+      "picture": "🇪🇸",
+      "spoken": "Spanish",
+      "kind": "language",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "A1 Professional Spanish Certification (Beta)",
+          "url": "https://www.freecodecamp.org/learn/a1-professional-spanish/",
+          "source": "freecodecamp",
+          "signup": false
+        },
+        {
+          "title": "Spanish Proficiency Exercises",
+          "url": "https://www.laits.utexas.edu/spe/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        },
+        {
+          "title": "Spanish Grammar in Context",
+          "url": "https://grammar.spanishintexas.org/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "french",
+      "name": "French",
+      "also_called": [
+        "Learn French",
+        "Français",
+        "French for beginners",
+        "French language"
+      ],
+      "picture": "🇫🇷",
+      "spoken": "French",
+      "kind": "language",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Français interactif",
+          "url": "https://www.laits.utexas.edu/fi/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        },
+        {
+          "title": "Tex's French Grammar",
+          "url": "https://www.laits.utexas.edu/tex/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "german",
+      "name": "German",
+      "also_called": [
+        "Learn German",
+        "Deutsch",
+        "German for beginners",
+        "German language"
+      ],
+      "picture": "🇩🇪",
+      "spoken": "German",
+      "kind": "language",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Deutsch im Blick",
+          "url": "https://coerll.utexas.edu/dib/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        },
+        {
+          "title": "Grimm Grammar",
+          "url": "https://coerll.utexas.edu/gg/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "chinese-mandarin",
+      "name": "Chinese (Mandarin)",
+      "also_called": [
+        "Mandarin",
+        "Learn Chinese",
+        "Chinese language",
+        "Mandarin Chinese",
+        "Putonghua"
+      ],
+      "picture": "🇨🇳",
+      "spoken": "Chinese (Mandarin)",
+      "kind": "language",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "A1 Professional Chinese Certification (Beta)",
+          "url": "https://www.freecodecamp.org/learn/a1-professional-chinese/",
+          "source": "freecodecamp",
+          "signup": false
+        },
+        {
+          "title": "Chinese Take-In",
+          "url": "https://www.laits.utexas.edu/chinese_take_in/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        },
+        {
+          "title": "Pitch Perfect Pinyin",
+          "url": "https://laits.utexas.edu/ppp/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "arabic",
+      "name": "Arabic",
+      "also_called": [
+        "Learn Arabic",
+        "Arabic language",
+        "Modern Standard Arabic",
+        "Arabic for beginners"
+      ],
+      "picture": "🇸🇦",
+      "spoken": "Arabic",
+      "kind": "language",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Aswaat Arabiyya",
+          "url": "https://www.laits.utexas.edu/aswaat/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "italian",
+      "name": "Italian",
+      "also_called": [
+        "Learn Italian",
+        "Italiano",
+        "Italian for beginners",
+        "Italian language"
+      ],
+      "picture": "🇮🇹",
+      "spoken": "Italian",
+      "kind": "language",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Giornate italiane",
+          "url": "https://utexas.pressbooks.pub/le-giornate-italiane/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        },
+        {
+          "title": "Radio Arlecchino",
+          "url": "https://coerll.utexas.edu/ra/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "portuguese",
+      "name": "Portuguese",
+      "also_called": [
+        "Learn Portuguese",
+        "Brazilian Portuguese",
+        "Português",
+        "Portuguese language"
+      ],
+      "picture": "🇧🇷",
+      "spoken": "Portuguese",
+      "kind": "language",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Língua da Gente",
+          "url": "https://linguadagente.coerll.utexas.edu/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        },
+        {
+          "title": "Conversa Brasileira",
+          "url": "https://cob.coerll.utexas.edu/brazilpod/cob/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        },
+        {
+          "title": "Tá Falado",
+          "url": "https://coerll.utexas.edu/brazilpod/tafalado/",
+          "source": "ut-austin-coerll",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "japanese",
+      "name": "Japanese",
+      "also_called": [
+        "Learn Japanese",
+        "Nihongo",
+        "Japanese for beginners",
+        "Japanese language"
+      ],
+      "picture": "🇯🇵",
+      "spoken": "Japanese",
+      "kind": "language",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "JF Japanese e-Learning Minato",
+          "url": "https://minato-jf.jp/",
+          "source": "the-japan-foundation",
+          "signup": true
+        },
+        {
+          "title": "Erin's Challenge! I Can Speak Japanese",
+          "url": "https://www.erin.jpf.go.jp/en/",
+          "source": "the-japan-foundation",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "voting",
+      "name": "Voting and registering to vote",
+      "also_called": [
+        "Register to vote",
+        "Voter registration",
+        "How to vote",
+        "Voting",
+        "Elections"
+      ],
+      "picture": "🗳️",
+      "spoken": "Voting and registering to vote",
+      "kind": "everyday_skill",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Register to vote in your state",
+          "url": "https://vote.gov/",
+          "source": "vote-gov",
+          "signup": false
+        },
+        {
+          "title": "How to register to vote",
+          "url": "https://www.usa.gov/register-to-vote",
+          "source": "usagov",
+          "signup": false
+        },
+        {
+          "title": "How, when, and where to vote",
+          "url": "https://www.usa.gov/how-to-vote",
+          "source": "usagov",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    }
+  ]
+}

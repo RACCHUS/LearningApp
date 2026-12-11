@@ -1,0 +1,1309 @@
+{
+  "schema_version": 1,
+  "wave": 3,
+  "area": "sports",
+  "about": "Topic directory, sports and fitness (figure-it-out plan §7, FIO-10 wave 3): free learn-to-play guides, rules, safety and coaching courses from US national governing bodies, government health sites and open textbooks. Names and page titles are shown as-is. Every link was opened on the date in checked. Sources only under plan §11; publishers whose terms forbid linking without permission are not linked. Checked by tool/verify_topic_directory.py.",
+  "entries": [
+    {
+      "id": "swimming",
+      "name": "Swimming",
+      "also_called": [
+        "Learn to swim",
+        "Swim lessons",
+        "Swimming lessons"
+      ],
+      "picture": "🏊",
+      "spoken": "Swimming",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Swimming",
+          "url": "https://open.online.uga.edu/swimming/",
+          "source": "university-of-georgia",
+          "signup": false
+        },
+        {
+          "title": "Water Safety for Parents and Caregivers",
+          "url": "https://www.redcross.org/take-a-class/classes/water-safety-for-parents-and-caregivers/a6R3o0000012oT8.html",
+          "source": "american-red-cross",
+          "signup": true
+        },
+        {
+          "title": "Learn-to-Swim",
+          "url": "https://www.usaswimming.org/swimmers-parents/learn-the-basics/learn-to-swim",
+          "source": "usa-swimming",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "lifeguarding",
+        "triathlon"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "running",
+      "name": "Running",
+      "also_called": [
+        "Jogging",
+        "Learn to run",
+        "Couch to 5K",
+        "Beginner running"
+      ],
+      "picture": "🏃",
+      "spoken": "Running",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Jogging",
+          "url": "https://open.online.uga.edu/jogging/",
+          "source": "university-of-georgia",
+          "signup": false
+        },
+        {
+          "title": "Move Your Way",
+          "url": "https://odphp.health.gov/moveyourway",
+          "source": "odphp",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "track-and-field",
+        "triathlon"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "walking-for-fitness",
+      "name": "Walking for fitness",
+      "also_called": [
+        "Fitness walking",
+        "Power walking",
+        "Walking workout"
+      ],
+      "picture": "🚶",
+      "spoken": "Walking for fitness",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Walking",
+          "url": "https://open.online.uga.edu/walking/",
+          "source": "university-of-georgia",
+          "signup": false
+        },
+        {
+          "title": "Activity Planner",
+          "url": "https://odphp.health.gov/moveyourway/activity-planner",
+          "source": "odphp",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "running"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "cycling",
+      "name": "Cycling",
+      "also_called": [
+        "Bike riding",
+        "Bicycling",
+        "Bike safety",
+        "Biking"
+      ],
+      "picture": "🚴",
+      "spoken": "Cycling",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Bicycle Safety: Bike Safety Tips for Kids and Adults",
+          "url": "https://www.nhtsa.gov/road-safety/bicycle-safety",
+          "source": "national-highway-traffic-safety",
+          "signup": false
+        },
+        {
+          "title": "Ch.1 – Indoor Cycling",
+          "url": "https://open.online.uga.edu/cycling/",
+          "source": "university-of-georgia",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "triathlon"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "soccer",
+      "name": "Soccer",
+      "also_called": [
+        "Football (soccer)",
+        "Futbol",
+        "Youth soccer"
+      ],
+      "picture": "⚽",
+      "spoken": "Soccer",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Soccer",
+          "url": "https://open.online.uga.edu/soccer/",
+          "source": "university-of-georgia",
+          "signup": false
+        },
+        {
+          "title": "U.S. Soccer Coaching Education",
+          "url": "https://www.ussoccer.com/coaching",
+          "source": "u-s-soccer",
+          "signup": true
+        },
+        {
+          "title": "Officiating Soccer: Fouls and Misconduct",
+          "url": "https://nfhslearn.com/courses/officiating-soccer-fouls-and-misconduct",
+          "source": "nfhs",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "basketball",
+      "name": "Basketball",
+      "also_called": [
+        "Hoops",
+        "Youth basketball",
+        "Bball"
+      ],
+      "picture": "🏀",
+      "spoken": "Basketball",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Basketball",
+          "url": "https://open.online.uga.edu/basketball/",
+          "source": "university-of-georgia",
+          "signup": false
+        },
+        {
+          "title": "Officiating Basketball: Pre-Game",
+          "url": "https://nfhslearn.com/courses/officiating-basketball-pre-game",
+          "source": "nfhs",
+          "signup": true
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "baseball",
+      "name": "Baseball",
+      "also_called": [
+        "Youth baseball",
+        "Little League",
+        "Tee ball"
+      ],
+      "picture": "⚾",
+      "spoken": "Baseball",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "USAB Develops",
+          "url": "https://usabdevelops.com/",
+          "source": "usa-baseball",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "softball",
+      "name": "Softball",
+      "also_called": [
+        "Fastpitch",
+        "Slowpitch",
+        "Fast pitch softball"
+      ],
+      "picture": "🥎",
+      "spoken": "Softball",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Softball",
+          "url": "https://open.online.uga.edu/softball/",
+          "source": "university-of-georgia",
+          "signup": false
+        },
+        {
+          "title": "Official Rulebook",
+          "url": "https://www.usasoftball.com/official-rulebook/",
+          "source": "usa-softball",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "flag-football",
+      "name": "Flag football",
+      "also_called": [
+        "Youth flag football",
+        "NFL flag"
+      ],
+      "picture": "🏈",
+      "spoken": "Flag football",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Flag Football Rules & Rulebooks",
+          "url": "https://usafootball.com/national-team/rules",
+          "source": "usa-football",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "volleyball",
+      "name": "Volleyball",
+      "also_called": [
+        "Beach volleyball",
+        "Indoor volleyball"
+      ],
+      "picture": "🏐",
+      "spoken": "Volleyball",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Volleyball",
+          "url": "https://open.online.uga.edu/volleyball/",
+          "source": "university-of-georgia",
+          "signup": false
+        },
+        {
+          "title": "Rules of Volleyball",
+          "url": "https://usavolleyball.org/play/rules-of-volleyball/",
+          "source": "usa-volleyball",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis",
+      "also_called": [
+        "Lawn tennis",
+        "Learn tennis"
+      ],
+      "picture": "🎾",
+      "spoken": "Tennis",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Tennis",
+          "url": "https://open.online.uga.edu/tennis/",
+          "source": "university-of-georgia",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "pickleball"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "pickleball",
+      "name": "Pickleball",
+      "also_called": [
+        "Paddle sport"
+      ],
+      "picture": "🏓",
+      "spoken": "Pickleball",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "What Is Pickleball? Rules, History & How to Play",
+          "url": "https://usapickleball.org/what-is-pickleball/",
+          "source": "usa-pickleball",
+          "signup": false
+        },
+        {
+          "title": "Official USA Pickleball Rulebook",
+          "url": "https://usapickleball.org/rules/",
+          "source": "usa-pickleball",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "badminton",
+      "name": "Badminton",
+      "also_called": [
+        "Shuttlecock",
+        "Badminton rules"
+      ],
+      "picture": "🏸",
+      "spoken": "Badminton",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Badminton",
+          "url": "https://open.online.uga.edu/badminton/",
+          "source": "university-of-georgia",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "table-tennis",
+      "name": "Table tennis",
+      "also_called": [
+        "Ping pong",
+        "Ping-pong",
+        "Pingpong"
+      ],
+      "picture": "🏓",
+      "spoken": "Table tennis",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Basic Rules of Table Tennis",
+          "url": "https://www.usatt.org/officials/basic-rules-of-table-tennis",
+          "source": "usa-table-tennis",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "golf",
+      "name": "Golf",
+      "also_called": [
+        "Learn golf",
+        "Rules of golf",
+        "Golfing"
+      ],
+      "picture": "⛳",
+      "spoken": "Golf",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Rules 101",
+          "url": "https://rules.usga.org/courses/rules-101/",
+          "source": "usga",
+          "signup": true
+        },
+        {
+          "title": "Ch.1 – Golf",
+          "url": "https://open.online.uga.edu/golf/",
+          "source": "university-of-georgia",
+          "signup": false
+        },
+        {
+          "title": "USGA Rules of Golf Home",
+          "url": "https://www.usga.org/rules-hub.html",
+          "source": "usga",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "bowling",
+      "name": "Bowling",
+      "also_called": [
+        "Ten-pin bowling",
+        "Tenpin bowling",
+        "Bowling league"
+      ],
+      "picture": "🎳",
+      "spoken": "Bowling",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Bowling",
+          "url": "https://open.online.uga.edu/bowling/",
+          "source": "university-of-georgia",
+          "signup": false
+        },
+        {
+          "title": "Rules",
+          "url": "https://bowl.com/rules",
+          "source": "usbc",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "karate",
+      "name": "Karate",
+      "also_called": [
+        "Karate-do",
+        "Kata",
+        "Kumite"
+      ],
+      "picture": "🥋",
+      "spoken": "Karate",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Rules of Competition",
+          "url": "https://www.usankf.org/athlete-resources/rules-of-competition",
+          "source": "usa-karate",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "judo",
+      "name": "Judo",
+      "also_called": [
+        "Judo classes",
+        "Martial arts judo"
+      ],
+      "picture": "🥋",
+      "spoken": "Judo",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "What Is Judo? A Beginner's Guide to the Sport",
+          "url": "https://www.usajudo.com/getting-started/what-is-judo",
+          "source": "usa-judo",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "taekwondo",
+      "name": "Taekwondo",
+      "also_called": [
+        "Tae kwon do",
+        "TKD"
+      ],
+      "picture": "🥋",
+      "spoken": "Taekwondo",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Getting Started",
+          "url": "https://www.usatkd.org/getting-started",
+          "source": "usa-taekwondo",
+          "signup": false
+        },
+        {
+          "title": "USATKD Competition Rules",
+          "url": "https://www.usatkd.org/usatkd-competition-rules",
+          "source": "usa-taekwondo",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "wrestling",
+      "name": "Wrestling",
+      "also_called": [
+        "Youth wrestling",
+        "Folkstyle wrestling",
+        "Freestyle wrestling"
+      ],
+      "picture": "🤼",
+      "spoken": "Wrestling",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Officiating Wrestling",
+          "url": "https://nfhslearn.com/courses/officiating-wrestling",
+          "source": "nfhs",
+          "signup": true
+        },
+        {
+          "title": "Coaching Resources",
+          "url": "https://www.themat.com/coaches/educational-resources",
+          "source": "usa-wrestling",
+          "signup": false
+        },
+        {
+          "title": "USA Wrestling Rule Book",
+          "url": "https://www.usawmembership.com/usa_wrestling_rule_book",
+          "source": "usa-wrestling",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "boxing",
+      "name": "Boxing",
+      "also_called": [
+        "Amateur boxing",
+        "Olympic boxing",
+        "Boxing rules"
+      ],
+      "picture": "🥊",
+      "spoken": "Boxing",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "USA Boxing Rule Book",
+          "url": "https://www.usaboxing.org/usa-boxing-rulebook",
+          "source": "usa-boxing",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "gymnastics",
+      "name": "Gymnastics",
+      "also_called": [
+        "Tumbling",
+        "Artistic gymnastics"
+      ],
+      "picture": "🤸",
+      "spoken": "Gymnastics",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "yoga",
+      "name": "Yoga",
+      "also_called": [
+        "Hatha yoga",
+        "Yoga for beginners",
+        "Yoga poses"
+      ],
+      "picture": "🧘",
+      "spoken": "Yoga",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Yoga: Effectiveness and Safety",
+          "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety",
+          "source": "nccih",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "tai-chi",
+      "name": "Tai chi",
+      "also_called": [
+        "Tai chi chuan",
+        "Taichi",
+        "Qigong"
+      ],
+      "picture": "☯️",
+      "spoken": "Tai chi",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Tai Chi: What You Need To Know",
+          "url": "https://www.nccih.nih.gov/health/tai-chi-what-you-need-to-know",
+          "source": "nccih",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "strength-training",
+      "name": "Strength training",
+      "also_called": [
+        "Weight training",
+        "Weightlifting",
+        "Resistance training",
+        "Lifting weights"
+      ],
+      "picture": "🏋️",
+      "spoken": "Strength training",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Ch.1 – Weight Training",
+          "url": "https://open.online.uga.edu/weighttraining/",
+          "source": "university-of-georgia",
+          "signup": false
+        },
+        {
+          "title": "Three Types of Exercise Can Improve Your Health and Physical Ability",
+          "url": "https://www.nia.nih.gov/health/exercise-and-physical-activity/three-types-exercise-can-improve-your-health-and-physical",
+          "source": "nia",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "skiing",
+      "name": "Skiing",
+      "also_called": [
+        "Downhill skiing",
+        "Alpine skiing",
+        "Learn to ski"
+      ],
+      "picture": "⛷️",
+      "spoken": "Skiing",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Skiing and Snowboarding",
+          "url": "https://ncstate.pressbooks.pub/skiingandsnowboarding/",
+          "source": "nc-state-university-libraries",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "snowboarding"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "snowboarding",
+      "name": "Snowboarding",
+      "also_called": [
+        "Learn to snowboard"
+      ],
+      "picture": "🏂",
+      "spoken": "Snowboarding",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Skiing and Snowboarding",
+          "url": "https://ncstate.pressbooks.pub/skiingandsnowboarding/",
+          "source": "nc-state-university-libraries",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "ice-skating",
+      "name": "Ice skating",
+      "also_called": [
+        "Figure skating",
+        "Learn to skate",
+        "Skating lessons"
+      ],
+      "picture": "⛸️",
+      "spoken": "Ice skating",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Learn to Skate USA",
+          "url": "https://www.learntoskateusa.com/",
+          "source": "u-s-figure-skating",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "skateboarding",
+      "name": "Skateboarding",
+      "also_called": [
+        "Skatepark",
+        "Skateboard safety"
+      ],
+      "picture": "🛹",
+      "spoken": "Skateboarding",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Skateboarding and In-Line Skating Safety",
+          "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Skateboard-Safety.aspx",
+          "source": "american-academy-of-pediatrics",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "surfing",
+      "name": "Surfing",
+      "also_called": [
+        "Learn to surf",
+        "Surf lessons",
+        "Surf safety"
+      ],
+      "picture": "🏄",
+      "spoken": "Surfing",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "How to Avoid Getting Caught in a Rip Current",
+          "url": "https://www.weather.gov/safety/ripcurrent",
+          "source": "noaa",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "kayaking-and-canoeing",
+      "name": "Kayaking and canoeing",
+      "also_called": [
+        "Kayaking",
+        "Canoeing",
+        "Paddling",
+        "Paddle sports"
+      ],
+      "picture": "🛶",
+      "spoken": "Kayaking and canoeing",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Smart Start for Safe Paddling Online Course",
+          "url": "https://americancanoe.org/education/resource-library/paddlesports-online-course/",
+          "source": "aca",
+          "signup": false
+        },
+        {
+          "title": "Smart Start For Safe Paddling",
+          "url": "https://americancanoe.org/smart-start/",
+          "source": "aca",
+          "signup": false
+        }
+      ],
+      "leads_to": [
+        "sailing"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "sailing",
+      "name": "Sailing",
+      "also_called": [
+        "Learn to sail",
+        "Sailboat",
+        "Keelboat"
+      ],
+      "picture": "⛵",
+      "spoken": "Sailing",
+      "kind": "sport",
+      "region": "US",
+      "credential": {
+        "name": "US Sailing Basic Keelboat certification",
+        "issuer": "US Sailing",
+        "url": "https://www.ussailing.org/education/adult/certification-courses-endorsements/basic-keelboat/",
+        "source": "us-sailing"
+      },
+      "free_ways": [
+        {
+          "title": "Sailing Basics",
+          "url": "https://www.ussailing.org/education/adult/first-sail/sailing-basics/",
+          "source": "us-sailing",
+          "signup": false
+        },
+        {
+          "title": "Learn to Sail",
+          "url": "https://www.ussailing.org/education/youth/learn-to-sail/",
+          "source": "us-sailing",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "rock-climbing",
+      "name": "Rock climbing",
+      "also_called": [
+        "Climbing",
+        "Bouldering",
+        "Indoor climbing"
+      ],
+      "picture": "🧗",
+      "spoken": "Rock climbing",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Climbing",
+          "url": "https://www.nps.gov/subjects/climbing/index.htm",
+          "source": "national-park-service",
+          "signup": false
+        },
+        {
+          "title": "Education",
+          "url": "https://usaclimbing.org/climb/education/",
+          "source": "usa-climbing",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "archery",
+      "name": "Archery",
+      "also_called": [
+        "Bow and arrow",
+        "Target archery",
+        "Archery lessons"
+      ],
+      "picture": "🏹",
+      "spoken": "Archery",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Try Archery",
+          "url": "https://www.usarchery.org/participate/try-archery",
+          "source": "usa-archery",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "horseback-riding",
+      "name": "Horseback riding",
+      "also_called": [
+        "Horse riding",
+        "Equestrian",
+        "Riding lessons"
+      ],
+      "picture": "🐎",
+      "spoken": "Horseback riding",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Start Riding",
+          "url": "https://www.usef.org/learning-center/start-riding",
+          "source": "us-equestrian",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "track-and-field",
+      "name": "Track and field",
+      "also_called": [
+        "Athletics",
+        "Track",
+        "Sprinting"
+      ],
+      "picture": "🏃",
+      "spoken": "Track and field",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Rule Books",
+          "url": "https://www.usatf.org/governance/rule-books",
+          "source": "usatf",
+          "signup": false
+        },
+        {
+          "title": "Officiating Track and Field",
+          "url": "https://nfhslearn.com/courses/officiating-track-and-field",
+          "source": "nfhs",
+          "signup": true
+        },
+        {
+          "title": "Youth",
+          "url": "https://www.usatf.org/programs/youth",
+          "source": "usatf",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "triathlon",
+      "name": "Triathlon",
+      "also_called": [
+        "Sprint triathlon",
+        "Multisport"
+      ],
+      "picture": "🏊",
+      "spoken": "Triathlon",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Youth Triathlon",
+          "url": "https://www.usatriathlon.org/multisport/youth",
+          "source": "usa-triathlon",
+          "signup": false
+        },
+        {
+          "title": "Multisport Rules",
+          "url": "https://www.usatriathlon.org/multisport/rules",
+          "source": "usa-triathlon",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "cheerleading",
+      "name": "Cheerleading",
+      "also_called": [
+        "Cheer",
+        "Cheerleader",
+        "Spirit squad"
+      ],
+      "picture": "📣",
+      "spoken": "Cheerleading",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "Cheerleading Rules and Recommendations",
+          "url": "https://usacheer.org/safety/cheerleading-rules",
+          "source": "usa-cheer",
+          "signup": false
+        },
+        {
+          "title": "Concussion Education and Resources",
+          "url": "https://usacheer.org/safety/resources/concussion-education-and-resources",
+          "source": "usa-cheer",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "lifeguarding",
+      "name": "Lifeguarding",
+      "also_called": [
+        "Lifeguard",
+        "Lifeguard training",
+        "Lifeguard certification"
+      ],
+      "picture": "🛟",
+      "spoken": "Lifeguarding",
+      "kind": "sport",
+      "region": "US",
+      "credential": {
+        "name": "American Red Cross Lifeguarding certification",
+        "issuer": "American Red Cross",
+        "url": "https://www.redcross.org/take-a-class/lifeguarding",
+        "source": "american-red-cross"
+      },
+      "free_ways": [],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "coaching-youth-sports",
+      "name": "Coaching youth sports",
+      "also_called": [
+        "Youth coach",
+        "Coaching kids",
+        "Volunteer coach",
+        "Coach training"
+      ],
+      "picture": "📋",
+      "spoken": "Coaching youth sports",
+      "kind": "sport",
+      "region": "US",
+      "credential": null,
+      "free_ways": [
+        {
+          "title": "HEADS UP to Youth Sports Coaches: Online Concussion Training",
+          "url": "https://www.cdc.gov/heads-up/training/youth-sports.html",
+          "source": "cdc",
+          "signup": true
+        },
+        {
+          "title": "Grassroots Hub",
+          "url": "https://www.usopc.org/youth-hub",
+          "source": "usopc",
+          "signup": false
+        },
+        {
+          "title": "Concussion in Sports",
+          "url": "https://nfhslearn.com/courses/concussion-in-sports-2",
+          "source": "nfhs",
+          "signup": true
+        }
+      ],
+      "leads_to": [
+        "refereeing-and-umpiring"
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    },
+    {
+      "id": "refereeing-and-umpiring",
+      "name": "Refereeing and umpiring",
+      "also_called": [
+        "Referee",
+        "Umpire",
+        "Sports official",
+        "Officiating"
+      ],
+      "picture": "🏁",
+      "spoken": "Refereeing and umpiring",
+      "kind": "sport",
+      "region": "US",
+      "credential": {
+        "name": "U.S. Soccer Grassroots Referee license",
+        "issuer": "U.S. Soccer (through State Referee Committees)",
+        "url": "https://www.ussoccer.com/refereeing/become-a-referee",
+        "source": "u-s-soccer"
+      },
+      "free_ways": [
+        {
+          "title": "Interscholastic Officiating",
+          "url": "https://nfhslearn.com/courses/interscholastic-officiating",
+          "source": "nfhs",
+          "signup": true
+        },
+        {
+          "title": "HEADS UP to Sports Officials: Online Concussion Training",
+          "url": "https://www.cdc.gov/heads-up/training/sports-officials.html",
+          "source": "cdc",
+          "signup": true
+        },
+        {
+          "title": "Become a Referee",
+          "url": "https://www.ussoccer.com/refereeing/become-a-referee",
+          "source": "u-s-soccer",
+          "signup": false
+        }
+      ],
+      "checked": {
+        "on": "2026-12-11",
+        "by": "ai",
+        "check_by": "2027-12-11"
+      }
+    }
+  ]
+}

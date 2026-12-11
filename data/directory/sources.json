@@ -260,6 +260,1424 @@
       }
     },
     {
+      "id": "learnfree",
+      "publisher": "LearnFree (formerly GCFGlobal)",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://www.learnfree.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.learnfree.org/terms-conditions",
+        "checked_at": "2026-12-11",
+        "statement": "Free tutorials run by Setser Group Community, a US 501(c)(3) nonprofit, since early 2026 (formerly GCFGlobal, Goodwill); personal use, with non-profit educational copies allowed with credit. Linked only."
+      }
+    },
+    {
+      "id": "freecodecamp",
+      "publisher": "freeCodeCamp",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://www.freecodecamp.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.freecodecamp.org/news/terms-of-service/",
+        "checked_at": "2026-12-11",
+        "statement": "Non-exclusive, non-transferable permission to use the website (age 13+); the terms state no general licence for the curriculum. Its terms say: \"You may not hyperlink to images or other non-hypertext content\". Linked only."
+      }
+    },
+    {
+      "id": "code-org",
+      "publisher": "Code.org",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://code.org/",
+        "https://studio.code.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://code.org/en-US/terms-of-service",
+        "checked_at": "2026-12-11",
+        "statement": "Most curriculum is CC BY-NC-SA 4.0 for non-commercial computer-science education; proprietary videos and third-party art excluded. Its terms say: \"discontinue providing links to the site immediately upon request by us\". Linked only."
+      }
+    },
+    {
+      "id": "harvard-university",
+      "publisher": "Harvard University (CS50)",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://cs50.harvard.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://cs50.harvard.edu/x/license/",
+        "checked_at": "2026-12-11",
+        "statement": "CS50's course materials are CC BY-NC-SA 4.0. Harvard is a private nonprofit university. Linked only."
+      }
+    },
+    {
+      "id": "ftc",
+      "publisher": "Federal Trade Commission (FTC)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://consumer.ftc.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://consumer.ftc.gov/features/librarians",
+        "checked_at": "2026-12-11",
+        "statement": "The FTC says its consumer resources are public domain, not copyrighted, and free to use without permission. Linked only."
+      }
+    },
+    {
+      "id": "cfpb",
+      "publisher": "Consumer Financial Protection Bureau (CFPB)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.consumerfinance.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+        "checked_at": "2026-12-11",
+        "statement": "Information created by the CFPB is public domain and may be reused without permission; citation requested; CFPB name and logo are trademarks. Linked only."
+      }
+    },
+    {
+      "id": "u-s-securities-and-exchange",
+      "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.investor.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.investor.gov/disclaimer",
+        "checked_at": "2026-12-11",
+        "statement": "Says the information is a service to investors, not legal interpretation or SEC policy; no copyright or reuse statement found; treat as link only. Linked only."
+      }
+    },
+    {
+      "id": "federal-student-aid",
+      "publisher": "Federal Student Aid, U.S. Department of Education",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://studentaid.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://studentaid.gov/notices",
+        "checked_at": "2026-12-11",
+        "statement": "Copyright Status Notice: unless stated otherwise, StudentAid.gov information is public domain and may be reproduced without permission. Linked only."
+      }
+    },
+    {
+      "id": "irs",
+      "publisher": "Internal Revenue Service (IRS)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://apps.irs.gov/",
+        "https://www.irs.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.irs.gov/privacy-disclosure/irs-privacy-policy",
+        "checked_at": "2026-12-11",
+        "statement": "No copyright or reuse statement found on the IRS pages checked (footer links only to privacy and accessibility); treat as link only. Linked only."
+      }
+    },
+    {
+      "id": "centers-for-medicare-medicaid",
+      "publisher": "Centers for Medicare & Medicaid Services (HealthCare.gov)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.cms.gov/",
+        "https://www.healthcare.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.healthcare.gov/using-this-site/",
+        "checked_at": "2026-12-11",
+        "statement": "Covers outbound links (not endorsements) but states no copyright or reuse terms; treat as link only. Linked only."
+      }
+    },
+    {
+      "id": "hud",
+      "publisher": "U.S. Department of Housing and Urban Development (HUD)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.hud.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.hud.gov/contactus/webmanagement",
+        "checked_at": "2026-12-11",
+        "statement": "The footer 'Web Policies' page states no copyright or reuse terms (a web-management policy PDF it lists was not opened); treat as link only. Linked only."
+      }
+    },
+    {
+      "id": "nutrition-gov",
+      "publisher": "Nutrition.gov, U.S. Department of Agriculture",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.nutrition.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usda.gov/about-usda/policies-and-links",
+        "checked_at": "2026-12-11",
+        "statement": "Most USDA web information is public domain and may be copied with credit; some third-party material is copyrighted. Nutrition.gov's footer links to this USDA policy. Linked only."
+      }
+    },
+    {
+      "id": "dietary-guidelines-for-americans",
+      "publisher": "Dietary Guidelines for Americans (USDA and HHS)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.dietaryguidelines.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.dietaryguidelines.gov/policy-and-links",
+        "checked_at": "2026-12-11",
+        "statement": "Site information is public domain; reusers asked to link back and credit USDA and HHS; some images are copyrighted. Linked only."
+      }
+    },
+    {
+      "id": "nhlbi",
+      "publisher": "National Heart, Lung, and Blood Institute (NHLBI)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.nhlbi.nih.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.nhlbi.nih.gov/about/contact/website-privacy-and-accessibility",
+        "checked_at": "2026-12-11",
+        "statement": "Covers outbound links (not endorsements); no reuse statement found there or on nih.gov web policies; treat as link only. Linked only."
+      }
+    },
+    {
+      "id": "cdc",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.cdc.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.cdc.gov/other/agencymaterials.html",
+        "checked_at": "2026-12-11",
+        "statement": "Most CDC content is public domain; reuse needs attribution and a disclaimer that it does not imply CDC endorsement. Its terms say: \"your use of the material, including any links to the materials on the CDC\". Linked only."
+      }
+    },
+    {
+      "id": "odphp",
+      "publisher": "Office of Disease Prevention and Health Promotion (ODPHP), HHS",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://odphp.health.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://odphp.health.gov/copyright-policy",
+        "checked_at": "2026-12-11",
+        "statement": "Site information is public domain; credit ODPHP and link back; some images are copyrighted; no implied endorsement. Linked only."
+      }
+    },
+    {
+      "id": "nimh",
+      "publisher": "National Institute of Mental Health (NIMH)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.nimh.nih.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.nimh.nih.gov/site-info/policies",
+        "checked_at": "2026-12-11",
+        "statement": "Text is public domain unless noted and may be reused with citation; images may not be reused; NIMH encourages linking rather than copying. Linked only."
+      }
+    },
+    {
+      "id": "smokefree-gov",
+      "publisher": "Smokefree.gov, National Cancer Institute",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://smokefree.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://smokefree.gov/disclaimer",
+        "checked_at": "2026-12-11",
+        "statement": "Run by NCI's Tobacco Control Research Branch; the disclaimer covers outbound links only and states no reuse terms (NCI's cancer.gov reuse policy does not name smokefree.gov); treat as link only. Linked only."
+      }
+    },
+    {
+      "id": "fema",
+      "publisher": "Federal Emergency Management Agency (FEMA)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.ready.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.fema.gov/about/website-information",
+        "checked_at": "2026-12-11",
+        "statement": "Most FEMA.gov material is free of copyright and may be copied with citation; licensed photos excluded. Ready.gov is a FEMA site; the statement is on fema.gov. Linked only."
+      }
+    },
+    {
+      "id": "u-s-fire-administration",
+      "publisher": "U.S. Fire Administration (FEMA)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.usfa.fema.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.fema.gov/about/website-information",
+        "checked_at": "2026-12-11",
+        "statement": "USFA is part of FEMA; FEMA says most of its material is free of copyright and may be copied with citation (no separate USFA policy page found). Linked only."
+      }
+    },
+    {
+      "id": "nia",
+      "publisher": "National Institute on Aging (NIA)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.nia.nih.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.nia.nih.gov/about/policies",
+        "checked_at": "2026-12-11",
+        "statement": "Text is public domain unless marked and may be reused; many photos are licensed stock; NIA encourages linking to its site. Linked only."
+      }
+    },
+    {
+      "id": "careeronestop",
+      "publisher": "CareerOneStop, U.S. Department of Labor",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.careeronestop.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.careeronestop.org/Help/cite-this-website.aspx",
+        "checked_at": "2026-12-11",
+        "statement": "Data and information may be shared or re-used if CareerOneStop is cited; its 'Link to Us' page says no permission is needed to link to any page. Linked only."
+      }
+    },
+    {
+      "id": "usa-learns",
+      "publisher": "USA Learns (Sacramento County Office of Education)",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.usalearns.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usalearns.org/usa-learns-policies",
+        "checked_at": "2026-12-11",
+        "statement": "Run by a California county office of education (a public agency); users may not reproduce, copy or resell any part of the site or use it for profit; courses need a free account. Linked only."
+      }
+    },
+    {
+      "id": "voa-learning-english",
+      "publisher": "VOA Learning English (U.S. Agency for Global Media)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://learningenglish.voanews.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://learningenglish.voanews.com/p/6021.html",
+        "checked_at": "2026-12-11",
+        "statement": "Material produced only by VOA is public domain; AP and other licensed material is not; the VOA name is a trademark. Linked only."
+      }
+    },
+    {
+      "id": "usagov",
+      "publisher": "USAGov (U.S. General Services Administration)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.usa.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usa.gov/linking-policy",
+        "checked_at": "2026-12-11",
+        "statement": "Anyone may link to USA.gov at no cost, in an appropriate context; no content licence stated on this page. Linked only."
+      }
+    },
+    {
+      "id": "vote-gov",
+      "publisher": "Vote.gov (U.S. Election Assistance Commission)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://vote.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://vote.gov/about-us",
+        "checked_at": "2026-12-11",
+        "statement": "Managed by the U.S. Election Assistance Commission; no copyright or reuse statement found (footer privacy link goes to eac.gov); treat as link only. Linked only."
+      }
+    },
+    {
+      "id": "ut-austin-coerll",
+      "publisher": "UT Austin COERLL (Center for Open Educational Resources and Language Learning)",
+      "kind": "open_textbook",
+      "url_prefixes": [
+        "https://cob.coerll.utexas.edu/",
+        "https://coerll.utexas.edu/",
+        "https://grammar.spanishintexas.org/",
+        "https://laits.utexas.edu/",
+        "https://linguadagente.coerll.utexas.edu/",
+        "https://utexas.pressbooks.pub/",
+        "https://www.laits.utexas.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://coerll.utexas.edu/coerll/materials/",
+        "checked_at": "2026-12-11",
+        "statement": "Each resource has its own Creative Commons licence: CC BY for Français interactif, Tex's French Grammar, Deutsch im Blick, Grimm Grammar, Tá Falado, Língua da Gente, Conversa Brasileira, Spanish Proficiency Exercises. Linked only."
+      }
+    },
+    {
+      "id": "the-japan-foundation",
+      "publisher": "The Japan Foundation",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://minato-jf.jp/",
+        "https://www.erin.jpf.go.jp/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.jpf.go.jp/e/policy/",
+        "checked_at": "2026-12-11",
+        "statement": "The Japan Foundation (co-organiser of the JLPT) owns site content; no reprinting or reproduction except private use. Policy is for jpf.go.jp; Minato's own terms not checked. Linked only."
+      }
+    },
+    {
+      "id": "microsoft",
+      "publisher": "Microsoft",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://learn.microsoft.com/",
+        "https://support.microsoft.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.microsoft.com/en-us/legal/intellectualproperty/copyright/permissions",
+        "checked_at": "2026-12-11",
+        "statement": "Content may be copied only with explicit permission or under Microsoft's guidelines; linking with a plain text link is allowed. Linked only."
+      }
+    },
+    {
+      "id": "google",
+      "publisher": "Google",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://support.google.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://policies.google.com/terms",
+        "checked_at": "2026-12-11",
+        "statement": "General terms of service; no licence to reuse help-page content beyond using the services. Linked only."
+      }
+    },
+    {
+      "id": "unc-chapel-hill-learning-center",
+      "publisher": "UNC Chapel Hill Learning Center",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://learningcenter.unc.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://learningcenter.unc.edu/tips-and-tools/using-planners/",
+        "checked_at": "2026-12-11",
+        "statement": "Handouts carry a CC BY-NC-ND 4.0 licence notice. Linked only."
+      }
+    },
+    {
+      "id": "iowa-state-university-extension",
+      "publisher": "Iowa State University Extension and Outreach",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://spendsmart.extension.iastate.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.extension.iastate.edu/legal",
+        "checked_at": "2026-12-11",
+        "statement": "Disclaimers page points to ISU Copyright & Trademark Guidelines; no reuse licence stated; treat as link only. Linked only."
+      }
+    },
+    {
+      "id": "oregon-state-university",
+      "publisher": "Oregon State University Extension Service",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://extension.oregonstate.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://oregonstate.edu/digital-millennium-copyright-act",
+        "checked_at": "2026-12-11",
+        "statement": "The footer 'Copyright' link leads only to a DMCA page; no reuse terms stated. Linked only."
+      }
+    },
+    {
+      "id": "university-of-minnesota",
+      "publisher": "University of Minnesota Extension",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://beelab.umn.edu/",
+        "https://extension.umn.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://extension.umn.edu/garden-and-home/home-maintenance/home-maintenance-and-safety",
+        "checked_at": "2026-12-11",
+        "statement": "Footer says all rights reserved; no separate terms-of-use page linked (only a privacy statement). The Bee Lab is part of UMN. Linked only."
+      }
+    },
+    {
+      "id": "university-of-maryland-extension",
+      "publisher": "University of Maryland Extension",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://extension.umd.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://extension.umd.edu/",
+        "checked_at": "2026-12-11",
+        "statement": "Public university Extension; no terms of use or copyright page posted (footer: copyright notice and privacy only), so all rights reserved. Linked only."
+      }
+    },
+    {
+      "id": "penn-state-extension",
+      "publisher": "Penn State Extension",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://extension.psu.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.psu.edu/copyright-information",
+        "checked_at": "2026-12-11",
+        "statement": "Copyright Penn State. Ask the site owner for permission to reuse material. Linked only."
+      }
+    },
+    {
+      "id": "university-of-illinois-extension",
+      "publisher": "University of Illinois Extension",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://extension.illinois.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://extension.illinois.edu/commit/required-statements",
+        "checked_at": "2026-12-11",
+        "statement": "University of Illinois (College of ACES); copyright the Board of Trustees, with permission to reprint or reuse asked of Extension, so all rights reserved. No terms-of-use page. Linked only."
+      }
+    },
+    {
+      "id": "oklahoma-state-university",
+      "publisher": "Oklahoma State University Extension",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://extension.okstate.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://go.okstate.edu/tos",
+        "checked_at": "2026-12-11",
+        "statement": "Oklahoma State University's site-wide terms: content is owned by OSU or others and may not be reproduced or distributed without written permission. All rights reserved. Linked only."
+      }
+    },
+    {
+      "id": "utah-state-university-extension",
+      "publisher": "Utah State University Extension",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://extension.usu.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usu.edu/copyright/",
+        "checked_at": "2026-12-11",
+        "statement": "Utah State University's copyright page: content is copyright USU, no reproduction without written permission; links to its pages are explicitly allowed. Linked only."
+      }
+    },
+    {
+      "id": "nc-state-extension",
+      "publisher": "NC State Extension",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://content.ces.ncsu.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.ncsu.edu/copyright/",
+        "checked_at": "2026-12-11",
+        "statement": "NC State University (N.C. Cooperative Extension); no terms or licence on the Extension site, and the university's copyright page asks for permission to copy. All rights reserved. Linked only."
+      }
+    },
+    {
+      "id": "national-center-for-home-food",
+      "publisher": "National Center for Home Food Preservation (University of Georgia)",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://nchfp.uga.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://nchfp.uga.edu/",
+        "checked_at": "2026-12-11",
+        "statement": "All rights reserved; hosted by UGA College of Family and Consumer Sciences; no separate terms page found (only privacy policy). Linked only."
+      }
+    },
+    {
+      "id": "us-environmental-protection",
+      "publisher": "US Environmental Protection Agency",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.epa.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+        "checked_at": "2026-12-11",
+        "statement": "EPA's disclaimers: documents may carry their own copyright conditions; no blanket public-domain statement on the page read. Linked only."
+      }
+    },
+    {
+      "id": "national-highway-traffic-safety",
+      "publisher": "National Highway Traffic Safety Administration",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.nhtsa.gov/",
+        "https://www.nhtsa.gov/road-safety/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.nhtsa.gov/about-nhtsa/web-policies-notices",
+        "checked_at": "2026-12-11",
+        "statement": "Index of web policies, including a policy on NHTSA linking out. No reuse statement seen. Linked only."
+      }
+    },
+    {
+      "id": "national-gallery-of-art",
+      "publisher": "National Gallery of Art",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.nga.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.nga.gov/terms-and-notices",
+        "checked_at": "2026-12-11",
+        "statement": "Site text and images are for personal, educational, non-commercial use and may not be reproduced without permission. Public-domain artwork images are free under CC0. Links are allowed if they do not imply endorsement. Linked only."
+      }
+    },
+    {
+      "id": "north-idaho-college",
+      "publisher": "North Idaho College (Pressbooks)",
+      "kind": "open_textbook",
+      "url_prefixes": [
+        "https://idaho.pressbooks.pub/learningdigitalphotography/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://idaho.pressbooks.pub/learningdigitalphotography/",
+        "checked_at": "2026-12-11",
+        "statement": "The book is CC BY-NC-SA, so non-commercial copying and adapting are allowed with credit. Linked only."
+      }
+    },
+    {
+      "id": "cornell-lab-of-ornithology",
+      "publisher": "Cornell Lab of Ornithology",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://academy.allaboutbirds.org/",
+        "https://www.allaboutbirds.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.birds.cornell.edu/home/terms-of-use/",
+        "checked_at": "2026-12-11",
+        "statement": "Content may be downloaded once for personal, non-commercial use. No framing or mirroring. The sentence on linking is ambiguous. Its terms say: \"If there are questions regarding linking our pages, please contact us.\". Linked only."
+      }
+    },
+    {
+      "id": "national-audubon-society",
+      "publisher": "National Audubon Society",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://www.audubon.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.audubon.org/terms-use",
+        "checked_at": "2026-12-11",
+        "statement": "You may copy and print content for personal, non-commercial use, keeping the notices and not modifying it. Linked only."
+      }
+    },
+    {
+      "id": "nasa",
+      "publisher": "NASA",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://science.nasa.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "checked_at": "2026-12-11",
+        "statement": "NASA media is generally not subject to US copyright, but the insignia and logos are not public domain. Third-party material is marked as such. Linked only."
+      }
+    },
+    {
+      "id": "us-fish-wildlife-service",
+      "publisher": "US Fish & Wildlife Service",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.fws.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.fws.gov/policies",
+        "checked_at": "2026-12-11",
+        "statement": "Federal agency; its policies index states no reuse or linking terms. Linked only."
+      }
+    },
+    {
+      "id": "indiana-department-of-natural",
+      "publisher": "Indiana Department of Natural Resources",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://secure.in.gov/dnr/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.in.gov/core/terms_of_use.html",
+        "checked_at": "2026-12-11",
+        "statement": "The State of Indiana's IN.gov portal terms (covering agency sites such as in.gov/dnr) say content is generally owned by the state agency and protected by copyright. Linked only."
+      }
+    },
+    {
+      "id": "national-park-service",
+      "publisher": "National Park Service",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.nps.gov/",
+        "https://www.nps.gov/subjects/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "checked_at": "2026-12-11",
+        "statement": "NPS-created material is generally public domain unless marked otherwise. Not everything on the site is. Linked only."
+      }
+    },
+    {
+      "id": "pennsylvania-department-of",
+      "publisher": "Pennsylvania Department of Conservation and Natural Resources",
+      "kind": "state_government",
+      "url_prefixes": [
+        "https://www.pa.gov/agencies/dcnr/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.pa.gov/privacy-policy",
+        "checked_at": "2026-12-11",
+        "statement": "Commonwealth of Pennsylvania (dcnr.pa.gov now redirects to pa.gov); footer: copyright the Commonwealth, all rights reserved; not stated to be public domain. Linked only."
+      }
+    },
+    {
+      "id": "national-archives-and-records",
+      "publisher": "National Archives and Records Administration",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.archives.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.archives.gov/global-pages/privacy.html",
+        "checked_at": "2026-12-11",
+        "statement": "NARA-produced materials are public domain and may be copied without permission. Not all site materials are. Linked only."
+      }
+    },
+    {
+      "id": "familysearch",
+      "publisher": "FamilySearch",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://www.familysearch.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.familysearch.org/en/legal/terms",
+        "checked_at": "2026-12-11",
+        "statement": "Materials may be viewed, downloaded and printed only for personal, non-commercial use. Linked only."
+      }
+    },
+    {
+      "id": "americorps",
+      "publisher": "AmeriCorps",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.americorps.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.americorps.gov/about/agency-overview/privacy-policy",
+        "checked_at": "2026-12-11",
+        "statement": "Federal agency; no terms of use, copyright or linking page posted (privacy policy only), so public-domain status is not stated. Linked only."
+      }
+    },
+    {
+      "id": "volunteer-gov",
+      "publisher": "Volunteer.gov (US Department of the Interior)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.volunteer.gov/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.volunteer.gov/s/privacy",
+        "checked_at": "2026-12-11",
+        "statement": "Federal volunteer portal; no terms of use or copyright page posted (privacy, accessibility and disclosure pages only). Linked only."
+      }
+    },
+    {
+      "id": "purdue-online-writing-lab",
+      "publisher": "Purdue Online Writing Lab (Purdue University)",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://owl.purdue.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://owl.purdue.edu/owl/about_the_owl/owl_information/fair_use_policy.html",
+        "checked_at": "2026-12-11",
+        "statement": "Run by Purdue University, © Purdue OWL and Purdue University, all rights reserved. Its terms say: \"All links must be directly to the Purdue OWL site.\". Linked only."
+      }
+    },
+    {
+      "id": "mit-opencourseware",
+      "publisher": "MIT OpenCourseWare",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://ocw.mit.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://ocw.mit.edu/pages/privacy-and-terms-of-use/",
+        "checked_at": "2026-12-11",
+        "statement": "Materials are CC BY-NC-SA 4.0: non-commercial reuse with attribution, and MIT's name and logos need permission. MIT is a private nonprofit university. Linked only."
+      }
+    },
+    {
+      "id": "academy-of-american-poets",
+      "publisher": "Academy of American Poets",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://poets.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://poets.org/terms-use",
+        "checked_at": "2026-12-11",
+        "statement": "Nonprofit; material owned by or licensed to the Academy, no reproduction except as its copyright notice allows, and no scraping to make products or train AI. No open licence. Linked only."
+      }
+    },
+    {
+      "id": "open-music-theory",
+      "publisher": "Open Music Theory (VIVA Open Publishing)",
+      "kind": "open_textbook",
+      "url_prefixes": [
+        "https://viva.pressbooks.pub/openmusictheory/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://viva.pressbooks.pub/openmusictheory/",
+        "checked_at": "2026-12-11",
+        "statement": "Open textbook by Mark Gotham and others on VIVA's Pressbooks; the book page says CC BY-SA 4.0 except where otherwise noted. Linked only."
+      }
+    },
+    {
+      "id": "libretexts",
+      "publisher": "LibreTexts",
+      "kind": "open_textbook",
+      "url_prefixes": [
+        "https://human.libretexts.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.libretexts.org/terms-conditions",
+        "checked_at": "2026-12-11",
+        "statement": "Run by LibreTexts, Inc., a California nonprofit; it hosts only openly licensed material (Creative Commons, public domain, GNU GPL and similar), and each page's own licence, usually shown at the top, governs reuse. Linked only."
+      }
+    },
+    {
+      "id": "rebus-community",
+      "publisher": "Rebus Community",
+      "kind": "open_textbook",
+      "url_prefixes": [
+        "https://press.rebus.community/sightreadingforguitar/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://press.rebus.community/sightreadingforguitar/",
+        "checked_at": "2026-12-11",
+        "statement": "Sight-Reading for Guitar by Chelsea Green, on the Rebus Community Pressbooks; the book page says CC BY 4.0 except where otherwise noted. Linked only."
+      }
+    },
+    {
+      "id": "earsketch",
+      "publisher": "EarSketch (Georgia Institute of Technology)",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://earsketch.gatech.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://earsketch.gatech.edu/landing/#/license",
+        "checked_at": "2026-12-11",
+        "statement": "The software is licensed, not sold, by Georgia Tech Research Corporation. No derivative works of the program. Remixes of its sound loops are allowed under conditions. Linked only."
+      }
+    },
+    {
+      "id": "origamiusa",
+      "publisher": "OrigamiUSA",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://origamiusa.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://origamiusa.org/terms-of-service",
+        "checked_at": "2026-12-11",
+        "statement": "Free diagrams are for personal use only and may not be redistributed without the copyright holders' permission (stated on the free-diagrams page). Linked only."
+      }
+    },
+    {
+      "id": "lichess",
+      "publisher": "Lichess",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://lichess.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://lichess.org/terms-of-service",
+        "checked_at": "2026-12-11",
+        "statement": "Free, open-source service. You may use and reproduce the website for personal or commercial use within its component licences. Linked only."
+      }
+    },
+    {
+      "id": "american-contract-bridge-league",
+      "publisher": "American Contract Bridge League",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://acbl.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://web2.acbl.org/documentLibrary/about/termsofuse.pdf",
+        "checked_at": "2026-12-11",
+        "statement": "The US body for bridge; its only readable Terms of Use covers members' data, not the website's content, so no reuse permission is given. Linked only."
+      }
+    },
+    {
+      "id": "american-go-association",
+      "publisher": "American Go Association",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://usgo.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usgo.org/",
+        "checked_at": "2026-12-11",
+        "statement": "Nonprofit, the US body for Go; its Terms of Use pop-up would not load, so no reuse terms could be read: all rights reserved. Linked only."
+      }
+    },
+    {
+      "id": "scratch-foundation",
+      "publisher": "Scratch Foundation",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://scratch.mit.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://mitscratch.freshdesk.com/en/support/solutions/articles/4000219182-scratch-terms-of-service",
+        "checked_at": "2026-12-11",
+        "statement": "Nonprofit (MIT hosts); the Scratch Team owns its materials; its name, cat and logo only for personal, educational, non-commercial use. Terms read on its help centre. Linked only."
+      }
+    },
+    {
+      "id": "university-of-georgia",
+      "publisher": "University of Georgia (Open UGA)",
+      "kind": "public_university",
+      "url_prefixes": [
+        "https://open.online.uga.edu/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://open.online.uga.edu/terms-of-service/",
+        "checked_at": "2026-12-11",
+        "statement": "Pressbooks platform for open educational materials; each chapter used here is licensed CC BY 4.0 (copying and adapting allowed with attribution). Linked only."
+      }
+    },
+    {
+      "id": "nc-state-university-libraries",
+      "publisher": "NC State University Libraries (Pressbooks)",
+      "kind": "open_textbook",
+      "url_prefixes": [
+        "https://ncstate.pressbooks.pub/skiingandsnowboarding/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://ncstate.pressbooks.pub/skiingandsnowboarding/",
+        "checked_at": "2026-12-11",
+        "statement": "No separate site terms found; the book page states a CC BY-NC-SA licence (copying and adapting allowed for non-commercial use with attribution, share-alike). Linked only."
+      }
+    },
+    {
+      "id": "usa-swimming",
+      "publisher": "USA Swimming",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usaswimming.org/swimmers-parents/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usaswimming.org/utility/landing-pages/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "All rights reserved; no copying, commercial use, framing, or reproducing pages on other sites without permission; plain linking not addressed. Linked only."
+      }
+    },
+    {
+      "id": "nccih",
+      "publisher": "National Center for Complementary and Integrative Health (NCCIH)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.nccih.nih.gov/health/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.nccih.nih.gov/tools/privacy",
+        "checked_at": "2026-12-11",
+        "statement": "Federal site; organizations are welcome to link, provided links do not suggest endorsement of commercial products. Linked only."
+      }
+    },
+    {
+      "id": "noaa",
+      "publisher": "National Weather Service (NOAA)",
+      "kind": "federal_government",
+      "url_prefixes": [
+        "https://www.weather.gov/safety/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.weather.gov/disclaimer",
+        "checked_at": "2026-12-11",
+        "statement": "Public domain unless noted; free to use if you do not claim it, imply NWS endorsement, or alter it and present it as NWS; links to NWS sites are allowed. Linked only."
+      }
+    },
+    {
+      "id": "nfhs",
+      "publisher": "National Federation of State High School Associations (NFHS)",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://nfhslearn.com/courses/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.nfhs.org/privacy-policy",
+        "checked_at": "2026-12-11",
+        "statement": "No separate terms of use found (only a privacy policy); footer states all rights reserved; no reuse licence. Linked only."
+      }
+    },
+    {
+      "id": "u-s-soccer",
+      "publisher": "U.S. Soccer",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.ussoccer.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.ussoccer.com/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Standard terms; all rights reserved; nothing on others linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usa-baseball",
+      "publisher": "USA Baseball",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://usabdevelops.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usabaseball.com/about/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "One copy for personal, non-commercial home use; otherwise no reproduction without permission; linking section covers outbound links only. Linked only."
+      }
+    },
+    {
+      "id": "usa-softball",
+      "publisher": "USA Softball",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usasoftball.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usasoftball.com/terms-of-use/",
+        "checked_at": "2026-12-11",
+        "statement": "Terms page carries USOPC-style platform terms; all rights reserved; no reuse licence; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usa-football",
+      "publisher": "USA Football",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://usafootball.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://usafootball.com/legal-terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Content may be viewed for non-commercial purposes only; no copying, reproduction or public display. Linked only."
+      }
+    },
+    {
+      "id": "usa-volleyball",
+      "publisher": "USA Volleyball",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://usavolleyball.org/play/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://usavolleyball.org/terms-of-use/",
+        "checked_at": "2026-12-11",
+        "statement": "Terms page loads with no body text (checked in a browser); footer states all rights reserved. Linked only."
+      }
+    },
+    {
+      "id": "usa-pickleball",
+      "publisher": "USA Pickleball",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://usapickleball.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://usapickleball.org/terms/",
+        "checked_at": "2026-12-11",
+        "statement": "Page text read is mainly privacy terms; no reuse licence; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usa-table-tennis",
+      "publisher": "USA Table Tennis",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usatt.org/officials/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.teamusa.com/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Site footer links to the USOPC Team USA Terms of Use: all rights reserved, no reuse licence; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usga",
+      "publisher": "United States Golf Association (USGA)",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://rules.usga.org/courses/",
+        "https://www.usga.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usga.org/content/usga/home-page/terms-and-conditions.html",
+        "checked_at": "2026-12-11",
+        "statement": "Personal, non-commercial access; no commercial republishing; no framing that implies USGA endorsement; third-party sites may link to USGA. Linked only."
+      }
+    },
+    {
+      "id": "usbc",
+      "publisher": "United States Bowling Congress (USBC)",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://bowl.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://bowl.com/terms-of-service",
+        "checked_at": "2026-12-11",
+        "statement": "Standard site terms; all rights reserved; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usa-karate",
+      "publisher": "USA Karate",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usankf.org/athlete-resources/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.teamusa.com/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Site footer links to the USOPC Team USA Terms of Use: all rights reserved, no reuse licence; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usa-judo",
+      "publisher": "USA Judo",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usajudo.com/getting-started/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.teamusa.com/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Site footer links to the USOPC Team USA Terms of Use: all rights reserved, no reuse licence; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usa-taekwondo",
+      "publisher": "USA Taekwondo",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usatkd.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.teamusa.com/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Site footer links to the USOPC Team USA Terms of Use: all rights reserved, no reuse licence; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usa-wrestling",
+      "publisher": "USA Wrestling",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.themat.com/coaches/",
+        "https://www.usawmembership.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.teamusa.com/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Site footer links to the USOPC Team USA Terms of Use: all rights reserved, no reuse licence; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usa-boxing",
+      "publisher": "USA Boxing",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usaboxing.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.teamusa.com/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Site footer links to the USOPC Team USA Terms of Use: all rights reserved, no reuse licence; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usa-triathlon",
+      "publisher": "USA Triathlon",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usatriathlon.org/multisport/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.teamusa.com/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Site footer links to the USOPC Team USA Terms of Use: all rights reserved, no reuse licence; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "usopc",
+      "publisher": "United States Olympic & Paralympic Committee (USOPC)",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usopc.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.teamusa.com/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "USOPC platform terms: all rights reserved, no reuse licence; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "u-s-figure-skating",
+      "publisher": "U.S. Figure Skating (Learn to Skate USA)",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.learntoskateusa.com/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://members.usfsaonline.org/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Materials for private, non-commercial viewing only; one personal copy allowed; no republishing. Linked only."
+      }
+    },
+    {
+      "id": "american-academy-of-pediatrics",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "kind": "nonprofit",
+      "url_prefixes": [
+        "https://www.healthychildren.org/English/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.aap.org/en/pages/terms-of-use/",
+        "checked_at": "2026-12-11",
+        "statement": "All rights reserved; AAP grants a revocable right to hyperlink to its pages if not misleading; no AAP logos in links without permission. Linked only."
+      }
+    },
+    {
+      "id": "aca",
+      "publisher": "American Canoe Association (ACA)",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://americancanoe.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://americancanoe.org/privacy/",
+        "checked_at": "2026-12-11",
+        "statement": "Combined privacy and terms page; all rights reserved; nothing on linking to the site. Linked only."
+      }
+    },
+    {
+      "id": "us-sailing",
+      "publisher": "US Sailing",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.ussailing.org/education/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.ussailing.org/privacy-policy/",
+        "checked_at": "2026-12-11",
+        "statement": "Combined terms and privacy; all rights reserved; nothing restricting links to the site. Linked only."
+      }
+    },
+    {
+      "id": "usa-climbing",
+      "publisher": "USA Climbing",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://usaclimbing.org/climb/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://usaclimbing.org/privacy-policy/",
+        "checked_at": "2026-12-11",
+        "statement": "No separate terms found; Education page says TrueSport content may not be copied without permission. Linked only."
+      }
+    },
+    {
+      "id": "usa-archery",
+      "publisher": "USA Archery",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usarchery.org/participate/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usarchery.org/about/terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "Content may be viewed and printed for non-commercial, personal use without modification; all rights reserved. Linked only."
+      }
+    },
+    {
+      "id": "us-equestrian",
+      "publisher": "US Equestrian",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usef.org/learning-center/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usef.org/about-us/legal",
+        "checked_at": "2026-12-11",
+        "statement": "Legal page lists a Site Terms and Conditions of Use document (not read in full); no linking restriction seen. Linked only."
+      }
+    },
+    {
+      "id": "usatf",
+      "publisher": "USA Track & Field (USATF)",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.usatf.org/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://www.usatf.org/governance/bylaws-regulations/usa-track-field-terms-of-use",
+        "checked_at": "2026-12-11",
+        "statement": "One copy for personal, non-commercial home use; otherwise no copying or republishing. Linked only."
+      }
+    },
+    {
+      "id": "usa-cheer",
+      "publisher": "USA Cheer",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://usacheer.org/safety/"
+      ],
+      "reuse": "link_only",
+      "reuse_evidence": {
+        "url": "https://usacheer.org/terms",
+        "checked_at": "2026-12-11",
+        "statement": "No copying, reproducing or commercial use of USA Cheer content without permission. Linked only."
+      }
+    },
+    {
+      "id": "comptia",
+      "publisher": "CompTIA",
+      "kind": "official_body",
+      "url_prefixes": [
+        "https://www.comptia.org/"
+      ],
+      "reuse": "link_only",
+      "content_sources_id": "comptia",
+      "reuse_evidence": {
+        "url": "https://www.comptia.org/certifications/security",
+        "checked_at": "2026-12-11",
+        "statement": "Recorded in data/content_sources.json as CompTIA proprietary, link and reference only. Linked only."
+      }
+    },
+    {
       "id": "dmv-al",
       "publisher": "Alabama Law Enforcement Agency",
       "kind": "state_government",

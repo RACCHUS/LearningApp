@@ -13,6 +13,9 @@ const topicDirectoryFiles = [
   'data/directory/sources.json',
   'data/directory/life_tests.json',
   'data/directory/school.json',
+  'data/directory/skills.json',
+  'data/directory/hobbies.json',
+  'data/directory/sports.json',
 ];
 
 /// What kind of thing an entry is, in plain words.
