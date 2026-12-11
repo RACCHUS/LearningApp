@@ -1,0 +1,256 @@
+{
+  "records": [
+    "data/content_sources.json (ids: uscis, cfpb, medlineplus, medlineplus-ency, medlineplus-druginfo, medlineplus-images)",
+    "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+    "content/practice/uscis_civics_2025.yaml",
+    "content/practice/credit_reports_and_scores.yaml",
+    "content/uscis_civics_2025.yaml",
+    "content/credit_reports_and_scores.yaml",
+    "content/everyday_health_and_safety.yaml"
+  ],
+  "reviewer_model": "claude-sonnet-5-5",
+  "author_model": "claude-opus-5-5",
+  "verdict": "approved",
+  "sources": {
+    "confirmed_by_reviewer_fetch": [
+      "https://www.uscis.gov/website-policies (reuse sentences and licensed-image sentences; shown under the heading Accuracy)",
+      "https://www.consumerfinance.gov/privacy/website-privacy-policy/ (public domain sentence, citation request, third-party material, trademarks; summary and short quotes only)",
+      "https://medlineplus.gov/about/using/usingcontent/ (public-domain areas, acknowledgement phrases, copyrighted list, labelling, single direct links, stock images, EHR and framing rules; no statement on AI use)",
+      "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-report-en-309/",
+      "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-score-en-315/",
+      "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-and-keep-a-good-credit-score-en-318/",
+      "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-free-copy-of-my-credit-reports-en-5/",
+      "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
+      "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-credit-report-and-a-credit-score-en-2069/",
+      "https://medlineplus.gov/foodsafety.html",
+      "https://medlineplus.gov/firstaid.html",
+      "https://medlineplus.gov/sunexposure.html",
+      "https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test",
+      "https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates"
+    ],
+    "failed_fetches": [],
+    "note": "No fetch was refused. The fetch tool returns a model-written summary and quotes of at most 125 characters, never the raw page, so long quotations could not be matched word for word, images and accordion bodies are not visible, and page footers were reported inconsistently. Items marked unconfirmed rest on that limit, not on a contradiction. The official civics list was checked from data/source_texts/uscis-civics-2025-m1778.json, not re-downloaded."
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "verdict": "changes_required",
+      "findings": [
+        {
+          "file": "data/content_sources.json (uscis)",
+          "field": "license_evidence.statement",
+          "ok": true,
+          "resolution": ""
+        },
+        {
+          "file": "data/content_sources.json (uscis)",
+          "field": "notes / audit terms.section",
+          "ok": false,
+          "issue": "Both say the text sits under 'Multimedia Terms of Use'. My fetch of https://www.uscis.gov/website-policies returned the sentences 'Information presented on this WWW site is considered public information and may be distributed or copied.', 'Use of appropriate byline/photo/image credit is requested.', and the licensed-images sentences, but rendered them under the heading 'Accuracy'; the 'Multimedia Terms of Use' accordion body was not shown to the tool. The quote is right; the section name is unconfirmed.",
+          "resolution": "Kept. Checked by the author in a real browser on 2026-12-11: the page's 'Other Policies' section is a set of tabs; the two sentences are the whole text of the 'Multimedia Terms of Use' tab (DIV.tab-content under BUTTON 'Multimedia Terms of Use'). A text-only fetch flattens the tabs, so they showed after the 'Accuracy' heading. The audit's section field now says it is a tab."
+        },
+        {
+          "file": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json (uscis)",
+          "field": "terms.quotes[1]",
+          "ok": false,
+          "issue": "'External websites listed on our pages are not under the control of DHS...' did not appear in what my fetch returned. Unconfirmed, not necessarily wrong.",
+          "resolution": "Confirmed in a browser: the sentence is the start of the 'External Websites on USCIS.gov' tab. The audit now names that tab for the second quote."
+        },
+        {
+          "file": "data/content_sources.json (uscis)",
+          "field": "license / url_prefixes",
+          "ok": false,
+          "issue": "License label public_domain_us_gov rests on 17 U.S.C. 105 plus the page's permission, which says 'public information' and 'may be distributed or copied', not the words 'public domain'. Fine, but say so. url_prefixes is the whole site, so licensed images under uscis.gov cannot be caught as link-only by prefix; the note 'copies no images' is the only guard.",
+          "resolution": "Fixed: the uscis notes now say the basis is 'public information … may be distributed or copied' together with 17 U.S.C. 105, and that the prefix is the whole site because licensed images have no path of their own, so LearningApp copies no images from uscis.gov (link_only already says so)."
+        },
+        {
+          "file": "data/content_sources.json (uscis)",
+          "field": "may_copy, link_only, allowed_uses, attribution",
+          "ok": true,
+          "resolution": ""
+        },
+        {
+          "file": "data/content_sources.json (cfpb)",
+          "field": "license_evidence.statement",
+          "ok": true,
+          "issue": "Consistent with the page: 'Information created by the CFPB is in the public domain' and the request to cite the Bureau as the source were confirmed in my fetch; the fetch tool limits quotes, so the full two sentences could not be matched word for word.",
+          "resolution": ""
+        },
+        {
+          "file": "data/content_sources.json (cfpb)",
+          "field": "may_copy, link_only, attribution, allowed_uses",
+          "ok": true,
+          "issue": "Third-party material, logo and names (registered trademarks) and images are covered. The 'revised December 2023 / last modified 2024-12-12' note in notes was not confirmable.",
+          "resolution": ""
+        },
+        {
+          "file": "data/content_sources.json (medlineplus)",
+          "field": "license_evidence.statement",
+          "ok": false,
+          "issue": "The statement is several separate sentences and list items spliced together, with a stray '.;' ('...Help Me Understand Genetics handbook.; Illustrations with...'). 'Works produced by the federal government are not copyrighted under U.S. law.' is confirmed word for word; the list areas match my fetch (homepage, health topic summaries, medical test information, Genetics summaries and handbook, NLM-watermarked illustrations, healthy recipes, videos, two tutorials).",
+          "resolution": "Fixed: the statement now marks each gap with [...] and has no stray '.;'."
+        },
+        {
+          "file": "data/content_sources.json (medlineplus)",
+          "field": "attribution",
+          "ok": true,
+          "issue": "'Source: MedlinePlus, National Library of Medicine.' and 'Courtesy of MedlinePlus from the National Library of Medicine' are both on the page.",
+          "resolution": ""
+        },
+        {
+          "file": "data/content_sources.json (medlineplus)",
+          "field": "may_copy vs medlineplus-images prefix",
+          "ok": false,
+          "issue": "may_copy lists NLM-watermarked illustrations as copyable, but the medlineplus-images prefix (/images/) catches them as link-only by longest prefix. The notes explain the choice (conservative) but may_copy should say so, or a reader will think they can copy them.",
+          "resolution": "Fixed: may_copy now says NLM-credited illustrations are public domain but every MedlinePlus image is filed as link only (medlineplus-images), so none are copied."
+        },
+        {
+          "file": "data/content_sources.json (medlineplus-ency / -druginfo / -images)",
+          "field": "url_prefixes",
+          "ok": false,
+          "issue": "Missing https://medlineplus.gov/spanish/images/ (the terms apply 'in both English and Spanish'), and nothing covers the legacy host https://www.nlm.nih.gov/medlineplus/ (the framing rule names www.nlm.nih.gov and medlineplus.gov as the two valid hosts), so a link there would match no source or fall to no prefix. /ency/, /spanish/ency/, /druginfo/ and /spanish/druginfo/ are right and longer than https://medlineplus.gov/.",
+          "resolution": "Fixed: added https://medlineplus.gov/spanish/images/ to medlineplus-images, and the legacy host https://www.nlm.nih.gov/medlineplus/ (with its /ency/, /spanish/ency/, /druginfo/, /spanish/druginfo/ and /images/ paths) to the matching four entries."
+        },
+        {
+          "file": "data/content_sources.json (medlineplus-ency / -druginfo)",
+          "field": "license_evidence.statement, allowed_uses",
+          "ok": true,
+          "issue": "Quotes match the page's copyrighted list (A.D.A.M. Medical Encyclopedia; ASHP drug monographs; Natural Medicines herbs and supplements); single direct links are allowed, so link and reference only is right.",
+          "resolution": ""
+        },
+        {
+          "file": "data/content_sources.json (medlineplus-images)",
+          "field": "license_evidence.statement",
+          "ok": true,
+          "issue": "Matches the page: images with no attribution are stock images licensed for MedlinePlus and may not be reproduced or redistributed; other images may be copyrighted.",
+          "resolution": ""
+        },
+        {
+          "file": "all three AI-use statements (ai_transform)",
+          "field": "allowed_uses",
+          "ok": true,
+          "issue": "No statement about AI or automated tools on any of the three terms pages; USCIS and CFPB allow copying and use, MedlinePlus allows reproduction of the public-domain areas.",
+          "resolution": ""
+        },
+        {
+          "file": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+          "field": "pages_used dates",
+          "ok": true,
+          "issue": "Confirmed by fetch: en-309 and en-318 reviewed 2026-10-29, en-315 and en-314 2026-09-02, en-5 2026-10-15, en-2069 2020-09-01, foodsafety updated 2019-06-04, firstaid 2026-07-22, sunexposure 2026-08-25; credit lines USDA (food safety), FDA (sun), none (first aid).",
+          "resolution": ""
+        },
+        {
+          "file": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+          "field": "medlineplus.pages_used[foodsafety].third_party_material",
+          "ok": false,
+          "issue": "Says the topic image is 'unattributed (stock)'. My fetch reported the Food Safety topic image as credited to MedlinePlus. Could be alt text; the lesson copies no image either way.",
+          "resolution": "Checked in a browser: the topic image is https://medlineplus.gov/images/FoodSafety.jpg with alt 'Food Safety' and no credit shown on the page. The audit now says that, and that it is link only (medlineplus-images) and not copied."
+        },
+        {
+          "file": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+          "field": "cfpb.pages_used / medlineplus sun video / terms page date",
+          "ok": false,
+          "issue": "Unconfirmed by my text-only fetches: 'no images' and 'embedded CFPB video' on en-309/en-318/en-5, the A.D.A.M. 'Sun's effect on skin' video, and the terms page 'last updated 2026-11-23'. en-315 'one unattributed image on files.consumerfinance.gov' and en-314 links (credit reporting companies, IdentityTheft.gov, sample letters) match. en-2069 is listed as a page used but has no source release in the credit manifest and is not cited in a lesson.",
+          "resolution": "The images, embedded videos and the terms page date were read by the author in a browser on 2026-12-11 (a text-only fetch cannot see them); nothing visual is copied either way. en-2069 was read only to check the two definitions; no lesson cites it, so it has no source release (the audit now says so)."
+        },
+        {
+          "file": "content/practice (civics 120, credit 26)",
+          "field": "items",
+          "ok": false,
+          "issue": "2 of 146 items changes_required: civ25-q098 (distractor 'After World War II' arguable) and cfpb-cs-1-h (50/75/90 percent also satisfy 'less than'). Blind answers matched the key on all 146. Details in content/practice/reviews/2026-12-11/fio13/review.json.",
+          "resolution": "Fixed and sent to pass 2: civ25-q098 distractor 'After World War II' replaced by 'During the Great Depression'; cfpb-cs-1-h now asks for the figure ('Many experts give a figure for how much of your total credit limit to use, at most. What is that figure?') with 100/80/60/30 percent. Also cfpb-cs-1-j's explanation now follows en-318's words (checked in a browser). The notes on q036, q102, cs-1-g and cs-1-i need no change (cs-1-i: en-318 says 'In fact, you don't need outstanding debt at all', checked in a browser)."
+        },
+        {
+          "file": "content/uscis_civics_2025.yaml, credit_reports_and_scores.yaml, everyday_health_and_safety.yaml",
+          "field": "lessons",
+          "ok": false,
+          "issue": "Congress practice answers cite senate.gov/house.gov (2008 links; 2025 test uses congress.gov/members); lesson 1 '65/20 ... you need 6 right' not on the USCIS page; health 'Keeping food safe' adds 'prevent most of it' and 'use a different board' beyond the summary (T3). Others ok.",
+          "resolution": "Fixed and sent to pass 2: Congress answers now point to congress.gov/members (the 2025 links on the test updates page, checked in a browser: the link text says senate.gov and house.gov but both go to congress.gov/members); the 65/20 line now says only that the officer asks 10 of the 20 starred questions (no pass mark is stated on study-for-the-test or test updates); food safety now says 'can prevent foodborne illness' and the practice answer uses the summary's Separate and Clean steps only. Also checked in a browser: en-5 gives 'Atlanta, GA 30348-5281'; en-314 has 'reasonably determines are frivolous or irrelevant, such as disputes that do not contain enough information… (e.g., disputes that do not specify what information is being disputed)'."
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "verdict": "approved",
+      "findings": [
+        {
+          "file": "content/practice/uscis_civics_2025.yaml",
+          "field": "civ25-q098 options",
+          "ok": true,
+          "issue": "Key is on the official list; distractors are clearly wrong. Blind answer matched.",
+          "resolution": ""
+        },
+        {
+          "file": "content/practice/credit_reports_and_scores.yaml",
+          "field": "cfpb-cs-1-h",
+          "ok": true,
+          "issue": "Stem and key match the CFPB page (less than 30 percent). Blind answer matched.",
+          "resolution": ""
+        },
+        {
+          "file": "content/practice/credit_reports_and_scores.yaml",
+          "field": "cfpb-cs-1-j",
+          "ok": true,
+          "issue": "Key matches the CFPB page on applying for a lot of credit in a short time.",
+          "resolution": ""
+        },
+        {
+          "file": "content/uscis_civics_2025.yaml",
+          "field": "first lesson, 65/20 line",
+          "ok": true,
+          "issue": "Pass mark removed. Matches the USCIS study page: 10 questions from the 20, language of choice, no pass mark stated.",
+          "resolution": ""
+        },
+        {
+          "file": "content/uscis_civics_2025.yaml",
+          "field": "Congress practice answers; flashcard backs 23 and 29",
+          "ok": true,
+          "issue": "Now point to congress.gov/members, which the USCIS test updates page gives for the 2025 test.",
+          "resolution": ""
+        },
+        {
+          "file": "content/everyday_health_and_safety.yaml",
+          "field": "Keeping food safe",
+          "ok": true,
+          "issue": "Text now matches the MedlinePlus summary and adds nothing beyond it. The practice answer uses only the Clean and Separate lines.",
+          "resolution": ""
+        },
+        {
+          "file": "data/content_sources.json (uscis)",
+          "field": "statement, may_copy, link_only, url_prefixes",
+          "ok": true,
+          "issue": "Quotes match the USCIS website-policies page I fetched. Images are link only and none are copied. The tab claim cannot be seen by my tool; nothing I fetched contradicts it.",
+          "resolution": ""
+        },
+        {
+          "file": "data/content_sources.json (medlineplus)",
+          "field": "statement formatting, may_copy, url_prefixes",
+          "ok": true,
+          "issue": "The [...] splices now read cleanly and match the terms page lists. The wording on NLM-watermarked illustrations matches the page, and none are copied. The www.nlm.nih.gov prefix is added.",
+          "resolution": ""
+        },
+        {
+          "file": "data/content_sources.json (medlineplus-ency, medlineplus-druginfo, medlineplus-images)",
+          "field": "statement, url_prefixes",
+          "ok": true,
+          "issue": "Statements match the terms page. Spanish and legacy prefixes added. Link only.",
+          "resolution": ""
+        },
+        {
+          "file": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+          "field": "uscis terms.section; CFPB older-page note; MedlinePlus food safety image note",
+          "ok": true,
+          "issue": "Edited fields are accurate and consistent with the source records. The browser-only image and tab checks are not contradicted by anything I fetched.",
+          "resolution": ""
+        },
+        {
+          "file": "data/content_sources.json (uscis, cfpb, medlineplus)",
+          "field": "status, decided_by",
+          "ok": true,
+          "issue": "All three are approved with a decided_by line. This matches my pass-1 reading: public domain for the listed text, images and trademarks link only.",
+          "resolution": ""
+        }
+      ]
+    }
+  ]
+}

@@ -79,6 +79,9 @@ The per-lesson counts are the same in every row: 3 teach blocks, 2 call-outs, 2 
 | Software Engineer career | SWEBOK (proprietary, reference); BLS (public domain) | BLS text may be quoted or adapted |
 | B.S. Computer Science | ACM/IEEE CS2023 (license unknown, reference) | Confirm the license before quoting |
 | Adult Literacy Foundations | Kentucky Reading Research Center (unknown, reference) | Confirm the license before quoting |
+| U.S. Citizenship Civics Test (2025 version) | USCIS (U.S. government, public domain; redistribute and AI-assisted practice approved 2026-12-11) | Official 128 questions and answers copied verbatim and checked against `data/source_texts/uscis-civics-2025-m1778.json`; answers that change with elections are taught, never graded (FIO-13) |
+| Credit Reports and Credit Scores | CFPB (public domain; adapt approved 2026-12-11) | Each page's own date and third-party credits checked (`data/rights_audits/2026-12-11_fio13_public_domain_sources.json`); legal numbers are taught with dates, not graded (FIO-13) |
+| Everyday Health and Safety | MedlinePlus health topic summaries (public domain; adapt approved 2026-12-11) | Teaching-only (tier T3) until a person reviews it; the encyclopedia, drug pages and images are copyrighted and link-only (FIO-13) |
 
 ## Candidate sources not used yet
 

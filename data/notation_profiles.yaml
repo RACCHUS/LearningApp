@@ -23,3 +23,6 @@ manifests:
   bs_computer_science.yaml: {<<: *en_us, math_markup: plain}
   software_engineer_career.yaml: {<<: *en_us, math_markup: plain}
   adult_literacy_foundations.yaml: {<<: *en_us, math_markup: plain}
+  uscis_civics_2025.yaml: {<<: *en_us, math_markup: plain}
+  credit_reports_and_scores.yaml: {<<: *en_us, math_markup: plain}
+  everyday_health_and_safety.yaml: {<<: *en_us, math_markup: plain}
