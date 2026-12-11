@@ -34,6 +34,7 @@ const topicKindLabels = {
   'art_music': 'Art and music',
   'sport': 'Sport',
   'game': 'Game',
+  'language': 'Language',
 };
 
 /// Who runs an outside site, and what we may do with it (plan §11).

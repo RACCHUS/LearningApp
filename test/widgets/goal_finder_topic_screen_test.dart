@@ -80,6 +80,18 @@ final _files = {
         'checked': {'on': '2026-12-11', 'by': 'ai', 'check_by': '2027-06-11'},
       },
       {
+        'id': 'not-yet',
+        'name': 'Civics course',
+        'spoken': 'Civics course',
+        'picture': '🏛️',
+        'kind': 'life_test',
+        'region': 'US',
+        'credential': null,
+        'free_ways': <Object>[],
+        'ours': {'goal': 'not-in-the-catalog-yet'},
+        'checked': {'on': '2026-12-11', 'by': 'ai', 'check_by': '2027-06-11'},
+      },
+      {
         'id': 'hunting',
         'name': 'Hunter education',
         'spoken': 'Hunter education',
@@ -233,6 +245,13 @@ void main() {
     expect(need.words, 'Hunter education');
     expect(need.path, 'topic page → Hunter education');
     expect(find.byKey(const Key('ask-us-asked')), findsOneWidget);
+  });
+
+  testWidgets('a goal of ours that is not in the catalog yet counts as '
+      'nothing of ours', (tester) async {
+    await pump(tester, 'not-yet', requests: true);
+    expect(find.text('In LearningApp'), findsNothing);
+    expect(find.byKey(const Key('ask-us-button')), findsOneWidget);
   });
 
   testWidgets('an unknown topic offers Help me figure it out', (tester) async {
