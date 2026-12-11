@@ -18,6 +18,14 @@
       "attribution_required": false,
       "notes": "Credit the agency anyway. Check that the page is not marked as third-party material (some government pages include copyrighted images or text)."
     },
+    "public_domain": {
+      "name": "Public domain (placed there by its authors)",
+      "max_uses": ["link", "reference", "quote", "adapt", "redistribute", "ai_transform"],
+      "commercial_ok": true,
+      "share_alike": false,
+      "attribution_required": false,
+      "notes": "Credit the authors and the source anyway, and say what was changed. Record the page that puts it in the public domain as the evidence."
+    },
     "cc_by_4": {
       "name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
       "max_uses": ["link", "reference", "quote", "adapt", "redistribute", "ai_transform"],
@@ -381,6 +389,23 @@
       "status": "approved",
       "decided_by": "AI 2026-12-08 under the owner's delegation, within the next-steps plan the owner accepted (NS-5: schools and programs)",
       "notes": "Imported by tool/catalog_scorecard.py (pinned SHA-256 of both bulk zips) into private tables; learners read it through get_programs_for_occupation and search_programs behind content.schools_and_programs. No ranking; suppressed values stay null. No ai_transform."
+    },
+    {
+      "id": "ipip-orvis",
+      "publisher": "International Personality Item Pool (IPIP), Oregon Research Institute",
+      "title": "Oregon Vocational Interest Scales (ORVIS)",
+      "url_prefixes": ["https://ipip.ori.org/"],
+      "license": "public_domain",
+      "license_evidence": {
+        "url": "https://ipip.ori.org/newPermission.htm",
+        "checked_at": "2026-12-10",
+        "statement": "Because the IPIP has been placed in the public domain, permission has already been automatically granted for any person to use IPIP items, scales, and inventories for any purpose, commercial or non-commercial"
+      },
+      "allowed_uses": ["link", "reference", "quote", "adapt", "redistribute"],
+      "attribution": "Based on the Oregon Vocational Interest Scales (ORVIS), public-domain items from the International Personality Item Pool (ipip.ori.org); Pozzebon, Visser, Ashton, Lee and Goldberg (2010), Journal of Personality Assessment 92, 168-174. Changes: {changes}.",
+      "status": "approved",
+      "decided_by": "AI 2026-12-10 under the owner's delegation, within the figure-it-out plan the owner accepted (§10.1, FIO-11)",
+      "notes": "Used for the quick interest quiz (lib/models/goal_finder/interest_quiz.dart): 24 of the 92 items (three per scale, from https://ipip.ori.org/newORVISKey.htm, all +keyed), reworded plainly, on a five-face scale, scored on the device. Shortened and reworded, so it is not validated: shown as 'a quick guide, not a test'. The scale-to-RIASEC mapping is ours. No ai_transform. Not the O*NET Interest Profiler, which is only linked."
     }
   ]
 }
