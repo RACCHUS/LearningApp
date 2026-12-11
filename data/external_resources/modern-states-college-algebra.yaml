@@ -24,7 +24,7 @@ pays_exam_fee:
   exam: CLEP
   fee_usd: 97
   condition: pass the course
-  not_covered: test centre or online proctoring fee
+  not_covered: any test centre or remote proctoring administration fee
   source_url: https://modernstates.org/faq/
   fee_source_url: https://clep.collegeboard.org/register-for-an-exam
 targets:
@@ -47,5 +47,9 @@ unknown:
 - Which sections end in practice questions; the map leaves practice unknown per section.
 authored_by: ai-drafted-by-claude
 review:
-  status: pending
+  status: approved
+  reviewer_kind: ai
+  reviewer_model: claude-sonnet-5-5
+  reviewed_on: '2026-12-10'
+  notes: 'Independent AI review (different model from the author) of the record and map against the publisher''s pages. First pass: changes required (not-covered fee wording). Second pass: approved. Modern States returns 403 to automated fetches, so its page facts rest on the author''s browser captures; the reviewer confirmed the $97 CLEP fee on College Board''s page. Evidence: data/external_resources/reviews/2026-12-10_modern-states-clep.json'
 selection_note: 'Pilot P1 (EX-0, 2026-11-25), re-read 2026-12-10 for FIO-9 (figure-it-out plan §6.4): the course page and FAQ were read in a browser, including the full module list the map is built from. Chosen because it is aligned to the same exam blueprint and its voucher removes the exam fee, a direct learner benefit.'
