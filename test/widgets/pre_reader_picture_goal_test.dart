@@ -8,6 +8,7 @@ import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/picture_goal_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
 import 'package:learning_pwa/providers/site_feature_provider.dart';
+import 'package:learning_pwa/screens/literacy/basics_check_screen.dart';
 import 'package:learning_pwa/screens/literacy/foundational_literacy_screen.dart';
 import 'package:learning_pwa/screens/literacy/what_do_you_want_screen.dart';
 import 'package:learning_pwa/services/picture_path_sounds/picture_path_sounds.dart';
@@ -59,6 +60,11 @@ GoRouter _router(String initial) => GoRouter(
     GoRoute(
       path: '/literacy/who',
       builder: (context, state) => const Scaffold(body: Text('Who page')),
+    ),
+    GoRoute(
+      path: BasicsCheckScreen.path,
+      builder: (context, state) =>
+          const Scaffold(body: Text('Basics check page')),
     ),
     GoRoute(
       path: WhatDoYouWantScreen.path,
@@ -419,11 +425,47 @@ void main() {
     expect(speech.spoken.first, FoundationalLiteracyScreen.startPrompt);
     await tap(tester, 'literacy-more');
     expect(find.byKey(const Key('literacy-tile-want')), findsNothing);
+    expect(find.byKey(const Key('literacy-tile-basics-check')), findsNothing);
     r.go(WhatDoYouWantScreen.path);
     await tester.pumpAndSettle();
     expect(r.state.uri.path, '/literacy');
     expect(find.byKey(const Key('literacy-tile-goal-drive')), findsNothing);
   });
+
+  for (final track in PreReaderTrack.values) {
+    for (final (name, size) in [
+      ('phone', const Size(375, 667)),
+      ('desktop', const Size(1280, 900)),
+    ]) {
+      testWidgets('${track.name} at $name width: The basics on More opens the '
+          'basics check, with nothing to scroll', (tester) async {
+        SharedPreferences.setMockInitialValues({
+          ..._firstTryDone(),
+          PictureGoalNotifier.key: 'drive',
+        });
+        final r = await pump(tester, track: track, size: size);
+        await tap(tester, 'literacy-more');
+        final more = tester.allWidgets
+            .map((w) => w.key)
+            .whereType<ValueKey<String>>()
+            .map((k) => k.value)
+            .where(
+              (k) => k.startsWith('literacy-tile-') && !k.contains('speak'),
+            )
+            .toList();
+        expect(more, contains('literacy-tile-basics-check'));
+        expectAllOnScreen(tester, more, size);
+
+        await tap(tester, 'literacy-tile-speak-basics-check');
+        expect(
+          speech.spoken.last,
+          'Pictures and sound: letters, sounds and numbers.',
+        );
+        await tap(tester, 'literacy-tile-basics-check');
+        expect(r.state.uri.path, BasicsCheckScreen.path);
+      });
+    }
+  }
 
   testWidgets('a child is learning: the question is skipped', (tester) async {
     SharedPreferences.setMockInitialValues({

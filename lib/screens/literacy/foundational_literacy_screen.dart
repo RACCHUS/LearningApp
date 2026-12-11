@@ -6,8 +6,10 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/literacy/picture_goal.dart';
 import 'package:learning_pwa/models/phonics_item.dart';
 import 'package:learning_pwa/models/pre_reader_profile.dart';
+import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/picture_goal_provider.dart';
 import 'package:learning_pwa/providers/pre_reader_provider.dart';
+import 'package:learning_pwa/screens/literacy/basics_check_screen.dart';
 import 'package:learning_pwa/screens/literacy/watch_how_screen.dart';
 import 'package:learning_pwa/services/picture_path_sounds/picture_path_sounds.dart';
 import 'package:learning_pwa/services/community/field_pilot_service.dart';
@@ -150,6 +152,17 @@ const LiteracyHubTile literacyWantTile = LiteracyHubTile(
   spokenName: PictureGoalWords.tileSpoken,
   icon: Icons.explore_rounded,
   route: '/literacy/want',
+);
+
+/// "The basics" on the More page: opens the basics check (figure-it-out plan
+/// §10.2, FIO-11), on both tracks, only while `learning.goal_finder` is on.
+const LiteracyHubTile literacyBasicsCheckTile = LiteracyHubTile(
+  id: 'basics-check',
+  section: LiteracyHubSection.diagnostic,
+  label: 'The basics',
+  spokenName: 'Pictures and sound: letters, sounds and numbers.',
+  icon: Icons.stars_rounded,
+  route: BasicsCheckScreen.path,
 );
 
 /// The id of the learner's goal on the start screen.
@@ -425,6 +438,7 @@ class _FoundationalLiteracyScreenState
     final shown = _startTiles(track, goal).map((t) => t.id).toSet();
     return [
       if (ref.read(pictureGoalsOfferedProvider)) literacyWantTile,
+      if (ref.read(goalFinderEnabledProvider)) literacyBasicsCheckTile,
       ..._allTiles.where((t) => !shown.contains(t.id)),
     ];
   }
