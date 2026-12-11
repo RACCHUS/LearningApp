@@ -14,7 +14,7 @@ select is(
      from private.site_feature_controls
     where feature_key = 'learning.ai_chat_handoff'),
   row(false, false, 'release', 'experimental')::text,
-  'learning.ai_chat_handoff is seeded off and not release-ready (20261213500000)');
+  'learning.ai_chat_handoff is seeded off and not release-ready (20261213530000)');
 
 select is(
   (get_site_feature_snapshot() -> 'learning.ai_chat_handoff' ->> 'enabled')::boolean,
