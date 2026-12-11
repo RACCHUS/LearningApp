@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 280 immutable migrations
--- Generated: 2026-12-11T21:26:38.696959Z
+-- Generated: 2026-12-11T21:37:51.800896Z
 -- ====================================================================
 
 BEGIN;
@@ -101045,7 +101045,7 @@ FROM before b JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213580000', 'claude_master_switch_and_builder') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [280/280] Migration: 20261213590000_pay_and_demand.sql
+-- [280/280] Migration: 20261213600000_pay_and_demand.sql
 -- --------------------------------------------------------------------
 -- Typical pay and job openings from BLS (GJ-4,
 -- docs/product/CHOOSING_GOALS_AND_AFTER_LEARNING.md Part 4).
@@ -101855,7 +101855,7 @@ $$;
 REVOKE ALL ON FUNCTION public.get_pay_and_demand(text[]) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_pay_and_demand(text[]) TO anon, authenticated;
 
-INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213590000', 'pay_and_demand') ON CONFLICT (version) DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213600000', 'pay_and_demand') ON CONFLICT (version) DO NOTHING;
 
 COMMIT;
 

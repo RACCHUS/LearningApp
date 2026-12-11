@@ -5,7 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../models/pathways/pay_and_demand.dart';
 
 /// Reads typical pay and job openings (`get_pay_and_demand`, migration
-/// 20261213590000). The read returns nothing while `content.pay_and_demand`
+/// 20261213600000). The read returns nothing while `content.pay_and_demand`
 /// is off, and no pay for a stated age under 18.
 ///
 /// Job lists ask for one job per row: lookups made in the same frame go to

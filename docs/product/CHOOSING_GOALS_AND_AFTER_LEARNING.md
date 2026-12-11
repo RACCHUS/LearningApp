@@ -60,7 +60,7 @@ This is public information, not personal financial advice. The wording must neve
 
 ## Part 4A. GJ-4 as built (2026-12-11)
 
-**Switch:** `content.pay_and_demand`, seeded OFF (migration `20261213590000_pay_and_demand.sql`). It stays OFF until the owner approves the words below and production holds the data.
+**Switch:** `content.pay_and_demand`, seeded OFF (migration `20261213600000_pay_and_demand.sql`). It stays OFF until the owner approves the words below and production holds the data.
 
 **Data.**
 - **Pay:** the national median annual wage per detailed SOC 2018 occupation from the BLS Occupational Employment and Wage Statistics (OEWS), **May 2025** estimates, published 15 May 2026. BLS work is a federal work in the public domain; every figure cites BLS. The file `data/pay/bls_oews_national_may_2025.json` is fetched from the BLS public data API (series `OEUN0000000000000<soc>13`) for the 867 SOC 2018 detailed codes (Census copy of the SOC list, pinned by SHA-256), reviewed in the PR and pinned by SHA-256 in `tool/catalog_bls_pay.py`. CI runs `tool/catalog_bls_pay.py --check` offline. No OOH text or photographs are used.
@@ -102,7 +102,7 @@ Every new learner-facing text, in `lib/models/pathways/pay_and_demand.dart` (`Pa
 
 ### Production import (the parent session runs it, with the owner's yes)
 
-After the PR is merged and the guarded deploy has applied `20261213590000`:
+After the PR is merged and the guarded deploy has applied `20261213600000`:
 
 1. Run the **BLS pay import (owner-approved)** workflow from `main` with `confirm_project_ref = xzvkdwebtbxlrxagtzlv` (`gh workflow run catalog-bls-pay-import.yml --ref main -f confirm_project_ref=xzvkdwebtbxlrxagtzlv`), and approve its `supabase-production-deployment` run. It runs `python tool/catalog_bls_pay.py --check`, then `python tool/catalog_bls_pay.py --import --confirm-project xzvkdwebtbxlrxagtzlv`: the wage release goes in, and the projections release already stored is published for the read.
 2. Check with the publishable key, switch still OFF: `get_pay_and_demand(['15-1252'])` returns no items (the zero-cost OFF path).

@@ -53,7 +53,7 @@ These reuse the existing classes (`private.target_version_freshness`) and extend
 | V2 software/UI | 9 months | Excel, Word, PowerPoint, Google Sheets |
 | V3 regulated/official | tied to the source's next release, required | exam rules, licence requirements, regulated FAQ answers |
 | Links | 6 months for content; a monthly automatic reachability check | official issuer and regulator pages |
-| Yearly data | the publisher's next yearly release | wage and job-demand numbers ([CHOOSING_GOALS_AND_AFTER_LEARNING.md](CHOOSING_GOALS_AND_AFTER_LEARNING.md)); item kind `labor_data_release` since GJ-4 (migration `20261213590000`), check-by = the next BLS release date |
+| Yearly data | the publisher's next yearly release | wage and job-demand numbers ([CHOOSING_GOALS_AND_AFTER_LEARNING.md](CHOOSING_GOALS_AND_AFTER_LEARNING.md)); item kind `labor_data_release` since GJ-4 (migration `20261213600000`), check-by = the next BLS release date |
 | V4 fast-moving | not authored as lessons; linked instead | unchanged |
 
 ## Part 3. What already exists
