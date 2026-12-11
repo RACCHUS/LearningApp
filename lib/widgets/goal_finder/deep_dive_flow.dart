@@ -84,6 +84,7 @@ class DeepDiveFlow extends ConsumerStatefulWidget {
     this.returnTo,
     this.planId,
     this.ownChecks = const {},
+    this.ownCheckRoutes = const {},
   });
 
   final InterviewEngine engine;
@@ -113,6 +114,12 @@ class DeepDiveFlow extends ConsumerStatefulWidget {
 
   /// Our own checks the app has (FIO-11), by id.
   final Map<String, OwnCheckBuilder> ownChecks;
+
+  /// Our own checks that are screens of their own (FIO-11), by id: the
+  /// route, where `{targetId}` is the goal picked so far. The screen pops
+  /// the interest tile ids the learner got (or nothing), which come back
+  /// like a helper's tapped tiles.
+  final Map<String, String> ownCheckRoutes;
 
   @override
   ConsumerState<DeepDiveFlow> createState() => _DeepDiveFlowState();
@@ -148,7 +155,11 @@ class _DeepDiveFlowState extends ConsumerState<DeepDiveFlow> {
 
   DigContext get _ctx => DigContext(
     inAppOn: digInAppOn(ref),
-    ours: widget.ownChecks.keys.toSet(),
+    ours: {
+      ...widget.ownChecks.keys,
+      for (final e in widget.ownCheckRoutes.entries)
+        if (!e.value.contains('{targetId}') || _picked.targetId != null) e.key,
+    },
     jobCode: _picked.jobCode,
     targetId: _picked.targetId,
     child: engine.forChild(widget.state),
@@ -180,6 +191,10 @@ class _DeepDiveFlowState extends ConsumerState<DeepDiveFlow> {
           _handOff = dives.handOff(o.id);
           _stage = _Stage.card;
         });
+      case DeepDiveOptionKind.ours
+          when widget.ownCheckRoutes.containsKey(o.id) &&
+              !widget.ownChecks.containsKey(o.id):
+        _openOwnCheck(widget.ownCheckRoutes[o.id]!);
       case DeepDiveOptionKind.ours:
         setState(() {
           _topic = topic ?? _topic;
@@ -193,6 +208,15 @@ class _DeepDiveFlowState extends ConsumerState<DeepDiveFlow> {
           targetId: _picked.targetId,
         );
         if (route != null) context.push(route);
+    }
+  }
+
+  Future<void> _openOwnCheck(String route) async {
+    final picked = await context.push<List<String>>(
+      route.replaceAll('{targetId}', _picked.targetId ?? ''),
+    );
+    if (picked != null && picked.isNotEmpty && mounted) {
+      await _result(DigTiles(picked));
     }
   }
 

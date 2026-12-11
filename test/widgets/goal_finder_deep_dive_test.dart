@@ -1,11 +1,15 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/goal_finder/deep_dive.dart';
 import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
+import 'package:learning_pwa/models/goal_finder/interview.dart';
 import 'package:learning_pwa/models/goal_finder/pending_hand_off.dart';
+import 'package:learning_pwa/models/goal_finder/question_map.dart';
 import 'package:learning_pwa/models/goal_finder/saved_plan.dart';
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
@@ -24,6 +28,7 @@ import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
 import 'package:learning_pwa/screens/learn/your_plans_screen.dart';
 import 'package:learning_pwa/services/goal_finder/pending_hand_off_store.dart';
 import 'package:learning_pwa/services/goal_finder/saved_plan_store.dart';
+import 'package:learning_pwa/widgets/goal_finder/deep_dive_flow.dart';
 import 'package:learning_pwa/widgets/goal_finder/pending_hand_off_note.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -426,5 +431,72 @@ void main() {
     await pump(tester, at: FigureItOutStart.handOffBackRoute);
     expect(find.text('Which is closest to you?'), findsOneWidget);
     expect(await pending(), isNull);
+  });
+
+  testWidgets('our own check as a screen (FIO-11) sits next to the official '
+      'one, and the tiles it gives back go into the run', (tester) async {
+    final raw = jsonDecode(_questionMap) as Map<String, dynamic>;
+    final map = QuestionMap.fromJson(raw);
+    final engine = InterviewEngine(map);
+    MapAnswer pick(String q, String a) =>
+        map.questions[q]!.answers.firstWhere((x) => x.id == a);
+    var s = InterviewState.start(map);
+    s = engine.pickOne(s, pick('step1', 'no_idea'));
+    s = engine.answer(s, const InterviewAnswer(picks: ['computers']));
+    s = engine.pickOne(s, pick('a_for', 'job'));
+    InterviewState? done;
+    final r = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => Scaffold(
+            body: SingleChildScrollView(
+              child: DeepDiveFlow(
+                engine: engine,
+                dives: DeepDiveMap.fromJson(raw),
+                state: s,
+                questionId: 'a_direction',
+                start: DigStart.topics,
+                ownCheckRoutes: const {
+                  'interest_quiz': '/quiz',
+                  'self_check': '/check/{targetId}',
+                },
+                onBestOptions: () {},
+                onDone: (next) => done = next,
+                onClose: () {},
+              ),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: '/quiz',
+          builder: (context, state) => Scaffold(
+            body: TextButton(
+              onPressed: () => context.pop(['caring', 'teaching_kids']),
+              child: const Text('Quiz done'),
+            ),
+          ),
+        ),
+      ],
+    );
+    addTearDown(r.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: overrides(),
+        child: MaterialApp.router(routerConfig: r),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tap(tester, 'dig-topic-suits_me');
+    expect(find.byKey(const Key('dig-option-interest_quiz')), findsOneWidget);
+    expect(
+      find.byKey(const Key('dig-option-interest_profiler')),
+      findsOneWidget,
+    );
+    await tap(tester, 'dig-option-interest_quiz');
+    await tester.tap(find.text('Quiz done'));
+    await tester.pumpAndSettle();
+    expect(done!.current, 'a_direction');
+    expect(done!.answers['a_enjoy']!.picks, ['caring', 'teaching_kids']);
   });
 }
