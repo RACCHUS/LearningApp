@@ -54,6 +54,29 @@ def _day(value: object, where: str, errors: list[str]) -> date | None:
         return None
 
 
+def _dates(value: object, where: str, errors: list[str]) -> None:
+    """Dates offered for reminders: 1-3 of {title (3-80), date (YYYY-MM-DD)}.
+
+    The server's private.content_dates_valid applies the same rule."""
+    if not isinstance(value, list) or not 1 <= len(value) <= 3:
+        errors.append(f"{where}: needs 1-3 dates")
+        return
+    for k, item in enumerate(value):
+        dw = f"{where}[{k}]"
+        if not isinstance(item, dict) or set(item) != {"title", "date"}:
+            errors.append(f"{dw}: needs exactly title and date")
+            continue
+        if not _text(item.get("title"), 3, 80):
+            errors.append(f"{dw}: title needs 3-80 characters")
+        raw = item.get("date")
+        try:
+            ok = isinstance(raw, str) and len(raw) == 10 and date.fromisoformat(raw).isoformat() == raw
+        except ValueError:
+            ok = False
+        if not ok:
+            errors.append(f"{dw}: date must be YYYY-MM-DD")
+
+
 def _text(value: object, low: int, high: int) -> bool:
     return isinstance(value, str) and low <= len(value.strip()) <= high
 
@@ -261,8 +284,10 @@ def check_checklists(root: Path, today: date) -> tuple[list[str], list[str]]:
             if not isinstance(item, dict):
                 errors.append(f"{iw}: must be an object")
                 continue
-            if set(item) - {"id", "text", "why", "only_if", "sources"}:
-                errors.append(f"{iw}: unknown keys {sorted(set(item) - {'id', 'text', 'why', 'only_if', 'sources'})}")
+            if set(item) - {"id", "text", "why", "only_if", "sources", "dates"}:
+                errors.append(f"{iw}: unknown keys {sorted(set(item) - {'id', 'text', 'why', 'only_if', 'sources', 'dates'})}")
+            if "dates" in item:
+                _dates(item["dates"], f"{iw}.dates", errors)
             iid = item.get("id")
             if not (isinstance(iid, str) and SLUG.match(iid) and len(iid) <= 60) or iid in ids:
                 errors.append(f"{iw}: id must be a unique slug")
@@ -374,8 +399,10 @@ def check_directory(root: Path, today: date) -> tuple[list[str], list[str]]:
             if not isinstance(entry, dict):
                 errors.append(f"{ew}: must be an object")
                 continue
-            if set(entry) - {"id", "title", "text", "link", "fallback"}:
-                errors.append(f"{ew}: unknown keys {sorted(set(entry) - {'id', 'title', 'text', 'link', 'fallback'})}")
+            if set(entry) - {"id", "title", "text", "link", "fallback", "dates"}:
+                errors.append(f"{ew}: unknown keys {sorted(set(entry) - {'id', 'title', 'text', 'link', 'fallback', 'dates'})}")
+            if "dates" in entry:
+                _dates(entry["dates"], f"{ew}.dates", errors)
             if "fallback" in entry and not _text(entry.get("fallback"), 3, 300):
                 errors.append(f"{ew}: fallback needs 3-300 characters")
             eid = entry.get("id")

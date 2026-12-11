@@ -5,9 +5,13 @@ import 'package:go_router/go_router.dart';
 import '../../models/put_to_use/learned_item.dart';
 import '../../models/put_to_use/put_to_use_texts.dart';
 import '../../models/resume/resume.dart';
+import '../../models/reminders/date_tools_texts.dart';
+import '../../providers/date_tools_provider.dart';
+import '../../providers/deadline_reminders_provider.dart';
 import '../../providers/put_it_to_use_provider.dart';
 import '../../providers/resume_provider.dart';
 import '../../theme/design_tokens.dart';
+import '../reminders/deadline_reminders_section.dart';
 
 /// "What I've learned" (`learning.learned_items`, next steps plan NS-10):
 /// what the learner says they learned, here or elsewhere. Kept in the
@@ -187,6 +191,9 @@ class _ItemMenu extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final renew = (item.kind == LearnedKind.licence || item.kind == LearnedKind.certificate) &&
+        ref.watch(dateToolsEnabledProvider) &&
+        ref.watch(deadlineRemindersEnabledProvider);
     return MenuAnchor(
       builder: (context, controller, _) => IconButton(
         key: Key('learned-item-menu-${item.id}'),
@@ -206,6 +213,19 @@ class _ItemMenu extends ConsumerWidget {
             key: Key('learned-item-resume-${item.id}'),
             onPressed: () => _addToResume(context, ref, item),
             child: const Text(PutToUseTexts.learnedAddToResume),
+          ),
+        if (renew)
+          MenuItemButton(
+            key: Key('learned-item-renew-${item.id}'),
+            onPressed: () => showDeadlineReminderDialog(
+              context,
+              ref,
+              title: DateToolsTexts.renewPrefill(item.title),
+              dueOn: renewalGuess(item.finishedOn, DateTime.now()),
+              days: const [90, 30],
+              repeatMonths: 24,
+            ),
+            child: const Text(DateToolsTexts.renewTitle),
           ),
         MenuItemButton(
           key: Key('learned-item-delete-${item.id}'),
@@ -575,4 +595,16 @@ class _LearnedItemFormState extends ConsumerState<_LearnedItemForm> {
       ),
     );
   }
+}
+
+/// A first guess at the next renewal: two years after it was earned, moved on
+/// in two-year steps until it is ahead. Null when unknown; the learner picks.
+DateTime? renewalGuess(DateTime? earned, DateTime now) {
+  if (earned == null) return null;
+  final today = DateTime(now.year, now.month, now.day);
+  var next = DateTime(earned.year + 2, earned.month, earned.day);
+  while (next.isBefore(today)) {
+    next = DateTime(next.year + 2, next.month, next.day);
+  }
+  return next.difference(today).inDays > 1095 ? null : next;
 }

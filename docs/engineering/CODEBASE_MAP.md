@@ -139,12 +139,12 @@ Gate `learning.xp_achievements`. Shown only in Progress §4 and session summarie
 
 Gate `learning.study_reminders`. Owner setup: `docs/deployment/STUDY_REMINDERS_WEB_PUSH.md`.
 <!-- map-ref path="supabase/migrations/20261115010000_study_reminders_web_push.sql" role="contract" -->
-- Contract: gated save/register RPCs and service-role `claim_due_study_reminders` / `record_push_delivery`. Legacy `public.reminders` is unused.
+- Contract: gated save/register RPCs; service-role `claim_due_study_reminders` / `record_push_delivery`. `public.reminders` is unused.
 <!-- map-ref path="lib/screens/settings/study_reminders_screen.dart" role="owner" -->
-- Owner: that screen; data in `study_reminder_service.dart`; interop `notifications/web_push_web.dart`; handler `web/push_sw.js`; sender `supabase/functions/send-study-reminders/`.
+- Owner: it and `study_reminder_service.dart`; interop `notifications/web_push_web.dart`; handler `web/push_sw.js`; sender `supabase/functions/send-study-reminders/`.
 <!-- map-ref path="supabase/tests/study_reminders_web_push_test.sql" role="test" -->
-- Tests: that pgTAP file, `dispatch_test.ts`, `study_reminders_screen_test.dart`, `study_reminder_service_test.dart`.
-- Date reminders (`learning.deadline_reminders`, ON): `deadline_reminders_section.dart`, same sender; test `federal_jobs_and_deadline_reminders_test.sql`.
+- Tests: that file, `dispatch_test.ts`, `study_reminders_screen_test`, `study_reminder_service_test`.
+- Dates (`learning.deadline_reminders`, `learning.date_tools` ON): `deadline_reminders_section.dart`, `content_date_actions.dart`; pgTAP `federal_jobs_and_deadline_reminders_test`, `date_tools_test`.
 
 ## Question scratchpad {#scratchpad}
 

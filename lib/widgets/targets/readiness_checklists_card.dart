@@ -9,6 +9,7 @@ import '../../models/readiness/readiness_checklist.dart';
 import '../../providers/readiness_checklist_provider.dart';
 import '../../theme/design_tokens.dart';
 import '../content/freshness_label.dart';
+import '../reminders/content_date_actions.dart';
 
 /// Checklists for the step after studying, on the goal page (next-steps plan
 /// NS-1, docs/ui/library.md). Suggested by goal type; the learner adds or
@@ -183,6 +184,7 @@ class _ItemDetails extends StatelessWidget {
         if (item.onlyIf case final condition?)
           Text(condition.label, style: muted?.copyWith(fontWeight: FontWeight.w600)),
         if (item.why case final why?) Text(why, style: muted),
+        if (item.dates.isNotEmpty) ContentDateActions(dates: item.dates, keyPrefix: 'checklist-item-${item.id}'),
         if (item.sources.isEmpty)
           Text('General advice', style: muted)
         else

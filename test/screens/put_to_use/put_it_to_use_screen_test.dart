@@ -20,6 +20,8 @@ import 'package:learning_pwa/services/put_to_use/learned_item_store.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/help/help_center_sheet.dart';
 import 'package:learning_pwa/widgets/library/next_steps_section.dart';
+import 'package:learning_pwa/providers/date_tools_provider.dart';
+import 'package:learning_pwa/providers/deadline_reminders_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FakeDirectory extends PathwayDirectoryService {
@@ -57,7 +59,7 @@ Future<void> settle(WidgetTester tester) async {
 }
 
 Future<FakeDirectory> pump(WidgetTester tester, String location,
-    {bool on = true, bool listOn = true, bool peopleOn = false}) async {
+    {bool on = true, bool listOn = true, bool peopleOn = false, bool datesOn = false}) async {
   tester.view.physicalSize = const Size(1000, 4000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -87,6 +89,8 @@ Future<FakeDirectory> pump(WidgetTester tester, String location,
       contentFreshnessLabelsEnabledProvider.overrideWithValue(false),
       isChildProfileProvider.overrideWithValue(false),
       pathwayDirectoryServiceProvider.overrideWithValue(directory),
+      dateToolsEnabledProvider.overrideWithValue(datesOn),
+      deadlineRemindersEnabledProvider.overrideWithValue(datesOn),
     ],
     child: MaterialApp.router(routerConfig: router),
   ));
@@ -166,6 +170,27 @@ void main() {
     expect(prompt, contains('- Pottery (Hobby or sport)'));
     expect(await DeviceLearnedItemStore('guest').list(), hasLength(1), reason: 'kept in this browser');
   });
+
+  for (final datesOn in [false, true]) {
+    testWidgets('a licence offers Remind me to renew only with the date tools on ($datesOn)', (tester) async {
+      await pump(tester, '/put-it-to-use', datesOn: datesOn);
+      await tester.tap(find.byKey(const Key('learned-items-add')));
+      await settle(tester);
+      await tester.enterText(find.byKey(const Key('learned-item-title')), 'CNA');
+      await tester.tap(find.byKey(const Key('learned-item-kind-licence')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('learned-item-save')));
+      await settle(tester);
+      await tester.tap(find.byTooltip('Options for CNA'));
+      await settle(tester);
+      expect(find.text('Remind me to renew'), datesOn ? findsOneWidget : findsNothing);
+      if (!datesOn) return;
+      await tester.tap(find.text('Remind me to renew'));
+      await settle(tester);
+      expect(find.widgetWithText(TextField, 'Renew: CNA'), findsOneWidget);
+      expect(find.text('Every 2 years'), findsOneWidget);
+    });
+  }
 
   testWidgets('a section page: tools, official links with their fallback line, and the AI words', (tester) async {
     final directory = await pump(tester, '/put-it-to-use/business');

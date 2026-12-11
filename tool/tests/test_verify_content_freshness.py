@@ -205,6 +205,22 @@ class ChecklistTests(unittest.TestCase):
         self.assertTrue(any("only_if" in e for e in errors))
         self.assertTrue(any("unique slug" in e for e in errors))
 
+    def test_item_dates_are_optional_but_checked(self):
+        good = copy.deepcopy(CHECKLISTS)
+        good["checklists"][0]["items"][0]["dates"] = [{"title": "Federal FAFSA deadline", "date": "2028-06-30"}]
+        self.assertEqual(v.check_checklists(self.tree(good), TODAY)[0], [])
+        for dates, needle in (
+            ([], "1-3 dates"),
+            ([{"title": "x", "date": "2028-06-30"}], "title needs"),
+            ([{"title": "Deadline", "date": "2028-02-30"}], "YYYY-MM-DD"),
+            ([{"title": "Deadline", "date": "30 June 2028"}], "YYYY-MM-DD"),
+            ([{"title": "Deadline", "date": "2028-06-30", "time": "9:00"}], "exactly title and date"),
+        ):
+            bad = copy.deepcopy(CHECKLISTS)
+            bad["checklists"][0]["items"][0]["dates"] = dates
+            errors, _ = v.check_checklists(self.tree(bad), TODAY)
+            self.assertTrue(any(needle in e for e in errors), (dates, errors))
+
     def test_item_sources_must_be_listed_on_the_checklist(self):
         bad = copy.deepcopy(CHECKLISTS)
         bad["checklists"][0]["sources"] = [{"title": "Other", "url": "https://example.org/"}]
@@ -285,6 +301,15 @@ class DirectoryTests(unittest.TestCase):
         bad["sections"][0]["entries"][0]["fallback"] = "x"
         errors, _ = v.check_directory(self.tree(bad), TODAY)
         self.assertTrue(errors)
+
+    def test_entry_dates_are_optional_but_checked(self):
+        good = copy.deepcopy(DIRECTORY)
+        good["sections"][0]["entries"][0]["dates"] = [{"title": "Florida FAFSA deadline", "date": "2027-05-15"}]
+        self.assertEqual(v.check_directory(self.tree(good), TODAY)[0], [])
+        bad = copy.deepcopy(DIRECTORY)
+        bad["sections"][0]["entries"][0]["dates"] = [{"title": "Deadline", "date": "2027-5-15"}] * 4
+        errors, _ = v.check_directory(self.tree(bad), TODAY)
+        self.assertTrue(any("1-3 dates" in e for e in errors))
 
     def test_entry_links_must_be_listed_sources(self):
         bad = copy.deepcopy(DIRECTORY)
