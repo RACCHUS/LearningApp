@@ -1,0 +1,106 @@
+{
+  "records": [
+    "data/external_resources/modern-states-college-algebra.yaml",
+    "data/external_resources/modern-states-introductory-psychology.yaml"
+  ],
+  "maps": [
+    "data/resource_maps/clep-college-algebra__modern-states-college-algebra.yaml",
+    "data/resource_maps/clep-introductory-psychology__modern-states-introductory-psychology.yaml"
+  ],
+  "reviewer_model": "claude-sonnet-5-5",
+  "author_model": "claude-opus-5-5",
+  "verdict": "approved",
+  "sources": {
+    "confirmed_by_reviewer_fetch": [
+      "https://clep.collegeboard.org/register-for-an-exam ($97 plus test center or remote proctoring administration fee)"
+    ],
+    "author_browser_captures_2026-12-10": [
+      "https://modernstates.org/course/college_algebra/",
+      "https://modernstates.org/course/introductory-psychology/",
+      "https://modernstates.org/faq/"
+    ],
+    "note": "Modern States answers automated fetches with 403 (the reviewer's fetches of the FAQ and course page were refused), so module lists, collaborators, the 13+ age, the 75% rule, the voucher wording and nonprofit status rest on the author's captures of the rendered pages in a normal browser. The reviewer found no internal contradiction and every record claim matches them."
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "verdict": "changes_required",
+      "findings": [
+        {
+          "file": "both records",
+          "field": "pays_exam_fee.not_covered",
+          "ok": false,
+          "issue": "'test centre or online proctoring fee not covered' read as a certain charge; the FAQ says some test centers may charge an administration fee, and 'remote proctoring' is College Board's term.",
+          "resolution": "not_covered: any test centre or remote proctoring administration fee"
+        },
+        {
+          "file": "both records",
+          "field": "facts, access, min_age, publisher_kind, has_practice, exam/fee/condition, unknowns, wording",
+          "ok": true
+        },
+        {
+          "file": "College Algebra map",
+          "field": "method",
+          "ok": false,
+          "issue": "Did not say that not covered (3.6) means no section title matched, not that the course omits it.",
+          "resolution": "Added: Not covered means no section title matched the objective; the sections themselves were not read."
+        },
+        {
+          "file": "College Algebra map",
+          "field": "4.1",
+          "ok": false,
+          "issue": "4.1.2 Integers is the home for divisibility and prime factorizations.",
+          "resolution": "Added 4.1.2 Integers, introduces, low."
+        },
+        {
+          "file": "College Algebra map",
+          "field": "1.3 (introduces, low) and 3.6 (not covered)",
+          "ok": true
+        },
+        {
+          "file": "Psychology map",
+          "field": "2.1",
+          "ok": false,
+          "issue": "No title names neurons or action potentials; medium too high.",
+          "resolution": "2.3 set to low."
+        },
+        {
+          "file": "Psychology map",
+          "field": "2.2",
+          "ok": false,
+          "issue": "2.3 missing for autonomic divisions; 2.6 tangential.",
+          "resolution": "Added 2.3 (teaches, medium); 2.6 now introduces, low."
+        },
+        {
+          "file": "Psychology map",
+          "field": "3.1",
+          "ok": false,
+          "issue": "3.4 Perceptual Processes is a guess for thresholds and signal detection.",
+          "resolution": "3.4 set to low for 3.1 only."
+        },
+        {
+          "file": "Psychology map",
+          "field": "12.2",
+          "ok": true,
+          "issue": "Preference, not blocking: 12.3 at low reads better as introduces.",
+          "resolution": "12.3 now introduces."
+        },
+        {
+          "file": "Psychology map",
+          "field": "7.2, 8.1, 8.2, 12.1 and the rest",
+          "ok": true
+        }
+      ],
+      "advisory_not_changed": [
+        "College Algebra 2.3: only absolute-value sections match; the map cannot show partial coverage",
+        "College Algebra 1.1: nothing for scientific notation",
+        "College Algebra 2.2: 1.2.3 Quadratic Polynomials could be added for factoring"
+      ]
+    },
+    {
+      "pass": 2,
+      "verdict": "approved",
+      "notes": "Every required change confirmed; tool/verify_external_resources.py passes. No blocking findings."
+    }
+  ]
+}

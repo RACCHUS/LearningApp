@@ -24,13 +24,16 @@
     "exam": "CLEP",
     "fee_usd": 97,
     "condition": "pass the course",
-    "not_covered": "test centre or online proctoring fee",
+    "not_covered": "any test centre or remote proctoring administration fee",
     "source_url": "https://modernstates.org/faq/",
     "fee_source_url": "https://clep.collegeboard.org/register-for-an-exam"
    },
    "min_age": 13,
    "review": {
-    "status": "pending"
+    "status": "approved",
+    "reviewer_kind": "ai",
+    "reviewer_model": "claude-sonnet-5-5",
+    "reviewed_on": "2026-12-10"
    }
   },
   {
@@ -56,13 +59,16 @@
     "exam": "CLEP",
     "fee_usd": 97,
     "condition": "pass the course",
-    "not_covered": "test centre or online proctoring fee",
+    "not_covered": "any test centre or remote proctoring administration fee",
     "source_url": "https://modernstates.org/faq/",
     "fee_source_url": "https://clep.collegeboard.org/register-for-an-exam"
    },
    "min_age": 13,
    "review": {
-    "status": "pending"
+    "status": "approved",
+    "reviewer_kind": "ai",
+    "reviewer_model": "claude-sonnet-5-5",
+    "reviewed_on": "2026-12-10"
    }
   },
   {
@@ -99,7 +105,10 @@
    "target_slug": "clep-college-algebra",
    "resource_id": "modern-states-college-algebra",
    "review": {
-    "status": "pending"
+    "status": "approved",
+    "reviewer_kind": "ai",
+    "reviewer_model": "claude-sonnet-5-5",
+    "reviewed_on": "2026-12-10"
    },
    "coverage": [
     {
@@ -515,6 +524,15 @@
        "depth": "teaches",
        "has_practice": null,
        "confidence": "medium"
+      },
+      {
+       "label": "4.1.2 Integers",
+       "locator": null,
+       "start_seconds": null,
+       "end_seconds": null,
+       "depth": "introduces",
+       "has_practice": null,
+       "confidence": "low"
       },
       {
        "label": "4.1.3 Rational Numbers",
@@ -1160,7 +1178,10 @@
    "target_slug": "clep-introductory-psychology",
    "resource_id": "modern-states-introductory-psychology",
    "review": {
-    "status": "pending"
+    "status": "approved",
+    "reviewer_kind": "ai",
+    "reviewer_model": "claude-sonnet-5-5",
+    "reviewed_on": "2026-12-10"
    },
    "coverage": [
     {
@@ -1222,7 +1243,7 @@
        "end_seconds": null,
        "depth": "teaches",
        "has_practice": null,
-       "confidence": "medium"
+       "confidence": "low"
       }
      ]
     },
@@ -1230,6 +1251,15 @@
      "objective": "2.2",
      "covered": true,
      "sections": [
+      {
+       "label": "2.3 Functional Organization of the Nervous System",
+       "locator": null,
+       "start_seconds": null,
+       "end_seconds": null,
+       "depth": "teaches",
+       "has_practice": null,
+       "confidence": "medium"
+      },
       {
        "label": "2.5 Neuroanatomy",
        "locator": null,
@@ -1244,7 +1274,7 @@
        "locator": null,
        "start_seconds": null,
        "end_seconds": null,
-       "depth": "teaches",
+       "depth": "introduces",
        "has_practice": null,
        "confidence": "low"
       }
@@ -1261,7 +1291,7 @@
        "end_seconds": null,
        "depth": "teaches",
        "has_practice": null,
-       "confidence": "medium"
+       "confidence": "low"
       },
       {
        "label": "3.5 Receptor Processes – Vision, Audition",
@@ -1742,7 +1772,7 @@
        "locator": null,
        "start_seconds": null,
        "end_seconds": null,
-       "depth": "teaches",
+       "depth": "introduces",
        "has_practice": null,
        "confidence": "low"
       }

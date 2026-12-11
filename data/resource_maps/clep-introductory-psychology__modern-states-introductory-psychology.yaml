@@ -7,7 +7,11 @@ method: Matched by hand from the module list on the publisher's course page (rea
   account, so they have no links, and practice per section is unknown.
 authored_by: ai-drafted-by-claude
 review:
-  status: pending
+  status: approved
+  reviewer_kind: ai
+  reviewer_model: claude-sonnet-5-5
+  reviewed_on: '2026-12-10'
+  notes: 'Independent AI review (different model from the author) of the record and map against the publisher''s pages. First pass: changes required (confidence lowered for 2.1 and 3.1; 2.3 added for 2.2; 2.6 and 12.3 now introduce). Second pass: approved. Modern States returns 403 to automated fetches, so its page facts rest on the author''s browser captures; the reviewer confirmed the $97 CLEP fee on College Board''s page. Evidence: data/external_resources/reviews/2026-12-10_modern-states-clep.json'
 coverage:
 - objective: '1.1'
   covered: true
@@ -52,10 +56,17 @@ coverage:
     end_seconds: null
     depth: teaches
     has_practice: null
-    confidence: medium
+    confidence: low
 - objective: '2.2'
   covered: true
   sections:
+  - label: '2.3 Functional Organization of the Nervous System'
+    locator: null
+    start_seconds: null
+    end_seconds: null
+    depth: teaches
+    has_practice: null
+    confidence: medium
   - label: '2.5 Neuroanatomy'
     locator: null
     start_seconds: null
@@ -67,7 +78,7 @@ coverage:
     locator: null
     start_seconds: null
     end_seconds: null
-    depth: teaches
+    depth: introduces
     has_practice: null
     confidence: low
 - objective: '3.1'
@@ -79,7 +90,7 @@ coverage:
     end_seconds: null
     depth: teaches
     has_practice: null
-    confidence: medium
+    confidence: low
   - label: '3.5 Receptor Processes – Vision, Audition'
     locator: null
     start_seconds: null
@@ -421,7 +432,7 @@ coverage:
     locator: null
     start_seconds: null
     end_seconds: null
-    depth: teaches
+    depth: introduces
     has_practice: null
     confidence: low
 - objective: '13.1'
