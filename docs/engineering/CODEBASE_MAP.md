@@ -290,6 +290,5 @@ One page for after learning (NS-9) and the learner's own list (NS-10). Gates `le
 - Gates and list: that file; stores `lib/services/put_to_use/learned_item_store.dart`; screens `/put-it-to-use(/:door)`; words `put_to_use_texts.dart`. Server: `20261213370000_put_it_to_use.sql`; directory topics in `content/pathways/`.
 <!-- map-ref path="supabase/tests/put_it_to_use_test.sql" role="test" -->
 - Tests: that file, `test/**/put_to_use/`.
-- Every state's offices (`content.state_directory`, OFF): `lib/providers/pathway_directory_provider.dart` (state kept on the device, passed as `p_region`), `lib/widgets/pathways/pathway_state_picker.dart`; server `20261213460000_state_directory.sql`; tests `supabase/tests/state_directory_test.sql`, `test/widgets/pathways/pathway_state_picker_test.dart`.
 <!-- map-ref path="supabase/functions/usajobs-search/index.ts" role="owner" -->
 - Federal jobs (`content.federal_jobs`, OFF; setup `USAJOBS_FEDERAL_JOBS.md`): that function; app `federal_jobs_section.dart`.
