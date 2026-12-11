@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/content/content_freshness.dart';
+import 'package:learning_pwa/models/goal_finder/goal_request.dart';
 import 'package:learning_pwa/models/goal_finder/plan_card.dart';
 import 'package:learning_pwa/models/goal_finder/topic_directory.dart';
 import 'package:learning_pwa/providers/content_freshness_provider.dart';
@@ -10,6 +11,7 @@ import 'package:learning_pwa/providers/goal_finder/topic_directory_provider.dart
 import 'package:learning_pwa/providers/learning_support_controller_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 import 'package:learning_pwa/widgets/content/freshness_label.dart';
+import 'package:learning_pwa/widgets/goal_finder/ask_us_to_add_this.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 
 /// One topic of the directory (figure-it-out plan §7, FIO-10): what it is,
@@ -204,6 +206,19 @@ class _TopicBody extends ConsumerWidget {
                 ],
               ),
             ),
+        // Ask us to add this (FIO-6; only with content.goal_finder_requests
+        // on): asked by the topic's name, so the same topic searched in the
+        // interview counts once on the review list.
+        if (!entry.hasOurs) ...[
+          const SizedBox(height: DesignTokens.space3),
+          GoalRequestSection(
+            need: GoalNeed.search(
+              entry.name,
+              path: goalRequestPath(['topic page', entry.name]),
+            ),
+            askable: true,
+          ),
+        ],
         if (next.isNotEmpty) ...[
           const SizedBox(height: DesignTokens.space4),
           _Label('What usually comes next'),

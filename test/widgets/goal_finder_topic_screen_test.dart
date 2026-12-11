@@ -4,12 +4,40 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/goal_finder/goal_request.dart';
 import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/providers/content_freshness_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
+import 'package:learning_pwa/providers/goal_finder/goal_request_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/topic_directory_provider.dart';
 import 'package:learning_pwa/providers/learning_support_controller_provider.dart';
 import 'package:learning_pwa/screens/learn/topic_screen.dart';
+import 'package:learning_pwa/services/goal_finder/goal_request_service.dart';
+
+class _FakeService extends GoalRequestService {
+  final sent = <GoalNeed>[];
+
+  @override
+  Future<GoalRequestOutcome> ask(GoalNeed need) async {
+    sent.add(need);
+    return GoalRequestOutcome.sent;
+  }
+
+  @override
+  Future<List<GoalMadeLink>> madeFor(GoalNeed need) async => const [];
+}
+
+class _FakeStore extends GoalRequestStore {
+  _FakeStore() : super('test');
+
+  final askedIds = <String>{};
+
+  @override
+  Future<Set<String>> asked() async => {...askedIds};
+
+  @override
+  Future<void> rememberAsked(String needId) async => askedIds.add(needId);
+}
 
 final _files = {
   'data/directory/sources.json': jsonEncode({
@@ -81,13 +109,18 @@ final _goal = LearningTarget(
 /// One topic of the directory (figure-it-out plan §7, FIO-10).
 void main() {
   late List<Uri> opened;
+  late _FakeService service;
 
-  setUp(() => opened = []);
+  setUp(() {
+    opened = [];
+    service = _FakeService();
+  });
 
   Future<GoRouter> pump(
     WidgetTester tester,
     String id, {
     bool on = true,
+    bool requests = false,
   }) async {
     tester.view.physicalSize = const Size(900, 1800);
     tester.view.devicePixelRatio = 1;
@@ -113,6 +146,10 @@ void main() {
       ProviderScope(
         overrides: [
           goalFinderEnabledProvider.overrideWithValue(on),
+          goalFinderRequestsEnabledProvider.overrideWithValue(requests),
+          goalRequestHearsBackProvider.overrideWithValue(false),
+          goalRequestServiceProvider.overrideWithValue(service),
+          goalRequestStoreProvider.overrideWithValue(_FakeStore()),
           topicDirectoryLoaderProvider.overrideWithValue(
             (path) async => _files[path]!,
           ),
@@ -175,6 +212,27 @@ void main() {
     expect(find.byKey(const Key('topic-no-credential')), findsOneWidget);
     expect(find.byKey(const Key('topic-no-free-way')), findsOneWidget);
     expect(find.text('In LearningApp'), findsNothing);
+  });
+
+  testWidgets('Ask us to add this: only with its switch on, only when '
+      'nothing of ours exists, asked by the topic name', (tester) async {
+    await pump(tester, 'hunting');
+    expect(find.byKey(const Key('ask-us-button')), findsNothing);
+
+    await pump(tester, 'citizenship', requests: true);
+    expect(find.byKey(const Key('ask-us-button')), findsNothing);
+
+    await pump(tester, 'hunting', requests: true);
+    await tester.ensureVisible(find.byKey(const Key('ask-us-button')));
+    await tester.tap(find.byKey(const Key('ask-us-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('ask-us-send')));
+    await tester.pumpAndSettle();
+    final need = service.sent.single;
+    expect(need.kind, GoalNeedKind.search);
+    expect(need.words, 'Hunter education');
+    expect(need.path, 'topic page → Hunter education');
+    expect(find.byKey(const Key('ask-us-asked')), findsOneWidget);
   });
 
   testWidgets('an unknown topic offers Help me figure it out', (tester) async {

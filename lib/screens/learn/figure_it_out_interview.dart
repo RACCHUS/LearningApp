@@ -1393,14 +1393,18 @@ class _PlanView extends ConsumerWidget {
                   ),
                 // Ask us to add this and what was made since (FIO-6).
                 PlanCardRequest(
+                  // A picked topic asks by its name (FIO-10), unless it
+                  // has a goal of ours.
                   need: planCardNeed(
-                    jobCode: child ? null : job?.code,
+                    jobCode: child || topic != null ? null : job?.code,
                     jobTitle: job?.title,
                     goalId: goal?.id,
                     goalTitle: goal?.title,
-                    tileIds: [for (final t in engine.tiles(state)) t.id],
+                    tileIds: topic != null
+                        ? const []
+                        : [for (final t in engine.tiles(state)) t.id],
                     tilesLabel: plan.aim,
-                    searchWords: searchWords,
+                    searchWords: topic?.name ?? searchWords,
                     purpose: builder.purposes(state).lastOrNull?.label,
                   ),
                   noLessons: plan.noLessons,
