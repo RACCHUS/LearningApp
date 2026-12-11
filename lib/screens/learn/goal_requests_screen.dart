@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:learning_pwa/models/goal_finder/goal_request.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_request_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 

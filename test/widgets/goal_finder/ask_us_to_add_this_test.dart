@@ -122,9 +122,11 @@ void main() {
     testWidgets('pages outside the interview show nothing and call nothing', (
       tester,
     ) async {
-      final service = _FakeService(made: const [
-        GoalMadeLink(kind: 'goal', ref: 'g9', title: 'Nursing basics'),
-      ]);
+      final service = _FakeService(
+        made: const [
+          GoalMadeLink(kind: 'goal', ref: 'g9', title: 'Nursing basics'),
+        ],
+      );
       await tester.pumpWidget(
         _host(
           GoalRequestSection(need: _need, askable: true),
@@ -225,11 +227,7 @@ void main() {
     testWidgets('cancel sends nothing', (tester) async {
       final service = _FakeService();
       await tester.pumpWidget(
-        _host(
-          AskUsToAddThis(need: _need),
-          on: true,
-          service: service,
-        ),
+        _host(AskUsToAddThis(need: _need), on: true, service: service),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('ask-us-button')));
@@ -284,10 +282,12 @@ void main() {
         _host(
           GoalRequestSection(need: _need, askable: false),
           on: true,
-          service: _FakeService(made: const [
-            GoalMadeLink(kind: 'goal', ref: 'g9', title: 'Nursing basics'),
-            GoalMadeLink(kind: 'resource', ref: 'not-in-catalog', title: 'x'),
-          ]),
+          service: _FakeService(
+            made: const [
+              GoalMadeLink(kind: 'goal', ref: 'g9', title: 'Nursing basics'),
+              GoalMadeLink(kind: 'resource', ref: 'not-in-catalog', title: 'x'),
+            ],
+          ),
         ),
       );
       await tester.pumpAndSettle();

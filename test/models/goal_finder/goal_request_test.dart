@@ -25,8 +25,7 @@ void main() {
       );
     });
 
-    test('words are trimmed and cut to 120 characters; links are not sent',
-        () {
+    test('words are trimmed and cut to 120 characters; links are not sent', () {
       final long = GoalNeed.search('a' * 200, path: 'p');
       expect(long.words.length, goalRequestMaxWords);
       expect(GoalNeed.search('see https://x.org', path: 'p').sendable, isFalse);
@@ -146,7 +145,12 @@ void main() {
       sourceLocator: 'https://learningapp.org/admin/goal-requests',
     );
     expect(yaml, contains('- evidence_class: internal_demand'));
-    expect(yaml, contains("  metric: '\"Ask us to add this\" requests for Nurses'' aides'"));
+    expect(
+      yaml,
+      contains(
+        "  metric: '\"Ask us to add this\" requests for Nurses'' aides'",
+      ),
+    );
     expect(yaml, contains('  value: 7'));
     expect(yaml, contains('  period: 2026-12-01 to 2026-12-10'));
     expect(yaml, contains("  checked_on: '2026-12-10'"));
