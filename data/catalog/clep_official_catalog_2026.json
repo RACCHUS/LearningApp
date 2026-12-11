@@ -436,7 +436,7 @@
       "title": "History of the United States I: Early Colonization to 1877",
       "category": "History and Social Sciences",
       "destination_type": "standardized_exam",
-      "official_url": "https://clep.collegeboard.org/clep-exams/history-united-states-1",
+      "official_url": "https://clep.collegeboard.org/clep-exams/history-of-the-us-1",
       "time_limit_minutes": 90,
       "question_count_approx": 120,
       "format": "Multiple-choice",
@@ -447,7 +447,7 @@
       },
       "special_requirements": "None",
       "status": "planned",
-      "last_verified_on": "2026-11-07"
+      "last_verified_on": "2026-12-11"
     },
     {
       "source_namespace": "college_board",
@@ -456,7 +456,7 @@
       "title": "History of the United States II: 1865 to the Present",
       "category": "History and Social Sciences",
       "destination_type": "standardized_exam",
-      "official_url": "https://clep.collegeboard.org/clep-exams/history-united-states-2",
+      "official_url": "https://clep.collegeboard.org/clep-exams/history-of-the-us-2",
       "time_limit_minutes": 90,
       "question_count_approx": 120,
       "format": "Multiple-choice",
@@ -467,7 +467,7 @@
       },
       "special_requirements": "None",
       "status": "planned",
-      "last_verified_on": "2026-11-07"
+      "last_verified_on": "2026-12-11"
     },
     {
       "source_namespace": "college_board",
