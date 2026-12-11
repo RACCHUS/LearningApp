@@ -84,18 +84,7 @@ class _LifeMilestonesScreenState extends ConsumerState<LifeMilestonesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          children: [
-            const Text('🏛️', style: TextStyle(fontSize: 22)),
-            const SizedBox(width: DesignTokens.space2),
-            Text(
-              'US Life Milestones',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
+        title: const _MilestonesTitle(),
         actions: [
           IconButton(
             key: const Key('milestones-home'),
@@ -324,6 +313,62 @@ class _LifeMilestonesScreenState extends ConsumerState<LifeMilestonesScreen> {
       ),
       selectedColor: colorScheme.primary,
       onSelected: (_) => _switchCategory(category),
+    );
+  }
+}
+
+/// The top bar title. On a phone the four icons (and a back arrow) leave
+/// little room: the picture shows only when the whole title fits beside it
+/// on one line; otherwise the title wraps to two lines on its own, so it
+/// never runs under the icons.
+class _MilestonesTitle extends StatelessWidget {
+  const _MilestonesTitle();
+
+  static const _title = 'US Life Milestones';
+  static const _picture = '🏛️';
+  static const _pictureStyle = TextStyle(fontSize: 22);
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(
+      context,
+    ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        double widthOf(String text, TextStyle? textStyle) {
+          final painter = TextPainter(
+            text: TextSpan(text: text, style: textStyle),
+            textDirection: Directionality.of(context),
+            textScaler: MediaQuery.textScalerOf(context),
+            maxLines: 1,
+          )..layout();
+          final width = painter.width;
+          painter.dispose();
+          return width;
+        }
+
+        final showPicture =
+            widthOf(_picture, _pictureStyle) +
+                DesignTokens.space2 +
+                widthOf(_title, style) <=
+            constraints.maxWidth;
+        return Row(
+          children: [
+            if (showPicture) ...[
+              const Text(_picture, style: _pictureStyle),
+              const SizedBox(width: DesignTokens.space2),
+            ],
+            Flexible(
+              child: Text(
+                _title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: style,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
