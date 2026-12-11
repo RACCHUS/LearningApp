@@ -12,7 +12,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 - **RLS checks**: assertions that row-level security is enabled (`relrowsecurity`).
 - A file has a **security signal** if it has any denial, privilege or RLS check, or at least two identity switches (cross-user tests often assert that another learner's rows count as zero).
 
-**Totals:** 170 test files, 4609 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
+**Totals:** 170 test files, 4610 planned assertions, plus 5 files using `no_plan()` (counted only when run; pg_prove reports the full total in the database job).
 
 ## By area
 
@@ -28,7 +28,7 @@ Columns are **static text signals**, not proof. Read a test before relying on it
 | Feature controls & cost | 2 | 54 | 2 | 1 | 18 | 0 | 0 |
 | People & Manager mode | 4 | 465 | 4 | 0 | 223 | 19 | 3 |
 | Schema integrity | 1 | 8 | 0 | 0 | 0 | 0 | 0 |
-| Other | 82 | 2148 | 29 | 45 | 585 | 171 | 9 |
+| Other | 82 | 2149 | 29 | 45 | 585 | 171 | 9 |
 
 ## Files with no security signal
 
@@ -45,7 +45,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 - `course_subjects_test.sql` (Other, 3 assertions)
 - `device_avatar_customizer_flag_test.sql` (Other, 3 assertions)
 - `educator_profiles_flag_test.sql` (Community, educators & moderation, 2 assertions)
-- `free_first_ranking_flag_test.sql` (Other, 4 assertions)
+- `free_first_ranking_flag_test.sql` (Other, 5 assertions)
 - `goal_finder_flag_test.sql` (Other, 5 assertions)
 - `library_search_performance_test.sql` (Content, lessons & import, 3 assertions)
 - `question_scratchpad_flag_test.sql` (Other, 3 assertions)
@@ -185,7 +185,7 @@ No denial, privilege or RLS check and fewer than two identity switches. These ma
 | `device_avatar_customizer_flag_test.sql` | Other | 3 | — | 0 | 0 | 0 | 0 |
 | `external_resource_nominations_test.sql` | Other | 30 | authenticated | 8 | 14 | 4 | 1 |
 | `federal_jobs_and_deadline_reminders_test.sql` | Other | 39 | authenticated | 2 | 13 | 5 | 1 |
-| `free_first_ranking_flag_test.sql` | Other | 4 | — | 0 | 0 | 0 | 0 |
+| `free_first_ranking_flag_test.sql` | Other | 5 | — | 0 | 0 | 0 | 0 |
 | `generated_lesson_feedback_test.sql` | Other | 13 | authenticated | 4 | 6 | 1 | 0 |
 | `goal_finder_flag_test.sql` | Other | 5 | — | 0 | 0 | 0 | 0 |
 | `held_out_ai_review_test.sql` | Other | 9 | authenticated | 1 | 2 | 0 | 0 |
