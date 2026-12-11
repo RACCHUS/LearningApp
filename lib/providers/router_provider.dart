@@ -100,6 +100,7 @@ import 'package:learning_pwa/screens/concepts/concept_detail_screen.dart';
 import 'package:learning_pwa/screens/learn/start_learning_screen.dart';
 import 'package:learning_pwa/screens/learn/figure_it_out_screen.dart';
 import 'package:learning_pwa/screens/learn/interest_quiz_screen.dart';
+import 'package:learning_pwa/screens/learn/ai_chat_screen.dart';
 import 'package:learning_pwa/screens/learn/self_check_screen.dart';
 import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
 import 'package:learning_pwa/screens/learn/your_plans_screen.dart';
@@ -419,6 +420,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'figure-it-out-self-check',
         builder: (context, state) =>
             SelfCheckScreen(targetId: state.pathParameters['targetId']!),
+      ),
+      // Ask an AI chat about this (figure-it-out plan §9, FIO-12), behind
+      // learning.ai_chat_handoff: the topic and the learner's answers are in
+      // the URL fragment, which never reaches a server. Adults only; the page
+      // says it is not available while the switch is off or on a child's
+      // profile.
+      GoRoute(
+        path: '/figure-it-out/ai-chat',
+        name: 'figure-it-out-ai-chat',
+        builder: (context, state) => AiChatScreen(
+          topic: state.uri.queryParameters['topic'],
+          level: state.uri.queryParameters['level'],
+          state: state.uri.queryParameters['state'],
+        ),
       ),
       // Your plans from Help me figure it out (learning.goal_finder, FIO-3),
       // kept on this device. The screen sends you to Library while the

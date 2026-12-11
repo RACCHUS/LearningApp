@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:learning_pwa/services/account/guest_progress_adoption.dart';
 import 'package:learning_pwa/services/fast_preference_store.dart';
+import 'package:learning_pwa/services/goal_finder/ai_chat_answer_store.dart';
 import 'package:learning_pwa/services/goal_finder/pending_hand_off_store.dart';
 import 'package:learning_pwa/services/goal_finder/saved_plan_store.dart';
 import 'package:learning_pwa/services/hive_service.dart';
@@ -53,6 +54,7 @@ class LocalAccountData {
     DeviceLearnedItemStore.keyPrefix,
     SavedPlanStore.keyPrefix,
     PendingHandOffStore.keyPrefix,
+    AiChatAnswerStore.keyPrefix,
     GuestProgressAdoption.declinedKeyPrefix,
     FamilyDevice.keyPrefix,
   ];

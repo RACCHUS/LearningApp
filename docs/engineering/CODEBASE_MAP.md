@@ -25,6 +25,8 @@ Three destinations (Learn, Library, Progress). Routes live in the router; the bu
 - Contract: `lib/services/next_action_engine.dart` (content-neutral ranking), wired by `lib/providers/next_action_provider.dart`.
 <!-- map-ref path="test/services/next_action_engine_test.dart" role="test" -->
 - Tests: `test/services/next_action_engine_test.dart`, `test/providers/next_action_provider_test.dart`, `test/widgets/direct_access_rule_test.dart`.
+<!-- map-ref path="lib/models/goal_finder/ai_chat_answer.dart" role="owner" -->
+- FIO-12 (`learning.ai_chat_handoff`): `/figure-it-out/ai-chat`, `screens/learn/ai_chat_screen.dart`; paste store on device. Tests `ai_chat_answer_test`, `figure_it_out_ai_chat_test`.
 
 ## Library catalog and source filter {#library}
 
