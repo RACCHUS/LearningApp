@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/taxonomy/taxonomy.dart';
+import 'package:learning_pwa/providers/goal_finder/goal_request_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
 import 'package:learning_pwa/providers/taxonomy_provider.dart';
 import 'package:learning_pwa/screens/taxonomy/occupation_detail_screen.dart';
@@ -82,6 +83,7 @@ void main() {
               .overrideWith((ref) async => const []),
           cipCrosswalksForOccupationProvider('47-2111')
               .overrideWith((ref) async => const []),
+          goalFinderRequestsEnabledProvider.overrideWithValue(false),
         ],
         child: const MaterialApp(
           home: OccupationDetailScreen(occupationCode: '47-2111'),
@@ -98,6 +100,11 @@ void main() {
     expect(find.textContaining('Computer Science'), findsNothing);
     expect(find.textContaining('Software Engineer'), findsNothing);
     expect(find.textContaining('CIP 11.0701'), findsNothing);
+    // Nothing to study, but with content.goal_finder_requests off nothing
+    // about Ask us to add this shows (FIO-6).
+    expect(find.text('Ask us to add this'), findsNothing);
+    expect(find.text('Added since someone asked'), findsNothing);
+    expect(find.textContaining('Tell us, and'), findsNothing);
   });
 
   testWidgets('failed sections show a retry message, not raw errors',

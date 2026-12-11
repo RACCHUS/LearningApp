@@ -7,6 +7,8 @@ import '../../providers/goal_finder/goal_finder_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../models/learning_target.dart';
 import '../../models/goal_finder/figure_it_out_start.dart';
+import '../../models/goal_finder/goal_request.dart';
+import '../../widgets/goal_finder/ask_us_to_add_this.dart';
 import '../../providers/learning_target_provider.dart';
 import '../../providers/verified_destinations_provider.dart';
 import '../../providers/version_governance_provider.dart';
@@ -243,6 +245,13 @@ class TargetDetailScreen extends ConsumerWidget {
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
+                  ),
+                  // Ask us to add this (FIO-6; only with
+                  // content.goal_finder_requests on).
+                  GoalRequestSection(
+                    need: GoalNeed.goal(target.id, target.title,
+                        path: goalRequestPath(['goal page', target.title])),
+                    askable: target.isPublic,
                   ),
                   const SizedBox(height: DesignTokens.space3),
                 ],
