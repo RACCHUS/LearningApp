@@ -1,0 +1,230 @@
+# Evaluation set v1 for the Claude content builder
+# (docs/product/CLAUDE_CONTENT_BUILDER_PLAN.md §7).
+#
+# 20 topics of four kinds (math, conceptual, software, career), five each,
+# with short numbered facts written for this set (common knowledge, no text
+# copied from a source). Run it before adopting a new prompt pack version,
+# model or effort:
+#   python tool/claude_builder.py render content/builds/eval-v1 --pack practice_mcq \
+#     --inputs content/evals/claude_builder_v1.yaml --label "eval v1 practice_mcq"
+# then send it with the builder workflow, import, run `blind`, send that,
+# import, and `score --eval content/evals/claude_builder_v1.yaml`.
+# Scores per kind: share accepted by the checks, blind-answer agreement, and
+# cost per accepted item.
+version: 1
+items:
+# --- math (SymPy-checkable) ---
+- id: math-percent
+  kind: math
+  inputs:
+    course: CLEP College Mathematics
+    objective: Solve problems with percents in everyday situations
+    concept: percent decrease
+    level: foundational
+    facts:
+    - F1. A percent is a number out of 100, so 15% means 15/100.
+    - F2. A price after a p% discount is the original price times (1 - p/100).
+- id: math-linear-equation
+  kind: math
+  inputs:
+    course: CLEP College Mathematics
+    objective: Solve linear equations in one variable
+    concept: two-step linear equations
+    level: foundational
+    facts:
+    - F1. Doing the same operation to both sides of an equation keeps it true.
+    - F2. To solve ax + b = c, subtract b from both sides, then divide both sides by a.
+- id: math-probability
+  kind: math
+  inputs:
+    course: CLEP College Mathematics
+    objective: Find probabilities of simple events
+    concept: equally likely outcomes
+    level: intermediate
+    facts:
+    - F1. When all outcomes are equally likely, P(event) = (number of favorable outcomes) / (total number of outcomes).
+    - F2. A standard six-sided die has the faces 1, 2, 3, 4, 5 and 6.
+    - F3. P(not A) = 1 - P(A).
+- id: math-simple-interest
+  kind: math
+  inputs:
+    course: CLEP College Mathematics
+    objective: Apply simple interest
+    concept: simple interest formula
+    level: intermediate
+    facts:
+    - F1. Simple interest I = P * r * t, where P is the principal, r the yearly rate as a decimal and t the time in years.
+    - F2. The amount owed at the end is A = P + I.
+- id: math-median
+  kind: math
+  inputs:
+    course: CLEP College Mathematics
+    objective: Describe data with measures of center
+    concept: mean and median
+    level: intermediate
+    facts:
+    - F1. The mean is the sum of the values divided by how many values there are.
+    - F2. The median is the middle value when the values are in order; with an even number of values it is the mean of the two middle values.
+    - F3. One very large value moves the mean more than the median.
+# --- conceptual ---
+- id: concept-classical-conditioning
+  kind: conceptual
+  inputs:
+    course: CLEP Introductory Psychology
+    objective: Explain classical conditioning
+    concept: conditioned stimulus
+    level: intermediate
+    facts:
+    - F1. In classical conditioning, a neutral stimulus is paired repeatedly with an unconditioned stimulus that naturally causes a response.
+    - F2. After pairing, the once-neutral stimulus alone causes the response; it is then called the conditioned stimulus.
+    - F3. Pavlov's dogs salivated to a sound that had been paired with food.
+- id: concept-separation-of-powers
+  kind: conceptual
+  inputs:
+    course: U.S. civics
+    objective: Describe the three branches of the federal government
+    concept: separation of powers
+    level: foundational
+    facts:
+    - F1. Congress (the legislative branch) makes federal laws.
+    - F2. The President (the executive branch) carries out federal laws.
+    - F3. The federal courts (the judicial branch) decide what laws mean.
+    - F4. The President can veto a bill, and Congress can override a veto with a two-thirds vote in each chamber.
+- id: concept-supply-demand
+  kind: conceptual
+  inputs:
+    course: Introductory economics
+    objective: Predict how prices respond to changes in supply and demand
+    concept: shortage and surplus
+    level: intermediate
+    facts:
+    - F1. When the quantity people want to buy is greater than the quantity offered at a price, there is a shortage, and the price tends to rise.
+    - F2. When the quantity offered is greater than the quantity people want to buy, there is a surplus, and the price tends to fall.
+- id: concept-photosynthesis
+  kind: conceptual
+  inputs:
+    course: Everyday science
+    objective: Describe what plants need for photosynthesis
+    concept: inputs and outputs of photosynthesis
+    level: foundational
+    facts:
+    - F1. Photosynthesis uses light energy, water and carbon dioxide.
+    - F2. Photosynthesis makes sugar (glucose) and releases oxygen.
+    - F3. In most plants, photosynthesis happens mainly in the leaves.
+- id: concept-credit-utilization
+  kind: conceptual
+  inputs:
+    course: Credit reports and scores
+    objective: Explain what credit utilization is
+    concept: credit utilization ratio
+    level: foundational
+    facts:
+    - F1. Credit utilization is the share of your available revolving credit that you are using, usually shown as a percent.
+    - F2. Using $300 of a $1,000 credit limit is a utilization of 30%.
+    - F3. Lower utilization is generally better for credit scores.
+# --- software ---
+- id: software-absolute-reference
+  kind: software
+  inputs:
+    course: Excel fundamentals
+    objective: Use relative and absolute cell references
+    concept: absolute references
+    level: intermediate
+    facts:
+    - F1. A relative reference such as A1 changes when a formula is copied to another cell.
+    - F2. An absolute reference such as $A$1 does not change when the formula is copied.
+    - F3. Pressing F4 while editing a reference in Excel for Windows cycles through absolute and relative forms.
+- id: software-sum-function
+  kind: software
+  inputs:
+    course: Excel fundamentals
+    objective: Add numbers with functions
+    concept: SUM over a range
+    level: foundational
+    facts:
+    - F1. =SUM(B2:B6) adds the values in cells B2 through B6.
+    - F2. A range written as B2:B6 includes both end cells and every cell between them.
+- id: software-word-styles
+  kind: software
+  inputs:
+    course: Word fundamentals
+    objective: Format a document with styles
+    concept: heading styles
+    level: foundational
+    facts:
+    - F1. A style is a named set of formatting, such as Heading 1 or Normal.
+    - F2. Changing a style's formatting updates every paragraph that uses that style.
+    - F3. Word can build a table of contents from paragraphs that use heading styles.
+- id: software-sheets-sharing
+  kind: software
+  inputs:
+    course: Google Sheets fundamentals
+    objective: Share a spreadsheet safely
+    concept: sharing permissions
+    level: foundational
+    facts:
+    - F1. In Google Sheets, people can be given Viewer, Commenter or Editor access.
+    - F2. Viewers can see but not change the sheet; Commenters can add comments; Editors can change the content.
+- id: software-slide-master
+  kind: software
+  inputs:
+    course: PowerPoint fundamentals
+    objective: Keep slides consistent
+    concept: slide master
+    level: intermediate
+    facts:
+    - F1. The slide master holds the shared design of a presentation, such as fonts, colors and placeholder positions.
+    - F2. A change made on the slide master appears on every slide that uses its layouts.
+# --- career ---
+- id: career-star-method
+  kind: career
+  inputs:
+    course: Getting hired
+    objective: Answer behavioral interview questions
+    concept: the STAR method
+    level: foundational
+    facts:
+    - F1. STAR stands for Situation, Task, Action, Result.
+    - F2. A STAR answer describes a real past example and ends with what happened as a result.
+- id: career-resume-bullets
+  kind: career
+  inputs:
+    course: Getting hired
+    objective: Write resume bullet points
+    concept: results-focused bullets
+    level: foundational
+    facts:
+    - F1. A strong resume bullet starts with an action verb.
+    - F2. Adding a number, such as how many or how much, shows the size of a result.
+- id: career-osha-right-to-know
+  kind: career
+  inputs:
+    course: Workplace basics
+    objective: Know your basic safety rights at work
+    concept: hazard communication
+    level: foundational
+    facts:
+    - F1. Employers in the U.S. must tell workers about hazardous chemicals they work with.
+    - F2. Safety Data Sheets (SDS) describe a chemical's hazards and how to handle it safely.
+- id: career-customer-complaint
+  kind: career
+  inputs:
+    course: Customer service basics
+    objective: Handle an upset customer
+    concept: listen, acknowledge, solve
+    level: foundational
+    facts:
+    - F1. Listening fully before answering helps you understand the real problem.
+    - F2. Acknowledging the customer's feelings ("I understand this is frustrating") lowers tension.
+    - F3. Offering a clear next step, and following up, resolves the complaint.
+- id: career-pay-stub
+  kind: career
+  inputs:
+    course: Money at work
+    objective: Read a pay stub
+    concept: gross pay and net pay
+    level: foundational
+    facts:
+    - F1. Gross pay is the total earned before deductions.
+    - F2. Net pay is what is left after deductions such as taxes and benefits.
+    - F3. Net pay = gross pay - total deductions.

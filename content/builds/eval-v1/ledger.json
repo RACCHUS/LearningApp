@@ -1,0 +1,416 @@
+{
+  "batches": [],
+  "items": {
+    "practice_mcq:career-customer-complaint": {
+      "custom_id": "practice_mcq-v1-career-customer-complaint",
+      "fingerprint": "5cf830d7102a8010679894893d2e3ab3",
+      "inputs": {
+        "concept": "listen, acknowledge, solve",
+        "course": "Customer service basics",
+        "facts": [
+          "F1. Listening fully before answering helps you understand the real problem.",
+          "F2. Acknowledging the customer's feelings (\"I understand this is frustrating\") lowers tension.",
+          "F3. Offering a clear next step, and following up, resolves the complaint."
+        ],
+        "level": "foundational",
+        "objective": "Handle an upset customer"
+      },
+      "item": "career-customer-complaint",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:career-osha-right-to-know": {
+      "custom_id": "practice_mcq-v1-career-osha-right-to-know",
+      "fingerprint": "eaae724fb9224ec42bbf885c1826f925",
+      "inputs": {
+        "concept": "hazard communication",
+        "course": "Workplace basics",
+        "facts": [
+          "F1. Employers in the U.S. must tell workers about hazardous chemicals they work with.",
+          "F2. Safety Data Sheets (SDS) describe a chemical's hazards and how to handle it safely."
+        ],
+        "level": "foundational",
+        "objective": "Know your basic safety rights at work"
+      },
+      "item": "career-osha-right-to-know",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:career-pay-stub": {
+      "custom_id": "practice_mcq-v1-career-pay-stub",
+      "fingerprint": "ab583da8a0a2f235237c074dc83173ce",
+      "inputs": {
+        "concept": "gross pay and net pay",
+        "course": "Money at work",
+        "facts": [
+          "F1. Gross pay is the total earned before deductions.",
+          "F2. Net pay is what is left after deductions such as taxes and benefits.",
+          "F3. Net pay = gross pay - total deductions."
+        ],
+        "level": "foundational",
+        "objective": "Read a pay stub"
+      },
+      "item": "career-pay-stub",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:career-resume-bullets": {
+      "custom_id": "practice_mcq-v1-career-resume-bullets",
+      "fingerprint": "32e24ec48c8b9e4e6e095df423bf4f0d",
+      "inputs": {
+        "concept": "results-focused bullets",
+        "course": "Getting hired",
+        "facts": [
+          "F1. A strong resume bullet starts with an action verb.",
+          "F2. Adding a number, such as how many or how much, shows the size of a result."
+        ],
+        "level": "foundational",
+        "objective": "Write resume bullet points"
+      },
+      "item": "career-resume-bullets",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:career-star-method": {
+      "custom_id": "practice_mcq-v1-career-star-method",
+      "fingerprint": "273fca0ea2ddae029520b37f76d5bda4",
+      "inputs": {
+        "concept": "the STAR method",
+        "course": "Getting hired",
+        "facts": [
+          "F1. STAR stands for Situation, Task, Action, Result.",
+          "F2. A STAR answer describes a real past example and ends with what happened as a result."
+        ],
+        "level": "foundational",
+        "objective": "Answer behavioral interview questions"
+      },
+      "item": "career-star-method",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:concept-classical-conditioning": {
+      "custom_id": "practice_mcq-v1-concept-classical-conditioning",
+      "fingerprint": "1f4c5b6a8f6395700e369a9e819717cf",
+      "inputs": {
+        "concept": "conditioned stimulus",
+        "course": "CLEP Introductory Psychology",
+        "facts": [
+          "F1. In classical conditioning, a neutral stimulus is paired repeatedly with an unconditioned stimulus that naturally causes a response.",
+          "F2. After pairing, the once-neutral stimulus alone causes the response; it is then called the conditioned stimulus.",
+          "F3. Pavlov's dogs salivated to a sound that had been paired with food."
+        ],
+        "level": "intermediate",
+        "objective": "Explain classical conditioning"
+      },
+      "item": "concept-classical-conditioning",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:concept-credit-utilization": {
+      "custom_id": "practice_mcq-v1-concept-credit-utilization",
+      "fingerprint": "5dc5f19073337f393072ded410bc3588",
+      "inputs": {
+        "concept": "credit utilization ratio",
+        "course": "Credit reports and scores",
+        "facts": [
+          "F1. Credit utilization is the share of your available revolving credit that you are using, usually shown as a percent.",
+          "F2. Using $300 of a $1,000 credit limit is a utilization of 30%.",
+          "F3. Lower utilization is generally better for credit scores."
+        ],
+        "level": "foundational",
+        "objective": "Explain what credit utilization is"
+      },
+      "item": "concept-credit-utilization",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:concept-photosynthesis": {
+      "custom_id": "practice_mcq-v1-concept-photosynthesis",
+      "fingerprint": "af127ab0cd2cd5ab7a46fb4a9a9d74cc",
+      "inputs": {
+        "concept": "inputs and outputs of photosynthesis",
+        "course": "Everyday science",
+        "facts": [
+          "F1. Photosynthesis uses light energy, water and carbon dioxide.",
+          "F2. Photosynthesis makes sugar (glucose) and releases oxygen.",
+          "F3. In most plants, photosynthesis happens mainly in the leaves."
+        ],
+        "level": "foundational",
+        "objective": "Describe what plants need for photosynthesis"
+      },
+      "item": "concept-photosynthesis",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:concept-separation-of-powers": {
+      "custom_id": "practice_mcq-v1-concept-separation-of-powers",
+      "fingerprint": "b37325241ece9e85199a03ed63997e1c",
+      "inputs": {
+        "concept": "separation of powers",
+        "course": "U.S. civics",
+        "facts": [
+          "F1. Congress (the legislative branch) makes federal laws.",
+          "F2. The President (the executive branch) carries out federal laws.",
+          "F3. The federal courts (the judicial branch) decide what laws mean.",
+          "F4. The President can veto a bill, and Congress can override a veto with a two-thirds vote in each chamber."
+        ],
+        "level": "foundational",
+        "objective": "Describe the three branches of the federal government"
+      },
+      "item": "concept-separation-of-powers",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:concept-supply-demand": {
+      "custom_id": "practice_mcq-v1-concept-supply-demand",
+      "fingerprint": "90ec2e9f692614520d44bdc24f0609bd",
+      "inputs": {
+        "concept": "shortage and surplus",
+        "course": "Introductory economics",
+        "facts": [
+          "F1. When the quantity people want to buy is greater than the quantity offered at a price, there is a shortage, and the price tends to rise.",
+          "F2. When the quantity offered is greater than the quantity people want to buy, there is a surplus, and the price tends to fall."
+        ],
+        "level": "intermediate",
+        "objective": "Predict how prices respond to changes in supply and demand"
+      },
+      "item": "concept-supply-demand",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:math-linear-equation": {
+      "custom_id": "practice_mcq-v1-math-linear-equation",
+      "fingerprint": "dc3a491a415459d4b1d6bd2effa2a3b3",
+      "inputs": {
+        "concept": "two-step linear equations",
+        "course": "CLEP College Mathematics",
+        "facts": [
+          "F1. Doing the same operation to both sides of an equation keeps it true.",
+          "F2. To solve ax + b = c, subtract b from both sides, then divide both sides by a."
+        ],
+        "level": "foundational",
+        "objective": "Solve linear equations in one variable"
+      },
+      "item": "math-linear-equation",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:math-median": {
+      "custom_id": "practice_mcq-v1-math-median",
+      "fingerprint": "c396f26d6b8a366a978ab1c0f64b5b0d",
+      "inputs": {
+        "concept": "mean and median",
+        "course": "CLEP College Mathematics",
+        "facts": [
+          "F1. The mean is the sum of the values divided by how many values there are.",
+          "F2. The median is the middle value when the values are in order; with an even number of values it is the mean of the two middle values.",
+          "F3. One very large value moves the mean more than the median."
+        ],
+        "level": "intermediate",
+        "objective": "Describe data with measures of center"
+      },
+      "item": "math-median",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:math-percent": {
+      "custom_id": "practice_mcq-v1-math-percent",
+      "fingerprint": "a7b1814562797b434eb6f76b3d20bb27",
+      "inputs": {
+        "concept": "percent decrease",
+        "course": "CLEP College Mathematics",
+        "facts": [
+          "F1. A percent is a number out of 100, so 15% means 15/100.",
+          "F2. A price after a p% discount is the original price times (1 - p/100)."
+        ],
+        "level": "foundational",
+        "objective": "Solve problems with percents in everyday situations"
+      },
+      "item": "math-percent",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:math-probability": {
+      "custom_id": "practice_mcq-v1-math-probability",
+      "fingerprint": "791c3ddb845d11a2403f96c29dfc1b63",
+      "inputs": {
+        "concept": "equally likely outcomes",
+        "course": "CLEP College Mathematics",
+        "facts": [
+          "F1. When all outcomes are equally likely, P(event) = (number of favorable outcomes) / (total number of outcomes).",
+          "F2. A standard six-sided die has the faces 1, 2, 3, 4, 5 and 6.",
+          "F3. P(not A) = 1 - P(A)."
+        ],
+        "level": "intermediate",
+        "objective": "Find probabilities of simple events"
+      },
+      "item": "math-probability",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:math-simple-interest": {
+      "custom_id": "practice_mcq-v1-math-simple-interest",
+      "fingerprint": "670eb470a194f8ffe64a8dbf05353cb4",
+      "inputs": {
+        "concept": "simple interest formula",
+        "course": "CLEP College Mathematics",
+        "facts": [
+          "F1. Simple interest I = P * r * t, where P is the principal, r the yearly rate as a decimal and t the time in years.",
+          "F2. The amount owed at the end is A = P + I."
+        ],
+        "level": "intermediate",
+        "objective": "Apply simple interest"
+      },
+      "item": "math-simple-interest",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:software-absolute-reference": {
+      "custom_id": "practice_mcq-v1-software-absolute-reference",
+      "fingerprint": "03486359f1aec9367ef83fc763319eda",
+      "inputs": {
+        "concept": "absolute references",
+        "course": "Excel fundamentals",
+        "facts": [
+          "F1. A relative reference such as A1 changes when a formula is copied to another cell.",
+          "F2. An absolute reference such as $A$1 does not change when the formula is copied.",
+          "F3. Pressing F4 while editing a reference in Excel for Windows cycles through absolute and relative forms."
+        ],
+        "level": "intermediate",
+        "objective": "Use relative and absolute cell references"
+      },
+      "item": "software-absolute-reference",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:software-sheets-sharing": {
+      "custom_id": "practice_mcq-v1-software-sheets-sharing",
+      "fingerprint": "598c4ac2db559ac0c55cbd76953bdf68",
+      "inputs": {
+        "concept": "sharing permissions",
+        "course": "Google Sheets fundamentals",
+        "facts": [
+          "F1. In Google Sheets, people can be given Viewer, Commenter or Editor access.",
+          "F2. Viewers can see but not change the sheet; Commenters can add comments; Editors can change the content."
+        ],
+        "level": "foundational",
+        "objective": "Share a spreadsheet safely"
+      },
+      "item": "software-sheets-sharing",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:software-slide-master": {
+      "custom_id": "practice_mcq-v1-software-slide-master",
+      "fingerprint": "cbd0fe9a7c2d9e0dad0423666a6590e9",
+      "inputs": {
+        "concept": "slide master",
+        "course": "PowerPoint fundamentals",
+        "facts": [
+          "F1. The slide master holds the shared design of a presentation, such as fonts, colors and placeholder positions.",
+          "F2. A change made on the slide master appears on every slide that uses its layouts."
+        ],
+        "level": "intermediate",
+        "objective": "Keep slides consistent"
+      },
+      "item": "software-slide-master",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:software-sum-function": {
+      "custom_id": "practice_mcq-v1-software-sum-function",
+      "fingerprint": "6d13f0f43ef129b5acc576b953bab5b7",
+      "inputs": {
+        "concept": "SUM over a range",
+        "course": "Excel fundamentals",
+        "facts": [
+          "F1. =SUM(B2:B6) adds the values in cells B2 through B6.",
+          "F2. A range written as B2:B6 includes both end cells and every cell between them."
+        ],
+        "level": "foundational",
+        "objective": "Add numbers with functions"
+      },
+      "item": "software-sum-function",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    },
+    "practice_mcq:software-word-styles": {
+      "custom_id": "practice_mcq-v1-software-word-styles",
+      "fingerprint": "d20fa8442874ec959e7006398ce21f93",
+      "inputs": {
+        "concept": "heading styles",
+        "course": "Word fundamentals",
+        "facts": [
+          "F1. A style is a named set of formatting, such as Heading 1 or Normal.",
+          "F2. Changing a style's formatting updates every paragraph that uses that style.",
+          "F3. Word can build a table of contents from paragraphs that use heading styles."
+        ],
+        "level": "foundational",
+        "objective": "Format a document with styles"
+      },
+      "item": "software-word-styles",
+      "model": "claude-sonnet-5-5",
+      "pack": "practice_mcq",
+      "pack_version": 1,
+      "request_file": "requests/practice_mcq-v1-1.json",
+      "status": "pending"
+    }
+  }
+}

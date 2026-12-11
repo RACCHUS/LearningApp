@@ -1,0 +1,336 @@
+"""Tests for tool/claude_builder.py (no network, no secrets)."""
+from __future__ import annotations
+
+import copy
+import http.server
+import json
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import claude_builder as cb  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def practice_output(**changes):
+    out = {
+        "prompt": "A jacket costs $80$ dollars and is 25% off. What is the sale price?",
+        "options": ["$60$", "$55$", "$20$", "$100$"],
+        "correct_index": 0,
+        "explanation": "25% of 80 is 20, so the price is 60.",
+        "misconceptions": ["subtracted 25 dollars", "gave the discount", "added the discount"],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "support": ["F1", "F2"],
+        "verify": {"expression": "80 - Rational(25,100)*80", "options": ["60", "55", "20", "100"]},
+    }
+    out.update(changes)
+    return out
+
+
+FACTS = ["F1. A percent is a number out of 100.", "F2. A discounted price is the price times (1 - p/100)."]
+ITEM_INPUTS = {"course": "C", "objective": "O", "concept": "K", "level": "foundational", "facts": FACTS}
+
+
+def succeeded(custom_id, output, model="claude-sonnet-5-5", stop="end_turn"):
+    return {
+        "custom_id": custom_id,
+        "result": {
+            "type": "succeeded",
+            "message": {"model": model, "stop_reason": stop,
+                        "content": [{"type": "text", "text": json.dumps(output)}]},
+        },
+    }
+
+
+class PackTest(unittest.TestCase):
+    def test_repository_packs_are_valid(self):
+        self.assertEqual(cb.check_packs(), 0)
+
+    def test_pack_errors(self):
+        good = cb.find_pack("practice_mcq")
+        self.assertEqual(cb.validate_pack(good, "practice_mcq"), [])
+        cases = [
+            ({"extra": 1}, "unknown field"),
+            ({"model": "claude-fable-5-2"}, "model must be"),
+            ({"thinking": "off"}, "only for Haiku"),
+            ({"max_tokens": 32001}, "max_tokens"),
+            ({"inputs": good["inputs"] + ["unused"]}, "not used in task"),
+            ({"checks": [{"made_up": True}]}, "unknown check"),
+        ]
+        for change, expected in cases:
+            pack = copy.deepcopy(good)
+            pack.update(change)
+            errors = cb.validate_pack(pack, "practice_mcq")
+            self.assertTrue(any(expected in e for e in errors), (change, errors))
+        pack = copy.deepcopy(good)
+        del pack["output_schema"]["additionalProperties"]
+        self.assertTrue(any("additionalProperties" in e for e in cb.validate_pack(pack)))
+        pack = copy.deepcopy(good)
+        pack["output_schema"]["properties"]["prompt"]["maxLength"] = 10
+        self.assertTrue(any("maxLength" in e for e in cb.validate_pack(pack)))
+        self.assertTrue(any("must match the file name" in e for e in cb.validate_pack(good, "other")))
+
+
+class RenderTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.build = Path(self.tmp.name) / "build"
+        self.build.mkdir()
+        self.pack = cb.find_pack("practice_mcq")
+        self.items = [{"id": "one", "inputs": ITEM_INPUTS}, {"id": "two", "inputs": {**ITEM_INPUTS, "concept": "Z"}}]
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_params_use_structured_output_caching_and_no_banned_fields(self):
+        params = cb.render_params(self.pack, ITEM_INPUTS)
+        self.assertEqual(set(params), {"model", "max_tokens", "system", "messages", "thinking", "output_config"})
+        self.assertEqual(params["output_config"]["format"]["type"], "json_schema")
+        self.assertEqual(params["output_config"]["effort"], "low")
+        self.assertEqual(params["system"][0]["cache_control"], {"type": "ephemeral", "ttl": "1h"})
+        self.assertIn("<examples>", params["system"][0]["text"])
+        self.assertGreater(len(params["system"][0]["text"]), 2000, "long enough to be cached (512 tokens)")
+        content = params["messages"][0]["content"]
+        self.assertIn("F2. A discounted price", content)
+        self.assertLess(content.index("<facts>"), content.index("Write one practice question"),
+                        "long material goes above the task")
+        smoke = cb.render_params(cb.find_pack("smoke"), {"topic": "t"})
+        self.assertEqual(smoke["thinking"], {"type": "disabled"})
+
+    def test_generate_once(self):
+        first = cb.render(self.build, self.pack, self.items, "eval one")
+        self.assertIsNotNone(first)
+        data = json.loads(first.read_text(encoding="utf-8"))
+        self.assertEqual([r["custom_id"] for r in data["requests"]], ["practice_mcq-v1-one", "practice_mcq-v1-two"])
+        self.assertIsNone(cb.render(self.build, self.pack, self.items, "eval one"), "waiting items are not sent twice")
+        again = cb.render(self.build, self.pack, self.items, "eval one", include_pending=True)
+        self.assertIsNotNone(again)
+        ledger = cb.load_ledger(self.build)
+        ledger["items"]["practice_mcq:one"]["status"] = "accepted"
+        ledger["items"]["practice_mcq:two"]["status"] = "failed"
+        cb.save_ledger(self.build, ledger)
+        third = cb.render(self.build, self.pack, self.items, "eval one")
+        self.assertEqual([r["custom_id"] for r in json.loads(third.read_text(encoding="utf-8"))["requests"]],
+                         ["practice_mcq-v1-two"], "only what failed is generated again")
+        # A new pack version regenerates even accepted items.
+        newer = copy.deepcopy(self.pack)
+        newer["version"] = 2
+        self.assertNotEqual(cb.fingerprint(newer, ITEM_INPUTS), cb.fingerprint(self.pack, ITEM_INPUTS))
+        fourth = cb.render(self.build, newer, self.items[:1], "eval one")
+        self.assertEqual(json.loads(fourth.read_text(encoding="utf-8"))["requests"][0]["custom_id"], "practice_mcq-v2-one")
+
+    def test_custom_ids_fit_the_batch_rules(self):
+        cid = cb.custom_id(self.pack, "x" * 100 + " with spaces/and:colons")
+        self.assertRegex(cid, r"^[A-Za-z0-9_-]{1,64}$")
+        self.assertNotEqual(cid, cb.custom_id(self.pack, "x" * 100 + " other"))
+
+    def test_estimate_matches_the_database_formula(self):
+        # supabase/tests/claude_builder_test.sql: Sonnet 5.5, 20,000 prompt and
+        # 40,000 output tokens reserve 240,000 micro-dollars.
+        self.assertEqual(cb.reserve_micros_for_plan({"claude-sonnet-5-5": (20000, 40000)}), 240000)
+
+    def test_bad_label_is_refused(self):
+        with self.assertRaises(SystemExit):
+            cb.render(self.build, self.pack, self.items, "bad label!")
+
+
+class ImportTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.build = Path(self.tmp.name) / "build"
+        self.build.mkdir()
+        self.pack = cb.find_pack("practice_mcq")
+        items = [{"id": name, "inputs": ITEM_INPUTS} for name in ("good", "bad-key", "bad-shape", "lost", "cut")]
+        cb.render(self.build, self.pack, items, "import test")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_results_are_checked_and_recorded_with_provenance(self):
+        lines = [
+            succeeded("practice_mcq-v1-good", practice_output()),
+            succeeded("practice_mcq-v1-bad-key", practice_output(correct_index=2)),
+            succeeded("practice_mcq-v1-bad-shape", {"prompt": "only this"}),
+            {"custom_id": "practice_mcq-v1-lost", "result": {"type": "expired"}},
+            succeeded("practice_mcq-v1-cut", practice_output(), stop="max_tokens"),
+            succeeded("someone-else", practice_output()),
+        ]
+        results = Path(self.tmp.name) / "results.jsonl"
+        results.write_text("\n".join(json.dumps(line) for line in lines), encoding="utf-8")
+        summary = Path(self.tmp.name) / "summary.json"
+        summary.write_text(json.dumps({"batch": "b-1", "cost_micros": 5000, "succeeded": 4, "not_billed": 1}),
+                           encoding="utf-8")
+        counts = cb.import_results(self.build, results, summary)
+        self.assertEqual(counts, {"accepted": 1, "failed": 3, "retry": 1, "unknown": 1})
+        ledger = cb.load_ledger(self.build)
+        self.assertEqual(ledger["items"]["practice_mcq:good"]["status"], "accepted")
+        self.assertIn("SymPy: the keyed option does not equal the answer",
+                      ledger["items"]["practice_mcq:bad-key"]["problems"])
+        self.assertEqual(ledger["items"]["practice_mcq:lost"]["status"], "retry")
+        self.assertIn("stopped early: max_tokens", ledger["items"]["practice_mcq:cut"]["problems"])
+        self.assertEqual(ledger["batches"][0]["cost_micros"], 5000)
+        saved = json.loads((self.build / "outputs" / "practice_mcq" / "good.json").read_text(encoding="utf-8"))
+        self.assertEqual(saved["provenance"]["model"], "claude-sonnet-5-5")
+        self.assertEqual(saved["provenance"]["pack_version"], 1)
+        self.assertEqual(saved["provenance"]["review_status"], "pending")
+
+        # Blind answers and the score.
+        blind = cb.blind_items(self.build)
+        self.assertEqual([b["id"] for b in blind], ["good"])
+        self.assertIn("0. $60$", blind[0]["inputs"]["options"])
+        cb.render(self.build, cb.find_pack("blind_answer"), blind, "blind test")
+        blind_results = Path(self.tmp.name) / "blind.jsonl"
+        blind_results.write_text(json.dumps(succeeded(
+            "blind_answer-v1-good", {"answer_index": 0, "reason": "80 - 20"}, model="claude-haiku-5-5")),
+            encoding="utf-8")
+        cb.import_results(self.build, blind_results, None)
+        scores = cb.score(self.build)
+        self.assertEqual(scores["by_kind"]["all"]["accepted"], 1)
+        self.assertEqual(scores["by_kind"]["all"]["blind_agree"], 1)
+        self.assertEqual(scores["cost_per_accepted_micros"], 5000)
+
+
+class CheckTest(unittest.TestCase):
+    def setUp(self):
+        self.pack = cb.find_pack("practice_mcq")
+
+    def problems(self, **changes):
+        return cb.run_checks(self.pack, practice_output(**changes), ITEM_INPUTS)
+
+    def test_good_item_passes(self):
+        self.assertEqual(self.problems(), [])
+        self.assertEqual(cb.schema_problems(practice_output(), self.pack["output_schema"]), [])
+        self.assertEqual(self.problems(verify=None), [], "non-math items skip SymPy")
+
+    def test_each_check(self):
+        self.assertIn("needs exactly 4 options", self.problems(options=["a", "b", "c"], verify=None))
+        self.assertIn("two options are the same", self.problems(options=["a", "A ", "c", "d"], verify=None))
+        self.assertIn("needs 3 misconceptions, one per wrong option", self.problems(misconceptions=["x"]))
+        self.assertTrue(any("not given" in p for p in self.problems(support=["F9"])))
+        self.assertIn("names no supporting fact", self.problems(support=[]))
+        self.assertIn("uses 'all of the above'", self.problems(explanation="Pick all of the above."))
+        self.assertTrue(any("are equal" in p for p in self.problems(
+            verify={"expression": "60", "options": ["60", "Rational(120,2)", "20", "100"]})))
+
+    def test_sympy_refuses_code(self):
+        for text in ["__import__('os').system('x')", "open('f')", "x + 1", "lambda: 1", "1; 2"]:
+            with self.assertRaises(ValueError, msg=text):
+                cb._sympy_value(text)
+        self.assertEqual(str(cb._sympy_value("Rational(1,4) + sqrt(4)")), "9/4")
+
+    def test_schema_problems(self):
+        schema = self.pack["output_schema"]
+        self.assertTrue(cb.schema_problems({**practice_output(), "extra": 1}, schema))
+        self.assertTrue(cb.schema_problems(practice_output(correct_index=7), schema))
+        self.assertTrue(cb.schema_problems(practice_output(verify={"expression": 1, "options": []}), schema))
+
+
+class _Handler(http.server.BaseHTTPRequestHandler):
+    seen: list = []
+
+    def do_POST(self):  # noqa: N802 - http.server API
+        body = json.loads(self.rfile.read(int(self.headers["content-length"])))
+        _Handler.seen.append({"path": self.path, "apikey": self.headers.get("apikey"),
+                              "auth": self.headers.get("Authorization"), "body": body})
+        if body["action"] == "results":
+            reply = {"batch": body["batch"], "cost_micros": 10, "succeeded": 1, "not_billed": 0,
+                     "results": [{"custom_id": "a", "result": {"type": "succeeded"}}]}
+            status = 200
+        else:
+            reply, status = {"code": "off"}, 503
+        data = json.dumps(reply).encode("utf-8")
+        self.send_response(status)
+        self.send_header("content-type", "application/json")
+        self.send_header("content-length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def log_message(self, *args):
+        pass
+
+
+class CallTest(unittest.TestCase):
+    def test_call_sends_the_key_both_ways_and_saves_results(self):
+        server = http.server.HTTPServer(("127.0.0.1", 0), _Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        url = f"http://127.0.0.1:{server.server_port}"
+        try:
+            status, reply = cb.call_function("submit", {"label": "x", "requests": []}, url, "sb_secret_test")
+            self.assertEqual((status, reply["code"]), (503, "off"))
+            seen = _Handler.seen[-1]
+            self.assertEqual(seen["path"], "/functions/v1/claude-builder")
+            self.assertEqual(seen["apikey"], "sb_secret_test")
+            self.assertEqual(seen["auth"], "Bearer sb_secret_test")
+            with tempfile.TemporaryDirectory() as tmp:
+                import os
+                from unittest import mock
+
+                env = {"SUPABASE_URL": url, "SUPABASE_SERVICE_ROLE_KEY": "sb_secret_test"}
+                with mock.patch.dict(os.environ, env):
+                    code = cb.main(["call", "results", "--batch", "b", "--out", tmp])
+                self.assertEqual(code, 0)
+                lines = (Path(tmp) / "results.jsonl").read_text(encoding="utf-8").splitlines()
+                self.assertEqual(json.loads(lines[0])["custom_id"], "a")
+                self.assertNotIn("results", json.loads((Path(tmp) / "summary.json").read_text(encoding="utf-8")))
+        finally:
+            server.shutdown()
+            server.server_close()
+
+
+class WorkflowTest(unittest.TestCase):
+    def test_workflow_is_manual_gated_and_read_only(self):
+        wf = yaml.safe_load((ROOT / ".github/workflows/claude-builder.yml").read_text(encoding="utf-8"))
+        triggers = wf.get("on", wf.get(True))
+        self.assertEqual(set(triggers), {"workflow_dispatch"})
+        self.assertEqual(wf["permissions"], {"contents": "read"})
+        job = wf["jobs"]["builder"]
+        self.assertEqual(job["environment"], "supabase-production-deployment")
+        self.assertIn("refs/heads/main", job["if"])
+        text = json.dumps(job)
+        self.assertNotIn("ANTHROPIC", text, "the workflow never holds the Anthropic key")
+
+
+class RepositoryBuildsTest(unittest.TestCase):
+    def test_committed_request_files_match_their_packs(self):
+        for request in sorted((ROOT / "content" / "builds").glob("*/requests/*.json")):
+            data = json.loads(request.read_text(encoding="utf-8"))
+            self.assertRegex(data["label"], cb.LABEL.pattern)
+            self.assertLessEqual(len(data["requests"]), cb.MAX_REQUESTS)
+            ids = [r["custom_id"] for r in data["requests"]]
+            self.assertEqual(len(ids), len(set(ids)), request)
+            for r in data["requests"]:
+                self.assertRegex(r["custom_id"], r"^[A-Za-z0-9_-]{1,64}$")
+                p = r["params"]
+                self.assertIn(p["model"], cb.MODELS)
+                self.assertLessEqual(set(p), {"model", "max_tokens", "messages", "system", "thinking",
+                                              "output_config", "stop_sequences", "cache_control", "metadata"})
+            ledger = cb.load_ledger(request.parent.parent)
+            for r in data["requests"]:
+                entry = next(e for e in ledger["items"].values() if e["custom_id"] == r["custom_id"])
+                pack = cb.find_pack(entry["pack"])
+                if pack["version"] == entry["pack_version"]:
+                    self.assertEqual(cb.render_params(pack, entry["inputs"]), r["params"],
+                                     f"{request.name}: {r['custom_id']} no longer matches its pack")
+
+    def test_eval_set_shape(self):
+        items = cb.load_items(ROOT / "content" / "evals" / "claude_builder_v1.yaml")
+        self.assertEqual(len(items), 20)
+        kinds = {}
+        for item in items:
+            kinds[item["kind"]] = kinds.get(item["kind"], 0) + 1
+            for name in cb.find_pack("practice_mcq")["inputs"]:
+                self.assertIn(name, item["inputs"], item["id"])
+        self.assertEqual(kinds, {"math": 5, "conceptual": 5, "software": 5, "career": 5})
+
+
+if __name__ == "__main__":
+    unittest.main()

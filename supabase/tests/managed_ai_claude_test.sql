@@ -21,6 +21,10 @@ on conflict (id) do nothing;
 create temporary table ids (name text primary key, value uuid) on commit drop;
 grant all on ids to anon, authenticated;
 
+-- The master switch ai.claude is ON in production since 20261213590000; this
+-- file starts from it OFF to show it gates free AI.
+update private.site_feature_controls set enabled = false where feature_key = 'ai.claude';
+
 -- Seed and defaults.
 select is((select enabled from private.site_feature_controls where feature_key = 'ai.managed_claude'),
   false, 'ai.managed_claude is seeded OFF');

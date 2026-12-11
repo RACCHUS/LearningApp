@@ -363,6 +363,11 @@ jobs:
           "$venv/bin/python" -m pip list --format=freeze --disable-pip-version-check
           echo "CI_TEST_PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
 
+      - name: Check Claude prompt packs and test the content builder tool (no network)
+        run: |
+          "$CI_TEST_PYTHON" tool/claude_builder.py check-packs
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_claude_builder.py' -v
+
       - name: Validate CLEP content production pipeline and psychometric integrity
         run: |
           "$CI_TEST_PYTHON" tool/clep_content_pipeline.py --manifest content/clep_introductory_psychology.yaml --require-simulation
