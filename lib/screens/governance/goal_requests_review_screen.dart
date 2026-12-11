@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:learning_pwa/models/goal_finder/goal_request.dart';
+import 'package:learning_pwa/models/goal_finder/plan_card.dart';
+import 'package:learning_pwa/models/goal_finder/topic_directory.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_request_provider.dart';
+import 'package:learning_pwa/providers/goal_finder/topic_directory_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
 
 /// The owner's review list for Ask us to add this (figure-it-out plan
@@ -13,7 +17,9 @@ import 'package:learning_pwa/theme/design_tokens.dart';
 /// observation for `data/research/opportunities/`. Never shows who asked.
 /// Linking what was made marks the need made and shows it on the page the
 /// need came from. The server re-checks the admin role; this works with
-/// the switch off too, so nothing is stranded.
+/// the switch off too, so nothing is stranded. Below the requests, the
+/// topic directory's gaps (FIO-10): topics with nothing to learn from yet,
+/// each with how often it was asked for by name.
 class GoalRequestsReviewScreen extends ConsumerStatefulWidget {
   const GoalRequestsReviewScreen({super.key});
 
@@ -127,9 +133,57 @@ class _GoalRequestsReviewScreenState
                   style: theme.textTheme.bodyMedium,
                 ),
                 for (final n in items) _card(theme, n),
+                ..._gaps(theme, items),
               ],
             ),
     );
+  }
+
+  /// The directory's gaps, most asked first. A topic page asks by the
+  /// topic's name (a search need), so the counts match on that.
+  List<Widget> _gaps(ThemeData theme, List<GoalNeedReview> items) {
+    final directory = ref.watch(topicDirectoryProvider).valueOrNull;
+    if (directory == null) return const [];
+    final asked = <String, int>{
+      for (final n in items)
+        if (n.kind == GoalNeedKind.search.wire) n.key: n.requestCount,
+    };
+    int count(DirectoryEntry e) => asked[e.name.toLowerCase()] ?? 0;
+    final gaps = [...directory.gaps]
+      ..sort((a, b) => count(b).compareTo(count(a)));
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    return [
+      const SizedBox(height: DesignTokens.space5),
+      Text(
+        'Topics with nothing to learn from yet',
+        key: const Key('goal-review-gaps'),
+        style: theme.textTheme.titleMedium,
+      ),
+      Text(
+        gaps.isEmpty
+            ? 'None: every topic in the directory has a free way or a page '
+                  'of ours.'
+            : 'From the topic directory (data/directory). Add a free way '
+                  'there, or make something and link it on its request.',
+        style: muted,
+      ),
+      for (final e in gaps)
+        ListTile(
+          key: Key('goal-review-gap-${e.id}'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(e.name),
+          subtitle: Text(
+            [
+              e.kindLabel,
+              '${count(e)} request${count(e) == 1 ? '' : 's'}',
+            ].join(' · '),
+          ),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => context.push(topicRoute(e.id)),
+        ),
+    ];
   }
 
   Widget _card(ThemeData theme, GoalNeedReview n) {

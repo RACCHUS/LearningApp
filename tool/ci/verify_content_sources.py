@@ -26,6 +26,15 @@ Runbook: docs/content_intelligence/CONTENT_INGESTION_RUNBOOK.md.
    the frozen list can only shrink. ``--publish-check <manifest>`` fails for
    a manifest that still has an allowlisted discrepancy (run before publishing).
 
+7. Reuse terms recorded per source (figure-it-out plan FIO-13): ``may_copy``
+   and ``link_only`` are lists of plain sentences saying what may be copied
+   and what may only be linked to. They are required for an approved source
+   that allows copying (quote, adapt or redistribute) and names a
+   ``reuse_terms_audit``; the audit file must exist and list the source id.
+   A manifest release may add ``metadata.also_uses`` (other uses the same
+   release makes, such as ``ai_transform`` beside ``redistribute``); each is
+   checked like ``metadata.use``.
+
 Exit 0 when clean (warnings allowed), 1 on any problem.
 """
 from __future__ import annotations
@@ -113,6 +122,41 @@ def validate_registry(reg: dict) -> list[str]:
             prefixes[p] = sid
         if not s.get("url_prefixes"):
             problems.append(f"{sid}: needs at least one url prefix")
+        problems += _reuse_terms_problems(s, allowed)
+    return problems
+
+
+COPY_USES = {"quote", "adapt", "redistribute"}
+
+
+def _reuse_terms_problems(s: dict, allowed: set[str], root: Path | None = None) -> list[str]:
+    """Rule 7: what may be copied and what may only be linked to."""
+    sid = s.get("id", "?")
+    problems: list[str] = []
+    for key in ("may_copy", "link_only"):
+        if key not in s:
+            continue
+        v = s[key]
+        if not isinstance(v, list) or not v or not all(isinstance(x, str) and x.strip() for x in v):
+            problems.append(f"{sid}: {key} must be a non-empty list of sentences")
+    audit = s.get("reuse_terms_audit")
+    if audit is None:
+        return problems
+    if s.get("status") == "approved" and allowed & COPY_USES:
+        for key in ("may_copy", "link_only"):
+            if key not in s:
+                problems.append(f"{sid}: an approved source that may be copied needs {key}")
+    path = (root or REPO) / str(audit)
+    if not str(audit).startswith("data/rights_audits/") or not path.is_file():
+        problems.append(f"{sid}: reuse_terms_audit {audit!r} must be a file in data/rights_audits/")
+        return problems
+    try:
+        listed = json.loads(path.read_text(encoding="utf-8")).get("sources") or []
+    except (ValueError, AttributeError):
+        return problems + [f"{sid}: reuse_terms_audit {audit} is not a JSON object"]
+    ids = {x if isinstance(x, str) else (x or {}).get("id") for x in listed}
+    if sid not in ids:
+        problems.append(f"{sid}: reuse_terms_audit {audit} does not list this source")
     return problems
 
 
@@ -264,6 +308,14 @@ def scan(reg: dict, root: Path) -> tuple[list[str], list[str]]:
                 use = declared or "reference"
                 check_use(reg, Path(path).name, s.get("source_url"), s.get("license"),
                           use, problems, warnings)
+                also = (s.get("metadata") or {}).get("also_uses")
+                if also is not None:
+                    if not isinstance(also, list) or not also:
+                        problems.append(f"{Path(path).name}: {s.get('id')} metadata.also_uses must be a non-empty list")
+                    else:
+                        for extra in also:
+                            check_use(reg, Path(path).name, s.get("source_url"), None,
+                                      str(extra), problems, warnings)
                 all_releases.append((Path(path).name, s))
     check_pins(all_releases, problems, warnings)
     check_declared_uses(undeclared, load_allowlist(root), problems)

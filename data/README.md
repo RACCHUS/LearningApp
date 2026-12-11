@@ -7,6 +7,7 @@ This directory contains reviewed source data and fixtures. It is **not** the can
 - `catalog/` — source-backed catalog inputs and staged issuer/pathway manifests (for example Florida licensing and issuer-verified pilot data). Follow each manifest's review/provenance requirements.
 - `taxonomy/` — taxonomy source registry and source-access/rights review metadata.
 - `samples/` — lesson fixtures used by import/integration tests.
+- `source_texts/` — verbatim copies of public-domain source texts that a manifest is checked against, with retrieval URL, date and sha256 (for example `uscis-civics-2025-m1778.json`, the official 128 civics questions and answers, used by `tool/tests/test_uscis_civics_manifest.py`).
 - `source_tocs/` — tables of contents of cited open textbooks, with provenance, so tests can check that section citations name real sections (for example `openstax-psychology-1e.json`, used by `tool/tests/test_clep_psychology_citations.py`).
 - `content/` (repository root) — versioned curriculum manifests validated and ingested by the curriculum pipeline.
 - `assets/lessons/` (repository root) — bundled lesson content used by the app's lesson provider.

@@ -406,6 +406,194 @@
       "status": "approved",
       "decided_by": "AI 2026-12-10 under the owner's delegation, within the figure-it-out plan the owner accepted (§10.1, FIO-11)",
       "notes": "Used for the quick interest quiz (lib/models/goal_finder/interest_quiz.dart): 24 of the 92 items (three per scale, from https://ipip.ori.org/newORVISKey.htm, all +keyed), reworded plainly, on a five-face scale, scored on the device. Shortened and reworded, so it is not validated: shown as 'a quick guide, not a test'. The scale-to-RIASEC mapping is ours. No ai_transform. Not the O*NET Interest Profiler, which is only linked."
+    },
+    {
+      "id": "uscis",
+      "publisher": "U.S. Citizenship and Immigration Services (USCIS)",
+      "title": "USCIS citizenship study materials, including the civics test questions and answers",
+      "url_prefixes": [
+        "https://www.uscis.gov/"
+      ],
+      "license": "public_domain_us_gov",
+      "license_evidence": {
+        "url": "https://www.uscis.gov/website-policies",
+        "checked_at": "2026-12-11",
+        "statement": "Information presented on this WWW site is considered public information and may be distributed or copied. Use of appropriate byline/photo/image credit is requested."
+      },
+      "allowed_uses": [
+        "link",
+        "reference",
+        "quote",
+        "adapt",
+        "redistribute",
+        "ai_transform"
+      ],
+      "may_copy": [
+        "Text on uscis.gov, such as the 2025 and 2008 civics test questions and answers (M-1778 and the 100-question list) and the study guides, with credit to USCIS"
+      ],
+      "link_only": [
+        "Images on uscis.gov licensed to USCIS: the policy says they are not in the public domain and should not be used except as they appear on the site. LearningApp copies no images from uscis.gov",
+        "The DHS and USCIS seals and logos: never used, so nothing suggests USCIS made or endorses LearningApp",
+        "Pages of other sites linked from uscis.gov"
+      ],
+      "attribution": "Source: U.S. Citizenship and Immigration Services, {title}, {section_url}. Changes: {changes}.",
+      "reuse_terms_audit": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+      "status": "approved",
+      "decided_by": "AI 2026-12-11 under the owner's delegation (FIO-13): terms page read and quoted in data/rights_audits/2026-12-11_fio13_public_domain_sources.json; independent review by a different model data/external_resources/reviews/2026-12-11_fio13-sources.json",
+      "notes": "Under the policy's 'Multimedia Terms of Use' tab (in 'Other Policies'; checked in a browser on 2026-12-11). The page says 'public information' and 'may be distributed or copied'; with 17 U.S.C. 105 (works of the U.S. government have no copyright) that is the public-domain basis. The prefix covers the whole site because licensed images have no path of their own: LearningApp copies no images from uscis.gov. Answers that change with elections or appointments (the President, Vice President, Speaker, Chief Justice, your senators, representative and governor, your state capital) are never copied as answers: lessons point to https://www.uscis.gov/citizenship/testupdates. Not legal advice and not affiliated with USCIS."
+    },
+    {
+      "id": "cfpb",
+      "publisher": "Consumer Financial Protection Bureau (CFPB)",
+      "title": "CFPB consumer guides (Ask CFPB and Consumer Tools)",
+      "url_prefixes": [
+        "https://www.consumerfinance.gov/",
+        "https://files.consumerfinance.gov/"
+      ],
+      "license": "public_domain_us_gov",
+      "license_evidence": {
+        "url": "https://www.consumerfinance.gov/privacy/website-privacy-policy/",
+        "checked_at": "2026-12-11",
+        "statement": "Information created by the CFPB is in the public domain and you may reproduce, publish, or otherwise use it without the Bureau’s permission. Please consider appropriate citation to the Bureau as the source."
+      },
+      "allowed_uses": [
+        "link",
+        "reference",
+        "quote",
+        "adapt",
+        "redistribute",
+        "ai_transform"
+      ],
+      "may_copy": [
+        "Information created by the CFPB, such as the Ask CFPB answers and Consumer Tools guides, with credit to the Bureau. Each page used is checked for material from other organizations first (recorded in the audit)"
+      ],
+      "link_only": [
+        "Copyrighted materials created by entities outside of the Bureau, which the policy says may appear on or be linked from the site",
+        "The CFPB logo and the names Consumer Financial Protection Bureau and CFPB, which are registered trademarks: named in credits only, never as branding or endorsement",
+        "Images and videos on CFPB pages: not copied"
+      ],
+      "attribution": "Source: Consumer Financial Protection Bureau, {title}, {section_url}. Changes: {changes}.",
+      "reuse_terms_audit": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+      "status": "approved",
+      "decided_by": "AI 2026-12-11 under the owner's delegation (FIO-13): terms page read and quoted in data/rights_audits/2026-12-11_fio13_public_domain_sources.json; independent review by a different model data/external_resources/reviews/2026-12-11_fio13-sources.json",
+      "notes": "Policy section 'Copyright and trademark' (page revised December 2023, last modified 2024-12-12). Money rules and limits in the guides change (for example how often credit reports are free), so lessons built on them carry the page's last-reviewed date and are checked again at the manifest's review date. Not financial or legal advice and not affiliated with the CFPB."
+    },
+    {
+      "id": "medlineplus",
+      "publisher": "MedlinePlus, U.S. National Library of Medicine",
+      "title": "MedlinePlus public-domain content (health topic summaries, medical tests, genetics summaries, healthy recipes, NLM illustrations and videos)",
+      "url_prefixes": [
+        "https://medlineplus.gov/",
+        "https://www.nlm.nih.gov/medlineplus/"
+      ],
+      "license": "public_domain_us_gov",
+      "license_evidence": {
+        "url": "https://medlineplus.gov/about/using/usingcontent/",
+        "checked_at": "2026-12-11",
+        "statement": "Works produced by the federal government are not copyrighted under U.S. law. You may reproduce, redistribute, and link freely to non-copyrighted content, including on social media. [...] MedlinePlus information that is in the public domain includes the following areas, in both English and Spanish: MedlinePlus homepage [...] Summaries on health topic pages [...] Medical test information [...] Summaries on Genetics pages, including health condition, gene, and chromosome pages and the Help Me Understand Genetics handbook. [...] Illustrations with the \"U.S. National Library of Medicine\" watermark and credit. [...] Healthy recipes [...] MedlinePlus videos [...] Tutorials: Understanding Medical Words and Evaluating Health Information"
+      },
+      "allowed_uses": [
+        "link",
+        "reference",
+        "quote",
+        "adapt",
+        "redistribute",
+        "ai_transform"
+      ],
+      "may_copy": [
+        "Only the areas the terms page lists as public domain: the summaries on health topic pages, medical test information, the summaries on Genetics pages and the Help Me Understand Genetics handbook, healthy recipes, MedlinePlus videos, and the two tutorials. Illustrations with the NLM watermark and credit are public domain too, but this registry files every MedlinePlus image as link only (medlineplus-images), so none are copied",
+        "Credit as the page asks: \"Source: MedlinePlus, National Library of Medicine.\""
+      ],
+      "link_only": [
+        "The A.D.A.M. Medical Encyclopedia, articles and videos (registered as medlineplus-ency)",
+        "Drug monographs (American Society of Health-System Pharmacists) and herbs and supplements monographs (Natural Medicines) (registered as medlineplus-druginfo)",
+        "Images, illustrations and photos without the NLM watermark and credit, including the unattributed stock images on health topic pages (registered as medlineplus-images)",
+        "Everything on a health topic page below its summary: the lists of links to other organizations' pages",
+        "Anything labelled with another copyright holder, which the terms page says is generally near the bottom of the page"
+      ],
+      "attribution": "Source: MedlinePlus, National Library of Medicine. {title}, {section_url}. Changes: {changes}.",
+      "reuse_terms_audit": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+      "status": "approved",
+      "decided_by": "AI 2026-12-11 under the owner's delegation (FIO-13): terms page read and quoted in data/rights_audits/2026-12-11_fio13_public_domain_sources.json; independent review by a different model data/external_resources/reviews/2026-12-11_fio13-sources.json",
+      "notes": "Health is high stakes (ingestion plan v1.2 §9.2, T3): lessons built on these summaries stay teaching-only, with no graded checks, until a person reviews them. The longer prefixes below register the copyrighted parts of the site as link only. The terms also forbid framing MedlinePlus so it appears under another address, and loading its copyrighted content into a health IT system. Not medical advice and not endorsed by NLM."
+    },
+    {
+      "id": "medlineplus-ency",
+      "publisher": "A.D.A.M., Inc., via MedlinePlus",
+      "title": "A.D.A.M. Medical Encyclopedia on MedlinePlus",
+      "url_prefixes": [
+        "https://medlineplus.gov/ency/",
+        "https://medlineplus.gov/spanish/ency/",
+        "https://www.nlm.nih.gov/medlineplus/ency/",
+        "https://www.nlm.nih.gov/medlineplus/spanish/ency/"
+      ],
+      "license": "proprietary",
+      "license_evidence": {
+        "url": "https://medlineplus.gov/about/using/usingcontent/",
+        "checked_at": "2026-12-11",
+        "statement": "The following materials on MedlinePlus, in both English and Spanish, are protected by U.S. copyright laws: Any content from the A.D.A.M. Medical Encyclopedia, including but not limited to articles and videos"
+      },
+      "allowed_uses": [
+        "link",
+        "reference"
+      ],
+      "attribution": "{title}, A.D.A.M. Medical Encyclopedia, MedlinePlus, {section_url}.",
+      "reuse_terms_audit": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+      "status": "approved",
+      "decided_by": "AI 2026-12-11: link and reference only, as the terms page requires (FIO-13)",
+      "notes": "\"It is allowable to make single direct links to the materials listed above.\" Never copied, paraphrased closely or pasted into an AI chat."
+    },
+    {
+      "id": "medlineplus-druginfo",
+      "publisher": "American Society of Health-System Pharmacists and Natural Medicines, via MedlinePlus",
+      "title": "MedlinePlus drug, herb and supplement information",
+      "url_prefixes": [
+        "https://medlineplus.gov/druginfo/",
+        "https://medlineplus.gov/spanish/druginfo/",
+        "https://www.nlm.nih.gov/medlineplus/druginfo/",
+        "https://www.nlm.nih.gov/medlineplus/spanish/druginfo/"
+      ],
+      "license": "proprietary",
+      "license_evidence": {
+        "url": "https://medlineplus.gov/about/using/usingcontent/",
+        "checked_at": "2026-12-11",
+        "statement": "The following materials on MedlinePlus, in both English and Spanish, are protected by U.S. copyright laws: [...] Drug monographs from the American Society of Health-System Pharmacists; Herbs and supplements monographs from Natural Medicines Comprehensive Database Consumer Version"
+      },
+      "allowed_uses": [
+        "link",
+        "reference"
+      ],
+      "attribution": "{title}, MedlinePlus, {section_url}.",
+      "reuse_terms_audit": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+      "status": "approved",
+      "decided_by": "AI 2026-12-11: link and reference only, as the terms page requires (FIO-13)",
+      "notes": "Medicine information is also high stakes (T3). Link only."
+    },
+    {
+      "id": "medlineplus-images",
+      "publisher": "Various copyright holders, via MedlinePlus",
+      "title": "Images on MedlinePlus pages",
+      "url_prefixes": [
+        "https://medlineplus.gov/images/",
+        "https://medlineplus.gov/spanish/images/",
+        "https://medlineplus.gov/ency/images/",
+        "https://www.nlm.nih.gov/medlineplus/images/"
+      ],
+      "license": "proprietary",
+      "license_evidence": {
+        "url": "https://medlineplus.gov/about/using/usingcontent/",
+        "checked_at": "2026-12-11",
+        "statement": "Images on Health Topic and Genetics pages with no attribution: These are stock images licensed expressly for MedlinePlus; you may not reproduce or redistribute these images."
+      },
+      "allowed_uses": [
+        "link",
+        "reference"
+      ],
+      "attribution": "{title}, MedlinePlus, {section_url}.",
+      "reuse_terms_audit": "data/rights_audits/2026-12-11_fio13_public_domain_sources.json",
+      "status": "approved",
+      "decided_by": "AI 2026-12-11: link only, as the terms page requires (FIO-13)",
+      "notes": "Some NLM-credited illustrations are public domain, but telling them apart needs the watermark and credit on each one, so every image here is treated as link only. LearningApp copies no MedlinePlus images."
     }
   ]
 }

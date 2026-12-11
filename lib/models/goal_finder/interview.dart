@@ -9,6 +9,7 @@ class InterviewAnswer {
     this.picks = const [],
     this.jobCode,
     this.targetId,
+    this.topicId,
     this.title,
     this.state,
     this.date,
@@ -31,7 +32,10 @@ class InterviewAnswer {
   /// A goal picked by search or from suggestions.
   final String? targetId;
 
-  /// The picked job's or goal's title, for the plan card.
+  /// A topic directory entry picked by search (FIO-10).
+  final String? topicId;
+
+  /// The picked job's, goal's or topic's name, for the plan card.
   final String? title;
 
   /// pick_state: the two-letter code.
@@ -49,6 +53,7 @@ class InterviewAnswer {
     if (picks.isNotEmpty) 'picks': picks,
     if (jobCode != null) 'job': jobCode,
     if (targetId != null) 'goal': targetId,
+    if (topicId != null) 'topic': topicId,
     if (title != null) 'title': title,
     if (state != null) 'state': state,
     if (date != null) 'date': _day(date!),
@@ -68,6 +73,7 @@ class InterviewAnswer {
       ],
       jobCode: text('job'),
       targetId: text('goal'),
+      topicId: text('topic'),
       title: text('title'),
       state: text('state'),
       date: DateTime.tryParse(text('date') ?? ''),

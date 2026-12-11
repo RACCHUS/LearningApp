@@ -77,6 +77,11 @@ flutter:
     - assets/onet/onet_31_0_job_words.json
     - assets/onet/onet_31_0_job_finder.json
     - content/figure_it_out/question_map.json
+    # Topic directory (figure-it-out plan §7, FIO-10), checked by
+    # tool/verify_topic_directory.py.
+    - data/directory/sources.json
+    - data/directory/life_tests.json
+    - data/directory/school.json
     - content/bridges/fraction_decimal.bridge.json
     - content/bridges/percent_change.bridge.json
     - content/bridges/percent_of_number.bridge.json
