@@ -237,6 +237,60 @@ class DeclaredUseTests(unittest.TestCase):
                          "content/google_sheets_fundamentals.yaml"):
             self.assertEqual(v.publish_check(root, manifest), [], manifest)
 
+    def test_also_uses_are_checked_like_use(self):
+        m = self.manifest("adapt")
+        m["source_releases"][0]["metadata"]["also_uses"] = ["ai_transform"]
+        problems, _ = self.scan({"content/m.yaml": m})
+        self.assertTrue(any("does not allow 'ai_transform'" in p for p in problems))
+        m["source_releases"][0]["metadata"]["also_uses"] = ["quote"]
+        self.assertEqual(self.scan({"content/m.yaml": m})[0], [])
+        m["source_releases"][0]["metadata"]["also_uses"] = []
+        problems, _ = self.scan({"content/m.yaml": m})
+        self.assertTrue(any("also_uses must be a non-empty list" in p for p in problems))
+
+
+class ReuseTermsTests(unittest.TestCase):
+    """Rule 7 (figure-it-out plan FIO-13): what may be copied, what may only be linked."""
+
+    def src(self, sid="uscis"):
+        return copy.deepcopy(next(s for s in REAL["sources"] if s["id"] == sid))
+
+    def test_recorded_sources_pass(self):
+        for sid in ("uscis", "cfpb", "medlineplus", "medlineplus-ency"):
+            self.assertEqual(v._reuse_terms_problems(self.src(sid), set(self.src(sid)["allowed_uses"])), [], sid)
+
+    def test_an_approved_copyable_source_needs_both_lists(self):
+        s = self.src()
+        s["status"] = "approved"
+        del s["link_only"]
+        problems = v._reuse_terms_problems(s, set(s["allowed_uses"]))
+        self.assertTrue(any("needs link_only" in p for p in problems))
+
+    def test_lists_must_hold_sentences(self):
+        s = self.src()
+        s["may_copy"] = ["", 3]
+        problems = v._reuse_terms_problems(s, set(s["allowed_uses"]))
+        self.assertTrue(any("may_copy must be a non-empty list" in p for p in problems))
+
+    def test_the_audit_must_exist_and_list_the_source(self):
+        s = self.src()
+        s["reuse_terms_audit"] = "data/rights_audits/missing.json"
+        self.assertTrue(any("must be a file" in p for p in v._reuse_terms_problems(s, set(s["allowed_uses"]))))
+        s = self.src()
+        s["id"] = "not-in-the-audit"
+        self.assertTrue(any("does not list this source" in p for p in v._reuse_terms_problems(s, set(s["allowed_uses"]))))
+
+    def test_copyrighted_medlineplus_parts_are_link_only(self):
+        for url, sid in [("https://medlineplus.gov/foodsafety.html", "medlineplus"),
+                         ("https://medlineplus.gov/ency/article/000001.htm", "medlineplus-ency"),
+                         ("https://medlineplus.gov/spanish/ency/article/000001.htm", "medlineplus-ency"),
+                         ("https://medlineplus.gov/druginfo/meds/a000001.html", "medlineplus-druginfo"),
+                         ("https://medlineplus.gov/images/FoodSafety.jpg", "medlineplus-images")]:
+            found = v.find_source(REAL, url)
+            self.assertEqual(found["id"], sid, url)
+            if sid != "medlineplus":
+                self.assertEqual(found["allowed_uses"], ["link", "reference"], url)
+
 
 if __name__ == "__main__":
     unittest.main()
