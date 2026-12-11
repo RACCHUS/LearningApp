@@ -4,7 +4,7 @@ import 'package:learning_pwa/models/goal_finder/interview.dart';
 /// in), from the address: `?plan=` reopens a saved plan; `?goal=&title=`
 /// comes from a goal page (`&ask=leads` for "What does this lead to?");
 /// `?job=&title=` from a job page; `?area=` (tile ids) from a field of
-/// study. Anything that doesn't fit the question map starts at Step 1.
+/// study; `?handoff=back` comes back from a hand-off. Anything that doesn't fit the question map starts at Step 1.
 class FigureItOutStart {
   const FigureItOutStart({
     this.planId,
@@ -13,7 +13,11 @@ class FigureItOutStart {
     this.jobCode,
     this.title,
     this.areas = const [],
+    this.handOffBack = false,
   });
+
+  /// Back from a hand-off (plan §4.3): "I'm back: what did you find?".
+  static const handOffBackRoute = '/figure-it-out?handoff=back';
 
   factory FigureItOutStart.fromQuery(Map<String, String> q) {
     String? text(String key) {
@@ -31,6 +35,7 @@ class FigureItOutStart {
         for (final a in (q['area'] ?? '').split(','))
           if (a.trim().isNotEmpty) a.trim(),
       ],
+      handOffBack: q['handoff'] == 'back',
     );
   }
 
@@ -42,6 +47,9 @@ class FigureItOutStart {
   /// The goal's or job's title, shown on the plan card.
   final String? title;
   final List<String> areas;
+
+  /// Opened from "What did you find?": the pending hand-off's way back.
+  final bool handOffBack;
 
   /// The address for these choices.
   static String route({
