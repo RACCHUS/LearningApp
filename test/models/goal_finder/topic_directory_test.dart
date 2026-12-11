@@ -138,6 +138,25 @@ void main() {
     );
     expect(shipped.gaps.map((e) => e.id), contains('toefl'));
   });
+
+  test('the shipped directory: skills, hobbies and sports (wave 3)', () {
+    expect(shipped.search('budget').first.entry?.id, 'budgeting');
+    expect(shipped.search('ping pong').first.entry?.id, 'table-tennis');
+    expect(shipped.search('pickleball').first.entry?.kindLabel, 'Sport');
+    expect(shipped.search('guitar').first.entry?.kindLabel, 'Art and music');
+    final spanish = shipped.search('Spanish').first.entry!;
+    expect(spanish.kindLabel, 'Language');
+    expect(spanish.freeWays, isNotEmpty);
+    expect(
+      shipped.search('Microsoft Excel').first.entry?.goalSlug,
+      'software-excel-fundamentals',
+    );
+    final finance = shipped.entries.firstWhere(
+      (e) => e.id == 'personal-finance',
+    );
+    expect(shipped.next(finance).map((e) => e.id), contains('budgeting'));
+    expect(shipped.gaps.map((e) => e.id), contains('american-sign-language'));
+  });
 }
 
 Map<String, dynamic> _entry(

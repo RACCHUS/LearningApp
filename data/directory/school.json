@@ -3667,8 +3667,7 @@
       "name": "Personal finance",
       "also_called": [
         "Money management",
-        "Financial literacy",
-        "Budgeting"
+        "Financial literacy"
       ],
       "picture": "💵",
       "spoken": "Personal finance",
@@ -3689,7 +3688,10 @@
         "check_by": "2027-12-11"
       },
       "leads_to": [
-        "ap-business-with-personal-finance"
+        "ap-business-with-personal-finance",
+        "budgeting",
+        "credit-reports-and-scores",
+        "investing-basics"
       ]
     },
     {

@@ -28,6 +28,7 @@ class LinkCheckTests(unittest.TestCase):
     def test_directory_links_refused_to_scripts_are_unsure_not_dead(self):
         self.assertTrue(c.is_unsure(403, ["life_tests.json"]))
         self.assertTrue(c.is_unsure(503, ["life_tests.json"]))
+        self.assertTrue(c.is_unsure(405, ["skills.json"]))
         self.assertFalse(c.is_unsure(404, ["life_tests.json"]))
         self.assertFalse(c.is_unsure(403, ["life_tests.json", "question_map.json"]))
         self.assertFalse(c.is_unsure(403, ["x.companion.json"]))
@@ -38,6 +39,32 @@ class LinkCheckTests(unittest.TestCase):
             self.assertRegex(date, r"^\d{4}-\d{2}-\d{2}$", url)
             self.assertTrue(why, url)
             self.assertIn(url, urls, f"no longer cited, drop it from BLOCKS_SCRIPTS: {url}")
+
+    def test_a_head_error_is_tried_again_with_get(self):
+        calls = []
+
+        class Resp:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def fake(req, timeout):
+            calls.append(req.get_method())
+            if req.get_method() == "HEAD":
+                raise c.urllib.error.HTTPError(req.full_url, 404, "x", {}, None)
+            return Resp()
+
+        real = c.urllib.request.urlopen
+        c.urllib.request.urlopen = fake
+        try:
+            self.assertEqual(c.check("https://example.org/"), 200)
+        finally:
+            c.urllib.request.urlopen = real
+        self.assertEqual(calls, ["HEAD", "GET"])
 
     def test_dead_means_an_error_status_or_no_response(self):
         self.assertFalse(c.is_dead(200))
