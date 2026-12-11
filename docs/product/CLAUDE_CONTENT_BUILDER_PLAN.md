@@ -183,6 +183,12 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
 - **Builds** (`content/builds/`, README there):
   - `smoke`: 1 request, worst case $0.0003;
   - `eval-v1`: the 20 evaluation topics for `practice_mcq`, worst case about $0.78; the real cost is expected to be well under that.
+- **Smoke test run 2026-12-11** (switches on with migration `20261213590000`):
+  - one Haiku request, batch `eb332e5c`;
+  - ended in about 2 minutes;
+  - structured JSON output works inside a batch: the reply was valid against the schema, with `stop_reason: end_turn`;
+  - 262 prompt and 45 output tokens; real cost 25 micro-dollars ($0.000025), against 280 reserved;
+  - settled in the shared ledger under `content_builder`.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ## 7. Evaluation set (built before the pilot)
