@@ -70,7 +70,7 @@ class GoalRequestStore {
   }
 }
 
-/// Calls the four learner-facing RPCs of migration 20261213520000. Every
+/// Calls the four learner-facing RPCs of migration 20261213540000. Every
 /// one is gated on the server by `content.goal_finder_requests`; the app
 /// also skips the calls while the switch is off.
 class GoalRequestService {

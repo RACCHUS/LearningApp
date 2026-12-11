@@ -3,7 +3,7 @@
 -- the server to gate: answers and plans never leave the device. These checks
 -- fail if a goal-finder table, view, function or storage bucket is added
 -- without its own gate. The only ones are FIO-6's Ask us to add this
--- (20261213520000), gated by content.goal_finder_requests and tested in
+-- (20261213540000), gated by content.goal_finder_requests and tested in
 -- goal_finder_requests_test.sql.
 begin;
 create extension if not exists pgtap with schema extensions;

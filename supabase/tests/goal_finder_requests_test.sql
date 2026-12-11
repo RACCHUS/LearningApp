@@ -1,5 +1,5 @@
 -- pgTAP: Ask us to add this (figure-it-out plan FIO-6, migration
--- 20261213520000): the switch is checked inside the request call, bypass
+-- 20261213540000): the switch is checked inside the request call, bypass
 -- attempts fail with it off, limits, the owner's review list, report-back
 -- and linking what was made (§5.3).
 begin;

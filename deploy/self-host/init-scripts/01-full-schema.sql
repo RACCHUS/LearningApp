@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 274 immutable migrations
--- Generated: 2026-12-11T15:26:36.494838Z
+-- Generated: 2026-12-11T15:28:32.339658Z
 -- ====================================================================
 
 BEGIN;
@@ -99796,7 +99796,7 @@ FROM before b JOIN changed USING (feature_key);
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213510000', 'activate_goal_finder') ON CONFLICT (version) DO NOTHING;
 
 -- --------------------------------------------------------------------
--- [274/274] Migration: 20261213520000_goal_finder_requests.sql
+-- [274/274] Migration: 20261213540000_goal_finder_requests.sql
 -- --------------------------------------------------------------------
 -- Ask us to add this (plan LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md
 -- §5.3, §5.4, §16; build step FIO-6).
@@ -100244,7 +100244,7 @@ $$;
 REVOKE ALL ON FUNCTION public.unlink_goal_finder_need(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.unlink_goal_finder_need(uuid) TO authenticated;
 
-INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213520000', 'goal_finder_requests') ON CONFLICT (version) DO NOTHING;
+INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213540000', 'goal_finder_requests') ON CONFLICT (version) DO NOTHING;
 
 COMMIT;
 
