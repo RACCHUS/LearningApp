@@ -5,6 +5,12 @@ create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 select plan(30);
 
+-- Every state's offices (content.state_directory) are on since 20261213470000;
+-- this file checks the directory as it is with that switch off (nationwide and
+-- Florida sections). supabase/tests/state_directory_test.sql covers it on.
+update private.site_feature_controls set enabled = false, release_ready = false
+ where feature_key = 'content.state_directory';
+
 create function pg_temp.as_visitor() returns void language sql as $$
   select set_config('request.jwt.claims', '{"role":"anon"}', true);
   select set_config('request.jwt.claim.sub', '', true);

@@ -18,9 +18,13 @@ insert into auth.users (id, email, is_anonymous) values
   ('cf960000-0000-4000-8000-000000000002', null, true)
 on conflict (id) do nothing;
 
--- The switch: seeded off, not release-ready.
+-- The switch: seeded off in 20261213460000, turned on in 20261213470000 with one audit row.
 select ok(exists (select 1 from private.site_feature_controls where feature_key = 'content.state_directory'
-                   and not enabled and not release_ready), 'content.state_directory is seeded off');
+                   and enabled and release_ready)
+          and (select count(*) from private.site_feature_change_audit
+                where feature_key = 'content.state_directory' and next_enabled
+                  and reason like '%20261213470000%') = 1,
+  'content.state_directory is on after the owner-approved activation, recorded once');
 
 -- The content: seven sections for each of the 49 other states and DC.
 select is((select count(*)::int from private.pathway_directory_versions
