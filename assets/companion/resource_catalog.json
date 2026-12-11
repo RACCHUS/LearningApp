@@ -108,7 +108,7 @@
     "status": "approved",
     "reviewer_kind": "ai",
     "reviewer_model": "claude-sonnet-5-5",
-    "reviewed_on": "2026-12-10"
+    "reviewed_on": "2026-12-11"
    },
    "coverage": [
     {
@@ -303,6 +303,15 @@
        "depth": "teaches",
        "has_practice": null,
        "confidence": "high"
+      },
+      {
+       "label": "1.2.3 Quadratic Polynomials",
+       "locator": null,
+       "start_seconds": null,
+       "end_seconds": null,
+       "depth": "teaches",
+       "has_practice": null,
+       "confidence": "medium"
       }
      ]
     },

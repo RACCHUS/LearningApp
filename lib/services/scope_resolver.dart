@@ -972,17 +972,20 @@ class ScopeResolver {
     }
 
     // 4. Personal Lesson Overlays. Signed-out guests may not read
-    // user_curriculum_resources (and have none); a refused read must not
-    // empty the whole scope, so the official lessons still show.
+    // user_curriculum_resources (and have none), so the read is skipped for
+    // them: the table refuses guests with a 401. A refused read for a signed-in
+    // learner must not empty the whole scope, so the official lessons still show.
     List<dynamic> personalOverlaysRes = const [];
-    try {
-      personalOverlaysRes = await client
-          .from('user_curriculum_resources')
-          .select('curriculum_node_id, sort_order, lessons(id, title)')
-          .inFilter('curriculum_node_id', activeNodeIds.toList())
-          .order('sort_order', ascending: true);
-    } on PostgrestException catch (e) {
-      debugPrint('Personal lessons unavailable for this scope: ${e.message}');
+    if (client.auth.currentUser != null) {
+      try {
+        personalOverlaysRes = await client
+            .from('user_curriculum_resources')
+            .select('curriculum_node_id, sort_order, lessons(id, title)')
+            .inFilter('curriculum_node_id', activeNodeIds.toList())
+            .order('sort_order', ascending: true);
+      } on PostgrestException catch (e) {
+        debugPrint('Personal lessons unavailable for this scope: ${e.message}');
+      }
     }
 
     for (final po in personalOverlaysRes) {
