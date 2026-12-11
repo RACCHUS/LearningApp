@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../models/goal_finder/figure_it_out_start.dart';
+import '../../models/goal_finder/goal_request.dart';
 import '../../models/taxonomy/taxonomy.dart';
 import '../../providers/goal_finder/goal_finder_provider.dart';
 import '../../providers/taxonomy_provider.dart';
 import '../error_retry_view.dart';
+import '../goal_finder/ask_us_to_add_this.dart';
 
 /// Modal bottom sheet displaying detailed NCES CIP 2020 instructional program
 /// information and its authoritative crosswalked labor occupations.
@@ -204,6 +206,14 @@ class CipDetailSheet extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
                     ],
+                    // What was made for this field since someone asked, and
+                    // Ask us to add this (FIO-6, §5.3; only with
+                    // content.goal_finder_requests on).
+                    GoalRequestSection(
+                      need: GoalNeed.field(cipNode.code, cipNode.title,
+                          path: goalRequestPath(['field sheet', cipNode.title])),
+                      askable: true,
+                    ),
                     // Definition section
                     if (cipNode.definition != null &&
                         cipNode.definition!.isNotEmpty) ...[

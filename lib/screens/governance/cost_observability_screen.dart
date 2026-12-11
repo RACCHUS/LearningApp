@@ -111,6 +111,12 @@ class _CostObservabilityScreenState extends State<CostObservabilityScreen> {
             ),
           if (_isAdmin)
             IconButton(
+              icon: const Icon(Icons.add_comment_outlined),
+              tooltip: 'Ask us to add this: requests',
+              onPressed: () => context.push('/admin/goal-requests'),
+            ),
+          if (_isAdmin)
+            IconButton(
               icon: const Icon(Icons.grid_on_outlined),
               tooltip: 'Coverage matrix',
               onPressed: () => context.push('/admin/coverage'),
