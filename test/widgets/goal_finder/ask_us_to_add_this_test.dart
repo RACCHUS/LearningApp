@@ -272,12 +272,11 @@ void main() {
       expect(find.text('asked-for page'), findsOneWidget);
     });
 
-    testWidgets('what was made since someone asked opens from the page', (
-      tester,
-    ) async {
+    testWidgets('what was made since someone asked opens from the page '
+        'and replaces Ask us to add this', (tester) async {
       await tester.pumpWidget(
         _host(
-          GoalRequestSection(need: _need, askable: false),
+          GoalRequestSection(need: _need, askable: true),
           on: true,
           service: _FakeService(
             made: const [

@@ -255,6 +255,11 @@ class MadeForThis extends ConsumerWidget {
 /// what was made for this, then **Ask us to add this** when [askable].
 /// Nothing at all while the switch is off, so today's pages stay as they
 /// are.
+/// Once something was made for a need, the page shows it instead of
+/// offering to ask again (the request has been answered).
+bool _madeSomething(WidgetRef ref, GoalNeed need) =>
+    (ref.watch(goalMadeForProvider(need)).valueOrNull ?? const []).isNotEmpty;
+
 class GoalRequestSection extends ConsumerWidget {
   const GoalRequestSection({
     super.key,
@@ -277,7 +282,7 @@ class GoalRequestSection extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           MadeForThis(need: need),
-          if (askable) ...[
+          if (askable && !_madeSomething(ref, need)) ...[
             Text(
               "Nothing to study for this here yet? Tell us, and we'll look "
               'for a good free way or make one.',
@@ -297,7 +302,7 @@ class GoalRequestSection extends ConsumerWidget {
 /// With the switch off the ending shows the button greyed out with "Not
 /// available yet", next to Make your own. A child's plan has no Make your
 /// own, so it shows nothing while off.
-class PlanCardRequest extends StatelessWidget {
+class PlanCardRequest extends ConsumerWidget {
   const PlanCardRequest({
     super.key,
     required this.need,
@@ -310,7 +315,7 @@ class PlanCardRequest extends StatelessWidget {
   final bool forChild;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final need = this.need;
     if (need == null) return const SizedBox.shrink();
     return Column(
@@ -318,7 +323,7 @@ class PlanCardRequest extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         MadeForThis(need: need, forChild: forChild),
-        if (noLessons) ...[
+        if (noLessons && !_madeSomething(ref, need)) ...[
           const SizedBox(height: DesignTokens.space2),
           AskUsToAddThis(need: need, showWhenOff: !forChild),
         ],
