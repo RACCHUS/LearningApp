@@ -1,0 +1,42 @@
+{
+  "records": [
+    "data/external_resources/modern-states-college-algebra.yaml"
+  ],
+  "maps": [
+    "data/resource_maps/clep-college-algebra__modern-states-college-algebra.yaml"
+  ],
+  "reviewer_model": "claude-sonnet-5-5",
+  "author_model": "claude-haiku-5-5",
+  "verdict": "approved",
+  "sources": {
+    "note": "Change review only (FIO-9 follow-up, 2026-12-11). The reviewer did not refetch the publisher's pages: Modern States answers automated fetches with 403, so the section title 1.2.3 Quadratic Polynomials rests on the module list captured on 2026-12-10 and the advisory in data/external_resources/reviews/2026-12-10_modern-states-clep.json. The record itself was not changed."
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "verdict": "approved",
+      "findings": [
+        {
+          "file": "College Algebra map",
+          "field": "coverage 2.2 (1.2.3 Quadratic Polynomials, teaches, medium)",
+          "ok": true,
+          "notes": "Objective 2.2 covers factoring; the title fits the map's titles-only method. Fields and allowed values match the sibling entries (depth teaches, confidence medium)."
+        },
+        {
+          "file": "College Algebra map",
+          "field": "1.1 comment (scientific notation not covered)",
+          "ok": true,
+          "notes": "No 1.1 section title mentions scientific notation, so the comment is accurate. It is a YAML comment and adds no data."
+        },
+        {
+          "file": "College Algebra map",
+          "field": "remaining entries",
+          "ok": true
+        }
+      ],
+      "advisory_not_changed": [
+        "College Algebra 2.3: only absolute-value sections match; the map cannot show partial coverage"
+      ]
+    }
+  ]
+}

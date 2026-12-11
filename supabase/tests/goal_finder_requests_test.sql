@@ -1,20 +1,25 @@
 -- pgTAP: Ask us to add this (figure-it-out plan FIO-6, migration
--- 20261213540000): the switch is checked inside the request call, bypass
--- attempts fail with it off, limits, the owner's review list, report-back
--- and linking what was made (§5.3).
+-- 20261213540000, turned on by the owner in 20261213560000): the switch is
+-- checked inside the request call, bypass attempts fail with it off, limits,
+-- the owner's review list, report-back and linking what was made (§5.3).
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(70);
+select plan(73);
 
 select is(
   (select row(enabled, release_ready, kind, maturity)::text
      from private.site_feature_controls
     where feature_key = 'content.goal_finder_requests'),
-  row(false, false, 'release', 'experimental')::text,
-  'content.goal_finder_requests is seeded off and not release-ready');
-select is((get_site_feature_snapshot() -> 'content.goal_finder_requests' ->> 'enabled')::boolean, false,
-  'the public snapshot reports it off');
+  row(true, true, 'release', 'experimental')::text,
+  'content.goal_finder_requests is on, release-ready and still Experimental (20261213560000)');
+select is(
+  (select count(*)::int from private.site_feature_change_audit
+    where feature_key = 'content.goal_finder_requests' and next_enabled
+      and actor_id is null and reason like '%20261213560000%'),
+  1, 'turning it on left one audit row');
+select is((get_site_feature_snapshot() -> 'content.goal_finder_requests' ->> 'enabled')::boolean, true,
+  'the public snapshot reports it on');
 
 insert into auth.users (id, email, is_anonymous) values
   ('f6000000-0000-4000-8000-000000000001', 'fio6-owner@example.invalid', false),
@@ -47,7 +52,21 @@ create function pg_temp.need(p_kind text, p_key text) returns private.goal_finde
   select * from private.goal_finder_needs where need_kind = p_kind and need_key = p_key
 $$;
 
+-- As turned on by the migration, a visitor's request goes through.
+select pg_temp.as_visitor();
+set local role anon;
+select is(public.ask_us_to_add_this('Switch check', 'search', null, 'search → switch check')->>'status', 'sent',
+  'switch on (as migrated): a visitor''s request is accepted');
+reset role;
+select is((select count(*)::int from private.goal_finder_requests r
+             join private.goal_finder_needs n on n.id = r.need_id
+            where n.need_key = 'switch check' and r.reporter_kind = 'visitor' and r.reporter_id is null),
+  1, 'and stored with the words only');
+delete from private.goal_finder_needs where need_key = 'switch check';
+
 -- Switch off: every way in is refused and nothing is stored or read.
+update private.site_feature_controls set enabled = false
+  where feature_key = 'content.goal_finder_requests';
 select pg_temp.as_visitor();
 set local role anon;
 select throws_ok($$ select public.ask_us_to_add_this('dog grooming', 'search', null, 'search → dog grooming') $$,
