@@ -374,7 +374,7 @@ class _QuizResultView extends ConsumerWidget {
             key: const Key('quiz-use'),
             onPressed: () => context.canPop()
                 ? context.pop<List<String>>([for (final t in tiles) t.id])
-                : context.go(
+                : context.pushReplacement(
                     Uri(
                       path: '/figure-it-out',
                       queryParameters: {
@@ -389,8 +389,9 @@ class _QuizResultView extends ConsumerWidget {
         else
           FilledButton(
             key: const Key('quiz-pick-myself'),
-            onPressed: () =>
-                context.canPop() ? context.pop() : context.go('/figure-it-out'),
+            onPressed: () => context.canPop()
+                ? context.pop()
+                : context.pushReplacement('/figure-it-out'),
             child: const Text('Pick from the pictures'),
           ),
         const SizedBox(height: DesignTokens.space2),
