@@ -838,6 +838,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             topic: 'paying',
             title: PathwayTexts.payingTitle,
             intro: PathwayTexts.payingIntro,
+            statesIntro: PathwayTexts.payingIntroStates,
           ),
         ),
       ),

@@ -16,6 +16,7 @@ import '../../theme/design_tokens.dart';
 import '../../widgets/help/help_action.dart';
 import '../../widgets/library/next_steps_section.dart';
 import '../../widgets/pathways/pathway_section_card.dart';
+import '../../widgets/pathways/pathway_state_picker.dart';
 import '../../widgets/put_to_use/ai_handoff_card.dart';
 import '../../widgets/put_to_use/learned_items_card.dart';
 import '../../widgets/targets/readiness_checklists_card.dart';
@@ -160,6 +161,8 @@ class PutToUseDoorScreen extends ConsumerWidget {
                   PutToUseTexts.officialLinks,
                   style: theme.textTheme.titleMedium,
                 ),
+                const SizedBox(height: DesignTokens.space1),
+                const PathwayStatePicker(),
                 ...sections.when(
                   loading: () => const [
                     Padding(
@@ -275,7 +278,9 @@ class PutToUseDoorScreen extends ConsumerWidget {
               'paying',
               Icons.savings_outlined,
               PathwayTexts.payingTitle,
-              PathwayTexts.payingEntrySubtitle,
+              ref.watch(stateDirectoryEnabledProvider)
+                  ? PathwayTexts.payingEntrySubtitleStates
+                  : PathwayTexts.payingEntrySubtitle,
               '/paying-for-school',
             ),
           careers,
