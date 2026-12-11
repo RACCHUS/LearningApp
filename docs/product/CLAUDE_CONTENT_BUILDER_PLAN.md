@@ -222,7 +222,7 @@ Answered 2026-12-11:
 
 Still open:
 1. Go-ahead for P1a and P1b: given 2026-12-11; both built.
-2. **Turning on the master switch and the builder switch** in production, once P1b is merged. The first spend after that is the smoke batch (worst case $0.0003), then the evaluation round (`eval-v1` plus its blind answers, worst case under $1).
+2. **Turning on the master switch and the builder switch:** *approved 2026-12-11* ("Turn on the switches and run the smoke test"). Migration `20261213590000` turns both on with P1b; free AI on Claude stays off. After the switches are on and P1b is merged, the first spend is the smoke batch (worst case $0.0003), then the evaluation round (`eval-v1` plus its blind answers, worst case under $1).
 3. **Blueprint approval.** The owner (or an AI review the owner accepts) approves the College Mathematics blueprint before lessons are written.
 4. **When the course goes live.** Its switch stays off until the owner says yes, as with every course so far.
 

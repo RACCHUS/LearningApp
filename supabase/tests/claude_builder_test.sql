@@ -13,15 +13,23 @@ select plan(41);
 create temporary table ids (name text primary key, value uuid) on commit drop;
 grant all on ids to anon, authenticated;
 
--- Seeds.
+-- Activation (20261213590000, owner-approved 2026-12-11): both ON, with an
+-- audit row each; free AI on Claude stays OFF.
 select is((select enabled from private.site_feature_controls where feature_key = 'ai.claude'),
-  false, 'ai.claude is seeded OFF');
+  true, 'ai.claude is ON after the owner-approved activation');
 select is((select enabled from private.site_feature_controls where feature_key = 'ai.claude_content_builder'),
-  false, 'ai.claude_content_builder is seeded OFF');
-select is((select release_ready from private.site_feature_controls where feature_key = 'ai.claude'),
-  true, 'ai.claude is ready for owner activation');
-select is((select release_ready from private.site_feature_controls where feature_key = 'ai.claude_content_builder'),
-  true, 'ai.claude_content_builder is ready for owner activation');
+  true, 'ai.claude_content_builder is ON after the owner-approved activation');
+select is((select count(*)::int from private.site_feature_change_audit
+           where feature_key in ('ai.claude', 'ai.claude_content_builder')
+             and next_enabled and reason like 'Owner-approved activation 2026-12-11%'), 2,
+  'each activation has an audit row naming the owner''s approval');
+select is((public.ai_managed_route() ->> 'claude_on')::boolean, false,
+  'free AI on Claude stays OFF (ai.managed and ai.managed_claude)');
+
+-- The rest of this file starts from both switches OFF, as the owner can set
+-- them in the admin panel at any time.
+update private.site_feature_controls set enabled = false
+where feature_key in ('ai.claude', 'ai.claude_content_builder');
 
 -- Browser roles reach nothing.
 set local role anon;
