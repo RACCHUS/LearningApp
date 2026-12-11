@@ -253,10 +253,19 @@ void main() {
       'says so and offers what is close', (tester) async {
     await pump(tester);
     await tap(tester, 'figure-answer-know_area');
+    // Where there is something to dig into, "Not sure" asks first (FIO-4).
     await tap(tester, 'figure-not-sure');
+    await tap(tester, 'dig-keep-going');
     expect(find.text('What do you want from it?'), findsOneWidget);
     await tap(tester, 'figure-not-sure');
+    expect(
+      find.byKey(const Key('dig-keep-going')),
+      findsNothing,
+      reason: 'a second "Not sure" stops asking',
+    );
+    await tap(tester, 'dig-best');
     expect(find.byKey(const Key('figure-plan-no-lessons')), findsOneWidget);
+    expect(find.byKey(const Key('figure-plan-dig-in')), findsOneWidget);
     expect(find.text('Look for something close in Library'), findsOneWidget);
     expect(find.text('Make your own'), findsOneWidget);
 

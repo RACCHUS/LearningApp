@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/goal_finder/saved_plan.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/widgets/goal_finder/pending_hand_off_note.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 
 /// Your plans (figure-it-out plan §14, FIO-3): the plans saved from Help me
@@ -153,28 +154,34 @@ class _PlanRow extends ConsumerWidget {
     final l = MaterialLocalizations.of(context);
     return Card(
       key: Key('your-plans-row-${plan.id}'),
-      child: ListTile(
-        leading: const Icon(Icons.flag_outlined),
-        title: Text(plan.name.isEmpty ? plan.aim : plan.name),
-        subtitle: Text(
-          '$_progress · Last changed ${l.formatMediumDate(plan.savedAt)}',
-        ),
-        onTap: () => context.push(
-          Uri(
-            path: '/figure-it-out',
-            queryParameters: {'plan': plan.id},
-          ).toString(),
-        ),
-        trailing: PopupMenuButton<String>(
-          key: Key('your-plans-menu-${plan.id}'),
-          tooltip: 'Plan options',
-          onSelected: (v) =>
-              v == 'rename' ? _rename(context, ref) : _delete(context, ref),
-          itemBuilder: (_) => const [
-            PopupMenuItem(value: 'rename', child: Text('Rename')),
-            PopupMenuItem(value: 'delete', child: Text('Delete')),
-          ],
-        ),
+      child: Column(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.flag_outlined),
+            title: Text(plan.name.isEmpty ? plan.aim : plan.name),
+            subtitle: Text(
+              '$_progress · Last changed ${l.formatMediumDate(plan.savedAt)}',
+            ),
+            onTap: () => context.push(
+              Uri(
+                path: '/figure-it-out',
+                queryParameters: {'plan': plan.id},
+              ).toString(),
+            ),
+            trailing: PopupMenuButton<String>(
+              key: Key('your-plans-menu-${plan.id}'),
+              tooltip: 'Plan options',
+              onSelected: (v) =>
+                  v == 'rename' ? _rename(context, ref) : _delete(context, ref),
+              itemBuilder: (_) => const [
+                PopupMenuItem(value: 'rename', child: Text('Rename')),
+                PopupMenuItem(value: 'delete', child: Text('Delete')),
+              ],
+            ),
+          ),
+          // A trip out from this plan, not yet back (plan §4.3, FIO-4).
+          PendingHandOffNote(planId: plan.id, compact: true),
+        ],
       ),
     );
   }

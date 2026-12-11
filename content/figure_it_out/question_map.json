@@ -306,5 +306,165 @@
       "next": "g_adult_level", "skip": "g_adult_level", "not_sure": "end:deep_dive"
     },
     "g_adult_level": {"use": "level", "next": "end:plan_card", "skip": "end:plan_card"}
+  },
+
+  "area_tiles": [
+    {"id": "Realistic", "label": "Realistic", "detail": "Hands-on work: building, fixing, machines, outdoors", "spoken": "Realistic: hands-on work, like building, fixing, machines or the outdoors", "picture": "🔧"},
+    {"id": "Investigative", "label": "Investigative", "detail": "Science and figuring things out", "spoken": "Investigative: science and figuring things out", "picture": "🔬"},
+    {"id": "Artistic", "label": "Artistic", "detail": "Art, music, writing and making things", "spoken": "Artistic: art, music, writing and making things", "picture": "🎨"},
+    {"id": "Social", "label": "Social", "detail": "Helping, teaching and caring for people", "spoken": "Social: helping, teaching and caring for people", "picture": "🤝"},
+    {"id": "Enterprising", "label": "Enterprising", "detail": "Leading, selling and starting things", "spoken": "Enterprising: leading, selling and starting things", "picture": "💼"},
+    {"id": "Conventional", "label": "Conventional", "detail": "Organising, records and numbers", "spoken": "Conventional: organising, records and numbers", "picture": "🗂️"}
+  ],
+
+  "deep_dives": {
+    "suits_me": {
+      "label": "What field or job suits me", "spoken": "What field or job suits me", "picture": "🧭",
+      "offered_at": ["a_enjoy", "a_for", "a_direction", "b_area", "b_want", "g_adult_enjoy", "g_adult_for", "g_adult_direction", "g_teen_enjoy", "g_teen_direction"],
+      "options": [
+        {"ours": "interest_quiz", "label": "Quick (here, about 5 minutes)", "spoken": "Quick: here, about five minutes", "picture": "⚡"},
+        {"hand_off": "interest_profiler", "label": "Official (Department of Labor site, about 10 minutes)", "spoken": "Official: on the Department of Labor's site, about ten minutes", "picture": "🏛️"}
+      ]
+    },
+    "work_values": {
+      "label": "What matters to me in work", "spoken": "What matters to me in work", "picture": "💡",
+      "offered_at": ["a_for", "a_direction", "b_want", "g_adult_for", "g_adult_direction"],
+      "options": [
+        {"ours": "work_values", "label": "Six quick questions (here, not a test)", "spoken": "Six quick questions, here. It's not a test", "picture": "💡"}
+      ]
+    },
+    "job_real": {
+      "label": "What a job is really like", "spoken": "What a job is really like", "picture": "👀",
+      "offered_at": ["a_direction", "b_jobs", "c_job", "c_need", "d_leads_jobs", "g_adult_direction", "g_teen_direction"],
+      "options": [
+        {"hand_off": "my_next_move", "label": "My Next Move (Department of Labor site)", "spoken": "My Next Move, on the Department of Labor's site", "picture": "🧭"},
+        {"hand_off": "ooh", "label": "Occupational Outlook Handbook (Bureau of Labor Statistics site)", "spoken": "The Occupational Outlook Handbook, on the Bureau of Labor Statistics site", "picture": "📗"}
+      ]
+    },
+    "where_study": {
+      "label": "Where to study or train", "spoken": "Where to study or train", "picture": "🏫",
+      "offered_at": ["b_want", "b_credentials", "c_need", "d_which", "d_need"],
+      "options": [
+        {"in_app": "schools", "label": "Schools and programs (here)", "spoken": "Schools and programs, here in the app", "picture": "🏫"},
+        {"in_app": "training", "label": "Training and apprenticeships (here)", "spoken": "Training and apprenticeships, here in the app", "picture": "🛠️"},
+        {"hand_off": "training_finder", "label": "Local Training Finder (CareerOneStop site)", "spoken": "The Local Training Finder, on the CareerOneStop site", "picture": "📍"},
+        {"hand_off": "apprenticeship_finder", "label": "Apprenticeship Finder (Apprenticeship.gov)", "spoken": "The Apprenticeship Finder, on Apprenticeship dot gov", "picture": "🧰"}
+      ]
+    },
+    "licence": {
+      "label": "Which licence I need in my state", "spoken": "Which licence I need in my state", "picture": "🏅",
+      "offered_at": ["b_credentials", "c_need"],
+      "options": [
+        {"in_app": "job_page", "label": "Licences on the job's page (here)", "spoken": "Licences on the job's page, here in the app", "picture": "💼"},
+        {"hand_off": "licence_finder", "label": "License Finder (CareerOneStop site)", "spoken": "The License Finder, on the CareerOneStop site", "picture": "🔎"}
+      ]
+    },
+    "afford": {
+      "label": "Whether I can afford it", "spoken": "Whether I can afford it", "picture": "💵",
+      "offered_at": ["b_credentials", "d_need"],
+      "options": [
+        {"in_app": "paying", "label": "Paying for school (here)", "spoken": "Paying for school, here in the app", "picture": "💵"},
+        {"hand_off": "student_aid", "label": "Federal Student Aid (studentaid.gov)", "spoken": "Federal Student Aid, on student aid dot gov", "picture": "🏛️"}
+      ]
+    },
+    "child_likes": {
+      "label": "What my child might like", "spoken": "What my child might like", "picture": "🧒",
+      "helper": true,
+      "offered_at": ["g_child_enjoy"],
+      "options": [
+        {"hand_off": "bls_k12", "label": "Career exploration for students (Bureau of Labor Statistics site, for you)", "spoken": "Career exploration for students, on the Bureau of Labor Statistics site. It's for you to look at", "picture": "🖼️"}
+      ]
+    },
+    "my_level": {
+      "label": "My level", "spoken": "My level", "picture": "📏",
+      "offered_at": ["e_trouble"],
+      "options": [
+        {"in_app": "goal_check", "label": "The short check for {title} (here)", "spoken": "The short check for {title}, here in the app", "picture": "✅"},
+        {"ours": "self_check", "label": "Can you do this? A list from its outline (here)", "spoken": "Can you do this? A list made from its outline, here", "picture": "📝"}
+      ]
+    }
+  },
+
+  "hand_offs": {
+    "interest_profiler": {
+      "name": "O*NET Interest Profiler", "picture": "🧭", "audience": "adult",
+      "url": "https://www.onetinterestprofiler.org/",
+      "about": "Free, from the US Department of Labor. No account needed. LearningApp doesn't run this site.",
+      "steps": ["Tap Get started.", "Answer the 30 questions about work activities. There are no right or wrong answers.", "On your results, find your top two interest areas."],
+      "bring_back": "Remember your top two. You'll tap them when you come back.",
+      "spoken": "The O*NET Interest Profiler is free, from the US Department of Labor. Answer the 30 questions, then find your top two interest areas. Remember them: you'll tap them when you come back.",
+      "back": "areas",
+      "checked_on": "2026-12-10", "checked_by": "ai", "checker_label": "AI assistant", "check_by": "2027-06-10"
+    },
+    "my_next_move": {
+      "name": "My Next Move", "picture": "🧭", "audience": "adult",
+      "url": "https://www.mynextmove.org/",
+      "about": "Free, from the US Department of Labor. No account needed. LearningApp doesn't run this site.",
+      "steps": ["Type a job in the search box, or browse careers by industry.", "Open a job to read what the work is like and what you need to get in."],
+      "bring_back": "Remember the job you liked best. You'll pick it from our list when you come back.",
+      "spoken": "My Next Move is free, from the US Department of Labor. Look up a job and read what the work is like. Remember the job you liked best: you'll pick it from our list when you come back.",
+      "back": "job",
+      "checked_on": "2026-12-10", "checked_by": "ai", "checker_label": "AI assistant", "check_by": "2027-06-10"
+    },
+    "ooh": {
+      "name": "Occupational Outlook Handbook", "picture": "📗", "audience": "adult",
+      "url": "https://www.bls.gov/ooh/",
+      "about": "Free, from the US Bureau of Labor Statistics. No account needed. LearningApp doesn't run this site.",
+      "steps": ["Pick a group of jobs, then a job.", "Read What They Do, Work Environment and How to Become One."],
+      "bring_back": "Remember the job you liked best. You'll pick it from our list when you come back.",
+      "spoken": "The Occupational Outlook Handbook is free, from the US Bureau of Labor Statistics. Pick a job and read what they do and how to become one. Remember the job you liked best: you'll pick it from our list when you come back.",
+      "back": "job",
+      "checked_on": "2026-12-10", "checked_by": "ai", "checker_label": "AI assistant", "check_by": "2027-06-10"
+    },
+    "training_finder": {
+      "name": "CareerOneStop Local Training Finder", "picture": "📍", "audience": "adult",
+      "url": "https://www.careeronestop.org/Toolkit/Training/find-local-training.aspx",
+      "about": "Free, from the US Department of Labor. No account needed. LearningApp doesn't run this site.",
+      "steps": ["Type a job or a program, and your city, state or ZIP code.", "Look through the schools and programs near you."],
+      "bring_back": "Remember the program you liked. You'll pick it from our list when you come back.",
+      "spoken": "The Local Training Finder is free, from the US Department of Labor. Type a job or program and where you live, then look through the programs near you. Remember the one you liked: you'll pick it from our list when you come back.",
+      "back": "goal",
+      "checked_on": "2026-12-10", "checked_by": "ai", "checker_label": "AI assistant", "check_by": "2027-06-10"
+    },
+    "apprenticeship_finder": {
+      "name": "Apprenticeship Finder", "picture": "🧰", "audience": "adult",
+      "url": "https://www.apprenticeship.gov/apprenticeship-job-finder",
+      "about": "Free, from the US Department of Labor's Apprenticeship.gov. No account needed to search. LearningApp doesn't run this site.",
+      "steps": ["Type a job, and your city, state or ZIP code.", "Look through the apprenticeships near you. You earn while you learn."],
+      "bring_back": "Remember the job the apprenticeship trains for. You'll pick it from our list when you come back.",
+      "spoken": "The Apprenticeship Finder is free, from the US Department of Labor. Type a job and where you live, then look through the apprenticeships near you. Remember the job it trains for: you'll pick it from our list when you come back.",
+      "back": "job",
+      "checked_on": "2026-12-10", "checked_by": "ai", "checker_label": "AI assistant", "check_by": "2027-06-10"
+    },
+    "licence_finder": {
+      "name": "CareerOneStop License Finder", "picture": "🔎", "audience": "adult",
+      "url": "https://www.careeronestop.org/Toolkit/Training/find-licenses.aspx",
+      "about": "Free, from the US Department of Labor. No account needed. LearningApp doesn't run this site.",
+      "steps": ["Type the job or the licence name.", "Pick your state, then search. Rules differ from state to state."],
+      "bring_back": "Remember the job the licence is for. You'll pick it from our list when you come back.",
+      "spoken": "The License Finder is free, from the US Department of Labor. Type the job, pick your state, and search. Remember the job the licence is for: you'll pick it from our list when you come back.",
+      "back": "job",
+      "checked_on": "2026-12-10", "checked_by": "ai", "checker_label": "AI assistant", "check_by": "2027-06-10"
+    },
+    "student_aid": {
+      "name": "Federal Student Aid", "picture": "🏛️", "audience": "adult",
+      "url": "https://studentaid.gov/h/understand-aid/how-aid-works",
+      "about": "Free, from the US Department of Education. No account needed to read it. LearningApp doesn't run this site.",
+      "steps": ["Read How Financial Aid Works: grants, work-study and loans.", "If you plan to go to college or career school, see when to fill out the FAFSA form."],
+      "bring_back": "Nothing to bring back. Come back and carry on.",
+      "spoken": "Federal Student Aid is free, from the US Department of Education. Read how financial aid works, then come back and carry on.",
+      "back": "none",
+      "checked_on": "2026-12-10", "checked_by": "ai", "checker_label": "AI assistant", "check_by": "2027-06-10"
+    },
+    "bls_k12": {
+      "name": "Career exploration for students", "picture": "🖼️", "audience": "helper",
+      "url": "https://www.bls.gov/k12/students/careers/career-exploration.htm",
+      "about": "Free, from the US Bureau of Labor Statistics. No account needed. It's for you, the grown-up, to look at and talk about with them. LearningApp doesn't run this site.",
+      "steps": ["Look at the 17 picture topics, such as Computers.", "Open a topic to see the jobs in it."],
+      "bring_back": "Notice which topics they liked. You'll tap them from our pictures when you come back.",
+      "spoken": "Career exploration for students is free, from the US Bureau of Labor Statistics. It's for you to look at with them. Notice which topics they liked: you'll tap them from our pictures when you come back.",
+      "back": "tiles",
+      "checked_on": "2026-12-10", "checked_by": "ai", "checker_label": "AI assistant", "check_by": "2027-06-10"
+    }
   }
 }

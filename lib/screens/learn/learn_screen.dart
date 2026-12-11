@@ -16,6 +16,7 @@ import 'package:learning_pwa/widgets/help/help_action.dart';
 import 'package:learning_pwa/widgets/learn/context_switcher.dart';
 import 'package:learning_pwa/widgets/learn/continue_card.dart';
 import 'package:learning_pwa/widgets/learn/learning_approach_selector.dart';
+import 'package:learning_pwa/widgets/goal_finder/pending_hand_off_note.dart';
 import 'package:learning_pwa/widgets/learn/review_prompt.dart';
 import 'package:learning_pwa/widgets/learn/suggestion_line.dart';
 import 'package:learning_pwa/widgets/learn/zero_state.dart';
@@ -146,13 +147,16 @@ class _LearnBody extends StatelessWidget {
         catalogEmpty: (action as ChooseSomething).catalogEmpty,
         minHeight: zeroStateMinHeight,
       );
-      if (suggestion == null) return zero;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SuggestionLine(item: suggestion!),
-          const SizedBox(height: DesignTokens.space5),
+          if (suggestion != null) ...[
+            SuggestionLine(item: suggestion!),
+            const SizedBox(height: DesignTokens.space5),
+          ],
           zero,
+          // Back from a Help me figure it out hand-off (FIO-4), once.
+          const PendingHandOffNote(),
         ],
       );
     }
@@ -168,6 +172,7 @@ class _LearnBody extends StatelessWidget {
           SuggestionLine(item: suggestion!),
         ],
         const OutsideStepCard(),
+        const PendingHandOffNote(),
         if (secondaryFastAction != null) ...[
           const SizedBox(height: DesignTokens.space4),
           SecondaryFastRecommendationCard(

@@ -10,7 +10,12 @@ Figure-it-out plan §3.8 (step FIO-1). Fails when:
 - a tile names an interest area, field (catalog cluster) or job group the
   app doesn't have, or an end names a route the app doesn't have;
 - the child path (an answer or question marked "child") can reach an
-  outside link, pay, or a question that isn't marked for children.
+  outside link, pay, or a question that isn't marked for children;
+- a deep dive or hand-off card (plan §4, FIO-4) is incomplete: a deep dive
+  offered at a question that has no "Not sure", or naming a card, page or
+  check the app doesn't have; a card without what it is, who runs it, one
+  to three steps, what to bring back, a way back, an https link or its
+  freshness dates; on the child path, anything but a helper's card.
 
 Usage:
   python tool/verify_figure_it_out.py           # check the shipped map
@@ -22,6 +27,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +85,15 @@ class Context:
 # What a suggestions question lists. Left out: directions (jobs or goals,
 # from what it's for). "goal_jobs": the jobs the picked goal leads to.
 SUGGEST = {None, "jobs", "goals", "credentials", "goal_jobs"}
+
+# Deep dives and hand-off cards (plan §4).
+BACK_WAYS = {"areas", "job", "goal", "tiles", "none"}
+IN_APP = {"schools": "/schools-programs", "training": "/training-apprenticeships",
+          "paying": "/paying-for-school", "job_page": "/taxonomy/occupation/:code",
+          "goal_check": "/target/:targetId"}
+OURS = {"interest_quiz", "work_values", "self_check"}
+CHECKERS = {"ai", "person"}
+HAND_OFF_AUDIENCES = {"adult", "helper"}
 
 
 def _resolve(map_: dict, qid: str, q: dict) -> dict:
@@ -233,6 +248,7 @@ def check(map_: dict, ctx: Context) -> list[str]:
             if not _target_ok(target, questions, ends):
                 problems.append(f"{qid}: leads to {target}, which doesn't exist")
 
+    problems.extend(check_deep_dives(map_, questions, ctx))
     if problems:
         return problems
 
@@ -297,6 +313,107 @@ def check(map_: dict, ctx: Context) -> list[str]:
             problems.append(f"the child path reaches {t}, which is not marked for children")
             continue
         roots.extend(_edges(q, child_only=True))
+    return problems
+
+
+def _date(value) -> date | None:
+    try:
+        return date.fromisoformat(value) if isinstance(value, str) else None
+    except ValueError:
+        return None
+
+
+def check_deep_dives(map_: dict, questions: dict, ctx: Context) -> list[str]:
+    """Deep dives, hand-off cards and the Interest Profiler's area tiles."""
+    problems: list[str] = []
+    dives = map_.get("deep_dives", {})
+    hand_offs = map_.get("hand_offs", {})
+    if not dives and not hand_offs and "area_tiles" not in map_:
+        return problems
+
+    areas = [a.get("id") for a in map_.get("area_tiles", [])]
+    if areas != ctx.interest_areas:
+        problems.append("area_tiles must be the six interest areas, in order")
+    for a in map_.get("area_tiles", []):
+        for key in ("label", "detail", "spoken", "picture"):
+            if not str(a.get(key, "")).strip():
+                problems.append(f"area tile {a.get('id')}: no {key}")
+
+    used: set[str] = set()
+    for did, d in dives.items():
+        for key in ("label", "spoken", "picture"):
+            if not str(d.get(key, "")).strip():
+                problems.append(f"deep dive {did}: no {key}")
+        helper = d.get("helper") is True
+        offered = d.get("offered_at") or []
+        if not offered:
+            problems.append(f"deep dive {did}: offered nowhere")
+        for qid in offered:
+            q = questions.get(qid)
+            if q is None:
+                problems.append(f"deep dive {did}: offered at {qid}, which doesn't exist")
+            elif "use" in map_["questions"][qid]:
+                problems.append(f"deep dive {did}: {qid} has no 'Not sure' (a level, have, state or date question)")
+            elif bool(q.get("child")) != helper:
+                problems.append(f"deep dive {did}: at {qid} it must {'' if q.get('child') else 'not '}be a helper's deep dive")
+        options = d.get("options") or []
+        if not options:
+            problems.append(f"deep dive {did}: no options")
+        for o in options:
+            kinds = [k for k in ("hand_off", "in_app", "ours") if k in o]
+            where = f"deep dive {did}/{o.get(kinds[0]) if kinds else '?'}"
+            if len(kinds) != 1:
+                problems.append(f"{where}: an option is exactly one of hand_off, in_app or ours")
+                continue
+            for key in ("label", "spoken", "picture"):
+                if not str(o.get(key, "")).strip():
+                    problems.append(f"{where}: no {key}")
+            kind, oid = kinds[0], o[kinds[0]]
+            if kind == "hand_off":
+                h = hand_offs.get(oid)
+                if h is None:
+                    problems.append(f"{where}: no hand-off card {oid}")
+                    continue
+                used.add(oid)
+                if helper and h.get("audience") != "helper":
+                    problems.append(f"{where}: the child path only offers cards for the helper")
+            elif helper:
+                problems.append(f"{where}: the child path only offers cards for the helper")
+            elif kind == "in_app":
+                if oid not in IN_APP:
+                    problems.append(f"{where}: unknown in-app page {oid}")
+                elif IN_APP[oid] not in ctx.routes:
+                    problems.append(f"{where}: {IN_APP[oid]} is not an app route")
+            elif oid not in OURS:
+                problems.append(f"{where}: unknown check of ours {oid}")
+
+    for hid, h in hand_offs.items():
+        where = f"hand-off {hid}"
+        if hid not in used:
+            problems.append(f"{where}: no deep dive offers it")
+        for key in ("name", "picture", "about", "bring_back", "spoken", "checker_label"):
+            if not str(h.get(key, "")).strip():
+                problems.append(f"{where}: no {key}")
+        if "doesn't run this site" not in str(h.get("about", "")):
+            problems.append(f"{where}: 'about' must say LearningApp doesn't run this site")
+        steps = h.get("steps") or []
+        if not 1 <= len(steps) <= 3 or any(not str(x).strip() for x in steps):
+            problems.append(f"{where}: one to three steps")
+        if h.get("back") not in BACK_WAYS:
+            problems.append(f"{where}: back must be one of {sorted(BACK_WAYS)}")
+        if h.get("audience") not in HAND_OFF_AUDIENCES:
+            problems.append(f"{where}: audience must be one of {sorted(HAND_OFF_AUDIENCES)}")
+        if not str(h.get("url", "")).startswith("https://"):
+            problems.append(f"{where}: url must start https://")
+        if h.get("checked_by") not in CHECKERS:
+            problems.append(f"{where}: checked_by must be one of {sorted(CHECKERS)}")
+        checked, due = _date(h.get("checked_on")), _date(h.get("check_by"))
+        if checked is None or due is None:
+            problems.append(f"{where}: checked_on and check_by must be dates (YYYY-MM-DD)")
+        elif due <= checked:
+            problems.append(f"{where}: check_by must come after checked_on")
+        if "broken" in h and not isinstance(h["broken"], bool):
+            problems.append(f"{where}: broken must be true or false")
     return problems
 
 

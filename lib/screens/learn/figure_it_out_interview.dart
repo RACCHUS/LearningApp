@@ -4,9 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:learning_pwa/models/goal_finder/deep_dive.dart';
 import 'package:learning_pwa/models/goal_finder/figure_it_out_start.dart';
 import 'package:learning_pwa/models/goal_finder/interview.dart';
 import 'package:learning_pwa/models/goal_finder/job_finder.dart';
+import 'package:learning_pwa/models/goal_finder/pending_hand_off.dart';
 import 'package:learning_pwa/models/goal_finder/plan_card.dart';
 import 'package:learning_pwa/models/goal_finder/question_map.dart';
 import 'package:learning_pwa/models/goal_finder/saved_plan.dart';
@@ -14,6 +16,7 @@ import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/models/pathways/pathway_texts.dart';
 import 'package:learning_pwa/models/resume/resume_from_app.dart';
 import 'package:learning_pwa/providers/best_free_ways_provider.dart';
+import 'package:learning_pwa/providers/goal_finder/deep_dive_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
 import 'package:learning_pwa/providers/learning_target_provider.dart';
@@ -25,6 +28,7 @@ import 'package:learning_pwa/providers/taxonomy_provider.dart'
     show targetCrosswalkOccupationsProvider;
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
+import 'package:learning_pwa/widgets/goal_finder/deep_dive_flow.dart';
 import 'package:learning_pwa/widgets/help/help_action.dart';
 
 /// Help me figure it out as a short interview (figure-it-out plan §3, FIO-2),
@@ -68,9 +72,20 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
   /// **Change my answers** is the way into the questions.
   bool _openedSaved = false;
 
+  /// "Help me dig into this" (FIO-4), open over the run.
+  _Dig? _dig;
+
+  /// Opened from "What did you find?": the trip to come back from.
+  PendingHandOff? _pending;
+
   @override
   void initState() {
     super.initState();
+    if (widget.start.handOffBack) {
+      _loadingPlan = true;
+      _loadPending();
+      return;
+    }
     final id = widget.start.planId;
     if (id != null) {
       _loadingPlan = true;
@@ -82,6 +97,53 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
         });
       });
     }
+  }
+
+  Future<void> _loadPending() async {
+    final pending = await ref.read(pendingHandOffStoreProvider).read();
+    final plan = pending?.planId == null
+        ? null
+        : await ref.read(savedPlanStoreProvider).get(pending!.planId!);
+    if (!mounted) return;
+    setState(() {
+      _pending = pending;
+      _saved = plan;
+      _loadingPlan = false;
+    });
+  }
+
+  /// "Not sure" (plan §4.1): where there is something to dig into, ask
+  /// first: the best few options, dig in, or keep going.
+  void _notSure(InterviewEngine engine, InterviewState s) {
+    final dives = ref.read(deepDiveMapProvider).valueOrNull;
+    final next = engine.notSure(s);
+    if (dives == null ||
+        digTopicsFor(ref, engine, dives, s, s.current).isEmpty) {
+      _moveTo(engine, next);
+      return;
+    }
+    setState(
+      () => _dig = _Dig(
+        questionId: s.current,
+        keepGoing: next.finished ? null : next,
+      ),
+    );
+  }
+
+  /// The last question on a finished run the learner was unsure at, with
+  /// something to dig into.
+  String? _unsureAt(
+    InterviewEngine engine,
+    DeepDiveMap dives,
+    InterviewState s,
+  ) {
+    for (final e in s.onTrail.toList().reversed) {
+      if (e.value.notSure &&
+          digTopicsFor(ref, engine, dives, s, e.key).isNotEmpty) {
+        return e.key;
+      }
+    }
+    return null;
   }
 
   void _leave() {
@@ -96,6 +158,10 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
       s == null || (s.finished ? _openedSaved : s.trail.length <= _floor);
 
   void _back(InterviewEngine engine, {bool change = false}) {
+    if (_dig != null) {
+      setState(() => _dig = null);
+      return;
+    }
     final s = _state;
     final previous = !change && _leavesOnBack(s) ? null : engine.back(s!);
     if (previous == null) {
@@ -122,6 +188,20 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
 
   /// The first state, once the map (and a saved plan) are in.
   void _begin(InterviewEngine engine) {
+    final pending = _pending;
+    if (pending != null) {
+      final s = InterviewState.fromJson(pending.run, engine.map);
+      if (s != null && s.trail.contains(pending.questionId)) {
+        _state = s;
+        _dig = _Dig(
+          questionId: pending.questionId,
+          returnTo: pending.handOffId,
+        );
+        return;
+      }
+      // The questions changed since: start again, and forget the trip.
+      ref.read(pendingHandOffStoreProvider).clear();
+    }
     final saved = _saved;
     if (saved != null) {
       final s = saved.stateFor(engine.map);
@@ -201,9 +281,11 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
     final mapAsync = ref.watch(questionMapProvider);
     final map = mapAsync.valueOrNull;
     final engine = map == null ? null : InterviewEngine(map);
+    final dives = ref.watch(deepDiveMapProvider).valueOrNull;
     if (engine != null && _state == null && !_loadingPlan) _begin(engine);
     final s = _state;
-    final atStart = _leavesOnBack(s);
+    final dig = _dig;
+    final atStart = dig == null && _leavesOnBack(s);
 
     final Widget body;
     if (mapAsync.hasError) {
@@ -219,6 +301,37 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
         padding: EdgeInsets.all(DesignTokens.space5),
         child: Center(child: CircularProgressIndicator()),
       );
+    } else if (dig != null) {
+      body = dives == null
+          ? const _Loading()
+          : DeepDiveFlow(
+              key: ValueKey('dig-${dig.questionId}-${dig.returnTo}'),
+              engine: engine,
+              dives: dives,
+              state: s,
+              questionId: dig.questionId,
+              start: dig.start,
+              returnTo: dig.returnTo,
+              planId: _saved?.id,
+              onBestOptions: () => setState(() {
+                _dig = null;
+                _state = DigResume(
+                  engine,
+                  dives,
+                ).bestOptions(s, dig.questionId);
+              }),
+              onKeepGoing: dig.keepGoing == null
+                  ? null
+                  : () {
+                      setState(() => _dig = null);
+                      _moveTo(engine, dig.keepGoing!);
+                    },
+              onDone: (next) {
+                setState(() => _dig = null);
+                _moveTo(engine, next);
+              },
+              onClose: () => setState(() => _dig = null),
+            );
     } else if (s.finished) {
       body = _PlanView(
         key: ValueKey('plan-${s.endId}-${s.trail.length}'),
@@ -245,6 +358,7 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
         state: s,
         onMove: (next) => _moveTo(engine, next),
         onSearch: (words) => _searchWords = words,
+        onNotSure: () => _notSure(engine, s),
       );
     }
 
@@ -270,7 +384,36 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
               constraints: const BoxConstraints(maxWidth: 720),
               child: ListView(
                 padding: const EdgeInsets.all(DesignTokens.space4),
-                children: [body],
+                children: [
+                  // "Not sure" twice stops on the best options, plus Help me
+                  // dig into this (plan §3.1).
+                  if (dig == null &&
+                      s != null &&
+                      s.finished &&
+                      engine != null &&
+                      dives != null)
+                    if (_unsureAt(engine, dives, s) case final q?)
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          bottom: DesignTokens.space3,
+                        ),
+                        child: OutlinedButton.icon(
+                          key: const Key('figure-plan-dig-in'),
+                          onPressed: () => setState(
+                            () => _dig = _Dig(
+                              questionId: q,
+                              start: DigStart.topics,
+                            ),
+                          ),
+                          icon: const Icon(Icons.search_rounded),
+                          label: const Text(
+                            'Not sure? Help me dig into this (about 10 '
+                            'minutes)',
+                          ),
+                        ),
+                      ),
+                  body,
+                ],
               ),
             ),
           ),
@@ -280,6 +423,26 @@ class _FigureItOutInterviewState extends ConsumerState<FigureItOutInterview> {
   }
 }
 
+/// "Help me dig into this" open over the run (FIO-4).
+class _Dig {
+  const _Dig({
+    required this.questionId,
+    this.keepGoing,
+    this.start = DigStart.choose,
+    this.returnTo,
+  });
+
+  /// Where the learner was unsure.
+  final String questionId;
+
+  /// The run after the usual "Not sure", when it goes on to a question.
+  final InterviewState? keepGoing;
+  final DigStart start;
+
+  /// Back from this hand-off: "I'm back: what did you find?".
+  final String? returnTo;
+}
+
 class _QuestionView extends ConsumerStatefulWidget {
   const _QuestionView({
     super.key,
@@ -287,12 +450,16 @@ class _QuestionView extends ConsumerStatefulWidget {
     required this.state,
     required this.onMove,
     required this.onSearch,
+    required this.onNotSure,
   });
 
   final InterviewEngine engine;
   final InterviewState state;
   final ValueChanged<InterviewState> onMove;
   final ValueChanged<String> onSearch;
+
+  /// "Not sure": may first offer to dig in (FIO-4).
+  final VoidCallback onNotSure;
 
   @override
   ConsumerState<_QuestionView> createState() => _QuestionViewState();
@@ -363,7 +530,7 @@ class _QuestionViewState extends ConsumerState<_QuestionView> {
               if (q.template == null)
                 OutlinedButton(
                   key: const Key('figure-not-sure'),
-                  onPressed: () => widget.onMove(engine.notSure(s)),
+                  onPressed: widget.onNotSure,
                   child: const Text('Not sure'),
                 ),
             ],
