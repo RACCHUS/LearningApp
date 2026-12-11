@@ -1,0 +1,320 @@
+# Everyday Health and Safety (figure-it-out plan FIO-13, 2026-12-11).
+# Source: MedlinePlus health topic SUMMARIES only, which its terms list as public
+# domain (data/content_sources.json: medlineplus). The encyclopedia, drug and herb
+# pages and the images are copyrighted and only linked, never copied
+# (medlineplus-ency, medlineplus-druginfo, medlineplus-images; audit in
+# data/rights_audits/2026-12-11_fio13_public_domain_sources.json).
+# Tier T3 (health; ingestion plan v1.2 §9.2): teaching-only until a person
+# reviews it. No graded questions, no flashcards; practice prompts reveal the
+# answer and count for nothing.
+# Lessons were written with AI from the summaries; not reviewed by a person.
+source_releases:
+- id: medlineplus-food-safety
+  publisher: MedlinePlus, U.S. National Library of Medicine
+  title: Food Safety (health topic summary)
+  version: Health topic page, last updated 2019-06-04
+  source_url: https://medlineplus.gov/foodsafety.html
+  retrieved_at: '2026-12-11T00:00:00Z'
+  license: Public domain (U.S. Government Work), 17 U.S.C. 105
+  license_name: U.S. Government Work
+  rights_note: 'Only the page''s summary is used: listed as public domain on https://medlineplus.gov/about/using/usingcontent/. The topic image (unattributed stock) and the rest of the page are not copied.'
+  metadata:
+    use: adapt
+    also_uses:
+    - ai_transform
+    use_evidence: data/rights_audits/2026-12-11_fio13_public_domain_sources.json
+    checksum_status: unverified_remote_document
+    checksum_verification_note: A web page; its last-reviewed date is the version. Checked 2026-12-11 (ingestion plan D-6).
+- id: medlineplus-first-aid
+  publisher: MedlinePlus, U.S. National Library of Medicine
+  title: First Aid (health topic summary)
+  version: Health topic page, last updated 2026-07-22
+  source_url: https://medlineplus.gov/firstaid.html
+  retrieved_at: '2026-12-11T00:00:00Z'
+  license: Public domain (U.S. Government Work), 17 U.S.C. 105
+  license_name: U.S. Government Work
+  rights_note: 'Only the page''s summary is used: listed as public domain on https://medlineplus.gov/about/using/usingcontent/. The topic image (unattributed stock) and the rest of the page are not copied.'
+  metadata:
+    use: adapt
+    also_uses:
+    - ai_transform
+    use_evidence: data/rights_audits/2026-12-11_fio13_public_domain_sources.json
+    checksum_status: unverified_remote_document
+    checksum_verification_note: A web page; its last-reviewed date is the version. Checked 2026-12-11 (ingestion plan D-6).
+- id: medlineplus-sun-exposure
+  publisher: MedlinePlus, U.S. National Library of Medicine
+  title: Sun Exposure (health topic summary)
+  version: Health topic page, last updated 2026-08-25
+  source_url: https://medlineplus.gov/sunexposure.html
+  retrieved_at: '2026-12-11T00:00:00Z'
+  license: Public domain (U.S. Government Work), 17 U.S.C. 105
+  license_name: U.S. Government Work
+  rights_note: 'Only the page''s summary is used: listed as public domain on https://medlineplus.gov/about/using/usingcontent/. The topic image (unattributed stock) and the rest of the page are not copied.'
+  metadata:
+    use: adapt
+    also_uses:
+    - ai_transform
+    use_evidence: data/rights_audits/2026-12-11_fio13_public_domain_sources.json
+    checksum_status: unverified_remote_document
+    checksum_verification_note: A web page; its last-reviewed date is the version. Checked 2026-12-11 (ingestion plan D-6).
+target:
+  slug: everyday-health-and-safety
+  title: Everyday Health and Safety
+  target_type: course
+  needs_first:
+  - reading
+  version_code: MEDLINEPLUS-HEALTH-R1
+  version_title: Food safety, first aid and sun safety
+  version_description: Short lessons on keeping food safe, first aid basics and sun safety, written in plain words from MedlinePlus (National Library of Medicine) summaries. Teaching only, with no graded questions. Not medical advice; in an emergency, call 911.
+  volatility_class: V1
+  review_by: '2027-06-11'
+domains:
+- code: HEALTH
+  title: Everyday health and safety
+  description: Basic health and safety knowledge for everyday life.
+  weight: 1.0
+  sort_order: 1
+  importance: core
+  citation: 'MedlinePlus, National Library of Medicine: health topic summaries'
+  objectives:
+  - code: HEALTH-1
+    title: Food safety at home
+    description: Handling, cooking and storing food so it doesn't make people sick.
+    importance: core
+    sort_order: 1
+    source_release_id: medlineplus-food-safety
+    citation: MedlinePlus, Food Safety (summary, last updated 2019-06-04)
+    concepts:
+    - slug: food-safety-at-home
+      name: Food safety at home
+      emoji: 🍳
+      short_definition: 'Four steps that prevent foodborne illness: clean, separate, cook and chill.'
+      source_release_id: medlineplus-food-safety
+      citation: MedlinePlus, Food Safety (summary, last updated 2019-06-04)
+      prerequisites: []
+    lessons:
+    - title: Keeping food safe
+      description: 'A short, plain-words lesson from MedlinePlus, with questions to think through. Teaching only: no graded questions.'
+      emoji: 🍳
+      tags:
+      - health
+      - medlineplus
+      - teaching-only
+      - ai-generated
+      source_release_id: medlineplus-food-safety
+      citation: MedlinePlus, Food Safety (summary, last updated 2019-06-04)
+      concept_slugs:
+      - food-safety-at-home
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            Germs in food can make people sick (foodborne illness). Safe steps when you shop, store, prepare and cook food can prevent foodborne illness. There are **four basic steps** at home:
+
+            | Step | What to do |
+            |---|---|
+            | **Clean** | Always wash your hands, fruits and vegetables, counters and cooking tools. |
+            | **Separate** | Keep raw foods away from other foods, because germs can spread from one food to another. |
+            | **Cook** | Food needs to get hot and stay hot: heat kills germs. |
+            | **Chill** | Put fresh food in the refrigerator right away. |
+
+            **At the store:** don't buy cans that bulge or jars with cracks or loose lids, and check that food hasn't passed its expiration date.
+      - sort_order: 2
+        block_type: callout
+        content: &id001
+          type: warning
+          title: Not medical advice
+          body: This is general information to help you learn. It is not medical advice and does not replace a doctor, nurse or pharmacist. In an emergency, call 911.
+      - sort_order: 3
+        block_type: practice_prompt
+        content:
+          prompt: You've just cut raw chicken on a cutting board. You want to slice tomatoes for a salad next. What should you do first?
+          answer: 'Separate: keep raw foods away from other foods, because germs can spread from one food to another. Clean: wash your hands, counters and cooking tools.'
+      - sort_order: 4
+        block_type: practice_prompt
+        content:
+          prompt: You come home from the store with milk and fresh meat. What does the Chill step say?
+          answer: Put fresh food in the refrigerator right away.
+      - sort_order: 5
+        block_type: practice_prompt
+        content:
+          prompt: At the store, a can of soup is bulging at the ends. Should you buy it?
+          answer: No. Avoid cans that are bulging, and jars that have cracks or loose lids.
+      - sort_order: 6
+        block_type: markdown
+        content:
+          text: '**Source:** MedlinePlus, National Library of Medicine. *Food Safety*, https://medlineplus.gov/foodsafety.html. The summary credits the United States Department of Agriculture. The summary is in the public domain. Changes: rewritten in plain words and shortened, with practice added. This lesson was written for LearningApp with AI and has not been reviewed by a person, so it has no graded questions. LearningApp is not part of NLM or endorsed by it.'
+      terms:
+      - term: Clean
+        definition: Always wash your hands, fruits and vegetables, counters and cooking tools.
+      - term: Separate
+        definition: Keep raw foods away from other foods, because germs can spread from one food to another.
+      - term: Cook
+        definition: 'Food needs to get hot and stay hot: heat kills germs.'
+      - term: Chill
+        definition: Put fresh food in the refrigerator right away.
+  - code: HEALTH-2
+    title: First aid basics
+    description: When to call 911, and the first care for common injuries before help arrives.
+    importance: core
+    sort_order: 2
+    source_release_id: medlineplus-first-aid
+    citation: MedlinePlus, First Aid (summary, last updated 2026-07-22)
+    concepts:
+    - slug: first-aid-basics
+      name: First aid basics
+      emoji: 🩹
+      short_definition: The care you give right away for an injury or sudden illness, before medical help arrives.
+      source_release_id: medlineplus-first-aid
+      citation: MedlinePlus, First Aid (summary, last updated 2026-07-22)
+      prerequisites: []
+    lessons:
+    - title: 'First aid: the first few minutes'
+      description: 'A short, plain-words lesson from MedlinePlus, with questions to think through. Teaching only: no graded questions.'
+      emoji: 🩹
+      tags:
+      - health
+      - medlineplus
+      - teaching-only
+      - ai-generated
+      source_release_id: medlineplus-first-aid
+      citation: MedlinePlus, First Aid (summary, last updated 2026-07-22)
+      concept_slugs:
+      - first-aid-basics
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            **First aid** is the care you give right away for an injury or sudden illness, before medical help arrives. Knowing the basics, and when to call 911, helps you stay calm and act quickly.
+
+            **Call 911 right away** for a life-threatening emergency: someone collapses, can't breathe, or doesn't respond. While you wait:
+
+            - **CPR** (cardiopulmonary resuscitation) can help someone whose heart or breathing has stopped. An **AED** (automated external defibrillator), often found in gyms, airports and offices, is used with CPR for someone in cardiac arrest.
+            - **Back blows and abdominal thrusts** (the Heimlich maneuver) can help someone who is choking.
+
+            These are hands-on skills that you learn by practising, not by reading: MedlinePlus suggests taking a **CPR or first aid class**.
+      - sort_order: 2
+        block_type: markdown
+        content:
+          text: |-
+            **Cuts and scrapes**
+
+            1. Rinse the area with clean water.
+            2. Press firmly and steadily with gauze to stop the bleeding.
+            3. If blood soaks through, put more gauze on top. Don't take the first layer off; keep pressing.
+            4. Get medical care if the bleeding hasn't stopped after 10 minutes of firm pressure, or if the wound is deep, gaping, or made by something dirty or rusty.
+
+            **Poisoning.** If someone swallows something dangerous, call **Poison Control at 1-800-222-1222**. They can help you decide what to do, including whether to call 911 or go to the emergency room.
+
+            **A basic first aid kit** (keep one at home and in the car): adhesive bandages, sterile gauze pads, adhesive tape, antiseptic wipes, disposable gloves, scissors, and a first aid guide. Add your own emergency numbers and medicines, and check the kit regularly to replace expired items.
+      - sort_order: 3
+        block_type: callout
+        content: *id001
+      - sort_order: 4
+        block_type: practice_prompt
+        content:
+          prompt: Someone collapses and doesn't respond when you speak to them. What do you do first?
+          answer: Call 911 right away. While you wait, CPR (and an AED, if there is one) can help if their heart or breathing has stopped.
+      - sort_order: 5
+        block_type: practice_prompt
+        content:
+          prompt: You are pressing gauze on a cut and blood soaks through. What next?
+          answer: Put more gauze on top, without removing the first layer, and keep pressing firmly. Get medical care if it is still bleeding after 10 minutes of firm pressure.
+      - sort_order: 6
+        block_type: practice_prompt
+        content:
+          prompt: A child has swallowed something from under the sink. What number can help you decide what to do?
+          answer: 'Poison Control: 1-800-222-1222. If the child collapses, can''t breathe or doesn''t respond, call 911.'
+      - sort_order: 7
+        block_type: markdown
+        content:
+          text: '**Source:** MedlinePlus, National Library of Medicine. *First Aid*, https://medlineplus.gov/firstaid.html. The summary is in the public domain. Changes: rewritten in plain words and shortened, with practice added. This lesson was written for LearningApp with AI and has not been reviewed by a person, so it has no graded questions. LearningApp is not part of NLM or endorsed by it.'
+      terms:
+      - term: First aid
+        definition: The care you give right away for an injury or sudden illness, before medical help arrives.
+      - term: CPR (cardiopulmonary resuscitation)
+        definition: Can help someone whose heart or breathing has stopped. You learn it in a class, by practising.
+      - term: AED (automated external defibrillator)
+        definition: Used with CPR for someone in cardiac arrest. Often found in gyms, airports and offices.
+      - term: Poison Control
+        definition: '1-800-222-1222. Call if someone swallows something dangerous: they can help you decide what to do.'
+  - code: HEALTH-3
+    title: Sun safety
+    description: How ultraviolet (UV) rays harm skin and eyes, and how to protect yourself.
+    importance: core
+    sort_order: 3
+    source_release_id: medlineplus-sun-exposure
+    citation: MedlinePlus, Sun Exposure (summary, last updated 2026-08-25)
+    concepts:
+    - slug: sun-safety
+      name: Sun safety
+      emoji: 🧴
+      short_definition: Protecting skin and eyes from the sun's ultraviolet (UV) rays.
+      source_release_id: medlineplus-sun-exposure
+      citation: MedlinePlus, Sun Exposure (summary, last updated 2026-08-25)
+      prerequisites: []
+    lessons:
+    - title: Staying safe in the sun
+      description: 'A short, plain-words lesson from MedlinePlus, with questions to think through. Teaching only: no graded questions.'
+      emoji: 🧴
+      tags:
+      - health
+      - medlineplus
+      - teaching-only
+      - ai-generated
+      source_release_id: medlineplus-sun-exposure
+      citation: MedlinePlus, Sun Exposure (summary, last updated 2026-08-25)
+      concept_slugs:
+      - sun-safety
+      blocks:
+      - sort_order: 1
+        block_type: markdown
+        content:
+          text: |-
+            **Ultraviolet (UV) rays** are invisible radiation from the sun. They pass through your skin and damage skin cells. A **sunburn** is a sign of skin damage, and a **suntan** isn't healthy either: it appears after the sun has already killed some cells and damaged others. UV rays can do damage in any season and at any temperature, and can cause eye problems, wrinkles, skin spots and skin cancer.
+
+            **To protect yourself:**
+
+            - stay out of the sun when it is strongest, between 10 a.m. and 2 p.m.;
+            - use sunscreen with an SPF of 15 or higher;
+            - wear protective clothing;
+            - wear wraparound sunglasses that give 100% UV protection;
+            - avoid sunlamps and tanning beds.
+
+            **Check your skin regularly.** A change in the size, shape, color or feel of a birthmark, mole or spot is a sign of skin cancer.
+      - sort_order: 2
+        block_type: callout
+        content: *id001
+      - sort_order: 3
+        block_type: practice_prompt
+        content:
+          prompt: It's a cool, cloudy day in autumn. Can UV rays still damage your skin?
+          answer: Yes. UV rays can cause skin damage in any season and at any temperature.
+      - sort_order: 4
+        block_type: practice_prompt
+        content:
+          prompt: When is the sun strongest, so it's best to stay out of it?
+          answer: Between 10 a.m. and 2 p.m.
+      - sort_order: 5
+        block_type: practice_prompt
+        content:
+          prompt: What is the lowest SPF the summary recommends for sunscreen?
+          answer: SPF 15 or higher.
+      - sort_order: 6
+        block_type: practice_prompt
+        content:
+          prompt: A mole on your arm has changed shape. Why does that matter?
+          answer: Changes in the size, shape, color or feel of birthmarks, moles and spots are a sign of skin cancer.
+      - sort_order: 7
+        block_type: markdown
+        content:
+          text: '**Source:** MedlinePlus, National Library of Medicine. *Sun Exposure*, https://medlineplus.gov/sunexposure.html. The summary credits the Food and Drug Administration. The summary is in the public domain. Changes: rewritten in plain words and shortened, with practice added. This lesson was written for LearningApp with AI and has not been reviewed by a person, so it has no graded questions. LearningApp is not part of NLM or endorsed by it.'
+      terms:
+      - term: Ultraviolet (UV) rays
+        definition: Invisible radiation from the sun. They pass through your skin and damage skin cells.
+      - term: Sunburn
+        definition: A sign of skin damage.
+      - term: Sunscreen
+        definition: Use one with an SPF of 15 or higher.

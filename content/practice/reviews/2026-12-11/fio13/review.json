@@ -1,0 +1,734 @@
+{
+ "reviewer_model": "claude-sonnet-5-5",
+ "author_model": "claude-opus-5-5",
+ "reviewed_on": "2026-12-11",
+ "method": "Blind pass first (answered all 146 items from keyless copies and saved answers before opening the keyed files); then compared keys with the official M-1778 text (every civics key is on that question's official list) and each distractor against the full official list and general fact; CFPB items checked against the cited Ask CFPB pages fetched by the reviewer; lesson text checked against the official list, USCIS study and test-updates pages, CFPB pages and MedlinePlus summaries.",
+ "summary": {
+  "items": 146,
+  "approved": 144,
+  "changes_required": 2,
+  "blind_matches": 146,
+  "blind_misses": 0
+ },
+ "items": {
+  "civ25-q001": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q002": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q003": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q004": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q005": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q006": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q007": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q008": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q009": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q010": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q011": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q012": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q013": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q014": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q015": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q016": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q017": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q018": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q019": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q020": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q021": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q022": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q024": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q025": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q026": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q027": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q028": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q031": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q032": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q033": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q034": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q035": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q036": {
+   "verdict": "approved",
+   "blind_matched_key": true,
+   "issue": "Note only: explanation 'Eight years is the most a president can usually serve' is hedged by 'usually' (22nd Amendment allows up to ten in one case). Acceptable."
+  },
+  "civ25-q037": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q040": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q041": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q042": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q043": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q044": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q045": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q046": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q047": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q048": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q049": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q050": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q051": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q052": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q053": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q054": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q055": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q056": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q058": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q059": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q060": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q063": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q064": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q065": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q066": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q067": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q068": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q069": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q070": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q071": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q072": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q073": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q074": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q075": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q076": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q077": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q078": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q079": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q080": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q081": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q082": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q083": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q084": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q085": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q086": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q087": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q088": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q089": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q090": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q091": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q092": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q093": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q094": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q095": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q096": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q097": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q098": {
+   "verdict": "changes_required",
+   "blind_matched_key": true,
+   "issue": "Distractor 'After World War II' is historically arguable for the stem 'When did all men get the right to vote?': Native American men were not citizens until 1924, Asian immigrant men could not naturalize until 1952, and Black men in the South were kept from voting until the 1960s.",
+   "suggested_fix": "Replace 'After World War II' with a clearly wrong option such as 'During the American Revolution' (Before the American Revolution is already used, so use 'During the Great Depression' or 'At the signing of the Constitution'). Keep the key 'After the Civil War'.",
+   "resolution": "Distractor replaced by 'During the Great Depression'; key text unchanged. Sent to pass 2.",
+   "pass2": {
+    "verdict": "approved",
+    "blind_matched_key": true,
+    "note": "Key 'After the Civil War' is on the official list for question 98. Options are now Great Depression, before the Revolution, After the Civil War, 1920. 1920 is the women's vote, so no distractor is arguably right."
+   }
+  },
+  "civ25-q099": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q100": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q101": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q102": {
+   "verdict": "approved",
+   "blind_matched_key": true,
+   "issue": "Note only (not blocking): distractor '1965' (Voting Rights Act) is a date some people tie to women's voting access in the South; it is not an answer USCIS accepts, so it is wrong for this question."
+  },
+  "civ25-q103": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q104": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q105": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q106": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q107": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q108": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q109": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q110": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q111": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q112": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q113": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q114": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q115": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q116": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q117": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q118": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q119": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q120": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q121": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q122": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q123": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q124": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q125": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q126": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q127": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "civ25-q128": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cr-1-a": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cr-1-b": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cr-1-c": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cr-1-d": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cr-1-e": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cs-1-a": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cs-1-b": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cs-1-c": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cs-1-d": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cs-1-e": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cs-1-f": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-cs-1-g": {
+   "verdict": "approved",
+   "blind_matched_key": true,
+   "issue": "Note only: stem contains 'number one factor', the page's phrase, which makes option 1 easy; acceptable for a recall item."
+  },
+  "cfpb-cs-1-h": {
+   "verdict": "changes_required",
+   "blind_matched_key": true,
+   "issue": "Stem 'using less than what share of your total credit limit?' is satisfied literally by 50, 75 and 90 percent too (anyone under 30 percent is also under 50). Only the CFPB's quoted figure makes 30 the key, so the options 50/75/90 are defensible as 'less than' bounds.",
+   "suggested_fix": "Ask for the figure, e.g. 'What share of your credit limit do many experts recommend staying under?' with distractors that are not nested wording problems, or ask 'Which share is the usual guideline for the most of your limit to use? (30, 60, 80, 100)' and add to the explanation that the CFPB says many experts suggest under 30 percent and top scorers often under 10.",
+   "resolution": "Stem now asks for the figure; options 100/80/60/30 percent, key 30 percent unchanged. Sent to pass 2.",
+   "pass2": {
+    "verdict": "approved",
+    "blind_matched_key": true,
+    "note": "Stem now asks for the figure experts give as a maximum. CFPB page: many experts recommend using less than 30 percent of your total limit. Distractors 100, 80 and 60 are not on the page."
+   }
+  },
+  "cfpb-cs-1-i": {
+   "verdict": "approved",
+   "blind_matched_key": true,
+   "issue": "Note only: explanation 'or have any debt at all' could not be confirmed in my fetch of en-318 (only 'You don't need to carry a balance on credit cards to get a good score').",
+   "resolution": "No change: en-318 says 'In fact, you don't need outstanding debt at all' (checked in a browser)."
+  },
+  "cfpb-cs-1-j": {
+   "verdict": "approved",
+   "blind_matched_key": true,
+   "issue": "Note only: explanation says 'Scoring formulas read recent applications as a sign that you need credit'; the page (en-318, as fetched) says it may appear to lenders as if you are dealing with financial setbacks. Soften to match the page.",
+   "resolution": "Explanation now follows en-318: 'look at your recent credit activity as a signal of your need for credit … may look to lenders like you are dealing with financial setbacks'.",
+   "pass2": {
+    "verdict": "approved",
+    "blind_matched_key": true,
+    "note": "Key matches the page: applying for a lot of credit in a short time may look to lenders like financial setbacks. The other three options are false. Blind answer was not part of pass 2 for this item; the key was checked against the page."
+   }
+  },
+  "cfpb-fr-2-a": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-fr-2-b": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-fr-2-c": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-fr-2-d": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-de-2-a": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-de-2-b": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-de-2-c": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-de-2-d": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-de-2-e": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-de-2-f": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  },
+  "cfpb-de-2-g": {
+   "verdict": "approved",
+   "blind_matched_key": true
+  }
+ },
+ "lessons": [
+  {
+   "file": "content/uscis_civics_2025.yaml",
+   "lesson": "How the civics test works, and the founding ideas",
+   "ok": false,
+   "issue": "'The officer asks 10 of them, and you need 6 right.' The USCIS study-for-the-test page (fetched) gives 10 questions from the 20-question bank for 65/20 but states no pass mark for it (it states 12 of 20 for the 2025 test and 6 of 10 for the 2008 test). The rest of the lesson (20 of 128, 12 right, stop at 12 right or 9 wrong, N-400 on or after 2025-10-20, language of choice) matches the page.",
+   "suggested_fix": "Confirm '6 right' on a USCIS page and cite it, or drop the pass mark for 65/20 and say the officer asks 10 questions from the 20.",
+   "resolution": "Dropped the pass mark: 'The officer asks 10 of them.'",
+   "pass2_ok": true
+  },
+  {
+   "file": "content/uscis_civics_2025.yaml",
+   "lesson": "Congress",
+   "ok": false,
+   "issue": "Practice answers send learners to 'senate.gov' and 'house.gov'. The USCIS Check for Test Updates page lists those as the 2008-version links; for the 2025 version (this course) it links congress.gov/members for both senators and representatives, and usa.gov/states-and-territories for governors.",
+   "suggested_fix": "Say 'the official list that the USCIS test updates page links to (congress.gov/members for the 2025 test)' in the two practice answers. The table, Great Compromise sentence and the no-names callout are faithful.",
+   "resolution": "Both answers (and the flashcard backs of questions 23 and 29) now say congress.gov/members.",
+   "pass2_ok": true
+  },
+  {
+   "file": "content/uscis_civics_2025.yaml",
+   "lesson": "The President and the executive branch",
+   "ok": true
+  },
+  {
+   "file": "content/uscis_civics_2025.yaml",
+   "lesson": "The courts, the states, and answers that change",
+   "ok": true
+  },
+  {
+   "file": "content/uscis_civics_2025.yaml",
+   "lesson": "Rights and responsibilities",
+   "ok": true
+  },
+  {
+   "file": "content/uscis_civics_2025.yaml",
+   "lesson": "The colonies, independence and the founders",
+   "ok": true
+  },
+  {
+   "file": "content/uscis_civics_2025.yaml",
+   "lesson": "The 1800s",
+   "ok": true
+  },
+  {
+   "file": "content/uscis_civics_2025.yaml",
+   "lesson": "Recent American history",
+   "ok": true,
+   "issue": "Note only: '(1991)' for the Persian Gulf War is true but not on the USCIS list."
+  },
+  {
+   "file": "content/uscis_civics_2025.yaml",
+   "lesson": "Symbols and holidays",
+   "ok": true
+  },
+  {
+   "file": "content/uscis_civics_2025.yaml",
+   "lesson": "flashcards (128)",
+   "ok": true,
+   "issue": "All 128 fronts equal the official question text. Questions 23, 29, 30, 38, 39, 57, 61, 62 give the official 'Answers will vary' / 'Visit uscis.gov/citizenship/testupdates' text, no fixed name, and none of them has a graded practice item. Q117 back adds 'For a complete list of tribes, please visit bia.gov.' from the PDF (fine)."
+  },
+  {
+   "file": "content/credit_reports_and_scores.yaml",
+   "lesson": "Credit reports",
+   "ok": true
+  },
+  {
+   "file": "content/credit_reports_and_scores.yaml",
+   "lesson": "Credit scores, and how to build a good one",
+   "ok": true
+  },
+  {
+   "file": "content/credit_reports_and_scores.yaml",
+   "lesson": "Getting your free credit reports",
+   "ok": true,
+   "issue": "Note only: the ZIP+4 '30348-5281' in the mail address could not be confirmed from my fetch (page text gave 'P.O. Box 105281', Atlanta, Georgia). Weekly online access, 12-month free report, $16 cap 'may change', and the extra-free-report conditions match en-5.",
+   "resolution": "Confirmed in a browser: en-5 gives 'Atlanta, GA 30348-5281'."
+  },
+  {
+   "file": "content/credit_reports_and_scores.yaml",
+   "lesson": "Fixing an error on your credit report",
+   "ok": true,
+   "issue": "Note only: 'such as one that doesn't say what is wrong' and 'reasonably' (frivolous disputes) are not in the lines my fetch returned; the five-business-days notice, 30 days for furnishers, certified mail, copies not originals, circled report copy, statement of dispute, IdentityTheft.gov 'one-stop resource' and CFPB complaint all match en-314.",
+   "resolution": "Confirmed in a browser: en-314 says disputes it 'reasonably determines are frivolous or irrelevant, such as disputes that do not contain enough information … (e.g., disputes that do not specify what information is being disputed)'."
+  },
+  {
+   "file": "content/everyday_health_and_safety.yaml",
+   "lesson": "Keeping food safe",
+   "ok": false,
+   "issue": "(1) 'Safe steps when you shop, store, prepare and cook food prevent most of it.' The summary only says safe steps 'can prevent foodborne illness'; 'most of it' is an added claim. (2) Practice answer: 'Use a different board, or Clean the board, knife and your hands well before slicing the tomatoes.' The summary says 'Separate - keep raw foods to themselves' and 'Clean - always wash ... counters, and cooking utensils'; the board/knife instruction is the author's extension (T3: nothing beyond the summary).",
+   "suggested_fix": "Change (1) to 'Safe steps ... can prevent foodborne illness.' Change the practice answer to the summary's wording: 'Separate: keep raw foods to themselves, because germs can spread from one food to another. Clean your hands, counters and cooking utensils.'",
+   "resolution": "Now 'can prevent foodborne illness'; the practice answer uses the summary's Separate and Clean steps only.",
+   "pass2_ok": true
+  },
+  {
+   "file": "content/everyday_health_and_safety.yaml",
+   "lesson": "First aid: the first few minutes",
+   "ok": true,
+   "issue": "Checked sentence by sentence against the summary: CPR/AED (gyms, airports, offices), back blows and abdominal thrusts (Heimlich), CPR or first aid class, rinse / firm gauze pressure / add gauze / 10 minutes / deep, gaping, dirty or rusty, Poison Control 1-800-222-1222, kit contents and 'check regularly' are all in it. Nothing beyond it. Note only: 'A first aid guide' is the 7th kit item in the summary and is left out of the kit list here (harmless omission); the summary's heat-illness sentence is not used."
+  },
+  {
+   "file": "content/everyday_health_and_safety.yaml",
+   "lesson": "Staying safe in the sun",
+   "ok": true,
+   "issue": "Matches the summary (UV, tans, any season, 10 a.m. to 2 p.m., SPF 15 or higher, protective clothing, wraparound 100% UV sunglasses, sunlamps and tanning beds, skin changes). No graded questions, no flashcards and no images in the health manifest; practice prompts only reveal answers."
+  }
+ ]
+}
