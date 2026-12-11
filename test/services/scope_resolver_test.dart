@@ -300,7 +300,7 @@ void main() {
     test(
       'focused node plus descendants includes personal lessons but excludes siblings',
       () async {
-        final fake = FakeSupabaseClient();
+        final fake = FakeSupabaseClient(currentUser: _learner());
         fake.setTableData('curriculum_nodes', [
           {
             'id': 'node-parent',
@@ -375,7 +375,7 @@ void main() {
     test(
       'official activity precedes personal activity deterministically and deduplicates',
       () async {
-        final fake = FakeSupabaseClient();
+        final fake = FakeSupabaseClient(currentUser: _learner());
         fake.setTableData('curriculum_nodes', [
           {
             'id': 'node-1',
@@ -437,7 +437,7 @@ void main() {
     test(
       'personal lesson term and question IDs enter scoped practice without concept mappings',
       () async {
-        final fake = FakeSupabaseClient();
+        final fake = FakeSupabaseClient(currentUser: _learner());
         fake.setTableData('curriculum_nodes', [
           {
             'id': 'node-1',
@@ -487,6 +487,28 @@ void main() {
       },
     );
 
+    test(
+      'a guest never reads personal overlays, so the refused table is not requested',
+      () async {
+        final fake = _FakeRecordingClient();
+        _seedOverlayScope(fake);
+        await ScopeResolver(
+          supabase: fake,
+        ).resolveScope(_overlayContext('ctx-guest-overlay'));
+        expect(fake.calls, contains('from:curriculum_nodes'));
+        expect(fake.calls, isNot(contains('from:user_curriculum_resources')));
+      },
+    );
+
+    test('a signed-in learner still reads personal overlays', () async {
+      final fake = _FakeRecordingClient(currentUser: _learner());
+      _seedOverlayScope(fake);
+      await ScopeResolver(
+        supabase: fake,
+      ).resolveScope(_overlayContext('ctx-learner-overlay'));
+      expect(fake.calls, contains('from:user_curriculum_resources'));
+    });
+
     test('computeConfigHash differentiates by userId and versions the hash', () {
       final ctxUserA = LearningContext(
         id: 'ctx-1',
@@ -515,8 +537,53 @@ void main() {
   });
 }
 
+User _learner() => User(
+  id: 'user-1',
+  appMetadata: {},
+  userMetadata: {},
+  aud: 'authenticated',
+  createdAt: '2026-01-01T00:00:00Z',
+);
+
+LearningContext _overlayContext(String id) => LearningContext(
+  id: id,
+  userId: 'user-1',
+  label: 'Overlay',
+  rootType: ContextRootType.target,
+  rootId: '7a700000-0000-4000-8000-000000000001',
+  targetVersionId: 'ver-1',
+  lastActiveAt: DateTime.now(),
+);
+
+void _seedOverlayScope(FakeSupabaseClient fake) {
+  fake.setTableData('curriculum_nodes', [
+    {
+      'id': 'node-1',
+      'target_version_id': 'ver-1',
+      'parent_id': null,
+      'title': 'Topic 1',
+      'node_type': 'topic',
+      'sort_order': 0,
+    },
+  ]);
+  fake.setTableData('curriculum_node_concepts', []);
+  fake.setTableData('curriculum_node_lessons', []);
+  fake.setTableData('curriculum_node_modules', []);
+  fake.setTableData('curriculum_node_courses', []);
+  fake.setTableData('user_curriculum_resources', [
+    {
+      'curriculum_node_id': 'node-1',
+      'lesson_id': 'lesson-personal',
+      'sort_order': 0,
+      'lessons': {'id': 'lesson-personal', 'title': 'Personal Lesson'},
+    },
+  ]);
+}
+
 /// Records every query or RPC; the root-id test expects none.
 class _FakeRecordingClient extends FakeSupabaseClient {
+  _FakeRecordingClient({super.currentUser});
+
   final List<String> calls = [];
 
   @override

@@ -500,11 +500,24 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           body: Consumer(
             builder: (context, ref, _) {
               final timerEnabled = ref.watch(timerProvider.select((s) => s.enabled));
+              // A teaching-only lesson has lesson_blocks but no terms,
+              // questions or concepts: it still opens in the reader. Only a
+              // lesson with neither shows the empty state.
+              final blocksOnly = contentList.isEmpty
+                  ? ref.watch(unifiedLessonProvider(widget.lessonId))
+                  : null;
+              final waitingForBlocks = blocksOnly != null &&
+                  !blocksOnly.hasValue &&
+                  !blocksOnly.hasError;
+              final nothingToShow = blocksOnly != null &&
+                  (blocksOnly.valueOrNull?.blocks.isEmpty ?? true);
               return Column(
                 children: [
                   if (timerEnabled) const TimerWidget(),
                   Expanded(
-                    child: contentList.isEmpty
+                    child: waitingForBlocks
+                        ? const Center(child: CircularProgressIndicator())
+                        : nothingToShow
                         ? Center(
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
