@@ -17,6 +17,7 @@ import 'package:learning_pwa/models/learning_target.dart';
 import 'package:learning_pwa/models/pathways/pathway_texts.dart';
 import 'package:learning_pwa/models/resume/resume_from_app.dart';
 import 'package:learning_pwa/providers/best_free_ways_provider.dart';
+import 'package:learning_pwa/providers/goal_finder/ai_chat_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/deep_dive_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/goal_finder_provider.dart';
 import 'package:learning_pwa/providers/goal_finder/job_finder_provider.dart';
@@ -27,6 +28,7 @@ import 'package:learning_pwa/providers/resume_from_app_provider.dart';
 import 'package:learning_pwa/providers/schools_programs_provider.dart';
 import 'package:learning_pwa/providers/taxonomy_provider.dart'
     show targetCrosswalkOccupationsProvider;
+import 'package:learning_pwa/screens/learn/ai_chat_screen.dart';
 import 'package:learning_pwa/screens/learn/interest_quiz_screen.dart';
 import 'package:learning_pwa/screens/library/catalog_source.dart';
 import 'package:learning_pwa/theme/design_tokens.dart';
@@ -1353,6 +1355,25 @@ class _PlanView extends ConsumerWidget {
               ],
             ),
           ),
+        // Ask an AI chat about this (plan §9, FIO-12): adults only.
+        if (!child && ref.watch(aiChatHandOffEnabledProvider)) ...[
+          const SizedBox(height: DesignTokens.space2),
+          OutlinedButton.icon(
+            key: const Key('figure-plan-ai-chat'),
+            onPressed: () => context.push(
+              AiChatScreen.route(
+                topic: picked.title ?? searchWords ?? goal?.title ?? job?.title,
+                level: plan.startingPoint,
+                state: switch (engine.templateAnswer(state, 'state')?.state) {
+                  final code? => PathwayTexts.states[code] ?? code,
+                  null => null,
+                },
+              ),
+            ),
+            icon: const Icon(Icons.forum_outlined),
+            label: const Text('Ask an AI chat about this'),
+          ),
+        ],
         const SizedBox(height: DesignTokens.space2),
         OutlinedButton(
           key: const Key('figure-plan-change'),
