@@ -7,18 +7,25 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(4);
+select plan(5);
 
+-- Seeded off in 20261213430000, turned on by the owner in 20261213480000.
 select is(
   (select row(enabled, release_ready, kind, maturity)::text
      from private.site_feature_controls
     where feature_key = 'content.free_first_ranking'),
-  row(false, false, 'release', 'experimental')::text,
-  'content.free_first_ranking is seeded off and not release-ready (20261213430000)');
+  row(true, true, 'release', 'experimental')::text,
+  'content.free_first_ranking is on, release-ready and still Experimental (20261213480000)');
+
+select is(
+  (select count(*)::int from private.site_feature_change_audit
+    where feature_key = 'content.free_first_ranking' and next_enabled
+      and reason like '%20261213480000%'),
+  1, 'turning it on left one audit row');
 
 select is(
   (get_site_feature_snapshot() -> 'content.free_first_ranking' ->> 'enabled')::boolean,
-  false, 'the public snapshot reports it off');
+  true, 'the public snapshot reports it on');
 
 select is(
   (select count(*)::int from pg_catalog.pg_class as c
