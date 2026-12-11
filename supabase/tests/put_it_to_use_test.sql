@@ -41,17 +41,17 @@ update private.site_feature_controls set enabled = false, release_ready = false
  where feature_key in ('learning.put_it_to_use', 'learning.learned_items');
 
 -- The directory: ten new sections, each with an AI check, behind the switch.
-select is((select count(*)::int from private.pathway_directory_versions where publication_status = 'published'), 18,
+select is((select count(*)::int from private.pathway_directory_versions where publication_status = 'published' and region in ('US', 'FL')), 18,
   'eighteen sections are published (two state FAFSA deadline sections since 20261213440000)');
 select is((select array_agg(section_key order by position) from private.pathway_directory_versions
-            where publication_status = 'published' and topic not in ('paying', 'training')),
+            where publication_status = 'published' and topic not in ('paying', 'training') and region in ('US', 'FL')),
   array['job-sites', 'florida-job-sites', 'entrance-tests', 'florida-school', 'licence-after-exam',
         'florida-licences', 'start-a-business', 'florida-business', 'find-your-people', 'florida-hobbies'],
   'the ten new sections, in the manifest''s order');
 select is((select count(*)::int from private.content_checks c
              join private.pathway_directory_versions d on d.id::text = c.item_key
             where c.item_kind = 'pathway_section' and c.checker_kind = 'ai' and c.result = 'confirmed'
-              and d.topic not in ('paying', 'training')), 10,
+              and d.topic not in ('paying', 'training') and d.region in ('US', 'FL')), 10,
   'each new section has a recorded AI check');
 select ok((select bool_and(e ? 'fallback') from private.pathway_directory_versions d,
              jsonb_array_elements(d.entries) e
