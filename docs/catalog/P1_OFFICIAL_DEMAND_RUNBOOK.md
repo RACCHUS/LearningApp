@@ -21,7 +21,7 @@ The live imported rows remain invisible to learners and have a source SHA, sourc
 
 ## Shown to learners (GJ-4, 2026-12-11)
 
-The BLS 2025–35 projections release is published for one read only: `get_pay_and_demand` (migration `20261213580000`, behind `content.pay_and_demand`) shows one occupation's projected openings a year next to that occupation, with its source and period. `tool/catalog_bls_pay.py --import` publishes it (`pay_publish_projections_release`); the observations table itself stays private, and nothing lists, sorts or ranks by it. IPEDS awards stay private. Rules: [CHOOSING_GOALS_AND_AFTER_LEARNING.md](../product/CHOOSING_GOALS_AND_AFTER_LEARNING.md) Part 4A.
+The BLS 2025–35 projections release is published for one read only: `get_pay_and_demand` (migration `20261213590000`, behind `content.pay_and_demand`) shows one occupation's projected openings a year next to that occupation, with its source and period. `tool/catalog_bls_pay.py --import` publishes it (`pay_publish_projections_release`); the observations table itself stays private, and nothing lists, sorts or ranks by it. IPEDS awards stay private. Rules: [CHOOSING_GOALS_AND_AFTER_LEARNING.md](../product/CHOOSING_GOALS_AND_AFTER_LEARNING.md) Part 4A.
 
 ## IPEDS next step (blocked on verified source acquisition)
 
