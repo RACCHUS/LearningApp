@@ -180,8 +180,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
     if (mounted) setState(() => _adult = true);
   }
 
-  void _leave() =>
-      context.canPop() ? context.pop() : context.go('/figure-it-out');
+  void _leave() => context.canPop() ? context.pop() : context.go('/learn');
 
   @override
   Widget build(BuildContext context) {
