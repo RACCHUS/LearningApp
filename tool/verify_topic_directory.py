@@ -51,7 +51,7 @@ KINDS = {
     "equivalency_exam", "exam", "ap_exam", "clep_exam",
     "school_subject", "college_course",
     "everyday_skill", "digital_skill", "money_skill", "health_skill",
-    "hobby", "art_music", "sport", "game",
+    "hobby", "art_music", "sport", "game", "language",
 }
 # Reliable sources only (§11). Ad-driven sites, paid-only courses and
 # affiliate pages have no kind here, so they can't be recorded.
