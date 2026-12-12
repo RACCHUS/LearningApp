@@ -259,7 +259,7 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
   - 7 topic areas, 49 objectives, 49 lessons, 248 formative questions, 169 concepts. The 141 new concepts are declared in full. The 28 reused ones name `canonical_concept` with their published words, so loading links to them and changes nothing;
   - Claude put the answer first in 73% of questions. The generator spreads the answers over the four positions, with ties settled by a hash of the question id so the result stays the same between runs. A question whose explanation names a position ("the second option is the converse") keeps its order;
   - each lesson ends with a "Further reading" block that links to its OpenStax sections. Contemporary Mathematics is registered in `data/content_sources.json` for link and reference use;
-  - migration `20261213620000_clep_mathematics_course_subject.sql` sets only the subject (Mathematics & Statistics);
+  - the subject (Mathematics & Statistics) comes from a small migration that sets only `field_id`. It lands right after the course is loaded into production, because run earlier it finds no course and does nothing (a manifest cannot name a subject);
   - lessons only. Practice, held-out checks, flashcards and the 60-item practice exam are stages 4–5, and they need further batches, each with its own owner yes. Loading into production also needs its own owner yes.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 

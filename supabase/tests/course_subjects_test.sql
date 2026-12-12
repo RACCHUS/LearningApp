@@ -4,7 +4,6 @@
 --             20261211030000_powerpoint_course_subject.sql
 --             20261212020000_google_sheets_course_subject.sql
 --             20261213570000_fio13_course_subjects.sql
---             20261213620000_clep_mathematics_course_subject.sql
 --   The published courses have a subject, so the Library's subject pages list
 --   them. The courses themselves are ingested, not seeded, so a fresh database
 --   holds none of them: the subjects they need are what can be checked here.
@@ -25,7 +24,7 @@ select is(
             'software-excel-fundamentals', 'software-word-fundamentals',
             'software-powerpoint-fundamentals', 'software-google-sheets-fundamentals',
             'us-citizenship-civics-test-2025', 'credit-reports-and-scores',
-            'everyday-health-and-safety', 'clep-college-mathematics')
+            'everyday-health-and-safety')
       and created_by is null
       and field_id is null),
   0,
@@ -66,7 +65,7 @@ select is(
             'software-excel-fundamentals', 'software-word-fundamentals',
             'software-powerpoint-fundamentals', 'software-google-sheets-fundamentals',
             'us-citizenship-civics-test-2025', 'credit-reports-and-scores',
-            'everyday-health-and-safety', 'clep-college-mathematics')),
+            'everyday-health-and-safety')),
   0,
   'the courses do not feed the career pathways sheet');
 
