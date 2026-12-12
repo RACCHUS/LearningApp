@@ -267,8 +267,15 @@ def rpc(root: str, key: str, name: str, payload: dict):
             body = response.read(100_000)
             return json.loads(body) if body else None
     except urllib.error.HTTPError as err:
-        # Do not echo the body or the privileged URL.
-        raise RuntimeError(f"Supabase RPC {name} failed with HTTP {err.code}") from err
+        # Do not echo the whole body or the privileged URL; the database's own
+        # refusal message (for example "The projections are not imported
+        # here") is safe and says what to fix.
+        try:
+            message = str(json.loads(err.read(10_000)).get("message", ""))[:200]
+        except (ValueError, AttributeError, OSError):
+            message = ""
+        detail = f": {message}" if message else ""
+        raise RuntimeError(f"Supabase RPC {name} failed with HTTP {err.code}{detail}") from err
 
 
 def target(confirm_project: str, local: str | None) -> tuple[str, str]:
