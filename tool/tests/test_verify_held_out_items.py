@@ -36,6 +36,10 @@ class ItemMathTests(unittest.TestCase):
         it["scoring_spec"]["correct_index"] = 0
         self.assertTrue(any("is not equal" in p for p in v.check_item(it)))
 
+    def test_option_norm_keeps_decimal_points(self):
+        self.assertNotEqual(v._option_norm(r"$4.2\times10^{8}$"), v._option_norm(r"$42\times10^{8}$"))
+        self.assertEqual(v._option_norm("It is a diameter."), v._option_norm("it is a diameter"))
+
     def test_conceptual_options_differ_by_math_symbols(self):
         it = {"id": "x-ho-2", "interaction_type": "single_choice",
               "response_spec": {"options": ["$x>2$", "$x<2$", "$x\\ge 2$", "$x\\le 2$"]},
@@ -45,16 +49,21 @@ class ItemMathTests(unittest.TestCase):
         it["response_spec"]["options"][1] = "$x > 2$."
         self.assertTrue(any("two options are the same" in p for p in v.check_item(it)))
 
+    def test_math_segments_skip_notation_without_numbers(self):
+        self.assertEqual(v.math_segments(r"Solve $f(x)=g(x)$ using $a^2+b^2=c^2$."), [])
+        self.assertEqual(v.math_segments(r"Solve $f(x)=2x+13$."), ["f(x)=2x+13"])
+
     def test_math_segments_count_amounts_and_fractions_as_read(self):
         self.assertEqual(v.math_segments("It costs $\\$3{,}000$ and $\\frac{1}{3}$ of it."), [])
         self.assertEqual(v.math_segments("Use $N=N_0e^{-kt}$."), ["N=N_0e^{-kt}"])
         self.assertEqual(v.math_segments("So $\\frac{3x+1}{x-2}=5$."), ["\\frac{3x+1}{x-2}=5"])
 
     def test_math_segments_skip_money_and_degree_marks(self):
-        self.assertEqual(v.math_segments(r"An angle of $35^\circ$ and $f(x)=g(x)$ cost $\$12.50$."), ["f(x)=g(x)"])
+        self.assertEqual(v.math_segments(r"An angle of $35^\circ$ and $f(x)=3x+12$ cost $\$12.50$."), ["f(x)=3x+12"])
         self.assertEqual(v.math_segments(r"It costs $5. What is its value after $t$ years?"), [])
+        # Notation without a number ($\overline{AB}+\overline{CD}$) is not counted.
         self.assertEqual(v.math_segments(r"Write $3.2\times10^{-4}$ and $\overline{AB}+\overline{CD}$."),
-                         ["3.2\\times10^{-4}", "\\overline{AB}+\\overline{CD}"])
+                         ["3.2\\times10^{-4}"])
 
     def test_rounded_key(self):
         it = {"id": "x-ho-1", "interaction_type": "single_choice",

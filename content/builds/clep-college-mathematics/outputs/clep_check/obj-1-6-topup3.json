@@ -1,0 +1,105 @@
+{
+  "item": "obj-1-6-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-shifts",
+        "prompt": "A delivery company's cost graph is $y=f(x)$. The manager plots $y=f(x-5)$ instead. How does the new graph compare with the old one?",
+        "options": [
+          "It moves 5 units to the right.",
+          "It moves 5 units to the left.",
+          "It moves 5 units up.",
+          "It moves 5 units down."
+        ],
+        "correct_index": 0,
+        "explanation": "Subtracting 5 from x inside the function moves every point 5 units to the right. A point $(a,b)$ becomes $(a+5,b)$. Many learners think a minus sign means left, but inside the function it moves the graph right.",
+        "misconceptions": [
+          "Thinks the minus sign inside means moving left.",
+          "Confuses a change inside the function with a change outside, which moves the graph up.",
+          "Confuses a change inside the function with a subtraction outside, which moves the graph down."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "The point $(6,-3)$ is on the graph of $y=f(x)$. Which point must be on the graph of $y=f(-x)$?",
+        "options": [
+          "$(-6,-3)$",
+          "$(6,3)$",
+          "$(-6,3)$",
+          "$(-3,6)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Replacing x with $-x$ flips the graph across the y-axis. Only the x-coordinate changes sign, so $(6,-3)$ becomes $(-6,-3)$. The point $(6,3)$ comes from flipping across the x-axis instead.",
+        "misconceptions": [
+          "Negates y instead of x, which is a flip across the x-axis.",
+          "Negates both coordinates, which is a turn about the origin.",
+          "Swaps the coordinates instead of reflecting."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The graph of $y=f(x)$ has a peak at $(-2,4)$. Where is the matching point on the graph of $y=-f(x+1)+6$?",
+        "options": [
+          "$(-3,2)$",
+          "$(-1,2)$",
+          "$(-3,10)$",
+          "$(-1,10)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Inside, $x+1$ moves the graph left 1, so x goes from $-2$ to $-3$. The minus sign flips y from 4 to $-4$. Adding 6 moves it up to 2. The point is $(-3,2)$.",
+        "misconceptions": [
+          "Moves right 1 instead of left 1 for the inside plus sign.",
+          "Forgets to flip y and just adds 6 to get 10, with the correct left shift.",
+          "Moves right and forgets the flip."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "Which equation gives the graph of $y=f(x)$ moved 3 units left, then flipped across the x-axis?",
+        "options": [
+          "$y=-f(x+3)$",
+          "$y=-f(x-3)$",
+          "$y=f(-x+3)$",
+          "$y=-f(x)+3$"
+        ],
+        "correct_index": 0,
+        "explanation": "Moving left 3 means using $x+3$ inside. Flipping across the x-axis means a minus sign outside. Together this is $y=-f(x+3)$. Using $x-3$ would move the graph right.",
+        "misconceptions": [
+          "Uses a minus inside, which moves the graph right.",
+          "Negates x inside, which flips across the y-axis.",
+          "Adds 3 outside, which moves the graph up instead of left."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "49c137add6f8f3f12ee544cbd47c6766",
+    "batch": "77712820-b924-442b-adf7-2665324a6730",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

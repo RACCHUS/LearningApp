@@ -363,10 +363,11 @@ jobs:
           "$venv/bin/python" -m pip list --format=freeze --disable-pip-version-check
           echo "CI_TEST_PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
 
-      - name: Check Claude prompt packs, test the content builder tool and check College Mathematics matches its generator (no network)
+      - name: Check Claude prompt packs, test the content builder tool and check College Mathematics matches its generators (no network)
         run: |
           "$CI_TEST_PYTHON" tool/claude_builder.py check-packs
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_claude_builder.py' -v
+          "$CI_TEST_PYTHON" tool/clep_math_item_inputs.py --check
           "$CI_TEST_PYTHON" tool/generate_clep_mathematics_course.py --check
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_generate_clep_mathematics_course.py' -v
 
@@ -374,6 +375,7 @@ jobs:
         run: |
           "$CI_TEST_PYTHON" tool/clep_content_pipeline.py --manifest content/clep_introductory_psychology.yaml --require-simulation
           "$CI_TEST_PYTHON" tool/clep_content_pipeline.py --manifest content/clep_college_algebra.yaml --require-simulation
+          "$CI_TEST_PYTHON" tool/clep_content_pipeline.py --manifest content/clep_college_mathematics.yaml --require-simulation
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_clep_content_pipeline.py' -v
 
       - name: Verify College Algebra YAML matches its generator (read-only parity)

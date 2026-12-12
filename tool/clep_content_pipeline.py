@@ -57,6 +57,21 @@ OFFICIAL_COURSE_SPECS = {
             "4.0": {"title": "Number systems and operations", "official_range": "20%", "weight": 0.200, "quota": 12},
         },
     },
+    # content/builds/clep-college-mathematics/blueprint.approved.yaml (owner-approved).
+    "clep-college-mathematics": {
+        "title": "College Mathematics",
+        "exam_code": "CLEP-MATH",
+        "total_simulation_questions": 60,
+        "domains": {
+            "1.0": {"title": "Algebra and Functions", "official_range": "20%", "weight": 0.200, "quota": 12},
+            "2.0": {"title": "Counting and Probability", "official_range": "10%", "weight": 0.100, "quota": 6},
+            "3.0": {"title": "Data Analysis and Statistics", "official_range": "15%", "weight": 0.150, "quota": 9},
+            "4.0": {"title": "Financial Mathematics", "official_range": "20%", "weight": 0.200, "quota": 12},
+            "5.0": {"title": "Geometry", "official_range": "10%", "weight": 0.100, "quota": 6},
+            "6.0": {"title": "Logic and Sets", "official_range": "15%", "weight": 0.150, "quota": 9},
+            "7.0": {"title": "Numbers", "official_range": "10%", "weight": 0.100, "quota": 6},
+        },
+    },
 }
 
 # Backward compatibility constants (defaults to Introductory Psychology)
@@ -119,8 +134,10 @@ def verify_source_provenance(manifest: dict) -> list[str]:
 
     if "blueprint_authority" not in role_set:
         issues.append("Manifest must declare at least one 'blueprint_authority' source release.")
-    if "instructional_reference" not in role_set:
-        issues.append("Manifest must declare at least one 'instructional_reference' source release.")
+    # Lessons adapted from an open book cite it as 'instructional_reference'; original lessons
+    # (the Claude content builder's) point learners to one as 'further_reading'.
+    if not role_set & {"instructional_reference", "further_reading"}:
+        issues.append("Manifest must declare at least one 'instructional_reference' or 'further_reading' source release.")
 
     return issues
 
@@ -303,7 +320,10 @@ def verify_psychometric_items(manifest: dict) -> tuple[int, list[str]]:
                         lengths = [len(opt) for opt in options]
                         min_len = min(lengths)
                         max_len = max(lengths)
-                        if min_len > 0 and (max_len / min_len) > 3.0:
+                        # Short options ($2$ next to $-\frac{1}{2}$) differ in markup, not in
+                        # what they say: the ratio counts once an option reaches 16 characters
+                        # (the content builder's item_set option_length_floor).
+                        if min_len > 0 and max_len >= 16 and (max_len / min_len) > 3.0:
                             issues.append(f"Item #{item_count} has distractor length imbalance (ratio {max_len / min_len:.1f} > 3.0).")
 
                     # Correct index

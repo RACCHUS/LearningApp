@@ -4,9 +4,9 @@ review:
   reviewed_on: '2026-12-12'
   method: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out and exam items: a model other
     than the author (author Claude Sonnet 5.5) solved every question blind, with its own Python/SymPy where numeric,
-    and flagged ambiguity, level, wording and display; Claude Haiku 5.5 also answered blind (blind_answer pack; first 704 questions);
-    every disagreement or flag was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline
-    cited for alignment only.'
+    and flagged ambiguity, level, wording and display; Claude Haiku 5.5 also answered blind (blind_answer pack;
+    first 704 questions); every disagreement or flag was settled by Claude Opus 5.5 in a Claude Code session. Original
+    items, CLEP outline cited for alignment only.'
 questions:
 - source: clep_practice:obj-1-1:q0
   verdict: approved
@@ -4532,3 +4532,81 @@ questions:
   reviewer_flags: []
   blind_answer_index_original_order: null
   note: t = ln0.5/ln0.88 = 5.42 -> 5.4
+- source: clep_check:obj-1-1-topup3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 'Intersection x-coordinates: -5, 0, 4'
+- source: clep_check:obj-1-2-topup3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: x-1=-x+5 gives x=3, y=2
+- source: clep_check:obj-1-3-topup3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 'G(0)=50: 50 gallons at day 0'
+- source: clep_check:obj-1-5-topup3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: Graphs meet at x=-2 and x=2
+- source: clep_check:obj-1-6-topup3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: f(x-5) shifts right 5
+- source: clep_check:obj-1-6-topup3:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 'f(-x) reflects across y-axis: (-6,-3)'
+- source: clep_check:obj-1-6-topup3:q2
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 'x+1=-2 gives x=-3; y=-4+6=2: (-3,2)'
+- source: clep_check:obj-1-6-topup3:q3
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 'Left 3: f(x+3); flip over x-axis: -f(x+3)'
+- source: clep_check:obj-1-7-topup3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 'x-axis symmetry: (-5,2)->(-5,-2)'
+- source: clep_check:obj-1-8-topup3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: t=ln3/0.4=2.75 days, about 2.7
+- source: clep_check:obj-6-1-topup3:q0
+  verdict: approved
+  reviewer_answer_index: 2
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: Only option 2 is a declarative true statement
+- source: clep_check:obj-7-1-topup3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: sqrt7*sqrt7=7 is rational; other products irrational
+- source: clep_check:obj-7-6-topup3:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 2500*0.06=150=1.5x10^2; 15x10^1 is not scientific notation

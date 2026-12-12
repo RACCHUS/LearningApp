@@ -1,0 +1,52 @@
+{
+  "item": "obj-7-6-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "A factory makes $2.5\\times10^{3}$ parts each day. A part weighs $4\\times10^{-2}$ kilograms. What is the total weight of one day's parts, in scientific notation?",
+        "options": [
+          "$1\\times10^{2}$ kg",
+          "$1\\times10^{1}$ kg",
+          "$10\\times10^{1}$ kg",
+          "$1\\times10^{-5}$ kg"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply the coefficients: $2.5\\times4=10$. Add the exponents: $3+(-2)=1$. This gives $10\\times10^{1}$, which is not in correct form. Move the decimal one place: $1\\times10^{2}$. The tempting wrong answer $1\\times10^{1}$ comes from forgetting to fix the form after getting a coefficient of 10.",
+        "misconceptions": [
+          "Forgot to adjust the coefficient 10 to 1, so the exponent stayed at 1.",
+          "Left the answer as $10\\times10^{1}$, which has a coefficient that is not less than 10.",
+          "Subtracted the exponents instead of adding them, and also made an error in the coefficient."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2.5*4*10**(3-2)",
+          "options": [
+            "100",
+            "10",
+            "100",
+            "0.00001"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy: options 0 and 2 are equal"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "cb023923d5b96e9255886c5d23b04de4",
+    "batch": "037ca0b5-aa84-4255-a3d2-ff721e786e40",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -253,14 +253,21 @@ def not_held_out(check: dict, seen: list[dict]) -> str | None:
         for r in seen:
             for text in [r["question"]["prompt"], r["question"]["explanation"], *r["question"]["options"]]:
                 words |= ho.shingles(text)
-        _SEEN = (prompts, math, words)
-    prompts, math, words = _SEEN
+        # tool/verify_practice_items.py also looks the other way: a practice expression found
+        # anywhere in a check's prompt, even written as plain text ("P(B) = 0.2").
+        segs = {seg for r in seen for seg in ho.math_segments(r["question"]["prompt"])}
+        _SEEN = (prompts, math, words, segs)
+    prompts, math, words, segs = _SEEN
     prompt = check["question"]["prompt"]
     if ho._norm(prompt) in prompts:
         return "repeats a question learners see"
     for seg in ho.math_segments(prompt):
         if seg in math:
             return f"reuses ${seg}$ from what learners see"
+    normalized = ho._math_norm(prompt)
+    for seg in sorted(segs):
+        if seg in normalized:
+            return f"contains ${seg}$ from what learners see"
     if not check["question"].get("verify"):
         shared = ho.shingles(prompt) & words
         if shared:

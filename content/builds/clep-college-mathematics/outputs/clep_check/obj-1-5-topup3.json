@@ -1,0 +1,42 @@
+{
+  "item": "obj-1-5-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-equation-solutions-from-graph",
+        "prompt": "A graph of $f$ passes through $(-2,5)$, $(0,1)$ and $(2,5)$. A second graph of $g$ is the horizontal line $y=5$. It meets the graph of $f$ at $(-2,5)$ and $(2,5)$. What are the solutions of $f(x)=g(x)$?",
+        "options": [
+          "$x=-2$ and $x=2$",
+          "$x=5$ only",
+          "$x=0$ only",
+          "$x=1$ and $x=5$"
+        ],
+        "correct_index": 0,
+        "explanation": "Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. They meet at $(-2,5)$ and $(2,5)$, so $x=-2$ and $x=2$. The value 5 is the height of the line, not an x-value.",
+        "misconceptions": [
+          "Reads the y-value of the meeting points instead of the x-values.",
+          "Uses the point where f is lowest, not where the graphs meet.",
+          "Mixes the y-value of f at 0 with the height of the line."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "0cdfc6fc6da55396ad6187d60cafa307",
+    "batch": "77712820-b924-442b-adf7-2665324a6730",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

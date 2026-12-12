@@ -1,0 +1,42 @@
+{
+  "item": "obj-7-6-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-scientific-notation",
+        "prompt": "A factory makes $2.5\\times10^{3}$ parts each day. Each part weighs $6\\times10^{-2}$ kilograms. What is the total weight of one day's parts in scientific notation?",
+        "options": [
+          "$1.5\\times10^{2}$ kg",
+          "$1.5\\times10^{1}$ kg",
+          "$15\\times10^{1}$ kg",
+          "$1.5\\times10^{-5}$ kg"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply the coefficients: $2.5\\times6=15$. Add the exponents: $3+(-2)=1$. This gives $15\\times10^{1}$, which is not in the right form. Move the decimal one place: $1.5\\times10^{2}$. The tempting wrong answer $1.5\\times10^{1}$ forgets to raise the exponent after fixing the coefficient.",
+        "misconceptions": [
+          "Fixed the coefficient to 1.5 but did not add 1 to the exponent.",
+          "Stopped at 15 times 10 to the 1 and did not put the coefficient between 1 and 10.",
+          "Subtracted the exponents instead of adding them, then fixed the form wrongly."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "809072ece7781cdc86fc8c056004f869",
+    "batch": "77712820-b924-442b-adf7-2665324a6730",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -58,12 +58,43 @@ class ManifestTest(unittest.TestCase):
                 asked.update(q["concept_slugs"])
             self.assertEqual(asked, declared, f"{objective['code']}: every concept has a question")
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertTrue(all(re.fullmatch(r"math-fmt-\d-\d-\d", i) for i in ids))
+        self.assertTrue(all(re.fullmatch(r"math-fmt-\d-\d-\d|clep-math-pr-\d-\d-[a-z]+", i) for i in ids), ids)
 
     def test_answers_are_spread_over_positions(self):
         keys = collections.Counter(q["correct_answer"] for _, l in lessons(self.manifest) for q in l["questions"])
         total = sum(keys.values())
         self.assertTrue(all(count / total <= 0.30 for count in keys.values()), keys)
+
+    def test_practice_exam_follows_the_domain_weights(self):
+        items = [(d["code"], i) for d in self.manifest["domains"] for o in d["objectives"]
+                 for l in o["lessons"] for i in l.get("assessment_items", [])]
+        if not items:
+            self.skipTest("no practice exam in this version")
+        self.assertEqual(len(items), gen.EXAM_QUESTIONS)
+        per_domain = collections.Counter(code for code, _ in items)
+        for d in self.manifest["domains"]:
+            self.assertLessEqual(abs(per_domain[d["code"]] - gen.EXAM_QUESTIONS * d["weight"]), 1, d["code"])
+        for code, item in items:
+            self.assertTrue(re.fullmatch(r"math-sim-\d-\d-[a-z]+", item["id"]), item["id"])
+            self.assertEqual(item["metadata"], {"bank": "simulation_exam", "item_role": "summative_simulation",
+                                                "is_protected": True, "exposure": "timed_exam_only", "domain_code": code})
+            self.assertEqual(len(item["response_spec"]["options"]), 4)
+            self.assertNotIn("review", item)
+
+    def test_one_flashcard_per_concept(self):
+        cards = [c for d in self.manifest["domains"] for o in d["objectives"] for c in o.get("flashcards", [])]
+        if not cards:
+            self.skipTest("no flashcards in this version")
+        slugs = [c["concept_slugs"][0] for c in cards]
+        declared = {c["slug"] for d in self.manifest["domains"] for o in d["objectives"] for c in o["concepts"]}
+        self.assertEqual(sorted(slugs), sorted(declared))
+        self.assertTrue(all(c["front"].strip() and c["back"].strip() for c in cards))
+
+    def test_practice_is_copied_exactly(self):
+        practice = gen.approved_practice_by_objective()
+        for objective, lesson in lessons(self.manifest):
+            merged = [q for q in lesson["questions"] if q["id"].startswith("clep-math-pr-")]
+            self.assertEqual(merged, practice.get(objective["code"], []))
 
     def test_moving_the_answer_keeps_the_question_the_same(self):
         for objective, lesson in lessons(self.manifest):

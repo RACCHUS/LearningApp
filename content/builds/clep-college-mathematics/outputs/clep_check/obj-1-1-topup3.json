@@ -1,0 +1,42 @@
+{
+  "item": "obj-1-1-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-equation-solutions-from-graph",
+        "prompt": "The graph of $f$ is a curve. It crosses the graph of $g$ at the points $(-5,2)$, $(0,-1)$ and $(4,3)$. Which values of $x$ solve $f(x)=g(x)$?",
+        "options": [
+          "$x=-5,\\ 0,\\ 4$",
+          "$x=2,\\ -1,\\ 3$",
+          "$x=-1$",
+          "$x=-5$ and $x=4$"
+        ],
+        "correct_index": 0,
+        "explanation": "The solutions of $f(x)=g(x)$ are the x-values where the graphs cross. The crossings are at $x=-5$, $x=0$ and $x=4$. The values $2$, $-1$ and $3$ are y-values, so they do not answer the question.",
+        "misconceptions": [
+          "Gave the y-values of the crossing points instead of the x-values.",
+          "Gave only the y-value of one crossing point and ignored the other crossings.",
+          "Left out the crossing at $x=0$ because it is not at a positive or far-out point."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "ad0f9b7c81eab272b724c9bcf44d1c5c",
+    "batch": "77712820-b924-442b-adf7-2665324a6730",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
