@@ -1,0 +1,70 @@
+# MANUAL, OWNER-DELEGATED ONLY: imports the reviewed BLS pay file
+# (data/pay/, GJ-4) into private tables of the hosted Supabase project with
+# the service-role key, and publishes the BLS 2025-35 projections already
+# stored there. Learners see nothing until content.pay_and_demand is on.
+# It never runs on push, PR or schedule, only from main, and every run waits
+# for a reviewer of the supabase-production-deployment environment.
+# The run downloads nothing: it reads the file pinned by SHA-256 in
+# tool/catalog_bls_pay.py. A new yearly release means a new file and pin,
+# reviewed in a PR, then another run.
+name: BLS pay import (owner-approved)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_project_ref:
+        description: 'Type the hosted Supabase project ref xzvkdwebtbxlrxagtzlv'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: learningapp-production-bls-pay-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: ${{ github.repository == 'RACCHUS/LearningApp' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'RACCHUS' }}
+    name: Import the reviewed BLS pay file
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: supabase-production-deployment
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Fail closed if project or privileged key differs
+        env:
+          CONFIRM: ${{ inputs.confirm_project_ref }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ "$CONFIRM" != 'xzvkdwebtbxlrxagtzlv' ]]; then
+            echo "::error::Project ref not confirmed"
+            exit 2
+          fi
+          if [[ "${SUPABASE_URL%/}" != 'https://xzvkdwebtbxlrxagtzlv.supabase.co' ]]; then
+            echo "::error::Wrong or missing Learning App Supabase URL"
+            exit 2
+          fi
+          if [[ "$SUPABASE_SERVICE_ROLE_KEY" != sb_secret_* ]]; then
+            echo "::error::Expected modern sb_secret_ backend key"
+            exit 2
+          fi
+      - name: Check the reviewed file
+        run: python tool/catalog_bls_pay.py --check
+      - name: Import pay and publish the projections
+        env:
+          CONFIRM: ${{ inputs.confirm_project_ref }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python tool/catalog_bls_pay.py --import --confirm-project "$CONFIRM"

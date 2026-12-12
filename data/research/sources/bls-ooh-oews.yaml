@@ -17,7 +17,13 @@ permitted_actions:
 - discover
 - link
 - reference
+- adapt
+- redistribute
 format: OOH XML compilation; OEWS Excel; API v2 with key
-recommendation: link_only
-decision_reason: Pay and demand belong to goal-journey step GJ-4; this plan only links
-  the OOH "How to become one" page
+recommendation: discover
+registry_source_id: bls-oews
+decision_reason: GJ-4 (2026-12-11) imports the OEWS national median annual wage per
+  SOC code from the public data API (data/pay/, tool/catalog_bls_pay.py) and shows
+  it with the 2025-35 projections behind content.pay_and_demand. OOH text and
+  photographs are not used; the next-steps plan still only links the OOH "How to
+  become one" page.

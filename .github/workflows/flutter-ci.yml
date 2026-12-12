@@ -428,6 +428,15 @@ jobs:
         run: |
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_catalog_scorecard.py' -v
 
+      # GJ-4: typical pay from BLS. The reviewed data file (data/pay/) must
+      # match its pinned SHA-256, name the release, its source and the date
+      # the next yearly release is due, and hold whole-dollar medians for
+      # detailed SOC codes. Offline: the file is fetched once a year.
+      - name: Check the BLS pay file
+        run: |
+          "$CI_TEST_PYTHON" tool/catalog_bls_pay.py --check
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_catalog_bls_pay.py' -v
+
       # Next steps NS-2: a lesson behind a switch lives only in the database.
       # Every tip carries its evidence label and sources, and the newest seed
       # migration must carry the file's current text.

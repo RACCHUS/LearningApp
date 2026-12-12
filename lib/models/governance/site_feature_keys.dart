@@ -81,6 +81,13 @@ abstract final class SiteFeatureKeys {
   static const String contentFreshnessReports = 'content.freshness_reports';
   static const String contentSchoolsAndPrograms = 'content.schools_and_programs';
   static const String contentPathwayDirectory = 'content.pathway_directory';
+
+  /// Typical pay and job openings from BLS (GJ-4): the national median wage
+  /// and projected openings a year on job pages, job lists, the goal page's
+  /// careers and the plan card, gated in `get_pay_and_demand`. Pay never
+  /// shows for a stated age under 18 or on a child's profile. Off: the read
+  /// returns nothing and the pages are as before.
+  static const String contentPayAndDemand = 'content.pay_and_demand';
   static const String contentStateDirectory = 'content.state_directory';
   static const String accountSelfServiceDeletion =
       'account.self_service_deletion';
@@ -188,6 +195,7 @@ abstract final class SiteFeatureKeys {
     learningAiChatHandoff,
     contentSchoolsAndPrograms,
     contentPathwayDirectory,
+    contentPayAndDemand,
     contentStateDirectory,
   };
 }

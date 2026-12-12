@@ -2,7 +2,7 @@
 
 Read **one section**, not the whole file. Each section gives the owner, the contract that must not break, and the tests to run. Line numbers were verified at `06221ed`; if they have drifted, search for the named symbol and fix the section.
 
-**How to use:** open the owner at the listed lines; read the contract before editing; run the listed tests and `flutter analyze`. Root plans, `supabase/migrations/`, `content/`, `data/` and generated files are not default reading unless a section or the task points there. Moved an owner? Update its section in the same PR.
+**How to use:** open the owner at the listed lines; read the contract before editing; run the listed tests and `flutter analyze`. Root plans, `supabase/migrations/`, `content/`, `data/` and generated files are not default reading unless the task points there. Moved an owner? Update its section in the same PR.
 
 ## Navigation shell and destinations {#nav}
 
@@ -230,11 +230,11 @@ Gates `people.manager_mode` (RPCs), `.assignments_in_learn` (Learn), `.note_repl
 ## Taxonomy {#taxonomy}
 
 <!-- map-ref path="lib/services/taxonomy/taxonomy_crosswalk_service.dart" role="owner" -->
-- Owner: `lib/services/taxonomy/taxonomy_crosswalk_service.dart` (offline samples: `taxonomy_crosswalk_fallbacks.dart`); official sources `official_taxonomy_sources.dart`. Read `CANONICAL_TAXONOMY_ARCHITECTURE.md` for taxonomy policy.
+- Owner: `lib/services/taxonomy/taxonomy_crosswalk_service.dart` (offline samples: `taxonomy_crosswalk_fallbacks.dart`); official sources `official_taxonomy_sources.dart`. Policy: `CANONICAL_TAXONOMY_ARCHITECTURE.md`.
 <!-- map-ref path="test/services/taxonomy_crosswalk_service_test.dart" role="test" -->
 - Tests: `test/services/taxonomy_crosswalk_service_test.dart`, `test/services/official_taxonomy_sources_test.dart`.
 <!-- map-ref path="lib/screens/taxonomy/occupation_detail_screen.dart" role="owner" -->
-- Job pages: that file and the explorer `taxonomy_explorer_screen.dart`; plain words while `learning.goal_finder` is on in `lib/models/goal_finder/job_page_words.dart` (FIO-7). Tests `test/screens/taxonomy/`.
+- Job pages: that file and the explorer `taxonomy_explorer_screen.dart`; plain words (`learning.goal_finder`, FIO-7) in `lib/models/goal_finder/job_page_words.dart`. Tests `test/screens/taxonomy/`. Pay (GJ-4): `pay_and_demand_card.dart`.
 
 ## Curriculum ingestion (protected) {#ingestion}
 

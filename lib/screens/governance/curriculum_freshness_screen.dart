@@ -246,6 +246,7 @@ class _CurriculumFreshnessScreenState extends State<CurriculumFreshnessScreen> {
       'readiness_checklist' => 'Checklist',
       'scorecard_release' => 'College Scorecard',
       'pathway_section' => 'Next steps',
+      'labor_data_release' => 'BLS pay and openings',
       _ => '${c['item_kind']}',
     };
     return ListTile(
