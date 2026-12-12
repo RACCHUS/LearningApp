@@ -49,6 +49,12 @@ class ItemMathTests(unittest.TestCase):
         it["response_spec"]["options"][1] = "$x > 2$."
         self.assertTrue(any("two options are the same" in p for p in v.check_item(it)))
 
+    def test_shingles_keep_each_expression_whole(self):
+        lesson = r"Is the graph of $y=f(x+2)$ moved left or right by two?"
+        check = r"Is the graph of $y=f(-x)$ moved left or right by two?"
+        self.assertEqual(v.shingles(check) & v.shingles(lesson), set())
+        self.assertTrue(v.shingles(lesson) & v.shingles(lesson.replace("today", "now")))
+
     def test_math_segments_skip_notation_without_numbers(self):
         self.assertEqual(v.math_segments(r"Solve $f(x)=g(x)$ using $a^2+b^2=c^2$."), [])
         self.assertEqual(v.math_segments(r"Solve $f(x)=2x+13$."), ["f(x)=2x+13"])

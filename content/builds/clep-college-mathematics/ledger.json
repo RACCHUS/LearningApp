@@ -132,6 +132,20 @@
       "imported_on": "2026-12-12",
       "not_billed": 0,
       "succeeded": 11
+    },
+    {
+      "batch": "061926c9-bcf5-43d3-b831-a2b13fda91b4",
+      "cost_micros": 7410,
+      "imported_on": "2026-12-12",
+      "not_billed": 0,
+      "succeeded": 1
+    },
+    {
+      "batch": "fbf109f3-11a6-4844-bc77-0ae87f557a91",
+      "cost_micros": 22371,
+      "imported_on": "2026-12-12",
+      "not_billed": 0,
+      "succeeded": 4
     }
   ],
   "items": {
@@ -12661,6 +12675,7 @@
       "status": "accepted"
     },
     "clep_check:obj-1-6-topup4": {
+      "batch": "fbf109f3-11a6-4844-bc77-0ae87f557a91",
       "custom_id": "clep_check-v2-obj-1-6-topup4",
       "fingerprint": "d6b328eef7a7dba282aeb819acc60203",
       "inputs": {
@@ -12676,10 +12691,12 @@
       },
       "item": "obj-1-6-topup4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_check",
       "pack_version": 2,
+      "problems": [],
       "request_file": "requests/clep_check-v2-5.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_check:obj-1-7": {
       "batch": "40779761-df79-471c-976c-ab53c086baa0",
@@ -12756,6 +12773,7 @@
       "status": "accepted"
     },
     "clep_check:obj-1-7-topup4": {
+      "batch": "fbf109f3-11a6-4844-bc77-0ae87f557a91",
       "custom_id": "clep_check-v2-obj-1-7-topup4",
       "fingerprint": "38c18ab517369e1e58492616fe0c0fa9",
       "inputs": {
@@ -12770,10 +12788,12 @@
       },
       "item": "obj-1-7-topup4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_check",
       "pack_version": 2,
+      "problems": [],
       "request_file": "requests/clep_check-v2-5.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_check:obj-1-8": {
       "batch": "40779761-df79-471c-976c-ab53c086baa0",
@@ -12977,6 +12997,7 @@
       "status": "accepted"
     },
     "clep_check:obj-2-5-topup4": {
+      "batch": "fbf109f3-11a6-4844-bc77-0ae87f557a91",
       "custom_id": "clep_check-v2-obj-2-5-topup4",
       "fingerprint": "6c59da0b9238eefdbd9bd82fbfd6d626",
       "inputs": {
@@ -12991,10 +13012,12 @@
       },
       "item": "obj-2-5-topup4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_check",
       "pack_version": 2,
+      "problems": [],
       "request_file": "requests/clep_check-v2-5.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_check:obj-2-6": {
       "batch": "40779761-df79-471c-976c-ab53c086baa0",
@@ -14078,6 +14101,7 @@
       "status": "failed"
     },
     "clep_check:obj-6-5-topup4": {
+      "batch": "fbf109f3-11a6-4844-bc77-0ae87f557a91",
       "custom_id": "clep_check-v2-obj-6-5-topup4",
       "fingerprint": "1a09cad243ea19fd5f5b5fc06d5916f4",
       "inputs": {
@@ -14092,10 +14116,12 @@
       },
       "item": "obj-6-5-topup4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_check",
       "pack_version": 2,
+      "problems": [],
       "request_file": "requests/clep_check-v2-5.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_check:obj-6-6": {
       "batch": "40779761-df79-471c-976c-ab53c086baa0",
@@ -18350,6 +18376,7 @@
       "status": "failed"
     },
     "clep_practice:obj-7-6-topup4": {
+      "batch": "061926c9-bcf5-43d3-b831-a2b13fda91b4",
       "custom_id": "clep_practice-v2-obj-7-6-topup4",
       "fingerprint": "cb023923d5b96e9255886c5d23b04de4",
       "inputs": {
@@ -18366,10 +18393,12 @@
       },
       "item": "obj-7-6-topup4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 2,
+      "problems": [],
       "request_file": "requests/clep_practice-v2-6.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-7-7": {
       "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",

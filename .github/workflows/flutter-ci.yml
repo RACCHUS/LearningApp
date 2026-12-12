@@ -368,6 +368,7 @@ jobs:
           "$CI_TEST_PYTHON" tool/claude_builder.py check-packs
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_claude_builder.py' -v
           "$CI_TEST_PYTHON" tool/clep_math_item_inputs.py --check
+          "$CI_TEST_PYTHON" tool/clep_math_item_banks.py --check
           "$CI_TEST_PYTHON" tool/generate_clep_mathematics_course.py --check
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_generate_clep_mathematics_course.py' -v
 

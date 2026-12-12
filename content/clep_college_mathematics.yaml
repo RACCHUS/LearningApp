@@ -484,11 +484,11 @@ domains:
       - id: clep-math-pr-1-1-c
         question_text: Which interval is the solution of $-3 \le 2x-1 < 7$?
         options:
+        - $[-2,3)$
         - $(-1,4]$
         - $[-1,4)$
-        - $[-2,3)$
         - $[-1,4]$
-        correct_answer: 1
+        correct_answer: 2
         explanation: 'Add 1 to all parts: $-2 \le 2x < 8$. Divide by 2: $-1 \le x < 4$. The left end is
           included and the right end is not, so the interval is $[-1,4)$. Mixing up the brackets is the
           common slip.'
@@ -513,11 +513,11 @@ domains:
         question_text: Line $f$ passes through $(0,1)$ and $(4,9)$. Line $g$ is the horizontal line $y=5$.
           At what x-value do they cross, so that $f(x)=g(x)$?
         options:
+        - $x=4$
         - $x=5$
         - $x=2$
-        - $x=4$
         - $x=1$
-        correct_answer: 1
+        correct_answer: 2
         explanation: The slope of $f$ is $\frac{9-1}{4}=2$, so $f(x)=2x+1$. Setting $2x+1=5$ gives $x=2$.
           The value 5 is the y-value of the crossing, not the x-value.
         concept_slugs:
@@ -1024,11 +1024,11 @@ domains:
         question_text: A gym charges $20 to join plus $15 per month. A second gym has no joining fee and
           charges $25 per month. After how many months do the two gyms cost the same?
         options:
-        - '20'
+        - '2'
         - '4'
         - '8'
-        - '2'
-        correct_answer: 3
+        - '20'
+        correct_answer: 0
         explanation: Write $20+15m=25m$. Subtract $15m$ to get $20=10m$, so $m=2$. At 2 months, both cost
           $50. A learner who divides 20 by 15 or 25 gets a wrong value.
         concept_slugs:
@@ -1482,11 +1482,11 @@ domains:
         question_text: A graph of a plant's height in cm shows a straight line going up between day 4
           (height 10) and day 6 (height 16). About what is the height on day 5?
         options:
-        - 5 cm
+        - 13 cm
         - 10 cm
         - 16 cm
-        - 13 cm
-        correct_answer: 3
+        - 5 cm
+        correct_answer: 0
         explanation: Day 5 is halfway between day 4 and day 6. On a straight line, the height is halfway
           between 10 and 16, which is 13 cm. Picking 5 confuses the input day with the output height.
         concept_slugs:
@@ -1510,11 +1510,11 @@ domains:
         question_text: $T(h)$ is the temperature in degrees Fahrenheit of a cup of coffee $h$ hours after
           it was poured. $T(2)=95$. What does this mean?
         options:
-        - The coffee cooled by 95 degrees in 2 hours
-        - After 95 hours, the coffee is 2 degrees Fahrenheit
-        - After 2 hours, the coffee is 95 degrees Fahrenheit
         - The coffee is 2 degrees hotter than 95 hours ago
-        correct_answer: 2
+        - After 95 hours, the coffee is 2 degrees Fahrenheit
+        - The coffee cooled by 95 degrees in 2 hours
+        - After 2 hours, the coffee is 95 degrees Fahrenheit
+        correct_answer: 3
         explanation: In $T(2)=95$, the input 2 is hours and the output 95 is temperature in degrees Fahrenheit.
           So at 2 hours the coffee is 95 degrees. Swapping input and output gives the tempting wrong answer
           about 95 hours.
@@ -3819,11 +3819,11 @@ domains:
         question_text: Plan A pays $\$1{,}000+\$100t$ after $t$ years. Plan B is $\$500(1.5)^t$. Which
           statement is true?
         options:
-        - A and B are equal at $t=2$ and stay equal
+        - B is smaller at $t=2$ but larger at $t=8$
         - B is larger at every time, since it grows faster
         - A is larger at every time, since it starts higher
-        - B is smaller at $t=2$ but larger at $t=8$
-        correct_answer: 3
+        - A and B are equal at $t=2$ and stay equal
+        correct_answer: 0
         explanation: At $t=2$, A is 1,200 and B is $500(2.25)=1{,}125$, so B is smaller. At $t=8$, A is
           1,800 and B is $500(25.63)\approx12{,}814$, so B is larger. Exponential growth can start lower
           and still pass a line.
@@ -4185,10 +4185,10 @@ domains:
           PINs are possible?
         options:
         - '10000'
+        - '5040'
         - '9999'
         - '9000'
-        - '5040'
-        correct_answer: 2
+        correct_answer: 3
         explanation: The first digit has 9 choices (1 to 9). Each of the other three digits has 10 choices.
           So $9 \times 10 \times 10 \times 10 = 9000$. Using 10 for every step ignores the restriction.
         concept_slugs:
@@ -4637,11 +4637,11 @@ domains:
         question_text: A pizza shop has 6 toppings. You pick 2 different toppings for a pizza. How many
           pizzas are possible?
         options:
-        - $15$
-        - $12$
-        - $36$
         - $30$
-        correct_answer: 0
+        - $15$
+        - $36$
+        - $12$
+        correct_answer: 1
         explanation: Pepper and onion is the same pizza as onion and pepper, so use $C(6,2)=\frac{6\cdot5}{2}=15$.
           The tempting answer $30$ is $P(6,2)$, which counts each pair twice.
         concept_slugs:
@@ -5017,11 +5017,11 @@ domains:
         question_text: A survey says the chance a customer pays by card is 64%. What is the chance a customer
           does not pay by card?
         options:
-        - 64%
-        - 46%
-        - 36%
         - 26%
-        correct_answer: 2
+        - 46%
+        - 64%
+        - 36%
+        correct_answer: 3
         explanation: Use $1-P(A)$. That is $100\%-64\%=36\%$. The two probabilities must add to 100%.
           Swapping the digits gives 46%, a common slip.
         concept_slugs:
@@ -5498,11 +5498,11 @@ domains:
       - id: clep-math-pr-2-4-f
         question_text: For two events, P(A)=0.3, P(B)=0.5 and P(A or B)=0.8. What does this show?
         options:
+        - A and B are the same event.
         - A and B must overlap by 0.2.
         - A and B are mutually exclusive.
-        - A and B are the same event.
         - P(A and B) is 0.8.
-        correct_answer: 1
+        correct_answer: 2
         explanation: 'Addition rule: 0.8 = 0.3 + 0.5 - P(A and B), so P(A and B) = 0. With no overlap,
           the events are mutually exclusive. The sum 0.8 equals the union only when nothing is shared.'
         concept_slugs:
@@ -5766,11 +5766,11 @@ domains:
           men, 28 drive. A worker is chosen at random. Given that the worker drives, what is the probability
           the worker is a woman?
         options:
-        - $\frac{28}{52}$
+        - $\frac{24}{52}$
         - $\frac{24}{60}$
         - $\frac{24}{100}$
-        - $\frac{24}{52}$
-        correct_answer: 3
+        - $\frac{28}{52}$
+        correct_answer: 0
         explanation: 'The given group is drivers: 24 + 28 = 52 people. Of these, 24 are women, so the
           answer is 24/52. The tempting answer 24/60 uses all women as the group, which reverses the given
           event.'
@@ -5809,11 +5809,11 @@ domains:
         question_text: In a town, 40% of adults own a bike. Among adults who own a car, 25% own a bike.
           Which statement is correct?
         options:
-        - Owning a bike and owning a car are independent, because 25% is less than 40%.
-        - Owning a bike and owning a car are independent, because both are percents.
-        - Owning a bike and owning a car are not independent, because 25% is not 40%.
         - Owning a bike and owning a car are mutually exclusive, because 25% is small.
-        correct_answer: 2
+        - Owning a bike and owning a car are independent, because both are percents.
+        - Owning a bike and owning a car are independent, because 25% is less than 40%.
+        - Owning a bike and owning a car are not independent, because 25% is not 40%.
+        correct_answer: 3
         explanation: Independence needs P(bike | car) = P(bike). Here 0.25 is not 0.40, so the events
           are not independent. Having some car owners with bikes also means they are not mutually exclusive.
         concept_slugs:
@@ -5837,11 +5837,11 @@ domains:
         question_text: Two events have $P(A)=0.5$ and $P(B)=0.2$. They are independent. What is $P(A \text{
           or } B)$?
         options:
-        - $0.10$
-        - $0.70$
-        - $0.60$
         - $0.30$
-        correct_answer: 2
+        - $0.70$
+        - $0.10$
+        - $0.60$
+        correct_answer: 3
         explanation: Independent, so P(A and B) = 0.5 × 0.2 = 0.10. Then P(A or B) = 0.5 + 0.2 − 0.10
           = 0.60. The tempting 0.70 treats them as mutually exclusive, which independent events with positive
           probabilities are not.
@@ -6472,11 +6472,11 @@ domains:
         question_text: 'A table lists weekly hours worked. Row "Maria": Mon 6, Tue 8, Wed 5. Row "Luis":
           Mon 7, Tue 4, Wed 9. How many hours did Luis work on Tuesday and Wednesday together?'
         options:
+        - '15'
         - '11'
         - '13'
-        - '15'
         - '12'
-        correct_answer: 1
+        correct_answer: 2
         explanation: 'Find Luis''s row, then read the Tuesday and Wednesday columns: 4 and 9. Add them:
           4 + 9 = 13. The value 12 comes from reading Maria''s Tuesday (8) plus Luis''s Tuesday (4) instead.'
         concept_slugs:
@@ -6500,11 +6500,11 @@ domains:
         question_text: A bar graph shows daily rainfall in mm. Mon is 12, Tue is 18, Wed is 9, Thu is
           15. On how many days was rainfall above the average of the four days?
         options:
-        - '3'
-        - '1'
-        - '2'
         - '4'
-        correct_answer: 2
+        - '1'
+        - '3'
+        - '2'
+        correct_answer: 3
         explanation: Total is 12 + 18 + 9 + 15 = 54. The average is 54 ÷ 4 = 13.5. Tue (18) and Thu (15)
           are above 13.5, so 2 days. Choosing 1 happens when only the tallest bar is counted.
         concept_slugs:
@@ -7293,11 +7293,11 @@ domains:
         question_text: A histogram of test scores has a tall bar in the middle. The bars get shorter by
           about the same amount on both sides. Which describes its shape?
         options:
-        - Skewed left
-        - Skewed right
-        - Symmetric
         - Two peaks
-        correct_answer: 2
+        - Skewed right
+        - Skewed left
+        - Symmetric
+        correct_answer: 3
         explanation: When the bars fall off evenly on both sides of one middle peak, the shape is symmetric.
           A skewed shape would have a long tail on one side. Two peaks would need two tall bars with a
           dip between them.
@@ -7820,11 +7820,11 @@ domains:
         question_text: The shoe sizes sold in one hour were 8, 9, 9, 10, 8, 11, 12. Which statement is
           true?
         options:
+        - There is no mode.
         - The mode is 9 only.
         - 'There are two modes: 8 and 9.'
-        - There is no mode.
         - The mode is 12.
-        correct_answer: 1
+        correct_answer: 2
         explanation: Both 8 and 9 appear two times. No other size appears more than once. So the data
           has two modes. Choosing only one ignores the tie.
         concept_slugs:
@@ -8229,11 +8229,11 @@ domains:
         question_text: 'A bakery sold these numbers of cakes over 5 days: $12, 14, 15, 16, 18$. On a sixth
           day it sold $60$ cakes. Which statement is true?'
         options:
-        - The mean rises a lot, but the median rises only a little
         - The mean and the median both rise a lot
+        - The mean rises a lot, but the median rises only a little
         - The median rises a lot, but the mean rises only a little
         - Neither the mean nor the median changes
-        correct_answer: 0
+        correct_answer: 1
         explanation: The new value 60 is an outlier. The mean goes from 15 to 25.8, a big jump. The median
           moves from 15 to 15.5, only to the next middle position. The median resists outliers, but the
           mean follows them.
@@ -8572,11 +8572,11 @@ domains:
           very tall bar at 30. Histogram Y has shorter bars spread from 10 to 50. Which has the larger
           standard deviation?
         options:
-        - X, because 30 is the center
-        - X, because it has the tallest bar
-        - Y, because its values are spread farther from 30
         - They are equal, because the centers match
-        correct_answer: 2
+        - X, because it has the tallest bar
+        - X, because 30 is the center
+        - Y, because its values are spread farther from 30
+        correct_answer: 3
         explanation: Spread depends on how far the bars lie from the center, not how tall they are. Y
           has values from 10 to 50. X has most values right at 30. Tall bars at the center mean a small
           spread.
@@ -8615,11 +8615,11 @@ domains:
           bags from 495 g to 505 g. Machine 2 fills bags from 450 g to 550 g. The worker wants the most
           consistent weights. Which choice is best?
         options:
-        - Machine 1, because it has the smaller standard deviation
         - Machine 2, because it has the larger standard deviation
+        - Machine 1, because it has the smaller standard deviation
         - Machine 1, because its range is larger
         - Either one, because the means are equal
-        correct_answer: 0
+        correct_answer: 1
         explanation: Consistent weights means values stay close to the mean, so a small standard deviation.
           Machine 1 has a range of $10$ g, and Machine 2 has a range of $100$ g. Equal means do not mean
           equal consistency.
@@ -8913,11 +8913,11 @@ domains:
         question_text: A bakery records the weight of many loaves. The weights follow a normal curve with
           a mean of 500 g. Which statement must be true?
         options:
-        - The median weight is also 500 g.
         - The median weight is less than 500 g.
+        - The median weight is also 500 g.
         - Most loaves weigh exactly 500 g.
         - Half of the loaves weigh more than the highest bar.
-        correct_answer: 0
+        correct_answer: 1
         explanation: A normal curve is symmetric, so the mean, median and mode are all at the center.
           The median is 500 g. Many learners think the mean and median can differ, but that happens with
           skewed data, not with a normal curve.
@@ -8957,11 +8957,11 @@ domains:
         question_text: Monthly electric bills are normal with a mean of $120 and an SD of $20. About what
           percent of bills are more than $160?
         options:
+        - 95%
         - 5%
         - 2.5%
-        - 95%
         - 0.15%
-        correct_answer: 1
+        correct_answer: 2
         explanation: $160 is 2 SD above the mean. About 95% lie within 2 SD, so 5% are outside, split
           evenly between the two tails. That leaves 2.5% above $160. The tempting 5% forgets to split
           the tails.
@@ -8986,11 +8986,11 @@ domains:
         question_text: Heights of adult plants are normal with a mean of 60 cm and an SD of 4 cm. A nursery
           has 2,000 plants. About how many are taller than 64 cm?
         options:
-        - 1,360
+        - '320'
         - '640'
         - '680'
-        - '320'
-        correct_answer: 3
+        - 1,360
+        correct_answer: 0
         explanation: 64 cm is 1 SD above the mean. About 68% lie within 1 SD, so 32% are outside, split
           evenly. The upper tail is 16%. Then $0.16 \times 2000 = 320$. The tempting 640 uses 32%, both
           tails.
@@ -9391,11 +9391,11 @@ domains:
       - id: clep-math-pr-4-1-c
         question_text: A jacket costs $120. It is on sale for $15\%$ off. How many dollars do you save?
         options:
-        - $\$180$
+        - $\$18$
         - $\$102$
         - $\$8$
-        - $\$18$
-        correct_answer: 3
+        - $\$180$
+        correct_answer: 0
         explanation: The savings is $15\%$ of $120$. Compute $0.15 \times 120 = 18$. The value $102$ is
           the sale price, not the savings.
         concept_slugs:
@@ -9791,11 +9791,11 @@ domains:
       - id: clep-math-pr-4-2-d
         question_text: After a $20\%$ discount, a jacket costs $\$64$. What was the original price?
         options:
-        - $\$76.80$
-        - $\$51.20$
-        - $\$84$
         - $\$80$
-        correct_answer: 3
+        - $\$76.80$
+        - $\$84$
+        - $\$51.20$
+        correct_answer: 0
         explanation: The sale price is $80\%$ of the original, so original $\times0.80=64$. Then original
           $=64/0.80=80$. Adding $20\%$ of $64$ gives $76.80$, but the $20\%$ was taken from the original,
           not from $64$.
@@ -9820,10 +9820,10 @@ domains:
           is the rent after two years?
         options:
         - $\$1{,}300$
-        - $\$1{,}320$
         - $\$1{,}200$
+        - $\$1{,}320$
         - $\$1{,}100$
-        correct_answer: 1
+        correct_answer: 2
         explanation: 'Multiply the factors: $1000\times1.20\times1.10=1320$. Adding the percents to get
           $30\%$ gives $1300$, but the second rise applies to the bigger rent of $1200$.'
         concept_slugs:
@@ -10711,11 +10711,11 @@ domains:
         question_text: A seller buys 40 pens for $1.50 each. She sells all of them for $1.20 each. What
           is her loss as a percent of cost?
         options:
-        - 20%
         - 25%
+        - 20%
         - $12
         - 80%
-        correct_answer: 0
+        correct_answer: 1
         explanation: Cost per pen is $1.50 and loss per pen is $0.30. So $0.30 \div 1.50 = 0.20$, or 20%.
           Dividing by the selling price gives 25%.
         concept_slugs:
@@ -12022,11 +12022,11 @@ domains:
         question_text: Money earns 4% per year compounded continuously. Which value is the effective annual
           rate, rounded to two decimal places?
         options:
-        - 4.16%
-        - 4.00%
-        - 4.08%
         - 4.07%
-        correct_answer: 2
+        - 4.00%
+        - 4.16%
+        - 4.08%
+        correct_answer: 3
         explanation: For continuous compounding, EAR = $e^{0.04} - 1 \approx 0.0408$, or 4.08%. The tempting
           4.00% forgets that compounding adds extra growth.
         concept_slugs:
@@ -12036,11 +12036,11 @@ domains:
         question_text: A lender states a loan has 18% APR. Interest is added to the balance every month.
           What does the 18% report?
         options:
-        - The total interest paid over the whole loan
+        - A stated yearly rate, not counting monthly compounding
         - The true yearly growth of the debt after compounding
         - The rate charged for each month
-        - A stated yearly rate, not counting monthly compounding
-        correct_answer: 3
+        - The total interest paid over the whole loan
+        correct_answer: 0
         explanation: 'APR is a nominal yearly rate set by the lender. With monthly compounding, the effective
           rate is higher: $(1.015)^{12}-1 \approx 19.56\%$. Many learners think APR already includes compounding.'
         concept_slugs:
@@ -12065,10 +12065,10 @@ domains:
           yearly. Which is the better savings choice?
         options:
         - The credit union, with yield 5.10%
+        - The credit union, with yield about 5.2%
         - They tie at 5%
         - The bank, with yield about 5.13%
-        - The credit union, with yield about 5.2%
-        correct_answer: 2
+        correct_answer: 3
         explanation: Bank EAR = $(1+0.05/365)^{365}-1 \approx 5.13\%$. The credit union's yield is 5.10%.
           For savings, the higher yield wins, so the bank is better even though its stated rate is lower.
         concept_slugs:
@@ -12414,11 +12414,11 @@ domains:
       - id: clep-math-pr-4-8-c
         question_text: Money grows at 5% compounded yearly. About how many years does it take to triple?
         options:
-        - 22.5 years
         - 22.0 years
+        - 22.5 years
         - 40.0 years
         - 60.0 years
-        correct_answer: 0
+        correct_answer: 1
         explanation: 'Triple means $1.05^t=3$. Take logs: $t=\ln 3/\ln 1.05\approx22.5$ years. Using $\ln
           3/0.05$ skips the log of the growth factor and gives about 22.0. Using $2/0.05=40$ is the simple
           interest answer.'
@@ -12930,11 +12930,11 @@ domains:
         question_text: A line has equation $y=-\frac{3}{4}x+2$. A new line is perpendicular to it and
           goes through the origin. Which point is on the new line?
         options:
-        - $(3,4)$
         - $(4,3)$
+        - $(3,4)$
         - $(4,-3)$
         - $(-3,4)$
-        correct_answer: 0
+        correct_answer: 1
         explanation: The perpendicular slope is the negative reciprocal of $-\frac{3}{4}$, which is $\frac{4}{3}$.
           Through the origin, $y=\frac{4}{3}x$, so $x=3$ gives $y=4$. The point $(4,3)$ has slope $\frac{3}{4}$,
           which flips only the fraction.
@@ -14251,11 +14251,11 @@ domains:
           one. The small triangle has a perimeter of 14 m and an area of 10 sq m. What is the area of
           the large triangle?
         options:
-        - 90 sq m
         - 30 sq m
+        - 90 sq m
         - 42 sq m
         - 126 sq m
-        correct_answer: 0
+        correct_answer: 1
         explanation: Area scales by $k^2=3^2=9$. So the area is $10\times9=90$ sq m. Multiplying by only
           3 gives 30, which is the mistake of using $k$ for area.
         concept_slugs:
@@ -14690,11 +14690,11 @@ domains:
       - id: clep-math-pr-5-5-c
         question_text: A round table top has an area of $200$ square inches. About what is its radius?
         options:
-        - About 100 inches
+        - About 8.0 inches
         - About 31.8 inches
         - About 63.7 inches
-        - About 8.0 inches
-        correct_answer: 3
+        - About 100 inches
+        correct_answer: 0
         explanation: 'Solve $\pi r^2=200$. Divide by $\pi$ to get $r^2\approx63.7$. Then take the square
           root: $r\approx8.0$ inches. The value 63.7 forgets the square root.'
         concept_slugs:
@@ -14719,11 +14719,11 @@ domains:
         question_text: A round garden needs 94.2 feet of fence to go all the way around it. About what
           is the diameter of the garden?
         options:
+        - About 94.2 feet
         - About 15 feet
         - About 30 feet
-        - About 94.2 feet
         - About 60 feet
-        correct_answer: 1
+        correct_answer: 2
         explanation: The fence is the circumference. Since $C=\pi d$, then $d=94.2/\pi\approx30$ feet.
           The value 15 is the radius, which is half of the diameter.
         concept_slugs:
@@ -15455,11 +15455,11 @@ domains:
         question_text: A sprinkler sprays water over a sector with radius 10 ft. The watered area is $25\pi$
           square feet. What is the central angle?
         options:
-        - $180^\circ$
-        - $25^\circ$
-        - $90^\circ$
         - $45^\circ$
-        correct_answer: 2
+        - $25^\circ$
+        - $180^\circ$
+        - $90^\circ$
+        correct_answer: 3
         explanation: The full circle area is $\pi \cdot 10^2 = 100\pi$. The fraction is $\frac{25\pi}{100\pi}=\frac14$.
           Multiply by 360 to get $90^\circ$. Using 25 directly as the angle ignores the fraction step.
         concept_slugs:
@@ -15927,11 +15927,11 @@ domains:
         question_text: Let p be '12 is divisible by 4' (true) and q be '12 is divisible by 5' (false).
           Which statement is false?
         options:
-        - p or q
+        - p and q
         - p or not q
         - not q
-        - p and q
-        correct_answer: 3
+        - p or q
+        correct_answer: 0
         explanation: '''p and q'' needs both parts true, but q is false, so it is false. ''p or q'' is
           true because p is true. The most tempting mistake is to think one true part is enough for ''and''.
           That rule is for ''or''.'
@@ -15957,11 +15957,11 @@ domains:
         question_text: 'A survey claim says: ''Every worker here drives to work or takes the bus.'' Which
           is the negation?'
         options:
-        - Some worker here neither drives to work nor takes the bus.
         - No worker here drives to work or takes the bus.
+        - Some worker here neither drives to work nor takes the bus.
         - Every worker here neither drives to work nor takes the bus.
         - Some worker here drives to work and takes the bus.
-        correct_answer: 0
+        correct_answer: 1
         explanation: 'Not all becomes some are not. Not (drives or bus) becomes not drives and not bus,
           which is ''neither drives nor takes the bus''. Together: some worker neither drives nor takes
           the bus. Changing ''all'' to ''none'' is a common slip.'
@@ -17331,11 +17331,11 @@ domains:
         question_text: In a survey, every person who owns a bike also owns a helmet. Some helmet owners
           have no bike. Which Venn diagram shows bike owners $B$ and helmet owners $H$?
         options:
+        - Two circles that do not touch
         - Circle $H$ completely inside circle $B$
         - Circle $B$ completely inside circle $H$
-        - Two circles that do not touch
         - Two circles that are the same circle
-        correct_answer: 1
+        correct_answer: 2
         explanation: Every bike owner is a helmet owner, so $B\subseteq H$ and circle $B$ sits inside
           circle $H$. Some helmet owners have no bike, so $H$ is bigger than $B$. The reverse nesting
           would say every helmet owner has a bike.
@@ -18073,11 +18073,11 @@ domains:
           and French. 30 speak English only, 20 Spanish only, and 9 French only. How many speak none of
           the three?
         options:
-        - '7'
         - '16'
+        - '7'
         - '28'
         - '12'
-        correct_answer: 0
+        correct_answer: 1
         explanation: 'Add all regions in the circles: 12 + 10 + 7 + 5 + 30 + 20 + 9 = 93. Outside = 100
           − 93 = 7. A common slip is to leave out the center.'
         concept_slugs:
@@ -18480,11 +18480,11 @@ domains:
       - id: clep-math-pr-7-1-d
         question_text: Which statement about number groups is true?
         options:
-        - Some irrational numbers are integers
+        - Every integer is a rational number
         - Every rational number is an integer
         - Every real number is a rational number
-        - Every integer is a rational number
-        correct_answer: 3
+        - Some irrational numbers are integers
+        correct_answer: 0
         explanation: Any integer n can be written as $\frac{n}{1}$, so every integer is rational. The
           statement 'every rational is an integer' fails for $\frac{1}{2}$. 'Every real is rational' fails
           for $\pi$. No integer is irrational.
@@ -18855,11 +18855,11 @@ domains:
       - id: clep-math-pr-7-2-a
         question_text: Maria writes $7+(3+9)=(7+3)+9$. Which property does this show?
         options:
+        - Distributive property
         - Commutative property of addition
         - Associative property of addition
-        - Distributive property
         - Identity property of addition
-        correct_answer: 1
+        correct_answer: 2
         explanation: The numbers stay in the same order, but the grouping changes. That is the associative
           property. The commutative property would change the order of the numbers, not the grouping.
         concept_slugs:
@@ -18883,11 +18883,11 @@ domains:
         question_text: A worker checks whether order matters. Which statement is true for all real numbers
           $a$ and $b$?
         options:
-        - $a-(b-c)=(a-b)-c$
+        - $a+b=b+a$
         - $a-b=b-a$
         - $a\div b=b\div a$
-        - $a+b=b+a$
-        correct_answer: 3
+        - $a-(b-c)=(a-b)-c$
+        correct_answer: 0
         explanation: 'Addition is commutative, so $a+b=b+a$. Subtraction and division are not. For example,
           $5-2=3$ but $2-5=-3$. Regrouping subtraction also fails: $8-(4-2)=6$, but $(8-4)-2=2$.'
         concept_slugs:
@@ -19272,11 +19272,11 @@ domains:
       - id: clep-math-pr-7-3-d
         question_text: Which number is divisible by 6?
         options:
+        - 4,725
         - 4,718
         - 4,716
-        - 4,725
         - 4,712
-        correct_answer: 1
+        correct_answer: 2
         explanation: A number divisible by 6 must be divisible by both 2 and 3. 4,716 is even and its
           digit sum 4+7+1+6=18 is divisible by 3. 4,712 is even, but its digit sum is 14. 4,725 has digit
           sum 18 but is odd.
@@ -19300,11 +19300,11 @@ domains:
       - id: clep-math-pr-7-3-f
         question_text: $n$ is any integer. Which expression is always even?
         options:
-        - $n(n+1)$
         - $n+1$
+        - $n(n+1)$
         - $2n+1$
         - $n+n+1$
-        correct_answer: 0
+        correct_answer: 1
         explanation: Of two consecutive integers, one is even. So the product $n(n+1)$ has an even factor
           and is even. The expressions $2n+1$ and $n+n+1$ are always odd, and $n+1$ depends on $n$.
         concept_slugs:
@@ -19666,11 +19666,11 @@ domains:
         question_text: A number has prime factorization $2^3\cdot5\cdot7$. Which number is a factor of
           it?
         options:
-        - $49$
-        - $25$
-        - $35$
         - $16$
-        correct_answer: 2
+        - $25$
+        - $49$
+        - $35$
+        correct_answer: 3
         explanation: A factor uses only these primes, with exponents no larger than those given. $35=5\cdot7$
           fits. $25$ needs $5^2$, $49$ needs $7^2$, and $16$ needs $2^4$. None of those are available.
         concept_slugs:
@@ -19709,11 +19709,11 @@ domains:
         question_text: Bus A leaves a stop every 18 minutes, bus B every 30 minutes, and bus C every 45
           minutes. All leave together at 6:00 AM. After how many minutes do all three next leave together?
         options:
-        - $30$
+        - $90$
         - $270$
         - $45$
-        - $90$
-        correct_answer: 3
+        - $30$
+        correct_answer: 0
         explanation: '$18=2\cdot3^2$, $30=2\cdot3\cdot5$, $45=3^2\cdot5$. The LCM uses the largest powers:
           $2\cdot3^2\cdot5=90$. Multiplying all three numbers or all their primes gives too large a number,
           such as 270.'
@@ -20104,11 +20104,11 @@ domains:
       - id: clep-math-pr-7-5-g
         question_text: For which value of $x$ is $|x|=-x$ true and $-x$ a positive number?
         options:
+        - $x=0$
         - $x=6$
         - $x=-6$
-        - $x=0$
         - $x=|6|$
-        correct_answer: 1
+        correct_answer: 2
         explanation: The rule $|x|=-x$ applies when $x<0$. If $x=-6$, then $-x=6$, which is positive,
           and $|-6|=6$. Many learners pick $x=6$ because they think the bars always remove a minus sign,
           but then $-x=-6$ and $|6|=6$ does not equal $-6$.
@@ -20484,11 +20484,11 @@ domains:
         question_text: Town A has $3.4\times10^{5}$ people. Town B has $8.9\times10^{4}$ people. Which
           statement is true?
         options:
-        - Town A has more people, because $10^5$ is greater than $10^4$.
         - Town B has more people, because 8.9 is greater than 3.4.
+        - Town A has more people, because $10^5$ is greater than $10^4$.
         - The towns have about the same number of people.
         - Town B has more people, because 4 is less than 5.
-        correct_answer: 0
+        correct_answer: 1
         explanation: Compare exponents first. $3.4\times10^5=340{,}000$ and $8.9\times10^4=89{,}000$.
           Town A is about four times larger. Comparing only the coefficients gives the wrong answer.
         concept_slugs:
@@ -20508,6 +20508,21 @@ domains:
           comes from looking at the biggest coefficient instead of comparing exponents carefully.'
         concept_slugs:
         - math-sci-notation-compare
+        citation: College Board CLEP College Mathematics, objective 7.6 (alignment only; original item)
+      - id: clep-math-pr-7-6-l
+        question_text: A printer uses $2.5\times10^{-3}$ liters of ink per page. How many liters does
+          it use for $4\times10^{5}$ pages? Write the answer in scientific notation.
+        options:
+        - $6.5\times10^{2}$ liters
+        - $10\times10^{2}$ liters
+        - $1\times10^{-2}$ liters
+        - $1\times10^{3}$ liters
+        correct_answer: 3
+        explanation: 'Multiply the coefficients: $2.5\times4=10$. Add the exponents: $-3+5=2$. This gives
+          $10\times10^{2}$, but the coefficient must be less than 10, so move the decimal point: $1\times10^{3}$.
+          The option $10\times10^{2}$ has the right value but is not in scientific notation.'
+        concept_slugs:
+        - math-sci-notation-multiply-divide
         citation: College Board CLEP College Mathematics, objective 7.6 (alignment only; original item)
       assessment_items:
       - id: math-sim-7-6-b

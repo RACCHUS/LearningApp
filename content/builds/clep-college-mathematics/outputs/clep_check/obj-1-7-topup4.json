@@ -1,0 +1,42 @@
+{
+  "item": "obj-1-7-topup4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "A graph is symmetric about the x-axis. It contains the point $(-5,2)$ and the point $(3,-4)$. Which pair of points must also be on the graph?",
+        "options": [
+          "$(-5,-2)$ and $(3,4)$",
+          "$(5,2)$ and $(-3,-4)$",
+          "$(5,-2)$ and $(-3,4)$",
+          "$(2,-5)$ and $(-4,3)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Symmetry about the x-axis keeps x the same and changes the sign of y. So $(-5,2)$ gives $(-5,-2)$ and $(3,-4)$ gives $(3,4)$. The tempting wrong choice $(5,-2)$ and $(-3,4)$ changes both signs, which is origin symmetry.",
+        "misconceptions": [
+          "Changed the sign of x instead of y, which is y-axis symmetry.",
+          "Changed both signs, which is origin symmetry, not x-axis symmetry.",
+          "Swapped x and y, which is a reflection over the line y = x."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "38c18ab517369e1e58492616fe0c0fa9",
+    "batch": "fbf109f3-11a6-4844-bc77-0ae87f557a91",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

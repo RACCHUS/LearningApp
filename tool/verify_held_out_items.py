@@ -406,7 +406,16 @@ _COMBINED_OPTION = re.compile(r"^(all|none|both|neither) of (the )?(above|these|
 
 
 def _words(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", text.lower())
+    """Lower-case words; each $...$ expression is one word, its normalized content, so the
+    same sentence around a different expression ("the graph is changed to $y=f(-x)$" and
+    "... to $y=f(x+2)$") is not shared wording, while the same expression still is."""
+    out: list[str] = []
+    pos = 0
+    for m in _MATH.finditer(text):
+        out += re.findall(r"[a-z0-9]+", text[pos:m.start()].lower())
+        out.append("$" + _math_norm(m.group(1)) + "$")
+        pos = m.end()
+    return out + re.findall(r"[a-z0-9]+", text[pos:].lower())
 
 
 def shingles(text: str, n: int = SHINGLE_WORDS) -> set[tuple[str, ...]]:

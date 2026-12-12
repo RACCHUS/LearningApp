@@ -1,0 +1,50 @@
+{
+  "item": "obj-6-5-topup4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-set-union-intersection",
+        "prompt": "A shop sells fruit in two baskets. Basket P has {apple, pear, plum, fig}. Basket Q has {pear, grape, fig, lime, kiwi}. How many different fruits are in $P \\cup Q$?",
+        "options": [
+          "6",
+          "7",
+          "9",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "The union lists every fruit in P or Q, with each fruit written once. The shared fruits are pear and fig. So the union is apple, pear, plum, fig, grape, lime, kiwi, which is 7 fruits. Adding 4 + 5 = 9 counts pear and fig twice.",
+        "misconceptions": [
+          "Counted the shared fruits as extra: 9 is wrong... actually removed shared fruits twice, giving too few",
+          "Added the sizes 4 + 5 and counted the shared fruits twice",
+          "Counted only the shared fruits, which is the intersection"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4+5-2",
+          "options": [
+            "6",
+            "7",
+            "9",
+            "2"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "1a09cad243ea19fd5f5b5fc06d5916f4",
+    "batch": "fbf109f3-11a6-4844-bc77-0ae87f557a91",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

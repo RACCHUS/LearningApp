@@ -1,0 +1,63 @@
+{
+  "item": "obj-1-6-topup4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "A graph of $y=f(x)$ passes through the point $(6,-1)$ and the point $(-2,4)$. The graph is changed to $y=f(-x)$. Which pair of points must be on the new graph?",
+        "options": [
+          "$(-6,-1)$ and $(2,4)$",
+          "$(6,1)$ and $(-2,-4)$",
+          "$(-6,1)$ and $(2,-4)$",
+          "$(-1,6)$ and $(4,-2)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Negating x inside the function flips the graph across the y-axis. Each point $(a,b)$ becomes $(-a,b)$, so $(6,-1)$ becomes $(-6,-1)$ and $(-2,4)$ becomes $(2,4)$. The tempting wrong choice with $(6,1)$ and $(-2,-4)$ flips the y-values, which is $-f(x)$.",
+        "misconceptions": [
+          "Negated the y-coordinates, which is the x-axis flip for -f(x), not f(-x).",
+          "Negated both coordinates, which turns the graph around the origin.",
+          "Swapped the x and y coordinates instead of reflecting."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "A graph of $y=f(x)$ has a lowest point at $(3,2)$. The graph is changed to $y=-f(x+1)-4$. Where is the matching point on the new graph?",
+        "options": [
+          "$(2,-6)$",
+          "$(4,-6)$",
+          "$(2,2)$",
+          "$(-4,-6)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Inside $x+1$ moves the graph left 1, so x goes from 3 to 2. The minus sign outside flips y from 2 to -2. Then $-4$ moves it down, giving -6. The point is $(2,-6)$. Moving right 1 instead gives the wrong choice $(4,-6)$.",
+        "misconceptions": [
+          "Moved right 1 for x+1, but plus inside moves the graph left.",
+          "Forgot the flip and the vertical shift of the y-value, only moving x.",
+          "Shifted x by the wrong amount and mixed up the order, using -4 on x."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "d6b328eef7a7dba282aeb819acc60203",
+    "batch": "fbf109f3-11a6-4844-bc77-0ae87f557a91",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
