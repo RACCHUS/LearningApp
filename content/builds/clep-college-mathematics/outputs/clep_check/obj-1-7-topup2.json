@@ -1,0 +1,63 @@
+{
+  "item": "obj-1-7-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-function-symmetry",
+        "prompt": "Let $f(x)=5x^5-4x^3$. Which statement is true about $f$?",
+        "options": [
+          "$f$ is odd, so its graph is symmetric about the origin.",
+          "$f$ is even, so its graph is symmetric about the y-axis.",
+          "$f$ is neither even nor odd.",
+          "$f$ is symmetric about the x-axis."
+        ],
+        "correct_index": 0,
+        "explanation": "Replace x with -x: $f(-x)=5(-x)^5-4(-x)^3=-5x^5+4x^3$. This equals $-f(x)$, so $f$ is odd and has origin symmetry. Some learners think a polynomial with an even-looking structure must be even, but odd powers change sign.",
+        "misconceptions": [
+          "Thinks any polynomial with several terms is even, forgetting that odd powers change sign.",
+          "Does not simplify $f(-x)$ and assumes the sign change means no pattern.",
+          "Confuses x-axis symmetry with symmetry of a function; a function graph cannot have it except at y=0."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "A graph is symmetric about the x-axis. It contains the point $(-6,2)$. Which point must also be on the graph?",
+        "options": [
+          "$(-6,-2)$",
+          "$(6,2)$",
+          "$(6,-2)$",
+          "$(2,-6)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Symmetry about the x-axis flips a point over the x-axis. The x-value stays the same and the y-value changes sign. So $(-6,2)$ gives $(-6,-2)$. The point $(6,2)$ comes from y-axis symmetry instead.",
+        "misconceptions": [
+          "Uses y-axis symmetry, changing the x-value instead of the y-value.",
+          "Uses origin symmetry, changing both signs.",
+          "Swaps the coordinates instead of reflecting."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "c718e6b994e07138ffbfcc83fa15d002",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

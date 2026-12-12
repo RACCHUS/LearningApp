@@ -1,0 +1,42 @@
+{
+  "item": "obj-1-3-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-function-context-meaning",
+        "prompt": "$V(t)$ is the amount of water, in gallons, in a tank $t$ minutes after a pump is turned on. The graph of $V$ goes down from the point $(0, 120)$. What does the point $(0, 120)$ mean?",
+        "options": [
+          "The tank holds 120 gallons when the pump is turned on.",
+          "The tank is empty after 120 minutes.",
+          "The tank loses 120 gallons every minute.",
+          "The tank holds 120 gallons after 0 minutes of draining, then stays the same."
+        ],
+        "correct_index": 0,
+        "explanation": "The input is time in minutes, and the output is gallons. The point $(0, 120)$ says that at time 0, the tank has 120 gallons. This is the starting amount. Reading 120 as the rate or as a time mixes up the input and the output.",
+        "misconceptions": [
+          "Swaps the input and output, reading 120 as minutes and 0 as gallons.",
+          "Reads the output value as a rate of change instead of an amount.",
+          "Thinks the graph stays flat, but the graph goes down, so the amount changes."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "baff39f757297a40919925ca31f82dfe",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

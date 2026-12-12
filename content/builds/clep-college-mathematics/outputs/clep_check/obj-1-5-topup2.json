@@ -1,0 +1,63 @@
+{
+  "item": "obj-1-5-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-extraneous-solution-check",
+        "prompt": "A student solves $\\sqrt{5x+6}=x$ by squaring both sides. This gives $x^2-5x-6=0$, so $x=6$ or $x=-1$. Which answer works in the original equation?",
+        "options": [
+          "Only $x=6$",
+          "Only $x=-1$",
+          "Both $x=6$ and $x=-1$",
+          "Neither $x=6$ nor $x=-1$"
+        ],
+        "correct_index": 0,
+        "explanation": "Put each value in $\\sqrt{5x+6}=x$. For $x=6$: $\\sqrt{36}=6$, which is true. For $x=-1$: $\\sqrt{1}=1$, but $x=-1$, so it fails. Squaring can add a false answer, so $x=-1$ is extraneous.",
+        "misconceptions": [
+          "Takes the negative root as the value of the square root, but a square root sign gives a value of zero or more.",
+          "Assumes every answer from the squared equation works and skips the check.",
+          "Checks only the negative value and wrongly decides it fails with the other one too."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-equation-solutions-from-graph",
+        "prompt": "The graph of $f(x)$ and the graph of $g(x)$ cross at the points $(-2,5)$ and $(4,5)$. The graph of $f$ crosses the x-axis at $x=1$. What are the solutions of $f(x)=g(x)$?",
+        "options": [
+          "$x=-2$ and $x=4$",
+          "$x=5$ only",
+          "$x=1$ only",
+          "$x=-2$, $x=1$ and $x=4$"
+        ],
+        "correct_index": 0,
+        "explanation": "Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. They meet at $(-2,5)$ and $(4,5)$, so $x=-2$ and $x=4$. The value 5 is the shared y-value, not a solution for $x$.",
+        "misconceptions": [
+          "Reads the y-value of the crossing point instead of the x-values.",
+          "Uses where f crosses the x-axis, which solves $f(x)=0$, not $f(x)=g(x)$.",
+          "Mixes the x-axis crossing in with the crossing points of the two graphs."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "ee1255a43ae573269d7ae8aae317de42",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

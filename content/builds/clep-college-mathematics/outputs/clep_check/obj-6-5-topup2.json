@@ -1,0 +1,65 @@
+{
+  "item": "obj-6-5-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-set-union-intersection",
+        "prompt": "A club has two lists. Set P is the people who bring chairs: P = {Ann, Bo, Cy, Di}. Set Q is the people who bring tables: Q = {Bo, Ed, Di, Flo}. Which set is the people who bring chairs or tables, or both?",
+        "options": [
+          "{Ann, Bo, Cy, Di, Ed, Flo}",
+          "{Bo, Di}",
+          "{Ann, Cy, Ed, Flo}",
+          "{Ann, Bo, Bo, Cy, Di, Di, Ed, Flo}"
+        ],
+        "correct_index": 0,
+        "explanation": "\"Or, or both\" means the union. Put all names from both lists together and write each name once: Ann, Bo, Cy, Di, Ed, Flo. The set {Bo, Di} is only the intersection, the people who bring both.",
+        "misconceptions": [
+          "Found the intersection (people in both sets) instead of the union.",
+          "Kept only the names that are in just one set, dropping the shared names.",
+          "Listed shared names twice instead of once."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-set-complement",
+        "prompt": "The universal set U is the numbers 10, 20, 30, 40, 50, 60. Set M = {10, 30, 50} and set N = {30, 40, 50}. What is $M \\cap N'$?",
+        "options": [
+          "{10}",
+          "{30, 50}",
+          "{10, 20, 60}",
+          "{10, 20, 40, 60}"
+        ],
+        "correct_index": 0,
+        "explanation": "First find N', the numbers in U not in N: {10, 20, 60}. Then keep only those that are also in M. Only 10 is in both. The set {10, 20, 60} is just N', before the intersection with M.",
+        "misconceptions": [
+          "Found M \\cap N instead, ignoring the complement.",
+          "Stopped after finding N' and did not intersect with M.",
+          "Found the complement of M \\cap N instead of M \\cap N'."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: option lengths differ too much (32/6)"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "e3a0460e80ed6d2f2559cb744f4aaf38",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

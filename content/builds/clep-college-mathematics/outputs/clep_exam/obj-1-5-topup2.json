@@ -1,0 +1,50 @@
+{
+  "item": "obj-1-5-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-exponential-equations",
+        "prompt": "A car is worth $\\$24{,}000$ today. It loses 12% of its value each year, so its value after $t$ years is $24000(0.88)^t$. After how many years will it be worth $\\$12{,}000$? Round to one decimal.",
+        "options": [
+          "5.4 years",
+          "8.0 years",
+          "6.0 years",
+          "0.1 years"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $24000(0.88)^t=12000$, so $0.88^t=0.5$. Take logs: $t=\\ln(0.5)/\\ln(0.88)\\approx 5.4$. The tempting answer 8.0 comes from assuming a straight 12% loss each year, so half the value would take about 50/12 years, and then rounding up.",
+        "misconceptions": [
+          "Used 12% of the starting value as a fixed loss per year, then rounded wrongly, giving a linear model answer",
+          "Guessed a round number instead of solving with logarithms",
+          "Divided ln(0.88) by ln(0.5), flipping the ratio"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(0.5)/log(0.88)",
+          "options": [
+            "5.4",
+            "8.0",
+            "6.0",
+            "0.1"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "61798e41e5f04935d5a967b139745f47",
+    "batch": "ea3708b6-6aff-426e-bbe8-49b9a31bc003",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "item": "obj-1-8-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-linear-vs-exponential-change",
+        "prompt": "A tank holds water. The amount in liters at hours 0, 1, 2, 3 is 81, 27, 9, 3. Which statement describes the change?",
+        "options": [
+          "Exponential: the amount is multiplied by $\\frac{1}{3}$ each hour",
+          "Linear: the amount drops by the same number of liters each hour",
+          "Exponential: the amount is multiplied by 3 each hour",
+          "Linear: the amount drops by $\\frac{1}{3}$ of a liter each hour"
+        ],
+        "correct_index": 0,
+        "explanation": "Each value is one third of the one before: 27/81 = 9/27 = 3/9 = 1/3. The ratios are constant, so the change is exponential decay. The differences are 54, 18 and 6, so they are not constant, which rules out linear change.",
+        "misconceptions": [
+          "Sees the amount going down and assumes it is linear without checking the differences, which are 54, 18, 6.",
+          "Reverses the ratio and uses 3 instead of 1/3, so decay is read as growth.",
+          "Mixes up the factor with a constant subtraction and calls it linear."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-exponential-growth-factor",
+        "prompt": "A bacteria colony has 500 cells. It grows 15% each hour. How many cells are there after 7 hours, to the nearest whole number?",
+        "options": [
+          "1330",
+          "1025",
+          "3430",
+          "1108"
+        ],
+        "correct_index": 0,
+        "explanation": "The growth factor is 1 + 0.15 = 1.15. Then 500(1.15)^7 is about 1330. Adding 15% of 500 each hour gives 1025, but that is linear growth and not the model.",
+        "misconceptions": [
+          "Adds 15% of 500 (75 cells) each hour for 7 hours, treating the growth as linear.",
+          "Uses 1.15 as 15 and multiplies wrongly, or uses factor 1.15 with 7 times 500 scaling errors.",
+          "Uses 7 as the exponent on 1.15 but then multiplies by the wrong base, for example 500(1.1)^7 style rounding slip."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "500*1.15**7",
+          "options": [
+            "1330",
+            "1025",
+            "3430",
+            "1108"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "A sample has a half-life of 8 days and decays by $N=N_0e^{-kt}$. What is $k$ per day, to the nearest thousandth? (Use $\\ln2\\approx0.693$.)",
+        "options": [
+          "0.087",
+          "11.545",
+          "0.125",
+          "5.544"
+        ],
+        "correct_index": 0,
+        "explanation": "Half-life is ln2 divided by k, so k = ln2 / half-life = 0.693/8, which is about 0.087. Using 1/8 = 0.125 ignores the logarithm. Dividing the other way gives 11.545, which is not a rate.",
+        "misconceptions": [
+          "Divides 8 by 0.693 instead of 0.693 by 8.",
+          "Uses 1/8 as the rate and skips ln2.",
+          "Multiplies 0.693 by 8 instead of dividing."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.693/8",
+          "options": [
+            "0.087",
+            "11.545",
+            "0.125",
+            "5.544"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "4737f9ee7ca2e70c37da459cc99068b6",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

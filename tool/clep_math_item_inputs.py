@@ -111,6 +111,12 @@ def sent(pack: str) -> bool:
     return any(e["pack"] == pack and e.get("status") != "pending" for e in ledger["items"].values())
 
 
+# Top-ups ask again where earlier sets failed; the commonest repeat failure was two options of
+# equal value written differently (10\\times10^5 next to 1\\times10^6).
+DISTINCT_VALUES = ("\n\nEvery option must have a different value: no wrong option may equal the key or another "
+                   "option when simplified (for example 10\\times10^5 and 1\\times10^6).")
+
+
 def topups(n: int) -> dict[str, list[dict]]:
     lesson_inputs = yaml.safe_load((BUILD / "inputs/clep_lesson.yaml").read_text(encoding="utf-8"))["items"]
     base = {p: {i["id"]: i["inputs"] for i in yaml.safe_load(
@@ -132,7 +138,7 @@ def topups(n: int) -> dict[str, list[dict]]:
         if short > 0:
             out["clep_practice"].append({"id": f"{oid}-topup{n}", "inputs": {
                 **base["clep_practice"][oid], "count": str(short),
-                "avoid": "\n".join(f"- {one_line(p)}" for p in seen_practice)}})
+                "avoid": "\n".join(f"- {one_line(p)}" for p in seen_practice) + DISTINCT_VALUES}})
         covered = {s: sum(q["concept_slug"] == s for q in checks) for s in slugs}
         missing = [s for s in slugs if not covered[s]]
         short = max(CHECKS_PER_OBJECTIVE - 1 - len(checks), len(missing))
@@ -146,7 +152,8 @@ def topups(n: int) -> dict[str, list[dict]]:
                 "concepts": [line for line, s in zip(concept_lines, slugs) if s in chosen],
                 "avoid": "\n".join(f"- {one_line(p)}" for p in seen)
                 + ("\n\nExpressions from the lesson and these questions; a check must not use any of them, "
-                   "and must not repeat their wording:\n" + "\n".join(f"- ${m}$" for m in math) if math else "")}})
+                   "and must not repeat their wording:\n" + "\n".join(f"- ${m}$" for m in math) if math else "")
+                + DISTINCT_VALUES}})
     # Practice-exam domains short of their quota: one more candidate (with a spare) from each of
     # the domain's objectives with the fewest approved, until the shortfall plus one is asked for.
     for domain, missing in sorted(exam_short.items()):
@@ -158,7 +165,8 @@ def topups(n: int) -> dict[str, list[dict]]:
                 encoding="utf-8"))["output"]["questions"]]
             seen += [q["prompt"] for q in sound("clep_practice", oid) + sound("clep_exam", oid)]
             out["clep_exam"].append({"id": f"{oid}-topup{n}", "inputs": {
-                **base["clep_exam"][oid], "count": "1", "avoid": "\n".join(f"- {one_line(p)}" for p in seen)}})
+                **base["clep_exam"][oid], "count": "1",
+                "avoid": "\n".join(f"- {one_line(p)}" for p in seen) + DISTINCT_VALUES}})
     return out
 
 

@@ -1,0 +1,79 @@
+{
+  "item": "obj-4-5-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-4",
+        "prompt": "Sam borrows $\\$4{,}600$ from a friend at $3\\%$ simple interest per year. He pays it all back after 5 years. How much interest does he pay?",
+        "options": [
+          "$\\$690$",
+          "$\\$138$",
+          "$\\$4{,}690$",
+          "$\\$6{,}900$"
+        ],
+        "correct_index": 0,
+        "explanation": "Use $I = Prt$ with $r = 0.03$. Then $I = 4600 \\times 0.03 \\times 5 = 690$. The wrong answer $\\$4{,}690$ is tempting but it is not the interest alone; it adds only part of the amount to the principal.",
+        "misconceptions": [
+          "Forgot to multiply by the 5 years, so found only one year of interest.",
+          "Used $r = 3$ instead of $0.03$ for the first-year check and then mixed up the total, giving a number near the principal.",
+          "Used the rate as $0.03 \\times 5 = 0.15$ and then added it to the wrong base, or multiplied by 1.5 instead of 0.15."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4600*0.03*5",
+          "options": [
+            "690",
+            "138",
+            "4690",
+            "6900"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-time-in-years",
+        "prompt": "A loan lasts 120 days. The lender uses a 365-day year. What is $t$ in years, rounded to 3 decimal places?",
+        "options": [
+          "$0.329$",
+          "$0.333$",
+          "$3.042$",
+          "$0.100$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide the days by 365: $120 \\div 365 \\approx 0.329$. The value $0.333$ comes from using 360 days, which the problem did not say to use.",
+        "misconceptions": [
+          "Used a 360-day year, which the problem did not ask for.",
+          "Divided 365 by 120 instead of 120 by 365.",
+          "Divided 120 days by 12 as if they were months, then misplaced the decimal."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "120/365",
+          "options": [
+            "0.329",
+            "0.333",
+            "3.042",
+            "0.100"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "5226d71370d746003f0125d43eca3adc",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -166,8 +166,16 @@ MIN_REUSED_MATH = 8  # shorter expressions (x^2-4) recur by chance
 
 # Math between $...$, where an escaped \$ (a dollar sign inside math) is not a delimiter.
 _MATH = re.compile(r"(?<!\\)\$((?:\\\$|[^$])+?)(?<!\\)\$")
-# Notation that adds length but not content: a degree mark, thin spaces.
-_NOTATION = re.compile(r"\^\{?\\circ\}?|\\[,;! ]")
+# Notation that adds length but not content: a degree mark, thin spaces, a dollar sign, a
+# thousands comma.
+_NOTATION = re.compile(r"\^\{?\\circ\}?|\\[,;! ]|\\\$|\{,\}")
+_SIMPLE_FRACTION = re.compile(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}")
+
+
+def _content_length(segment: str) -> int:
+    """How long an expression is as a learner reads it: $\\$3{,}000$ is "3000" and
+    $\\frac{1}{3}$ is "1/3", so a shared amount or simple fraction does not count as reuse."""
+    return len(_SIMPLE_FRACTION.sub(r"\1/\2", _NOTATION.sub("", segment)))
 
 
 def math_segments(prompt: str) -> list[str]:
@@ -176,7 +184,7 @@ def math_segments(prompt: str) -> list[str]:
     and text between a plain money sign and the next math, which reads as words
     ("5.Whatisitsvalueafter"), is not math."""
     segs = [_math_norm(m).rstrip(".,;:") for m in _MATH.findall(prompt)]
-    return [s for s in segs if len(_NOTATION.sub("", s)) >= MIN_REUSED_MATH
+    return [s for s in segs if _content_length(s) >= MIN_REUSED_MATH
             and not re.search(r"(?<![\\A-Za-z{])[A-Za-z]{6,}", s)]
 
 

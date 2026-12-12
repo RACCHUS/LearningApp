@@ -1,0 +1,50 @@
+{
+  "item": "obj-5-4-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-similar-figures",
+        "prompt": "Triangle $ABC$ is similar to triangle $DEF$. Side $AB=7$ cm matches side $DE=21$ cm. The perimeter of triangle $ABC$ is 30 cm. What is the perimeter of triangle $DEF$?",
+        "options": [
+          "90 cm",
+          "60 cm",
+          "44 cm",
+          "270 cm"
+        ],
+        "correct_index": 0,
+        "explanation": "The scale factor is $21\\div7=3$. Perimeters scale by the same factor, so the perimeter is $30\\times3=90$ cm. Using $3^2=9$ for the perimeter gives 270 cm, which is the mistake of treating perimeter like area.",
+        "misconceptions": [
+          "Doubles the perimeter instead of using the scale factor of 3.",
+          "Adds the difference of the matching sides (14) to the perimeter instead of multiplying.",
+          "Squares the scale factor and uses it for perimeter, which is only for area."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "30*21/7",
+          "options": [
+            "90",
+            "60",
+            "44",
+            "270"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "42bedf003f0ea6e02238e5e456bc2dec",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

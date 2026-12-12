@@ -1,0 +1,42 @@
+{
+  "item": "obj-1-4-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-basic-function-graphs",
+        "prompt": "A graph is a smooth curve that goes up on the right and down on the left. It crosses the x-axis once, flattens near the crossing, and then continues in the same direction. Which function type has this shape?",
+        "options": [
+          "A cubic function like $f(x)=x^3$",
+          "A parabola like $f(x)=x^2$",
+          "A logarithmic function like $f(x)=\\log x$",
+          "A linear function like $f(x)=2x$"
+        ],
+        "correct_index": 0,
+        "explanation": "A cubic such as $x^3$ goes down on the far left and up on the far right, and it flattens as it passes through the origin. A parabola has both ends pointing the same way. A logarithmic curve exists only for positive x. A line has no flat spot or bend.",
+        "misconceptions": [
+          "Thinks every curved graph is a parabola, but a parabola's two ends both go up or both go down.",
+          "Thinks any curve that rises must be logarithmic, but a log graph only exists for x greater than 0.",
+          "Ignores the bend and flat spot, but a line has constant steepness."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "3aca50c538134d8df9683643f360bff6",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

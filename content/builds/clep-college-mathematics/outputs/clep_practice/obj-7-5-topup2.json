@@ -1,0 +1,42 @@
+{
+  "item": "obj-7-5-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "For which value of $x$ is $|x|=-x$ true and $-x$ a positive number?",
+        "options": [
+          "$x=-6$",
+          "$x=6$",
+          "$x=0$",
+          "$x=|6|$"
+        ],
+        "correct_index": 0,
+        "explanation": "The rule $|x|=-x$ applies when $x<0$. If $x=-6$, then $-x=6$, which is positive, and $|-6|=6$. Many learners pick $x=6$ because they think the bars always remove a minus sign, but then $-x=-6$ and $|6|=6$ does not equal $-6$.",
+        "misconceptions": [
+          "Thinks the rule $|x|=-x$ works for positive numbers, but $-6$ is not equal to $|6|=6$.",
+          "Thinks zero is negative, but for $x=0$ the value $-x$ is $0$, not positive.",
+          "Thinks $|6|$ is a negative number, but $|6|=6$, so $-x=-6$ is negative."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "3dc25bfdd6a8f21d7ef08605e613796b",
+    "batch": "7fefa7cd-1cb9-4588-9e5a-9cce7cc91d79",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

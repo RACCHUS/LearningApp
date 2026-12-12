@@ -14,12 +14,12 @@ questions:
     miles $m$ you can ride. Which inequality and answer are correct?
   response_spec:
     options:
-    - $3+2m\le 25$, so $m\le 14$
-    - $3+2m\ge 25$, so $m\ge 11$
-    - $3+2m\le 25$, so $m\le 11$
     - $2m\le 25$, so $m\le 12.5$
+    - $3+2m\ge 25$, so $m\ge 11$
+    - $3+2m\le 25$, so $m\le 14$
+    - $3+2m\le 25$, so $m\le 11$
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: The total cost $3+2m$ must be at most 25. Subtract 3 to get $2m\le 22$, then divide by
     2 to get $m\le 11$. Forgetting the $\$3$ fee gives $m\le 12.5$, which is the most tempting wrong answer.
   difficulty: intermediate
@@ -40,8 +40,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -54,12 +55,12 @@ questions:
   prompt: For which value of $k$ does the system $2x+4y=10$ and $x+2y=k$ have infinitely many solutions?
   response_spec:
     options:
-    - $k=5$
     - $k=10$
+    - $k=5$
     - $k=2$
     - $k=20$
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: Divide the first equation by 2 to get $x+2y=5$. The second equation is the same line only
     when $k=5$. The value 10 comes from forgetting to divide the right side by 2.
   difficulty: intermediate
@@ -67,8 +68,8 @@ questions:
   verify:
     expression: 10/2
     options:
-    - '5'
     - '10'
+    - '5'
     - '2'
     - '20'
   provenance:
@@ -82,8 +83,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -97,12 +99,12 @@ questions:
     $C(u)=2u$ for $u\le50$, and $C(u)=100+3(u-50)$ for $u>50$. What is the cost for 72 units?
   response_spec:
     options:
-    - $\$166$
     - $\$144$
+    - $\$166$
     - $\$216$
     - $\$100$
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: '72 is above 50, so use the second formula: $100+3(72-50)=100+66=166$. The tempting wrong
     answer $144$ uses $2u$ for all units, which ignores the higher rate after 50 units.'
   difficulty: intermediate
@@ -110,8 +112,8 @@ questions:
   verify:
     expression: 100+3*(72-50)
     options:
-    - '166'
     - '144'
+    - '166'
     - '216'
     - '100'
   provenance:
@@ -125,8 +127,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -167,8 +170,55 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
+    reviewed_on: '2026-12-12'
+    review_status: approved
+    rights_review_status: approved
+- id: math-sim-1-5-c
+  objective: '1.5'
+  concept_slugs:
+  - alg-exponential-equations
+  citation: College Board CLEP College Mathematics, objective 1.5 (alignment only; original item)
+  interaction_type: single_choice
+  prompt: A car is worth $\$24{,}000$ today. It loses 12% of its value each year, so its value after $t$
+    years is $24000(0.88)^t$. After how many years will it be worth $\$12{,}000$? Round to one decimal.
+  response_spec:
+    options:
+    - 5.4 years
+    - 8.0 years
+    - 6.0 years
+    - 0.1 years
+  scoring_spec:
+    correct_index: 0
+  explanation: 'Set $24000(0.88)^t=12000$, so $0.88^t=0.5$. Take logs: $t=\ln(0.5)/\ln(0.88)\approx 5.4$.
+    The tempting answer 8.0 comes from assuming a straight 12% loss each year, so half the value would
+    take about 50/12 years, and then rounding up.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    expression: log(Rational(5,10))/log(Rational(88,100))
+    options:
+    - Rational(54,10)
+    - Rational(80,10)
+    - Rational(60,10)
+    - Rational(1,10)
+    round_to: 1
+  provenance:
+    model: claude-sonnet-5-5
+    batch: ea3708b6-6aff-426e-bbe8-49b9a31bc003
+    source: clep_exam:obj-1-5-topup2:q0
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-opus-5-5
+    reviewer_ref: ai-review:claude-opus-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
+      and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
+      with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -183,12 +233,12 @@ questions:
     of the new graph?
   response_spec:
     options:
-    - $(10,907)$
-    - $(3,900)$
-    - $(17,900)$
     - $(10,893)$
+    - $(3,900)$
+    - $(10,907)$
+    - $(17,900)$
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: Subtracting 7 inside the function moves the graph right 7 units. The x-coordinate goes
     from 10 to 17, and the height stays 900. Choosing $(3,900)$ comes from thinking a minus sign moves
     the graph left.
@@ -210,8 +260,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -225,12 +276,12 @@ questions:
     of the points $(3,4)$, $(-2,-5)$ and $(-3,4)$ must also be on the graph?
   response_spec:
     options:
-    - Exactly 2
     - Exactly 1
+    - Exactly 2
     - All 3
     - None
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: X-axis symmetry sends $(a,b)$ to $(a,-b)$. So $(3,-4)$ gives $(3,4)$, and $(-2,5)$ gives
     $(-2,-5)$. The point $(-3,4)$ would need y-axis or origin symmetry, so it is not required. Choosing
     3 comes from mixing up the types of symmetry.
@@ -252,8 +303,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -294,8 +346,54 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
+    reviewed_on: '2026-12-12'
+    review_status: approved
+    rights_review_status: approved
+- id: math-sim-1-1-c
+  objective: '1.1'
+  concept_slugs:
+  - alg-linear-models
+  citation: College Board CLEP College Mathematics, objective 1.1 (alignment only; original item)
+  interaction_type: single_choice
+  prompt: A phone plan costs $\$20$ per month plus $\$0.10$ per text. Plan B costs $\$14$ per month plus
+    $\$0.16$ per text. For how many texts in a month do the two plans cost the same?
+  response_spec:
+    options:
+    - $10$
+    - $60$
+    - $100$
+    - $200$
+  scoring_spec:
+    correct_index: 2
+  explanation: 'Set the costs equal: $20+0.10t=14+0.16t$. Subtract $14$ and $0.10t$ from both sides to
+    get $6=0.06t$, so $t=100$. Adding the fees ($34$) instead of subtracting them gives a wrong number
+    of texts.'
+  difficulty: intermediate
+  cognitive_level: application
+  verify:
+    expression: (20-14)/(Rational(16,100)-Rational(10,100))
+    options:
+    - '10'
+    - '60'
+    - '100'
+    - '200'
+  provenance:
+    model: claude-sonnet-5-5
+    batch: ea3708b6-6aff-426e-bbe8-49b9a31bc003
+    source: clep_exam:obj-1-1-topup2:q0
+  review:
+    reviewer_kind: ai
+    reviewer_model: claude-opus-5-5
+    reviewer_ref: ai-review:claude-opus-5-5
+    reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
+      and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
+      with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -337,8 +435,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -352,12 +451,12 @@ questions:
     is the matching point on the new graph, and is it a high or low point?
   response_spec:
     options:
-    - High point at $(-5,-3)$
+    - High point at $(-5,5)$
     - Low point at $(-5,5)$
     - High point at $(1,5)$
-    - High point at $(-5,5)$
+    - High point at $(-5,-3)$
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: The $x+3$ moves the graph left 3, so $-2$ becomes $-5$. The negative sign flips $y=-4$
     to $4$, and adding 1 gives 5. The flip turns the low point into a high point. Choosing $(1,5)$ comes
     from moving right instead of left.
@@ -379,8 +478,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -393,12 +493,12 @@ questions:
   prompt: Let $g(x)=\dfrac{x^3}{x^2+1}$. Which statement is true about $g$?
   response_spec:
     options:
+    - $g$ is neither even nor odd.
     - $g$ is even, so its graph is symmetric about the y-axis.
     - $g$ is odd, so its graph is symmetric about the origin.
-    - $g$ is neither even nor odd.
     - $g$ is both even and odd.
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: 'Replace $x$ with $-x$: $g(-x)=\dfrac{(-x)^3}{(-x)^2+1}=\dfrac{-x^3}{x^2+1}=-g(x)$. So
     $g$ is odd and has origin symmetry. The tempting mistake is to see $x^2+1$ in the denominator and
     call the function even, but the odd power in the numerator changes the sign.'
@@ -420,8 +520,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -435,12 +536,12 @@ questions:
     can be any digit from 0 to 9, and digits may repeat. How many codes are possible?
   response_spec:
     options:
-    - '6561'
+    - '8000'
     - '9000'
     - '10000'
-    - '8000'
+    - '6561'
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: The first digit has 8 options (2 through 9). Each of the other 3 digits has 10 options.
     The total is $8\times10\times10\times10=8000$. Using 9 options for the first digit would only remove
     the 0 and ignore the rule about 1.
@@ -449,10 +550,10 @@ questions:
   verify:
     expression: 8*10*10*10
     options:
-    - '6561'
+    - '8000'
     - '9000'
     - '10000'
-    - '8000'
+    - '6561'
   provenance:
     model: claude-sonnet-5-5
     batch: 5844f6bf-8513-4fed-ade5-ef3d26a0a508
@@ -464,8 +565,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -479,12 +581,12 @@ questions:
     and the order of the row matters to her. How many different window displays are possible?
   response_spec:
     options:
-    - 15,120
+    - 3,024
     - '126'
     - 6,561
-    - 3,024
+    - 15,120
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: The order of the row matters, so use $P(9,4)=9\cdot8\cdot7\cdot6=3{,}024$. The value 126
     comes from $C(9,4)$, which ignores order.
   difficulty: intermediate
@@ -492,10 +594,10 @@ questions:
   verify:
     expression: 9*8*7*6
     options:
-    - '15120'
+    - '3024'
     - '126'
     - '6561'
-    - '3024'
+    - '15120'
   provenance:
     model: claude-sonnet-5-5
     batch: 5844f6bf-8513-4fed-ade5-ef3d26a0a508
@@ -507,8 +609,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -551,8 +654,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -595,8 +699,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -610,12 +715,12 @@ questions:
     (A, E, I, O, U), and symbols may repeat. How many different codes are possible?
   response_spec:
     options:
-    - '15'
-    - '60'
-    - '243'
     - '125'
+    - '60'
+    - '15'
+    - '243'
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: Each of the 3 steps has 5 options because repeats are allowed, so the total is $5\times5\times5=125$.
     Adding the options to get 15 is a common slip. The value 60 comes from lowering the options each step,
     which only applies when repeats are not allowed.
@@ -624,10 +729,10 @@ questions:
   verify:
     expression: 5*5*5
     options:
-    - '15'
-    - '60'
-    - '243'
     - '125'
+    - '60'
+    - '15'
+    - '243'
   provenance:
     model: claude-sonnet-5-5
     batch: 5844f6bf-8513-4fed-ade5-ef3d26a0a508
@@ -639,8 +744,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -654,12 +760,12 @@ questions:
     What is the probability that both socks are white?'
   response_spec:
     options:
+    - $\frac{49}{144}$
     - $\frac{7}{12}$
     - $\frac{7}{22}$
-    - $\frac{49}{144}$
     - $\frac{7}{11}$
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: 'Total ways to pick 2 socks: $C(12,2)=66$. Ways to pick 2 white socks: $C(7,2)=21$. So
     the probability is $\frac{21}{66}=\frac{7}{22}$. The value $\frac{49}{144}$ comes from forgetting
     that the first sock is not put back.'
@@ -668,9 +774,9 @@ questions:
   verify:
     expression: Rational(21,66)
     options:
+    - 49/144
     - 7/12
     - 7/22
-    - 49/144
     - 7/11
   provenance:
     model: claude-sonnet-5-5
@@ -683,8 +789,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -723,8 +830,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -738,12 +846,12 @@ questions:
     How many more billing calls than repair calls are there?
   response_spec:
     options:
+    - '720'
     - '432'
     - '288'
-    - '720'
     - 1,152
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: The difference in shares is $30-18=12\%$. Then $2400\times0.12=288$. Finding only the repair
     amount gives 432, which does not answer the question.
   difficulty: intermediate
@@ -751,9 +859,9 @@ questions:
   verify:
     expression: 2400*(Rational(30,100)-Rational(18,100))
     options:
+    - '720'
     - '432'
     - '288'
-    - '720'
     - '1152'
   provenance:
     model: claude-sonnet-5-5
@@ -766,8 +874,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -810,8 +919,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -826,12 +936,12 @@ questions:
     2 nurses. What is the median number of patients?'
   response_spec:
     options:
-    - '12'
     - '12.5'
+    - '12'
     - '10'
     - '12.33'
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: There are 4 + 6 + 2 = 12 nurses. Writing the values out in order gives four 10s, then six
     12s, then two 15s. The 6th and 7th values are both 12, so the median is 12. Averaging the three listed
     values (10, 12, 15) gives about 12.33, which ignores the frequencies.
@@ -840,8 +950,8 @@ questions:
   verify:
     expression: '12'
     options:
-    - '12'
     - 25/2
+    - '12'
     - '10'
     - 1233/100
   provenance:
@@ -855,8 +965,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -871,12 +982,12 @@ questions:
     a usual wait. Which is best, and what is its value?'
   response_spec:
     options:
+    - The mode, $20$ minutes
     - The mean, $46$ minutes
     - The median, $22$ minutes
-    - The mode, $20$ minutes
     - The range, $225$ minutes
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: The value 240 is an outlier. The median resists it and is the middle of the nine ordered
     values, which is $22$. The mean is $414/9=46$, which is pulled up by the outlier and is higher than
     every other wait. The mode of $20$ appears only twice and does not describe the center well.
@@ -898,8 +1009,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -914,12 +1026,12 @@ questions:
     standard deviation?
   response_spec:
     options:
-    - B, A, C
-    - A, B, C
-    - C, A, B
     - C, B, A
+    - A, B, C
+    - B, A, C
+    - C, A, B
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: All three sets have the same mean, so compare how far the values lie from 70. Set C is
     closest to 70 (range 4), set A is wider (range 20), and set B is widest (range 40). So the order from
     smallest to largest is C, A, B. Reversing it is the most tempting slip.
@@ -941,8 +1053,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -956,12 +1069,12 @@ questions:
     box has 1,000 bolts. About how many bolts are between 76 mm and 82 mm long?
   response_spec:
     options:
-    - '680'
-    - '950'
-    - '815'
     - '975'
+    - '950'
+    - '680'
+    - '815'
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: 76 mm is 2 SD below the mean and 82 mm is 1 SD above it. The share within 2 SD is 95%,
     so each side of the mean holds 47.5%. The share from the mean to 1 SD above is 34%. The total is 47.5%
     + 34% = 81.5%, so about 815 bolts. The tempting wrong answer 950 treats both ends as 2 SD.
@@ -970,10 +1083,10 @@ questions:
   verify:
     expression: 1000*(Rational(475,1000)+Rational(34,100))
     options:
-    - '680'
-    - '950'
-    - '815'
     - '975'
+    - '950'
+    - '680'
+    - '815'
   provenance:
     model: claude-sonnet-5-5
     batch: 5844f6bf-8513-4fed-ade5-ef3d26a0a508
@@ -985,8 +1098,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1001,12 +1115,12 @@ questions:
     together?'
   response_spec:
     options:
-    - $342
+    - $522
     - $468
     - $29
-    - $522
+    - $342
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'Add the dozens for Wednesday and Thursday: 17 + 12 = 29 dozen. Then multiply by $18 to
     get $522. The wrong answer $29 stops after adding and forgets the price.'
   difficulty: intermediate
@@ -1014,10 +1128,10 @@ questions:
   verify:
     expression: (17+12)*18
     options:
-    - '342'
+    - '522'
     - '468'
     - '29'
-    - '522'
+    - '342'
   provenance:
     model: claude-sonnet-5-5
     batch: 5844f6bf-8513-4fed-ade5-ef3d26a0a508
@@ -1029,8 +1143,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1044,12 +1159,12 @@ questions:
     that day ($y$). The points fall from left to right, with little scatter. Which statement is best supported?
   response_spec:
     options:
+    - Temperature and soup sales show no pattern.
     - Colder days tend to go with less soup sold.
     - Colder days tend to go with more soup sold.
-    - Temperature and soup sales show no pattern.
     - Cold weather is proven to make people buy soup.
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: 'Falling points mean a negative association: as temperature goes up, soup sales go down.
     So lower temperatures go with more soup. The scatterplot shows a pattern only and cannot prove cause.'
   difficulty: intermediate
@@ -1070,8 +1185,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1113,8 +1229,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1156,8 +1273,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1171,12 +1289,12 @@ questions:
     then 6% sales tax on the sale price. What was the original price of the coat?
   response_spec:
     options:
-    - $\$212.00$
-    - $\$200.00$
-    - $\$184.00$
     - $\$195.50$
+    - $\$212.00$
+    - $\$184.00$
+    - $\$200.00$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'The combined factor is $0.80\times1.06=0.848$. Divide the total by it: $169.60\div0.848=200$.
     Adding the rates as $-20\%+6\%=-14\%$ and dividing by 0.86 gives about $\$197.21$, which is wrong
     because the tax applies to the sale price.'
@@ -1185,10 +1303,10 @@ questions:
   verify:
     expression: Rational(16960,100)/(Rational(80,100)*Rational(106,100))
     options:
-    - '212'
-    - '200'
-    - '184'
     - 391/2
+    - '212'
+    - '184'
+    - '200'
   provenance:
     model: claude-sonnet-5-5
     batch: 5844f6bf-8513-4fed-ade5-ef3d26a0a508
@@ -1200,8 +1318,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1243,8 +1362,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1258,12 +1378,12 @@ questions:
     is the yearly interest rate?
   response_spec:
     options:
-    - $75\%$
+    - $5\%$
     - $6.25\%$
     - $0.05\%$
-    - $5\%$
+    - $75\%$
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: Time is $15/12 = 1.25$ years. Then $r = 375/(6000 \times 1.25) = 0.05$, which is $5\%$.
     Using 15 as the time gives $0.42\%$-type errors; leaving the rate as 0.05 without converting gives
     $0.05\%$.
@@ -1272,10 +1392,10 @@ questions:
   verify:
     expression: 375/(6000*15/12)*100
     options:
-    - '75'
+    - '5'
     - 25/4
     - 1/20
-    - '5'
+    - '75'
   provenance:
     model: claude-sonnet-5-5
     batch: 5844f6bf-8513-4fed-ade5-ef3d26a0a508
@@ -1287,8 +1407,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1302,12 +1423,12 @@ questions:
     5 years and add nothing. What is the amount, to the nearest dollar?
   response_spec:
     options:
+    - $8293
     - $9440
     - $9575
-    - $8293
     - $8121
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: Use $A=P(1+r/n)^{nt}$ with $r=0.036$, $n=12$ and $t=5$. This gives $A=8000(1.003)^{60}\approx
     9575$. The value $9440$ comes from simple interest, which ignores interest earning interest.
   difficulty: intermediate
@@ -1315,9 +1436,9 @@ questions:
   verify:
     expression: 8000*(1+Rational(36,1000)/12)**60
     options:
+    - '8293'
     - '9440'
     - '9575'
-    - '8293'
     - '8121'
     round_to: 0
   provenance:
@@ -1331,8 +1452,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1346,12 +1468,12 @@ questions:
     leave it for 10 years and add nothing. About how much is in the account at the end?
   response_spec:
     options:
-    - $\$7{,}495$
+    - $\$9{,}363$
     - $\$9{,}318$
     - $\$8{,}700$
-    - $\$9{,}363$
+    - $\$7{,}495$
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: Interest is added twice a year, so use $A=6000(1+0.045/2)^{2\cdot 10}=6000(1.0225)^{20}\approx
     9363$. The option $\$7{,}495$ is tempting. It comes from using an exponent of 10 instead of 20.
   difficulty: intermediate
@@ -1359,10 +1481,10 @@ questions:
   verify:
     expression: 6000*(1+Rational(45,1000)/2)**20
     options:
-    - '7495'
+    - '9363'
     - '9318'
     - '8700'
-    - '9363'
+    - '7495'
     round_to: 0
   provenance:
     model: claude-sonnet-5-5
@@ -1375,8 +1497,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1390,12 +1513,12 @@ questions:
     of workers grow?
   response_spec:
     options:
-    - $16\%$
     - $13.8\%$
+    - $16\%$
     - $40\%$
     - $116\%$
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'The increase is $290 - 250 = 40$ workers. Compare it to last year''s amount: $40 \div
     250 = 0.16$, which is $16\%$. Dividing by 290 gives $13.8\%$, which uses the wrong whole.'
   difficulty: intermediate
@@ -1403,8 +1526,8 @@ questions:
   verify:
     expression: (290-250)/250*100
     options:
-    - '16'
     - 69/5
+    - '16'
     - '40'
     - '116'
   provenance:
@@ -1418,8 +1541,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1433,12 +1557,12 @@ questions:
     flour use change from March to April?
   response_spec:
     options:
-    - $25\%$ increase
+    - $20\%$ decrease
     - $25\%$ decrease
     - $20\%$ increase
-    - $20\%$ decrease
+    - $25\%$ increase
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'The change is $200-250=-50$. Divide by the old value, 250: $-50/250=-0.20$, a $20\%$ decrease.
     The tempting answer of $25\%$ divides by the new value, 200, which is the wrong base.'
   difficulty: intermediate
@@ -1458,8 +1582,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1473,12 +1598,12 @@ questions:
     $50 and sells it for $65. Which statement is true?'
   response_spec:
     options:
-    - Deal 2 has the greater profit in dollars and the greater percent profit.
-    - Deal 1 has the greater profit in dollars and the greater percent profit.
-    - Deal 1 has the greater profit in dollars, and Deal 2 has the greater percent profit.
     - Both deals have the same percent profit.
+    - Deal 1 has the greater profit in dollars and the greater percent profit.
+    - Deal 2 has the greater profit in dollars and the greater percent profit.
+    - Deal 1 has the greater profit in dollars, and Deal 2 has the greater percent profit.
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: Deal 1 profit is $60$ dollars, which is $60/400=15\%$ of cost. Deal 2 profit is $15$ dollars,
     which is $15/50=30\%$ of cost. So Deal 1 is greater in dollars, but Deal 2 is greater in percent.
     Looking only at dollars hides this.
@@ -1500,8 +1625,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1515,12 +1641,12 @@ questions:
     How much interest do you owe?
   response_spec:
     options:
-    - $\$120$
     - $\$118.36$
+    - $\$120$
     - $\$1{,}200$
     - $\$12$
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: Time is $120/360 = 1/3$ year. Interest is $4800 \times 0.075 \times 1/3 = 120$. Using 365
     days gives $\$118.36$, but the lender uses 360.
   difficulty: intermediate
@@ -1528,8 +1654,8 @@ questions:
   verify:
     expression: 4800*Rational(75,1000)*120/360
     options:
-    - '120'
     - 2959/25
+    - '120'
     - '1200'
     - '12'
   provenance:
@@ -1543,8 +1669,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1558,12 +1685,12 @@ questions:
     reaches $9000?
   response_spec:
     options:
-    - 0.41 years
-    - 13.9 years
-    - 8.1 years
     - 10.0 years
+    - 13.9 years
+    - 0.41 years
+    - 8.1 years
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: Solve $9000=6000e^{0.05t}$. Then $e^{0.05t}=1.5$, so $t=\ln(1.5)/0.05\approx 8.1$ years.
     The value $13.9$ is the doubling time, which is not what is asked.
   difficulty: intermediate
@@ -1571,10 +1698,10 @@ questions:
   verify:
     expression: log(Rational(15,10))/Rational(5,100)
     options:
-    - Rational(41,100)
-    - Rational(139,10)
-    - Rational(81,10)
     - Rational(100,10)
+    - Rational(139,10)
+    - Rational(41,100)
+    - Rational(81,10)
     round_to: 1
   provenance:
     model: claude-sonnet-5-5
@@ -1587,8 +1714,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1630,8 +1758,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1675,8 +1804,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1719,8 +1849,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1734,12 +1865,12 @@ questions:
     ft. A second tree is 5 ft shorter than the first tree. How tall is the second tree?
   response_spec:
     options:
+    - 13.5 ft
     - 24 ft
     - 19 ft
-    - 13.5 ft
     - 15 ft
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: The fence post and its shadow give the ratio $\frac{4}{3}$. The first tree is $\frac{4}{3}\times
     18=24$ ft tall. The second tree is 5 ft shorter, so it is 19 ft tall. Stopping at 24 ft forgets the
     last step.
@@ -1748,9 +1879,9 @@ questions:
   verify:
     expression: 4/3*18-5
     options:
+    - Rational(135,10)
     - '24'
     - '19'
-    - Rational(135,10)
     - '15'
   provenance:
     model: claude-sonnet-5-5
@@ -1763,8 +1894,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1778,12 +1910,12 @@ questions:
     of it. Grass covers the rest. What is the area of the grass, to the nearest square meter?
   response_spec:
     options:
-    - '95'
     - '108'
+    - '95'
     - '120'
     - '103'
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: 'The lawn area is $12 \times 9 = 108$ square meters. The bed is $\pi \times 2^2 \approx
     12.57$ square meters. Subtract: $108 - 12.57 \approx 95$. The wrong answer 120 comes from adding the
     bed instead of cutting it out.'
@@ -1792,8 +1924,8 @@ questions:
   verify:
     expression: 12*9-pi*2**2
     options:
-    - '95'
     - '108'
+    - '95'
     - '120'
     - '103'
     round_to: 0
@@ -1808,8 +1940,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1852,8 +1985,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1868,11 +2002,11 @@ questions:
   response_spec:
     options:
     - Members may not bring a guest and may not use the pool.
+    - Members may not bring a guest, but may use the pool.
     - Members may bring a guest or use the pool.
     - Members may not bring a guest or may not use the pool.
-    - Members may not bring a guest, but may use the pool.
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: The sign has the form 'p and q'. By De Morgan's law, not (p and q) is 'not p or not q'.
     So the negation is 'Members may not bring a guest or may not use the pool.' The tempting wrong answer
     keeps 'and' and negates both parts, but that is stronger than the real negation.
@@ -1894,8 +2028,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1909,12 +2044,12 @@ questions:
     is the contrapositive of this policy?'
   response_spec:
     options:
-    - If an item is on sale, then it can be returned.
+    - If an item can be returned, then it is not on sale.
     - If an item cannot be returned, then it is on sale.
     - If an item is not on sale, then it can be returned.
-    - If an item can be returned, then it is not on sale.
+    - If an item is on sale, then it can be returned.
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'Let p be ''an item is on sale'' and q be ''it cannot be returned.'' The contrapositive
     is ''if not q, then not p'': if an item can be returned, then it is not on sale. The statement ''If
     an item cannot be returned, then it is on sale'' is the converse, which is the most tempting wrong
@@ -1938,8 +2073,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1978,8 +2114,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -1993,12 +2130,12 @@ questions:
     pick any set of toppings, including none or all of them. How many different topping choices are possible?'
   response_spec:
     options:
-    - '32'
     - '25'
+    - '32'
     - '10'
     - '31'
   scoring_spec:
-    correct_index: 0
+    correct_index: 1
   explanation: Each topping is either on the pizza or not. A set of 5 items has $2^5=32$ subsets, and
     the empty set (no toppings) and the full set both count. Answering 31 leaves out the empty set.
   difficulty: intermediate
@@ -2006,8 +2143,8 @@ questions:
   verify:
     expression: 2**5
     options:
-    - '32'
     - '25'
+    - '32'
     - '10'
     - '31'
   provenance:
@@ -2021,8 +2158,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2063,8 +2201,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2079,12 +2218,12 @@ questions:
     exactly a phone and a tablet but not a laptop?
   response_spec:
     options:
-    - '5'
-    - '12'
-    - '7'
     - '17'
+    - '12'
+    - '5'
+    - '7'
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: The phone and tablet total of 12 includes the 5 people in the center. Exactly two = 12
     - 5 = 7. The tempting wrong answer 12 forgets to remove the center.
   difficulty: intermediate
@@ -2092,10 +2231,10 @@ questions:
   verify:
     expression: 12-5
     options:
-    - '5'
-    - '12'
-    - '7'
     - '17'
+    - '12'
+    - '5'
+    - '7'
   provenance:
     model: claude-sonnet-5-5
     batch: 5844f6bf-8513-4fed-ade5-ef3d26a0a508
@@ -2107,8 +2246,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2124,10 +2264,10 @@ questions:
     options:
     - True, because r is true and p is true.
     - True, because $\neg p\vee q$ is true when q is false.
-    - False, because $\neg p$ and q are both false.
     - False, because r is true and q is false.
+    - False, because $\neg p$ and q are both false.
   scoring_spec:
-    correct_index: 2
+    correct_index: 3
   explanation: Since p is true, $\neg p$ is false. q is false too, so $\neg p\vee q$ is false. A conjunction
     with a false part is false, so the whole statement is false even though r is true. Ignoring the negation
     of p leads to the tempting 'true' answer.
@@ -2149,8 +2289,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2164,12 +2305,12 @@ questions:
     overtime pay.'' Which employee shows the manager''s statement is false?'
   response_spec:
     options:
+    - Works 45 hours and gets overtime pay
     - Works 38 hours and gets no overtime pay
     - Works 45 hours and gets no overtime pay
-    - Works 45 hours and gets overtime pay
     - Works 38 hours and gets overtime pay
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: A counterexample makes the hypothesis true and the conclusion false. Working 45 hours is
     more than 40, and getting no overtime pay breaks the statement. The case with 38 hours and no overtime
     does not test the statement, because the hypothesis is false there.
@@ -2191,8 +2332,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2206,12 +2348,12 @@ questions:
     says the same thing?'
   response_spec:
     options:
-    - If the report is late, then the data is wrong.
+    - The report is not late, and the data is not wrong.
     - The report is not late, or the data is not wrong.
     - The report is late, and the data is wrong.
-    - The report is not late, and the data is not wrong.
+    - If the report is late, then the data is wrong.
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'By De Morgan''s law, $\sim(p\lor q)\equiv\sim p\land\sim q$. So both parts must be false:
     the report is not late and the data is not wrong. The tempting wrong option keeps "or", which forgets
     to swap or to and.'
@@ -2233,8 +2375,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2248,12 +2391,12 @@ questions:
     Which statement about this length is correct?
   response_spec:
     options:
+    - It is an integer, because 20 is an integer.
     - It is rational, because it can be written as a decimal on a calculator.
     - It is irrational, because 20 is not a perfect square.
-    - It is an integer, because 20 is an integer.
     - It is rational, because it is between 4 and 5.
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: The number 20 is not a perfect square, so $\sqrt{20}\approx 4.4721\ldots$ never ends or
     repeats. That makes it irrational. A calculator shows only a rounded part of the decimal, which tempts
     learners to call it rational.
@@ -2275,8 +2418,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2290,12 +2434,12 @@ questions:
     for each of 2 returning clients. Which value equals $35+12\cdot 6-15\cdot 2$?
   response_spec:
     options:
-    - $107$
+    - $77$
     - $-1$
     - $1{,}020$
-    - $77$
+    - $107$
   scoring_spec:
-    correct_index: 3
+    correct_index: 0
   explanation: 'Multiply first: $12\cdot 6=72$ and $15\cdot 2=30$. Then $35+72-30=77$. Adding and subtracting
     from left to right before multiplying gives $(35+12)\cdot 6-15\cdot 2=252$, a typical slip; the wrong
     order of other kinds gives values like $-1$.'
@@ -2304,10 +2448,10 @@ questions:
   verify:
     expression: 35+12*6-15*2
     options:
-    - '107'
+    - '77'
     - '-1'
     - '1020'
-    - '77'
+    - '107'
   provenance:
     model: claude-sonnet-5-5
     batch: 5844f6bf-8513-4fed-ade5-ef3d26a0a508
@@ -2319,8 +2463,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2334,11 +2479,11 @@ questions:
   response_spec:
     options:
     - $m + n$
-    - $m \cdot n$
     - $m \cdot n + 1$
+    - $m \cdot n$
     - $m + n + 1$
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: A product with an even factor is always even, so $m \cdot n$ is even. The sum $m+n$ depends
     on $n$. Adding 1 to an even product makes it odd.
   difficulty: intermediate
@@ -2358,8 +2503,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2399,8 +2545,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2442,8 +2589,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved
@@ -2457,11 +2605,11 @@ questions:
   response_spec:
     options:
     - $9.4\times10^{5}$
-    - $1.2\times10^{6}$
     - $8.7\times10^{5}$
+    - $1.2\times10^{6}$
     - $9.9\times10^{4}$
   scoring_spec:
-    correct_index: 1
+    correct_index: 2
   explanation: Compare exponents first. The exponent 6 is the largest, so $1.2\times10^{6}$ is the greatest,
     which is 1,200,000. The value $9.4\times10^{5}$ is tempting because its coefficient is larger, but
     its exponent is smaller, so it is only 940,000.
@@ -2483,8 +2631,9 @@ questions:
     reviewer_qualification: 'AI review checklist v1 (HELD_OUT_CHECKS_DESIGN.md) for practice, held-out
       and exam items: a model other than the author (author Claude Sonnet 5.5) solved every question blind,
       with its own Python/SymPy where numeric, and flagged ambiguity, level, wording and display; Claude
-      Haiku 5.5 also answered blind (blind_answer pack); every disagreement or flag was settled by Claude
-      Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for alignment only.'
+      Haiku 5.5 also answered blind (blind_answer pack; first 704 questions); every disagreement or flag
+      was settled by Claude Opus 5.5 in a Claude Code session. Original items, CLEP outline cited for
+      alignment only.'
     reviewed_on: '2026-12-12'
     review_status: approved
     rights_review_status: approved

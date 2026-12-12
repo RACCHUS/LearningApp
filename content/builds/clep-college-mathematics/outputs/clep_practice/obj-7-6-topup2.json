@@ -1,0 +1,52 @@
+{
+  "item": "obj-7-6-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "A farm packs $2.5\\times10^{3}$ eggs each day. How many eggs does it pack in $4\\times10^{2}$ days?",
+        "options": [
+          "$1\\times10^{6}$",
+          "$1\\times10^{7}$",
+          "$10\\times10^{5}$",
+          "$6.5\\times10^{5}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply the coefficients: $2.5\\times4=10$. Add the exponents: $3+2=5$. This gives $10\\times10^{5}$, but the coefficient must be less than 10. Move one place: $1\\times10^{6}$. The tempting wrong answer $10\\times10^{5}$ forgets to fix the form.",
+        "misconceptions": [
+          "Fixed the coefficient by adding 2 to the exponent instead of 1.",
+          "Did not fix the coefficient; 10 is not less than 10.",
+          "Added the coefficients and the exponents instead of multiplying the coefficients."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2.5*4*10**5",
+          "options": [
+            "1000000",
+            "10000000",
+            "1000000",
+            "650000"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy: options 0 and 2 are equal"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "b4ff7d3ec1dffe52765c2e4b9daec8f2",
+    "batch": "7fefa7cd-1cb9-4588-9e5a-9cce7cc91d79",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
