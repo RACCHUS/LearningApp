@@ -284,12 +284,12 @@ items:
   prompt: Solve $3(2x-1)-4x=x+9$.
   response_spec:
     options:
-    - $x=12$
-    - $x=6$
     - $x=4$
+    - $x=6$
+    - $x=12$
     - $x=-6$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Distribute: $6x-3-4x=x+9$. Combine: $2x-3=x+9$. Subtract $x$ and add 3: $x=12$. Forgetting
     to distribute the 3 over $-1$ gives a different answer.'
   difficulty: beginner
@@ -297,9 +297,9 @@ items:
   verify:
     expression: '12'
     options:
-    - '12'
-    - '6'
     - '4'
+    - '6'
+    - '12'
     - '-6'
   provenance:
     model: claude-sonnet-5-5
@@ -329,12 +329,12 @@ items:
   prompt: Which interval is the solution of $5-2x\le 11$?
   response_spec:
     options:
-    - $[-3,\infty)$
     - $(-\infty,-3]$
     - $(-\infty,3]$
+    - $[-3,\infty)$
     - $[3,\infty)$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Subtract 5: $-2x\le 6$. Divide by $-2$ and flip the sign: $x\ge -3$. This includes $-3$,
     so the interval is $[-3,\infty)$. Not flipping the sign gives $(-\infty,-3]$.'
   difficulty: intermediate
@@ -372,12 +372,12 @@ items:
     you ride?
   response_spec:
     options:
-    - 11.2 miles
-    - 12.4 miles
     - 10 miles
+    - 12.4 miles
+    - 11.2 miles
     - 8 miles
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Model: $3+2.5m=28$. Subtract 3 to get $2.5m=25$, so $m=10$. Dividing 28 by 2.5 ignores
     the starting fee and gives 11.2.'
   difficulty: beginner
@@ -385,9 +385,9 @@ items:
   verify:
     expression: (28-3)/Rational(25,10)
     options:
-    - Rational(112,10)
-    - Rational(124,10)
     - '10'
+    - Rational(124,10)
+    - Rational(112,10)
     - '8'
   provenance:
     model: claude-sonnet-5-5
@@ -418,12 +418,12 @@ items:
     $y$ left after $x$ minutes?
   response_spec:
     options:
-    - $y=90-6x$
-    - $y=90x-6$
     - $y=6x+90$
+    - $y=90x-6$
+    - $y=90-6x$
     - $y=6-90x$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The starting value is 90 and the amount falls 6 each minute, so the rate is $-6$. The model
     is $y=90-6x$. Using $+6x$ treats draining as filling.
   difficulty: intermediate
@@ -461,11 +461,11 @@ items:
   response_spec:
     options:
     - $x=2$ and $x=6$
-    - $x=-1$ and $x=5$
-    - $x=-1$ only
     - $x=4$
+    - $x=-1$ only
+    - $x=-1$ and $x=5$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Solutions of $f(x)=g(x)$ are the x-values of the crossings. These are $-1$ and $5$. The
     y-values 2 and 6 are the common outputs, not the solutions.
   difficulty: beginner
@@ -546,12 +546,12 @@ items:
     $(1,6)$ and $(5,2)$. What are all the solutions of $f(x)=g(x)$?
   response_spec:
     options:
-    - $x=1$ and $x=5$
-    - $x=6$ and $x=2$
     - $x=1$ only
+    - $x=6$ and $x=2$
+    - $x=1$ and $x=5$
     - $x=4$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: A solution of $f(x)=g(x)$ is the x-value where the graphs cross. The crossings are at $x=1$
     and $x=5$. The y-values 6 and 2 are the outputs, not the solutions.
   difficulty: beginner
@@ -589,12 +589,12 @@ items:
     $(4,3)$. Which values of $x$ solve $f(x)=g(x)$?
   response_spec:
     options:
-    - $x=-5,\ 0,\ 4$
-    - $x=2,\ -1,\ 3$
     - $x=-1$
+    - $x=2,\ -1,\ 3$
+    - $x=-5,\ 0,\ 4$
     - $x=-5$ and $x=4$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The solutions of $f(x)=g(x)$ are the x-values where the graphs cross. The crossings are
     at $x=-5$, $x=0$ and $x=4$. The values $2$, $-1$ and $3$ are y-values, so they do not answer the question.
   difficulty: beginner
@@ -632,12 +632,12 @@ items:
   prompt: Solve the system $3x+2y=16$ and $x=y+2$. What is $y$?
   response_spec:
     options:
-    - $4$
-    - $2$
-    - $3$
     - $6$
+    - $4$
+    - $3$
+    - $2$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Put $x=y+2$ into the first equation: $3(y+2)+2y=16$, so $5y+6=16$ and $y=2$. Then $x=4$.
     The value $4$ is $x$, not $y$.'
   difficulty: intermediate
@@ -645,10 +645,10 @@ items:
   verify:
     expression: '2'
     options:
-    - '4'
-    - '2'
-    - '3'
     - '6'
+    - '4'
+    - '3'
+    - '2'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -720,11 +720,11 @@ items:
   response_spec:
     options:
     - It has no solution
-    - It has infinitely many solutions
     - It has exactly one solution at $(0,0)$
     - It has exactly two solutions
+    - It has infinitely many solutions
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: $0=0$ is always true, so the equations describe the same line. Every point on the line
     is a solution. The result is not the point $(0,0)$.
   difficulty: beginner
@@ -762,12 +762,12 @@ items:
     do the lines cross?
   response_spec:
     options:
-    - $(1,5)$
     - $(1,3)$
+    - $(1,5)$
     - $(2,5)$
     - $(3,7)$
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: 'Line A is $y=2x+1$ and line B is $y=-2x+7$. Setting equal: $4x=6$ gives $x=1.5$, which
     is not a listed point, so recheck: at $x=1$, A gives $3$ and B gives $5$.'
   difficulty: intermediate
@@ -850,12 +850,12 @@ items:
   prompt: A cafe sold 50 drinks, coffee at $3 and tea at $2. Sales were $130. How many coffees were sold?
   response_spec:
     options:
-    - $30$
-    - $20$
     - $40$
+    - $20$
+    - $30$
     - $25$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Let $c+t=50$ and $3c+2t=130$. Then $3c+2(50-c)=130$, so $c+100=130$ and $c=30$. The value
     $20$ is the number of teas.
   difficulty: intermediate
@@ -863,9 +863,9 @@ items:
   verify:
     expression: 130-2*50
     options:
-    - '30'
-    - '20'
     - '40'
+    - '20'
+    - '30'
     - '25'
   provenance:
     model: claude-sonnet-5-5
@@ -895,12 +895,12 @@ items:
   prompt: A graph shows the line $y=x-1$ and the line $y=-x+5$. At what point do the lines cross?
   response_spec:
     options:
-    - $(0, -1)$
-    - $(2, 3)$
     - $(3, 2)$
+    - $(2, 3)$
+    - $(0, -1)$
     - $(5, 0)$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Set the two y-values equal: $x-1=-x+5$, so $x=3$ and $y=2$. The point $(3,2)$ works in
     both equations: $2=3-1$ and $2=-3+5$. Writing the point as $(2,3)$ swaps x and y, which fails both
     checks.'
@@ -939,12 +939,12 @@ items:
   prompt: A table shows pairs (input, output). Which table is a function of the input?
   response_spec:
     options:
-    - (1, 6), (2, 6), (3, 9), (4, 9)
-    - (1, 6), (2, 7), (2, 8), (3, 9)
     - (5, 1), (6, 2), (5, 3), (7, 4)
+    - (1, 6), (2, 7), (2, 8), (3, 9)
+    - (1, 6), (2, 6), (3, 9), (4, 9)
     - (0, 3), (1, 4), (1, 5), (2, 6)
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: A function gives each input only one output. In the first table, every input appears once.
     Two inputs may share the same output, so the repeated 6 and 9 are fine. The other tables repeat an
     input (2, 5 or 1) with different outputs.
@@ -983,12 +983,12 @@ items:
   prompt: Let $f(x)=x^2-3x+1$. What is $f(-2)$?
   response_spec:
     options:
-    - '3'
-    - '-9'
     - '11'
+    - '-9'
+    - '3'
     - '1'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Replace x with $(-2)$: $(-2)^2-3(-2)+1=4+6+1=11$. The tempting answer -9 comes from computing
     $-2^2$ as $-4$, so the negative is not squared.'
   difficulty: intermediate
@@ -996,9 +996,9 @@ items:
   verify:
     expression: (-2)**2-3*(-2)+1
     options:
-    - '3'
-    - '-9'
     - '11'
+    - '-9'
+    - '3'
     - '1'
   provenance:
     model: claude-sonnet-5-5
@@ -1074,12 +1074,12 @@ items:
     $C(8)=66$. What is $C(6)-C(2)$?'
   response_spec:
     options:
-    - '4'
     - '6'
-    - '50'
     - '32'
+    - '50'
+    - '4'
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Look up each output: $C(6)=50$ and $C(2)=18$. Then $50-18=32$. The wrong answer 4 subtracts
     the inputs, not the outputs.'
   difficulty: beginner
@@ -1087,10 +1087,10 @@ items:
   verify:
     expression: 50-18
     options:
-    - '4'
     - '6'
-    - '50'
     - '32'
+    - '50'
+    - '4'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -1166,12 +1166,12 @@ items:
     60). About what is the speed at 2 hours?
   response_spec:
     options:
-    - 40 mph
-    - 30 mph
     - 50 mph
+    - 30 mph
+    - 40 mph
     - 2 mph
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The line is straight, so 2 hours is halfway between 1 and 3. The speed is halfway between
     20 and 60, which is 40 mph. The wrong answer 2 reads the input as the output.
   difficulty: intermediate
@@ -1179,9 +1179,9 @@ items:
   verify:
     expression: (20+60)/2
     options:
-    - '40'
-    - '30'
     - '50'
+    - '30'
+    - '40'
     - '2'
   provenance:
     model: claude-sonnet-5-5
@@ -1212,12 +1212,12 @@ items:
     graph of $G$ goes down from the point $(0, 50)$. What does the point $(0, 50)$ mean?
   response_spec:
     options:
-    - The tank uses 50 gallons each day.
-    - After 50 days, the tank has 0 gallons.
     - At the start (day 0), the tank has 50 gallons.
+    - After 50 days, the tank has 0 gallons.
+    - The tank uses 50 gallons each day.
     - After 50 days, the tank has 50 gallons.
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: The first number is the input, days. The second number is the output, gallons. So at day
     0 there are 50 gallons. The tempting wrong choice swaps the input and output, which gives 50 days
     and 0 gallons.
@@ -1343,12 +1343,12 @@ items:
   prompt: What is the y-intercept of $f(x)=2x^2-5x+7$?
   response_spec:
     options:
-    - '0'
     - $-5$
-    - $\frac{7}{2}$
     - '7'
+    - $\frac{7}{2}$
+    - '0'
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The y-intercept is $f(0)$. Putting 0 in gives $2(0)-5(0)+7=7$. The graph crosses the y-axis
     at (0, 7).
   difficulty: beginner
@@ -1385,12 +1385,12 @@ items:
   prompt: What is the x-intercept of $f(x)=4x-10$?
   response_spec:
     options:
-    - $x=-2.5$
-    - $x=-10$
     - $x=2.5$
+    - $x=-10$
+    - $x=-2.5$
     - $x=6$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Set $f(x)=0$: $4x-10=0$, so $4x=10$ and $x=2.5$. The graph meets the x-axis at (2.5, 0).'
   difficulty: beginner
   cognitive_level: application
@@ -1427,12 +1427,12 @@ items:
     statement is correct?
   response_spec:
     options:
-    - The function is increasing for all x.
     - The function has a local minimum at x = 0 and is decreasing for x > 0.
-    - The function has a local maximum at x = 6 and is increasing for x > 0.
     - The function has a local maximum at x = 0 and is decreasing for x > 0.
+    - The function has a local maximum at x = 6 and is increasing for x > 0.
+    - The function is increasing for all x.
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: A peak is a local maximum. The peak is at x = 0, where the output is 6. After the peak
     the graph falls, so the function is decreasing for x > 0.
   difficulty: intermediate
@@ -1470,12 +1470,12 @@ items:
     the vertical axis at 12. What does this mean?
   response_spec:
     options:
-    - The drone hit the ground after 12 seconds.
-    - The drone was 12 feet high at the start, when t = 0.
-    - The drone rises 12 feet each second.
     - The drone reached its highest point at 12 seconds.
+    - The drone hit the ground after 12 seconds.
+    - The drone rises 12 feet each second.
+    - The drone was 12 feet high at the start, when t = 0.
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The vertical-axis crossing is $H(0)$, the output when time is 0. So the drone started at
     12 feet. The 12 is a height in feet, not a time or a rate.
   difficulty: intermediate
@@ -1559,12 +1559,12 @@ items:
     to the ground? Solve $-16t^2+64t=0$.
   response_spec:
     options:
-    - $t=16$ seconds
-    - $t=2$ seconds
     - $t=4$ seconds
+    - $t=2$ seconds
+    - $t=16$ seconds
     - $t=64$ seconds
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Factor: $-16t(t-4)=0$, so $t=0$ or $t=4$. The ball is on the ground at the start and again
     at 4 seconds. Choosing 2 finds the highest point, not the landing time.'
   difficulty: beginner
@@ -1572,9 +1572,9 @@ items:
   verify:
     expression: 64/16
     options:
-    - '16'
-    - '2'
     - '4'
+    - '2'
+    - '16'
     - '64'
   provenance:
     model: claude-sonnet-5-5
@@ -1604,12 +1604,12 @@ items:
   prompt: Solve $x^2-6x+2=0$ with the quadratic formula. Which are the solutions?
   response_spec:
     options:
-    - $x=-3\pm\sqrt{7}$
-    - $x=3\pm\sqrt{7}$
-    - $x=3\pm\sqrt{11}$
     - $x=6\pm\sqrt{7}$
+    - $x=-3\pm\sqrt{7}$
+    - $x=3\pm\sqrt{11}$
+    - $x=3\pm\sqrt{7}$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Here $a=1$, $b=-6$, $c=2$. Then $b^2-4ac=36-8=28$, so $x=\frac{6\pm\sqrt{28}}{2}=3\pm\sqrt{7}$.
     Using $-6$ instead of $6$ for $-b$ gives the wrong sign.
   difficulty: intermediate
@@ -1646,12 +1646,12 @@ items:
   prompt: Solve $4^{x+1}=64$.
   response_spec:
     options:
-    - $x=2$
+    - $x=4$
     - $x=3$
     - $x=15$
-    - $x=4$
+    - $x=2$
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: Write $64=4^3$. The bases match, so $x+1=3$ and $x=2$. Answer 3 forgets to subtract the
     1.
   difficulty: beginner
@@ -1659,10 +1659,10 @@ items:
   verify:
     expression: 3-1
     options:
-    - '2'
+    - '4'
     - '3'
     - '15'
-    - '4'
+    - '2'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -1738,12 +1738,12 @@ items:
   prompt: Solve $\log_3(x)+\log_3(x+6)=3$. Which value is the solution?
   response_spec:
     options:
-    - $x=9$
-    - $x=-9$
     - $x=3$
+    - $x=-9$
+    - $x=9$
     - $x=1$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Condense: $\log_3(x(x+6))=3$, so $x^2+6x=27$. Then $(x+9)(x-3)=0$. $x=-9$ makes the arguments
     negative, so only $x=3$ works.'
   difficulty: advanced
@@ -1780,12 +1780,12 @@ items:
   prompt: Solve $\sqrt{x+7}=x+1$. Which value is the solution?
   response_spec:
     options:
-    - $x=6$
-    - $x=-3$
     - $x=2$ and $x=-3$
+    - $x=-3$
     - $x=2$
+    - $x=6$
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: 'Square: $x+7=x^2+2x+1$, so $x^2+x-6=0$ and $x=2$ or $x=-3$. Check $x=-3$: $\sqrt{4}=2$
     but $x+1=-2$, so it fails. Only $x=2$ works.'
   difficulty: intermediate
@@ -1823,12 +1823,12 @@ items:
     of $f(x)=g(x)$?
   response_spec:
     options:
-    - $x=5$ and $x=2$
-    - $x=1$ and $x=4$
-    - $x=1$ only
     - $x=3$
+    - $x=5$ and $x=2$
+    - $x=1$ only
+    - $x=1$ and $x=4$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. These are 1 and 4. The
     y-values 5 and 2 are the outputs, not the solutions.
   difficulty: beginner
@@ -1866,12 +1866,12 @@ items:
     $x=-1$. Which answer works in the original equation?
   response_spec:
     options:
-    - Only $x=-1$
-    - Only $x=6$
-    - Both $x=6$ and $x=-1$
     - Neither $x=6$ nor $x=-1$
+    - Only $x=-1$
+    - Both $x=6$ and $x=-1$
+    - Only $x=6$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Put each value in $\sqrt{5x+6}=x$. For $x=6$: $\sqrt{36}=6$, which is true. For $x=-1$:
     $\sqrt{1}=1$, but $x=-1$, so it fails. Squaring can add a false answer, so $x=-1$ is extraneous.'
   difficulty: beginner
@@ -1909,12 +1909,12 @@ items:
     of $f$ crosses the x-axis at $x=1$. What are the solutions of $f(x)=g(x)$?
   response_spec:
     options:
-    - $x=-2$, $x=1$ and $x=4$
     - $x=5$ only
-    - $x=1$ only
     - $x=-2$ and $x=4$
+    - $x=1$ only
+    - $x=-2$, $x=1$ and $x=4$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. They meet at $(-2,5)$
     and $(4,5)$, so $x=-2$ and $x=4$. The value 5 is the shared y-value, not a solution for $x$.
   difficulty: beginner
@@ -1952,12 +1952,12 @@ items:
     line $y=5$. It meets the graph of $f$ at $(-2,5)$ and $(2,5)$. What are the solutions of $f(x)=g(x)$?
   response_spec:
     options:
-    - $x=1$ and $x=5$
-    - $x=5$ only
     - $x=0$ only
+    - $x=5$ only
     - $x=-2$ and $x=2$
+    - $x=1$ and $x=5$
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. They meet at $(-2,5)$
     and $(2,5)$, so $x=-2$ and $x=2$. The value 5 is the height of the line, not an x-value.
   difficulty: beginner
@@ -2038,12 +2038,12 @@ items:
     do?
   response_spec:
     options:
-    - It rises, but is moved left.
-    - It falls from left to right.
-    - It rises from left to right, shifted down.
     - It is the same as the original graph.
+    - It rises, but is moved left.
+    - It rises from left to right, shifted down.
+    - It falls from left to right.
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The minus sign outside flips the graph across the x-axis. Every y-value becomes its opposite,
     so a rising graph becomes a falling graph. The shape stays the same, only flipped.
   difficulty: intermediate
@@ -2080,12 +2080,12 @@ items:
   prompt: The point $(2,5)$ is on $y=f(x)$. Which point is on $y=-f(x+1)-2$?
   response_spec:
     options:
-    - $(1,-3)$
-    - $(3,-7)$
     - $(1,-7)$
+    - $(3,-7)$
+    - $(1,-3)$
     - $(1,7)$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Inside $x+1$ moves left 1, so x goes from 2 to 1. The reflection makes y equal $-5$. Then
     the $-2$ moves it down to $-7$. The point is $(1,-7)$.
   difficulty: intermediate
@@ -2123,12 +2123,12 @@ items:
     with the old one?
   response_spec:
     options:
-    - It moves down 7 units.
-    - It moves up 7 units.
     - It moves left 7 units.
+    - It moves up 7 units.
+    - It moves down 7 units.
     - It moves right 7 units.
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Subtracting 7 outside the function lowers every y-value by 7, so the graph moves down 7
     units. Some learners think a number changes x, but only numbers inside the parentheses do that.
   difficulty: beginner
@@ -2166,12 +2166,12 @@ items:
     the one that matches only these steps in the order: shift left 4 first, then flip across the y-axis.'
   response_spec:
     options:
-    - $y=f(-x+4)$
     - $y=f(-(x+4))$
+    - $y=f(-x+4)$
     - $y=-f(x+4)$
     - $y=f(-x-4)$
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: Shift left 4 gives $f(x+4)$. Flipping across the y-axis replaces x with $-x$ everywhere,
     giving $f(-x+4)$ is wrong order-wise. Replacing x by $-x$ in $f(x+4)$ gives $f(-x+4)$.
   difficulty: advanced
@@ -2209,12 +2209,12 @@ items:
     the new graph compare with the old one?
   response_spec:
     options:
-    - It moves 5 units down.
     - It moves 5 units to the left.
-    - It moves 5 units up.
     - It moves 5 units to the right.
+    - It moves 5 units up.
+    - It moves 5 units down.
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Subtracting 5 from x inside the function moves every point 5 units to the right. A point
     $(a,b)$ becomes $(a+5,b)$. Many learners think a minus sign means left, but inside the function it
     moves the graph right.
@@ -2253,12 +2253,12 @@ items:
   prompt: The graph of $y=f(x)$ has a peak at $(-2,4)$. Where is the matching point on the graph of $y=-f(x+1)+6$?
   response_spec:
     options:
-    - $(-3,10)$
-    - $(-1,2)$
     - $(-3,2)$
+    - $(-1,2)$
+    - $(-3,10)$
     - $(-1,10)$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Inside, $x+1$ moves the graph left 1, so x goes from $-2$ to $-3$. The minus sign flips
     y from 4 to $-4$. Adding 6 moves it up to 2. The point is $(-3,2)$.
   difficulty: intermediate
@@ -2295,12 +2295,12 @@ items:
   prompt: Which equation gives the graph of $y=f(x)$ moved 3 units left, then flipped across the x-axis?
   response_spec:
     options:
-    - $y=-f(x+3)$
-    - $y=-f(x-3)$
     - $y=f(-x+3)$
+    - $y=-f(x-3)$
+    - $y=-f(x+3)$
     - $y=-f(x)+3$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Moving left 3 means using $x+3$ inside. Flipping across the x-axis means a minus sign outside.
     Together this is $y=-f(x+3)$. Using $x-3$ would move the graph right.
   difficulty: intermediate
@@ -2426,12 +2426,12 @@ items:
   prompt: Let $f(x)=x^2+x$. Which value of $f(-3)$ and $f(3)$ shows that $f$ is neither even nor odd?
   response_spec:
     options:
-    - $f(-3)=12$ and $f(3)=12$
     - $f(-3)=6$ and $f(3)=12$
+    - $f(-3)=12$ and $f(3)=12$
     - $f(-3)=-12$ and $f(3)=12$
     - $f(-3)=6$ and $f(3)=6$
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: $f(-3)=9-3=6$ and $f(3)=9+3=12$. Since 6 is not 12 and not -12, $f$ is neither even nor
     odd. Many learners square both and forget the linear term changes sign.
   difficulty: intermediate
@@ -2512,12 +2512,12 @@ items:
   prompt: Which equation has a graph symmetric about the x-axis?
   response_spec:
     options:
-    - $y=|x|+1$
     - $y=x^2-5$
-    - $y=x^3$
     - $x=y^2-5$
+    - $y=x^3$
+    - $y=|x|+1$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Replace y with -y in $x=y^2-5$. Since $(-y)^2=y^2$, the equation is unchanged, so the graph
     is symmetric about the x-axis. The equation $y=x^2-5$ is unchanged for -x instead, which gives y-axis
     symmetry.
@@ -2557,12 +2557,12 @@ items:
     if you replace only x with -x. Which symmetry does it have?
   response_spec:
     options:
-    - y-axis only
-    - Origin only
-    - x-axis only
     - All three
+    - y-axis only
+    - x-axis only
+    - Origin only
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Replacing both x and y and getting the same equation shows origin symmetry. Since replacing
     only x changes it, there is no y-axis symmetry. Having none of the single-flip tests pass means only
     origin symmetry holds.
@@ -2602,12 +2602,12 @@ items:
     choice cannot be the graph, if the graph contains $(3,5)$?
   response_spec:
     options:
-    - The choice contains $(3,5)$ and $(-3,5)$
-    - The choice passes through $(0,0)$
     - The choice contains $(-3,5)$ missing and has $(-3,-5)$ instead
+    - The choice passes through $(0,0)$
+    - The choice contains $(3,5)$ and $(-3,5)$
     - The choice contains $(5,3)$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: With y-axis symmetry, $(3,5)$ requires $(-3,5)$. A choice that has $(-3,-5)$ instead and
     lacks $(-3,5)$ fails. A choice with both $(3,5)$ and $(-3,5)$ is consistent.
   difficulty: advanced
@@ -2644,12 +2644,12 @@ items:
   prompt: Let $f(x)=5x^5-4x^3$. Which statement is true about $f$?
   response_spec:
     options:
-    - $f$ is odd, so its graph is symmetric about the origin.
-    - $f$ is even, so its graph is symmetric about the y-axis.
     - $f$ is neither even nor odd.
+    - $f$ is even, so its graph is symmetric about the y-axis.
+    - $f$ is odd, so its graph is symmetric about the origin.
     - $f$ is symmetric about the x-axis.
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Replace x with -x: $f(-x)=5(-x)^5-4(-x)^3=-5x^5+4x^3$. This equals $-f(x)$, so $f$ is
     odd and has origin symmetry. Some learners think a polynomial with an even-looking structure must
     be even, but odd powers change sign.'
@@ -2730,12 +2730,12 @@ items:
   prompt: Which formula models a quantity that starts at 300 and grows $8\%$ each step $t$?
   response_spec:
     options:
-    - $y=300(1.08)^t$
-    - $y=300(0.08)^t$
     - $y=300(0.92)^t$
+    - $y=300(0.08)^t$
+    - $y=300(1.08)^t$
     - $y=300+1.08t$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Growth of 8% means a factor of $1+0.08=1.08$ each step. So $y=300(1.08)^t$. A factor below
     1 would be decay.
   difficulty: beginner
@@ -2773,12 +2773,12 @@ items:
     is its value after $5$ years, to the nearest dollar?
   response_spec:
     options:
-    - $\$4{,}050$
-    - $\$4{,}257$
-    - $\$3{,}210$
     - $\$29{,}300$
+    - $\$4{,}050$
+    - $\$3{,}210$
+    - $\$4{,}257$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Use $A=3000e^{0.07\cdot5}=3000e^{0.35}\approx3000(1.4191)\approx4{,}257$. Simple interest
     would give only $4{,}050$.
   difficulty: intermediate
@@ -2786,10 +2786,10 @@ items:
   verify:
     expression: 3000*exp(Rational(35,100))
     options:
-    - '4050'
-    - '4257'
-    - '3210'
     - '29300'
+    - '4050'
+    - '3210'
+    - '4257'
     round_to: 0
   provenance:
     model: claude-sonnet-5-5
@@ -2820,12 +2820,12 @@ items:
     year. After $5$ years, which statement is true?
   response_spec:
     options:
-    - 'Town B is larger: $12{,}800$ to $1{,}500$'
-    - 'Town A is larger: $1{,}500$ to $800$'
     - 'Town A is larger: $1{,}500$ to $2{,}000$'
+    - 'Town A is larger: $1{,}500$ to $800$'
+    - 'Town B is larger: $12{,}800$ to $1{,}500$'
     - 'Town B is larger: $12{,}800$ to $5{,}000$'
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Town A: $1000+100(5)=1500$. Town B: $400(2^5)=12{,}800$. Town B starts lower but doubling
     soon passes adding a fixed amount.'
   difficulty: intermediate
@@ -2908,12 +2908,12 @@ items:
     to the nearest whole number?
   response_spec:
     options:
-    - '1025'
-    - '1330'
-    - '3430'
     - '1108'
+    - '1025'
+    - '3430'
+    - '1330'
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The growth factor is 1 + 0.15 = 1.15. Then 500(1.15)^7 is about 1330. Adding 15% of 500
     each hour gives 1025, but that is linear growth and not the model.
   difficulty: intermediate
@@ -2921,10 +2921,10 @@ items:
   verify:
     expression: 500*Rational(115,100)**7
     options:
-    - '1025'
-    - '1330'
-    - '3430'
     - '1108'
+    - '1025'
+    - '3430'
+    - '1330'
     round_to: 0
   provenance:
     model: claude-sonnet-5-5
@@ -3001,12 +3001,12 @@ items:
     different lunches are possible?
   response_spec:
     options:
+    - '60'
     - '12'
     - '20'
-    - '60'
     - '15'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'There are three separate choices, so multiply: $5 \times 3 \times 4 = 60$. Adding the
     options gives 12, but that counts only the options, not the full lunches.'
   difficulty: beginner
@@ -3014,9 +3014,9 @@ items:
   verify:
     expression: 5*3*4
     options:
+    - '60'
     - '12'
     - '20'
-    - '60'
     - '15'
   provenance:
     model: claude-sonnet-5-5
@@ -3047,12 +3047,12 @@ items:
     A letter cannot be used twice. How many codes are possible?
   response_spec:
     options:
-    - '1000'
-    - '30'
     - '720'
+    - '30'
+    - '1000'
     - '504'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'With no repeats, the options drop by one each step: $10 \times 9 \times 8 = 720$. Using
     10 each time allows repeats and gives 1000.'
   difficulty: beginner
@@ -3060,9 +3060,9 @@ items:
   verify:
     expression: 10*9*8
     options:
-    - '1000'
-    - '30'
     - '720'
+    - '30'
+    - '1000'
     - '504'
   provenance:
     model: claude-sonnet-5-5
@@ -3093,12 +3093,12 @@ items:
     jackets can you order?
   response_spec:
     options:
-    - '12'
-    - '24'
     - '48'
+    - '24'
+    - '12'
     - '32'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Multiply the options for color, size and zipper: $4 \times 6 \times 2 = 48$. Multiplying
     only color and size gives 24 and leaves out the zipper step.'
   difficulty: beginner
@@ -3106,9 +3106,9 @@ items:
   verify:
     expression: 4*6*2
     options:
-    - '12'
-    - '24'
     - '48'
+    - '24'
+    - '12'
     - '32'
   provenance:
     model: claude-sonnet-5-5
@@ -3140,11 +3140,11 @@ items:
   response_spec:
     options:
     - '12'
-    - '64'
     - '36'
     - '720'
+    - '64'
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Each question has 2 choices, and the choices repeat. So $2^6 = 64$. Multiplying 6 by 2
     forgets that each question is a separate step.
   difficulty: intermediate
@@ -3153,9 +3153,9 @@ items:
     expression: 2**6
     options:
     - '12'
-    - '64'
     - '36'
     - '720'
+    - '64'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -3186,11 +3186,11 @@ items:
   response_spec:
     options:
     - '100000'
-    - '80000'
-    - '90000'
     - '30240'
+    - '90000'
+    - '80000'
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The first digit has 8 options (2 to 9). Each of the other 4 digits has 10 options. So $8
     \times 10^4 = 80000$. Using 10 for the first digit ignores the restriction.
   difficulty: intermediate
@@ -3199,9 +3199,9 @@ items:
     expression: 8*10*10*10*10
     options:
     - '100000'
-    - '80000'
-    - '90000'
     - '30240'
+    - '90000'
+    - '80000'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -3231,12 +3231,12 @@ items:
     are possible?
   response_spec:
     options:
+    - '24'
     - '120'
     - '20'
-    - '24'
     - '5'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Mia''s seat is fixed, so that step has 1 option. The other 4 friends fill 4 seats with
     no repeats: $4 \times 3 \times 2 \times 1 = 24$. Using 120 ignores Mia''s restriction.'
   difficulty: intermediate
@@ -3244,9 +3244,9 @@ items:
   verify:
     expression: 1*4*3*2*1
     options:
+    - '24'
     - '120'
     - '20'
-    - '24'
     - '5'
   provenance:
     model: claude-sonnet-5-5
@@ -3320,12 +3320,12 @@ items:
     be assigned?
   response_spec:
     options:
-    - '24'
+    - '4'
     - '16'
     - '12'
-    - '4'
+    - '24'
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: Each assignment is an ordered arrangement of 4 workers, so the count is $4! = 4\cdot3\cdot2\cdot1
     = 24$. The value 16 comes from computing $4\cdot4$ instead of reducing the choices at each step.
   difficulty: beginner
@@ -3333,10 +3333,10 @@ items:
   verify:
     expression: factorial(4)
     options:
-    - '24'
+    - '4'
     - '16'
     - '12'
-    - '4'
+    - '24'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -3366,12 +3366,12 @@ items:
     different shelf arrangements are possible?
   response_spec:
     options:
-    - '84'
-    - '504'
-    - '729'
     - '27'
+    - '84'
+    - '729'
+    - '504'
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Order on the shelf matters, so use $P(9,3)=9\cdot8\cdot7=504$. The value 84 is $C(9,3)$,
     which ignores the order.
   difficulty: intermediate
@@ -3379,10 +3379,10 @@ items:
   verify:
     expression: factorial(9)/factorial(6)
     options:
-    - '84'
-    - '504'
-    - '729'
     - '27'
+    - '84'
+    - '729'
+    - '504'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -3412,12 +3412,12 @@ items:
     many groups are possible?
   response_spec:
     options:
-    - '512'
     - '336'
-    - '24'
     - '56'
+    - '24'
+    - '512'
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The jobs are the same, so order does not matter. $C(8,3)=\frac{8!}{3!\,5!}=56$. The value
     336 is $P(8,3)$, which counts each group 6 times.
   difficulty: beginner
@@ -3425,10 +3425,10 @@ items:
   verify:
     expression: factorial(8)/(factorial(3)*factorial(5))
     options:
-    - '512'
     - '336'
-    - '24'
     - '56'
+    - '24'
+    - '512'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -3502,12 +3502,12 @@ items:
   prompt: Which task is counted with a permutation?
   response_spec:
     options:
-    - Choosing 4 of 10 raffle winners who each get the same prize
     - Choosing 4 of 10 people for a team
     - Choosing which 4 of 10 people sit in a row of 4 chairs
+    - Choosing 4 of 10 raffle winners who each get the same prize
     - Choosing 4 of 10 fruits for a bag
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: Swapping two people in the row gives a different seating, so order matters and a permutation
     is used. In the other tasks, swapping two chosen items gives the same group.
   difficulty: beginner
@@ -3592,12 +3592,12 @@ items:
     than the second?
   response_spec:
     options:
-    - '120'
-    - '720'
     - '600'
+    - '720'
+    - '120'
     - '840'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'First lock: $P(10,3)=720$. Second lock: $C(10,3)=120$. The difference is $720-120=600$.
     Giving 720 forgets to subtract the second lock.'
   difficulty: intermediate
@@ -3605,9 +3605,9 @@ items:
   verify:
     expression: factorial(10)/factorial(7)-factorial(10)/(factorial(3)*factorial(7))
     options:
-    - '120'
-    - '720'
     - '600'
+    - '720'
+    - '120'
     - '840'
   provenance:
     model: claude-sonnet-5-5
@@ -3638,12 +3638,12 @@ items:
     even number greater than 3?
   response_spec:
     options:
-    - $\frac{1}{4}$
     - $\frac{1}{2}$
-    - $\frac{5}{8}$
     - $\frac{3}{8}$
+    - $\frac{5}{8}$
+    - $\frac{1}{4}$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The even numbers greater than 3 are 4, 6 and 8. That is 3 favorable outcomes out of 8.
     Counting all even numbers gives $\frac{4}{8}$, which forgets the "greater than 3" rule.
   difficulty: beginner
@@ -3651,10 +3651,10 @@ items:
   verify:
     expression: 3/8
     options:
-    - 1/4
     - 1/2
-    - 5/8
     - 3/8
+    - 5/8
+    - 1/4
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -3683,12 +3683,12 @@ items:
   prompt: Two fair coins are tossed. What is the probability of getting one head and one tail?
   response_spec:
     options:
-    - $\frac{1}{3}$
-    - $\frac{1}{2}$
-    - $\frac{1}{4}$
     - $\frac{3}{4}$
+    - $\frac{1}{3}$
+    - $\frac{1}{4}$
+    - $\frac{1}{2}$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The sample space is HH, HT, TH, TT, which has 4 equally likely outcomes. HT and TH match,
     so the probability is $\frac{2}{4}=\frac{1}{2}$. Using only 3 outcomes (HH, HT, TT) wrongly gives
     $\frac{1}{3}$.
@@ -3697,10 +3697,10 @@ items:
   verify:
     expression: 2/4
     options:
-    - 1/3
-    - 1/2
-    - 1/4
     - 3/4
+    - 1/3
+    - 1/4
+    - 1/2
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -3730,12 +3730,12 @@ items:
     What is the probability both are part-time?
   response_spec:
     options:
-    - $\frac{25}{144}$
-    - $\frac{10}{66}$
-    - $\frac{5}{12}$
     - $\frac{20}{132}\times 2$
+    - $\frac{25}{144}$
+    - $\frac{5}{12}$
+    - $\frac{10}{66}$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Total ways to pick 2 from 12 is $C(12,2)=66$. Ways to pick 2 part-time workers from 5 is
     $C(5,2)=10$. The probability is $\frac{10}{66}$. Squaring $\frac{5}{12}$ ignores that the first pick
     is not replaced.
@@ -3744,10 +3744,10 @@ items:
   verify:
     expression: 10/66
     options:
-    - 25/144
-    - 5/33
-    - 5/12
     - 40/132
+    - 25/144
+    - 5/12
+    - 5/33
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -3823,12 +3823,12 @@ items:
     does not rain on Saturday?
   response_spec:
     options:
-    - $\frac{3}{5}$
-    - $\frac{5}{8}$
-    - $\frac{3}{8}$
     - $\frac{8}{3}$
+    - $\frac{3}{5}$
+    - $\frac{3}{8}$
+    - $\frac{5}{8}$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The chance of no rain is $1-\frac{3}{8}=\frac{5}{8}$. The odds-style answer $\frac{3}{5}$
     compares rain to no rain instead of subtracting from 1.
   difficulty: beginner
@@ -3836,10 +3836,10 @@ items:
   verify:
     expression: 1-3/8
     options:
-    - 3/5
-    - 5/8
-    - 3/8
     - 8/3
+    - 3/5
+    - 3/8
+    - 5/8
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -3913,12 +3913,12 @@ items:
   prompt: A fair die is rolled 3 times. What is the probability of getting at least one 6?
   response_spec:
     options:
-    - $\frac{1}{2}$
-    - $\frac{125}{216}$
     - $\frac{91}{216}$
+    - $\frac{125}{216}$
+    - $\frac{1}{2}$
     - $\frac{1}{6}$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'The complement is no 6 in 3 rolls: $\left(\frac{5}{6}\right)^3=\frac{125}{216}$. So $P(\text{at
     least one 6})=1-\frac{125}{216}=\frac{91}{216}$. The value $\frac{125}{216}$ is the chance of no 6.'
   difficulty: intermediate
@@ -3926,9 +3926,9 @@ items:
   verify:
     expression: 1-(5/6)**3
     options:
-    - 1/2
-    - 125/216
     - 91/216
+    - 125/216
+    - 1/2
     - 1/6
   provenance:
     model: claude-sonnet-5-5
@@ -3966,12 +3966,12 @@ items:
     One member is picked. What is P(40 or older and pool)?'
   response_spec:
     options:
-    - $\frac{24}{70}$
-    - $\frac{24}{150}$
-    - $\frac{54}{150}$
     - $\frac{24}{54}$
+    - $\frac{24}{70}$
+    - $\frac{54}{150}$
+    - $\frac{24}{150}$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The cell for 40 or older and pool is 24. Divide by all 150 members to get $\frac{24}{150}$.
     Dividing by a row or column total, such as 54 or 70, gives a different probability.
   difficulty: beginner
@@ -3979,10 +3979,10 @@ items:
   verify:
     expression: 24/150
     options:
-    - 12/35
-    - 4/25
-    - 9/25
     - 4/9
+    - 12/35
+    - 9/25
+    - 4/25
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -4012,12 +4012,12 @@ items:
     is picked. What is P(works days and has a car)?
   response_spec:
     options:
-    - $\frac{15}{12}$
     - $\frac{5}{7}$
-    - $\frac{10}{12}$
     - $\frac{5}{12}$
+    - $\frac{10}{12}$
+    - $\frac{15}{12}$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The overlap is the 5 employees who do both. Divide by the total of 12 to get $\frac{5}{12}$.
     Adding 7 and 8 gives 15, which counts the overlap twice and is more than the group size.
   difficulty: beginner
@@ -4025,10 +4025,10 @@ items:
   verify:
     expression: 5/12
     options:
-    - 5/4
     - 5/7
-    - 5/6
     - 5/12
+    - 5/6
+    - 5/4
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -4058,12 +4058,12 @@ items:
     picked. What is P(sport or club)?
   response_spec:
     options:
-    - $0.50$
     - $0.80$
-    - $0.15$
     - $0.65$
+    - $0.15$
+    - $0.50$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: P(sport)=0.45, P(club)=0.35 and P(both)=0.15. Then 0.45+0.35-0.15=0.65. Adding only 0.45
     and 0.35 gives 0.80, which counts the overlap twice.
   difficulty: intermediate
@@ -4071,10 +4071,10 @@ items:
   verify:
     expression: (90+70-30)/200
     options:
-    - 1/2
     - 4/5
-    - 3/20
     - 13/20
+    - 3/20
+    - 1/2
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -4104,12 +4104,12 @@ items:
     One person is picked. How many people are women or own a bike?'
   response_spec:
     options:
-    - '88'
-    - '108'
     - '68'
+    - '108'
+    - '88'
     - '40'
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Add the women and the bike owners, then subtract the overlap so no one is counted twice:
     48+60-20=88. Adding only gives 108, which counts the 20 twice.'
   difficulty: intermediate
@@ -4117,9 +4117,9 @@ items:
   verify:
     expression: 48+60-20
     options:
-    - '88'
-    - '108'
     - '68'
+    - '108'
+    - '88'
     - '40'
   provenance:
     model: claude-sonnet-5-5
@@ -4149,12 +4149,12 @@ items:
   prompt: For two events, P(A)=0.6 and P(B)=0.7. The probability of A or B is 0.9. What is P(A and B)?
   response_spec:
     options:
-    - $0.3$
-    - $1.3$
     - $0.4$
+    - $1.3$
+    - $0.3$
     - $0.9$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Use P(A or B)=P(A)+P(B)-P(A and B). Then 0.9=1.3-P(A and B), so P(A and B)=0.4. The value
     1.3 is just the sum before the overlap is removed.
   difficulty: advanced
@@ -4162,9 +4162,9 @@ items:
   verify:
     expression: Rational(6,10)+Rational(7,10)-Rational(9,10)
     options:
-    - 3/10
-    - 13/10
     - 2/5
+    - 13/10
+    - 3/10
     - 9/10
   provenance:
     model: claude-sonnet-5-5
@@ -4195,12 +4195,12 @@ items:
     What is P(blue or yellow)?'
   response_spec:
     options:
-    - $0.7$
-    - $0.12$
     - $0.4$
+    - $0.12$
+    - $0.7$
     - $1.0$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'One spin cannot land on both blue and yellow, so the events are mutually exclusive. Just
     add: 0.4+0.3=0.7. Multiplying gives 0.12, which is not the rule for or.'
   difficulty: beginner
@@ -4208,9 +4208,9 @@ items:
   verify:
     expression: 4/10+3/10
     options:
-    - 7/10
-    - 3/25
     - 2/5
+    - 3/25
+    - 7/10
     - '1'
   provenance:
     model: claude-sonnet-5-5
@@ -4242,12 +4242,12 @@ items:
     patient caught the flu, what is the probability the patient got a shot?
   response_spec:
     options:
-    - $\frac{3}{80}$
-    - $\frac{3}{30}$
     - $\frac{3}{18}$
+    - $\frac{3}{30}$
+    - $\frac{3}{80}$
     - $\frac{15}{18}$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Restrict to patients who caught the flu: 3 + 15 = 18. Of these, 3 got a shot, so the probability
     is 3/18. The tempting answer 3/30 uses the shot group as the given instead of the flu group.'
   difficulty: intermediate
@@ -4255,9 +4255,9 @@ items:
   verify:
     expression: 3/18
     options:
-    - 3/80
-    - 1/10
     - 1/6
+    - 1/10
+    - 3/80
     - 5/6
   provenance:
     model: claude-sonnet-5-5
@@ -4288,12 +4288,12 @@ items:
     = 0.40$. What is the probability a delivery is late, given that it rains?
   response_spec:
     options:
-    - $0.32$
     - $0.08$
-    - $0.50$
     - $0.20$
+    - $0.50$
+    - $0.32$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Use P(late | rain) = 0.08 / 0.40 = 0.20. Rain is the given, so divide by P(rain). Dividing
     by P(late) instead gives 0.40, and 0.50 comes from a different slip.
   difficulty: intermediate
@@ -4301,10 +4301,10 @@ items:
   verify:
     expression: Rational(8,100)/Rational(40,100)
     options:
-    - 8/25
     - 2/25
-    - 1/2
     - 1/5
+    - 1/2
+    - 8/25
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -4334,12 +4334,12 @@ items:
     What is the probability that the second pen is black, given that the first pen was black?
   response_spec:
     options:
-    - $\frac{5}{10}$
     - $\frac{6}{10}$
-    - $\frac{6}{9}$
     - $\frac{5}{9}$
+    - $\frac{6}{9}$
+    - $\frac{5}{10}$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: After one black pen is removed, 9 pens remain and 5 are black. So the probability is 5/9.
     Using 6/10 ignores that the first pen was not put back.
   difficulty: beginner
@@ -4347,10 +4347,10 @@ items:
   verify:
     expression: 5/9
     options:
-    - 1/2
     - 3/5
-    - 2/3
     - 5/9
+    - 2/3
+    - 1/2
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -4426,12 +4426,12 @@ items:
     wearing glasses independent of being left-handed?
   response_spec:
     options:
-    - No, because 20 is not equal to 80
-    - Yes, because 20/50 equals 80/200
-    - No, because 20/50 is more than 20/200
     - Yes, because 50 is less than 80
+    - No, because 20 is not equal to 80
+    - No, because 20/50 is more than 20/200
+    - Yes, because 20/50 equals 80/200
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Independent means P(glasses | left-handed) = P(glasses). Here 20/50 = 0.4 and 80/200 =
     0.4, so they are equal and the events are independent. Comparing raw counts does not test this.
   difficulty: intermediate
@@ -4469,12 +4469,12 @@ items:
     tests are independent. What is the probability the part passes both tests?
   response_spec:
     options:
-    - $0.72$
-    - $0.85$
     - $0.98$
+    - $0.85$
+    - $0.72$
     - $0.17$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'For independent events, multiply: 0.9 × 0.8 = 0.72. The average, 0.85, is a common wrong
     idea.'
   difficulty: beginner
@@ -4482,9 +4482,9 @@ items:
   verify:
     expression: Rational(9,10)*Rational(8,10)
     options:
-    - 18/25
-    - 17/20
     - 49/50
+    - 17/20
+    - 18/25
     - 17/100
   provenance:
     model: claude-sonnet-5-5
@@ -4515,12 +4515,12 @@ items:
     is in only one department. A worker is chosen at random. Which statement is correct?
   response_spec:
     options:
-    - The events are independent and not mutually exclusive.
-    - The events are mutually exclusive and not independent.
-    - The events are both mutually exclusive and independent.
     - The events are neither mutually exclusive nor independent.
+    - The events are independent and not mutually exclusive.
+    - The events are both mutually exclusive and independent.
+    - The events are mutually exclusive and not independent.
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Each worker is in only one department, so a worker cannot be in both. The events are mutually
     exclusive. Both have positive probability, so knowing a worker is in sales changes the chance of accounting
     to 0, which is not 20%. So the events are not independent. The tempting mistake is to think that events
@@ -4562,12 +4562,12 @@ items:
     cards are worth $\$0$. You draw one card at random. What is the expected value of the card?
   response_spec:
     options:
-    - $\$16$
     - $\$0.70$
-    - $\$2.33$
     - $\$1.60$
+    - $\$2.33$
+    - $\$16$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Multiply each value by its probability: $5(0.2)+2(0.3)+0(0.5)=1+0.6=1.6$. Adding the values
     and not weighting them gives a much larger wrong number. Using only the money cards without the zero
     cards also gives a wrong answer.'
@@ -4576,10 +4576,10 @@ items:
   verify:
     expression: 5*Rational(2,10)+2*Rational(3,10)
     options:
-    - '16'
     - 7/10
-    - 233/100
     - 8/5
+    - 233/100
+    - '16'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -4655,12 +4655,12 @@ items:
     number mean?
   response_spec:
     options:
-    - Each card will pay exactly $\$0.80$.
-    - Over many cards, the average prize is about $\$0.80$ per card.
-    - You will win on 80% of your cards.
     - After 10 cards you will surely have won $\$8$.
+    - Each card will pay exactly $\$0.80$.
+    - You will win on 80% of your cards.
+    - Over many cards, the average prize is about $\$0.80$ per card.
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Expected value is a long-run average per play. Single cards pay different amounts, and
     short runs can differ from the average.
   difficulty: beginner
@@ -4698,12 +4698,12 @@ items:
     it has spent $\$8{,}000$ on the bid and gets nothing. What is the expected net value of bidding?
   response_spec:
     options:
-    - $\$52{,}000$
     - $\$15{,}000$
-    - $\$7{,}000$
     - $\$9{,}000$
+    - $\$7{,}000$
+    - $\$52{,}000$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Win: $60{,}000(0.25)=15{,}000$. Lose: $-8{,}000(0.75)=-6{,}000$. The sum is $9{,}000$.
     Ignoring the loss gives $15{,}000$.'
   difficulty: advanced
@@ -4711,10 +4711,10 @@ items:
   verify:
     expression: 60000*Rational(25,100)-8000*Rational(75,100)
     options:
-    - '52000'
     - '15000'
-    - '7000'
     - '9000'
+    - '7000'
+    - '52000'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -4743,12 +4743,12 @@ items:
   prompt: A game has an expected net value of $+\$0.50$ per play for you. Which statement is correct?
   response_spec:
     options:
-    - The game favors you in the long run.
-    - The game is fair.
     - The game favors the house in the long run.
+    - The game is fair.
+    - The game favors you in the long run.
     - You will win every play.
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: A positive expected value means you gain on average. Only an expected value of 0 is fair.
   difficulty: beginner
   cognitive_level: comprehension
@@ -4785,12 +4785,12 @@ items:
     buy one ticket, what is your expected net gain?
   response_spec:
     options:
-    - $\$2$
-    - -$\$3$
-    - $-\$5$
     - $\$0$
+    - $\$2$
+    - $-\$5$
+    - -$\$3$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The expected prize is $1000/500=2$. Net is $2-5=-3$. Raffle is not fair, and it favors
     the charity.
   difficulty: intermediate
@@ -4798,10 +4798,10 @@ items:
   verify:
     expression: 1000/500-5
     options:
-    - '2'
-    - '-3'
-    - '-5'
     - '0'
+    - '2'
+    - '-5'
+    - '-3'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -4878,11 +4878,11 @@ items:
   response_spec:
     options:
     - The raffle favors the buyer, with expected net gain of $+\$0.50$.
-    - The raffle favors the club, with expected net gain of $-\$1.50$.
-    - The raffle is fair, with expected net gain of $\$0$.
     - The raffle favors the club, with expected net gain of $-\$0.50$.
+    - The raffle is fair, with expected net gain of $\$0$.
+    - The raffle favors the club, with expected net gain of $-\$1.50$.
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The expected prize is $600\cdot\frac{1}{400}=1.50$. The net value is $1.50-2=-0.50$. It
     is negative, so the raffle favors the club. Forgetting to subtract the cost gives $+1.50$, which is
     wrong.
@@ -4922,12 +4922,12 @@ items:
     5 has 275 riders on Monday and 260 on Friday. Which route had more riders on Monday, and by how many?
   response_spec:
     options:
-    - Route 5, by 15
-    - Route 3, by 35
     - Route 5, by 35
+    - Route 3, by 35
+    - Route 5, by 15
     - Route 3, by 70
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Monday: Route 5 has 275 and Route 3 has 240. The difference is 275 - 240 = 35, so Route
     5 has 35 more. Using the Friday column would give the wrong comparison.'
   difficulty: beginner
@@ -5011,12 +5011,12 @@ items:
     What is the difference between the highest and lowest rent?'
   response_spec:
     options:
-    - $300
-    - $500
-    - $150
     - $350
+    - $300
+    - $150
+    - $500
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The highest is Dune at $1,400 and the lowest is Ames at $900. The difference is 1,400 -
     900 = 500. Other options come from comparing the wrong bars.
   difficulty: beginner
@@ -5024,10 +5024,10 @@ items:
   verify:
     expression: 1400-900
     options:
-    - '300'
-    - '500'
-    - '150'
     - '350'
+    - '300'
+    - '150'
+    - '500'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -5103,12 +5103,12 @@ items:
     trend?'
   response_spec:
     options:
-    - Rising
-    - Falling
-    - Steady
     - Rising then falling
+    - Rising
+    - Steady
+    - Falling
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Each day the level is lower than the day before, so the overall direction is falling.
   difficulty: beginner
   cognitive_level: comprehension
@@ -5144,12 +5144,12 @@ items:
     is the total change in profit across Feb to Apr, counting rises and falls together?'
   response_spec:
     options:
-    - $1,100
     - $800
-    - $700
     - $400
+    - $700
+    - $1,100
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Feb to Mar is -400 and Mar to Apr is +800. Together that is +400, which equals 1,900 -
     1,500.
   difficulty: intermediate
@@ -5157,10 +5157,10 @@ items:
   verify:
     expression: 1900-1500
     options:
-    - '1100'
     - '800'
-    - '700'
     - '400'
+    - '700'
+    - '1100'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -5190,12 +5190,12 @@ items:
     much value was lost per year on average from 2019 to 2023?'
   response_spec:
     options:
-    - $1,667
     - $2,500
-    - $5,000
     - $1,250
+    - $5,000
+    - $1,667
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Total change is 13,000 - 18,000 = -5,000 over 4 years. That is 5,000 ÷ 4 = $1,250 lost
     per year. Dividing by 2 counts the readings instead of the years.
   difficulty: advanced
@@ -5203,10 +5203,10 @@ items:
   verify:
     expression: (18000-13000)/4
     options:
-    - '1667'
     - '2500'
-    - '5000'
     - '1250'
+    - '5000'
+    - '1667'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -5236,12 +5236,12 @@ items:
     and the garden uses $27\%$. The rest is for other uses. What percent is for other uses?
   response_spec:
     options:
-    - $23\%$
-    - $77\%$
     - $33\%$
+    - $77\%$
+    - $23\%$
     - $27\%$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The shares add to 100%. Known shares total 32 + 18 + 27 = 77%. The missing share is 100%
     - 77% = 23%. The tempting answer 77% is the sum of the known shares, not the missing share.
   difficulty: beginner
@@ -5249,9 +5249,9 @@ items:
   verify:
     expression: 100-(32+18+27)
     options:
-    - '23'
-    - '77'
     - '33'
+    - '77'
+    - '23'
     - '27'
   provenance:
     model: claude-sonnet-5-5
@@ -5282,12 +5282,12 @@ items:
     the rest by phone. How does the phone share compare with the online share?'
   response_spec:
     options:
-    - Phone is $25\%$ of the sales, the same as online
-    - Phone is $5\%$ larger than online
     - Phone is $5\%$ smaller than online
+    - Phone is $5\%$ larger than online
+    - Phone is $25\%$ of the sales, the same as online
     - Phone is $15\%$ smaller than online
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Phone is 100% - 45% - 30% = 25%. Online is 30%. So phone is 5 percentage points smaller.
     Some learners wrongly think the rest is larger because two shares were given.
   difficulty: intermediate
@@ -5325,12 +5325,12 @@ items:
     food?
   response_spec:
     options:
-    - $\$360$
-    - $\$36$
     - $\$160$
+    - $\$36$
+    - $\$360$
     - $\$2{,}040$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Part = total times percent as a decimal. $2400 \times 0.15 = 360$. Using 1.5 instead of
     0.15 would give the wrong size, and subtracting gives the amount not spent on food.
   difficulty: beginner
@@ -5338,9 +5338,9 @@ items:
   verify:
     expression: 2400*Rational(15,100)
     options:
-    - '360'
-    - '36'
     - '160'
+    - '36'
+    - '360'
     - '2040'
   provenance:
     model: claude-sonnet-5-5
@@ -5371,12 +5371,12 @@ items:
     many cars did it sell in all?
   response_spec:
     options:
-    - '175'
-    - '112'
     - '1.12'
+    - '112'
+    - '175'
     - '14'
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Total = part divided by percent as a decimal. $14 \div 0.08 = 175$. Multiplying 14 by 0.08
     finds a small part, not the whole.
   difficulty: intermediate
@@ -5384,9 +5384,9 @@ items:
   verify:
     expression: 14/Rational(8,100)
     options:
-    - '175'
-    - '112'
     - 28/25
+    - '112'
+    - '175'
     - '14'
   provenance:
     model: claude-sonnet-5-5
@@ -5463,12 +5463,12 @@ items:
     How many acres does wheat cover?
   response_spec:
     options:
-    - '64.4'
-    - '140'
-    - '500'
     - '18'
+    - '64.4'
+    - '500'
+    - '140'
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Total = $230 \div 0.46 = 500$ acres. Wheat = $500 \times 0.28 = 140$ acres. The answer
     500 is the total land, not the wheat.
   difficulty: advanced
@@ -5476,10 +5476,10 @@ items:
   verify:
     expression: 230/Rational(46,100)*Rational(28,100)
     options:
-    - 322/5
-    - '140'
-    - '500'
     - '18'
+    - 322/5
+    - '500'
+    - '140'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -5509,12 +5509,12 @@ items:
     are $17\%$. How many more commuters than students are there?
   response_spec:
     options:
-    - 3,200
     - 1,664
-    - '544'
     - 1,120
+    - '544'
+    - 3,200
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The difference is 52% - 17% = 35%. Then $3200 \times 0.35 = 1120$. Giving 1,664 only finds
     the commuters.
   difficulty: intermediate
@@ -5522,10 +5522,10 @@ items:
   verify:
     expression: 3200*(52-17)/100
     options:
-    - '3200'
     - '1664'
-    - '544'
     - '1120'
+    - '544'
+    - '3200'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -5555,12 +5555,12 @@ items:
     9, 20-29: 11, 30-39: 6. How many workers sent 10 to 29 emails?'
   response_spec:
     options:
-    - '20'
-    - '15'
     - '24'
+    - '15'
+    - '20'
     - '26'
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Add the bars for 10-19 and 20-29: 9 + 11 = 20 workers. Using only the tallest bar gives
     11. Adding the 0-9 bar by mistake gives 24.'
   difficulty: beginner
@@ -5568,9 +5568,9 @@ items:
   verify:
     expression: 9+11
     options:
-    - '20'
-    - '15'
     - '24'
+    - '15'
+    - '20'
     - '26'
   provenance:
     model: claude-sonnet-5-5
@@ -5601,12 +5601,12 @@ items:
     going left, with a long tail toward young ages. Which statement is true?
   response_spec:
     options:
-    - The data are symmetric.
     - The data are skewed right.
     - The data are skewed left.
+    - The data are symmetric.
     - The data have two peaks.
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: The long tail points toward the low values (left), so the data are skewed left. Skew is
     named for the tail, not for where the tall bars are.
   difficulty: intermediate
@@ -5644,12 +5644,12 @@ items:
     15, 15-19 lb: 6. What fraction of the packages weigh 10 lb or more?'
   response_spec:
     options:
-    - $\frac{19}{40}$
-    - $\frac{15}{40}$
     - $\frac{21}{40}$
+    - $\frac{15}{40}$
+    - $\frac{19}{40}$
     - $\frac{6}{40}$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Packages of 10 lb or more are in the last two bars: 15 + 6 = 21. The total is 40, so the
     fraction is 21/40. Using only the 10-14 bar gives 15/40.'
   difficulty: intermediate
@@ -5657,9 +5657,9 @@ items:
   verify:
     expression: 21/40
     options:
-    - 19/40
-    - 3/8
     - 21/40
+    - 3/8
+    - 19/40
     - 3/20
   provenance:
     model: claude-sonnet-5-5
@@ -5690,12 +5690,12 @@ items:
     a cafe. The points fall from left to right. Which statement fits?
   response_spec:
     options:
-    - Soup sales tend to go up as temperature goes up.
-    - Soup sales tend to go down as temperature goes up.
-    - Temperature and soup sales are not related.
     - Cold weather is proven to cause more soup sales.
+    - Soup sales tend to go up as temperature goes up.
+    - Temperature and soup sales are not related.
+    - Soup sales tend to go down as temperature goes up.
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Falling points mean a negative association: as $x$ rises, $y$ tends to fall. A scatterplot
     shows a pattern but does not prove cause.'
   difficulty: beginner
@@ -5733,12 +5733,12 @@ items:
     A is at $(40, 120)$ and point B is at $(55, 90)$. Which statement is true?
   response_spec:
     options:
-    - B ran fewer hours than A and cost less to repair.
-    - B ran more hours than A and cost less to repair.
-    - B ran more hours than A and cost more to repair.
     - B ran fewer hours than A and cost more to repair.
+    - B ran fewer hours than A and cost less to repair.
+    - B ran more hours than A and cost more to repair.
+    - B ran more hours than A and cost less to repair.
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'The first number is hours: 55 is more than 40. The second number is cost: 90 is less than
     120. So B ran more hours and cost less.'
   difficulty: intermediate
@@ -5776,12 +5776,12 @@ items:
     such as 150-159 cm. Which graph fits best?
   response_spec:
     options:
-    - Scatterplot
     - Circle graph
-    - Line graph
     - Histogram
+    - Line graph
+    - Scatterplot
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: A histogram shows how one set of numbers is spread across ranges. A scatterplot needs two
     quantities. A line graph is for change over time.
   difficulty: beginner
@@ -5862,12 +5862,12 @@ items:
     the mean cost per fill-up?
   response_spec:
     options:
-    - $42
-    - $40
     - $41
+    - $40
+    - $42
     - $43
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Add the costs: 42 + 38 + 45 + 40 + 51 + 36 = 252. Divide by 6 fill-ups to get $42. Using
     the median, $41, ignores the size of the values.'
   difficulty: beginner
@@ -5875,9 +5875,9 @@ items:
   verify:
     expression: (42+38+45+40+51+36)/6
     options:
-    - '42'
-    - '40'
     - '41'
+    - '40'
+    - '42'
     - '43'
   provenance:
     model: claude-sonnet-5-5
@@ -5908,12 +5908,12 @@ items:
     is the median?
   response_spec:
     options:
-    - '28'
     - '30'
-    - '32'
     - '31'
+    - '32'
+    - '28'
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Order the times: 22, 25, 28, 30, 32, 35, 40, 45. With 8 values, average the 4th and 5th:
     (30 + 32) ÷ 2 = 31. Picking only one middle value is a common slip.'
   difficulty: intermediate
@@ -5921,10 +5921,10 @@ items:
   verify:
     expression: (30+32)/2
     options:
-    - '28'
     - '30'
-    - '32'
     - '31'
+    - '32'
+    - '28'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -6000,12 +6000,12 @@ items:
     (frequency 8), 3 pets (frequency 2). What is the mean number of pets?'
   response_spec:
     options:
-    - '1.0'
     - '1.5'
-    - '1.2'
     - '1.4'
+    - '1.2'
+    - '1.0'
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Total pets: 0×4 + 1×6 + 2×8 + 3×2 = 28. Total homes: 4 + 6 + 8 + 2 = 20. The mean is 28
     ÷ 20 = 1.4. Averaging 0, 1, 2 and 3 without weights gives 1.5.'
   difficulty: intermediate
@@ -6013,10 +6013,10 @@ items:
   verify:
     expression: (0*4+1*6+2*8+3*2)/(4+6+8+2)
     options:
-    - '1'
     - 3/2
-    - 6/5
     - 7/5
+    - 6/5
+    - '1'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -6046,12 +6046,12 @@ items:
     9 students, score 9 has 3 students. What is the median score?'
   response_spec:
     options:
-    - '7.5'
-    - '8'
-    - '7'
     - '9'
+    - '7.5'
+    - '7'
+    - '8'
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: There are 3 + 5 + 9 + 3 = 20 students. The 10th and 11th values are the middle. Scores
     6 and 7 cover 8 students, so the 9th through 17th are all 8. The median is 8. Using the middle bar
     position, 7.5, ignores the frequencies.
@@ -6137,12 +6137,12 @@ items:
     16. Which statement is true?'
   response_spec:
     options:
-    - The data have no mode.
     - 'The data have one mode: 18.'
-    - 'The data have one mode: 15.'
     - 'The data have two modes: 15 and 18.'
+    - 'The data have one mode: 15.'
+    - The data have no mode.
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 15 appears two times and 18 appears two times. No other value appears more than once. So
     the data have two modes, 15 and 18. Choosing only one of them ignores the tie.
   difficulty: intermediate
@@ -6180,12 +6180,12 @@ items:
     20, 22, 150. The clinic wants one number for a typical wait. Which is the best choice?'
   response_spec:
     options:
-    - The median, 15 minutes
-    - The mean, about 30.4 minutes
     - The range, 140 minutes
+    - The mean, about 30.4 minutes
+    - The median, 15 minutes
     - The maximum, 150 minutes
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The wait of 150 minutes is an outlier. The median is 15 and ignores how large the outlier
     is, so it shows a typical wait. The mean of about 30.4 is pulled up by the one long wait and is larger
     than 8 of the 9 waits.
@@ -6270,12 +6270,12 @@ items:
     on. She wants to know which drink to prepare the most. Which summary should she use?'
   response_spec:
     options:
-    - Range
     - Mean
-    - Median
     - Mode
+    - Median
+    - Range
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The drinks are categories, so they cannot be added or put in order. The mode is the drink
     ordered most often, which answers her question directly.
   difficulty: beginner
@@ -6313,12 +6313,12 @@ items:
     Which statement is true?
   response_spec:
     options:
-    - The mean goes down and the range goes up
-    - The mean goes down and the range stays the same
     - The mean goes up and the range goes up
+    - The mean goes down and the range stays the same
+    - The mean goes down and the range goes up
     - The mean stays 30 and the range goes up
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 10 is below the mean of 30, so the mean goes down (the new mean is 160/6, about 26.7).
     10 is also below the old minimum of 20, so the range grows from 20 to 30. Many learners forget that
     a new minimum changes the range.
@@ -6358,12 +6358,12 @@ items:
     raise. What happens to the median and the range?
   response_spec:
     options:
-    - The median stays the same and the range goes up by $2
-    - The median goes up by $2 and the range goes up by $2
     - The median goes up by $2 and the range stays the same
+    - The median goes up by $2 and the range goes up by $2
+    - The median stays the same and the range goes up by $2
     - The median stays the same and the range stays the same
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Adding $2 to every value moves every value up by $2, so the median moves from $15 to $17.
     The gap between the largest and smallest stays $6, so the range does not change.
   difficulty: intermediate
@@ -6401,12 +6401,12 @@ items:
     the remaining 5 bills is how much?
   response_spec:
     options:
-    - $50
-    - $75
     - $55
+    - $75
+    - $50
     - $250
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The remaining bills add to 40+45+50+55+60 = 250. Dividing by 5 gives $50. The old mean
     was 450/6 = $75, so removing the outlier lowers the mean a lot.
   difficulty: intermediate
@@ -6414,9 +6414,9 @@ items:
   verify:
     expression: (40+45+50+55+60)/5
     options:
-    - '50'
-    - '75'
     - '55'
+    - '75'
+    - '50'
     - '250'
   provenance:
     model: claude-sonnet-5-5
@@ -6490,12 +6490,12 @@ items:
     is 30 minutes. Which statement fits best?
   response_spec:
     options:
-    - Most members stay about 45 minutes.
-    - Stay times are widely scattered around 45 minutes.
-    - Members stay 30 minutes at most.
     - The shortest stay is 15 minutes.
+    - Most members stay about 45 minutes.
+    - Members stay 30 minutes at most.
+    - Stay times are widely scattered around 45 minutes.
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: A standard deviation of 30 is large compared with a mean of 45. This means values are typically
     far from the mean, so times are widely scattered. Reading the standard deviation as a limit on the
     values is a common mistake.
@@ -6535,12 +6535,12 @@ items:
     0.5 hours. Worker B has a standard deviation of 3 hours. What is true?
   response_spec:
     options:
-    - Worker A has a smaller mean.
     - Worker B works more hours in total.
-    - Worker B's hours stay closer to 8 each day.
     - Worker A's hours stay closer to 8 each day.
+    - Worker B's hours stay closer to 8 each day.
+    - Worker A has a smaller mean.
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: A smaller standard deviation means values are typically closer to the mean. Worker A's
     days are close to 8 hours. The means are equal, so the totals are equal too.
   difficulty: beginner
@@ -6578,12 +6578,12 @@ items:
     scores?
   response_spec:
     options:
-    - '0'
-    - '72'
     - '1'
+    - '72'
+    - '0'
     - '8.5'
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: All values equal the mean of 72, so no value is away from the mean. The standard deviation
     is 0. Many learners wrongly give the mean itself.
   difficulty: beginner
@@ -6621,12 +6621,12 @@ items:
     is correct?
   response_spec:
     options:
-    - Set A has the larger standard deviation.
-    - Set B has the larger standard deviation.
     - Both have the same standard deviation.
+    - Set B has the larger standard deviation.
+    - Set A has the larger standard deviation.
     - Set B has a standard deviation of 0.
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Set A ranges from 10 to 50, so its values lie far from 30. Set B values are all within
     2 of 30. So Set A has more spread and a larger standard deviation.
   difficulty: beginner
@@ -6663,12 +6663,12 @@ items:
   prompt: Set X is 100, 102, 104. Set Y is 5, 9, 13. Which statement is correct?
   response_spec:
     options:
-    - Set Y has the larger standard deviation because its values are farther apart.
-    - Set X has the larger standard deviation because its mean is larger.
     - Both have the same standard deviation because both have 3 values.
+    - Set X has the larger standard deviation because its mean is larger.
+    - Set Y has the larger standard deviation because its values are farther apart.
     - Set X has the larger standard deviation because its values are larger.
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Set X has a range of 4 and set Y has a range of 8. Y's values lie farther from its mean.
     The size of the mean or of the values does not decide spread.
   difficulty: intermediate
@@ -6750,12 +6750,12 @@ items:
     to be?
   response_spec:
     options:
-    - About 170 cm
-    - Well below 170 cm
     - Well above 170 cm
+    - Well below 170 cm
+    - About 170 cm
     - About half of 170 cm
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: In a normal curve, the mean, median and mode are all at the center. So the median is about
     170 cm. The mistake of thinking the median differs from the mean applies to skewed data, not a symmetric
     bell.
@@ -6838,12 +6838,12 @@ items:
     days have sales below $400?
   response_spec:
     options:
-    - 5%
-    - 2.5%
-    - 16%
     - 0.15%
+    - 5%
+    - 16%
+    - 2.5%
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: $400 is 2 SD below the mean. About 95% lie within 2 SD, so 5% lie outside, split evenly
     in two tails. Each tail holds about 2.5%. Choosing 5% forgets to split the tails.
   difficulty: intermediate
@@ -6881,12 +6881,12 @@ items:
     of commutes are between 40 and 52 minutes?
   response_spec:
     options:
-    - 34%
     - 95%
-    - 68%
     - 47.5%
+    - 68%
+    - 34%
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 52 is 2 SD above the mean. About 95% lie within 2 SD, and half of that is on each side.
     So about 47.5% lie between the mean and 52. Choosing 95% forgets that only the upper half is included.
   difficulty: intermediate
@@ -7009,12 +7009,12 @@ items:
   prompt: A phone battery is at $85\%$. What is $85\%$ written as a fraction in lowest terms?
   response_spec:
     options:
-    - $\frac{8}{5}$
-    - $\frac{85}{10}$
     - $\frac{17}{20}$
+    - $\frac{85}{10}$
+    - $\frac{8}{5}$
     - $\frac{3}{20}$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Percent means out of 100, so $85\% = \frac{85}{100}$. Divide top and bottom by 5 to get
     $\frac{17}{20}$. Writing $\frac{85}{10}$ comes from dividing by 10 instead of 100.
   difficulty: beginner
@@ -7096,12 +7096,12 @@ items:
   prompt: A worker earns $2{,}400 a month. She saves $12.5\%$ of it. How much does she save each month?
   response_spec:
     options:
-    - $\$30$
-    - $\$300$
-    - $\$3{,}000$
     - $\$192$
+    - $\$30$
+    - $\$3{,}000$
+    - $\$300$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Change $12.5\%$ to $0.125$ and multiply: $0.125 \times 2400 = 300$. Using $0.0125$ would
     give $30$, which comes from moving the decimal one place too far.'
   difficulty: intermediate
@@ -7109,10 +7109,10 @@ items:
   verify:
     expression: Rational(125,1000)*2400
     options:
-    - '30'
-    - '300'
-    - '3000'
     - '192'
+    - '30'
+    - '3000'
+    - '300'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -7186,12 +7186,12 @@ items:
   prompt: A store paid $\$180$ in fees. This was $15\%$ of its income. What was its income?
   response_spec:
     options:
-    - $\$195$
     - $\$27$
-    - $\$2{,}700$
     - $\$1{,}200$
+    - $\$2{,}700$
+    - $\$195$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'The fee is the part and income is the whole. Divide: $180 \div 0.15 = 1200$. Multiplying
     $180 \times 0.15$ gives $27$, which finds a percent of the part instead.'
   difficulty: intermediate
@@ -7199,10 +7199,10 @@ items:
   verify:
     expression: 180/Rational(15,100)
     options:
-    - '195'
     - '27'
-    - '2700'
     - '1200'
+    - '2700'
+    - '195'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -7231,12 +7231,12 @@ items:
   prompt: A class has 40 students. 28 of them passed a test. Which calculation finds the percent who passed?
   response_spec:
     options:
-    - $40 \div 28$
     - $0.28 \times 40$
-    - $28 \div 0.40$
     - $28 \div 40$
+    - $28 \div 0.40$
+    - $40 \div 28$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'The part is 28 and the whole is 40, and the percent is missing. So divide part by whole:
     $28 \div 40 = 0.7$, or $70\%$. Dividing by the part flips the fraction.'
   difficulty: intermediate
@@ -7273,12 +7273,12 @@ items:
   prompt: A TV is on sale for $\$270$, which is $90\%$ of its regular price. What is the regular price?
   response_spec:
     options:
-    - $\$360$
-    - $\$243$
     - $\$300$
+    - $\$243$
+    - $\$360$
     - $\$27$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'The sale price is the part, 90% is the percent, and the regular price is the whole. Divide:
     $270 \div 0.9 = 300$. Taking 90% of 270 gives $243$, which treats 270 as the whole.'
   difficulty: advanced
@@ -7286,9 +7286,9 @@ items:
   verify:
     expression: 270/Rational(9,10)
     options:
-    - '360'
-    - '243'
     - '300'
+    - '243'
+    - '360'
     - '27'
   provenance:
     model: claude-sonnet-5-5
@@ -7319,12 +7319,12 @@ items:
     she pay each week?
   response_spec:
     options:
-    - $838
-    - $70.83
     - $102
+    - $70.83
+    - $838
     - $1,020
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'The whole is $850 and the percent is 12%, which is 0.12 as a decimal. Multiply: $0.12\times850=102$.
     The wrong answer $70.83 comes from dividing 850 by 12 instead of multiplying by the decimal.'
   difficulty: beginner
@@ -7332,9 +7332,9 @@ items:
   verify:
     expression: Rational(12,100)*850
     options:
-    - '838'
-    - 7083/100
     - '102'
+    - 7083/100
+    - '838'
     - '1020'
   provenance:
     model: claude-sonnet-5-5
@@ -7365,12 +7365,12 @@ items:
     is the percent increase?
   response_spec:
     options:
-    - $15\%$
-    - $20\%$
     - $25\%$
+    - $20\%$
+    - $15\%$
     - $80\%$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'The change is $75-60=15$. Divide by the old value: $15/60=0.25$, which is $25\%$. Dividing
     by the new value gives $20\%$, which is the most tempting mistake.'
   difficulty: beginner
@@ -7378,9 +7378,9 @@ items:
   verify:
     expression: (75-60)/60*100
     options:
-    - '15'
-    - '20'
     - '25'
+    - '20'
+    - '15'
     - '80'
   provenance:
     model: claude-sonnet-5-5
@@ -7411,12 +7411,12 @@ items:
     change in its value?
   response_spec:
     options:
-    - $25\%$ decrease
-    - $33.3\%$ decrease
     - $25\%$ increase
+    - $33.3\%$ decrease
+    - $25\%$ decrease
     - $5\%$ decrease
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The change is $15{,}000-20{,}000=-5{,}000$. Divide by the old value $20{,}000$ to get $-0.25$,
     a $25\%$ decrease. Dividing by the new value gives $33.3\%$, which uses the wrong base.
   difficulty: intermediate
@@ -7453,12 +7453,12 @@ items:
   prompt: A worker earns $\$18$ per hour and gets a $5\%$ raise. What is the new hourly pay?
   response_spec:
     options:
-    - $\$18.05$
-    - $\$18.90$
-    - $\$17.10$
     - $\$23.00$
+    - $\$18.05$
+    - $\$17.10$
+    - $\$18.90$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Multiply by $1.05$: $18\times1.05=18.90$. Adding 5 dollars to the pay uses the percent
     as a dollar amount, which gives $23.00$ and is wrong.'
   difficulty: beginner
@@ -7466,10 +7466,10 @@ items:
   verify:
     expression: 18*Rational(105,100)
     options:
-    - 361/20
-    - 189/10
-    - 171/10
     - '23'
+    - 361/20
+    - 171/10
+    - 189/10
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -7498,12 +7498,12 @@ items:
   prompt: A phone plan costs $\$120$ per month. It is cut by $35\%$. What is the new monthly cost?
   response_spec:
     options:
-    - $\$85$
-    - $\$42$
     - $\$78$
+    - $\$42$
+    - $\$85$
     - $\$162$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: A decrease of $35\%$ uses the factor $1-0.35=0.65$. Then $120\times0.65=78$. The amount
     $42$ is only the size of the cut, not the new cost.
   difficulty: intermediate
@@ -7511,9 +7511,9 @@ items:
   verify:
     expression: 120*Rational(65,100)
     options:
-    - '85'
-    - '42'
     - '78'
+    - '42'
+    - '85'
     - '162'
   provenance:
     model: claude-sonnet-5-5
@@ -7544,12 +7544,12 @@ items:
     final price?
   response_spec:
     options:
-    - $\$48$
-    - $\$50$
     - $\$40$
+    - $\$50$
+    - $\$48$
     - $\$52$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'After the rise the price is $50\times1.2=60$. The fall applies to $60$: $60\times0.8=48$.
     The $20\%$ fall is taken from a larger base, so it removes more than the rise added.'
   difficulty: intermediate
@@ -7557,9 +7557,9 @@ items:
   verify:
     expression: 50*Rational(12,10)*Rational(8,10)
     options:
-    - '48'
-    - '50'
     - '40'
+    - '50'
+    - '48'
     - '52'
   provenance:
     model: claude-sonnet-5-5
@@ -7590,12 +7590,12 @@ items:
     start, what is the total percent decrease?
   response_spec:
     options:
-    - $72\%$
     - $30\%$
-    - $25\%$
     - $28\%$
+    - $25\%$
+    - $72\%$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Multiply the factors: $0.9\times0.8=0.72$. Sales are $72\%$ of the start, so the decrease
     is $28\%$. Adding $10\%$ and $20\%$ gives $30\%$, but the second drop applies to a smaller value.'
   difficulty: intermediate
@@ -7603,10 +7603,10 @@ items:
   verify:
     expression: (1-Rational(9,10)*Rational(8,10))*100
     options:
-    - '72'
     - '30'
-    - '25'
     - '28'
+    - '25'
+    - '72'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -7636,12 +7636,12 @@ items:
     its final value?
   response_spec:
     options:
-    - It is $30\%$ below the starting value.
-    - It equals the starting value.
     - It is $9\%$ below the starting value.
+    - It equals the starting value.
+    - It is $30\%$ below the starting value.
     - It is $9\%$ above the starting value.
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'The factors multiply: $1.3\times0.7=0.91$. The final value is $91\%$ of the start, which
     is $9\%$ below it. The fall is taken from the larger value, so the changes do not cancel.'
   difficulty: advanced
@@ -7679,12 +7679,12 @@ items:
     price?
   response_spec:
     options:
-    - $\$86.40$
+    - $\$41.60$
     - $\$22.40$
     - $\$99.00$
-    - $\$41.60$
+    - $\$86.40$
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: The markup is $0.35\times 64=22.40$. The selling price is $64+22.40=86.40$. The option
     $\$22.40$ is only the markup, not the price.
   difficulty: beginner
@@ -7692,10 +7692,10 @@ items:
   verify:
     expression: 64*Rational(135,100)
     options:
-    - 432/5
+    - 208/5
     - 112/5
     - '99'
-    - 208/5
+    - 432/5
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -7725,12 +7725,12 @@ items:
     taken off the price?
   response_spec:
     options:
-    - $\$15$
-    - $\$119$
     - $\$21$
+    - $\$119$
+    - $\$15$
     - $\$161$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: The discount is $0.15\times 140=21$. The sale price would be $\$119$, but the question
     asks for the amount taken off. Many learners give the sale price by mistake.
   difficulty: beginner
@@ -7738,9 +7738,9 @@ items:
   verify:
     expression: Rational(15,100)*140
     options:
-    - '15'
-    - '119'
     - '21'
+    - '119'
+    - '15'
     - '161'
   provenance:
     model: claude-sonnet-5-5
@@ -7771,12 +7771,12 @@ items:
     final price?
   response_spec:
     options:
-    - $\$126$
-    - $\$120$
     - $\$140$
+    - $\$120$
+    - $\$126$
     - $\$134$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Multiply the factors: $200\times0.70\times0.90=126$. The coupon is taken from the sale
     price, not from $\$200$. Adding the rates to get 40% off gives $\$120$, which is wrong.'
   difficulty: intermediate
@@ -7784,9 +7784,9 @@ items:
   verify:
     expression: 200*Rational(7,10)*Rational(9,10)
     options:
-    - '126'
-    - '120'
     - '140'
+    - '120'
+    - '126'
     - '134'
   provenance:
     model: claude-sonnet-5-5
@@ -7863,12 +7863,12 @@ items:
     the total?
   response_spec:
     options:
-    - $\$60.00$
     - $\$64.20$
+    - $\$60.00$
     - $\$66.75$
     - $\$80.25$
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: The sale price is $75\times0.80=60$. Tax is on that price, so the total is $60\times1.07=64.20$.
     Taxing the original price gives $\$80.25$ before the discount, which is wrong.
   difficulty: intermediate
@@ -7876,8 +7876,8 @@ items:
   verify:
     expression: 75*Rational(8,10)*Rational(107,100)
     options:
-    - '60'
     - 321/5
+    - '60'
     - 267/4
     - 321/4
   provenance:
@@ -7954,12 +7954,12 @@ items:
   prompt: A jacket was $\$80$. It is now $\$68$. What was the discount rate?
   response_spec:
     options:
-    - 85%
     - 12%
-    - 17.6%
     - 15%
+    - 17.6%
+    - 85%
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'The change is $80-68=12$. Divide by the original: $12\div80=0.15$, or 15%. Dividing by
     the new price gives 17.6%, which is wrong.'
   difficulty: beginner
@@ -7967,10 +7967,10 @@ items:
   verify:
     expression: (80-68)/80*100
     options:
-    - '85'
     - '12'
-    - 88/5
     - '15'
+    - 88/5
+    - '85'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -8000,12 +8000,12 @@ items:
     for $4 each. What is her total profit?
   response_spec:
     options:
-    - $$220
-    - $$70
     - $$90
+    - $$70
+    - $$220
     - $$100
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Cost is $25 \times 6 = \$150$. Sales are $20 \times 11 + 5 \times 4 = 220 + 20 = \$240$.
     Profit is $240 - 150 = \$90$. Forgetting the cheaper plants gives $\$70$ off the wrong track, and
     using only the 20 plants gives $\$70$ too.
@@ -8014,9 +8014,9 @@ items:
   verify:
     expression: 20*11+5*4-25*6
     options:
-    - '220'
-    - '70'
     - '90'
+    - '70'
+    - '220'
     - '100'
   provenance:
     model: claude-sonnet-5-5
@@ -8046,12 +8046,12 @@ items:
   prompt: A man buys a used bike for $145 and sells it for $120. Which statement is correct?
   response_spec:
     options:
-    - A profit of $265
     - A profit of $25
-    - A loss of $265
     - A loss of $25
+    - A loss of $265
+    - A profit of $265
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The selling price $120 is less than the cost $145. Profit is $120 - 145 = -25$, so it is
     a loss of $25. Switching the subtraction order gives a profit of $25, which is wrong.
   difficulty: beginner
@@ -8088,12 +8088,12 @@ items:
   prompt: A shop buys a coat for $120 and sells it for $150. The profit is what percent of the cost?
   response_spec:
     options:
-    - 80%
     - 20%
-    - 30%
     - 25%
+    - 30%
+    - 80%
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Profit is $150 - 120 = \$30$. The base is cost, so $30 \div 120 = 0.25$, or 25%. Using
     the selling price as the base gives 20%, which is the tempting mistake.
   difficulty: beginner
@@ -8101,10 +8101,10 @@ items:
   verify:
     expression: (150-120)/120*100
     options:
-    - '80'
     - '20'
-    - '30'
     - '25'
+    - '30'
+    - '80'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -8133,12 +8133,12 @@ items:
   prompt: A tailor sells a suit for $180. It cost her $225. What is her loss as a percent of the cost?
   response_spec:
     options:
-    - 45%
-    - 25%
     - 20%
+    - 25%
+    - 45%
     - 80%
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Loss is $225 - 180 = \$45$. Cost is the base, so $45 \div 225 = 0.20$, or 20%. Dividing
     by the selling price gives 25%, which uses the wrong base.
   difficulty: intermediate
@@ -8146,9 +8146,9 @@ items:
   verify:
     expression: (225-180)/225*100
     options:
-    - '45'
-    - '25'
     - '20'
+    - '25'
+    - '45'
     - '80'
   provenance:
     model: claude-sonnet-5-5
@@ -8179,12 +8179,12 @@ items:
     selling price?
   response_spec:
     options:
-    - 16.7%
     - 25%
-    - 50%
     - 20%
+    - 50%
+    - 16.7%
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The question names the selling price as the base. So $50 \div 250 = 0.20$, or 20%. Finding
     the cost ($200) and dividing by it gives 25%, which is a different base.
   difficulty: intermediate
@@ -8192,10 +8192,10 @@ items:
   verify:
     expression: 50/250*100
     options:
-    - 167/10
     - '25'
-    - '50'
     - '20'
+    - '50'
+    - 167/10
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -8224,12 +8224,12 @@ items:
   prompt: 'Deal 1: cost $300, sold for $360. Deal 2: cost $50, sold for $75. Which statement is true?'
   response_spec:
     options:
-    - Deal 1 has more profit in dollars and the higher percent profit
-    - Deal 1 has more profit in dollars; Deal 2 has the higher percent profit
-    - Deal 2 has more profit in dollars and the higher percent profit
     - Deal 2 has more profit in dollars; Deal 1 has the higher percent profit
+    - Deal 1 has more profit in dollars and the higher percent profit
+    - Deal 2 has more profit in dollars and the higher percent profit
+    - Deal 1 has more profit in dollars; Deal 2 has the higher percent profit
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Deal 1 profit is $60, or $60 \div 300 = 20\%$. Deal 2 profit is $25, or $25 \div 50 = 50\%$.
     So Deal 1 wins in dollars, but Deal 2 wins in percent.
   difficulty: intermediate
@@ -8267,12 +8267,12 @@ items:
     Which statement is true?'
   response_spec:
     options:
-    - P has the smaller loss in dollars and the smaller percent loss
     - Q has the smaller loss in dollars and the smaller percent loss
     - Both lose 10% of cost, but P loses more dollars
+    - P has the smaller loss in dollars and the smaller percent loss
     - Both lose the same dollars and the same percent
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: P loses $40, which is $40 \div 400 = 10\%$. Q loses $9, which is $9 \div 90 = 10\%$. The
     percents match, but P loses more dollars.
   difficulty: advanced
@@ -8310,12 +8310,12 @@ items:
     the owner pay?
   response_spec:
     options:
-    - $\$1{,}080$
-    - $\$270$
     - $\$108$
+    - $\$270$
+    - $\$1{,}080$
     - $\$5{,}580$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Use $I = Prt = 4500 \times 0.06 \times 4 = 1080$. The interest is $\$1{,}080$. Forgetting
     to multiply by 4 years gives $\$270$.
   difficulty: beginner
@@ -8323,9 +8323,9 @@ items:
   verify:
     expression: 4500*Rational(6,100)*4
     options:
-    - '1080'
-    - '270'
     - '108'
+    - '270'
+    - '1080'
     - '5580'
   provenance:
     model: claude-sonnet-5-5
@@ -8401,12 +8401,12 @@ items:
   prompt: A loan lasts 45 days. The lender uses a 360-day year. What is $t$ in years?
   response_spec:
     options:
-    - $0.125$
-    - $0.1233$
     - $0.45$
+    - $0.1233$
+    - $0.125$
     - $0.0375$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The lender says 360 days make a year, so $t = 45/360 = 0.125$. Using 365 gives $0.1233$,
     which does not follow the lender's rule.
   difficulty: beginner
@@ -8414,9 +8414,9 @@ items:
   verify:
     expression: 45/360
     options:
-    - 1/8
-    - 1233/10000
     - 9/20
+    - 1233/10000
+    - 1/8
     - 3/80
   provenance:
     model: claude-sonnet-5-5
@@ -8492,12 +8492,12 @@ items:
     how much interest do you pay?
   response_spec:
     options:
-    - $\$177.53$
-    - $\$180.00$
     - $\$2{,}160.00$
+    - $\$180.00$
+    - $\$177.53$
     - $\$64.80$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Time is $120/365$ years. Then $I = 6000 \times 0.09 \times 120/365 \approx 177.53$. Using
     120 as years or leaving out the time conversion gives wrong answers.
   difficulty: intermediate
@@ -8505,9 +8505,9 @@ items:
   verify:
     expression: 6000*Rational(9,100)*120/365
     options:
-    - 17753/100
-    - '180'
     - '2160'
+    - '180'
+    - 17753/100
     - 324/5
     round_to: 2
   provenance:
@@ -8631,12 +8631,12 @@ items:
     after 5 years. How much interest does he pay?
   response_spec:
     options:
-    - $\$6{,}900$
     - $\$138$
-    - $\$4{,}690$
     - $\$690$
+    - $\$4{,}690$
+    - $\$6{,}900$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Use $I = Prt$ with $r = 0.03$. Then $I = 4600 \times 0.03 \times 5 = 690$. The wrong answer
     $\$4{,}690$ is tempting but it is not the interest alone; it adds only part of the amount to the principal.
   difficulty: beginner
@@ -8644,10 +8644,10 @@ items:
   verify:
     expression: 4600*Rational(3,100)*5
     options:
-    - '6900'
     - '138'
-    - '4690'
     - '690'
+    - '4690'
+    - '6900'
   provenance:
     model: claude-sonnet-5-5
     batch: 2c5cbcec-6309-408d-b862-90e9792bb1eb
@@ -8724,12 +8724,12 @@ items:
     amount, to the nearest cent?
   response_spec:
     options:
-    - $1690.24
-    - $2401.55
     - $1687.30
+    - $2401.55
+    - $1690.24
     - $1545.45
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Quarterly means n = 4, so the rate each period is 0.04/4 = 0.01 and there are 4 × 3 = 12
     periods. A = 1500(1.01)^12 ≈ $1690.24. Using the full 4% each period gives $2401.55, which is the
     most tempting slip.
@@ -8738,9 +8738,9 @@ items:
   verify:
     expression: 1500*(1+Rational(4,100)/4)**12
     options:
-    - 42256/25
-    - 48031/20
     - 16873/10
+    - 48031/20
+    - 42256/25
     - 30909/20
     round_to: 2
   provenance:
@@ -8819,12 +8819,12 @@ items:
     dollar?
   response_spec:
     options:
-    - $7050
-    - $7126
     - $7147
+    - $7126
+    - $7050
     - $8514
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Use A = Pe^(rt) with r = 0.035 and t = 5. So A = 6000e^0.175 ≈ $7147. Yearly compounding
     gives the smaller amount $7126.
   difficulty: intermediate
@@ -8832,9 +8832,9 @@ items:
   verify:
     expression: 6000*exp(Rational(35,1000)*5)
     options:
-    - '7050'
-    - '7126'
     - '7147'
+    - '7126'
+    - '7050'
     - '8514'
     round_to: 0
   provenance:
@@ -8958,12 +8958,12 @@ items:
     What happens to the final amount?
   response_spec:
     options:
-    - It goes down.
-    - It rises by a large amount.
     - It stays exactly the same.
+    - It rises by a large amount.
     - It rises by a small amount.
+    - It goes down.
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: More compounding periods give a larger amount, but the gains get smaller each time. Going
     from monthly to daily adds only a little, because the amount is already close to the continuous limit.
   difficulty: intermediate
@@ -9002,12 +9002,12 @@ items:
     than with yearly compounding?
   response_spec:
     options:
-    - $6.35
     - $50.00
-    - $512.71
     - $12.71
+    - $512.71
+    - $6.35
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Continuous: 10000e^0.05 ≈ $10,512.71. Yearly: 10000(1.05) = $10,500. The difference is
     about $12.71. The $512.71 option is the total continuous interest, not the extra amount.'
   difficulty: advanced
@@ -9015,10 +9015,10 @@ items:
   verify:
     expression: 10000*exp(Rational(5,100))-10000*Rational(105,100)
     options:
-    - 127/20
     - '50'
-    - 51271/100
     - 1271/100
+    - 51271/100
+    - 127/20
     round_to: 2
   provenance:
     model: claude-sonnet-5-5
@@ -9049,12 +9049,12 @@ items:
     rate?
   response_spec:
     options:
-    - Compounding monthly
-    - Compounding daily
-    - Compounding quarterly
     - Compounding yearly
+    - Compounding monthly
+    - Compounding quarterly
+    - Compounding daily
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: With the same nominal rate, more frequent compounding gives a larger EAR. Daily is the
     most frequent here, so it gives the most growth. Yearly compounding gives an EAR equal to the nominal
     rate.
@@ -9094,12 +9094,12 @@ items:
     annual rate is:'
   response_spec:
     options:
-    - lower, about 11.5%
-    - equal to 12%
     - higher, about 12.68%
+    - equal to 12%
+    - lower, about 11.5%
     - higher, about 24%
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: APR is a nominal yearly rate. Monthly compounding gives (1 + 0.12/12)^12 - 1 ≈ 12.68%,
     which is higher than the APR. Many learners wrongly think APR already includes compounding.
   difficulty: intermediate
@@ -9136,12 +9136,12 @@ items:
   prompt: A lender advertises a 7.5% APR on a car loan. What does the APR tell you?
   response_spec:
     options:
-    - The total dollars of interest over the loan
-    - The exact percent you pay after interest is compounded
     - The yearly borrowing cost stated as a nominal rate
+    - The exact percent you pay after interest is compounded
+    - The total dollars of interest over the loan
     - The monthly payment as a percent of the loan
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: APR is the yearly cost of borrowing stated by the lender as a nominal rate. It does not
     usually show the effect of compounding, so the effective rate can be higher. It is not a dollar amount
     or a payment.
@@ -9181,12 +9181,12 @@ items:
     yearly. Which is cheaper?
   response_spec:
     options:
-    - Lender Y, effective rate 10.20%
-    - Lender X, effective rate 10%
     - Lender X, effective rate about 10.38%
+    - Lender X, effective rate 10%
+    - Lender Y, effective rate 10.20%
     - Lender Y, effective rate about 10.38%
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Lender X's EAR is (1 + 0.10/4)^4 - 1 ≈ 10.38%. Lender Y's rate is 10.20%. For loans the
     lower effective rate is better, so Lender Y is cheaper.
   difficulty: advanced
@@ -9224,12 +9224,12 @@ items:
     rounded to two decimal places?
   response_spec:
     options:
-    - 2.43%
-    - 2.40%
     - 2.88%
+    - 2.40%
+    - 2.43%
     - 2.52%
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Monthly rate is 0.024/12 = 0.002. EAR = (1.002)^12 - 1 ≈ 0.02427, or 2.43%. Choosing 2.40%
     ignores compounding and just repeats the nominal rate.
   difficulty: intermediate
@@ -9237,9 +9237,9 @@ items:
   verify:
     expression: ((1+Rational(24,1000)/12)**12-1)*100
     options:
-    - 243/100
-    - 12/5
     - 72/25
+    - 12/5
+    - 243/100
     - 63/25
     round_to: 2
   provenance:
@@ -9272,11 +9272,11 @@ items:
   response_spec:
     options:
     - Bank M, because it is compounded more often
-    - They are equal, because the rates differ by only 0.1%
-    - Bank N, because 4.3% is larger than 4.2%, so no calculation is needed
     - Bank N, because its yield is about 4.35% and Bank M's is about 4.27%
+    - Bank N, because 4.3% is larger than 4.2%, so no calculation is needed
+    - They are equal, because the rates differ by only 0.1%
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Bank M: $(1+0.042/4)^4-1\approx 4.27\%$. Bank N: $(1+0.043/2)^2-1\approx 4.35\%$. Bank
     N has the higher yield. Choosing Bank M only because it compounds more often ignores that the rate
     gap is larger than the compounding gain.'
@@ -9316,12 +9316,12 @@ items:
     account after 5 years?
   response_spec:
     options:
-    - $1725.00
-    - $1742.43
-    - $1738.91
     - $1518.75
+    - $1725.00
+    - $1738.91
+    - $1742.43
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Use A = P(1 + r/n)^(nt) with r/n = 0.03/12 = 0.0025 and nt = 60. This gives 1500(1.0025)^60,
     which is about $1742.43. Using simple interest gives $1725.00, which is the most tempting slip.
   difficulty: intermediate
@@ -9329,10 +9329,10 @@ items:
   verify:
     expression: 1500*(1+Rational(3,100)/12)**60
     options:
-    - '1725'
-    - 174243/100
-    - 173891/100
     - 6075/4
+    - '1725'
+    - 173891/100
+    - 174243/100
     round_to: 2
   provenance:
     model: claude-sonnet-5-5
@@ -9409,12 +9409,12 @@ items:
     much must you deposit now?
   response_spec:
     options:
-    - $12,000.00
     - $29,836.49
-    - $13,511.28
     - $13,406.40
+    - $13,511.28
+    - $12,000.00
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Solve A = Pe^(rt) for P: P = A / e^(rt) = 20000 e^(-0.4), which is about $13,406.40. Using
     a positive exponent grows the goal instead of discounting it.'
   difficulty: intermediate
@@ -9422,10 +9422,10 @@ items:
   verify:
     expression: 20000*exp(-Rational(4,10))
     options:
-    - '12000'
     - 2983649/100
-    - 337782/25
     - 67032/5
+    - 337782/25
+    - '12000'
     round_to: 2
   provenance:
     model: claude-sonnet-5-5
@@ -9456,12 +9456,12 @@ items:
     gives the amount to deposit now?
   response_spec:
     options:
-    - $15000 / (1.025)^{12}$
-    - $15000 \times (1.025)^{12}$
     - $15000 / (1.05)^{6}$
+    - $15000 \times (1.025)^{12}$
+    - $15000 / (1.025)^{12}$
     - $15000 / (1.025)^{6}$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The rate per period is 0.05/2 = 0.025, and there are 2 × 6 = 12 periods. Present value
     is the goal divided by the growth factor, so P = 15000 / (1.025)^12. Multiplying would give a future
     value, not a deposit.
@@ -9500,12 +9500,12 @@ items:
   prompt: You deposit $5000 at 6% a year, compounded yearly. About how many years until it reaches $8000?
   response_spec:
     options:
-    - 1.5 years
     - 10.0 years
-    - 7.8 years
     - 8.1 years
+    - 7.8 years
+    - 1.5 years
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Solve 5000(1.06)^t = 8000, so 1.06^t = 1.6. Then t = ln(1.6) / ln(1.06), which is about
     8.1 years. Dividing 0.6 by 0.06 gives 10, but that treats the growth as simple interest.
   difficulty: intermediate
@@ -9513,10 +9513,10 @@ items:
   verify:
     expression: log(Rational(16,10))/log(Rational(106,100))
     options:
-    - Rational(15,10)
     - Rational(100,10)
-    - Rational(78,10)
     - Rational(81,10)
+    - Rational(78,10)
+    - Rational(15,10)
     round_to: 1
   provenance:
     model: claude-sonnet-5-5
@@ -9641,12 +9641,12 @@ items:
     of the larger angle?
   response_spec:
     options:
-    - $144^\circ$
-    - $18^\circ$
     - $72^\circ$
+    - $18^\circ$
+    - $144^\circ$
     - $36^\circ$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Let the small angle be $x$. Then $x+4x=90$, so $x=18$ and the larger angle is $4(18)=72^\circ$.
     Using 180 instead of 90 gives $144^\circ$.
   difficulty: intermediate
@@ -9654,9 +9654,9 @@ items:
   verify:
     expression: 4*90/5
     options:
-    - '144'
-    - '18'
     - '72'
+    - '18'
+    - '144'
     - '36'
   provenance:
     model: claude-sonnet-5-5
@@ -9822,12 +9822,12 @@ items:
     Its same-side interior angle at line $b$ is $(2x+4)^\circ$. What is the value of $x$?
   response_spec:
     options:
-    - '21'
-    - $\,$12
     - '23'
+    - $\,$12
+    - '21'
     - '19'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Same-side interior angles add to $180^\circ$. So $6x-8+2x+4=180$, so $8x=184$ and $x=23$.
     Setting them equal gives $x=6$, which is wrong for this pair.
   difficulty: advanced
@@ -9835,9 +9835,9 @@ items:
   verify:
     expression: 184/8
     options:
-    - '21'
-    - '12'
     - '23'
+    - '12'
+    - '21'
     - '19'
   provenance:
     model: claude-sonnet-5-5
@@ -9868,12 +9868,12 @@ items:
     $64^\circ$ and $116^\circ$. What can the builder say about the rails?
   response_spec:
     options:
-    - They are parallel, because the angles are both over $60^\circ$.
     - They are parallel, because the angles add to $180^\circ$.
-    - They are perpendicular, because the angles are different.
     - They are not parallel, because the angles are not equal.
+    - They are perpendicular, because the angles are different.
+    - They are parallel, because the angles are both over $60^\circ$.
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Equal alternate interior angles show lines are parallel. Here $64^\circ$ and $116^\circ$
     are not equal. The sum of $180^\circ$ is the rule for same-side interior angles, not alternate ones.
   difficulty: intermediate
@@ -9957,12 +9957,12 @@ items:
     How many feet of wire does the worker need?
   response_spec:
     options:
-    - 83 ft
-    - 112 ft
-    - 77 ft
     - 840 ft
+    - 83 ft
+    - 77 ft
+    - 112 ft
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Perimeter is the sum of all sides: 35 + 48 + 29 = 112 ft. Adding only two sides gives
     83 ft, which leaves part of the lot without wire.'
   difficulty: beginner
@@ -9970,10 +9970,10 @@ items:
   verify:
     expression: 35+48+29
     options:
-    - '83'
-    - '112'
-    - '77'
     - '840'
+    - '83'
+    - '77'
+    - '112'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -10003,12 +10003,12 @@ items:
     height is 8 in. What is its area?
   response_spec:
     options:
-    - 80 in²
-    - 150 in²
     - 120 in²
+    - 150 in²
+    - 80 in²
     - 50 in²
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Area of a parallelogram is base times perpendicular height: 15 × 8 = 120 in². Using the
     slanted side, 15 × 10 = 150, is the common mistake.'
   difficulty: intermediate
@@ -10016,9 +10016,9 @@ items:
   verify:
     expression: 15*8
     options:
-    - '80'
-    - '150'
     - '120'
+    - '150'
+    - '80'
     - '50'
   provenance:
     model: claude-sonnet-5-5
@@ -10049,12 +10049,12 @@ items:
     area of the sail?
   response_spec:
     options:
-    - 42 m²
     - 108 m²
-    - 21 m²
     - 54 m²
+    - 21 m²
+    - 42 m²
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Triangle area is one half times base times height: 0.5 × 9 × 12 = 54 m². Forgetting the
     one half gives 108 m².'
   difficulty: beginner
@@ -10062,10 +10062,10 @@ items:
   verify:
     expression: Rational(5,10)*9*12
     options:
-    - '42'
     - '108'
-    - '21'
     - '54'
+    - '21'
+    - '42'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -10095,12 +10095,12 @@ items:
     is 30 cm. The slanted edges are each 31 cm. What is the area?
   response_spec:
     options:
-    - 1,500 cm²
-    - 3,000 cm²
     - 1,860 cm²
+    - 3,000 cm²
+    - 1,500 cm²
     - 1,200 cm²
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Use one half times the sum of the parallel sides times the height: 0.5 × (40 + 60) × 30
     = 1,500 cm². Forgetting the half gives 3,000 cm².'
   difficulty: intermediate
@@ -10108,9 +10108,9 @@ items:
   verify:
     expression: Rational(5,10)*(40+60)*30
     options:
-    - '1500'
-    - '3000'
     - '1860'
+    - '3000'
+    - '1500'
     - '1200'
   provenance:
     model: claude-sonnet-5-5
@@ -10141,12 +10141,12 @@ items:
     is joined to one 5 ft end. Tile costs are not needed. What is the total floor area?
   response_spec:
     options:
-    - 80 ft²
-    - 70 ft²
-    - 60 ft²
     - 65 ft²
+    - 80 ft²
+    - 60 ft²
+    - 70 ft²
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Rectangle: 12 × 5 = 60 ft². Triangle: 0.5 × 5 × 4 = 10 ft². Add them to get 70 ft². Using
     the full 5 × 4 for the triangle gives 80 ft².'
   difficulty: intermediate
@@ -10154,10 +10154,10 @@ items:
   verify:
     expression: 12*5+Rational(5,10)*5*4
     options:
-    - '80'
-    - '70'
-    - '60'
     - '65'
+    - '80'
+    - '60'
+    - '70'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -10186,12 +10186,12 @@ items:
   prompt: A triangle has an area of 60 cm². Its base is 15 cm. What is the matching height?
   response_spec:
     options:
-    - 16 cm
-    - 4 cm
     - 8 cm
+    - 4 cm
+    - 16 cm
     - 2 cm
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Write 60 = 0.5 × 15 × h, so 60 = 7.5h and h = 8 cm. Dividing 60 by 15 without the half
     gives 4 cm.
   difficulty: intermediate
@@ -10199,9 +10199,9 @@ items:
   verify:
     expression: 2*60/15
     options:
-    - '16'
-    - '4'
     - '8'
+    - '4'
+    - '16'
     - '2'
   provenance:
     model: claude-sonnet-5-5
@@ -10231,22 +10231,22 @@ items:
   prompt: A trapezoid has area 90 m². Its parallel sides are 7 m and 11 m. What is the height?
   response_spec:
     options:
-    - 5 m
-    - 10 m
-    - 20 m
     - 8.2 m
+    - 5 m
+    - 20 m
+    - 10 m
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Write 90 = 0.5 × (7 + 11) × h, so 90 = 9h and h = 10 m. Forgetting the half gives 5 m.
   difficulty: advanced
   cognitive_level: application
   verify:
     expression: 2*90/(7+11)
     options:
-    - '5'
-    - '10'
-    - '20'
     - Rational(82,10)
+    - '5'
+    - '20'
+    - '10'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -10320,12 +10320,12 @@ items:
   prompt: 'A builder measures three board lengths: 8 ft, 15 ft and 17 ft. Which statement is true?'
   response_spec:
     options:
-    - They do not form a right triangle because $8^2+17^2\neq 15^2$.
-    - They do not form a right triangle because $8+15\neq 17$.
     - They form a right triangle because $8^2+15^2=17^2$.
+    - They do not form a right triangle because $8+15\neq 17$.
+    - They do not form a right triangle because $8^2+17^2\neq 15^2$.
     - They form a right triangle because $8+15>17$.
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Check the two smaller sides with the longest: $64+225=289$ and $17^2=289$. They match,
     so it is a right triangle. Comparing plain sums is not the test.'
   difficulty: intermediate
@@ -10363,11 +10363,11 @@ items:
   response_spec:
     options:
     - 9, 40, 41
-    - 10, 11, 15
     - 6, 8, 10
     - 12, 16, 20
+    - 10, 11, 15
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'For 10, 11, 15: $100+121=221$, but $15^2=225$. They do not match. The other sets match:
     81+1600=1681, 36+64=100, 144+256=400.'
   difficulty: intermediate
@@ -10405,12 +10405,12 @@ items:
     the screen size?
   response_spec:
     options:
-    - 15.9 in
-    - 42 in
     - 30 in
+    - 42 in
+    - 15.9 in
     - 900 in
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: The diagonal cuts the rectangle into a right triangle. $24^2+18^2=576+324=900$, and $\sqrt{900}=30$.
     Adding 24 and 18 gives 42, which is not the diagonal.
   difficulty: intermediate
@@ -10418,9 +10418,9 @@ items:
   verify:
     expression: sqrt(24**2+18**2)
     options:
-    - sqrt(252)
-    - '42'
     - '30'
+    - '42'
+    - sqrt(252)
     - '900'
   provenance:
     model: claude-sonnet-5-5
@@ -10451,12 +10451,12 @@ items:
     wall?
   response_spec:
     options:
-    - 7 ft
-    - 1 ft
     - 34.7 ft
+    - 1 ft
+    - 7 ft
     - 49 ft
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The ladder is the hypotenuse. $25^2-24^2=625-576=49$, and $\sqrt{49}=7$. Adding the squares
     wrongly treats the ladder as a leg.
   difficulty: intermediate
@@ -10464,9 +10464,9 @@ items:
   verify:
     expression: sqrt(25**2-24**2)
     options:
-    - '7'
-    - '1'
     - sqrt(1201)
+    - '1'
+    - '7'
     - '49'
   provenance:
     model: claude-sonnet-5-5
@@ -10496,12 +10496,12 @@ items:
   prompt: A triangular garden has two equal sides of 13 m and a base of 24 m. What is its area?
   response_spec:
     options:
-    - 120 m²
-    - 156 m²
     - 60 m²
+    - 156 m²
+    - 120 m²
     - 65 m²
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'The height splits the base into two parts of 12 m. Height: $\sqrt{13^2-12^2}=\sqrt{25}=5$.
     Area is $\frac12\times24\times5=60$. Forgetting the one half gives 120.'
   difficulty: advanced
@@ -10509,9 +10509,9 @@ items:
   verify:
     expression: Rational(5,10)*24*sqrt(13**2-12**2)
     options:
-    - '120'
-    - '156'
     - '60'
+    - '156'
+    - '120'
     - 156/Rational(24,10)
   provenance:
     model: claude-sonnet-5-5
@@ -10543,12 +10543,12 @@ items:
     statement is true?
   response_spec:
     options:
-    - The triangles are similar only if the sides are equal.
     - The triangles are not similar because the sides differ by the same amount.
-    - The triangles are not similar because the sides are different lengths.
     - The triangles are similar because the angles match.
+    - The triangles are not similar because the sides are different lengths.
+    - The triangles are similar only if the sides are equal.
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Triangles with three equal angles are similar. Their sides must be in the same ratio,
     and this follows from the angles. The sides here are not equal, but that does not matter: similar
     figures can have different sizes.'
@@ -10588,12 +10588,12 @@ items:
     are rectangles. Which statement is true?
   response_spec:
     options:
-    - They are similar because angles match and sides have ratio 2.
-    - They are not similar because B is bigger.
     - They are not similar because 6 minus 3 is not 10 minus 5.
+    - They are not similar because B is bigger.
+    - They are similar because angles match and sides have ratio 2.
     - They are similar only if they have equal areas.
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: All angles are $90^\circ$, so the angles match. Each side of B is 2 times the matching
     side of A, so the sides are proportional. Both conditions hold, so the rectangles are similar.
   difficulty: intermediate
@@ -10677,12 +10677,12 @@ items:
     is 12 cm. How long is the matching side in the larger one?
   response_spec:
     options:
-    - 16 cm
-    - 7.2 cm
     - 18 cm
+    - 7.2 cm
     - 20 cm
+    - 16 cm
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: Set $\frac{12}{x}=\frac{9}{15}$. Then $x=\frac{12\cdot15}{9}=20$. Flipping the ratio gives
     7.2, which is smaller than 12, but the larger figure must have longer sides.
   difficulty: intermediate
@@ -10690,10 +10690,10 @@ items:
   verify:
     expression: 12*15/9
     options:
-    - '16'
-    - Rational(72,10)
     - '18'
+    - Rational(72,10)
     - '20'
+    - '16'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -10723,12 +10723,12 @@ items:
     has an area of 5 sq m. What is the area of the large triangle?
   response_spec:
     options:
-    - 20 sq m
-    - 80 sq m
-    - 25 sq m
     - 16 sq m
+    - 20 sq m
+    - 25 sq m
+    - 80 sq m
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Area scales by $k^2=16$. So the area is $5\cdot16=80$ sq m. Multiplying by 4 only is the
     common slip.
   difficulty: intermediate
@@ -10736,10 +10736,10 @@ items:
   verify:
     expression: 5*4**2
     options:
-    - '20'
-    - '80'
-    - '25'
     - '16'
+    - '20'
+    - '25'
+    - '80'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -10769,12 +10769,12 @@ items:
     small one. The big garden has a perimeter of 90 ft. What is the perimeter of the small garden?
   response_spec:
     options:
-    - 45 ft
     - 10 ft
-    - 270 ft
     - 30 ft
+    - 270 ft
+    - 45 ft
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Perimeter scales by $k$, so $90\cdot\frac{1}{3}=30$ ft. Using $k^2$ would give 10, but
     that is for area.
   difficulty: intermediate
@@ -10782,10 +10782,10 @@ items:
   verify:
     expression: 90/3
     options:
-    - '45'
     - '10'
-    - '270'
     - '30'
+    - '270'
+    - '45'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -10860,12 +10860,12 @@ items:
     of triangle $ABC$ is 30 cm. What is the perimeter of triangle $DEF$?
   response_spec:
     options:
-    - 270 cm
     - 60 cm
-    - 44 cm
     - 90 cm
+    - 44 cm
+    - 270 cm
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The scale factor is $21\div7=3$. Perimeters scale by the same factor, so the perimeter
     is $30\times3=90$ cm. Using $3^2=9$ for the perimeter gives 270 cm, which is the mistake of treating
     perimeter like area.
@@ -10874,10 +10874,10 @@ items:
   verify:
     expression: 30*21/7
     options:
-    - '270'
     - '60'
-    - '44'
     - '90'
+    - '44'
+    - '270'
   provenance:
     model: claude-sonnet-5-5
     batch: 2c5cbcec-6309-408d-b862-90e9792bb1eb
@@ -10907,12 +10907,12 @@ items:
     About how much trim is needed?
   response_spec:
     options:
-    - 18.0 inches
     - 28.3 inches
-    - 254.5 inches
     - 56.5 inches
+    - 254.5 inches
+    - 18.0 inches
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'The trim goes around the edge, so use circumference: $C=2\pi r=2\pi(9)\approx 56.5$ inches.
     Using $\pi r^2$ gives 254.5, which is area, not length.'
   difficulty: beginner
@@ -10920,10 +10920,10 @@ items:
   verify:
     expression: 2*pi*9
     options:
-    - Rational(180,10)
     - Rational(283,10)
-    - Rational(2545,10)
     - Rational(565,10)
+    - Rational(2545,10)
+    - Rational(180,10)
     round_to: 1
   provenance:
     model: claude-sonnet-5-5
@@ -10954,12 +10954,12 @@ items:
     is needed, to the nearest square foot?
   response_spec:
     options:
-    - 13 square feet
     - 201 square feet
-    - 25 square feet
     - 50 square feet
+    - 25 square feet
+    - 13 square feet
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The radius is half of 8, so $r=4$. Then $A=\pi r^2=\pi(16)\approx 50$ square feet. Squaring
     the diameter gives 201, which is too big.
   difficulty: beginner
@@ -10967,10 +10967,10 @@ items:
   verify:
     expression: pi*4**2
     options:
-    - '13'
     - '201'
-    - '25'
     - '50'
+    - '25'
+    - '13'
     round_to: 0
   provenance:
     model: claude-sonnet-5-5
@@ -11047,12 +11047,12 @@ items:
     nearest foot?
   response_spec:
     options:
-    - 7 feet
-    - 14 feet
-    - 24 feet
     - 4 feet
+    - 7 feet
+    - 24 feet
+    - 14 feet
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Since $C=\pi d$, then $d=C/\pi=44/3.14159\approx 14$ feet. Dividing by $2\pi$ gives the
     radius, 7, not the diameter.
   difficulty: intermediate
@@ -11060,10 +11060,10 @@ items:
   verify:
     expression: 44/pi
     options:
-    - '7'
-    - '14'
-    - '24'
     - '4'
+    - '7'
+    - '24'
+    - '14'
     round_to: 0
   provenance:
     model: claude-sonnet-5-5
@@ -11094,12 +11094,12 @@ items:
     grass area is left, to the nearest square meter?
   response_spec:
     options:
-    - 108 m²
-    - 133 m²
     - 107 m²
+    - 133 m²
+    - 108 m²
     - 120 m²
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Grass is the rectangle minus the pond. Rectangle: $12\times10=120$. Pond: $\pi(2)^2\approx12.6$.
     So $120-12.6\approx107$ m². Adding the pond gives 133.'
   difficulty: intermediate
@@ -11107,9 +11107,9 @@ items:
   verify:
     expression: 12*10-pi*2**2
     options:
-    - '108'
-    - '133'
     - '107'
+    - '133'
+    - '108'
     - '120'
     round_to: 0
   provenance:
@@ -11236,12 +11236,12 @@ items:
     $120^\circ$ and $65^\circ$. What is the arc of the fourth bed, in degrees?
   response_spec:
     options:
-    - $75^\circ$
-    - $85^\circ$
-    - $95^\circ$
     - $275^\circ$
+    - $75^\circ$
+    - $95^\circ$
+    - $85^\circ$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: A full circle is $360^\circ$. The three known beds total $90+120+65=275$, so the fourth
     is $360-275=85$. Giving $275$ forgets to subtract from $360$.
   difficulty: beginner
@@ -11249,10 +11249,10 @@ items:
   verify:
     expression: 360-(90+120+65)
     options:
-    - '75'
-    - '85'
-    - '95'
     - '275'
+    - '75'
+    - '95'
+    - '85'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -11282,12 +11282,12 @@ items:
     it turn through, in degrees?
   response_spec:
     options:
-    - $240^\circ$
-    - $90^\circ$
     - $60^\circ$
+    - $90^\circ$
     - $120^\circ$
+    - $240^\circ$
   scoring_spec:
-    correct_index: 3
+    correct_index: 2
   explanation: The 12 numbers split the circle into equal arcs of $360\div12=30^\circ$. From 12 to 4 is
     4 steps, so $4\times30=120^\circ$. Using $90^\circ$ treats the move as a quarter of the circle.
   difficulty: intermediate
@@ -11295,10 +11295,10 @@ items:
   verify:
     expression: 4*360/12
     options:
-    - '240'
-    - '90'
     - '60'
+    - '90'
     - '120'
+    - '240'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -11374,12 +11374,12 @@ items:
     arc, so $\angle ACB$ intercepts arc $AB$. What is $\angle ACB$?
   response_spec:
     options:
-    - $64^\circ$
     - $116^\circ$
-    - $232^\circ$
     - $58^\circ$
+    - $232^\circ$
+    - $64^\circ$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'The central angle gives arc $AB=116^\circ$. The inscribed angle is half of that: $58^\circ$.
     Using $116^\circ$ forgets to halve.'
   difficulty: intermediate
@@ -11387,10 +11387,10 @@ items:
   verify:
     expression: 116/2
     options:
-    - '64'
     - '116'
-    - '232'
     - '58'
+    - '232'
+    - '64'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -11466,12 +11466,12 @@ items:
     What is angle $GFE$, in degrees?
   response_spec:
     options:
-    - $22.5^\circ$
+    - $45^\circ$
     - $30^\circ$
     - $67.5^\circ$
-    - $45^\circ$
+    - $22.5^\circ$
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: Angle $EGF=90^\circ$ because it stands on a diameter. The other two angles sum to $90^\circ$,
     so $x+3x=90$ and $x=22.5$. $67.5$ is the larger angle.
   difficulty: intermediate
@@ -11479,10 +11479,10 @@ items:
   verify:
     expression: 90/4
     options:
-    - Rational(225,10)
+    - '45'
     - '30'
     - Rational(675,10)
-    - '45'
+    - Rational(225,10)
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -11513,12 +11513,12 @@ items:
     circle?
   response_spec:
     options:
-    - It is a chord not through the center
     - It is a radius of the circle
-    - It is shorter than the radius
     - It is a diameter of the circle
+    - It is shorter than the radius
+    - It is a chord not through the center
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The right angle is inscribed and sees the hypotenuse's arc, which is $2\times90=180^\circ$.
     An arc of $180^\circ$ means the hypotenuse is a diameter. So the circle has diameter 10 cm.
   difficulty: advanced
@@ -11604,12 +11604,12 @@ items:
     area of the slice?
   response_spec:
     options:
-    - $81\pi$ square inches
-    - $9\pi$ square inches
-    - $2\pi$ square inches
     - $18\pi$ square inches
+    - $81\pi$ square inches
+    - $2\pi$ square inches
+    - $9\pi$ square inches
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The slice is $\frac{40}{360}=\frac{1}{9}$ of the circle. The circle's area is $\pi \cdot
     9^2 = 81\pi$. One ninth of that is $9\pi$. Using the circumference formula gives $2\pi$ times 9 times
     one ninth, which is $2\pi$, the wrong answer.
@@ -11649,12 +11649,12 @@ items:
     What is its area?
   response_spec:
     options:
-    - $25\pi$ square feet
-    - $12.5\pi$ square feet
-    - $50\pi$ square feet
     - $5\pi$ square feet
+    - $25\pi$ square feet
+    - $50\pi$ square feet
+    - $12.5\pi$ square feet
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The radius is half of 10, so $r=5$. The circle's area is $25\pi$. The fraction is $\frac{180}{360}=\frac12$,
     so the area is $12.5\pi$. Using 10 as the radius would give $50\pi$.
   difficulty: intermediate
@@ -11662,10 +11662,10 @@ items:
   verify:
     expression: (180/360)*pi*5**2
     options:
-    - 25*pi
-    - Rational(125,10)*pi
-    - 50*pi
     - 5*pi
+    - 25*pi
+    - 50*pi
+    - Rational(125,10)*pi
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -11695,12 +11695,12 @@ items:
     What is the length of the path?
   response_spec:
     options:
-    - $8\pi$ m
     - $32\pi$ m
-    - $2\pi$ m
     - $4\pi$ m
+    - $2\pi$ m
+    - $8\pi$ m
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The fraction is $\frac{45}{360}=\frac18$. The circumference is $2\pi\cdot16=32\pi$. One
     eighth of $32\pi$ is $4\pi$ m. Skipping the fraction gives $32\pi$.
   difficulty: beginner
@@ -11737,12 +11737,12 @@ items:
   prompt: A sector of a circle with radius 6 cm has an area of $9\pi$ square cm. What is its central angle?
   response_spec:
     options:
-    - $45^\circ$
-    - $90^\circ$
-    - $180^\circ$
     - $25^\circ$
+    - $45^\circ$
+    - $180^\circ$
+    - $90^\circ$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The whole circle has area $36\pi$. The fraction is $\frac{9\pi}{36\pi}=\frac14$. Then $\frac14\cdot360=90^\circ$.
     Using $r=3$ by mistake would give a different angle.
   difficulty: intermediate
@@ -11750,10 +11750,10 @@ items:
   verify:
     expression: 9/36*360
     options:
-    - '45'
-    - '90'
-    - '180'
     - '25'
+    - '45'
+    - '180'
+    - '90'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -11783,12 +11783,12 @@ items:
     angle?
   response_spec:
     options:
-    - $200^\circ$
-    - $100^\circ$
-    - $50^\circ$
     - $180^\circ$
+    - $200^\circ$
+    - $50^\circ$
+    - $100^\circ$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The full circumference is $2\pi\cdot9=18\pi$. The fraction is $\frac{5\pi}{18\pi}=\frac{5}{18}$.
     Then $\frac{5}{18}\cdot360=100^\circ$. Using $\pi r$ as the whole would give $200^\circ$.
   difficulty: intermediate
@@ -11826,12 +11826,12 @@ items:
     radius?
   response_spec:
     options:
-    - 24 inches
-    - 6 inches
     - 12 inches
+    - 6 inches
+    - 24 inches
     - 16 inches
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: The fraction is $\frac{120}{360}=\frac13$. So $\frac13\pi r^2=48\pi$, which gives $r^2=144$.
     Then $r=12$. Forgetting to take the square root gives 144, and stopping at $r^2=48$ is also a trap.
   difficulty: advanced
@@ -11839,9 +11839,9 @@ items:
   verify:
     expression: sqrt(48*3)
     options:
-    - '24'
-    - '6'
     - '12'
+    - '6'
+    - '24'
     - '16'
   provenance:
     model: claude-sonnet-5-5
@@ -11871,12 +11871,12 @@ items:
   prompt: 'A clerk says: ''Some of the boxes are damaged.'' Which sentence is the negation?'
   response_spec:
     options:
-    - Some of the boxes are not damaged.
     - None of the boxes are damaged.
     - All of the boxes are damaged.
+    - Some of the boxes are not damaged.
     - All of the boxes are not damaged at once.
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: The negation of 'some are damaged' is 'none are damaged'. Saying some are not damaged can
     be true at the same time as the original, so it is not a negation.
   difficulty: intermediate
@@ -11914,11 +11914,11 @@ items:
   response_spec:
     options:
     - p and q
-    - p and not p
-    - not p or q
     - p or q
+    - not p or q
+    - p and not p
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: An or statement is true when at least one part is true. Here p is true, so p or q is true.
     The and statement fails because q is false.
   difficulty: beginner
@@ -11956,11 +11956,11 @@ items:
   response_spec:
     options:
     - Some employee has no badge and no key.
-    - Some employee has no badge or has no key.
     - No employee has a badge or a key.
     - Every employee has no badge or no key.
+    - Some employee has no badge or has no key.
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Negate all to 'some ... not', and swap and with or. So some employee lacks a badge or lacks
     a key. Keeping and gives a statement that is too strong.
   difficulty: advanced
@@ -12084,12 +12084,12 @@ items:
   prompt: Which sentence is a statement that is true?
   response_spec:
     options:
-    - Is 15 an odd number?
-    - Please add 15 and 9.
     - The number 15 is odd.
+    - Please add 15 and 9.
+    - Is 15 an odd number?
     - Odd numbers are boring.
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: A statement is a sentence that is true or false. 'The number 15 is odd' is a statement,
     and it is true. The question and the command have no truth value. 'Boring' is an opinion, so it is
     also not a statement.
@@ -12261,12 +12261,12 @@ items:
     always true, even without knowing anything else?'
   response_spec:
     options:
-    - If a car has no permit, then it is not parked here.
+    - If a car is parked here, then it has no permit.
     - If a car has a permit, then it is parked here.
     - If a car is not parked here, then it has no permit.
-    - If a car is parked here, then it has no permit.
+    - If a car has no permit, then it is not parked here.
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: 'The contrapositive swaps and negates both parts: ''If a car has no permit, then it is
     not parked here.'' It always has the same truth value as the original. The converse, ''If a car has
     a permit, then it is parked here,'' is the most tempting wrong choice, but it can be false because
@@ -12353,12 +12353,12 @@ items:
     number is a counterexample?'
   response_spec:
     options:
-    - '4'
-    - '7'
     - '9'
+    - '7'
+    - '4'
     - '1'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: A counterexample must make the hypothesis true and the conclusion false. The number 9 is
     greater than 1 and odd, but it is not prime because 9 = 3 × 3. The number 4 is not prime either, but
     it is not odd, so the hypothesis fails.
@@ -12397,12 +12397,12 @@ items:
   prompt: Which statement is equivalent to "If the printer is on, then the light is green"?
   response_spec:
     options:
-    - If the light is not green, then the printer is not on.
-    - If the light is green, then the printer is on.
     - If the printer is not on, then the light is not green.
+    - If the light is green, then the printer is on.
+    - If the light is not green, then the printer is not on.
     - The printer is on and the light is not green.
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The contrapositive of "if p, then q" is "if not q, then not p", and it is always equivalent.
     Switching the parts without negating them gives the converse, and negating without switching gives
     the inverse. Neither is equivalent.
@@ -12442,12 +12442,12 @@ items:
     can swim." Which statement is best?'
   response_spec:
     options:
-    - The argument is invalid because Tweety may not be real.
-    - The argument is valid because the conclusion must be true if the premises are true.
-    - The argument is invalid because the conclusion is not stated in the premises.
     - The argument is valid only if Tweety is a real bird.
+    - The argument is invalid because Tweety may not be real.
+    - The argument is invalid because the conclusion is not stated in the premises.
+    - The argument is valid because the conclusion must be true if the premises are true.
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Validity depends on form only. If both premises are true, the conclusion must be true (modus
     ponens). Real-world facts do not change this.
   difficulty: intermediate
@@ -12484,12 +12484,12 @@ items:
   prompt: An argument is valid. All its premises are true. What must be true about its conclusion?
   response_spec:
     options:
-    - It may be true or false.
-    - It is false.
     - It is true.
+    - It is false.
+    - It may be true or false.
     - It is a repeat of a premise.
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Valid means the conclusion must be true whenever all the premises are true. So with a valid
     form and true premises, the conclusion is true. It does not need to repeat a premise.
   difficulty: beginner
@@ -12570,12 +12570,12 @@ items:
     What is this argument?'
   response_spec:
     options:
-    - Invalid, because it denies the hypothesis.
-    - Valid, because it is modus ponens.
     - Valid, because it is modus tollens.
+    - Valid, because it is modus ponens.
+    - Invalid, because it denies the hypothesis.
     - Invalid, because it affirms the conclusion.
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'The form is: if p then q, not p, so not q. This is denying the hypothesis and is invalid.
     Lin might buy shoes for another reason even without a sale.'
   difficulty: intermediate
@@ -12613,12 +12613,12 @@ items:
     if I do not work late"?
   response_spec:
     options:
-    - $\sim q\to p$
     - $\sim p\to q$
-    - $p\to\sim q$
     - $q\to\sim p$
+    - $p\to\sim q$
+    - $\sim q\to p$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: '"A only if B" means "if A, then B". So "I eat out only if I do not work late" is "if I
     eat out, then I do not work late", which is $q\to\sim p$. Reversing the direction gives $\sim p\to
     q$, which is a common slip.'
@@ -12657,12 +12657,12 @@ items:
   prompt: Let $S=\{5,10,15,20\}$. Which statement is true?
   response_spec:
     options:
-    - $\{5\}\in S$
-    - $12\in S$
     - $10\in S$
+    - $12\in S$
+    - $\{5\}\in S$
     - $20\notin S$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 10 is listed in S, so $10\in S$ is true. 12 is not listed. The symbol $\in$ is for single
     elements, so $\{5\}\in S$ is wrong because $\{5\}$ is a set, not an element of S.
   difficulty: beginner
@@ -12699,12 +12699,12 @@ items:
   prompt: Which set is the empty set?
   response_spec:
     options:
-    - The set of even prime numbers
     - The set $\{0\}$
-    - The set $\{\varnothing\}$
     - The set of months with 32 days
+    - The set $\{\varnothing\}$
+    - The set of even prime numbers
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: No month has 32 days, so that set has no elements. The set $\{0\}$ has one element, 0.
     The set $\{\varnothing\}$ has one element, the empty set. The even primes set has the element 2.
   difficulty: intermediate
@@ -12788,12 +12788,12 @@ items:
   prompt: Let $P=\{1,2,3,4\}$ and $Q=\{4,3,2,1\}$ and $R=\{1,2\}$. Which statement is true?
   response_spec:
     options:
-    - $P\subseteq R$ and $P=Q$
-    - $P=Q$ and $R\subseteq P$
-    - $R=P$ and $R\subseteq Q$
     - $P\neq Q$ and $R\subseteq P$
+    - $P\subseteq R$ and $P=Q$
+    - $R=P$ and $R\subseteq Q$
+    - $P=Q$ and $R\subseteq P$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: P and Q have the same elements, and order does not matter, so $P=Q$. Every element of R
     is in P, so $R\subseteq P$. R is not equal to P because it is missing 3 and 4.
   difficulty: intermediate
@@ -12831,12 +12831,12 @@ items:
     numbers from 1 to 10 that are multiples of 5. Which statement is true?
   response_spec:
     options:
-    - X and Y are not disjoint, because 10 is in both
-    - X and Y are disjoint, because 5 is not even
     - X and Y are equal, because both have 10
+    - X and Y are disjoint, because 5 is not even
+    - X and Y are not disjoint, because 10 is in both
     - X and Y are disjoint, because they have different sizes
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: X is $\{2,4,6,8,10\}$ and Y is $\{5,10\}$. The number 10 is in both sets, so they share
     an element and are not disjoint.
   difficulty: intermediate
@@ -12873,12 +12873,12 @@ items:
   prompt: In a Venn diagram, circle A is drawn completely inside circle B. Which statement is true?
   response_spec:
     options:
-    - Some elements of A are not in B
-    - A and B have no elements in common
     - Every element of A is in B
+    - A and B have no elements in common
+    - Some elements of A are not in B
     - Every element of B is in A
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: A circle inside another means the first set is a subset of the second. So every element
     of A is also in B. B may have more elements that are not in A.
   difficulty: beginner
@@ -12916,12 +12916,12 @@ items:
     and Dog owners be drawn?'
   response_spec:
     options:
-    - Dog circle inside the Cat circle
     - Two circles that cross
-    - Cat circle inside the Dog circle
     - Two circles apart, not touching
+    - Cat circle inside the Dog circle
+    - Dog circle inside the Cat circle
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: No one is in both groups, so the sets are disjoint. Disjoint sets are drawn as separate
     circles that do not touch or cross.
   difficulty: beginner
@@ -12958,12 +12958,12 @@ items:
   prompt: Let $A=\{a,b,c,d\}$ and $B=\{c,d,e,f,g\}$. What is $A \cup B$?
   response_spec:
     options:
-    - $\{a,b,c,c,d,d,e,f,g\}$
-    - $\{c,d\}$
     - $\{a,b,c,d,e,f,g\}$
+    - $\{c,d\}$
+    - $\{a,b,c,c,d,d,e,f,g\}$
     - $\{a,b,e,f,g\}$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: The union holds every element that is in A, in B, or in both. Each element is listed once,
     so the union is $\{a,b,c,d,e,f,g\}$. Giving only $\{c,d\}$ is the intersection.
   difficulty: beginner
@@ -13001,12 +13001,12 @@ items:
     treadmill. Which phrase describes $R \cap T$?
   response_spec:
     options:
-    - Members who use both machines
+    - Members who use neither machine
     - Members who use at least one machine
     - Members who use only the rowing machine
-    - Members who use neither machine
+    - Members who use both machines
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: Intersection means "and". $R \cap T$ is the members in both sets, so they use both machines.
     Members who use at least one machine describes the union.
   difficulty: intermediate
@@ -13089,12 +13089,12 @@ items:
     are in $(D \cup B)'$?
   response_spec:
     options:
-    - '35'
-    - '17'
-    - '42'
     - '43'
+    - '35'
+    - '42'
+    - '17'
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: No overlap, so $D \cup B$ has $25+18=43$ workers. The complement has $60-43=17$ workers.
     Answering 43 stops before taking the complement.
   difficulty: intermediate
@@ -13102,10 +13102,10 @@ items:
   verify:
     expression: 60-25-18
     options:
-    - '35'
-    - '17'
-    - '42'
     - '43'
+    - '35'
+    - '42'
+    - '17'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -13135,12 +13135,12 @@ items:
     is shaded for $(A \cap B) \setminus C$, meaning in both A and B but not in C?
   response_spec:
     options:
-    - The part where all three circles overlap
-    - The part where A and B overlap, outside circle C
-    - Everything inside A and B, including circle C
     - The part of A outside both B and C
+    - The part where all three circles overlap
+    - Everything inside A and B, including circle C
+    - The part where A and B overlap, outside circle C
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: $A \cap B$ is the overlap of A and B. Then we remove anything that is in C. That leaves
     the overlap of A and B that lies outside circle C. The most tempting wrong answer is the center where
     all three overlap, which is in C and so is removed.
@@ -13180,12 +13180,12 @@ items:
     {30, 40, 50}. What is $M \cap N'$?
   response_spec:
     options:
-    - '{30, 50}'
-    - '{10}'
-    - '{10, 20, 60}'
     - '{10, 20, 40, 60}'
+    - '{30, 50}'
+    - '{10, 20, 60}'
+    - '{10}'
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'First find N'', the numbers in U not in N: {10, 20, 60}. Then keep only those that are
     also in M. Only 10 is in both. The set {10, 20, 60} is just N'', before the intersection with M.'
   difficulty: intermediate
@@ -13224,12 +13224,12 @@ items:
     grape, fig, lime, kiwi}. How many different fruits are in $P \cup Q$?
   response_spec:
     options:
-    - '7'
     - '6'
     - '9'
+    - '7'
     - '2'
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The union lists every fruit in P or Q, with each fruit written once. The shared fruits
     are pear and fig. So the union is apple, pear, plum, fig, grape, lime, kiwi, which is 7 fruits. Adding
     4 + 5 = 9 counts pear and fig twice.
@@ -13238,9 +13238,9 @@ items:
   verify:
     expression: 4+5-2
     options:
-    - '7'
     - '6'
     - '9'
+    - '7'
     - '2'
   provenance:
     model: claude-sonnet-5-5
@@ -13271,12 +13271,12 @@ items:
     do not use either the bus or a carpool?
   response_spec:
     options:
-    - '15'
+    - '23'
     - '33'
     - '5'
-    - '23'
+    - '15'
   scoring_spec:
-    correct_index: 0
+    correct_index: 3
   explanation: Union = 52 + 41 − 18 = 75. Then 90 − 75 = 15 use neither. Forgetting to subtract the overlap
     gives 93 in the union, which is wrong.
   difficulty: intermediate
@@ -13284,10 +13284,10 @@ items:
   verify:
     expression: 90-(52+41-18)
     options:
-    - '15'
+    - '23'
     - '33'
     - '5'
-    - '23'
+    - '15'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -13317,12 +13317,12 @@ items:
     laptop but not a tablet?
   response_spec:
     options:
-    - '95'
     - '50'
-    - '60'
     - '25'
+    - '60'
+    - '95'
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Laptop only = laptop total − both = 60 − 35 = 25. People who own both are already counted
     in the 60, so they must be removed.
   difficulty: beginner
@@ -13330,10 +13330,10 @@ items:
   verify:
     expression: 60-35
     options:
-    - '95'
     - '50'
-    - '60'
     - '25'
+    - '60'
+    - '95'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -13363,12 +13363,12 @@ items:
     one of these. How many study both?
   response_spec:
     options:
-    - '3'
-    - '8'
     - '17'
+    - '8'
+    - '3'
     - '25'
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Together the circles count 28 + 20 = 48, but there are only 45 students. The 3 extra were
     counted twice, so 3 study both.
   difficulty: intermediate
@@ -13376,9 +13376,9 @@ items:
   verify:
     expression: 28+20-45
     options:
-    - '3'
-    - '8'
     - '17'
+    - '8'
+    - '3'
     - '25'
   provenance:
     model: claude-sonnet-5-5
@@ -13456,12 +13456,12 @@ items:
     How many use exactly A and B but not C?
   response_spec:
     options:
-    - '24'
-    - '14'
     - '4'
+    - '14'
+    - '24'
     - '10'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: The 14 who use A and B include the 10 in the center. Exactly two = pair total − center
     = 14 − 10 = 4.
   difficulty: beginner
@@ -13469,9 +13469,9 @@ items:
   verify:
     expression: 14-10
     options:
-    - '24'
-    - '14'
     - '4'
+    - '14'
+    - '24'
     - '10'
   provenance:
     model: claude-sonnet-5-5
@@ -13502,12 +13502,12 @@ items:
     like math and music, 8 like art and music, and 5 like all three. How many like math only?
   response_spec:
     options:
-    - '28'
     - '18'
     - '23'
+    - '28'
     - '33'
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: Math and art only = 12 − 5 = 7. Math and music only = 10 − 5 = 5. Math only = 40 − 7 −
     5 − 5 = 23. Subtracting only the pair totals gives 18, which removes the center twice.
   difficulty: intermediate
@@ -13515,9 +13515,9 @@ items:
   verify:
     expression: 40-(12-5)-(10-5)-5
     options:
-    - '28'
     - '18'
     - '23'
+    - '28'
     - '33'
   provenance:
     model: claude-sonnet-5-5
@@ -13550,11 +13550,11 @@ items:
   response_spec:
     options:
     - '-1'
-    - '6'
-    - '5'
     - '0'
+    - '5'
+    - '6'
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Add all regions: 20 + 15 + 8 + 5 + 4 + 3 + 6 = 61. That is more than 60, so the counts
     do not fit.'
   difficulty: advanced
@@ -13592,12 +13592,12 @@ items:
     that contains $-4$?
   response_spec:
     options:
-    - Integers, rational numbers, real numbers
-    - Whole numbers, integers, rational numbers
     - Natural numbers, integers, real numbers
+    - Whole numbers, integers, rational numbers
+    - Integers, rational numbers, real numbers
     - Integers, irrational numbers, real numbers
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: $-4$ is a negative whole-number value, so it is an integer. Every integer can be written
     as a fraction like $\frac{-4}{1}$, so it is rational and real. It is not whole or natural, because
     those sets have no negatives.
@@ -13636,12 +13636,12 @@ items:
   prompt: Which number is a whole number but NOT a natural number?
   response_spec:
     options:
-    - $\frac{1}{2}$
     - $1$
-    - $-1$
     - $0$
+    - $-1$
+    - $\frac{1}{2}$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Whole numbers are the natural numbers plus 0. So 0 is whole but not natural. The number
     $1$ is both, $-1$ is only an integer, and $\frac{1}{2}$ is only rational.
   difficulty: beginner
@@ -13678,12 +13678,12 @@ items:
   prompt: A carpenter cuts boards with these lengths in feet. Which length is irrational?
   response_spec:
     options:
-    - $0.125$
-    - $\sqrt{36}$
     - $\sqrt{20}$
+    - $\sqrt{36}$
+    - $0.125$
     - $0.\overline{27}$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 20 is not a perfect square, so $\sqrt{20}$ never ends or repeats and is irrational. $\sqrt{36}=6$
     is an integer. $0.125$ ends, and $0.\overline{27}$ repeats, so both are rational.
   difficulty: intermediate
@@ -13720,12 +13720,12 @@ items:
   prompt: Which number is a counterexample to the statement 'Every rational number is an integer'?
   response_spec:
     options:
-    - $\pi$
     - $-6$
-    - $\sqrt{16}$
     - $\frac{3}{4}$
+    - $\sqrt{16}$
+    - $\pi$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: A counterexample must be rational but not an integer. $\frac{3}{4}$ is a fraction of integers,
     so it is rational, but it is not an integer. $-6$ and $\sqrt{16}=4$ are integers, and $\pi$ is not
     rational.
@@ -13810,12 +13810,12 @@ items:
     shows this statement is false?'
   response_spec:
     options:
-    - $\sqrt{7}$ and $\sqrt{7}$
-    - $\pi$ and $\sqrt{3}$
     - $\sqrt{2}$ and $\sqrt{5}$
+    - $\pi$ and $\sqrt{3}$
+    - $\sqrt{7}$ and $\sqrt{7}$
     - $\pi$ and $2\pi$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: A counterexample needs two irrational numbers whose product is rational. $\sqrt{7}\times\sqrt{7}=7$,
     and 7 is rational, so the claim is false. The other pairs give irrational products, such as $\sqrt{10}$
     for $\sqrt{2}$ and $\sqrt{5}$. Many learners think that any two irrational numbers must give an irrational
@@ -13900,12 +13900,12 @@ items:
     Which expression is equal, by the distributive property?
   response_spec:
     options:
-    - $(6+1)\cdot 15$
-    - $6\cdot 1\cdot 15$
     - $6+1+15$
+    - $6\cdot 1\cdot 15$
+    - $(6+1)\cdot 15$
     - $(6\cdot 1)+15$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Factor out 15: $6\cdot 15+1\cdot 15=(6+1)\cdot 15=105$. The other forms change the value.
     Multiplying the 6 and 1 instead of adding them is the most tempting slip.'
   difficulty: intermediate
@@ -13942,12 +13942,12 @@ items:
   prompt: What is the value of $18-2(3+4)^2\div 7$?
   response_spec:
     options:
-    - '4'
-    - '10'
     - $-14$
+    - '10'
+    - '4'
     - $\frac{16}{7}$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Parentheses: $3+4=7$. Exponent: $7^2=49$. Then $2\cdot 49=98$, and $98\div 7=14$. Finally
     $18-14=4$. Subtracting $18-2$ first gives the wrong result.'
   difficulty: intermediate
@@ -13955,9 +13955,9 @@ items:
   verify:
     expression: 18-2*(3+4)**2/7
     options:
-    - '4'
-    - '10'
     - '-14'
+    - '10'
+    - '4'
     - 16/7
   provenance:
     model: claude-sonnet-5-5
@@ -13987,12 +13987,12 @@ items:
   prompt: A calculator shows $6+12\div 3\cdot 2-1$. What is the value?
   response_spec:
     options:
-    - '3'
-    - '13'
-    - '7'
     - $\frac{19}{5}$
+    - '3'
+    - '7'
+    - '13'
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Divide and multiply left to right: $12\div 3=4$, then $4\cdot 2=8$. Then $6+8-1=13$. Doing
     $3\cdot 2$ first gives 6 and a wrong answer.'
   difficulty: beginner
@@ -14000,10 +14000,10 @@ items:
   verify:
     expression: 6+12/3*2-1
     options:
-    - '3'
-    - '13'
-    - '7'
     - 19/5
+    - '3'
+    - '7'
+    - '13'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -14032,12 +14032,12 @@ items:
   prompt: Which number is rational?
   response_spec:
     options:
-    - $\sqrt5+\frac12$
-    - $(3+\sqrt5)+(3-\sqrt5)$
-    - $3\sqrt5$
     - $\frac{\sqrt5}{2}$
+    - $\sqrt5+\frac12$
+    - $3\sqrt5$
+    - $(3+\sqrt5)+(3-\sqrt5)$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: The $\sqrt5$ terms cancel, leaving $6$, which is rational. The other choices combine a
     nonzero rational with $\sqrt5$, so they are irrational. Two irrational parts can give a rational result.
   difficulty: intermediate
@@ -14075,12 +14075,12 @@ items:
   prompt: Let $x$ be irrational. Which product must be irrational?
   response_spec:
     options:
-    - $\frac{3}{4}\cdot x$
-    - $0\cdot x$
     - $x\cdot x$ when $x=\sqrt7$
+    - $0\cdot x$
+    - $\frac{3}{4}\cdot x$
     - $x\cdot\frac1x$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: A nonzero rational times an irrational is irrational, so $\frac34x$ is irrational. Multiplying
     by 0 gives 0. $\sqrt7\cdot\sqrt7=7$ and $x\cdot\frac1x=1$ are both rational.
   difficulty: advanced
@@ -14119,11 +14119,11 @@ items:
   response_spec:
     options:
     - '5'
+    - '8'
     - '6'
     - '10'
-    - '8'
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: A row size must be a factor of 30. The factors of 30 are 1, 2, 3, 5, 6, 10, 15 and 30.
     Since 30 divided by 8 leaves remainder 6, 8 does not work. Some learners pick 6 or 10 by mistake,
     but both divide 30 evenly.
@@ -14162,12 +14162,12 @@ items:
   prompt: Which number is a multiple of 7 and is also a factor of 84?
   response_spec:
     options:
-    - '21'
-    - '16'
     - '14'
+    - '16'
+    - '21'
     - '28'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: We need a number that is a multiple of 7 and divides 84 evenly. 14 equals 7 times 2 and
     84 divided by 14 is 6. 21 and 28 are also multiples of 7, and 21 divides 84 as 4 times, 28 as 3 times,
     so check carefully.
@@ -14206,12 +14206,12 @@ items:
   prompt: A shop has 5,172 screws. Which statement is true?
   response_spec:
     options:
-    - The number is divisible by neither 3 nor 9
     - The number is divisible by 9 but not by 3
-    - The number is divisible by both 3 and 9
     - The number is divisible by 3 but not by 9
+    - The number is divisible by both 3 and 9
+    - The number is divisible by neither 3 nor 9
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: The digit sum is 5 + 1 + 7 + 2 = 15. 15 is divisible by 3 but not by 9. So 5,172 is divisible
     by 3 but not by 9. Learners often think a digit sum that works for 3 also works for 9.
   difficulty: intermediate
@@ -14291,11 +14291,11 @@ items:
   response_spec:
     options:
     - It is divisible by 8
-    - It is divisible by 10
-    - It is divisible by 9
     - It is divisible by 6
+    - It is divisible by 9
+    - It is divisible by 10
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: A multiple of 5 ends in 0 or 5. A multiple of 4 is even, so it ends in 0. Any number ending
     in 0 is divisible by 10. For example, 20 is divisible by 4 and 5, but not by 8, 9 or 6.
   difficulty: advanced
@@ -14332,12 +14332,12 @@ items:
   prompt: $m$ is any integer. Which expression is always odd?
   response_spec:
     options:
-    - $5m$
     - $3m+3$
-    - $m+m$
     - $2m+3$
+    - $m+m$
+    - $5m$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: $2m$ is always even for any integer. Even plus 3 is always odd, so $2m+3$ is odd. $3m+3$
     is even when $m$ is odd, and $5m$ is odd only when $m$ is odd.
   difficulty: intermediate
@@ -14375,11 +14375,11 @@ items:
   response_spec:
     options:
     - $p\cdot q$
-    - $p+q$
     - $p+q+1$
     - $p\cdot q+2$
+    - $p+q$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: Odd plus odd is always even, so $p+q$ is even. The product of two odd numbers is odd, so
     $p\cdot q$ and $p\cdot q+2$ are odd. $p+q+1$ is even plus 1, which is odd.
   difficulty: beginner
@@ -14416,12 +14416,12 @@ items:
   prompt: Which number is prime?
   response_spec:
     options:
-    - '91'
-    - '87'
     - '89'
+    - '87'
+    - '91'
     - '93'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 89 is not divisible by 2, 3, 5 or 7, and 11 squared is already more than 89, so 89 is prime.
     91 is tempting, but $91=7\cdot13$. 87 and 93 are divisible by 3.
   difficulty: intermediate
@@ -14458,12 +14458,12 @@ items:
   prompt: 'A clerk says: "Every odd number greater than 1 is prime." Which number shows the clerk is wrong?'
   response_spec:
     options:
-    - '7'
-    - '13'
     - '15'
+    - '13'
+    - '7'
     - '11'
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 15 is odd but $15=3\cdot5$, so it has more than two factors and is composite. The numbers
     7, 11 and 13 are odd primes and do not disprove the claim.
   difficulty: beginner
@@ -14500,12 +14500,12 @@ items:
   prompt: A part number is 360. Which is its prime factorization?
   response_spec:
     options:
-    - $2^3\cdot3\cdot5^2$
     - $2^2\cdot3^2\cdot10$
     - $2^3\cdot3^2\cdot5$
+    - $2^3\cdot3\cdot5^2$
     - $2^2\cdot3^3\cdot5$
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: $360=8\cdot45=2^3\cdot3^2\cdot5$. The option with 10 is not fully broken into primes, since
     10 is composite. The others give wrong products.
   difficulty: beginner
@@ -14542,12 +14542,12 @@ items:
   prompt: $N=2^2\cdot3\cdot7^2$. Which number divides N evenly?
   response_spec:
     options:
-    - $42$ times 5
-    - $98$
-    - $25$
     - $54$
+    - $42$ times 5
+    - $25$
+    - $98$
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: $98=2\cdot7^2$, and both primes appear in N with enough exponent. 25 needs a prime 5, 54
     needs $3^3$, and 210 needs 5. None of those are in N.
   difficulty: intermediate
@@ -14584,12 +14584,12 @@ items:
   prompt: $A=2^4\cdot3\cdot5^2$ and $B=2^2\cdot3^3\cdot5$. What is the GCF of A and B?
   response_spec:
     options:
-    - $2^4\cdot3\cdot5$
     - $2^4\cdot3^3\cdot5^2$
-    - $2^2\cdot3^3\cdot5^2$
     - $2^2\cdot3\cdot5$
+    - $2^2\cdot3^3\cdot5^2$
+    - $2^4\cdot3\cdot5$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'For the GCF, take each shared prime with its smallest exponent: $2^2$, $3^1$, $5^1$. That
     gives 60. Using the largest exponents gives the LCM instead.'
   difficulty: intermediate
@@ -14628,12 +14628,12 @@ items:
     make?
   response_spec:
     options:
-    - '144'
     - '12'
     - '24'
+    - '144'
     - '6'
   scoring_spec:
-    correct_index: 2
+    correct_index: 1
   explanation: Grouping needs the GCF. $48=2^4\cdot3$ and $72=2^3\cdot3^2$, so GCF is $2^3\cdot3=24$.
     The LCM, 144, is for repeating schedules, not grouping.
   difficulty: intermediate
@@ -14641,9 +14641,9 @@ items:
   verify:
     expression: 2**3*3
     options:
-    - '144'
     - '12'
     - '24'
+    - '144'
     - '6'
   provenance:
     model: claude-sonnet-5-5
@@ -14673,12 +14673,12 @@ items:
   prompt: What is the value of $|-6|+|5-9|$?
   response_spec:
     options:
-    - '2'
-    - '10'
-    - '-10'
     - '1'
+    - '2'
+    - '-10'
+    - '10'
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: $|-6|=6$ and $|5-9|=|-4|=4$, so the sum is $10$. The tempting wrong answer $2$ comes from
     treating $|-6|$ as $-6$ and adding $4$.
   difficulty: beginner
@@ -14686,10 +14686,10 @@ items:
   verify:
     expression: abs(-6)+abs(5-9)
     options:
-    - '2'
-    - '10'
-    - '-10'
     - '1'
+    - '2'
+    - '-10'
+    - '10'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -14763,12 +14763,12 @@ items:
   prompt: Which statement is true for every real number $x$?
   response_spec:
     options:
-    - $|x|=-x$
     - $|x|=x$
-    - $|x|>0$
     - $|x|\ge 0$
+    - $|x|>0$
+    - $|x|=-x$
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: Absolute value is a distance from zero, so it is never negative. It can equal $0$ when
     $x=0$, so $|x|>0$ is not always true. $|x|=x$ only holds when $x\ge0$.
   difficulty: intermediate
@@ -14805,12 +14805,12 @@ items:
   prompt: Which expression gives the distance between $-12$ and $9$ on the number line?
   response_spec:
     options:
-    - $|-12-9|$
-    - $|-12|-|9|$
     - $-12-9$
+    - $|-12|-|9|$
+    - $|-12-9|$
     - $|-12+9|$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Distance is $|a-b|$. Here $|-12-9|=|-21|=21$. Subtracting the absolute values gives only
     $3$, which is wrong.
   difficulty: intermediate
@@ -14890,12 +14890,12 @@ items:
     How far apart are they vertically?
   response_spec:
     options:
-    - 100 feet
-    - 24 feet
     - -100 feet
+    - 24 feet
+    - 100 feet
     - 62 feet
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: Distance is $|38-(-62)|=|100|=100$ feet. The tempting answer 24 comes from subtracting
     the sizes of the numbers as if both were on the same side of zero.
   difficulty: beginner
@@ -14903,9 +14903,9 @@ items:
   verify:
     expression: abs(38-(-62))
     options:
-    - '100'
-    - '24'
     - '-100'
+    - '24'
+    - '100'
     - '62'
   provenance:
     model: claude-sonnet-5-5
@@ -14935,12 +14935,12 @@ items:
   prompt: A country's debt is $4.6\times10^{9}$ dollars. How is this number written in standard form?
   response_spec:
     options:
-    - $460{,}000{,}000$
     - $4{,}600{,}000{,}000$
+    - $460{,}000{,}000$
     - $46{,}000{,}000{,}000$
     - $4{,}600{,}000$
   scoring_spec:
-    correct_index: 1
+    correct_index: 0
   explanation: The exponent 9 means move the decimal point 9 places right. 4.6 becomes 4,600,000,000.
     Using 9 zeros after the 4.6 instead of moving 9 places gives too large a number.
   difficulty: beginner
@@ -14978,12 +14978,12 @@ items:
     each. How many drops are there?
   response_spec:
     options:
-    - $3\times10^{4}$
-    - $3\times10^{-7}$
     - $3\times10^{5}$
+    - $3\times10^{-7}$
+    - $3\times10^{4}$
     - $1.92\times10^{-6}$
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Divide coefficients: $2.4\div8=0.3$. Subtract exponents: $-1-(-6)=5$. So the result is
     $0.3\times10^{5}$, which is fixed to $3\times10^{4}$. Forgetting to fix the form leaves $10^5$.'
   difficulty: intermediate
@@ -15062,12 +15062,12 @@ items:
   prompt: Which list shows the numbers in order from smallest to largest?
   response_spec:
     options:
-    - $2\times10^{-3},\ 5\times10^{-6},\ 1\times10^{2}$
-    - $1\times10^{2},\ 2\times10^{-3},\ 5\times10^{-6}$
     - $5\times10^{-6},\ 2\times10^{-3},\ 1\times10^{2}$
+    - $1\times10^{2},\ 2\times10^{-3},\ 5\times10^{-6}$
+    - $2\times10^{-3},\ 5\times10^{-6},\ 1\times10^{2}$
     - $5\times10^{-6},\ 1\times10^{2},\ 2\times10^{-3}$
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Compare exponents: $-6<-3<2$. So the order is $5\times10^{-6}$, then $2\times10^{-3}$,
     then $1\times10^{2}$. Ordering by coefficient alone would put $1\times10^{2}$ first.'
   difficulty: intermediate
@@ -15105,12 +15105,12 @@ items:
     dust speck has mass $4.0\times10^{-11}$ grams. Which list is in order from largest to smallest mass?
   response_spec:
     options:
-    - bacterium, dust speck, cell
-    - cell, bacterium, dust speck
     - dust speck, bacterium, cell
+    - cell, bacterium, dust speck
+    - bacterium, dust speck, cell
     - dust speck, cell, bacterium
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: Compare exponents first. The exponent $-11$ is the largest, then $-12$, then $-13$. So
     the order from largest is dust speck, bacterium, cell. Putting the cell above the bacterium comes
     from looking only at the coefficient 9.1.
@@ -15150,12 +15150,12 @@ items:
     What is the total weight of one day's parts in scientific notation?
   response_spec:
     options:
-    - $1.5\times10^{2}$ kg
-    - $1.5\times10^{1}$ kg
     - $15\times10^{1}$ kg
+    - $1.5\times10^{1}$ kg
+    - $1.5\times10^{2}$ kg
     - $1.5\times10^{-5}$ kg
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Multiply the coefficients: $2.5\times6=15$. Add the exponents: $3+(-2)=1$. This gives
     $15\times10^{1}$, which is not in the right form. Move the decimal one place: $1.5\times10^{2}$. The
     tempting wrong answer $1.5\times10^{1}$ forgets to raise the exponent after fixing the coefficient.'
@@ -15194,12 +15194,12 @@ items:
   prompt: A hallway is 4.5 yards long. How many inches long is it? (1 yd = 36 in)
   response_spec:
     options:
-    - 162 in
-    - 13.5 in
     - 0.125 in
+    - 13.5 in
+    - 162 in
     - 54 in
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Multiply by the factor with inches on top: $4.5 \times 36 = 162$ in. Dividing by 36 would
     cancel the wrong unit and give 0.125. Using 12 (feet to inches) gives 54.'
   difficulty: beginner
@@ -15207,9 +15207,9 @@ items:
   verify:
     expression: Rational(45,10)*36
     options:
-    - '162'
-    - Rational(135,10)
     - Rational(1,8)
+    - Rational(135,10)
+    - '162'
     - '54'
   provenance:
     model: claude-sonnet-5-5
@@ -15240,12 +15240,12 @@ items:
     miles is that?
   response_spec:
     options:
-    - 45 mi
-    - 72 mi
     - 28 mi
+    - 72 mi
+    - 45 mi
     - 0.04 mi
   scoring_spec:
-    correct_index: 2
+    correct_index: 0
   explanation: 'Kilometers must cancel, so divide by 1.609: $45 \div 1.609 \approx 28$ mi. Multiplying
     gives 72, which is the mistake of using the factor upside down.'
   difficulty: intermediate
@@ -15253,9 +15253,9 @@ items:
   verify:
     expression: 45/Rational(1609,1000)
     options:
-    - '45'
-    - '72'
     - '28'
+    - '72'
+    - '45'
     - Rational(4,100)
     round_to: 0
   provenance:
@@ -15286,12 +15286,12 @@ items:
   prompt: A faucet drips 120 milliliters per hour. How many milliliters is that per day? (1 day = 24 h)
   response_spec:
     options:
-    - 5 mL/day
-    - 2,880 mL/day
-    - 120 mL/day
     - 1,440 mL/day
+    - 5 mL/day
+    - 120 mL/day
+    - 2,880 mL/day
   scoring_spec:
-    correct_index: 1
+    correct_index: 3
   explanation: 'Multiply by $\frac{24\text{ h}}{1\text{ day}}$ so hours cancel: $120 \times 24 = 2{,}880$
     mL per day. Dividing by 24 gives 5, which uses the factor upside down.'
   difficulty: beginner
@@ -15299,10 +15299,10 @@ items:
   verify:
     expression: 120*24
     options:
-    - '5'
-    - '2880'
-    - '120'
     - '1440'
+    - '5'
+    - '120'
+    - '2880'
   provenance:
     model: claude-sonnet-5-5
     batch: 40779761-df79-471c-976c-ab53c086baa0
@@ -15331,12 +15331,12 @@ items:
   prompt: A machine packs 2,400 boxes per hour. How many boxes is that per second? (1 h = 3,600 s)
   response_spec:
     options:
-    - 40 boxes/s
     - 8,640,000 boxes/s
-    - 1.5 boxes/s
     - 0.67 boxes/s
+    - 1.5 boxes/s
+    - 40 boxes/s
   scoring_spec:
-    correct_index: 3
+    correct_index: 1
   explanation: 'Divide by 3,600 seconds per hour: $2400 \div 3600 \approx 0.67$ boxes per second. Multiplying
     gives a huge number. Using 60 instead of 3,600 gives 40.'
   difficulty: intermediate
@@ -15344,10 +15344,10 @@ items:
   verify:
     expression: 2400/3600
     options:
-    - '40'
     - '8640000'
-    - Rational(15,10)
     - Rational(67,100)
+    - Rational(15,10)
+    - '40'
     round_to: 2
   provenance:
     model: claude-sonnet-5-5
@@ -15377,12 +15377,12 @@ items:
   prompt: A rug has an area of 6 square yards. What is its area in square feet? (1 yd = 3 ft)
   response_spec:
     options:
-    - 54 ft²
-    - 18 ft²
     - 2 ft²
+    - 18 ft²
+    - 54 ft²
     - 36 ft²
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Square the factor: $1\text{ yd}^2 = 9\text{ ft}^2$. So $6 \times 9 = 54$ ft². Using 3
     instead of 9 gives 18.'
   difficulty: intermediate
@@ -15390,9 +15390,9 @@ items:
   verify:
     expression: 6*9
     options:
-    - '54'
-    - '18'
     - '2'
+    - '18'
+    - '54'
     - '36'
   provenance:
     model: claude-sonnet-5-5
@@ -15422,12 +15422,12 @@ items:
   prompt: A tank holds 270 cubic feet of water. How many cubic yards is that? (1 yd = 3 ft)
   response_spec:
     options:
-    - 10 yd³
-    - 90 yd³
     - 30 yd³
+    - 90 yd³
+    - 10 yd³
     - 2,430 yd³
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: 'Cube the factor: $1\text{ yd}^3 = 27\text{ ft}^3$. Divide: $270 \div 27 = 10$ yd³. Dividing
     by 3 gives 90.'
   difficulty: intermediate
@@ -15435,9 +15435,9 @@ items:
   verify:
     expression: 270/27
     options:
-    - '10'
-    - '90'
     - '30'
+    - '90'
+    - '10'
     - '2430'
   provenance:
     model: claude-sonnet-5-5
@@ -15468,12 +15468,12 @@ items:
     precision?
   response_spec:
     options:
-    - 17 ft
-    - 17.06 ft
     - 17.0612 ft
+    - 17.06 ft
+    - 17 ft
     - 20 ft
   scoring_spec:
-    correct_index: 0
+    correct_index: 2
   explanation: The width 5.2 m has 2 significant digits, so the answer should also have 2. Multiplying
     gives 5.2 × 3.281 = 17.0612, which rounds to 17 ft. Reporting 17.0612 ft shows far more precision
     than the data supports.

@@ -56,6 +56,7 @@ The checks keep held-out questions from repeating what learners see. Each false 
 | D2 | Stage D reports an option-length imbalance on `$2$` against `$-\frac{1}{2}$` | Markup length was counted | The length ratio applies only when the longest option has at least 16 characters | same |
 | D3 | The ingest dry run shows 0 flashcards | The generator made none | One flashcard per concept, where it is first taught | generator tests |
 | D4 | The exam does not reach 60, or misses a domain quota | Too few candidates per domain | The assembler picks by domain weights. Top-ups ask per domain | `clep_content_pipeline.py --require-simulation` |
+| D5 | Rebuilding the banks after a top-up moved the correct answer of 261 of the 342 live held-out checks to a different option (caught in the diff before push) | Answer positions came from each question's rank in a hash order, so adding or dropping one question shifted every later one. A learner's earlier answers and review cards would point at the wrong option | `content/builds/<slug>/key_positions.json` fixes each question's position the first time it is given; a new question takes the least-used position. Always read the bank diff: existing questions must not change | `test_course_builder.py` (`test_answer_positions_never_move_once_given`, banks current) |
 
 ## E. Review
 
