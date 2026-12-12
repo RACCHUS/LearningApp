@@ -1,6 +1,6 @@
 # Choosing what to learn, and putting it to use
 
-**Status:** Plan, 2026-12-06. On 2026-12-06 the owner asked for this to go into our plans and delegated the calls ("decide, don't offer menus"). The [decisions](#decisions) below are Claude's under that delegation, and the owner can change any of them. GJ-4 (pay and openings) is built behind `content.pay_and_demand`, which stays OFF until the owner approves its words ([Part 4A](#part-4a-gj-4-as-built-2026-12-11)); nothing else is built yet.
+**Status:** Plan, 2026-12-06. On 2026-12-06 the owner asked for this to go into our plans and delegated the calls ("decide, don't offer menus"). The [decisions](#decisions) below are Claude's under that delegation, and the owner can change any of them. GJ-4 (pay and openings) is built behind `content.pay_and_demand`; the owner approved its words and the turn-on on 2026-12-12 ([Part 4A](#part-4a-gj-4-as-built-2026-12-11)); nothing else is built yet.
 **Why:** The app is strong in the middle: practice from memory, spaced review and an honest knowledge check. The start and the finish are thin. People rarely want "a certification" for its own sake. They want more money, a better job, to help their kids, a hobby, to perform or compete, or to pass a life test such as a driving or citizenship test. The app should help them **choose** with that reason in mind, and **use** what they learned once they reach the goal.
 
 ---
@@ -60,7 +60,7 @@ This is public information, not personal financial advice. The wording must neve
 
 ## Part 4A. GJ-4 as built (2026-12-11)
 
-**Switch:** `content.pay_and_demand`, seeded OFF (migration `20261213630000_pay_and_demand.sql`). It stays OFF until the owner approves the words below and production holds the data.
+**Switch:** `content.pay_and_demand`, seeded OFF (migration `20261213630000_pay_and_demand.sql`), turned on by `20261213640000_activate_pay_and_demand.sql` after the owner's yes on 2026-12-12 ("Approve and turn on"; "Approve both"). Production holds the data (import run 48971540029, 2026-12-12).
 
 **Data.**
 - **Pay:** the national median annual wage per detailed SOC 2018 occupation from the BLS Occupational Employment and Wage Statistics (OEWS), **May 2025** estimates, published 15 May 2026. BLS work is a federal work in the public domain; every figure cites BLS. The file `data/pay/bls_oews_national_may_2025.json` is fetched from the BLS public data API (series `OEUN0000000000000<soc>13`) for the 867 SOC 2018 detailed codes (Census copy of the SOC list, pinned by SHA-256), reviewed in the PR and pinned by SHA-256 in `tool/catalog_bls_pay.py`. CI runs `tool/catalog_bls_pay.py --check` offline. No OOH text or photographs are used.
@@ -78,7 +78,9 @@ This is public information, not personal financial advice. The wording must neve
 
 **Cost:** zero. One read per screen (job lists batch up to 50 jobs per call); the read returns at once without touching any table while the switch is off.
 
-### GJ-4 words: needs the owner's yes
+### GJ-4 words: approved by the owner 2026-12-12
+
+Approved as written below: "Approve and turn on" (GJ-4 session) and "Approve both" (figure-it-out session, after seeing this table and the plan), both 2026-12-12.
 
 Every new learner-facing text, in `lib/models/pathways/pay_and_demand.dart` (`PayTexts`):
 
@@ -100,13 +102,13 @@ Every new learner-facing text, in `lib/models/pathways/pay_and_demand.dart` (`Pa
 | Job card, openings line | Job openings: about 10,500 a year (US projection, 2025–35, BLS) |
 | Freshness label | the existing FR-3 wording; the review list names the item "BLS pay and openings" |
 
-### Production import (the parent session runs it, with the owner's yes)
+### Production import (done 2026-12-12, run 48971540029; the yearly refresh repeats it with the owner's yes)
 
 After the PR is merged and the guarded deploy has applied `20261213630000`:
 
 1. Run the **BLS pay import (owner-approved)** workflow from `main` with `confirm_project_ref = xzvkdwebtbxlrxagtzlv` (`gh workflow run catalog-bls-pay-import.yml --ref main -f confirm_project_ref=xzvkdwebtbxlrxagtzlv`), and approve its `supabase-production-deployment` run. It runs `python tool/catalog_bls_pay.py --check`, then `python tool/catalog_bls_pay.py --import --confirm-project xzvkdwebtbxlrxagtzlv`: the wage release goes in, and the projections release already stored is published for the read.
 2. Check with the publishable key, switch still OFF: `get_pay_and_demand(['15-1252'])` returns no items (the zero-cost OFF path).
-3. Turning the switch on is a separate migration after the owner's yes to the words above, and after a web release that carries the screens.
+3. Turning the switch on is a separate migration after the owner's yes to the words above, and after a web release that carries the screens (done: `20261213640000`).
 
 ## Part 5. After learning: a finish line for every goal
 
@@ -144,7 +146,7 @@ A **"You're ready — what's next?"** screen appears when the existing readiness
 | **GJ-1** | Replaced by the Help me figure it out plan (FIO-0 to FIO-8), [LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md](../../LEARNINGAPP_FIGURE_IT_OUT_PLAN_V1_0_2026-12-09.md) | — | Replaced 2026-12-09 |
 | **GJ-2** | Reason and optional date on the goal (learning context), shown on the goal page and in the switcher | S–M | Not started |
 | **GJ-3** | Exam finish line: book, checklist, "how did it go?", keep fresh. Mostly joins readiness and the stored official links | M | Not started |
-| **GJ-4** | Pay and demand data: import the yearly release with dates and checks, and show it on career and goal cards | M | **Built 2026-12-11**, switch OFF: words need the owner's yes ([Part 4A](#part-4a-gj-4-as-built-2026-12-11)) |
+| **GJ-4** | Pay and demand data: import the yearly release with dates and checks, and show it on career and goal cards | M | **Built 2026-12-11**, words approved and turned on 2026-12-12 ([Part 4A](#part-4a-gj-4-as-built-2026-12-11)) |
 | **GJ-5** | Certification and licence finish line: how to show it, renewal dates | S–M | Not started |
 | **GJ-6** | Career job-ready kit. Worked out in detail, with schools and programs, aid, the résumé builder, job-search guidance and readiness checklists, in [LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md](../../LEARNINGAPP_NEXT_STEPS_PATHWAYS_PLAN_V1_0_2026-12-07.md) | L | Planned (2026-12-07) |
 | **GJ-7** | Hobby, performance and life-skills content, plus their finish lines | L (curriculum) | Not started |
