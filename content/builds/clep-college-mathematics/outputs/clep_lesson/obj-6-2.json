@@ -1,0 +1,226 @@
+{
+  "item": "obj-6-2",
+  "output": {
+    "title": "If-Then Statements and Their Relatives",
+    "description": "Name the parts of an if-then statement, write its converse, inverse and contrapositive, decide which are equivalent, and find a counterexample to a false claim.",
+    "emoji": "🔀",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "conditional statement",
+        "definition": "An if-then statement 'if p, then q' that is false only when p is true and q is false.",
+        "concept_slug": "math-conditional-statement"
+      },
+      {
+        "term": "hypothesis",
+        "definition": "The 'if' part of a conditional, called p.",
+        "concept_slug": "math-conditional-statement"
+      },
+      {
+        "term": "conclusion",
+        "definition": "The 'then' part of a conditional, called q.",
+        "concept_slug": "math-conditional-statement"
+      },
+      {
+        "term": "converse",
+        "definition": "The statement made by swapping the hypothesis and conclusion: if q, then p.",
+        "concept_slug": "math-converse-inverse-contrapositive"
+      },
+      {
+        "term": "inverse",
+        "definition": "The statement made by negating both parts: if not p, then not q.",
+        "concept_slug": "math-converse-inverse-contrapositive"
+      },
+      {
+        "term": "contrapositive",
+        "definition": "The statement made by swapping and negating both parts: if not q, then not p; it is equivalent to the original.",
+        "concept_slug": "math-converse-inverse-contrapositive"
+      },
+      {
+        "term": "counterexample",
+        "definition": "A single case where the hypothesis is true and the conclusion is false, proving the statement false.",
+        "concept_slug": "math-counterexample"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "If-then statements",
+        "text": "A **conditional statement** has the form 'if $p$, then $q$'. The **hypothesis** is $p$, the 'if' part. The **conclusion** is $q$, the 'then' part.\n\nExample: 'If it rains, then the ground is wet.' Hypothesis: it rains. Conclusion: the ground is wet.\n\nA conditional is a promise. It is broken (false) only when $p$ is true and $q$ is false. In every other case it is true.\n\n| $p$ | $q$ | if $p$ then $q$ |\n|---|---|---|\n| T | T | T |\n| T | F | F |\n| F | T | T |\n| F | F | T |\n\nWhen $p$ is false, the promise cannot be broken, so the conditional is true."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Truth value of a conditional",
+        "text": "Decide if 'If $3>5$, then $2+2=7$' is true.\n\n1. Hypothesis $3>5$ is false.\n2. Conclusion $2+2=7$ is false.\n3. False then false: the promise is not broken, so the conditional is true.\n\nAnswer: true."
+      },
+      {
+        "kind": "explanation",
+        "title": "Converse, inverse, contrapositive",
+        "text": "Start with 'if $p$, then $q$'. Write $\\neg p$ for 'not $p$' (the negation, which says the opposite).\n\n1. **Converse:** swap the parts. If $q$, then $p$.\n2. **Inverse:** negate both parts. If $\\neg p$, then $\\neg q$.\n3. **Contrapositive:** swap and negate. If $\\neg q$, then $\\neg p$.\n\nThe contrapositive is always equivalent to the original: both are true or both are false. The converse and inverse are equivalent to each other, but not to the original."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Writing all three forms",
+        "text": "Original: 'If a shape is a square, then it has four sides.'\n\n1. Converse: If a shape has four sides, then it is a square. (False: a rectangle.)\n2. Inverse: If a shape is not a square, then it does not have four sides. (False: a rectangle.)\n3. Contrapositive: If a shape does not have four sides, then it is not a square. (True, like the original.)\n\nAnswer: only the contrapositive matches the original."
+      },
+      {
+        "kind": "explanation",
+        "title": "Counterexamples",
+        "text": "A **counterexample** is one case where the hypothesis is true but the conclusion is false. One is enough to show a conditional is false. Many examples that work do not prove it true.\n\nAn 'all' statement, such as 'all $A$ are $B$', is the same as 'if it is $A$, then it is $B$'. A counterexample is one $A$ that is not $B$. The negation of 'all are' is 'some are not'.\n\nSteps: 1. Find the hypothesis. 2. Pick an item that makes it true. 3. Check that the conclusion fails."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding a counterexample",
+        "text": "Claim: 'If a number is odd, then it is prime.'\n\n1. Try 9. It is odd, so the hypothesis is true.\n2. 9 = 3 × 3 is not prime, so the conclusion is false.\n\nAnswer: 9 is a counterexample, so the claim is false. (The number 7 does not help, since it fits both parts.)"
+      },
+      {
+        "kind": "real_world",
+        "title": "A store promise",
+        "text": "A sign says: 'If you spend over $50, then shipping is free.' A customer spends $60 and pays for shipping. Hypothesis true, conclusion false: that customer is a counterexample, so the sign's promise is broken. A customer who spends $20 and pays for shipping breaks nothing, since the hypothesis is false."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "The four forms",
+        "text": "| Form | Pattern | Equivalent to original? |\n|---|---|---|\n| Original | if $p$, then $q$ | yes |\n| Converse | if $q$, then $p$ | no |\n| Inverse | if $\\neg p$, then $\\neg q$ | no |\n| Contrapositive | if $\\neg q$, then $\\neg p$ | yes |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Thinking the converse means the same as the original. 'If it is a dog, it is an animal' is true, but 'if it is an animal, it is a dog' is false.\n- Calling a conditional false when $p$ is false. It is true then.\n- Negating only one part for the contrapositive. Swap and negate both.\n- Using a case where the hypothesis is false as a counterexample. The hypothesis must be true.\n- Trusting many examples as proof. One counterexample disproves; examples never prove."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "A conditional is false only when $p$ is true and $q$ is false, and one such case is a counterexample. Only the contrapositive always has the same truth value as the original."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- 'If $p$, then $q$': $p$ is the hypothesis, $q$ the conclusion.\n- It is false only for $p$ true, $q$ false.\n- Converse: if $q$, then $p$. Inverse: if $\\neg p$, then $\\neg q$. Contrapositive: if $\\neg q$, then $\\neg p$.\n- The contrapositive is equivalent to the original; converse and inverse are equivalent to each other.\n- One counterexample proves a conditional or 'all' statement false."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-conditional-statement",
+        "prompt": "In 'If a number ends in 0, then it is divisible by 5,' what is the conclusion?",
+        "options": [
+          "It is divisible by 5",
+          "A number ends in 0",
+          "A number is not divisible by 5",
+          "A number ends in 5"
+        ],
+        "correct_index": 0,
+        "explanation": "The conclusion is the 'then' part: it is divisible by 5. The 'if' part, ending in 0, is the hypothesis, which is the tempting wrong choice.",
+        "misconceptions": [
+          "Named the hypothesis instead",
+          "Negated the conclusion",
+          "Changed the statement"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-conditional-statement",
+        "prompt": "Which conditional is false?",
+        "options": [
+          "If $2>5$, then $1=1$",
+          "If $4$ is even, then $4+1$ is odd",
+          "If $2>5$, then $1=2$",
+          "If $4$ is even, then $4+1$ is even"
+        ],
+        "correct_index": 3,
+        "explanation": "The hypothesis '4 is even' is true, but 5 is not even, so the conclusion is false. That is the only true-then-false case. The option with false hypothesis and false conclusion is true.",
+        "misconceptions": [
+          "Thought a false hypothesis makes it false",
+          "Thought true-true is false",
+          "Thought false-false is false"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "What is the contrapositive of 'If it is a cat, then it is a mammal'?",
+        "options": [
+          "If it is not a mammal, then it is not a cat",
+          "If it is a mammal, then it is a cat",
+          "If it is not a cat, then it is not a mammal",
+          "If it is not a mammal, then it is a cat"
+        ],
+        "correct_index": 0,
+        "explanation": "Swap the parts and negate both. The second option is the converse; the third is the inverse.",
+        "misconceptions": [
+          "Gave the converse only",
+          "Gave the inverse",
+          "Swapped and negated only one part"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "The original statement is true. Which statement must also be true?",
+        "options": [
+          "Its converse",
+          "Its inverse",
+          "Its contrapositive",
+          "Both its converse and inverse"
+        ],
+        "correct_index": 2,
+        "explanation": "Only the contrapositive is equivalent to the original. The converse is tempting but can be false, such as 'if an animal is a mammal, it is a cat'.",
+        "misconceptions": [
+          "Thought the converse is equivalent",
+          "Thought the inverse is equivalent",
+          "Thought both are equivalent"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-counterexample",
+        "prompt": "Which number is a counterexample to 'If a number is a multiple of 3, then it is odd'?",
+        "options": [
+          "9",
+          "6",
+          "7",
+          "10"
+        ],
+        "correct_index": 1,
+        "explanation": "6 is a multiple of 3 (hypothesis true) and is even (conclusion false). 9 fits both parts, so it does not disprove the claim.",
+        "misconceptions": [
+          "Chose a case where the statement holds",
+          "Chose a number where the hypothesis is false and conclusion true",
+          "Chose a number where both parts are false"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-counterexample",
+        "prompt": "Which example shows 'All birds can fly' is false?",
+        "options": [
+          "A sparrow, which flies",
+          "A penguin, which cannot fly",
+          "A bat, which flies",
+          "A dog, which cannot fly"
+        ],
+        "correct_index": 1,
+        "explanation": "A counterexample must be a bird that cannot fly. A penguin is one. A dog is not a bird, so the hypothesis fails.",
+        "misconceptions": [
+          "Used an example that supports the claim",
+          "Used a non-bird that cannot fly",
+          "Used a non-bird that flies"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "031bb2cfdfbc71b2254a1bdb8d71898f",
+    "batch": "ffa51893-cf89-414c-b138-96a90fafa6fa",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

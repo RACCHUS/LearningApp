@@ -376,7 +376,7 @@ def schema_problems(value: Any, schema: dict[str, Any], where: str = "$") -> lis
 
 SYMPY_NAMES = {
     "Rational", "Integer", "Float", "sqrt", "pi", "E", "I", "oo", "log", "exp", "sin", "cos", "tan",
-    "Abs", "factorial", "binomial", "floor", "ceiling", "Min", "Max",
+    "Abs", "factorial", "binomial", "floor", "ceiling", "Min", "Max", "round",
 }
 SYMPY_TEXT = re.compile(r"^[0-9A-Za-z_+\-*/().,\s]{1,200}$")
 
@@ -390,7 +390,32 @@ def _sympy_value(text: str):
     for name in re.findall(r"[A-Za-z_][A-Za-z0-9_]*", text):
         if name not in SYMPY_NAMES:
             raise ValueError(f"name {name!r} is not allowed")
-    return sympy.sympify(text, locals={n: getattr(sympy, n) for n in SYMPY_NAMES}, rational=True)
+    names = {n: getattr(sympy, n) for n in SYMPY_NAMES if n != "round"}
+    names["round"] = _sympy_round
+    return sympy.sympify(text, locals=names, rational=True)
+
+
+def _sympy_round(value, places=0):
+    """Round half away from zero to a number of decimal places, exactly (money answers)."""
+    import sympy
+
+    places = int(places)
+    scaled = sympy.nsimplify(value) * sympy.Integer(10) ** places
+    sign = -1 if scaled < 0 else 1
+    return sign * sympy.floor(abs(scaled) + sympy.Rational(1, 2)) / sympy.Integer(10) ** places
+
+
+OPTION_NUMBER = re.compile(r"^[\s$\\]*(-?[0-9][0-9,{}]*(?:\.[0-9]+)?)\s*(\\?%)?[\s$]*$")
+
+
+def option_number(text: str):
+    """The number an option shows, when the option is only a number (with $, commas or %)."""
+    import sympy
+
+    match = OPTION_NUMBER.match(str(text).replace("\\$", "$"))
+    if not match:
+        return None
+    return sympy.Rational(re.sub(r"[,{}]", "", match.group(1)))
 
 
 def repair_output(pack: dict[str, Any], output: Any) -> list[str]:
@@ -432,6 +457,24 @@ def _repair_misconceptions(output: dict[str, Any], wanted: int) -> bool:
     return True
 
 
+# The app's lesson renderer (lib/widgets/lesson/blocks/markdown_math.dart) reads math the
+# Pandoc way: no space just inside either `$`, and a closing `$` is not followed by a digit,
+# so "$5 and $10" stays text. Mirrored here to catch text that would be read as math.
+APP_MATH = re.compile(r"\$\$(?!\s)([^$]+?)(?<!\s)\$\$|\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)")
+
+
+def prose_in_math(text: str) -> list[str]:
+    """Math spans (as the app reads them) that contain running words: usually money
+    written as a bare `$` that pairs with another `$` further on."""
+    found = []
+    for match in APP_MATH.finditer(str(text).replace("\\$", "")):
+        span = match.group(1) or match.group(2)
+        bare = re.sub(r"\\(?:text|mathrm|textbf|operatorname)\{[^}]*\}|\\[A-Za-z]+", " ", span)
+        if re.search(r"[A-Za-z]{3,}\s+[A-Za-z]{3,}", bare):
+            found.append(span[:40])
+    return found
+
+
 LESSON_SECTION_KINDS = ("explanation", "worked_example", "real_world", "comparison_table", "pitfalls",
                         "key_idea", "summary")
 QUESTION_CHECKS = [{"options_count": 4}, {"options_unique": True}, {"misconceptions_count": 3},
@@ -468,6 +511,14 @@ def lesson_problems(output: dict[str, Any], inputs: dict[str, Any], arg: dict[st
         problems.append(f"concepts with no question: {unasked}")
     if asked - given:
         problems.append(f"questions name concepts that were not given: {sorted(asked - given)}")
+    texts = [(f"section {sec.get('title')!r}", sec.get("text", "")) for sec in output.get("sections") or []]
+    texts += [(f"term {t.get('term')!r}", t.get("definition", "")) for t in terms]
+    for i, q in enumerate(questions):
+        texts += [(f"questions[{i}]", q.get("prompt", "")), (f"questions[{i}]", q.get("explanation", ""))]
+        texts += [(f"questions[{i}]", o) for o in q.get("options") or []]
+    for where, text in texts:
+        for span in prose_in_math(text):
+            problems.append(f"{where}: words would show as math (write money as \\$): {span!r}")
     ratio = arg.get("option_length_ratio")
     for i, q in enumerate(questions):
         for p in run_checks({"checks": QUESTION_CHECKS}, q, inputs):
@@ -575,6 +626,11 @@ def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, A
                     if len(values) != len(output.get("options") or []):
                         problems.append("verify lists a different number of options")
                     else:
+                        # An option that is only a number (with $, commas or %) is checked as the
+                        # learner sees it; verify's own copy is used only for options such as
+                        # fractions or roots that cannot be read as a plain number.
+                        values = [option_number(shown) if option_number(shown) is not None else value
+                                  for shown, value in zip(output.get("options") or [], values)]
                         if sympy.simplify(answer - values[output["correct_index"]]) != 0:
                             problems.append("SymPy: the keyed option does not equal the answer")
                         for i, v in enumerate(values):

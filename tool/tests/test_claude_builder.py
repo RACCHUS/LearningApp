@@ -219,6 +219,7 @@ class CheckTest(unittest.TestCase):
         self.assertIn("names no supporting fact", self.problems(support=[]))
         self.assertIn("uses 'all of the above'", self.problems(explanation="Pick all of the above."))
         self.assertTrue(any("are equal" in p for p in self.problems(
+            options=["$60$", "$\\frac{120}{2}$", "$20$", "$100$"],
             verify={"expression": "60", "options": ["60", "Rational(120,2)", "20", "100"]})))
 
     def test_repair_drops_only_the_keyed_slot(self):
@@ -431,6 +432,25 @@ class LessonCheckTest(unittest.TestCase):
             self.question("math-b")]))))
         self.assertTrue(any("7 questions" in p for p in self.problems(
             self.lesson(questions=[self.question("math-a")] * 6 + [self.question("math-b")]))))
+
+    def test_shown_numbers_are_what_is_checked(self):
+        # The keyed option shows $3.00; verify's copy of another option was rounded
+        # differently. The shown numbers decide.
+        q = self.question("math-a", options=["$\\$3.00$", "$\\$0.30$", "$\\$30.00$", "$\\$83.00$"],
+                          verify={"expression": "round(1000*(1+Rational(8,100)/12)**12-1080)", "options": ["3", "0", "30", "83"]})
+        self.assertEqual(self.problems(self.lesson(questions=[q, self.question("math-b")])), [])
+        wrong = dict(q, options=["$\\$4.00$", "$\\$0.30$", "$\\$30.00$", "$\\$83.00$"])
+        self.assertTrue(any("keyed option does not equal" in p for p in self.problems(
+            self.lesson(questions=[wrong, self.question("math-b")]))))
+        self.assertEqual(cb._sympy_value("round(Rational(1061675,1000), 2)"), cb._sympy_value("Rational(106168,100)"))
+
+    def test_money_and_math_as_the_app_reads_them(self):
+        self.assertEqual(cb.prose_in_math("Spend over $50, get free shipping. Spend $60 and pay."), [])
+        self.assertEqual(cb.prose_in_math("It costs $\\$80$ and $x^2 + \\text{the rest}$ and $$A = P e^{rt}$$"), [])
+        self.assertEqual(cb.prose_in_math("Pay $5 now and the rest later$ ok"), ["5 now and the rest later"])
+        broken = self.lesson()
+        broken["sections"][0]["text"] = "Pay $5 now and the rest later$ ok"
+        self.assertTrue(any("words would show as math" in p for p in self.problems(broken)))
 
     def test_repair_per_question(self):
         out = self.lesson(questions=[self.question("math-a", misconceptions=["", "x", "y", "z"]), self.question("math-b")])

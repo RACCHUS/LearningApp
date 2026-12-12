@@ -230,6 +230,15 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
   - further reading points to OpenStax *Contemporary Mathematics* (CC BY-NC-SA 4.0, link only: section names only, never its text) and, where it has no section, to *College Algebra 1e*; the citation is added by the assembler, not written by Claude;
   - the `lesson` check confirms that every section kind is there, the table is a real table, terms and questions use the given concepts, every concept has a question, and each question is a sound item (4 distinct options, 3 misconceptions, SymPy, option lengths within 3:1);
   - a pilot of 3 lessons (3.6 standard deviation, 4.6 compound interest, 6.2 conditionals) is rendered, worst case $0.28; all 49 lessons together would be at most $4.54.
+- **P3 pilot result, 2026-12-12** (owner: "Yes, send the pilot"):
+  - batch `ffa51893` cost $0.065 (worst case $0.28), about 2 cents per lesson;
+  - 4.6 and 6.2 were accepted. 3.6 failed one check: one wrong option was three times longer than another;
+  - the pilot changed two checks:
+    - SymPy now checks an option that is only a number (with `$`, commas or `%`) as the learner sees it, rather than verify's own copy, and allows `round()` for money answers;
+    - a new check reads math the way the app does (Pandoc's rule in `markdown_math.dart`) and fails text where words would show as math;
+  - review page: `content/builds/clep-college-mathematics/lessons_pilot.md`;
+  - rendered and not sent: the other 46 lessons plus the 3.6 retry, 47 requests, worst case $4.36;
+  - the same math check, run over the existing CLEP College Algebra course, found two options written as `$Any real number k \neq 16$`, which show without spaces. That fix is a follow-up.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ### Built in P1c (2026-12-11)

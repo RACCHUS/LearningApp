@@ -1,0 +1,260 @@
+{
+  "item": "obj-4-6",
+  "output": {
+    "title": "Compound and Continuous Interest",
+    "description": "You will be able to find the final amount for yearly, monthly, daily and continuous compounding, use logarithms for doubling time and decay, and compare how compounding frequency changes the result.",
+    "emoji": "💰",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Principal",
+        "definition": "The money you start with, written $P$.",
+        "concept_slug": "math-compound-interest-formula"
+      },
+      {
+        "term": "Compound interest",
+        "definition": "Interest that is added to the balance so that it also earns interest later.",
+        "concept_slug": "math-compound-interest-formula"
+      },
+      {
+        "term": "Compounding periods per year",
+        "definition": "The number of times each year interest is added, written $n$.",
+        "concept_slug": "math-compound-interest-formula"
+      },
+      {
+        "term": "Continuous compounding",
+        "definition": "Interest added at every instant, giving $A=Pe^{rt}$.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Exponential decay",
+        "definition": "A quantity that shrinks by the same fraction in equal times, modeled by $N(t)=N_0e^{-kt}$.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Doubling time",
+        "definition": "The time needed for a growing amount to become twice as large.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Half-life",
+        "definition": "The time needed for a decaying amount to fall to half its size.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Compounding frequency",
+        "definition": "How often interest is added; more often gives a larger amount, up to the continuous limit.",
+        "concept_slug": "math-compare-compounding"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "The compound interest formula",
+        "text": "Compound interest means interest is added to your balance, and then that bigger balance earns interest too. Interest earns interest.\n\nThe formula is $A=P\\left(1+\\frac{r}{n}\\right)^{nt}$.\n\n- $A$ = final amount\n- $P$ = principal (starting money)\n- $r$ = yearly rate as a decimal (6% is $0.06$)\n- $n$ = compoundings per year\n- $t$ = years\n\nValues of $n$: yearly 1, quarterly 4, monthly 12, daily 365.\n\nSteps:\n1. Change the rate to a decimal.\n2. Find $r/n$ and add 1.\n3. Find $nt$.\n4. Raise the number from step 2 to the power $nt$ using the $y^x$ (or ^) key.\n5. Multiply by $P$.\n\nOn the TI-30XS, type the bracket first: $P\\times(1+r\\div n)\\ \\wedge\\ (n\\times t)$ then press enter. Keep the brackets around the exponent. Do not round until the end."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Monthly compounding",
+        "text": "Invest $\\$5000$ at 6% compounded monthly for 3 years.\n\n1. $r=0.06$, $n=12$, $t=3$, so $r/n=0.005$ and $nt=36$.\n2. $A=5000(1.005)^{36}$.\n3. Keys: 5000 × ( 1 + 0.06 ÷ 12 ) ^ ( 12 × 3 ) enter.\n4. $(1.005)^{36}\\approx1.19668$.\n5. $A\\approx5000\\times1.19668=\\$5983.40$.\n\nAnswer: about $\\$5983.40$. The interest earned is about $\\$983.40$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Continuous compounding, growth and decay",
+        "text": "Continuous compounding means interest is added at every instant. The formula is $A=Pe^{rt}$, where $e\\approx2.71828$ is a special constant. On the TI-30XS, press 2nd then the $e^x$ key (above the ln key), type $rt$, close the bracket, and multiply by $P$.\n\nDecay uses a negative exponent: $N(t)=N_0e^{-kt}$, where $k>0$ is the decay rate.\n\nTo find a time, use the natural logarithm $\\ln$, which undoes $e^x$: $\\ln(e^x)=x$.\n\nDoubling time at rate $r$: set $2P=Pe^{rt}$, so $2=e^{rt}$ and $t=\\frac{\\ln 2}{r}$.\n\nHalf-life: set $\\frac12N_0=N_0e^{-kt}$, so $t=\\frac{\\ln 2}{k}$.\n\nSteps for any time problem:\n1. Divide both sides by the starting amount.\n2. Take $\\ln$ of both sides.\n3. Divide by the rate."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Continuous interest and doubling time",
+        "text": "a) Find $A$ if $\\$2000$ earns 4% compounded continuously for 5 years.\n\n1. $rt=0.04\\times5=0.2$.\n2. $A=2000e^{0.2}$.\n3. $e^{0.2}\\approx1.2214$.\n4. $A\\approx\\$2442.81$.\n\nb) How long to double at 4% continuous?\n\n1. $t=\\ln2/0.04$.\n2. Keys: ln 2 ÷ 0.04 enter, giving $0.6931\\div0.04\\approx17.33$.\n\nAnswer: about $\\$2442.81$, and about 17.3 years."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Half-life",
+        "text": "A substance decays by $N(t)=80e^{-0.05t}$ (grams, $t$ in days). When is 40 grams left?\n\n1. $40=80e^{-0.05t}$, so $0.5=e^{-0.05t}$.\n2. $\\ln0.5=-0.05t$.\n3. $\\ln0.5\\approx-0.6931$, so $t=\\frac{-0.6931}{-0.05}\\approx13.86$.\n\nAnswer: about 13.9 days."
+      },
+      {
+        "kind": "explanation",
+        "title": "Comparing compounding frequency",
+        "text": "With the same $P$, $r$ and $t$, more compounding periods give a larger amount. But the gain gets smaller each time. Continuous compounding is the limit: no schedule can beat $Pe^{rt}$.\n\nTo compare, compute $A$ for each $n$ with the same $P$, $r$ and $t$, then rank the results."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Same deposit, four schedules",
+        "text": "$\\$1000$ at 8% for 1 year.\n\n- Yearly: $1000(1.08)^1=\\$1080.00$\n- Monthly: $1000(1+0.08/12)^{12}\\approx\\$1083.00$\n- Daily: $1000(1+0.08/365)^{365}\\approx\\$1083.28$\n- Continuous: $1000e^{0.08}\\approx\\$1083.29$\n\nThe jump from yearly to monthly is $\\$3.00$, but daily to continuous is only about one cent. The amounts rise but level off."
+      },
+      {
+        "kind": "real_world",
+        "title": "Choosing a savings account",
+        "text": "Two banks offer 5% on $\\$10{,}000$ for 10 years. Bank A compounds yearly: $10000(1.05)^{10}\\approx\\$16{,}288.95$. Bank B compounds daily: $10000(1+0.05/365)^{3650}\\approx\\$16{,}486.65$. Bank B pays about $\\$197.70$ more for the same rate, so it is the better choice."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Formulas side by side",
+        "text": "| Situation | Formula | Key point |\n|---|---|---|\n| Compounded $n$ times a year | $A=P(1+r/n)^{nt}$ | $n$=1, 4, 12, 365 |\n| Continuous | $A=Pe^{rt}$ | Upper limit for any $n$ |\n| Decay | $N=N_0e^{-kt}$ | Negative exponent |\n| Doubling time | $t=\\ln2/r$ | Uses $\\ln$ |\n| Half-life | $t=\\ln2/k$ | Uses $\\ln$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using 6 instead of 0.06 for the rate. Always convert percent to decimal first.\n- Leaving out brackets around $nt$ on the calculator, so only $n$ is the power. Use ( ) around the whole exponent.\n- Rounding $1+r/n$ early. Rounding too soon changes the answer; keep all digits.\n- Using $r$ instead of $r/n$ inside the bracket. The rate must be split over the periods.\n- Taking $\\ln$ before dividing by $P$ when solving for time. Divide first.\n- Forgetting that $A$ includes the principal. Interest is $A-P$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Compound interest is $A=P(1+r/n)^{nt}$ and continuous is $A=Pe^{rt}$. More compounding gives more money, but never more than the continuous amount."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Compound interest earns interest on interest.\n- $A=P(1+r/n)^{nt}$; use ^ with brackets and a decimal rate.\n- Continuous: $A=Pe^{rt}$, using the $e^x$ key.\n- Decay: $N=N_0e^{-kt}$.\n- Use $\\ln$ to solve for time: doubling $t=\\ln2/r$, half-life $t=\\ln2/k$.\n- More compounding periods raise the amount, with smaller gains each time, up to the continuous limit."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-compound-interest-formula",
+        "prompt": "$\\$2000$ is invested at 5% compounded quarterly for 2 years. Which expression gives the final amount?",
+        "options": [
+          "$2000(1+0.0125)^{8}$",
+          "$2000(1+0.05)^{8}$",
+          "$2000(1+0.0125)^{2}$",
+          "$2000(1+0.05\\times8)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Quarterly means $n=4$, so $r/n=0.0125$ and $nt=8$. Using $0.05$ inside the bracket forgets to divide the rate by $n$.",
+        "misconceptions": [
+          "Did not divide the rate by 4",
+          "Used years instead of total periods as the exponent",
+          "Used simple interest on 8 periods"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compound-interest-formula",
+        "prompt": "$\\$1000$ earns 6% compounded monthly for 1 year. What is the amount, to the nearest cent?",
+        "options": [
+          "$\\$1061.68$",
+          "$\\$1060.00$",
+          "$\\$1072.00$",
+          "$\\$1061.36$"
+        ],
+        "correct_index": 0,
+        "explanation": "$A=1000(1.005)^{12}\\approx1061.68$. $\\$1060.00$ is yearly compounding, which ignores the extra interest on interest.",
+        "misconceptions": [
+          "Used yearly compounding",
+          "Multiplied 0.06 by 12 months and added",
+          "Used 1.005 with a wrong rounding of the exponent"
+        ],
+        "verify": {
+          "expression": "round(1000*(1+Rational(6,100)/12)**12,2)",
+          "options": [
+            "1061.68",
+            "1060.00",
+            "1072.00",
+            "1061.36"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "$\\$3000$ earns 4% compounded continuously for 10 years. What is the amount, to the nearest dollar?",
+        "options": [
+          "$\\$4475$",
+          "$\\$4441$",
+          "$\\$4200$",
+          "$\\$1209$"
+        ],
+        "correct_index": 0,
+        "explanation": "$A=3000e^{0.4}\\approx3000\\times1.4918=4475$. $\\$4441$ is yearly compounding, which is smaller than continuous.",
+        "misconceptions": [
+          "Used yearly compounding",
+          "Used simple interest",
+          "Found only the interest using a wrong exponent"
+        ],
+        "verify": {
+          "expression": "round(3000*exp(Rational(4,10)))",
+          "options": [
+            "4475",
+            "4441",
+            "4200",
+            "1209"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "A substance decays by $N=N_0e^{-0.1t}$. Which expression gives its half-life?",
+        "options": [
+          "$\\ln2\\div0.1$",
+          "$2\\div0.1$",
+          "$0.1\\div\\ln2$",
+          "$e^{0.1}\\div2$"
+        ],
+        "correct_index": 0,
+        "explanation": "Setting $0.5=e^{-0.1t}$ and taking $\\ln$ gives $t=\\ln2/0.1\\approx6.93$. Dividing 2 by 0.1 skips the logarithm.",
+        "misconceptions": [
+          "Skipped the natural logarithm",
+          "Inverted the division",
+          "Used the exponential instead of the log"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-compounding",
+        "prompt": "The same sum earns 5% for 10 years under four schedules. Which gives the largest amount?",
+        "options": [
+          "Continuous compounding",
+          "Daily compounding",
+          "Monthly compounding",
+          "Yearly compounding"
+        ],
+        "correct_index": 0,
+        "explanation": "More compounding gives more money, and continuous is the limit that no finite schedule exceeds. Daily is tempting but is slightly smaller.",
+        "misconceptions": [
+          "Thought daily is the maximum",
+          "Thought monthly beats others",
+          "Thought fewer compoundings pay more"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-compounding",
+        "prompt": "$\\$1000$ at 8% for 1 year is compounded yearly, then monthly. About how much more does monthly give?",
+        "options": [
+          "$\\$3.00$",
+          "$\\$0.30$",
+          "$\\$30.00$",
+          "$\\$83.00$"
+        ],
+        "correct_index": 0,
+        "explanation": "Yearly gives $1080.00$; monthly gives about $1083.00$, a difference of about $\\$3.00$. The gain is small, not $\\$30$.",
+        "misconceptions": [
+          "Misplaced the decimal point",
+          "Misplaced the decimal point the other way",
+          "Gave the total interest instead of the difference"
+        ],
+        "verify": {
+          "expression": "round(1000*(1+Rational(8,100)/12)**12-1080)",
+          "options": [
+            "3",
+            "0",
+            "30",
+            "83"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "e3deaf35e5720c3b0f27217fb33a811f",
+    "batch": "ffa51893-cf89-414c-b138-96a90fafa6fa",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

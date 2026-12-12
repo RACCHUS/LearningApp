@@ -1,0 +1,172 @@
+{
+  "item": "obj-3-6",
+  "output": {
+    "title": "Standard Deviation: Measuring Spread",
+    "description": "You will be able to explain what standard deviation measures and tell which data set or graph has the larger spread without calculating.",
+    "emoji": "📊",
+    "cognitive_level": "comprehension",
+    "terms": [
+      {
+        "term": "mean",
+        "definition": "The average of a data set: the sum of the values divided by how many values there are.",
+        "concept_slug": "math-standard-deviation-meaning"
+      },
+      {
+        "term": "standard deviation",
+        "definition": "A number that tells how far the values in a data set typically are from the mean.",
+        "concept_slug": "math-standard-deviation-meaning"
+      },
+      {
+        "term": "spread",
+        "definition": "How scattered or tightly packed the values of a data set are.",
+        "concept_slug": "math-compare-spread"
+      },
+      {
+        "term": "range",
+        "definition": "The largest value minus the smallest value in a data set.",
+        "concept_slug": "math-compare-spread"
+      },
+      {
+        "term": "histogram",
+        "definition": "A bar graph where each bar shows how many data values fall in an interval.",
+        "concept_slug": "math-compare-spread"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "What standard deviation means",
+        "text": "The **mean** is the average of the data. Most values are not exactly equal to the mean. Some are above it and some are below it.\n\n**Standard deviation** tells you how far values typically are from the mean. Think of it as the \"typical distance from the average.\" You do not need to calculate it on this exam. You only need to know what it means.\n\nRules to remember:\n1. A larger standard deviation means the values are more spread out.\n2. A smaller standard deviation means the values are packed close to the mean.\n3. A standard deviation of $0$ means all values are equal. Nothing is away from the mean.\n4. Standard deviation is never negative."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Which list has standard deviation 0?",
+        "text": "List A: 5, 5, 5, 5. List B: 4, 5, 5, 6.\n\nStep 1: Find each mean. Both means are $5$.\nStep 2: Ask how far each value is from $5$. In A, every value is $5$, so the distance is always $0$.\nStep 3: In B, some values are $1$ away from the mean.\n\nAnswer: List A has standard deviation $0$. List B has a small positive standard deviation."
+      },
+      {
+        "kind": "explanation",
+        "title": "Comparing spread",
+        "text": "**Spread** is how scattered the data are. To compare two data sets, look at how far the values are from the center. You do not need a calculator.\n\nSteps:\n1. Check whether the means are about the same.\n2. Look at how far the values stretch from the center. The **range** (largest minus smallest) is a quick clue.\n3. In a **histogram** (a bar graph of counts), tall bars bunched near the middle mean a small standard deviation. Bars reaching far out to both sides, or tall bars at the ends, mean a large one.\n4. The set that is more spread out has the larger standard deviation."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Two lists, same mean",
+        "text": "Set X: 48, 49, 50, 51, 52. Set Y: 30, 40, 50, 60, 70.\n\nStep 1: Both means are $50$.\nStep 2: Set X ranges from 48 to 52, so its range is $4$.\nStep 3: Set Y ranges from 30 to 70, so its range is $40$.\nStep 4: Y's values are much farther from $50$ than X's values.\n\nAnswer: Set Y has the larger standard deviation."
+      },
+      {
+        "kind": "real_world",
+        "title": "Two bus routes",
+        "text": "Two bus routes both take 30 minutes on average. Route A takes between 28 and 32 minutes every day. Route B takes anywhere from 15 to 45 minutes. Both have the same mean, but Route B has the larger standard deviation. If you must arrive on time, Route A is the safer choice because it is more predictable."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Small vs. large standard deviation",
+        "text": "| Feature | Small standard deviation | Large standard deviation |\n|---|---|---|\n| Values | Close to the mean | Far from the mean |\n| Histogram | Narrow, tall bars in the middle | Wide, bars far out |\n| Range | Usually small | Usually large |\n| Predictability | High | Low |\n| Extreme case | $0$ when all values equal | Grows as values scatter |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Thinking a bigger mean means bigger standard deviation.** The mean is the center, not the spread. Two sets can have very different means and the same spread.\n- **Judging by the tallest bar.** A tall bar only shows a common value. Look at how far the bars stretch out.\n- **Thinking standard deviation can be negative.** It is $0$ or more.\n- **Thinking the number of values sets the spread.** More values do not mean more spread. Look at distance from the mean.\n- **Thinking $0$ means the mean is $0$.** It means all values are the same."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember this",
+        "text": "Standard deviation measures the typical distance of values from the mean. Bigger means more spread out, and $0$ means all values are the same."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Standard deviation is the typical distance from the mean.\n- It is $0$ only when all values are equal, and is never negative.\n- More spread out means a larger standard deviation.\n- Compare sets by looking at how far values stretch from the center, using the range or histogram shape.\n- Sets with the same mean can have different standard deviations."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-standard-deviation-meaning",
+        "prompt": "What does the standard deviation of a data set measure?",
+        "options": [
+          "How far values typically are from the mean",
+          "How large the mean of the values is",
+          "The difference between the largest and smallest values",
+          "How many values are in the data set"
+        ],
+        "correct_index": 0,
+        "explanation": "Standard deviation describes the typical distance of values from the mean. The range is only largest minus smallest, so it is a different measure, though it can hint at spread.",
+        "misconceptions": [
+          "Confused spread with the size of the mean",
+          "Confused standard deviation with the range",
+          "Confused spread with the number of values"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-deviation-meaning",
+        "prompt": "A data set has a standard deviation of $0$. What must be true?",
+        "options": [
+          "The mean is $0$",
+          "All values are equal",
+          "Half the values are negative",
+          "There is only one tall bar and others are short"
+        ],
+        "correct_index": 1,
+        "explanation": "A standard deviation of 0 means no value is away from the mean, so all values are equal. The mean can be any number, so 0 does not mean the mean is 0.",
+        "misconceptions": [
+          "Thought 0 spread means the mean is 0",
+          "Thought negative values cancel to give 0",
+          "Confused zero spread with a most common value"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "Set P: 20, 22, 25, 28, 30. Set Q: 5, 15, 25, 35, 45. Both have mean $25$. Which statement is true?",
+        "options": [
+          "P has the larger standard deviation",
+          "Q has the larger standard deviation",
+          "They have the same standard deviation",
+          "Q has a standard deviation of $0$"
+        ],
+        "correct_index": 1,
+        "explanation": "Q's values are farther from 25 (range 40) than P's values (range 10), so Q is more spread out. Having the same mean does not mean the same spread.",
+        "misconceptions": [
+          "Reversed which set is more spread out",
+          "Thought equal means give equal spread",
+          "Thought a spread-out set has zero standard deviation"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "Two histograms have the same mean. Histogram 1 has tall bars close to the center. Histogram 2 has bars spread evenly across a wide interval. Which has the larger standard deviation?",
+        "options": [
+          "Histogram 1, because its bars are taller",
+          "Both are equal, because the means match",
+          "Histogram 2, because its values are more spread out",
+          "Histogram 1, because it has a higher peak"
+        ],
+        "correct_index": 2,
+        "explanation": "Histogram 2's values reach farther from the mean, so its standard deviation is larger. Tall bars near the center mean values are clustered, which gives a smaller standard deviation.",
+        "misconceptions": [
+          "Judged spread by bar height",
+          "Thought equal means force equal spread",
+          "Thought a higher peak means more spread"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "questions[1]: option lengths differ too much (47/15)"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "15b5797047ff34e0df0f0618c022629a",
+    "batch": "ffa51893-cf89-414c-b138-96a90fafa6fa",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}
