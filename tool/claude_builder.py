@@ -481,8 +481,9 @@ def _repair_misconceptions(output: dict[str, Any], wanted: int) -> bool:
 
 # The app's lesson renderer (lib/widgets/lesson/blocks/markdown_math.dart) reads math the
 # Pandoc way: no space just inside either `$`, and a closing `$` is not followed by a digit,
-# so "$5 and $10" stays text. Mirrored here to catch text that would be read as math.
-APP_MATH = re.compile(r"\$\$(?!\s)([^$]+?)(?<!\s)\$\$|\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)")
+# so "$5 and $10" stays text; inside math `\$` is a dollar sign. Mirrored here to catch text
+# that would be read as math.
+APP_MATH = re.compile(r"\$\$(?!\s)((?:\\\$|[^$])+?)(?<!\s)\$\$|\$(?!\s)((?:\\\$|[^$\n])+?)(?<!\s)\$(?!\d)")
 
 
 def prose_in_math(text: str) -> list[str]:
