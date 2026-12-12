@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-8-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "We need 5000(1.06)^t = 8000, so 1.06^t = 1.6 and t = ln(1.6)/ln(1.06) ≈ 0.4700/0.05827 ≈ 8.07 years, which rounds to 8.1 years. Option 0 is correct. Option 2 (7.8 years) gives about $7,880, and option 1 (10.0 years) gives about $8,954, so neither matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "550d9473c9f4cb1196b3e15f46a40475",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

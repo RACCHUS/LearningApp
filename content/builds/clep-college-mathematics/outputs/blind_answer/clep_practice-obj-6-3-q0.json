@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The statement 'If the store is open, then Maria works' has the form O → M. Its contrapositive is 'If Maria does not work, then the store is not open' (¬M → ¬O), which is logically equivalent and matches option 0. Option 1 is the converse, option 2 is the inverse, and option 3 is the negation, so none of those are equivalent."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1dd8e6c874a93b6316af844ac5f4c558",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

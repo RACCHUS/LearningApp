@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-8-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Simple interest for 18 months is 1200 × 0.045 × 1.5 = $81.00, so the total repaid is 1200 + 81 = $1281.00 (option 0). Option 1 is only the interest, option 2 is wrong, and option 3 is not correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1d2d80f169d1c5a2f4e5edeb51cdafde",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

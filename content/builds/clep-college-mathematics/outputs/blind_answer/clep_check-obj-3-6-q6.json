@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-6-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Route 1's trips span only 4 minutes (18 to 22) and Route 2's span 20 minutes (10 to 30). With equal means, the route whose times vary less has the smaller standard deviation, so Route 1 is the intended answer. Strictly, the range alone doesn't fix the SD, since Route 2 could cluster tightly around 20 with a few extreme trips, so the question may need a note that it assumes typical spreads."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a781da8956e9942b31f7e31952990b23",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

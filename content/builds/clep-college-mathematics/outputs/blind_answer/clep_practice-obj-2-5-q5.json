@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-5-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "For independent events, P(A or B) = P(A) + P(B) - P(A)P(B) = 0.5 + 0.2 - 0.1 = 0.6, which matches option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "39be955a197396afe3ee15961c11cb9d",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

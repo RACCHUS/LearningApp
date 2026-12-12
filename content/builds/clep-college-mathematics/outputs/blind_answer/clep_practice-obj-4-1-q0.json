@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-1-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "3/8 = 0.375, and multiplying by 100 gives 37.5%, which is option 0. The other options (3.8%, 38%, 0.375%) are not equal to 3/8 as a percent, so exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "aba8b97d16720f200ec813f78cc52dd9",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

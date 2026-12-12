@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-3-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The number of ways to choose 3 women from 6 is C(6,3) = 20, and the total number of ways to choose any 3 people from 10 is C(10,3) = 120. So the probability is 20/120 = 1/6, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cfd6634a340baf9fdc682c9219ba8ad9",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

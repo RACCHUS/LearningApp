@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-5-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Since D and B are disjoint, |D ∪ B| = 25 + 18 = 43. The complement has 60 − 43 = 17 workers, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c7eccf37575f9c4df9dd9ee40db5425d",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

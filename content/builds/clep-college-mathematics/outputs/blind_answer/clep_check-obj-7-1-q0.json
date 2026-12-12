@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-1-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "-4 is an integer, since it is a whole number with a negative sign. Every integer is rational (-4 = -4/1), and every rational number is real. So -4 belongs to integers, rational numbers, and real numbers. Option 1 is wrong because whole numbers are non-negative. Option 2 is wrong because natural numbers are positive. Option 3 is wrong because -4 is rational, not irrational."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "09bbb6505534009f36078c1a6ec9e096",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

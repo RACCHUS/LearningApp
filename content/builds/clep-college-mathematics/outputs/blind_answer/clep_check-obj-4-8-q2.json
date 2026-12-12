@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-8-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Continuous compounding gives P = A·e^(−rt) = 20000·e^(−0.04·10) = 20000·e^(−0.4) ≈ 20000 × 0.67032 ≈ $13,406.40, which matches option 0. No other option matches this value."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4f07271f40c3f70a1b7732ebb379c880",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-7-q5",
+  "output": {
+    "answer_index": 1,
+    "reason": "Bank A's effective annual yield is (1 + 0.04/12)^12 - 1, which is about 4.074%. Bank B pays 4.1% compounded yearly, so its effective yield is exactly 4.10%. Since 4.10% is higher than 4.074%, Bank B is the better choice. Option 1 is correct. Option 0 wrongly picks Bank A, option 2 relies on the misleading idea that monthly compounding alone wins, and option 3 is false because the yields differ."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "dfd6297b678b533ba8f9c433d6193622",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

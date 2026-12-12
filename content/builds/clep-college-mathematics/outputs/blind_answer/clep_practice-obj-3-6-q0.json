@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "A small standard deviation means the scores are tightly clustered, so most scores lie close to the mean. Option 3 describes a large standard deviation, and options 1 and 2 concern the mean's size and the level of scores, which the standard deviation does not measure."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "23b5012773f787ff428bb341952396d1",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

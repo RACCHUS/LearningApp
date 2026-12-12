@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-7-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "64 cm is exactly 1 SD above the mean of 60 cm (z = (64-60)/4 = 1). About 15.87% of a normal distribution lies above z = 1, and 0.1587 × 2000 ≈ 317, which rounds to 320. Option 0 is the only close match; 640 would be the two-tailed figure, and 680 and 1,360 do not follow from the data."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e5f8f5a0e1acbc7bf92206f09de81c70",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

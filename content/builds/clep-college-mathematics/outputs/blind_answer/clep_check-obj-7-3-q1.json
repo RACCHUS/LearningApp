@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-3-q1",
+  "output": {
+    "answer_index": -1,
+    "reason": "Three options satisfy both conditions: 14 (a multiple of 7, and 84 ÷ 14 = 6), 21 (a multiple of 7, and 84 ÷ 21 = 4), and 28 (a multiple of 7, and 84 ÷ 28 = 3). Only 16 fails, since it is not a multiple of 7. The question has multiple correct answers and must be fixed."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c074ad415cb82a492d5d559426ed30cf",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

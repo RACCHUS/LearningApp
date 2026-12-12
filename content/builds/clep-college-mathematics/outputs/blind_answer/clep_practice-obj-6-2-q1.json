@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-2-q1",
+  "output": {
+    "answer_index": 2,
+    "reason": "The original statement has the form 'If P, then Q', where P is 'a shape is a square' and Q is 'it has four sides'. The inverse negates both parts, giving 'If not P, then not Q': 'If a shape is not a square, then it does not have four sides.' That is option 2. Option 0 is the contrapositive, option 1 is the converse, and option 3 negates only the conclusion, so it is not the inverse."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4129cc77089842d15f1961deee33d5d7",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

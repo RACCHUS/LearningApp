@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-2-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Commuters are 52% of 3,200 = 1,664 and students are 17% of 3,200 = 544. The difference is 1,664 − 544 = 1,120, which is option 0. Option 1 is the commuter count alone, option 2 is the student count alone, and option 3 is the total."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "99f959de7e7db407b788d6e5720c1de5",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-6-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Arc AB is 70° and the arcs AB and BC do not overlap, so C lies on the remaining part of the circle, and the arc AB not containing C is the 70° arc. By the inscribed angle theorem, angle ACB is half of 70°, which is 35°. Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5df398fe74b9944ea2fee89cf704dd44",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

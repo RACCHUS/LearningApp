@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-6-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Set X has mean 102 and deviations -2, 0, 2, so its variance is 8/2 = 4 (sample) and SD is about 2. Set Y has mean 9 and deviations -4, 0, 4, so its variance is 32/2 = 16 and SD is about 4. Y has the larger SD because its values are spread farther apart. Option 1 is wrong because SD does not depend on the mean. Option 2 is wrong because the SDs differ, and the number of values does not determine SD. Option 3 is wrong because SD depends on spread, not on the size of the values. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "aa26b80eea75db18d43a415e2fadae9c",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Solving w(w+3)=40 gives w^2+3w-40=0, which factors as (w+8)(w-5)=0, so w=5 or w=-8. A width must be positive, so the width is 5 meters (option 0). Option 2 is the rejected negative root, and options 1 and 3 do not satisfy the equation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a7e656b982c277610011465397715273",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

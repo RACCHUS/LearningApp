@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "p∨q is true in rows TT, TF, FT and false only in FF. Negating gives F, F, F, T, which matches option 0 and no other option."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "32cd819fc6fbcc3dee7eb677eda0ff86",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

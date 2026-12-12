@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Each age rises by 1, so the mean rises by exactly 1. The range is still the largest minus the smallest, 34 - 22 = 12 before and 35 - 23 = 12 after, so it stays the same. Option 0 is correct. Option 1 is wrong because the range does not change. Option 2 is wrong because the mean changes. Option 3 is wrong because the mean goes up by 1, not 6."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a4e96c1b8d9d0248712bc25538b1c03b",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

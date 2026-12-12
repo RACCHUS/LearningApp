@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The hypotenuse is sqrt(6^2 + 7^2) = sqrt(85) ≈ 9.2195, which rounds to 9.2 in. Option 0 is correct. Option 1 (13.0) is wrong, option 2 (6.5) is not a valid hypotenuse, and option 3 (85.0) is the sum of squares, not the square root."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0fb92578d8af5fc8ac6a0ebbbe53e043",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

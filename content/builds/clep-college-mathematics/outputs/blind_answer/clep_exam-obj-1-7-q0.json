@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-7-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "g(-x) = (-x)^3/((-x)^2+1) = -x^3/(x^2+1) = -g(x), so g is odd and its graph is symmetric about the origin. It is not even, since g(1) = 1/2 while g(-1) = -1/2 are not equal, so option 1 is false. Option 2 is false because g is odd, and option 3 is false because g is not even."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "134671a17bd27cf1b204935c627c2dfb",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

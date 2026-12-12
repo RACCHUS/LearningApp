@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "15% of $140 is 0.15 × 140 = $21, so $21 is taken off the price. Option 0 is the only correct choice; $119 is the sale price, not the amount removed."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "213cc7899481fa43d513d827f1c2b884",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

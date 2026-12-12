@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-1-q5",
+  "output": {
+    "answer_index": 1,
+    "reason": "The graphs intersect at the points (-1, 2) and (5, 6). At an intersection point, f(x) = g(x), so the solutions are the x-coordinates of those points, x = -1 and x = 5. Option 1 states exactly this. Option 0 gives the y-coordinates instead, option 2 omits x = 5, and option 3 is not an intersection x-value."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "dcf9e5d10076c2158dd097e24b4d7173",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-2-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Filling three distinct offices from 10 members gives P(10,3) = 10×9×8 = 720 ways. Forming an unordered committee of 3 gives C(10,3) = 120 ways. The difference is 720 − 120 = 600, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c73c1be98db619400c538356d46393c7",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

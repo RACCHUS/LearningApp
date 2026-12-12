@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-3-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The discount is $80 - $68 = $12. The rate is taken relative to the original price: 12/80 = 0.15 = 15%. Option 1 (12%) is the dollar amount misread as a percentage, and option 2 (17.6%) divides by the sale price instead of the original, so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0b83f74fe26233dc5f2cba7fab168604",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The fare is 3 + 2.5m = 28, so 2.5m = 25 and m = 10 miles. Option 0 (10 miles) is correct. The others give fares of 34 (12.4 miles), 31 (11.2 miles), and 23 (8 miles), none of which is $28."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "7dbd2423ede13c9f74effbd63e409b96",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

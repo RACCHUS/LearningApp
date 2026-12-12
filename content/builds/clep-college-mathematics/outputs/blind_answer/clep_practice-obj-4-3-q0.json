@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "75% of $12 is 0.75 × 12 = $9, so the markup amount is $9 (option 0). The other options are wrong: $21 is the selling price, $16 is not 75% of $12, and $0.90 is 75% of $1.20 rather than $12."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e811d7655265fdca2f0631c0f4644966",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-2-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The area of a trapezoid is (a+b)/2 × h, where a and b are the parallel sides and h is the perpendicular distance between them. Here (40+60)/2 × 30 = 50 × 30 = 1500 cm², which is option 0. The 31 cm slanted edges are not needed. They are slightly inconsistent with a 30 cm height and a 20 cm difference in parallel sides, since that geometry would give legs of about 31.6 cm, but this does not change the area computed from the stated height."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cc863462a2201661717a139303d5919e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-5-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The tests are independent, so the probability of passing both is the product of the individual probabilities: 0.9 × 0.8 = 0.72, which is option 0. The other options do not match this calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "acd183da335a2cb9b6b464e1c87540df",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

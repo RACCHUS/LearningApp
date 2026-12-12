@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The total cost is 3 + 2m, and it must be at most 25, so 3 + 2m ≤ 25. Subtracting 3 gives 2m ≤ 22, so m ≤ 11. Option 0 matches this. Option 1 uses the wrong direction, option 2 gives the wrong bound (14), and option 3 drops the $3 fee."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1140b07da531a9b39a8d52b56e4384fe",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

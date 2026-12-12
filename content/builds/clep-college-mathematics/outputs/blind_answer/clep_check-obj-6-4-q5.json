@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-4-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "If circle A is drawn completely inside circle B, then A is a subset of B, so every element of A is also in B. Option 1 is false because A and B share the elements of A. Option 2 contradicts the subset relation. Option 3 is false because B contains elements outside A."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "48ef0c8fd278b0179cb801deea0ebe2d",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

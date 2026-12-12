@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-3-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The marked price M satisfies 0.9M = 108, so M = 120. The markup is 120 - 80 = 40, and the markup rate on cost is 40/80 = 50%, which is option 0. Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8eee276d7c29529c0f310d37ab32f89a",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

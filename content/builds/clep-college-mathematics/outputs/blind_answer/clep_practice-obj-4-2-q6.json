@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-2-q6",
+  "output": {
+    "answer_index": 1,
+    "reason": "After a 25% fall, the sale price is 0.75P. Returning to P requires a rise of 0.25P relative to 0.75P, which is 0.25/0.75 = 1/3, or 33 1/3%. Option 1 is correct. Option 0 (25%) is the common mistake, since the percentage is taken from the wrong base."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "662886b5db7c27bbd03f998e95b44a72",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

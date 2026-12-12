@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-6-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "All values in the new set are 10, so the mean is 10 and every deviation is 0; the standard deviation is 0. Option 0 is correct and the only correct option."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "16066b5b2fac7afcc2b76087d93cfb99",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

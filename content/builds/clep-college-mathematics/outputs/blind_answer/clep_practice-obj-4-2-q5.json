@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-2-q5",
+  "output": {
+    "answer_index": 1,
+    "reason": "After year one, the rent is 1000 × 1.20 = 1200. After year two, it is 1200 × 1.10 = 1320, which matches option 1. The other options are wrong: 1300 treats the two increases as additive (20% + 10% of 1000), 1200 ignores the second rise, and 1100 matches neither calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f55a196d3113ef5ed1ebaa9530d47cc2",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

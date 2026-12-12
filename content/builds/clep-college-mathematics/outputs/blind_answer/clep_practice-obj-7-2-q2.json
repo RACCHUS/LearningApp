@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-2-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Addition of real numbers is commutative, so a+b=b+a holds for all real a and b. Option 1 fails (e.g., a=1, b=0 gives 1 vs -1). Option 2 fails (e.g., a=2, b=1 gives 2 vs 0.5), and option 2 is also undefined when b=0. Option 3 uses an undefined variable c and is not an identity anyway, since a-(b-c) equals (a-b)+c. Only option 0 is true for all real a and b."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "df7c5e2d715b6c8243d1818b28fc0005",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

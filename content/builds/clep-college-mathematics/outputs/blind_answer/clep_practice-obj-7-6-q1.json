@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "4,200,000,000 has 10 digits, so it equals 4.2 × 10^9 when written with one digit before the decimal point. Option 0 is correct. Option 1 is 4.2 × 10^8 (420,000,000), option 2 is 4.2 × 10^6 (4,200,000), and option 3 is 42 × 10^8, which is not in proper scientific notation because 42 is not between 1 and 10."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5579b72ed2b2fdf9ed65a6ba468294e3",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

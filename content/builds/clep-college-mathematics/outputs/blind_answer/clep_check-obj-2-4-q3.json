@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-4-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Using inclusion-exclusion: women or bike owners = 48 + 60 - 20 = 88, which matches option 0. The other options (108, 68, 40) do not match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "600c547d08ecf8fd5e643012956c9320",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

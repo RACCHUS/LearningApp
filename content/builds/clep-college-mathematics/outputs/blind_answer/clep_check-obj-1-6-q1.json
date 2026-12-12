@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The graph of y=f(x+4) is the graph of y=f(x) shifted 4 units left. Since f(6)=2, we need x+4=6, so x=2, giving the point (2,2). Option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "36bb6209dde67b5b272f6551f58bb8c6",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-7-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "With 6% nominal annual rate compounded semiannually, each half-year earns 3%, so the effective annual rate is (1.03)^2 - 1 = 0.0609, or 6.09%. That matches option 0. The other options are wrong: 6.00% ignores compounding, 6.18% is not the result of this calculation, and 3.00% is just the semiannual rate."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b9a8a1d4f63ced5c381dcb3193c27092",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

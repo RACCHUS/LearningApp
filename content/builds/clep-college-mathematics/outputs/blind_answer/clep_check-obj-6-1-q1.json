@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-1-q1",
+  "output": {
+    "answer_index": 2,
+    "reason": "The negation of 'Some of the boxes are damaged' is 'None of the boxes are damaged' (no box is damaged), which is option 2. Option 0 ('Some are not damaged') can be true at the same time as the original, so it is not a negation. Option 1 ('All are damaged') is a stronger claim, not a negation. Option 3 is not the logical negation of the original statement. Only option 2 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b8a8859700ddee0e0a6f4aef0d10c2ec",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-8-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Half-life is when N = N0/2, so e^(-kt) = 1/2, giving t = ln2/k = 0.693/0.2 ≈ 3.47 hours, which rounds to 3.5 hours. Option 0 is correct; no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e8397f015ff71a06b35608ae08d3ca3b",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

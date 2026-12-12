@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-4-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The statement says no one owns both a cat and a dog, so the two groups have no overlap. Disjoint sets are drawn as two separate circles that do not touch. Crossing circles would show shared owners, and nesting one circle inside the other would mean every cat owner also owns a dog, which contradicts the statement."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "37079c2cfa5006dc6a177490b9166bf0",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

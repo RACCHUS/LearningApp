@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Perimeter is the sum of all four sides: 20 + 32 + 13 + 15 = 80 ft. Option 0 is correct. The shape is geometrically possible: the bases differ by 12 ft, and the legs of 13 and 15 ft give a valid height of about 12.5 ft, so no other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cb449ce687b7b940dcdfb7392184eb58",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-7-3-q1",
+  "output": {
+    "answer_index": 2,
+    "reason": "Since m is even, m = 2k for some integer k, so m·n = 2kn, which is even for every integer n. The other options fail for some integer n: m+n is odd when n is odd, m·n+1 is always odd, and m+n+1 is even only when n is odd, so it is not always even."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "140bd46eee0b1fe610f1e2d75b5d56d2",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

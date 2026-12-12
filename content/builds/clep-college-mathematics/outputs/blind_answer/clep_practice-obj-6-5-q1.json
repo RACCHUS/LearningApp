@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "A' is the complement of A within U, so it is the set of workers in the universal set who are not in A. That means workers who do not drive to work. Option 1 is A itself, option 2 is U, and option 3 describes an intersection that has nothing to do with the complement."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6390f84d1535134e5a9c741988dda2e7",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

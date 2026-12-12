@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-8-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Tripling time is ln(3)/ln(1.05) = 1.0986/0.04879 ≈ 22.52 years, which matches 22.5 years (option 0). Option 1 (22.0) is off by about half a year at one-decimal precision, and options 2 and 3 are far too large."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4566d9c8551fe9a2d571ed8c17585165",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

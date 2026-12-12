@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-3-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The sum of two odd integers is always even: x = 2a+1 and y = 2b+1 give x+y = 2(a+b+1), so option 0 is true. Option 1 is false because x+y is even. Option 2 is false because the product of two odds is odd. Option 3 is false because x+y+1 is even+1, which is odd. Exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8190fb112649752f406cf191850d35c6",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

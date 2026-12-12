@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-4-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Mutually exclusive means P(A and B)=0, so P(A or B)=P(A)+P(B)=0.8. Option 0 gives P(A or B)=0.7, so by the addition rule P(A and B)=0.5+0.3-0.7=0.1>0, which shows A and B are not mutually exclusive. Option 1 is consistent with exclusivity, option 2 states exclusivity, and option 3 is the exclusivity formula, so they do not show non-exclusivity."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "dd21340a4c66218c2d99d236a66ed4db",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The pre-tax price is 63.60 / 1.06 = 60.00, and 60.00 × 1.06 = 63.60 confirms it. Option 1 gives 63.37 with tax, option 2 gives 61.06, and option 3 is the tax-inclusive amount multiplied again by 1.06 rather than the pre-tax price. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f190fcc0066af49378a1c0fd3362de6e",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-6-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Town A has 3.4×10^5 = 340,000 people and Town B has 8.9×10^4 = 89,000 people, so Town A has more. Option 0 states this correctly, and its reason holds because the exponent 5 exceeds 4 and the coefficient 3.4 is not large enough to overcome that difference (3.4×10 = 34 is still greater than 8.9). Option 1 wrongly says Town B is larger, option 2 is false since the towns differ by almost four times, and option 3 reaches the wrong conclusion from an irrelevant comparison."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9bb4fdba797ada134b1c5bdb6d777544",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Rent, food, and transport together take 45% + 20% + 12% = 77%. The remaining savings is 100% - 77% = 23%, which is option 0. Option 1 (77%) is the total spent, not the savings, so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "35b336e328473540698307bdc3b1725b",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

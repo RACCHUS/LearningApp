@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The wire must go along every side, so the total length is the perimeter: 35 + 48 + 29 = 112 ft. Option 0 (112 ft) is correct. Option 1 (83 ft) is only the first two sides, option 2 (77 ft) matches no sum of the sides, and option 3 (840 ft) is not a correct total."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1bcf4aedfcc8ceefe2af8d4d1f44d61b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Compounded monthly at 3.6%/year means a monthly rate of 0.003 over 60 months. A = 8000 × (1.003)^60 ≈ 8000 × 1.196895 ≈ 9575.16, which rounds to $9575. Option 0 is correct; the other options do not match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f1fb0ec4f01d3eaf50318bd0116bef61",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

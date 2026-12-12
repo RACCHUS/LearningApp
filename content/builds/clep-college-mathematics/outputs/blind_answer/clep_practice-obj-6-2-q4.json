@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-2-q4",
+  "output": {
+    "answer_index": 3,
+    "reason": "The statement is 'If p, then q' with hypothesis p = 'a number is a multiple of 4' and conclusion q = 'it is a multiple of 2'. Every multiple of 4 is a multiple of 2 (4k = 2(2k)), so the conditional is true. Option 3 is the only one naming the hypothesis as 'multiple of 4' with a true truth value."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "96647ee5525557fd0eb5ae21053e9149",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

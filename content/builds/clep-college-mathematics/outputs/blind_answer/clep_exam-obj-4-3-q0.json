@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Let the original price be P. After a 20% discount the price is 0.8P, and adding 6% tax gives 0.8P × 1.06 = 0.848P. Setting 0.848P = 169.60 gives P = 200. Check: 200 × 0.8 = 160, and 160 × 1.06 = 169.60. So option 0, $200.00, is correct and no other option works."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9909dda6911199489d1612556520b1e5",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

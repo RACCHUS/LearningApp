@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Members who use the weight room but not the pool = weight room total minus those who use both = 38 - 15 = 23, which matches option 0. The total of 80 members is not needed for this calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b9bfb7a44512d8c74a2cb4a9b7005543",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

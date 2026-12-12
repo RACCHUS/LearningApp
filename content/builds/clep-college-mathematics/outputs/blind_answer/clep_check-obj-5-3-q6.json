@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-3-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The triangle is isosceles with sides 13, 13 and base 24. The height from the apex to the midpoint of the base is sqrt(13² − 12²) = sqrt(25) = 5 m. The area is ½ × 24 × 5 = 60 m², which matches option 0. The other options are wrong: 156 m² and 120 m² are too large, and 65 m² is not consistent with these dimensions."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a7d3af749720842fc166e7d78ad5a013",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

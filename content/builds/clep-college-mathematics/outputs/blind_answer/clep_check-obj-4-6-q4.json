@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-6-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Half-life is found by setting N = N0/2, which gives e^(-0.035t) = 1/2, so t = ln(2)/0.035 ≈ 0.6931/0.035 ≈ 19.8 days. Option 0 matches. Option 1 (28.6) is about ln(2)/0.0242 and does not fit, option 2 (57.1) is roughly double the correct value, and option 3 (0.05) is roughly the decay rate and not a time."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "adfc8dc757e25142dcf34e4870cb1332",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

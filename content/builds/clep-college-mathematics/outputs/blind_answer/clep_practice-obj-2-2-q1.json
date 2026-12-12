@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-2-q1",
+  "output": {
+    "answer_index": 2,
+    "reason": "Gold, silver and bronze go to three different runners, and order matters, so the count is the number of permutations of 3 runners from 8: 8 × 7 × 6 = 336. Option 2 is correct. Option 0 is C(8,3), which ignores order, and option 3 is 8³, which allows the same runner to win more than one medal."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ee3232415a3d65eaf2c1fc65d8d90c33",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

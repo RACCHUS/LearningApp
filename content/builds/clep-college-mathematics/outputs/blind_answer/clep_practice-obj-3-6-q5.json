@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-6-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Both sets are evenly spaced with the same spread: M = 48, 50, 52 and N = 998, 1000, 1002 each have values 2 below, at, and 2 above their mean, so their standard deviations (and ranges, both 4) are equal. N has the larger mean (1000 versus 50). Option 0 is correct; options 1 and 2 wrongly claim unequal spreads, and option 3 is wrong because N's standard deviation is not 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cddc4f8004e33745b2c0aa080b0b9e62",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

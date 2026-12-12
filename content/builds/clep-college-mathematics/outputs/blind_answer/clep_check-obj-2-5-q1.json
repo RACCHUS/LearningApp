@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "By the definition of conditional probability, P(late | rain) = P(late and rain) / P(rain) = 0.08 / 0.40 = 0.20, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8527160ff56c612e5ad4dc48726eea1b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

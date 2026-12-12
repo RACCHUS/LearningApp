@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Both quadrilaterals are rectangles, so all their angles are 90 degrees and match. Their corresponding sides are in ratio 6:3 = 10:5 = 2, so they are similar. Option 1 is wrong because size does not prevent similarity. Option 2 is wrong because similarity depends on equal ratios, not equal differences. Option 3 is wrong because similarity does not require equal areas, and these rectangles have different areas (15 and 60)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "438c485a618e450313a5e518e90fa807",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

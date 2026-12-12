@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Deal 1 profit is $460 - $400 = $60, which is 60/400 = 15%. Deal 2 profit is $65 - $50 = $15, which is 15/50 = 30%. Deal 1 has the greater dollar profit, and Deal 2 has the greater percent profit, so option 0 is correct. Options 1 and 2 are false because each claims one deal wins on both measures, and option 3 is false because 15% and 30% differ."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a4deb6fd098565f98284f11250c50c96",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

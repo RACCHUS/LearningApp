@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-2-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Each call is answered with probability 0.4, so each is missed with probability 0.6. The calls are independent, so P(none answered) = 0.6^3 = 0.216. Therefore P(at least one answered) = 1 - 0.216 = 0.784, which is option 0. Option 1 is the probability of no calls being answered, not at least one."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "61722683af48785eb4d82d1888d05b88",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

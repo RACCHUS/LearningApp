@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-5-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The original five scores have sum 400 and mean 80. Adding 60 gives sum 460 over six scores, so the mean is about 76.67, which goes down. The original range is 90 - 70 = 20. The new range is 90 - 60 = 30, which goes up. Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d0a8eec8aa26a4fc63398cacaff36018",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

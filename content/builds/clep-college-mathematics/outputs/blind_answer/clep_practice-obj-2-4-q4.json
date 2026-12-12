@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-4-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "By inclusion-exclusion, the number who read both is 35 + 30 - 50 = 15, so P(both) = 15/80. Option 0 matches; the other options do not."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5e616ed3c8df1d70532e99ed44138298",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

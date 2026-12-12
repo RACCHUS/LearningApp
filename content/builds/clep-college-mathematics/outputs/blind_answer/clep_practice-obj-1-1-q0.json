@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-1-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Combining the fractions gives x/2 + x/3 = 5x/6 = 10, so x = 12. Option 0 is correct, and no other option satisfies the equation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c1dccacd0c50b80fc21cdbc36dc824d0",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

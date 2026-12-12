@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The 30% markdown gives $400 × 0.70 = $280. The 10% coupon then takes 10% off $280, leaving $280 × 0.90 = $252, which is option 0. The other options do not match: $240 and $264 are not produced by these steps, and $280 is the price before the coupon."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5ae094576df3d2492f42c1da660f386b",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

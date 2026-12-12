@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-5-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Interest earned is $2,950 - $2,500 = $450. Simple interest gives I = P·r·t, so r = 450 / (2500 × 3) = 450 / 7500 = 0.06, which is 6%. Option 0 is the only match; 18%, 1.2%, and 15% are wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c553f1706c07462bce17c07227d6a8ed",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

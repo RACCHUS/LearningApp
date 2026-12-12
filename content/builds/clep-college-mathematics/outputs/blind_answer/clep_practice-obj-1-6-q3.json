@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-6-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The graph of y=f(-x) reflects the original graph across the y-axis. The high point (2,7) moves to (-2,7), so option 0 is correct. Option 1 describes a reflection across the x-axis, which is y=-f(x), not f(-x). Option 2 describes a horizontal shift, not a reflection. Option 3 describes a reflection across both axes, which is not the transformation here."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "29fcedd17778d62e9d27fed2668c46e8",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

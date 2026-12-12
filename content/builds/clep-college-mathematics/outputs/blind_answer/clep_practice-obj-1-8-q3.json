@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-8-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "At t=2, Plan A is 1000+200=1200 and Plan B is 500(1.5)^2=1125, so B is smaller. At t=8, Plan A is 1800 and Plan B is about 500(25.63)=12814, so B is larger. Options 1, 2 and 3 are false: B is not larger at every time (it starts at 500 vs A's 1000), A is not larger at every time (B overtakes it), and A and B are not equal at t=2."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2a5090f23fad30d71477368bb199e8da",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

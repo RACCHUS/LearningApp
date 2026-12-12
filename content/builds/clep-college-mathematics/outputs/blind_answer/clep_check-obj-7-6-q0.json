@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "0.00000012 equals 1.2 × 10^-7, since moving the decimal point 7 places to the right gives 1.2. Option 3 has the same value but is not in standard scientific notation, because its coefficient 12 is not between 1 and 10."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "005f4a2e535eb1244357cfa809b79ea0",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

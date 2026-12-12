@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-6-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Each ticket wins with probability 1/500. Winning gives a net gain of 900 - 3 = 897, and losing gives -3 with probability 499/500. The expected net gain is (1/500)(897) + (499/500)(-3) = (897 - 1497)/500 = -600/500 = -1.20. Equivalently, the expected prize is 900/500 = 1.80, minus the 3 cost gives -1.20. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e75e71ce906e35b9cd3c3667bc2a09b7",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

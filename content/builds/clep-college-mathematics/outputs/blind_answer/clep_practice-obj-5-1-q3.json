@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Corresponding angles formed by a transversal are equal exactly when the two lines are parallel. Here the corresponding angles are 72° and 78°, which are unequal, so the two roads are not parallel. Options 1 and 3 are ruled out by this, and option 2 (perpendicular) would require 90° angles."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6b94cded0e95a1d4398517058292a1cf",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

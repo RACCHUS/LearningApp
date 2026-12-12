@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-3-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Since 8^2 + 15^2 = 64 + 225 = 289 = 17^2, by the converse of the Pythagorean theorem the lengths form a right triangle. Option 1 and option 2 wrongly conclude no right triangle, and option 3 uses the triangle inequality, which does not establish a right angle."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "03f03d51d89954e11a4d6073da2af748",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

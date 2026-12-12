@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Adding the two equations eliminates y: (2x+3y)+(x-3y)=12+3, so 3x=15 and x=5. Check: with y=2/3, 2(5)+3(2/3)=12 and 5-3(2/3)=3, both hold. Only option 0 (5) is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e3d981dbbeec1511bd32fa4ec929ea94",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

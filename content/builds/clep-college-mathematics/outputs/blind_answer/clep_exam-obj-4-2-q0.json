@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The change is 200 - 250 = -50 pounds. Relative to March's 250 pounds, that is 50/250 = 20%, a decrease. Option 0 is correct. Option 1 (25% decrease) would be computed against April's 200 pounds, which is the wrong base."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "21c586bae88c6f14fc3499c159c2ee21",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

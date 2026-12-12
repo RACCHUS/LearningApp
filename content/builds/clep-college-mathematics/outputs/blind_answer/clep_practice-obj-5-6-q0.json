@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The three arcs of a circle sum to 360°, so the third arc is 360 - 135 - 100 = 125°, which matches option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "29fecaa059ebbd385a3e20fbd3c5ed50",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -524,7 +524,11 @@ def visible_text(text: str) -> str:
     return re.sub(r"[${}^_]", "", out).strip()
 
 
-DRAFT_REMARK = re.compile(r"(?i)\bwait\s*[,:!]|\.\.\.\s*wait\b|\blet me (?:re)?check\b|\bcheck the options again\b")
+DRAFT_REMARK = re.compile(r"(?i)\bwait\s*[,:!]|\.\.\.\s*wait\b|\blet me (?:re)?check\b|\bcheck the options again\b"
+                          r"|\bre-?check\b|\bcheck carefully\b|\brecompute\b|\bis not (?:listed|an option)\b"
+                          r"|\bnot a listed\b|\bwait is not needed\b|\.\.\.\s*(?:check|in fact)\b")
+# Markup that only works inside math, seen outside it: the learner would see "{,}", "\$" or "\frac".
+MARKUP_OUTSIDE_MATH = re.compile(r"\{,\}|\\\$|\$\$\d|\\(?:frac|times|cdot|le|ge|neq|circ|pi)\b")
 
 
 def shown_option_problems(q: dict[str, Any]) -> list[str]:
@@ -613,6 +617,9 @@ def text_problems(texts: list[tuple[str, Any]]) -> list[str]:
         draft = DRAFT_REMARK.search(str(text))
         if draft:
             problems.append(f"{where}: a drafting remark was left in ({draft.group(0)!r})")
+        markup = MARKUP_OUTSIDE_MATH.search(APP_MATH.sub(" ", str(text)))
+        if markup:
+            problems.append(f"{where}: {markup.group(0)!r} is outside math, so the learner sees it as typed")
     return problems
 
 

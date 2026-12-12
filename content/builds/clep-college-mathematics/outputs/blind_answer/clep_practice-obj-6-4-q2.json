@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-4-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "A 3-element set has C(3,2) = 3 two-element subsets: {apple, pear}, {apple, plum}, and {pear, plum}. Option 0 (3) is correct; the other options are wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e92f934b92b5fa7c97ff7d0401f5b270",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The expected payout is (1/6)×$12 = $2. Subtracting the $3 cost gives an expected net gain of $2 − $3 = −$1, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9245ebf69a2a69ae7634b350d23a0704",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

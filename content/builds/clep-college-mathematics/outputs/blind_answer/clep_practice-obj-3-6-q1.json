@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Standard deviation is the square root of the variance, which is a sum of squared deviations divided by a positive count, so it can never be negative. Option 0 (-2) is therefore impossible. Options 1 (0, when all values are equal), 2 (0.5), and 3 (12) are all achievable, so exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5f5a26998341a12396fcbd3eb21bb3c8",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

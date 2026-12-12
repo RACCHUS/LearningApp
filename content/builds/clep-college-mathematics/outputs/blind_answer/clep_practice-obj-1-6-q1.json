@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "If (-5,2) is on y=f(x), then f(-5)=2. For y=-f(x), the y-value at x=-5 is -f(-5)=-2, so (-5,-2) must be on the graph. The other options are wrong: (5,2) and (5,-2) have the wrong x-coordinate, and (-5,2) is the original point, not the reflected one."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "62114ef53f8f1eb7e01d3f562e29023a",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

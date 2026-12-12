@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-1-q0",
+  "output": {
+    "answer_index": -1,
+    "reason": "Multiplying both sides by 12 gives 3(x+1) = 4(x-2) + 12, so 3x+3 = 4x+4, which gives x = -1. Check: LHS = 0/4 = 0 and RHS = -3/3 + 1 = 0. None of the options (-5, 5, 11, -11) equals -1, so the question is broken and needs a corrected option."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ea5d73f0b21430f65ff3762a8953b96a",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

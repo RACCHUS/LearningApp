@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Same-side interior angles between parallel streets are supplementary, so (2x+15)+(x+30)=180, giving 3x+45=180 and x=45. Check: the angles are 105° and 75°, which sum to 180°. Option 0 is correct and no other option works."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a203ff6fed7a471836355b79ba2638ce",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

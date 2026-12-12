@@ -1,0 +1,50 @@
+{
+  "item": "obj-4-7-topup1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-effective-annual-rate",
+        "prompt": "A savings account pays 2.4% per year, compounded monthly. What is its effective annual rate, rounded to two decimal places?",
+        "options": [
+          "2.43%",
+          "2.40%",
+          "2.88%",
+          "2.52%"
+        ],
+        "correct_index": 0,
+        "explanation": "Monthly rate is 0.024/12 = 0.002. EAR = (1.002)^12 - 1 ≈ 0.02427, or 2.43%. Choosing 2.40% ignores compounding and just repeats the nominal rate.",
+        "misconceptions": [
+          "Thinks the effective rate equals the nominal rate and ignores compounding.",
+          "Multiplies the nominal rate by 1.2 or adds the monthly rate 12 times more than once, overstating growth.",
+          "Uses 2.4% compounded with the wrong number of periods, giving too large a result."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "((1+0.024/12)**12-1)*100",
+          "options": [
+            "2.43",
+            "2.40",
+            "2.88",
+            "2.52"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "3c28b8e6048c70e3bfa55b0ba97a4e35",
+    "batch": "aae5e69f-906d-438e-ae62-f6a071a7ed4d",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

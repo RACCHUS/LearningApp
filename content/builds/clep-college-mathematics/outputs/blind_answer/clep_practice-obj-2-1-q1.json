@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-1-q1",
+  "output": {
+    "answer_index": 2,
+    "reason": "Each of the 4 digits can be any of 10 values (0 to 9) and repetition is allowed, so the count is 10 x 10 x 10 x 10 = 10000. Option 2 is correct. Option 1 (5040) would be the count if digits could not repeat, and option 3 (9000) counts 4-digit codes with no leading zero, which the question does not require."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "274d5787e07980c02c13424677c85fad",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

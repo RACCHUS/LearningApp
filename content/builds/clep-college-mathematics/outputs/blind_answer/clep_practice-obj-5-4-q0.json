@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Corresponding sides are 4 to 6 and 10 to 15, giving 4/6 = 10/15 = 2/3. The rectangles are similar with ratio 2:3, so option 0 is correct. Option 1 is false because different lengths don't rule out similarity. Option 2 is false because similarity compares ratios, not differences. Option 3 is false because not all rectangles are similar."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "7db3fc2c3eb54860f0246a2cc5e427c0",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-4-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "A={1,2,3} is a subset of B={1,2,3,4}, and C={4,3,2,1} has the same elements as B, so B=C. Option 1 fails since A≠B, option 2 fails since B⊄A, and option 3 fails since C⊄A (4 is not in A)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "259ec10170cb4bf86b75bef0d8551479",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-7-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Both curves share the same center, so they have the same mean, which rules out options 2 and 3. The spread controls the shape: a tall, narrow normal curve has a small standard deviation, and a short, wide one has a large standard deviation. So Curve B, which is short and wide, has the larger standard deviation, making option 0 correct and option 1 false."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "77fb829a99cee70670b38c322e971198",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

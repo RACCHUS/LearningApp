@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-6-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "A and B are opposite ends of a diameter and C lies on the circle, so AB is a diameter and angle ACB is an inscribed angle subtending it. By Thales' theorem, it is a right angle, 90 degrees. Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "7d5bf1dd17b18c122d4e291f1c784f98",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

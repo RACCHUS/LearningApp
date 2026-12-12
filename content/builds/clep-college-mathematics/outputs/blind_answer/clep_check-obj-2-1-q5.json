@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-1-q5",
+  "output": {
+    "answer_index": 1,
+    "reason": "Mia is fixed in the first seat, so the remaining 4 friends can be arranged in the other 4 seats in 4! = 24 ways. Option 1 (24) is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c0ea76de9bbfb6a7cee2edbf46d0eb9a",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

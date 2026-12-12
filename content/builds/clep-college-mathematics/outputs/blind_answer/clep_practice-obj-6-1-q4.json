@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-1-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "The claim is a universal statement: every worker drives or takes the bus. Its negation is that at least one worker does neither, which is option 0. Option 1 is a stronger statement, not the negation, and options 2 and 3 are not logically equivalent to the negation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0265e80baca63528e67439251107743f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

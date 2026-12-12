@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-4-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The graph rises to a peak at (0, 6) and then falls, so it has a local maximum at x = 0. After x = 0 it keeps falling, so it is decreasing for x > 0. Option 1 is wrong because x = 0 is a peak, not a valley. Option 2 is wrong because the maximum is at x = 0, not x = 6, and the function is decreasing for x > 0. Option 3 is wrong because the graph falls after x = 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "08cbbae099d493fc140197074195456e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

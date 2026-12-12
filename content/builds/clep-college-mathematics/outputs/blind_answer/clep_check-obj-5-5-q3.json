@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Diameter = circumference / π = 44 / 3.14159 ≈ 14.01, which rounds to 14 feet. Option 0 is correct; the other options (7, 24, 4) do not match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8b082abaef26ae30658036f1b43ca0ed",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

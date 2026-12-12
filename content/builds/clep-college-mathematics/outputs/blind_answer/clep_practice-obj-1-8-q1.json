@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-8-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "A 3% annual decrease multiplies the population by 0.97 each year, so after t years P = 8000(0.97)^t. Option 1 models growth, option 2 uses the wrong base, and option 3 is linear rather than exponential, so only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "c84eefbc12304bec826db5c07fa0d890",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

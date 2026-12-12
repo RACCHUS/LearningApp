@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "f(0)=500, f(1)=500(1.04)=520, and f(2)=500(1.0816)=540.8, which rounds to 541. Option 0 matches exactly. Option 1 wrongly gives 540 for t=2, option 2 starts at 520, and option 3 uses linear growth of 4 per year rather than 4% compound growth."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "09dee0c7a3d6ef5a00b3b6ef339f9ba9",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

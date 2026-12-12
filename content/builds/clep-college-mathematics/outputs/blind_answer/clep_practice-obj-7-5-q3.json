@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The distance between -7.5 and -2 is |-2 - (-7.5)| = |5.5| = 5.5, which is option 0. Option 1 (9.5) is the sum of the magnitudes, not the distance. Options 2 and 3 are negative, and a distance cannot be negative."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b92efb8347d1e57ff7752db1cfa358b5",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

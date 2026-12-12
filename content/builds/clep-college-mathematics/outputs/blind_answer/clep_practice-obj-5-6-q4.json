@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-6-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Since MN is a diameter and P lies on the circle, angle MPN = 90° (Thales). Let angle PNM = y, so angle PMN = y + 40. Then (y + 40) + y = 90, giving y = 25 and angle PMN = 65°, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f4aa478dd329ba30c6dcf8a49c3bb2d0",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

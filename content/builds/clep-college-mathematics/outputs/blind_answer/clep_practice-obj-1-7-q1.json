@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-7-q1",
+  "output": {
+    "answer_index": 2,
+    "reason": "f(-x) = -x^3 + x + 2, while f(x) = x^3 - x + 2 and -f(x) = -x^3 + x - 2. Since f(-x) differs from both f(x) and -f(x) (the constant term 2 breaks oddness, and the x-terms break evenness), f is neither even nor odd. Option 0 is wrong because the constant term 2 is an even power of x. Option 1 is wrong because f(-x) does not equal f(x). Option 3 is wrong because f(-2) = -4, not -f(2) = -8."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1f99b7321bf6d02dec4106f330263129",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

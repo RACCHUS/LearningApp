@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "n(n+1) is the product of two consecutive integers, one of which is always even, so the product is always even. The other options are not always even: n+1 is odd when n is even, 2n+1 is always odd, and n+n+1 equals 2n+1, which is always odd. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "ab955df3e69ff8d10c5c5788c1e8f2f7",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

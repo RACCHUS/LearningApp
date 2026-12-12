@@ -150,6 +150,10 @@ def _norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", text.lower())
 
 
+def _option_norm(text: str) -> str:
+    return re.sub(r"[\s.,;:!?]+", "", text.lower())
+
+
 def _math_norm(text: str) -> str:
     """LaTeX with spacing and display variants removed, for reuse checks."""
     t = re.sub(r"\\(left|right|displaystyle)", "", text)
@@ -160,10 +164,20 @@ def _math_norm(text: str) -> str:
 MIN_REUSED_MATH = 8  # shorter expressions (x^2-4) recur by chance
 
 
+# Math between $...$, where an escaped \$ (a dollar sign inside math) is not a delimiter.
+_MATH = re.compile(r"(?<!\\)\$((?:\\\$|[^$])+?)(?<!\\)\$")
+# Notation that adds length but not content: a degree mark, thin spaces.
+_NOTATION = re.compile(r"\^\{?\\circ\}?|\\[,;! ]")
+
+
 def math_segments(prompt: str) -> list[str]:
-    """The $...$ expressions of a prompt, normalized, long enough to matter."""
-    segs = [_math_norm(m).rstrip(".,;:") for m in re.findall(r"\$([^$]+)\$", prompt)]
-    return [s for s in segs if len(s) >= MIN_REUSED_MATH]
+    """The $...$ expressions of a prompt, normalized, long enough to matter. A degree mark does
+    not count toward the length, so "$35^\\circ$" is as short as "35" (angles recur by chance),
+    and text between a plain money sign and the next math, which reads as words
+    ("5.Whatisitsvalueafter"), is not math."""
+    segs = [_math_norm(m).rstrip(".,;:") for m in _MATH.findall(prompt)]
+    return [s for s in segs if len(_NOTATION.sub("", s)) >= MIN_REUSED_MATH
+            and not re.search(r"(?<![\\A-Za-z{])[A-Za-z]{6,}", s)]
 
 
 def _lesson_text(lesson: dict) -> str:
@@ -416,7 +430,9 @@ def check_conceptual(item: dict) -> list[str]:
         problems.append(f"{iid}: correct_index out of range")
     if any(not o for o in options):
         problems.append(f"{iid}: an option is empty")
-    if len({_norm(o) for o in options}) != len(options):
+    # Spaces, case and punctuation do not make options different; math symbols do
+    # ("$x>2$" and "$x<2$" are different answers).
+    if len({_option_norm(o) for o in options}) != len(options):
         problems.append(f"{iid}: two options are the same")
     for o in options:
         if _COMBINED_OPTION.search(o.lower()):

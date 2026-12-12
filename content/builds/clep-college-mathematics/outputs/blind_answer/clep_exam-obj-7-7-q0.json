@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-7-7-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "1 square yard equals 9 square feet (3 ft × 3 ft). The floor is 180 ft², so it measures 180 ÷ 9 = 20 square yards. At $24 per square yard, the cost is 20 × $24 = $480, which is option 0. The other options come from incorrect conversions: $1,440 and $4,320 multiply by 3 or 9 without converting properly, and $160 divides by 9 instead of multiplying."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "bc146092a26ccaacb2ad0ae833b17f2b",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

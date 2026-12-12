@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-1-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The x-intercept is where P(h)=0: 18h-270=0 gives h=15, so option 0 (15 hours) is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2878e2659498beb128055f87ba0b1f46",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

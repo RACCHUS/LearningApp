@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-2-q4",
+  "output": {
+    "answer_index": 1,
+    "reason": "A 10% fall takes $500 to $450, and a 10% rise on $450 gives $495. Option 1 is the only correct value."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "27f7815150ada3561d8bfb6a554c3fc2",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

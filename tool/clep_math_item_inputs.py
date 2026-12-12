@@ -70,13 +70,40 @@ def accepted_prompts(pack: str, item_id: str) -> list[str]:
 
 
 def sound(pack: str, objective_id: str) -> list[dict]:
-    """Every sound question for an objective: its set and any top-ups (<id>-topupN)."""
+    """Every sound question for an objective: its set and any top-ups (<id>-topupN), less any
+    the assembler left out (content/builds/.../dropped.yaml: a check that overlaps what
+    learners see) and any the review did not approve (reviews/items.yaml)."""
+    dropped_path = BUILD / "dropped.yaml"
+    dropped = {r["source"] for r in (yaml.safe_load(dropped_path.read_text(encoding="utf-8")) or {}).get(
+        "held_out_dropped") or []} if dropped_path.exists() else set()
+    reviews_path = BUILD / "reviews/items.yaml"
+    if reviews_path.exists():
+        dropped |= {r["source"] for r in (yaml.safe_load(reviews_path.read_text(encoding="utf-8")) or {}).get(
+            "questions") or [] if r["verdict"] != "approved"}
     out = []
     for path in sorted((BUILD / "outputs" / pack).glob(f"{objective_id}*.json")):
         stem = path.stem
         if stem == objective_id or stem.startswith(f"{objective_id}-topup"):
-            out += [q for _, q in cb.sound_questions(json.loads(path.read_text(encoding="utf-8")))]
+            out += [q for n, q in cb.sound_questions(json.loads(path.read_text(encoding="utf-8")))
+                    if f"{pack}:{stem}:q{n}" not in dropped]
     return out
+
+
+def seen_math(objective_id: str, prompts: list[str]) -> list[str]:
+    """The longer expressions learners meet for this objective (its lesson and the given
+    questions), which a check may not reuse (tool/verify_held_out_items.py)."""
+    import verify_held_out_items as ho
+
+    manifest = yaml.safe_load((ROOT / "content/clep_college_mathematics.yaml").read_text(encoding="utf-8"))
+    code = objective_id[4:].replace("-", ".")
+    lessons = [lesson for d in manifest["domains"] for o in d["objectives"] if o["code"] == code
+               for lesson in o["lessons"]]
+    segs: list[str] = []
+    for text in [ho._lesson_text(lesson) for lesson in lessons] + prompts:
+        for seg in re.findall(r"(?<!\\)\$((?:\\\$|[^$])+?)(?<!\\)\$", text):
+            if ho.math_segments(f"${seg}$") and seg not in segs:
+                segs.append(seg)
+    return segs
 
 
 def sent(pack: str) -> bool:
@@ -88,7 +115,12 @@ def topups(n: int) -> dict[str, list[dict]]:
     lesson_inputs = yaml.safe_load((BUILD / "inputs/clep_lesson.yaml").read_text(encoding="utf-8"))["items"]
     base = {p: {i["id"]: i["inputs"] for i in yaml.safe_load(
         (BUILD / "inputs" / f"{p}.yaml").read_text(encoding="utf-8"))["items"]} for p in ("clep_practice", "clep_check")}
-    out: dict[str, list[dict]] = {"clep_practice": [], "clep_check": []}
+    out: dict[str, list[dict]] = {"clep_practice": [], "clep_check": [], "clep_exam": []}
+    base["clep_exam"] = {i["id"]: i["inputs"] for i in yaml.safe_load(
+        (BUILD / "inputs/clep_exam.yaml").read_text(encoding="utf-8"))["items"]}
+    dropped_path = BUILD / "dropped.yaml"
+    exam_short = dict(((yaml.safe_load(dropped_path.read_text(encoding="utf-8")) or {}).get("exam_short") or {})
+                      if dropped_path.exists() else {})
     for item in lesson_inputs:
         oid = item["id"]
         lesson = json.loads((BUILD / "outputs/clep_lesson" / f"{oid}.json").read_text(encoding="utf-8"))["output"]
@@ -107,10 +139,26 @@ def topups(n: int) -> dict[str, list[dict]]:
         if short > 0:
             # Ask about the concepts with fewest checks; the check pack wants each given concept asked.
             chosen = sorted(slugs, key=lambda s: (covered[s], slugs.index(s)))[:short]
+            seen = seen_practice + [q["prompt"] for q in checks]
+            math = seen_math(oid, seen)
             out["clep_check"].append({"id": f"{oid}-topup{n}", "inputs": {
                 **base["clep_check"][oid], "count": str(short),
                 "concepts": [line for line, s in zip(concept_lines, slugs) if s in chosen],
-                "avoid": "\n".join(f"- {one_line(p)}" for p in seen_practice + [q["prompt"] for q in checks])}})
+                "avoid": "\n".join(f"- {one_line(p)}" for p in seen)
+                + ("\n\nExpressions from the lesson and these questions; a check must not use any of them, "
+                   "and must not repeat their wording:\n" + "\n".join(f"- ${m}$" for m in math) if math else "")}})
+    # Practice-exam domains short of their quota: one more candidate (with a spare) from each of
+    # the domain's objectives with the fewest approved, until the shortfall plus one is asked for.
+    for domain, missing in sorted(exam_short.items()):
+        prefix = f"obj-{str(domain).split('.')[0]}-"
+        ids = [i["id"] for i in lesson_inputs if i["id"].startswith(prefix)]
+        ids = sorted(ids, key=lambda oid: len(sound("clep_exam", oid)))  # stable: outline order breaks ties
+        for oid in ids[:int(missing) + 1]:
+            seen = [q["prompt"] for q in json.loads((BUILD / "outputs/clep_lesson" / f"{oid}.json").read_text(
+                encoding="utf-8"))["output"]["questions"]]
+            seen += [q["prompt"] for q in sound("clep_practice", oid) + sound("clep_exam", oid)]
+            out["clep_exam"].append({"id": f"{oid}-topup{n}", "inputs": {
+                **base["clep_exam"][oid], "count": "1", "avoid": "\n".join(f"- {one_line(p)}" for p in seen)}})
     return out
 
 

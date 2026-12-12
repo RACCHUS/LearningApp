@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-8-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Option 0 describes doubling every hour, which is exponential growth (multiplicative change). Option 1 is linear (constant addition per hour), option 2 is linear (constant rate per minute), and option 3 is linear (constant 2 miles added each week). Only option 0 is exponential, so exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3229f82fe629d6e66bb945072164a404",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

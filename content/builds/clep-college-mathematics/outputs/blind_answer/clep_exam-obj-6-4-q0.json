@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-6-4-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Each of the 5 toppings can either be included or left out, so there are 2^5 = 32 possible subsets, including the empty set and the full set. Option 0 (32) is correct; the other options are wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a3512671a0a18ef9b54b0be7d2318330",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

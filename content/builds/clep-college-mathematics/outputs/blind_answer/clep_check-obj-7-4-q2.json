@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-4-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "360 = 2^3 · 3^2 · 5 (8 × 9 × 5 = 360), and every factor is prime. Option 1 also multiplies to 360 but uses 10, which is not prime, so it is not a prime factorization. Options 2 and 3 give 2^3·3·5^2 = 600 and 2^2·3^3·5 = 540, which are not 360."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "424ebeebc930f9eb4095bc723e789d9e",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

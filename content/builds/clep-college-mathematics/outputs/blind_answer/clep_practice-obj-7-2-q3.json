@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-2-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "3 shirts at $12 is $36, and 2 hats at $9 is $18. Together that is $54, and subtracting the $6 coupon gives $48. Only option 0 ($48) matches, so the question is sound."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "11c3c4a452a241195952750d1255e3d4",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

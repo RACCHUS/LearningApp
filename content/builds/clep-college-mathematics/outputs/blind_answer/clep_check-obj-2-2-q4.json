@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-2-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "A permutation counts arrangements where order matters. Seating 4 of 10 people in 4 distinct chairs in a row is ordered, so it is a permutation, P(10,4). The other options are combinations because order does not matter: a team (option 1), raffle winners sharing the same prize (option 2), and fruits in a bag (option 3)."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "bfe072370883c331a1b7bc37375cc633",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

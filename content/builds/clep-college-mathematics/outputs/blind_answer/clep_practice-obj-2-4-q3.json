@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-4-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Driving and taking the bus are mutually exclusive, so P(drive or bus) = P(drive) + P(bus) = 28/50 + 22/50 = 50/50 = 1. Option 0 is correct. Option 1 multiplies the probabilities, which is wrong for mutually exclusive events. Option 2 gives 6/50, and option 3 gives only 22/50, so neither matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a6de83dda6a91183e58bf11a387ef686",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

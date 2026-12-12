@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-5-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "Simple interest is I = P × r × t. Here P = 4800, r = 0.075, and t = 120/360 = 1/3. So I = 4800 × 0.075 × (1/3) = 360 × (1/3) = 120, which matches option 0 ($120). No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "1183f0ec45ca053a4c4f9ffa36cfdbf4",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-2-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Following order of operations: 3^2 = 9, then 48 ÷ 6 = 8, then 8 · 2 = 16, and finally 16 + 9 = 25. That matches option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "995aeccc6b2add02a179d50d4df7260e",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

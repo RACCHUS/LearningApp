@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-4-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The increase is 290 - 250 = 40 workers. As a percentage of last year's 250 workers, that is 40/250 = 0.16, or 16%. Option 0 matches, and no other option does."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "99c346ad34ad7bea66c2c1fb9b03bd09",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

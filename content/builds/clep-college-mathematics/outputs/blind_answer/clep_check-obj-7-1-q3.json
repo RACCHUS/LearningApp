@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The decimal 0.1010010001... has an infinite number of digits and never settles into a repeating block, because the number of zeros between 1s keeps growing. A non-terminating, non-repeating decimal is irrational, so option 0 is correct. Option 1 is wrong because the question states there is no repeating pattern. Option 2 is wrong because using only 0 and 1 does not make a number rational. Option 3 is wrong because the number is not an integer, since it lies strictly between 0 and 1."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "54513efc0d7f066c75a8e67ad76b3b1b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

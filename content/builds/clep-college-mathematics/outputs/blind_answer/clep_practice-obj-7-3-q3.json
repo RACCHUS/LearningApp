@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "A number is divisible by 6 if it is even and its digits sum to a multiple of 3. 4,716 is even and its digits sum to 18, which is divisible by 3, so 4,716 = 6 × 786. The others fail: 4,718 has digit sum 20, 4,725 is odd, and 4,712 has digit sum 14."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "944452f1544a385f2c11935fec31a47a",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

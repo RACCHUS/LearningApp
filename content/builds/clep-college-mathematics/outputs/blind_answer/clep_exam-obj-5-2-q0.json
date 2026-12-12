@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The rectangle is 12 × 9 = 108 ft². The triangular alcove is ½ × 9 × 4 = 18 ft². The total floor area is 108 + 18 = 126 ft², and at $3 per ft² the cost is 126 × 3 = $378, which is option 0. Option 1 ($324) omits the alcove, option 2 (126) is the area without the price, and option 3 ($342) matches no correct calculation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "da4a618ea3e08cb388d9d1f16c2bc687",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

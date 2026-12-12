@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-1-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "When two lines cross, the angle directly opposite (the vertical angle) is equal in measure to the given angle, so it is 52°. The other angles formed are supplementary (128°), and 38° and 308° do not match the vertical angle. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b0e75f4c71e1da3d6f93fd3b7e41d6c5",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

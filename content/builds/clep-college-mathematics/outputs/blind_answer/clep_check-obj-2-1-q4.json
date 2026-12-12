@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-1-q4",
+  "output": {
+    "answer_index": 1,
+    "reason": "The first digit has 8 allowed choices (2 through 9, since 0 and 1 are excluded). Each of the other 4 digits can be any of 10 digits, since repeats are allowed. The total is 8 × 10^4 = 80000, which is option 1. The other options are wrong: 100000 ignores the restriction, 90000 excludes only one digit, and 30240 is a permutation count that does not fit this problem."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "38de3c9152dba8f88a1eeb9869673fba",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

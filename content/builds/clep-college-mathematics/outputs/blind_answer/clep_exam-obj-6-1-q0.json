@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-6-1-q0",
+  "output": {
+    "answer_index": 1,
+    "reason": "The sign says P and Q, where P is 'members may bring a guest' and Q is 'members may use the pool'. By De Morgan's law, the negation of P and Q is not-P or not-Q, which is option 1. Option 0 uses 'and' and so negates both claims at once, which is too strong. Option 2 keeps 'or' without negating anything, and option 3 negates only the guest part."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9a3b44f72e3a50f016e3a42cb030e561",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

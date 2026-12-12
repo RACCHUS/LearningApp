@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Points that fall from left to right show a negative association: as temperature (x) rises, soup sales (y) fall. Option 0 states this. Option 1 describes a positive association, which contradicts the falling points. Option 2 claims no relationship, but the trend is clear. Option 3 claims causation, which a scatterplot cannot prove."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4f904b9722f4c1a3a46eb3782205d44d",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

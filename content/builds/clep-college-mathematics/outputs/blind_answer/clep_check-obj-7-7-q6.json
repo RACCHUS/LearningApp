@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-7-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "The width 1.2 m has 2 significant figures (measured to the nearest tenth). 1.2 × 3.281 = 3.9372 ft, which rounds to 3.9 ft at 2 significant figures. Option 1 keeps too many digits, option 3 (3.94 ft) has 3 significant figures, and option 2 (4 ft) has only 1. So option 0 is the only sensible choice."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0c0c0937ab4568a7c95b9a1cf24e6ed1",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

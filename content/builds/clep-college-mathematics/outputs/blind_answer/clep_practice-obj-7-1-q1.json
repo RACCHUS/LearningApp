@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The square root of 49 equals 7, an integer, which is rational since it can be written as 7/1. Option 0 correctly states this. Option 1 is wrong because a square root sign does not make a number irrational. Option 2 is wrong because 49 being a non-fraction does not imply irrationality. Option 3 is wrong because rational numbers are real numbers."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b5cf65f186a332fcf05c30bd9cfaf714",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

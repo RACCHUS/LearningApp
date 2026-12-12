@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-3-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The vertical axis is where d = 0, the moment the tank was filled. W(0) = 500 means the tank held 500 gallons at filling. Option 1 confuses the water level with time, option 2 describes a rate that the single crossing point does not show, and option 3 misreads d = 0 as 500 days ago."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b22e5abac8ca60ce7d8c1f7012afd07b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

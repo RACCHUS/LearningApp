@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-6-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The clock face has 12 hour marks, so each hour spans 360°/12 = 30°. Moving the hour hand from 12 to 4 covers 4 hours clockwise, giving 4 × 30° = 120°. Option 3 (240°) is the reflex angle going the other way round, but the standard reading is the smaller clockwise turn, so only option 0 is intended."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "be0c27afc19eb0cc745277dc20e1721a",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

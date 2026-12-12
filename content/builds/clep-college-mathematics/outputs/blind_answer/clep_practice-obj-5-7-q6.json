@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-7-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Sector area = (60/360)·πr² = πr²/6. Setting πr²/6 = 24π gives r² = 144, so r = 12 cm. Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a24483ee3dbbf50fff73a9eca7e91912",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

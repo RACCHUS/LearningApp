@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-4-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The values 8, 9, 9, 10, 8, 11, 12, 10 have counts 8:2, 9:2, 10:2, 11:1, 12:1. Three values share the highest frequency of 2, so the modes are 8, 9 and 10. Option 0 is correct; option 1 omits 8 and 10, option 2 is wrong because a mode exists, and option 3 is wrong because 12 appears only once."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "e0991119c338e8ca6aee657db2fb6c50",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

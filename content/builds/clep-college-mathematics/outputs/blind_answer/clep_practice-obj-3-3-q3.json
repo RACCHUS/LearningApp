@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-3-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "In a scatterplot the point (x, y) gives the x-value first and the y-value second. Here x is weekly study hours and y is quiz score, so (6, 85) means a student studied 6 hours and scored 85. Option 1 swaps the variables, option 2 misreads the point as a count, and option 3 claims causation, which a single point cannot show."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "451f2d1f62f34920c623338fae2b92cf",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

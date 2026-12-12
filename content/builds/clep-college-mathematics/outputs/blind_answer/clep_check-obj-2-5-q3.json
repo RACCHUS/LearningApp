@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The die and coin are independent, so P(rolling a 6 and tails) = P(6) × P(tails) = (1/6) × (1/2) = 1/12, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "043ba83f65b1c8ba4b50bc57161e05f1",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-4-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "The plan costs a flat $20 for up to 5 GB, so C(g)=20 for g≤5. Above 5 GB, the extra charge applies only to the (g−5) GB beyond the included allowance, giving C(g)=20+8(g−5) for g>5. Option 0 matches this. Option 1 drops the base fee, option 2 charges for all g GB instead of only the extra ones, and option 3 uses the wrong formula for g≤5."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a2639ffaca8a3a586be38c428efff76f",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

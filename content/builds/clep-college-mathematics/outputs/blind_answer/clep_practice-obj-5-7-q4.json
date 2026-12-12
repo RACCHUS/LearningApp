@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-7-q4",
+  "output": {
+    "answer_index": 0,
+    "reason": "Arc length s = rθ, so θ = s/r = 6π/12 = π/2 radians, which equals 90°. Option 0 is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9b729a17dba8265ae54513fa985c32fe",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

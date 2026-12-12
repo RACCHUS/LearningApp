@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-2-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Trapezoid area is (a+b)/2 × h. Here (7+11)/2 = 9, so 9h = 90 and h = 10 m, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "08c26fa6823cfe6972438a00e8291f74",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

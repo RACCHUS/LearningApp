@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-1-q1",
+  "output": {
+    "answer_index": 1,
+    "reason": "The manager's statement is 'not closed on Monday', so its negation is 'closed on Monday'. Option 1 states exactly that. Option 3 ('not open on Monday') is a different claim, since a store can be neither open nor closed, so it is not the negation."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "152099f8eb50de8c826740a386c59031",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

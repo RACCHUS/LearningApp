@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-4-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The loss is cost minus selling price: $225 - $180 = $45. As a percent of the cost: $45 / $225 = 0.20 = 20%. Option 0 is correct. Option 2 (45%) is the dollar loss, not a percent of cost."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "aa15f1c524fcd3e3651b449f3010f960",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

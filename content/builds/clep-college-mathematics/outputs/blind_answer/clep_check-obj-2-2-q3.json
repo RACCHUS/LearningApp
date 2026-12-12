@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-2-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "C(6,6) = 6!/(6!·0!) = 1, and the last entry in row 6 of Pascal's triangle (1, 6, 15, 20, 15, 6, 1) is 1. Option 0 is the only match; 6, 36 and 720 are incorrect."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "79692362cfdb2a402b80954863018d81",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

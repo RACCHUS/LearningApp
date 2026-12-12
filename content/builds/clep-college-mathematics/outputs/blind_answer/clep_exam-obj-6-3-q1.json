@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-6-3-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "From 'If the power is out, the lights are off' (P → L) and 'The lights are not off' (¬L), modus tollens gives ¬P: the power is not out. Option 1 does not follow, option 2 contradicts the second premise, and option 3 is wrong because a conclusion does follow."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8a6218a2ef61db001e89c26b2a2e5fae",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

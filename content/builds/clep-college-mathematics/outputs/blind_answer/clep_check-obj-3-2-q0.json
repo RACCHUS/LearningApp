@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-2-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The known uses add to 32% + 18% + 27% = 77%, so the remaining share for other uses is 100% - 77% = 23%, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2c761b597771095803cf5192be3facb3",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

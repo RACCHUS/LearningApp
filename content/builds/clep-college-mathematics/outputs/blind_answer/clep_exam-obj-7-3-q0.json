@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-7-3-q0",
+  "output": {
+    "answer_index": -1,
+    "reason": "The number is 45d0, which is already divisible by 5 because it ends in 0. Divisibility by 3 requires 9 + d to be a multiple of 3, so d must be 0, 3, 6 or 9. Both option 0 (4500) and option 3 (4530) work, so the question has two correct answers and must be fixed."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b196ff264bb0752aa72a2730fd5f4e08",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

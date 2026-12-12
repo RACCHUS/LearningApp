@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-6-q4",
+  "output": {
+    "answer_index": -1,
+    "reason": "Exactly one activity = 29, which matches no option. Region counts: all three = 2; hiking and biking only = 4; hiking and swimming only = 3; biking and swimming only = 2. Hiking only = 20-(4+2+3)=11; biking only = 18-(4+2+2)=10; swimming only = 15-(3+2+2)=8. Total 11+10+8=29. The options 27, 30, 25 and 33 are all wrong, so the question is broken."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "19a731f842c1df5c62022cd7e0bf78a4",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

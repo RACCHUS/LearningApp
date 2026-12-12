@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-7-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "APR is the stated nominal annual rate. It does not include the effect of monthly compounding. With 18% APR compounded monthly, each month adds 1.5%, and the true yearly growth is about 19.56%, so option 1 is wrong. Option 2 gives the monthly rate, not the 18% figure, and option 3 is not what APR measures."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "6b45ff4f828a489073acdd9a0a0c34d6",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

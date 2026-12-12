@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-1-q0",
+  "output": {
+    "answer_index": 1,
+    "reason": "Choosing one sandwich (5 ways), one soup (3 ways) and one drink (4 ways) gives 5 × 3 × 4 = 60 different lunches, which is option 1. None of the other options match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d52d12ff373ff58713c0f82e51292874",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

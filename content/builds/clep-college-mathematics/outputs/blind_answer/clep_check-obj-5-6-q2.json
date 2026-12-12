@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-6-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "By the inscribed angle theorem, an inscribed angle equals half its intercepted arc, so arc XZ = 2 × 35° = 70°. This matches option 0 and no other option."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "9ba1a778ebdd48f391d6213a05b14a4b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

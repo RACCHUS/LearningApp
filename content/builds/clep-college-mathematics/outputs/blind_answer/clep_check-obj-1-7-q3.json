@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-7-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The graph of x = y^2 - 5 is symmetric about the x-axis because replacing y with -y gives x = (-y)^2 - 5 = y^2 - 5, which is the same equation. Option 1 (y = x^2 - 5) is symmetric about the y-axis, not the x-axis. Option 2 (y = x^3) is symmetric about the origin, and option 3 (y = |x| + 1) is symmetric about the y-axis. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "4779f6f5a8c5950b5fd77d9923b8bbe8",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

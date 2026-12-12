@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-5-2-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The trapezoid area is (base1 + base2)/2 × height = (9 + 15)/2 × 7 = 12 × 7 = 84 ft², which matches option 0. The other options do not match: 105 ft² and 168 ft² are too large, and 63 ft² is 9 × 7, which ignores the second base."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0bf65fd8a30c175553a81ff04242bb5a",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

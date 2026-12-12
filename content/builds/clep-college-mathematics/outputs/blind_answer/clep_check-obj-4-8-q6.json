@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-8-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "With continuous compounding, A = Pe^(rt). Doubling requires e^(0.05t) = 2, so t = ln(2)/0.05 ≈ 13.86, which rounds to 13.9 years (option 0). Option 1 (14.2) is the answer for annual compounding, 1.05^t = 2, so it is a distractor. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3e7c08b8013d6da107f8a47ea8833d47",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

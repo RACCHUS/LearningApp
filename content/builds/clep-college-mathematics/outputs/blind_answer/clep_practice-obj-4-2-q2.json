@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-4-2-q2",
+  "output": {
+    "answer_index": 1,
+    "reason": "A 15% increase on $300 adds 0.15 × 300 = $45, giving $345. Option 1 is correct; option 0 is a 5% increase and the others do not match."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0720c47f44ea7ab7993585820934abf4",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

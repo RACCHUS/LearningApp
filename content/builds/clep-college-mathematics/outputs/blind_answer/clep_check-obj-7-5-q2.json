@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-5-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "The absolute value of any real number is never negative, so |x| >= 0 holds for every real x. Option 1 fails for negative x (e.g., x=-2), option 2 fails at x=0, and option 3 fails for positive x (e.g., x=2). Only option 0 is true for every real number."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "db48a94b5a5a2825efe0fd4531fe34a0",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

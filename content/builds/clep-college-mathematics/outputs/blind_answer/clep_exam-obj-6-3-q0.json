@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-6-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The manager's statement is NOT (late OR wrong), which by De Morgan's law equals (NOT late) AND (NOT wrong). Option 0, 'The report is not late, and the data is not wrong', matches this exactly. Option 1 uses OR instead of AND, which is not equivalent: it would be true if only one of the two were false. Options 2 and 3 are not equivalent to the original either."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d32d8cf4c1e5d4fb056894857a56dcfe",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

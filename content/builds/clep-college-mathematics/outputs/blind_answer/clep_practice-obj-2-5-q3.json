@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-5-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Two events are independent when P(bike | car) equals P(bike). Here P(bike) = 40% overall, but P(bike | car) = 25%. Since 25% is not 40%, owning a bike and owning a car are not independent. Option 1 and 2 wrongly treat independence as a matter of percent size or being less, and option 3 wrongly claims mutual exclusion, which would require no overlap at all (0%), but 25% of car owners do own bikes."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b6fa1d759dc73b24ffddafc0de5b87df",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

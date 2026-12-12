@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-1-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Growth from 2000 to 2020 is the 2020 population minus the 2000 population: 15,100 - 12,400 = 2,700, which matches option 0. Option 1 is the growth from 2010 to 2020, option 2 is the growth from 2000 to 2010, and option 3 is not a valid difference."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "2bc8ec5ba8942ff6bd14d69514ef1109",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

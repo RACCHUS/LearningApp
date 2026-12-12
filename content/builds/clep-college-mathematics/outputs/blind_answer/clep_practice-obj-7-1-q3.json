@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Every integer n can be written as n/1, so it is rational. Option 1 is false because rationals like 1/2 are not integers. Option 2 is false because irrational numbers such as sqrt(2) are real but not rational. Option 3 is false because no irrational number is an integer, since all integers are rational. Only option 0 is true."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d6713cf13f714bc04702a547e51ef5fa",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

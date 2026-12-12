@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-3-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "The level was 500 liters at 8 AM and 440 liters at noon. The change is 440 - 500 = -60, so it fell by 60 liters. The 380 reading at 10 AM is a distractor and does not affect the 8 AM to noon change. Only option 0 matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5c78602db0362d098a5d370ef4eb249b",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

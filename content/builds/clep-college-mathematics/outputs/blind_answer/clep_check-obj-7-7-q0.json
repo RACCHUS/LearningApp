@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-7-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "1 yard is 36 inches, so 4.5 yards is 4.5 × 36 = 162 inches. Option 0 (162 in) is correct. The other options are wrong: 13.5 in and 0.125 in come from wrong operations, and 54 in is 1.5 yards."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cd02e95f502ad72538be0d14bf2a6a05",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "item": "obj-6-5-topup1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-venn-region-shading",
+        "prompt": "A three-circle Venn diagram shows sets A, B and C inside a box U. Which part of the diagram is shaded for $(A \\cap B) \\setminus C$, meaning in both A and B but not in C?",
+        "options": [
+          "The part where A and B overlap, outside circle C",
+          "The part where all three circles overlap",
+          "Everything inside A and B, including circle C",
+          "The part of A outside both B and C"
+        ],
+        "correct_index": 0,
+        "explanation": "$A \\cap B$ is the overlap of A and B. Then we remove anything that is in C. That leaves the overlap of A and B that lies outside circle C. The most tempting wrong answer is the center where all three overlap, which is in C and so is removed.",
+        "misconceptions": [
+          "Confuses 'not in C' with 'in C' and picks the triple overlap",
+          "Ignores the 'not in C' condition and keeps the whole A and B overlap",
+          "Reads the expression as only A, dropping the intersection with B"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "b8e60c652d632fded4a46a1291a48b90",
+    "batch": "aae5e69f-906d-438e-ae62-f6a071a7ed4d",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-1-7-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "For an even function, f(-x) = f(x). Since f(2) = 5, the graph contains (2,5) and by symmetry (-2,5). Since f(-4) = 1, it contains (-4,1) and by symmetry (4,1). So the pair (-2,5) and (4,1) is on the graph, which is option 0. Options 1 and 2 flip the signs of the outputs, and option 3 gives (4,-1), which would require f(4) = -1, contradicting f(4) = f(-4) = 1."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "20afed6116485b1a9052a4a770689aa0",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

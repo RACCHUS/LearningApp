@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-2-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "A counterexample must be a prime number that is not odd. 2 is prime and even, so it breaks the statement. 9 and 15 are not prime, so they cannot be counterexamples, and 3 is prime and odd, so it supports the statement rather than contradicting it."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "f7abb8b378f2914b0093359a17d94026",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

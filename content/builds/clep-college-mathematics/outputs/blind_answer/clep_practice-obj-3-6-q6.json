@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-3-6-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Consistency means less spread. Machine 1's bags range over 10 g (495 to 505), while Machine 2's range over 100 g (450 to 550), so Machine 1 is more consistent. Option 0 gives this conclusion with the correct measure, the standard deviation. The data given is only the ranges, so strictly the SD comparison is inferred from the much narrower spread, but it is the intended answer. Option 1 reverses the logic, option 2 wrongly says Machine 1's range is larger, and option 3 ignores the spread entirely."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "90dcdf575b139ae5cd56601e98717148",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

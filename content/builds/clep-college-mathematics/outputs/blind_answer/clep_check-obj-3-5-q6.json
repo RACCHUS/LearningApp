@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-5-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "With the new member, there are six values: 30, 32, 34, 36, 38, 80. The median is the average of the middle two, (34+36)/2 = 35, so it rises by 1 (a little). The mean goes from 170/5 = 34 to 250/6 ≈ 41.7, a rise of about 7.7 (a lot). Option 0 matches; the others are wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "afaab621c928484d930ef32a32ddd9be",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-7-1-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Under the usual school convention, the natural numbers are 1, 2, 3, ... and the whole numbers are 0, 1, 2, 3, ... So 0 is a whole number but not a natural number. Option 1 is both, option 2 (-1) is neither, and option 3 (1/2) is neither. The question depends on the convention that natural numbers start at 1; if 0 were counted as natural, no option would fit."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d78005183eef09da5fff7911738632ee",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

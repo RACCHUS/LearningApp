@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-7-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Sector area = (120/360)·π·r² = (1/3)πr². Setting this equal to 48π gives r² = 144, so r = 12 inches, which is option 0. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "30fefc2f15e4a2f7eeb3ad32081157ef",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

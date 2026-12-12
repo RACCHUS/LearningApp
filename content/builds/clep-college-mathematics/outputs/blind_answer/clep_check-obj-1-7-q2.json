@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-7-q2",
+  "output": {
+    "answer_index": 0,
+    "reason": "Option 0, y = x^3 - 4x, is odd because f(-x) = -x^3 + 4x = -f(x), so its graph is symmetric about the origin. It is not even, since f(-x) ≠ f(x), so it is not symmetric about the y-axis. Option 1 (x^4 - 4x^2) and option 2 (x^2 - 4) are even, so they are symmetric about the y-axis but not the origin. Option 3 (x^3 - 4) is neither: f(-x) = -x^3 - 4, which equals neither f(x) nor -f(x). Exactly one option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "a28d4048fcfb594af66392703e533d31",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

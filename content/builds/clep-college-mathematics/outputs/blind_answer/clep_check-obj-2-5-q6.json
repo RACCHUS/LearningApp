@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-2-5-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Each worker is in one department only, so A and B cannot both occur: P(A and B) = 0, which means they are mutually exclusive. Independence would require P(A and B) = P(A)P(B) = 0.06, which is not 0, so they are not independent. Option 0 is correct. Option 1 wrongly claims independence, option 2 wrongly claims independence from the product, and option 3 wrongly says they are not mutually exclusive."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "34be7b0f424ebd2286bbaa4723abce30",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-8-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "A quantity starting at 300 that grows 8% each step has the exponential model y = 300(1.08)^t. Option 0 matches this. Option 1 uses 0.08 as the base, which is not growth. Option 2 uses 0.92, which is 8% decay. Option 3 is linear growth, not compound growth. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d0f35ba5f9d07db0636a564b3f7cbd6f",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

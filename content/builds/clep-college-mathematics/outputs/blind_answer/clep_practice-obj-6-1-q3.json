@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-1-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Three statements give 2^3 = 8 truth-value rows. With p=F, q=T, r=F: q∧r = T∧F = F, so p∨(q∧r) = F∨F = F. Option 0 (8 rows; F) is correct and no other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "5a46c3e045b50d5ac332955360b49c96",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

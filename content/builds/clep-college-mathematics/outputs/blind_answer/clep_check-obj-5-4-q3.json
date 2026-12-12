@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-4-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The scale factor from the smaller quadrilateral to the larger is 15/9 = 5/3. Applying it to the other side gives 12 × 5/3 = 20 cm, which is option 0. No other option matches."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "3209aa11d12bd04ce9d54ba38e49e929",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

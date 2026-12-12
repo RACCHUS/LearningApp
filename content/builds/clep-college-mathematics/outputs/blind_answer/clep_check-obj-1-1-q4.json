@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-1-1-q4",
+  "output": {
+    "answer_index": 2,
+    "reason": "The tank starts with 90 gallons and loses 6 gallons each minute, so after x minutes the remaining amount is y = 90 - 6x, which is option 2. The other options are wrong: option 0 adds water instead of draining it, option 1 multiplies the starting volume by the rate, and option 3 has the wrong starting value and rate."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "b9dd4379b99623d97fd7ce599997d3fb",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

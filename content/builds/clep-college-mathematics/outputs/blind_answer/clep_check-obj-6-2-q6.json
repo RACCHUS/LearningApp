@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-6-2-q6",
+  "output": {
+    "answer_index": 0,
+    "reason": "Jo's claim is false because 25 ends in 5 but is not divisible by 10 (25 ÷ 10 = 2.5). The other options either do not end in 5 (30, 40, 12) or are divisible by 10, so 25 is the only number that shows Jo is wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "55bfd6b1c0dfd738e1c966a4a23663ab",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

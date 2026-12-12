@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-5-3-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "The hiker's displacement forms a right triangle with legs 8 km (east) and 15 km (north). The straight-line distance is sqrt(8^2 + 15^2) = sqrt(64 + 225) = sqrt(289) = 17 km, which is 17.0 km to the nearest tenth. Option 0 is correct; the other options are wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "23d2693e5576a36ab5c23913f8fec20e",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

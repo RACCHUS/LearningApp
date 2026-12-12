@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-2-1-q0",
+  "output": {
+    "answer_index": 1,
+    "reason": "By the multiplication principle, choosing one of 3 crusts, one of 5 sauces and one of 4 cheeses gives 3 × 5 × 4 = 60 different pizzas, which is option 1."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8de1a250f29ff05c21bf8950ffb050b3",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

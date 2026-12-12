@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-5-6-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "The central angle AOB = 116° equals the measure of the minor arc AB. Since C lies on the major arc, the inscribed angle ACB intercepts the minor arc AB, so ACB = 116°/2 = 58°, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "82967aae455a8f8de6dcfa5f597c5ecc",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

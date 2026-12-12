@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-3-6-q0",
+  "output": {
+    "answer_index": 0,
+    "reason": "A standard deviation of 30 minutes around a mean of 45 minutes is a large spread, so stay times are widely scattered. Option 1 does not follow, since a mean and SD don't tell us most members stay about 45 minutes. Option 2 is false because the mean of 45 means many stay longer than 30. Option 3 is not determined by the given statistics."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "0e18d50efe16288d63772c1191448a9b",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

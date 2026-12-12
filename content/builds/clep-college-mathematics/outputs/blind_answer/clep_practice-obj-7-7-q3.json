@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-7-7-q3",
+  "output": {
+    "answer_index": 0,
+    "reason": "Since 1 yd = 3 ft, 1 yd³ = 3³ ft³ = 27 ft³, so 2 yd³ = 2 × 27 = 54 ft³. Option 0 is correct; option 2 (18 ft³) wrongly multiplies by 3 rather than 3³, and options 1 and 3 are also wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "89a78787ffa41e41cd9a8e94d1132ec6",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

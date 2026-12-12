@@ -1,0 +1,20 @@
+{
+  "item": "clep_check-obj-4-6-q5",
+  "output": {
+    "answer_index": 0,
+    "reason": "Daily compounding gives a slightly higher final amount than monthly compounding. The effective annual rate is about 5.116% monthly versus about 5.127% daily, so the gain is only around 0.01% a year. Over 4 years that is a small rise, which makes option 0 correct and the others wrong."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "62692b6fdbd533a19966840e4e9c9dfb",
+    "batch": "87b5c528-f11e-49e6-9278-6bf3174304ba",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "clep_practice-obj-6-2-q0",
+  "output": {
+    "answer_index": 3,
+    "reason": "The sign is a promise of the form 'if you spend $50, then you get a free bag.' It is broken only when the condition is met but the promise is not kept. Spending $60 meets the condition, and getting no free bag breaks the promise, so option 3 is correct. Option 0 does not break the promise because the condition was not met. Options 1 and 2 keep the promise."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "839df94e2f3ad3132d387698751a1797",
+    "batch": "f1935078-015e-478d-b36f-56a2081a4dfc",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

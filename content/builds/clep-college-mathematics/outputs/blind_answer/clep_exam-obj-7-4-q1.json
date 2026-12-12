@@ -1,0 +1,20 @@
+{
+  "item": "clep_exam-obj-7-4-q1",
+  "output": {
+    "answer_index": 0,
+    "reason": "Class sizes are 60, 90, and 168. The GCF takes the lowest power of each prime shared by all three: 2^1 and 3^1, giving 2·3 = 6. Option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "d90fd76221e42ade6e9da2c85ddcb1b8",
+    "batch": "3e814162-c3a7-430b-9520-0a3752223e7a",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
