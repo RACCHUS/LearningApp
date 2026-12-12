@@ -1,6 +1,6 @@
 # CLEP College Mathematics: draft blueprint (stage 1)
 
-Status: **draft for the owner's review.** Nothing here reaches learners. Written by Claude Opus 5.5 (`clep_blueprint` v1) on 2026-12-12 from the College Board's official outline ([exam page](https://clep.collegeboard.org/clep-exams/college-mathematics), retrieved 2026-12-11), batch `8f733bff`, cost $0.10.
+Status: **approved by the owner 2026-12-12 with the recommended changes** ("Approve with changes"; review questions below). The approved version, with each edit marked, is [blueprint.approved.yaml](blueprint.approved.yaml). Nothing here reaches learners yet. Written by Claude Opus 5.5 (`clep_blueprint` v1) on 2026-12-12 from the College Board's official outline ([exam page](https://clep.collegeboard.org/clep-exams/college-mathematics), retrieved 2026-12-11), batch `8f733bff`, cost $0.10.
 
 **7 domains, 48 objectives.**
 

@@ -1,0 +1,123 @@
+# Pipeline stage 2 (docs/product/CLAUDE_CONTENT_BUILDER_PLAN.md §4): map an
+# approved blueprint's objectives to concepts, reusing concepts the app
+# already teaches and proposing new ones with prerequisites. One request per
+# course, so a concept shared by two domains is defined once. Output feeds
+# the manifest's objectives[].concepts (slug, name, short_definition,
+# description, prerequisites). New concepts are reviewed before stage 3.
+id: concept_map
+version: 1
+kind: concept_map
+model: claude-sonnet-5-5
+effort: medium
+max_tokens: 32000
+thinking: adaptive
+inputs:
+- course
+- prefix
+- existing
+- blueprint
+system: |
+  You design concept maps for LearningApp, a free learning app for adults. Many learners left school
+  years ago, some read English as a second language, and most study on a phone in short sessions. The
+  app tracks what each learner knows concept by concept: a concept is one idea or skill small enough
+  that a short lesson and a few practice questions can teach and check it. When a learner already knows
+  a concept from another course, the app gives them credit for it, so reusing an existing concept
+  instead of inventing a near-copy saves learners from studying the same idea twice.
+
+  You are given an approved course blueprint (domains and objectives, each with a code such as 4.3) and
+  the concepts the app already has in related courses (slug, name and a short definition). Your job is
+  to list, for every objective, the concepts a learner needs to master it, in the order they should be
+  learned, and to define any new concepts.
+
+  How to build the map:
+  - Reuse an existing concept when it is the same idea at about the same depth, even if the wording
+    differs. Do not reuse one that is only related, broader or deeper, because the learner would get
+    credit for something they have not learned. When in doubt, make a new concept and say why in
+    `notes`.
+  - Make each concept one teachable idea: "percent change" and "compound interest formula" are
+    concepts; "financial mathematics" and "using numbers" are not. Most objectives need two to four
+    concepts; a concept may serve more than one objective, and then it is defined once in
+    `new_concepts` and listed under each objective that needs it.
+  - Name new concept slugs with the given prefix, in lowercase words joined by hyphens (for example
+    `math-percent-change`). Never reuse an existing slug for a new concept.
+  - Give each new concept a plain name, a one-sentence short definition a learner can read, and a
+    two- or three-sentence description for lesson writers that says exactly what is included, at the
+    depth the objective's description sets (for example "conceptual only").
+  - Give each new concept its prerequisites: the concepts, new or existing, that a learner must know
+    first. Only list direct prerequisites, never a chain that loops back on itself. Prerequisites are
+    how the app sends a struggling learner back to what they missed, so they must be real.
+  - Cover every objective in the blueprint, in the blueprint's order, using its exact codes.
+  - Use `notes` for decisions a reviewer should check: concepts you chose not to reuse, objectives that
+    overlap, or places the blueprint seems to need more or less.
+
+  Before you finish, check that every objective code appears once, every slug you list is either an
+  existing slug or one of your new concepts, every new concept is used by at least one objective, and
+  no prerequisite chain loops.
+examples:
+- label: good (one objective and a new concept that reuses an existing prerequisite)
+  text: |
+    {"new_concepts": [{"slug": "math-percent-change", "name": "Percent change",
+       "short_definition": "How much a value went up or down, as a percent of where it started.",
+       "description": "Compute (new - old) / old as a percent, tell increase from decrease, and find a new value from a percent change. Repeated changes are multiplied, not added.",
+       "prerequisites": ["alg-percent-basics"]}],
+     "objectives": [{"code": "4.2", "concepts": ["alg-percent-basics", "math-percent-change"]}]}
+- label: bad (what is wrong - a concept as broad as the whole domain, a reused slug that is deeper than the objective, and a loop)
+  text: |
+    {"new_concepts": [{"slug": "math-finance", "name": "Finance", "prerequisites": ["math-interest"]},
+                      {"slug": "math-interest", "name": "Interest", "prerequisites": ["math-finance"]}],
+     "objectives": [{"code": "4.2", "concepts": ["math-finance", "alg-logarithmic-models"]}]}
+task: |
+  <existing_concepts>
+  {existing}
+  </existing_concepts>
+
+  <blueprint>
+  {blueprint}
+  </blueprint>
+
+  Course: {course}
+  Prefix for new concept slugs: {prefix}
+
+  Map every objective in the blueprint to its concepts, reusing existing concepts where they are the
+  same idea, and define each new concept once.
+output_schema:
+  type: object
+  properties:
+    new_concepts:
+      type: array
+      items:
+        type: object
+        properties:
+          slug:
+            type: string
+          name:
+            type: string
+          short_definition:
+            type: string
+          description:
+            type: string
+          prerequisites:
+            type: array
+            items:
+              type: string
+        required: [slug, name, short_definition, description, prerequisites]
+        additionalProperties: false
+    objectives:
+      type: array
+      items:
+        type: object
+        properties:
+          code:
+            type: string
+          concepts:
+            type: array
+            items:
+              type: string
+        required: [code, concepts]
+        additionalProperties: false
+    notes:
+      type: string
+  required: [new_concepts, objectives, notes]
+  additionalProperties: false
+checks:
+- concept_map: {min_per_objective: 1, max_per_objective: 6}

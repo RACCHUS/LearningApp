@@ -62,6 +62,7 @@ KNOWN_CHECKS = {
     "non_empty", "options_count", "options_unique", "misconceptions_count",
     "support_known", "sympy_verify", "banned_phrases",
     "equals_input", "count_between", "each_support_known", "facts_covered", "titles_unique",
+    "concept_map",
 }
 SCHEMA_KEYS = {"type", "properties", "required", "additionalProperties", "items", "enum", "anyOf"}
 
@@ -417,6 +418,67 @@ def repair_output(pack: dict[str, Any], output: Any) -> list[str]:
     return ["dropped the keyed option's misconception slot (one note per option was written)"]
 
 
+def concept_map_problems(output: dict[str, Any], inputs: dict[str, Any], arg: dict[str, Any]) -> list[str]:
+    """Stage 2: objective codes match the blueprint in order; every listed slug is
+    existing or newly defined; new slugs carry the prefix, are unique, new and
+    used; prerequisites are known and never loop."""
+    problems: list[str] = []
+    codes = re.findall(r"^Objective (\d+\.\d+):", _input_text(inputs.get("blueprint", "")), re.M)
+    existing = set(re.findall(r"^- ([a-z0-9-]+):", _input_text(inputs.get("existing", "")), re.M))
+    prefix = str(inputs.get("prefix", ""))
+    got = [str(o.get("code")) for o in output.get("objectives") or []]
+    if got != codes:
+        missing = [c for c in codes if c not in got]
+        extra = [c for c in got if c not in codes]
+        problems.append(f"objective codes do not match the blueprint in order (missing {missing}, extra {extra})")
+    new: dict[str, dict[str, Any]] = {}
+    for c in output.get("new_concepts") or []:
+        slug = str(c.get("slug", ""))
+        if slug in new:
+            problems.append(f"new concept {slug} is defined twice")
+        if slug in existing:
+            problems.append(f"new concept {slug} reuses an existing slug")
+        if not re.fullmatch(re.escape(prefix) + r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+            problems.append(f"new concept {slug!r} does not start with {prefix!r} or is not lowercase-hyphenated")
+        new[slug] = c
+    known = existing | set(new)
+    used: set[str] = set()
+    low, high = arg.get("min_per_objective", 1), arg.get("max_per_objective", 99)
+    for o in output.get("objectives") or []:
+        concepts = o.get("concepts") or []
+        if not low <= len(concepts) <= high:
+            problems.append(f"objective {o.get('code')}: {len(concepts)} concepts, expected {low} to {high}")
+        if len(set(concepts)) != len(concepts):
+            problems.append(f"objective {o.get('code')} lists a concept twice")
+        unknown = [c for c in concepts if c not in known]
+        if unknown:
+            problems.append(f"objective {o.get('code')} lists unknown concepts {unknown}")
+        used.update(concepts)
+    unused = sorted(set(new) - used)
+    if unused:
+        problems.append(f"new concepts no objective uses: {unused}")
+    for slug, c in new.items():
+        bad = [p for p in c.get("prerequisites") or [] if p not in known or p == slug]
+        if bad:
+            problems.append(f"{slug} has unknown or self prerequisites {bad}")
+    state: dict[str, int] = {}
+
+    def visit(slug: str, path: list[str]) -> None:
+        if state.get(slug) == 2 or slug not in new:
+            return
+        if state.get(slug) == 1:
+            problems.append("prerequisites loop: " + " -> ".join(path[path.index(slug):] + [slug]))
+            return
+        state[slug] = 1
+        for p in new[slug].get("prerequisites") or []:
+            visit(p, path + [slug])
+        state[slug] = 2
+
+    for slug in new:
+        visit(slug, [])
+    return problems
+
+
 def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, Any]) -> list[str]:
     problems: list[str] = []
     for check in pack.get("checks") or []:
@@ -489,6 +551,8 @@ def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, A
             titles = [re.sub(r"\s+", " ", str(row.get("title", ""))).strip().lower() for row in output.get(arg) or []]
             if len(set(titles)) != len(titles):
                 problems.append(f"two {arg} have the same title")
+        elif name == "concept_map":
+            problems += concept_map_problems(output, inputs, arg)
         elif name == "banned_phrases":
             text = json.dumps(output, ensure_ascii=False).lower()
             for phrase in arg:

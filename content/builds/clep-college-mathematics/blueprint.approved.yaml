@@ -1,0 +1,525 @@
+# Approved stage 1 blueprint for CLEP College Mathematics (input to stage 2).
+# Claude's draft (outputs/clep_blueprint/) plus the owner-approved edits, each marked owner_edit.
+# Weights are the College Board's. Do not edit by hand; changes go through a new review.
+course: CLEP College Mathematics
+source:
+  url: https://clep.collegeboard.org/clep-exams/college-mathematics
+  retrieved: '2026-12-11'
+  inputs: inputs/clep_blueprint.yaml
+provenance:
+  provider: anthropic
+  model: claude-opus-5-5
+  pack: clep_blueprint
+  pack_version: 1
+  batch: 8f733bff-ccf1-42e5-af00-c7085f698c30
+  generated_on: '2026-12-12'
+  review_status: approved
+  reviewed_by: owner
+  reviewed_on: '2026-12-12'
+  review_note: 'Owner in chat: "Approve with changes" (the recommendations in blueprint.md, review questions 1-7).
+    Annuities left out (question 4); C1 wording fixed in the next input version (question 7).'
+domains:
+- code: '1.0'
+  id: algebra-and-functions
+  title: Algebra and Functions
+  weight: 0.2
+  description: 'Solve equations, linear inequalities and systems of linear equations; read, represent and evaluate
+    functions; shift, reflect and check the symmetry of graphs; and model linear and exponential growth. Word problems
+    run through every topic. Functions are limited to the types the exam lists: linear, polynomial, radical, exponential,
+    logarithmic and piecewise defined. A built-in scientific (nongraphing) calculator is available, so graphical
+    work means reading and sketching graphs, not using a graphing calculator.'
+  objectives:
+  - code: '1.1'
+    title: Solve linear equations and linear inequalities, both by algebra and from a graph
+    description: Solve one-variable linear equations and inequalities step by step, and show inequality solutions
+      on a number line. Also find a solution by reading where a graph crosses a line or lies above or below it,
+      and set up and solve these from word problems.
+    importance: core
+    covers:
+    - F1
+    - F5
+  - code: '1.2'
+    title: Solve a system of two linear equations by substitution, elimination or graphing
+    description: Find the point where two lines meet using substitution, elimination or a graph, and tell when a
+      system has one solution, no solution or infinitely many solutions. Write and solve systems from real situations,
+      such as comparing two pricing plans.
+    importance: core
+    covers:
+    - F1
+    - F5
+  - code: '1.3'
+    title: Evaluate a function given as a formula, table, graph or description
+    description: Find outputs such as f(3) from a formula, a table, a graph or words, including piecewise-defined
+      functions. Use the calculator to evaluate radical, exponential and logarithmic expressions. Explain what an
+      input and output mean in a real situation.
+    importance: core
+    covers:
+    - F2
+    - F5
+  - code: '1.4'
+    title: Move between a function's formula, table, graph and verbal description
+    description: Given one form of a linear, polynomial, radical, exponential, logarithmic or piecewise function,
+      choose the matching table, graph or description. Read key facts such as intercepts and where the function
+      increases or decreases from the graph, and interpret them in context.
+    importance: core
+    covers:
+    - F2
+    - F5
+  - code: '1.5'
+    title: Solve simple exponential, logarithmic, quadratic and radical equations
+    description: Solve equations of the listed function types that a calculator-supported course for non-math majors
+      expects, such as finding the time for money to double with a logarithm, solving a quadratic by factoring or
+      the quadratic formula, and checking answers to a radical equation. Includes reading these solutions from a
+      graph.
+    importance: recommended
+    covers:
+    - F1
+    - F2
+    - C5
+    owner_edit: added (review question 1)
+  - code: '1.6'
+    title: Shift and reflect the graph of a function
+    description: Describe and sketch how a graph changes under vertical and horizontal translations and under reflections
+      across the x-axis or y-axis. Match the new equation, such as f(x - 2) + 3 or -f(x), to its graph, using the
+      listed function types.
+    importance: core
+    covers:
+    - F3
+  - code: '1.7'
+    title: Decide whether a graph is symmetric about the x-axis, the y-axis or the origin
+    description: Test a graph or equation for symmetry about the x-axis, the y-axis or the origin, both by looking
+      at the graph and by substituting -x or -y. Use symmetry to find missing points or to rule out answer choices.
+    importance: recommended
+    covers:
+    - F3
+  - code: '1.8'
+    title: Model and compare linear growth and exponential growth
+    description: Recognize linear change (adding the same amount each step) and exponential change (multiplying
+      by the same factor each step) in tables, graphs, formulas and words. Write and use models for growth and decay,
+      such as population or value over time, with the calculator. Compare which quantity becomes larger over time.
+    importance: core
+    covers:
+    - F4
+    - F2
+    - F5
+- code: '2.0'
+  id: counting-and-probability
+  title: Counting and Probability
+  weight: 0.1
+  description: Count the outcomes of a situation and use those counts to find probabilities and expected values,
+    both in routine exercises and in unfamiliar word problems, at the level of a college math course for non-math
+    majors.
+  objectives:
+  - code: '2.1'
+    title: Count outcomes using the multiplication rule
+    description: Find the total number of ways a sequence of choices can happen by multiplying the number of options
+      at each step, such as outfits, license plates or menu choices. Use it in straightforward exercises and in
+      word problems where you must decide what the steps are.
+    importance: core
+    covers:
+    - F1
+    - F3
+  - code: '2.2'
+    title: Count arrangements with permutations and selections with combinations
+    description: Decide whether order matters in a situation, then count with permutations (order matters) or combinations
+      (order does not), including factorials and using the built-in TI-30XS calculator's nPr and nCr keys. The exam
+      expects you to pick the right method in unfamiliar word problems, not just compute.
+    importance: core
+    covers:
+    - F1
+    - F3
+  - code: '2.3'
+    title: Find basic probabilities and the probability of the complement
+    description: Find the probability of an event as favorable outcomes over equally likely total outcomes, using
+      lists or the counting methods learned earlier. Use the complement rule, P(not A) = 1 − P(A), especially for
+      "at least one" problems.
+    importance: core
+    covers:
+    - F2
+    - F3
+  - code: '2.4'
+    title: Find probabilities of unions and intersections, including mutually exclusive events
+    description: Find P(A or B) with the addition rule and P(A and B) from tables, diagrams or counts. Recognize
+      mutually exclusive events, which cannot both happen, so their union is simply the sum of their probabilities.
+    importance: core
+    covers:
+    - F2
+    - F3
+  - code: '2.5'
+    title: Find conditional probabilities and decide whether events are independent
+    description: Find the probability of an event given that another has happened, from a two-way table, a description
+      or the formula P(A|B) = P(A and B)/P(B). Use the multiplication rule for independent events, and tell independent
+      events apart from mutually exclusive ones in word problems.
+    importance: core
+    covers:
+    - F2
+    - F3
+  - code: '2.6'
+    title: Calculate and interpret expected value
+    description: Find the expected value of a game, bet or decision by multiplying each outcome's value by its probability
+      and adding the results. Use it to judge whether a situation is fair or worth it in real-life word problems.
+    importance: recommended
+    covers:
+    - F2
+    - F3
+- code: '3.0'
+  id: data-analysis-and-statistics
+  title: Data Analysis and Statistics
+  weight: 0.15
+  description: Read and make sense of data shown in tables and graphs, summarize data with the mean, median, mode
+    and range, understand the ideas behind standard deviation and the normal distribution, and use these skills
+    to answer questions about real situations. The exam's built-in scientific calculator can be used for the arithmetic.
+  objectives:
+  - code: '3.1'
+    title: Read values and find facts in tables, bar graphs and line graphs
+    description: Pick out exact values, compare amounts, and find changes and trends over time from tables, bar
+      graphs and line graphs. Questions may be direct look-ups or may ask you to combine several readings to answer
+      a question about a real situation.
+    importance: core
+    covers:
+    - F1
+    - F4
+  - code: '3.2'
+    title: Read circle graphs (pie charts) and turn their percents into amounts
+    description: Read what share of the whole each part of a circle graph or pie chart shows, and use a total to
+      find the actual amount for a part, or the reverse. Expect both simple readings and multi-step questions, such
+      as comparing two parts or finding what share is missing.
+    importance: core
+    covers:
+    - F1
+    - F4
+  - code: '3.3'
+    title: Read histograms and scatterplots to describe how data is spread and related
+    description: Use a histogram to count how many values fall in each range and describe the shape of the data,
+      and use a scatterplot to read points and tell whether two quantities rise together, move opposite ways, or
+      show no clear pattern. Questions may also ask which graph type best fits a given set of data.
+    importance: core
+    covers:
+    - F1
+    - F4
+  - code: '3.4'
+    title: Find the mean, median, mode and range of a data set
+    description: Compute each summary from a list, a table or a graph of values, using the built-in calculator when
+      it helps. The exam asks both direct calculations and reverse problems, such as finding a missing value that
+      gives a stated mean.
+    importance: core
+    covers:
+    - F2
+    - F1
+    - F4
+  - code: '3.5'
+    title: Choose and compare summaries to describe data in real situations
+    description: Explain which of the mean, median or mode describes a data set best, especially when there is an
+      unusually large or small value, and predict how adding, removing or changing a value changes each summary.
+      Questions often present an unfamiliar real situation and ask you to reason rather than just calculate.
+    importance: core
+    covers:
+    - F2
+    - F4
+  - code: '3.6'
+    title: Explain what standard deviation measures and compare spread between data sets
+    description: Understand that standard deviation measures how spread out values are from the mean, and judge
+      which of two data sets or graphs has the larger spread without long calculations. The exam asks conceptual
+      questions only on this topic, so the focus is meaning, not computing it by hand.
+    importance: recommended
+    covers:
+    - F3
+    - F4
+  - code: '3.7'
+    title: Use the ideas of the normal distribution to describe data
+    description: 'Recognize the bell-shaped normal curve, know that it is centered at the mean and spread by the
+      standard deviation, and use the idea that most values lie within a few standard deviations of the mean to
+      reason about a value''s position. The exam asks conceptual questions only on this topic. Includes the 68-95-99.7
+      rule as an idea: about 68%, 95% and 99.7% of values lie within one, two and three standard deviations of the
+      mean.'
+    importance: recommended
+    covers:
+    - F3
+    - F4
+    owner_edit: named the 68-95-99.7 rule (review question 3)
+- code: '4.0'
+  id: financial-mathematics
+  title: Financial Mathematics
+  weight: 0.2
+  description: Use percents and interest formulas to solve everyday money problems, including price changes, taxes,
+    profit and loss, loans and savings, and present and future value. Learners carry out routine calculations with
+    the built-in scientific calculator and choose the right method for unfamiliar money situations.
+  objectives:
+  - code: '4.1'
+    title: Find percents of amounts and convert between percents, decimals and fractions
+    description: Find a percent of a number, find what percent one number is of another, and find the whole when
+      a part and percent are given. Expect both direct calculations and word problems where you must decide which
+      of these three questions is being asked.
+    importance: core
+    covers:
+    - F1
+    - F4
+  - code: '4.2'
+    title: Calculate percent increase and percent decrease
+    description: Find the percent change between an old value and a new value, and find a new value after a given
+      percent change. Includes repeated changes, such as a rise followed by a fall, and explaining why they do not
+      cancel out.
+    importance: core
+    covers:
+    - F1
+    - F4
+  - code: '4.3'
+    title: Work out prices with markups, discounts and sales tax
+    description: Find selling prices after a markup, sale prices after one or more discounts, and totals with sales
+      tax, and work backward to an original price or rate. Problems may combine several of these steps in a shopping
+      or business setting.
+    importance: core
+    covers:
+    - F1
+    - F4
+  - code: '4.4'
+    title: Find profit and loss as amounts and as percents
+    description: Calculate profit or loss from cost and selling price, and express it as a percent of cost or of
+      selling price. Expect to compare deals and decide which gives the greater profit or smaller loss.
+    importance: recommended
+    covers:
+    - F1
+    - F4
+  - code: '4.5'
+    title: Calculate simple interest on loans and savings
+    description: Use I = Prt to find interest, total amount, principal, rate or time, changing months or days into
+      years when needed. Expect both direct use of the formula and word problems about borrowing or saving.
+    importance: core
+    covers:
+    - F2
+    - F4
+  - code: '4.6'
+    title: Calculate compound and continuous interest
+    description: Use the compound interest formula for yearly, quarterly, monthly or daily compounding, and the
+      formula A = Pe^rt for continuous compounding, using the calculator's exponent and e keys. Compare how the
+      number of compounding periods changes the final amount.
+    importance: core
+    covers:
+    - F2
+    - F3
+    - F4
+  - code: '4.7'
+    title: Find and compare effective annual rates and APR
+    description: Convert a stated (nominal) rate with a given compounding into an effective annual rate or yield,
+      and understand what an annual percentage rate (APR) reports. Use these rates to decide which loan or savings
+      offer is better.
+    importance: core
+    covers:
+    - F2
+    - F4
+  - code: '4.8'
+    title: Find present value and future value of money
+    description: Find how much a single amount will grow to in the future, and how much must be put in now to reach
+      a goal, using simple, compound or continuous interest. Expect to choose the right formula and solve for the
+      unknown in real planning situations, including solving for the time or the rate (using logarithms where needed).
+    importance: core
+    covers:
+    - F3
+    - F2
+    - F4
+    owner_edit: added solving for the time or rate (review question 1)
+- code: '5.0'
+  id: geometry
+  title: Geometry
+  weight: 0.1
+  description: Solve problems about lines, triangles, quadrilaterals and circles. This covers angles made by parallel
+    and perpendicular lines; perimeter, area, similarity and the Pythagorean theorem for triangles and quadrilaterals;
+    and circumference, area, central and inscribed angles, and sectors of circles. Each skill is used both in routine
+    problems and in unfamiliar word problems. The built-in TI-30XS calculator is available for square roots, pi
+    and decimals.
+  objectives:
+  - code: '5.1'
+    title: Find unknown angles and slopes using parallel and perpendicular lines
+    description: 'Use the angles formed when a line crosses two parallel lines (equal and supplementary pairs),
+      and the right angles formed by perpendicular lines, to find missing angle measures. Also decide whether lines
+      are parallel or perpendicular from given angles, both in simple diagrams and in unfamiliar figures or real
+      layouts such as streets and frames. Also use slopes: parallel lines have equal slopes, and perpendicular lines
+      have slopes whose product is -1.'
+    importance: core
+    covers:
+    - F2
+    - F4
+    owner_edit: added slopes (review question 5)
+  - code: '5.2'
+    title: Find the perimeter and area of triangles and quadrilaterals
+    description: Compute perimeter and area for triangles, rectangles, squares, parallelograms and trapezoids, and
+      work backward from a given area or perimeter to a missing side. Apply these to real situations such as fencing,
+      flooring or combined shapes, using the calculator where it helps.
+    importance: core
+    covers:
+    - F1
+    - F4
+  - code: '5.3'
+    title: Use the Pythagorean theorem to find missing sides of right triangles
+    description: Find a missing side of a right triangle with a² + b² = c², using the calculator for square roots,
+      and tell whether three lengths form a right triangle. Use it in unfamiliar settings such as ladders, diagonals
+      of rectangles, distances, or heights needed for an area.
+    importance: core
+    covers:
+    - F1
+    - F2
+    - F4
+  - code: '5.4'
+    title: Use similar triangles and quadrilaterals to find missing lengths
+    description: Recognize similar figures from matching angles or proportional sides, set up and solve proportions
+      to find unknown lengths, and see how perimeter and area change with the scale factor. Apply this to problems
+      such as shadows, maps and scale drawings.
+    importance: core
+    covers:
+    - F1
+    - F2
+    - F4
+  - code: '5.5'
+    title: Find the circumference and area of a circle
+    description: Use the radius or diameter to compute circumference and area with pi on the calculator, and work
+      backward from a given circumference or area to the radius. Solve real problems such as wheels, round gardens
+      or shapes made from circles and rectangles.
+    importance: core
+    covers:
+    - F3
+    - F4
+  - code: '5.6'
+    title: Find central angles, inscribed angles and their arcs
+    description: Use the facts that a central angle equals its arc and an inscribed angle is half its intercepted
+      arc to find missing angle and arc measures. Handle both direct diagram questions and less familiar figures,
+      such as an inscribed angle that stands on a diameter.
+    importance: core
+    covers:
+    - F3
+    - F4
+  - code: '5.7'
+    title: Find the arc length and area of a sector
+    description: Use the central angle as a fraction of 360 degrees to find a sector's area and arc length, or to
+      find the angle from a given area or length. Apply this to real situations such as pizza slices, sprinkler
+      coverage or curved paths.
+    importance: recommended
+    covers:
+    - F3
+    - F4
+- code: '6.0'
+  id: logic-and-sets
+  title: Logic and Sets
+  weight: 0.15
+  description: Read, write and reason with logical statements, and describe and combine sets using set language
+    and Venn diagrams, including word problems built on these ideas.
+  objectives:
+  - code: '6.1'
+    title: Write and negate simple and compound statements using and, or and not
+    description: Identify statements, form conjunctions, disjunctions and negations, and decide when each compound
+      statement is true or false, including by using a truth table. The exam expects both quick truth-value checks
+      and correct negations of tricky wordings such as 'all' and 'some' in unfamiliar sentences.
+    importance: core
+    covers:
+    - F1
+  - code: '6.2'
+    title: Work with conditional statements and their converse, inverse and contrapositive
+    description: Name the hypothesis and conclusion of an if-then statement, write its converse, inverse and contrapositive,
+      and tell which ones are logically equivalent to the original. Learners should also find a counterexample that
+      shows a conditional statement is false.
+    importance: core
+    covers:
+    - F1
+  - code: '6.3'
+    title: Decide whether a conclusion follows logically and whether two statements are equivalent
+    description: Use truth tables and known forms of reasoning to judge whether a conclusion must follow from given
+      statements, and whether two statements say the same thing. Questions may present unfamiliar arguments in everyday
+      words that must be translated into logical form first.
+    importance: core
+    covers:
+    - F1
+    - F4
+  - code: '6.4'
+    title: Describe how sets relate using subsets, equal sets, disjoint sets and Venn diagrams
+    description: List and describe sets, decide whether one set is a subset of another, whether two sets are equal,
+      or whether they are disjoint, and show these relationships in a Venn diagram. The exam expects learners to
+      read relationships from a diagram and to draw the right diagram from a description.
+    importance: core
+    covers:
+    - F2
+  - code: '6.5'
+    title: Find the union, intersection and complement of sets
+    description: Combine sets using union, intersection and complement, including several operations together, and
+      shade or read the matching region of a Venn diagram. Learners should handle both listed sets and sets described
+      in words.
+    importance: core
+    covers:
+    - F3
+    - F2
+  - code: '6.6'
+    title: Solve real-world counting problems with sets and Venn diagrams
+    description: Use a two- or three-circle Venn diagram and set operations to answer word problems, such as how
+      many people in a survey chose one option but not another. Problems may give partial counts that must be filled
+      in step by step before the question can be answered.
+    importance: core
+    covers:
+    - F4
+    - F2
+    - F3
+- code: '7.0'
+  id: numbers
+  title: Numbers
+  weight: 0.1
+  description: Classify and work with real numbers, use basic number theory, measure and convert quantities, use
+    absolute value, and apply these skills to word problems and real situations. This domain is about 10% of the
+    CLEP College Mathematics exam.
+  objectives:
+  - code: '7.1'
+    title: Sort numbers into integers, rational, irrational and real numbers
+    description: Decide whether a number such as a fraction, a decimal, a square root or pi is an integer, rational
+      or irrational, and place it in the real number system. Questions may be direct, or may ask you to judge a
+      statement about a group of numbers.
+    importance: core
+    covers:
+    - F1
+  - code: '7.2'
+    title: Use the properties of operations on real numbers
+    description: Apply properties such as commutative, associative, distributive, identity and inverse, and the
+      order of operations, to integers and other real numbers. Also decide what kind of number results when you
+      add, subtract, multiply or divide rational and irrational numbers.
+    importance: core
+    covers:
+    - F1
+    - F5
+  - code: '7.3'
+    title: Find factors and test divisibility, and tell odd from even
+    description: List the factors and multiples of a whole number, use divisibility rules, and reason about odd
+      and even results of sums and products. The exam includes both quick checks and problems that ask you to reason
+      about any integer.
+    importance: core
+    covers:
+    - F2
+    - F5
+  - code: '7.4'
+    title: Identify primes and write a number as a product of primes
+    description: Tell prime from composite numbers and write any whole number as its unique product of primes (the
+      fundamental theorem of arithmetic). Use prime factorizations to answer questions about factors, common factors
+      and common multiples, including in word problems.
+    importance: core
+    covers:
+    - F2
+    - F5
+  - code: '7.5'
+    title: Find and use the absolute value of a number
+    description: Find the absolute value of a number or expression, and read it as the distance from zero or between
+      two numbers on a number line. Use it in simple real situations such as differences in temperature or elevation.
+    importance: recommended
+    covers:
+    - F4
+    - F5
+  - code: '7.6'
+    title: Write and compute with numbers in scientific notation
+    description: Change numbers between standard form and scientific notation, and multiply, divide and compare
+      them, with or without the built-in TI-30XS calculator. Apply this to very large or very small real-world quantities.
+    importance: core
+    covers:
+    - F3
+    - F5
+  - code: '7.7'
+    title: Convert units and report measurements with sensible precision
+    description: Convert between units in the same system and between systems, including rates and squared or cubed
+      units, using conversion factors. Round results to a precision that fits the measurement, and solve measurement
+      word problems with the built-in calculator when helpful.
+    importance: core
+    covers:
+    - F3
+    - F5
