@@ -61,6 +61,7 @@ PACK_FIELDS = {
 KNOWN_CHECKS = {
     "non_empty", "options_count", "options_unique", "misconceptions_count",
     "support_known", "sympy_verify", "banned_phrases",
+    "equals_input", "count_between", "each_support_known", "facts_covered", "titles_unique",
 }
 SCHEMA_KEYS = {"type", "properties", "required", "additionalProperties", "items", "enum", "anyOf"}
 
@@ -460,6 +461,34 @@ def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, A
                                     problems.append(f"SymPy: options {j} and {i} are equal")
                 except Exception as exc:  # noqa: BLE001 - any failure means the check failed
                     problems.append(f"SymPy check failed: {exc}")
+        elif name == "equals_input":
+            field, input_name = arg
+            if str(output.get(field, "")).strip() != str(inputs.get(input_name, "")).strip():
+                problems.append(f"{field} is not the {input_name} that was given")
+        elif name == "count_between":
+            field, low, high = arg
+            n = len(output.get(field) or [])
+            if not low <= n <= high:
+                problems.append(f"{field}: {n}, expected {low} to {high}")
+        elif name == "each_support_known":
+            known = set(re.findall(r"\b[FC]\d+\b", _input_text(inputs.get("facts", ""))))
+            for i, row in enumerate(output.get(arg) or []):
+                support = row.get("support") or []
+                if not support:
+                    problems.append(f"{arg}[{i}] names no outline line")
+                unknown = [c for c in support if c not in known]
+                if unknown:
+                    problems.append(f"{arg}[{i}] cites lines that were not given: {unknown}")
+        elif name == "facts_covered":
+            wanted = set(re.findall(r"\bF\d+\b", _input_text(inputs.get("facts", ""))))
+            used = {c for row in output.get(arg) or [] for c in row.get("support") or []}
+            missing = sorted(wanted - used, key=lambda c: int(c[1:]))
+            if missing:
+                problems.append(f"outline lines no {arg[:-1] if arg.endswith('s') else arg} covers: {missing}")
+        elif name == "titles_unique":
+            titles = [re.sub(r"\s+", " ", str(row.get("title", ""))).strip().lower() for row in output.get(arg) or []]
+            if len(set(titles)) != len(titles):
+                problems.append(f"two {arg} have the same title")
         elif name == "banned_phrases":
             text = json.dumps(output, ensure_ascii=False).lower()
             for phrase in arg:

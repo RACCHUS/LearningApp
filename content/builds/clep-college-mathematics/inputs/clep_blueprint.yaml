@@ -1,0 +1,111 @@
+# Stage 1 inputs for CLEP College Mathematics (pilot course).
+# Source: the College Board's official exam page,
+#   https://clep.collegeboard.org/clep-exams/college-mathematics
+# retrieved 2026-12-11 (the same URL as data/catalog/clep_official_catalog_2026.json).
+# F lines are the publisher's topic lines for each domain, as written there;
+# C lines are exam-wide facts from the same page (C5 is the page's footnote on
+# function types). Domain weights sum to 100% and are used as published.
+# Render: python tool/claude_builder.py render content/builds/clep-college-mathematics \
+#   --pack clep_blueprint --label "college math blueprint"
+items:
+- id: algebra-and-functions
+  inputs:
+    exam: CLEP College Mathematics (College Board)
+    domain: Algebra and Functions
+    weight: 20%
+    facts:
+    - F1. Solving equations, linear inequalities, and systems of linear equations by analytic and graphical methods
+    - 'F2. Interpretation, representation, and evaluation of functions: numerical, graphical, symbolic, and descriptive methods'
+    - 'F3. Graphs of functions: translations, horizontal and vertical reflections, and symmetry about the x-axis, the y-axis, and the origin'
+    - F4. Linear and exponential growth
+    - F5. Applications (word problems and real situations using this domain's topics)
+    - C1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.
+    - C2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).
+    - C3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.
+    - C4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.
+    - 'C5. Types of functions considered in this domain: linear, polynomial, radical, exponential, logarithmic, and piecewise defined.'
+- id: counting-and-probability
+  inputs:
+    exam: CLEP College Mathematics (College Board)
+    domain: Counting and Probability
+    weight: 10%
+    facts:
+    - 'F1. Counting problems: the multiplication rule, combinations, and permutations'
+    - 'F2. Probability: union, intersection, independent events, mutually exclusive events, complementary events, conditional probabilities, and expected value'
+    - F3. Applications (word problems and real situations using this domain's topics)
+    - C1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.
+    - C2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).
+    - C3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.
+    - C4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.
+- id: data-analysis-and-statistics
+  inputs:
+    exam: CLEP College Mathematics (College Board)
+    domain: Data Analysis and Statistics
+    weight: 15%
+    facts:
+    - 'F1. Data interpretation and representation: tables, bar graphs, line graphs, circle graphs, pie charts, scatterplots, and histograms'
+    - 'F2. Numerical summaries of data: mean (average), median, mode, and range'
+    - F3. Standard deviation and normal distribution (conceptual questions only)
+    - F4. Applications (word problems and real situations using this domain's topics)
+    - C1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.
+    - C2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).
+    - C3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.
+    - C4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.
+- id: financial-mathematics
+  inputs:
+    exam: CLEP College Mathematics (College Board)
+    domain: Financial Mathematics
+    weight: 20%
+    facts:
+    - F1. Percents, percent change, markups, discounts, taxes, profit, and loss
+    - 'F2. Interest: simple, compound, continuous interest, effective interest rate, effective annual yield or annual percentage rate (APR)'
+    - F3. Present value and future value
+    - F4. Applications (word problems and real situations using this domain's topics)
+    - C1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.
+    - C2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).
+    - C3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.
+    - C4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.
+- id: geometry
+  inputs:
+    exam: CLEP College Mathematics (College Board)
+    domain: Geometry
+    weight: 10%
+    facts:
+    - 'F1. Properties of triangles and quadrilaterals: perimeter, area, similarity, and the Pythagorean theorem'
+    - F2. Parallel and perpendicular lines
+    - 'F3. Properties of circles: circumference, area, central angles, inscribed angles, and sectors'
+    - F4. Applications (word problems and real situations using this domain's topics)
+    - C1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.
+    - C2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).
+    - C3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.
+    - C4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.
+- id: logic-and-sets
+  inputs:
+    exam: CLEP College Mathematics (College Board)
+    domain: Logic and Sets
+    weight: 15%
+    facts:
+    - 'F1. Logical operations and statements: conditional statements, conjunctions, disjunctions, negations, hypotheses, logical conclusions, converses, inverses, counterexamples, contrapositives, and logical
+      equivalence'
+    - F2. Set relationships, subsets, disjoint sets, equality of sets, and Venn diagrams
+    - 'F3. Operations on sets: union, intersection, and complement'
+    - F4. Applications (word problems and real situations using this domain's topics)
+    - C1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.
+    - C2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).
+    - C3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.
+    - C4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.
+- id: numbers
+  inputs:
+    exam: CLEP College Mathematics (College Board)
+    domain: Numbers
+    weight: 10%
+    facts:
+    - 'F1. Properties of numbers and their operations: integers and rational, irrational, and real numbers (including recognizing rational and irrational numbers)'
+    - 'F2. Elementary number theory: factors and divisibility, primes and composites, odd and even integers, and the fundamental theorem of arithmetic'
+    - 'F3. Measurement: unit conversion, scientific notation, and numerical precision'
+    - F4. Absolute value
+    - F5. Applications (word problems and real situations using this domain's topics)
+    - C1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.
+    - C2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).
+    - C3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.
+    - C4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.

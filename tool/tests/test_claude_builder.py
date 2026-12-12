@@ -248,6 +248,54 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(cb.schema_problems(practice_output(verify={"expression": 1, "options": []}), schema))
 
 
+class BlueprintCheckTest(unittest.TestCase):
+    INPUTS = {"exam": "E", "domain": "Geometry", "weight": "10%",
+              "facts": ["F1. Triangles", "F2. Circles", "F3. Applications", "C1. Calculator allowed"]}
+
+    def output(self, **changes):
+        out = {"domain": "Geometry", "description": "d", "notes": "", "objectives": [
+            {"title": "Find triangle areas", "description": "d", "importance": "core", "support": ["F1", "C1"]},
+            {"title": "Find circle areas", "description": "d", "importance": "core", "support": ["F2"]},
+            {"title": "Solve shape word problems", "description": "d", "importance": "recommended",
+             "support": ["F3", "F1"]},
+        ]}
+        out.update(changes)
+        return out
+
+    def problems(self, out):
+        pack = cb.find_pack("clep_blueprint")
+        self.assertEqual(cb.schema_problems(out, pack["output_schema"]), [])
+        return cb.run_checks(pack, out, self.INPUTS)
+
+    def test_good_blueprint_passes(self):
+        self.assertEqual(self.problems(self.output()), [])
+
+    def test_each_check(self):
+        self.assertIn("domain is not the domain that was given", self.problems(self.output(domain="Shapes")))
+        objectives = self.output()["objectives"]
+        self.assertIn("objectives: 2, expected 3 to 10", self.problems(self.output(objectives=objectives[:2])))
+        missing = [dict(o) for o in objectives]
+        missing[1]["support"] = ["F1"]
+        self.assertIn("outline lines no objective covers: ['F2']", self.problems(self.output(objectives=missing)))
+        unknown = [dict(o) for o in objectives]
+        unknown[0]["support"] = ["F9"]
+        self.assertTrue(any("not given: ['F9']" in p for p in self.problems(self.output(objectives=unknown))))
+        empty = [dict(o) for o in objectives]
+        empty[2]["support"] = []
+        self.assertIn("objectives[2] names no outline line", self.problems(self.output(objectives=empty)))
+        twice = [dict(o) for o in objectives]
+        twice[1]["title"] = " find TRIANGLE areas "
+        self.assertIn("two objectives have the same title", self.problems(self.output(objectives=twice)))
+
+    def test_college_math_inputs_follow_the_official_outline(self):
+        items = cb.load_items(ROOT / "content/builds/clep-college-mathematics/inputs/clep_blueprint.yaml")
+        self.assertEqual(len(items), 7)
+        self.assertEqual(sum(int(i["inputs"]["weight"].rstrip("%")) for i in items), 100)
+        for item in items:
+            self.assertTrue(any(f.startswith("F1. ") for f in item["inputs"]["facts"]), item["id"])
+            self.assertTrue(any(f.startswith("F") and "Applications" in f for f in item["inputs"]["facts"]))
+
+
 class _Handler(http.server.BaseHTTPRequestHandler):
     seen: list = []
 
