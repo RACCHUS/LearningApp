@@ -85,7 +85,7 @@ class ManifestTest(unittest.TestCase):
                     self.assertNotIn(c["slug"], existing, "a new concept must not reuse a published slug")
                 else:
                     self.assertEqual(c["canonical_concept"], c["slug"])
-                    for key in ("name", "short_definition", "description"):
+                    for key in ("name", "emoji", "short_definition", "description", "prerequisites"):
                         self.assertEqual(c.get(key), existing[c["slug"]].get(key), f"{c['slug']}.{key}")
 
     def test_links_only_to_registered_sources(self):

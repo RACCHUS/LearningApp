@@ -113,6 +113,8 @@ domains:
         in interval notation.
       description: Remembering to reverse inequality direction when multiplying or dividing by a negative
         number. Representing solutions using parentheses and brackets.
+      prerequisites:
+      - alg-linear-equations
       citation: OpenStax College Algebra 1e, Section 2.7
     - slug: alg-linear-models
       canonical_concept: alg-linear-models
@@ -120,6 +122,8 @@ domains:
       short_definition: Translating verbal descriptions into linear equations y = mx + b where m represents
         constant rate of change and b represents initial value.
       description: Formulating models for cost, revenue, distance-rate-time, and mixture problems.
+      prerequisites:
+      - alg-linear-equations
       citation: OpenStax College Algebra 1e, Section 2.3
     - slug: math-equation-solutions-from-graph
       name: Reading solutions from a graph
@@ -471,6 +475,8 @@ domains:
         or infinitely many solutions (coincident lines).
       description: 'Consistent independent: unique point; Inconsistent: parallel lines, no solution; Consistent
         dependent: identical line, infinitely many solutions.'
+      prerequisites:
+      - alg-linear-systems
       citation: OpenStax College Algebra 1e, Section 7.1
     - slug: math-system-by-graphing
       name: Solving a system by graphing
@@ -837,6 +843,8 @@ domains:
       description: Evaluate by replacing every x with the input in parentheses, so the whole negative
         number is squared and gives a positive result; to solve f(x) = c, set the formula equal to c,
         solve for x and check the domain.
+      prerequisites:
+      - alg-function-definition
       citation: OpenStax College Algebra 1e, Section 3.1
     - slug: math-evaluate-from-table-graph
       name: Evaluating from a table or graph
@@ -1208,6 +1216,8 @@ domains:
       short_definition: Identifying local maxima, local minima, and intervals where f(x) rises or falls.
       description: A function is increasing on an interval if f(a) < f(b) whenever a < b, and decreasing
         if f(a) > f(b).
+      prerequisites:
+      - alg-function-intercepts
       citation: OpenStax College Algebra 1e, Section 3.3
     - slug: math-function-context-meaning
       name: Meaning of input and output in context
@@ -1536,6 +1546,8 @@ domains:
         with log terms.
       description: Condense multiple log terms into a single log, convert to exponential form, and reject
         any solution yielding a non-positive argument.
+      prerequisites:
+      - alg-exponential-equations
       citation: OpenStax College Algebra 1e, Section 6.6
     - slug: alg-radical-equations
       canonical_concept: alg-radical-equations
@@ -1874,6 +1886,8 @@ domains:
       name: Reflections Across Axes
       short_definition: -f(x) reflects across the x-axis; f(-x) reflects across the y-axis.
       description: Negating the outside negates y-coordinates; negating the inside negates x-coordinates.
+      prerequisites:
+      - alg-shifts
       citation: OpenStax College Algebra 1e, Section 3.5
     - slug: math-combined-transformations
       name: Combined shifts and reflections
@@ -2172,6 +2186,8 @@ domains:
         have origin symmetry.
       description: Tested algebraically by replacing x with -x and simplifying. Most functions are neither
         even nor odd.
+      prerequisites:
+      - alg-function-intercepts
       citation: OpenStax College Algebra 1e, Section 3.5
     - slug: math-symmetry-tests
       name: Testing a graph or equation for symmetry
@@ -2473,6 +2489,8 @@ domains:
       name: Exponential Growth, Decay, and Compound Interest
       short_definition: Continuous compounding A = P e^(rt) and exponential decay N(t) = N0 e^(-kt) models.
       description: Calculating doubling time, half-life, and interest growth using natural logarithms.
+      prerequisites: &id001
+      - alg-exponential-equations
       citation: OpenStax College Algebra 1e, Section 6.7
     - slug: math-compare-growth-over-time
       name: Comparing which quantity becomes larger
@@ -3063,6 +3081,8 @@ domains:
       name: Combinations and Binomial Coefficients
       short_definition: Combinations C(n, r) = n! / [r!(n - r)!] where selection order does not matter.
       description: Identical to binomial coefficients (n choose r) appearing in Pascal's triangle.
+      prerequisites:
+      - alg-factorials-permutations
       citation: OpenStax College Algebra 1e, Section 9.5
     - slug: math-order-matters-decision
       name: Deciding between permutations and combinations
@@ -7729,6 +7749,7 @@ domains:
       name: Exponential Growth, Decay, and Compound Interest
       short_definition: Continuous compounding A = P e^(rt) and exponential decay N(t) = N0 e^(-kt) models.
       description: Calculating doubling time, half-life, and interest growth using natural logarithms.
+      prerequisites: *id001
       citation: OpenStax College Algebra 1e, Section 6.7
     - slug: math-compare-compounding
       name: Effect of compounding frequency
@@ -12952,6 +12973,8 @@ domains:
       short_definition: Commutative, associative, distributive, identity, and inverse properties for addition
         and multiplication.
       description: The foundational operational axioms of algebra governing real number arithmetic.
+      prerequisites:
+      - alg-real-number-subsets
       citation: OpenStax College Algebra 1e, Section 1.1
     - slug: math-order-of-operations
       name: Order of operations
@@ -13513,6 +13536,8 @@ domains:
       short_definition: The Fundamental Theorem of Arithmetic and prime factor decomposition.
       description: Every integer greater than 1 factors uniquely into a product of prime powers, used
         to find GCF and LCM.
+      prerequisites:
+      - alg-real-number-subsets
       citation: Original LearningApp content; divisibility and primes are not covered in OpenStax College
         Algebra 1e
     - slug: math-gcf-lcm-from-primes
@@ -13772,6 +13797,8 @@ domains:
         b) = |a - b| = |b - a|.
       description: Allows geometric inequalities and intervals to be represented compactly using absolute
         value notation.
+      prerequisites:
+      - alg-absolute-value-definition
       citation: OpenStax College Algebra 1e, Section 2.7
     - slug: math-absolute-value-real-situations
       name: Absolute value in real situations
@@ -14048,6 +14075,8 @@ domains:
       short_definition: Expression of numbers in the form a * 10^n where 1 <= |a| < 10 and n is an integer.
       description: Facilitates calculation with extremely large or small quantities through exponent addition
         and subtraction.
+      prerequisites:
+      - alg-exponent-rules
       citation: OpenStax College Algebra 1e, Section 1.2
     - slug: math-sci-notation-multiply-divide
       name: Multiplying and dividing in scientific notation

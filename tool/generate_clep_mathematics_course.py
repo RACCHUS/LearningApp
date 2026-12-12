@@ -164,7 +164,8 @@ def build_manifest() -> dict:
                     "citation": f"College Board CLEP College Mathematics, objective {first_seen[slug]}"}
         c = reused[slug]
         out = {"slug": slug, "canonical_concept": slug, "name": c["name"]}
-        for key in ("short_definition", "description", "citation"):
+        # Every field test/services/curriculum_manifest_test.dart compares across manifests.
+        for key in ("emoji", "short_definition", "description", "prerequisites", "aliases", "citation"):
             if c.get(key):
                 out[key] = c[key]
         return out
