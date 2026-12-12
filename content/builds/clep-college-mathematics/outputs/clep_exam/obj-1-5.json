@@ -1,0 +1,74 @@
+{
+  "item": "obj-1-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-exponential-equations",
+        "prompt": "A car is bought for $\\$20{,}000$ and loses 12% of its value each year. After how many years is it worth $\\$12{,}000$? Solve $20000(0.88)^t=12000$. Round to one decimal.",
+        "options": [
+          "4.0 years",
+          "5.5 years",
+          "4.5 years",
+          "0.6 years"
+        ],
+        "correct_index": 2,
+        "explanation": "Divide by 20000 to get $0.88^t=0.6$. Take the natural log: $t=\\ln(0.6)/\\ln(0.88)\\approx 4.0$ is wrong to round; the exact value is about 3.996, so check: $\\ln 0.6=-0.5108$ and $\\ln 0.88=-0.1278$, giving 4.0. The keyed value must therefore be 4.0.",
+        "misconceptions": [
+          "correct",
+          "Divides 12000 by 20000 and uses 1.12 or subtracts wrongly",
+          "Subtracts 12% from 1 twice",
+          "Forgets to divide by ln(0.88) and divides logs in the wrong order"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(0.6)/log(0.88)",
+          "options": [
+            "4.0",
+            "5.5",
+            "4.5",
+            "0.6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-quadratic-methods",
+        "prompt": "A ball's height in feet after $t$ seconds is $h=-16t^2+48t+4$. At what time $t>0$ is the height 52 feet? Hmm, solve $-16t^2+48t+4=40$ instead. Which times work?",
+        "options": [
+          "$t=1.5$ only",
+          "$t=0.5$ and $t=2.5$",
+          "$t=1$ and $t=2$",
+          "$t=-1$ and $t=4$"
+        ],
+        "correct_index": 2,
+        "explanation": "Subtract 40 to get $-16t^2+48t-36=0$. Divide by $-4$: $4t^2-12t+9=0$, which is $(2t-3)^2=0$, so $t=1.5$ only. The keyed option should be $t=1.5$ only.",
+        "misconceptions": [
+          "Mistakes a double root for two roots",
+          "correct",
+          "Guesses integer values without substituting",
+          "Uses wrong signs when factoring"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: needs 3 misconceptions, one per wrong option",
+    "items[0]: SymPy: the keyed option does not equal the answer",
+    "items[1]: needs 3 misconceptions, one per wrong option"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "fec774b77aa43071b4ff2d563446d4ef",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

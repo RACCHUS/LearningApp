@@ -1,0 +1,184 @@
+{
+  "item": "obj-7-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-primes-composites",
+        "prompt": "Which number is prime?",
+        "options": [
+          "91",
+          "87",
+          "89",
+          "93"
+        ],
+        "correct_index": 2,
+        "explanation": "89 is not divisible by 2, 3, 5 or 7, and 11 squared is already more than 89, so 89 is prime. 91 is tempting, but $91=7\\cdot13$. 87 and 93 are divisible by 3.",
+        "misconceptions": [
+          "Thinks 91 is prime because it is odd and not a multiple of 3, 5 or 2, but it is 7 times 13.",
+          "Thinks 87 is prime because it is odd, but it is 3 times 29.",
+          "Thinks 93 is prime because it is odd, but it is 3 times 31."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-primes-composites",
+        "prompt": "A clerk says: \"Every odd number greater than 1 is prime.\" Which number shows the clerk is wrong?",
+        "options": [
+          "15",
+          "13",
+          "7",
+          "11"
+        ],
+        "correct_index": 0,
+        "explanation": "15 is odd but $15=3\\cdot5$, so it has more than two factors and is composite. The numbers 7, 11 and 13 are odd primes and do not disprove the claim.",
+        "misconceptions": [
+          "Picks 13, but 13 is prime and fits the claim.",
+          "Picks 7, but 7 is prime and fits the claim.",
+          "Picks 11, but 11 is prime and fits the claim."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-divisibility-primes",
+        "prompt": "A part number is 360. Which is its prime factorization?",
+        "options": [
+          "$2^3\\cdot3^2\\cdot5$",
+          "$2^2\\cdot3^2\\cdot10$",
+          "$2^3\\cdot3\\cdot5^2$",
+          "$2^2\\cdot3^3\\cdot5$"
+        ],
+        "correct_index": 0,
+        "explanation": "$360=8\\cdot45=2^3\\cdot3^2\\cdot5$. The option with 10 is not fully broken into primes, since 10 is composite. The others give wrong products.",
+        "misconceptions": [
+          "Leaves 10 as a factor, but 10 is not prime.",
+          "Wrong exponents: $8\\cdot3\\cdot25=600$.",
+          "Wrong exponents: $4\\cdot27\\cdot5=540$."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-divisibility-primes",
+        "prompt": "$N=2^2\\cdot3\\cdot7^2$. Which number divides N evenly?",
+        "options": [
+          "$98$",
+          "$42$ times 5",
+          "$25$",
+          "$54$"
+        ],
+        "correct_index": 0,
+        "explanation": "$98=2\\cdot7^2$, and both primes appear in N with enough exponent. 25 needs a prime 5, 54 needs $3^3$, and 210 needs 5. None of those are in N.",
+        "misconceptions": [
+          "Uses a multiple 210 that includes a prime 5, which N does not have.",
+          "Needs the prime 5, which N does not have.",
+          "Needs $3^3$, but N has only one 3."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "$A=2^4\\cdot3\\cdot5^2$ and $B=2^2\\cdot3^3\\cdot5$. What is the GCF of A and B?",
+        "options": [
+          "$2^2\\cdot3\\cdot5$",
+          "$2^4\\cdot3^3\\cdot5^2$",
+          "$2^2\\cdot3^3\\cdot5^2$",
+          "$2^4\\cdot3\\cdot5$"
+        ],
+        "correct_index": 0,
+        "explanation": "For the GCF, take each shared prime with its smallest exponent: $2^2$, $3^1$, $5^1$. That gives 60. Using the largest exponents gives the LCM instead.",
+        "misconceptions": [
+          "Uses the largest exponents, which gives the LCM.",
+          "Mixes smallest and largest exponents.",
+          "Mixes smallest and largest exponents."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "$24=2^3\\cdot3$ and $90=2\\cdot3^2\\cdot5$. What is the LCM?",
+        "options": [
+          "360",
+          "180",
+          "720",
+          "30"
+        ],
+        "correct_index": 0,
+        "explanation": "Take the largest exponent of every prime: $2^3\\cdot3^2\\cdot5=360$. 30 is not an LCM here since it is smaller than both numbers' multiple needs. 720 is the product divided by 3, which is not right.",
+        "misconceptions": [
+          "Leaves out a factor of 2, using $2^2$.",
+          "Uses the product $24\\cdot90=2160$ divided wrongly, or doubles the LCM.",
+          "Gives a GCF-like value of 6 times 5, using smallest exponents."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2**3*3**2*5",
+          "options": [
+            "360",
+            "180",
+            "720",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "A teacher has 48 pens and 72 pencils. She makes identical kits using all items. Each kit has the same number of pens and the same number of pencils. What is the greatest number of kits she can make?",
+        "options": [
+          "24",
+          "12",
+          "144",
+          "6"
+        ],
+        "correct_index": 0,
+        "explanation": "Grouping needs the GCF. $48=2^4\\cdot3$ and $72=2^3\\cdot3^2$, so GCF is $2^3\\cdot3=24$. The LCM, 144, is for repeating schedules, not grouping.",
+        "misconceptions": [
+          "Takes a common factor but not the greatest one.",
+          "Uses the LCM, which is for schedules.",
+          "Takes a smaller common factor, not the greatest."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2**3*3",
+          "options": [
+            "24",
+            "12",
+            "144",
+            "6"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "dd41911b52a2e6fd7578cb1a0cedf35f",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

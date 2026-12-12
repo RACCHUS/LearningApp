@@ -1,0 +1,63 @@
+{
+  "item": "obj-6-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-negate-quantified-statements",
+        "prompt": "A gym posts this sign: 'Members may bring a guest and use the pool.' Which sentence is the negation of the sign?",
+        "options": [
+          "Members may not bring a guest and may not use the pool.",
+          "Members may not bring a guest or may not use the pool.",
+          "Members may bring a guest or use the pool.",
+          "Members may not bring a guest, but may use the pool."
+        ],
+        "correct_index": 1,
+        "explanation": "The sign has the form 'p and q'. By De Morgan's law, not (p and q) is 'not p or not q'. So the negation is 'Members may not bring a guest or may not use the pool.' The tempting wrong answer keeps 'and' and negates both parts, but that is stronger than the real negation.",
+        "misconceptions": [
+          "Negates both parts but keeps 'and' instead of changing it to 'or'.",
+          "Swaps 'and' to 'or' but forgets to negate the parts.",
+          "Negates only the first part and keeps the second part unchanged."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-truth-tables",
+        "prompt": "Let p be true, q be false and r be true. What is the truth value of $(\\neg p\\vee q)\\wedge r$, and why?",
+        "options": [
+          "True, because r is true and p is true.",
+          "True, because $\\neg p\\vee q$ is true when q is false.",
+          "False, because $\\neg p$ and q are both false.",
+          "False, because r is true and q is false."
+        ],
+        "correct_index": 2,
+        "explanation": "Since p is true, $\\neg p$ is false. q is false too, so $\\neg p\\vee q$ is false. A conjunction with a false part is false, so the whole statement is false even though r is true. Ignoring the negation of p leads to the tempting 'true' answer.",
+        "misconceptions": [
+          "Forgets to negate p and treats the or part as true.",
+          "Thinks 'or' is true whenever one part is false.",
+          "Gives the right value but a wrong reason; the or part is the one that fails."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "925b78284def945befab09128eecaba5",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

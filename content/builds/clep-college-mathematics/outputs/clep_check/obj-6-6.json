@@ -1,0 +1,216 @@
+{
+  "item": "obj-6-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "A company has 90 employees. 52 take the bus to work, 41 carpool, and 18 do both. How many employees do not use either the bus or a carpool?",
+        "options": [
+          "15",
+          "33",
+          "5",
+          "23"
+        ],
+        "correct_index": 0,
+        "explanation": "Union = 52 + 41 − 18 = 75. Then 90 − 75 = 15 use neither. Forgetting to subtract the overlap gives 93 in the union, which is wrong.",
+        "misconceptions": [
+          "Used 90 − 52 − 41 + 18 incorrectly or subtracted only the overlap from the total in a wrong way",
+          "Subtracted both circle totals and then subtracted the overlap again",
+          "Counted only the bus-only and carpool-only parts and subtracted wrongly"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "90-(52+41-18)",
+          "options": [
+            "15",
+            "33",
+            "5",
+            "23"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "In a survey of 200 people, 85 own a tablet and 60 own a laptop. 35 own both. How many own a laptop but not a tablet?",
+        "options": [
+          "25",
+          "50",
+          "60",
+          "95"
+        ],
+        "correct_index": 0,
+        "explanation": "Laptop only = laptop total − both = 60 − 35 = 25. People who own both are already counted in the 60, so they must be removed.",
+        "misconceptions": [
+          "Subtracted the overlap from the tablet total instead (85 − 35)",
+          "Gave the whole laptop total without removing the overlap",
+          "Added laptop total and overlap"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "60-35",
+          "options": [
+            "25",
+            "50",
+            "60",
+            "95"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "A class has 45 students. 28 study French and 20 study German. Every student studies at least one of these. How many study both?",
+        "options": [
+          "3",
+          "8",
+          "17",
+          "25"
+        ],
+        "correct_index": 0,
+        "explanation": "Together the circles count 28 + 20 = 48, but there are only 45 students. The 3 extra were counted twice, so 3 study both.",
+        "misconceptions": [
+          "Subtracted 28 − 20",
+          "Subtracted 45 − 28",
+          "Subtracted 45 − 20"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "28+20-45",
+          "options": [
+            "3",
+            "8",
+            "17",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "At a fair, 75 people ride the Ferris wheel and 55 ride the train. 30 ride both. How many ride exactly one of the two?",
+        "options": [
+          "70",
+          "100",
+          "130",
+          "45"
+        ],
+        "correct_index": 0,
+        "explanation": "Wheel only = 75 − 30 = 45. Train only = 55 − 30 = 25. Exactly one = 45 + 25 = 70. Using 100 counts the overlap once as well.",
+        "misconceptions": [
+          "Found the union (75 + 55 − 30) instead of exactly one",
+          "Added the totals without removing the overlap",
+          "Found only the wheel-only part"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(75-30)+(55-30)",
+          "options": [
+            "70",
+            "100",
+            "130",
+            "45"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "A survey asked 100 adults about streaming services A, B and C. 10 use all three. 14 use A and B, 12 use A and C, and 11 use B and C. Each of these pair counts includes those who use all three. How many use exactly A and B but not C?",
+        "options": [
+          "4",
+          "14",
+          "24",
+          "10"
+        ],
+        "correct_index": 0,
+        "explanation": "The 14 who use A and B include the 10 in the center. Exactly two = pair total − center = 14 − 10 = 4.",
+        "misconceptions": [
+          "Used the pair total without removing the center",
+          "Added the center to the pair total",
+          "Used the center count only"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "14-10",
+          "options": [
+            "4",
+            "14",
+            "24",
+            "10"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "At a school, 40 students like math, 35 like art, and 30 like music. 12 like math and art, 10 like math and music, 8 like art and music, and 5 like all three. How many like math only?",
+        "options": [
+          "23",
+          "18",
+          "28",
+          "33"
+        ],
+        "correct_index": 0,
+        "explanation": "Math and art only = 12 − 5 = 7. Math and music only = 10 − 5 = 5. Math only = 40 − 7 − 5 − 5 = 23. Subtracting only the pair totals gives 18, which removes the center twice.",
+        "misconceptions": [
+          "Subtracted both pair totals but not adding back the center (40 − 12 − 10)... then also subtracted 5 again",
+          "Subtracted only the center from the math total",
+          "Subtracted only one pair total"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "40-(12-5)-(10-5)-5",
+          "options": [
+            "23",
+            "18",
+            "28",
+            "33"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "A group of 60 people was asked about pets. 20 have only a dog, 15 have only a cat, 8 have only a bird. 5 have exactly a dog and a cat, 4 have exactly a cat and a bird, 3 have exactly a dog and a bird. 6 have all three. How many have no pet?",
+        "options": [
+          "-1",
+          "0",
+          "5",
+          "6"
+        ],
+        "correct_index": 1,
+        "explanation": "Add all regions: 20 + 15 + 8 + 5 + 4 + 3 + 6 = 61. That is more than 60, so the counts do not fit.",
+        "misconceptions": [
+          "Treated the overshoot as a negative count of people",
+          "Forgot the center and got 5",
+          "Gave the center count"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "b0982dc3cffb1d98498a1bd04a6d0e5e",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

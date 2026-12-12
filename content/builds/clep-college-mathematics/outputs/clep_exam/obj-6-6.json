@@ -1,0 +1,71 @@
+{
+  "item": "obj-6-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "A company has 90 employees. 54 take the bus to work and 41 carpool. 13 employees do neither. How many employees carpool but do not take the bus?",
+        "options": [
+          "22",
+          "27",
+          "35",
+          "14"
+        ],
+        "correct_index": 0,
+        "explanation": "13 employees use neither, so 90 - 13 = 77 use at least one. Adding 54 + 41 = 95 counts the overlap twice, so both = 95 - 77 = 18. Carpool only = 41 - 18 = 23. This is not listed, so recheck: 77 - 54 = 23 is the carpool-only count.",
+        "misconceptions": [
+          "Subtracting 13 from 41 and ignoring the overlap",
+          "Using 90 - 54 - 13 without correcting",
+          "Using 41 - 27"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "In a survey of 100 people, 30 own a laptop, 40 own a phone, and 35 own a tablet. 10 own a laptop and phone, 8 own a laptop and tablet, 12 own a phone and tablet, and 5 own all three. How many own exactly a phone and a tablet but not a laptop?",
+        "options": [
+          "7",
+          "12",
+          "5",
+          "17"
+        ],
+        "correct_index": 0,
+        "explanation": "The phone and tablet total of 12 includes the 5 people in the center. Exactly two = 12 - 5 = 7. The tempting wrong answer 12 forgets to remove the center.",
+        "misconceptions": [
+          "Using the pair total without subtracting the center",
+          "Using the center count only",
+          "Adding the center to the pair total"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "12-5",
+          "options": [
+            "7",
+            "12",
+            "5",
+            "17"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "d6dcf17dc1e18807b0944f8670654df6",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

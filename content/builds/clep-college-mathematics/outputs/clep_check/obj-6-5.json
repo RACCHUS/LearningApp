@@ -1,0 +1,187 @@
+{
+  "item": "obj-6-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-set-union-intersection",
+        "prompt": "Let $A=\\{a,b,c,d\\}$ and $B=\\{c,d,e,f,g\\}$. What is $A \\cup B$?",
+        "options": [
+          "$\\{a,b,c,d,e,f,g\\}$",
+          "$\\{c,d\\}$",
+          "$\\{a,b,c,c,d,d,e,f,g\\}$",
+          "$\\{a,b,e,f,g\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The union holds every element that is in A, in B, or in both. Each element is listed once, so the union is $\\{a,b,c,d,e,f,g\\}$. Giving only $\\{c,d\\}$ is the intersection.",
+        "misconceptions": [
+          "Found the intersection instead of the union.",
+          "Listed shared elements twice instead of once.",
+          "Removed the shared elements, keeping only items in one set."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-set-union-intersection",
+        "prompt": "At a gym, set R is the members who use the rowing machine. Set T is the members who use the treadmill. Which phrase describes $R \\cap T$?",
+        "options": [
+          "Members who use both machines",
+          "Members who use at least one machine",
+          "Members who use only the rowing machine",
+          "Members who use neither machine"
+        ],
+        "correct_index": 0,
+        "explanation": "Intersection means \"and\". $R \\cap T$ is the members in both sets, so they use both machines. Members who use at least one machine describes the union.",
+        "misconceptions": [
+          "Described the union, which means \"or\".",
+          "Described only the part of R outside T.",
+          "Described the complement of the union."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-set-complement",
+        "prompt": "Let $U$ be the days of the week. Let $W$ be the days that start with the letter S. Which list is $W'$?",
+        "options": [
+          "Mon, Tue, Wed, Thu, Fri",
+          "Sat, Sun",
+          "Mon, Tue, Wed, Thu, Fri, Sat, Sun",
+          "Mon, Tue, Wed, Fri"
+        ],
+        "correct_index": 0,
+        "explanation": "The complement holds the days in U that are not in W. The days starting with S are Sat and Sun, so W' is Mon through Fri. Listing Sat and Sun gives W itself.",
+        "misconceptions": [
+          "Listed W instead of its complement.",
+          "Listed all of U, not removing the members of W.",
+          "Dropped Thursday because it also starts with T, mixing up the letter rule."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-set-complement",
+        "prompt": "A store has 40 items. Set S is the 14 items on sale. How many items are in $S'$?",
+        "options": [
+          "26",
+          "14",
+          "54",
+          "40"
+        ],
+        "correct_index": 0,
+        "explanation": "S' is every item in U that is not on sale. That is $40-14=26$. Adding gives 54, which is more than the whole store.",
+        "misconceptions": [
+          "Gave the size of S instead of its complement.",
+          "Added 14 to 40 instead of subtracting.",
+          "Gave the size of U, forgetting to remove S."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "40-14",
+          "options": [
+            "26",
+            "14",
+            "54",
+            "40"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-combined-set-operations",
+        "prompt": "Let $U=\\{1,2,3,4,5,6,7,8\\}$, $A=\\{1,2,3,4\\}$, $B=\\{3,4,5,6\\}$. What is $A' \\cap B$?",
+        "options": [
+          "$\\{5,6\\}$",
+          "$\\{3,4\\}$",
+          "$\\{7,8\\}$",
+          "$\\{1,2,5,6,7,8\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "First $A'=\\{5,6,7,8\\}$. Then keep only the elements also in B, which gives $\\{5,6\\}$. Giving $\\{3,4\\}$ is $A \\cap B$.",
+        "misconceptions": [
+          "Ignored the complement and found $A \\cap B$.",
+          "Found $(A \\cup B)'$ instead.",
+          "Found $(A \\cap B)'$ instead of $A' \\cap B$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-set-operations",
+        "prompt": "Of 60 workers, 25 drive (D) and 18 bike (B). Nobody both drives and bikes. How many workers are in $(D \\cup B)'$?",
+        "options": [
+          "17",
+          "35",
+          "42",
+          "43"
+        ],
+        "correct_index": 0,
+        "explanation": "No overlap, so $D \\cup B$ has $25+18=43$ workers. The complement has $60-43=17$ workers. Answering 43 stops before taking the complement.",
+        "misconceptions": [
+          "Subtracted only the drivers from 60.",
+          "Subtracted only the bikers from 60.",
+          "Stopped at the union and did not take the complement."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "60-25-18",
+          "options": [
+            "17",
+            "35",
+            "42",
+            "43"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-venn-region-shading",
+        "prompt": "In a two-circle Venn diagram of A and B inside a box U, which expression matches the shaded region that is everything except the overlap of the circles?",
+        "options": [
+          "$(A \\cap B)'$",
+          "$A' \\cap B'$",
+          "$A \\cup B$",
+          "$A' \\cup B'$ is wrong, so $A \\cap B$"
+        ],
+        "correct_index": 0,
+        "explanation": "The overlap is $A \\cap B$. Everything outside the overlap is its complement, $(A \\cap B)'$. $A' \\cap B'$ is only the area outside both circles.",
+        "misconceptions": [
+          "Shaded only the area outside both circles.",
+          "Shaded both circles together, including the overlap.",
+          "Shaded only the overlap, forgetting the complement."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[2]: option lengths differ too much (33/8)",
+    "items[6]: option lengths differ too much (26/5)"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "198b667ad7b31fd12d436ec7b9e0a892",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

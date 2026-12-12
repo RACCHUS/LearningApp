@@ -1,0 +1,79 @@
+{
+  "item": "obj-4-8",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-future-value",
+        "prompt": "You deposit $\\$6{,}000$ in an account that pays 4.5% interest, compounded semiannually. You leave it for 10 years and add nothing. About how much is in the account at the end?",
+        "options": [
+          "$\\$9{,}363$",
+          "$\\$9{,}318$",
+          "$\\$8{,}700$",
+          "$\\$7{,}495$"
+        ],
+        "correct_index": 0,
+        "explanation": "Interest is added twice a year, so use $A=6000(1+0.045/2)^{2\\cdot 10}=6000(1.0225)^{20}\\approx 9363$. The option $\\$7{,}495$ is tempting. It comes from using an exponent of 10 instead of 20.",
+        "misconceptions": [
+          "Used yearly compounding instead of semiannual, so the rate is applied only 10 times.",
+          "Used simple interest, $6000(1+0.045\\cdot 10)$, and ignored compounding.",
+          "Divided the rate by 2 but used 10 periods instead of 20."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "6000*(1+0.045/2)**20",
+          "options": [
+            "9363",
+            "9318",
+            "8700",
+            "7495"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-solve-time-rate-financial",
+        "prompt": "You invest $\\$4{,}000$ at 5% interest, compounded continuously. About how many years will it take for the account to reach $\\$6{,}000$?",
+        "options": [
+          "8.1 years",
+          "10.0 years",
+          "30.0 years",
+          "3.5 years"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $4000e^{0.05t}=6000$, so $e^{0.05t}=1.5$. Take the natural log: $t=\\ln(1.5)/0.05\\approx 8.1$ years. Using simple interest would give 10 years, but that ignores continuous growth.",
+        "misconceptions": [
+          "Used simple interest: $2000/(4000\\cdot 0.05)=10$ years.",
+          "Divided 1.5 by 0.05 without taking a logarithm.",
+          "Used the base-10 log instead of the natural log with $e^{rt}$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(Rational(3,2))/0.05",
+          "options": [
+            "8.1",
+            "10.0",
+            "30.0",
+            "3.5"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "62c31cb44c68bf8417113a8669c915bc",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

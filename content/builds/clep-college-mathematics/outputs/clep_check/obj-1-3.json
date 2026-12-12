@@ -1,0 +1,208 @@
+{
+  "item": "obj-1-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-function-definition",
+        "prompt": "A table shows pairs (input, output). Which table is a function of the input?",
+        "options": [
+          "(1, 6), (2, 6), (3, 9), (4, 9)",
+          "(1, 6), (2, 7), (2, 8), (3, 9)",
+          "(5, 1), (6, 2), (5, 3), (7, 4)",
+          "(0, 3), (1, 4), (1, 5), (2, 6)"
+        ],
+        "correct_index": 0,
+        "explanation": "A function gives each input only one output. In the first table, every input appears once. Two inputs may share the same output, so the repeated 6 and 9 are fine. The other tables repeat an input (2, 5 or 1) with different outputs.",
+        "misconceptions": [
+          "Thinks a repeated input is allowed if the outputs are close in value.",
+          "Thinks repeated inputs are fine when other inputs are different.",
+          "Thinks any table that goes up overall is a function."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-evaluation",
+        "prompt": "Let $f(x)=x^2-3x+1$. What is $f(-2)$?",
+        "options": [
+          "11",
+          "-9",
+          "3",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "Replace x with $(-2)$: $(-2)^2-3(-2)+1=4+6+1=11$. The tempting answer -9 comes from computing $-2^2$ as $-4$, so the negative is not squared.",
+        "misconceptions": [
+          "Squared only the 2 and left the negative, getting -4+6+1... or sign error giving -9.",
+          "Dropped the sign of -3x, computing 4-6+1 and then slipping.",
+          "Treated x^2 as x, mixing up the terms."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(-2)**2-3*(-2)+1",
+          "options": [
+            "11",
+            "-9",
+            "3",
+            "1"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-function-evaluation",
+        "prompt": "A function is $g(x)=5x+2$. For which input is $g(x)=27$?",
+        "options": [
+          "5",
+          "6",
+          "29",
+          "135"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $5x+2=27$. Subtract 2 to get $5x=25$, so $x=5$. The wrong answer 29 comes from adding 2 instead of subtracting it.",
+        "misconceptions": [
+          "Divided 27 by 5 wrongly and rounded up.",
+          "Added 2 to 27 instead of subtracting.",
+          "Multiplied 27 by 5 instead of undoing the rule."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(27-2)/5",
+          "options": [
+            "5",
+            "6",
+            "29",
+            "135"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-evaluate-from-table-graph",
+        "prompt": "A table shows the cost $C(n)$ in dollars for $n$ tickets: $C(2)=18$, $C(4)=34$, $C(6)=50$, $C(8)=66$. What is $C(6)-C(2)$?",
+        "options": [
+          "32",
+          "6",
+          "50",
+          "4"
+        ],
+        "correct_index": 0,
+        "explanation": "Look up each output: $C(6)=50$ and $C(2)=18$. Then $50-18=32$. The wrong answer 4 subtracts the inputs, not the outputs.",
+        "misconceptions": [
+          "Used the wrong rows or mixed inputs with outputs.",
+          "Gave only C(6) and forgot to subtract.",
+          "Subtracted the inputs 6 and 2."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "50-18",
+          "options": [
+            "32",
+            "6",
+            "50",
+            "4"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-piecewise-functions",
+        "prompt": "A parking lot charges $5 for up to 3 hours. After 3 hours it charges $5 plus $2 for each extra hour. So $P(t)=5$ for $t\\le3$ and $P(t)=5+2(t-3)$ for $t>3$. What is $P(7)$?",
+        "options": [
+          "13",
+          "19",
+          "5",
+          "9"
+        ],
+        "correct_index": 0,
+        "explanation": "Since 7 is greater than 3, use the second rule: $5+2(7-3)=5+8=13$. The wrong answer 19 charges $2 for all 7 hours plus 5.",
+        "misconceptions": [
+          "Charged 2 per hour for all 7 hours plus 5.",
+          "Used the first rule even though 7 is above 3.",
+          "Forgot to add the base $5, or used 2(7-3)+1."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "5+2*(7-3)",
+          "options": [
+            "13",
+            "19",
+            "5",
+            "9"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-function-context-meaning",
+        "prompt": "$W(d)$ is the amount of water in a tank, in gallons, $d$ days after it was filled. The graph of $W$ crosses the vertical axis at 500. What does this mean?",
+        "options": [
+          "The tank had 500 gallons when it was filled.",
+          "The tank is empty after 500 days.",
+          "The tank loses 500 gallons each day.",
+          "The tank was filled 500 days ago."
+        ],
+        "correct_index": 0,
+        "explanation": "The vertical-axis crossing is where the input $d=0$. So $W(0)=500$: at day 0 there were 500 gallons. The wrong answers mix up the input and output.",
+        "misconceptions": [
+          "Swapped input and output, treating 500 as days.",
+          "Confused the intercept with a rate of change.",
+          "Read 500 as a number of days, not gallons."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-evaluate-from-table-graph",
+        "prompt": "A graph of a car's speed in miles per hour is a straight line from (1 hour, 20) to (3 hours, 60). About what is the speed at 2 hours?",
+        "options": [
+          "40 mph",
+          "30 mph",
+          "50 mph",
+          "2 mph"
+        ],
+        "correct_index": 0,
+        "explanation": "The line is straight, so 2 hours is halfway between 1 and 3. The speed is halfway between 20 and 60, which is 40 mph. The wrong answer 2 reads the input as the output.",
+        "misconceptions": [
+          "Picked a value nearer the start of the line.",
+          "Picked a value nearer the end of the line.",
+          "Gave the input value instead of reading the height."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(20+60)/2",
+          "options": [
+            "40",
+            "30",
+            "50",
+            "2"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "41bed267d880199bbc8351bb1214b049",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

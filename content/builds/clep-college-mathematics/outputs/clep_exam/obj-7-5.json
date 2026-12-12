@@ -1,0 +1,79 @@
+{
+  "item": "obj-7-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "Let $x=-3$. What is the value of $|2x+1|-|x-4|$?",
+        "options": [
+          "$-2$",
+          "$2$",
+          "$12$",
+          "$-12$"
+        ],
+        "correct_index": 0,
+        "explanation": "Work inside the bars first: $2x+1=-5$, so $|-5|=5$. Also $x-4=-7$, so $|-7|=7$. Then $5-7=-2$. Dropping the bars and using $-5-(-7)$ gives $2$, which is the most tempting wrong answer.",
+        "misconceptions": [
+          "Removes the bars without flipping the negatives: $-5-(-7)=2$.",
+          "Adds the two absolute values: $5+7=12$.",
+          "Takes the absolute values with the wrong sign, giving $-5-7=-12$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "abs(2*(-3)+1)-abs(-3-4)",
+          "options": [
+            "-2",
+            "2",
+            "12",
+            "-12"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-absolute-value-real-situations",
+        "prompt": "A desert town is at an elevation of $-28$ meters. A mountain pass is at $1{,}460$ meters. A truck drives from the town to the pass. By how many meters does its elevation change?",
+        "options": [
+          "$1{,}488$ m",
+          "$1{,}432$ m",
+          "$-1{,}488$ m",
+          "$1{,}460$ m"
+        ],
+        "correct_index": 0,
+        "explanation": "The change is the distance between the two readings: $|1460-(-28)|=1488$ meters. Subtracting $28$ instead of adding it gives $1{,}432$, which is the most tempting wrong answer.",
+        "misconceptions": [
+          "Subtracts $28$ instead of adding it, treating $-28$ as $28$.",
+          "Gives a negative distance, but distance is never negative.",
+          "Ignores the town's elevation and uses only the pass."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "abs(1460-(-28))",
+          "options": [
+            "1488",
+            "1432",
+            "-1488",
+            "1460"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "fff29b485e4d94aedcd7e26b26d9c6f1",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

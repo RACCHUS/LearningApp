@@ -1,0 +1,79 @@
+{
+  "item": "obj-3-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-summaries-from-tables-graphs",
+        "prompt": "A clinic recorded how many patients each nurse saw in one day. The table shows the number of patients and the frequency (how many nurses). 10 patients: 4 nurses; 12 patients: 6 nurses; 15 patients: 2 nurses. What is the median number of patients?",
+        "options": [
+          "12",
+          "12.5",
+          "10",
+          "12.33"
+        ],
+        "correct_index": 0,
+        "explanation": "There are 4 + 6 + 2 = 12 nurses. Writing the values out in order gives four 10s, then six 12s, then two 15s. The 6th and 7th values are both 12, so the median is 12. Averaging the three listed values (10, 12, 15) gives about 12.33, which ignores the frequencies.",
+        "misconceptions": [
+          "Averages 10 and 15 or uses the middle of the range of values instead of the middle of the ordered data",
+          "Takes the smallest value, which is the first one listed, not the middle",
+          "Averages the three listed values and ignores the frequencies"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "12",
+          "options": [
+            "12",
+            "12.5",
+            "10",
+            "12.33"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-missing-value-for-mean",
+        "prompt": "Maria sold an average of $150 per day over 5 days. On the first 4 days she sold $120, $180, $140 and $165. How many dollars did she sell on the fifth day?",
+        "options": [
+          "$145",
+          "$150",
+          "$135",
+          "$155"
+        ],
+        "correct_index": 0,
+        "explanation": "The total for 5 days must be 5 × 150 = 750. The first 4 days add up to 120 + 180 + 140 + 165 = 605. So day 5 was 750 − 605 = 145. Giving 150 just repeats the mean without finding the needed total.",
+        "misconceptions": [
+          "Assumes the missing value equals the mean",
+          "Subtracts using a total of 740 or makes an addition slip in the known sum",
+          "Divides the known sum by 4 (151.25) and rounds, instead of using the needed total"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "5*150-(120+180+140+165)",
+          "options": [
+            "145",
+            "150",
+            "135",
+            "155"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "74da1c6a59c861e3f1b11da181b32882",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

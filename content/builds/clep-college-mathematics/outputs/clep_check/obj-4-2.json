@@ -1,0 +1,208 @@
+{
+  "item": "obj-4-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-percent-change",
+        "prompt": "A gym membership cost $\\$60$ per month last year. This year it costs $\\$75$ per month. What is the percent increase?",
+        "options": [
+          "$25\\%$",
+          "$20\\%$",
+          "$15\\%$",
+          "$80\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "The change is $75-60=15$. Divide by the old value: $15/60=0.25$, which is $25\\%$. Dividing by the new value gives $20\\%$, which is the most tempting mistake.",
+        "misconceptions": [
+          "Divided the change by the new value instead of the old value.",
+          "Used the dollar change, 15, as the percent.",
+          "Divided the old value by the new value."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(75-60)/60*100",
+          "options": [
+            "25",
+            "20",
+            "15",
+            "80"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-percent-change",
+        "prompt": "A truck was worth $\\$20{,}000$ two years ago. Today it is worth $\\$15{,}000$. What is the percent change in its value?",
+        "options": [
+          "$25\\%$ decrease",
+          "$33.3\\%$ decrease",
+          "$25\\%$ increase",
+          "$5\\%$ decrease"
+        ],
+        "correct_index": 0,
+        "explanation": "The change is $15{,}000-20{,}000=-5{,}000$. Divide by the old value $20{,}000$ to get $-0.25$, a $25\\%$ decrease. Dividing by the new value gives $33.3\\%$, which uses the wrong base.",
+        "misconceptions": [
+          "Divided the drop by the new value instead of the old value.",
+          "Ignored the sign and called a drop an increase.",
+          "Subtracted the amounts in thousands and used 5 as a percent."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-new-value-after-change",
+        "prompt": "A worker earns $\\$18$ per hour and gets a $5\\%$ raise. What is the new hourly pay?",
+        "options": [
+          "$\\$18.90$",
+          "$\\$18.05$",
+          "$\\$17.10$",
+          "$\\$23.00$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply by $1.05$: $18\\times1.05=18.90$. Adding 5 dollars to the pay uses the percent as a dollar amount, which gives $23.00$ and is wrong.",
+        "misconceptions": [
+          "Added 0.05 dollars instead of 5% of the pay.",
+          "Subtracted the raise instead of adding it.",
+          "Added 5 dollars instead of 5 percent."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "18*1.05",
+          "options": [
+            "18.9",
+            "18.05",
+            "17.1",
+            "23"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-new-value-after-change",
+        "prompt": "A phone plan costs $\\$120$ per month. It is cut by $35\\%$. What is the new monthly cost?",
+        "options": [
+          "$\\$78$",
+          "$\\$42$",
+          "$\\$85$",
+          "$\\$162$"
+        ],
+        "correct_index": 0,
+        "explanation": "A decrease of $35\\%$ uses the factor $1-0.35=0.65$. Then $120\\times0.65=78$. The amount $42$ is only the size of the cut, not the new cost.",
+        "misconceptions": [
+          "Found the amount of the cut but did not subtract it.",
+          "Subtracted 35 dollars instead of 35 percent.",
+          "Added the percent instead of subtracting it."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "120*0.65",
+          "options": [
+            "78",
+            "42",
+            "85",
+            "162"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-repeated-percent-changes",
+        "prompt": "A store raises a $\\$50$ item by $20\\%$. Later it lowers the new price by $20\\%$. What is the final price?",
+        "options": [
+          "$\\$48$",
+          "$\\$50$",
+          "$\\$40$",
+          "$\\$52$"
+        ],
+        "correct_index": 0,
+        "explanation": "After the rise the price is $50\\times1.2=60$. The fall applies to $60$: $60\\times0.8=48$. The $20\\%$ fall is taken from a larger base, so it removes more than the rise added.",
+        "misconceptions": [
+          "Thought a rise and fall of the same percent cancel out.",
+          "Applied a 20% fall once to the original price and ignored the rise.",
+          "Applied a 20% rise once to the original price and ignored the fall."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "50*1.2*0.8",
+          "options": [
+            "48",
+            "50",
+            "40",
+            "52"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-repeated-percent-changes",
+        "prompt": "A bike shop's sales fall $10\\%$ in spring and then fall $20\\%$ in summer. Compared with the start, what is the total percent decrease?",
+        "options": [
+          "$28\\%$",
+          "$30\\%$",
+          "$25\\%$",
+          "$72\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply the factors: $0.9\\times0.8=0.72$. Sales are $72\\%$ of the start, so the decrease is $28\\%$. Adding $10\\%$ and $20\\%$ gives $30\\%$, but the second drop applies to a smaller value.",
+        "misconceptions": [
+          "Added the two percents instead of multiplying the factors.",
+          "Averaged or guessed from the percents instead of multiplying.",
+          "Gave the final share, 72%, not the decrease."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(1-0.9*0.8)*100",
+          "options": [
+            "28",
+            "30",
+            "25",
+            "72"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-repeated-percent-changes",
+        "prompt": "An investment rises $30\\%$ one year and falls $30\\%$ the next. Which statement is true about its final value?",
+        "options": [
+          "It is $9\\%$ below the starting value.",
+          "It equals the starting value.",
+          "It is $30\\%$ below the starting value.",
+          "It is $9\\%$ above the starting value."
+        ],
+        "correct_index": 0,
+        "explanation": "The factors multiply: $1.3\\times0.7=0.91$. The final value is $91\\%$ of the start, which is $9\\%$ below it. The fall is taken from the larger value, so the changes do not cancel.",
+        "misconceptions": [
+          "Thought equal rise and fall percents cancel out.",
+          "Used only the fall and ignored the rise.",
+          "Got the direction wrong: the product is below 1, not above."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "e7c8aee4fcc588f237e10df0c804df8a",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

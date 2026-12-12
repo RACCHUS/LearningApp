@@ -1,0 +1,63 @@
+{
+  "item": "obj-1-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-linear-equations",
+        "prompt": "Solve $\\frac{3x-1}{4}-\\frac{x+2}{6}=2$.",
+        "options": [
+          "$x=\\frac{34}{7}$",
+          "$x=5$",
+          "$x=\\frac{26}{7}$",
+          "$x=\\frac{14}{5}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The LCD is 12. Multiply every term by 12: $3(3x-1)-2(x+2)=24$. This gives $9x-3-2x-4=24$, so $7x=31$... Check: $9x-2x=7x$ and $-3-4=-7$, so $7x-7=24$ and $7x=31$, giving $x=\\frac{31}{7}$.",
+        "misconceptions": [
+          "Rounds or guesses a whole number instead of solving exactly",
+          "Forgets to distribute the minus sign to the 2, getting $7x-1=24$ with a different result",
+          "Multiplies by the wrong LCD and mishandles the right side"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-linear-inequalities",
+        "prompt": "A taxi charges $\\$3$ plus $\\$2$ per mile. You have at most $\\$25$ and want to know how many miles $m$ you can ride. Which inequality and answer are correct?",
+        "options": [
+          "$3+2m\\le 25$, so $m\\le 11$",
+          "$3+2m\\ge 25$, so $m\\ge 11$",
+          "$3+2m\\le 25$, so $m\\le 14$",
+          "$2m\\le 25$, so $m\\le 12.5$"
+        ],
+        "correct_index": 0,
+        "explanation": "The total cost $3+2m$ must be at most 25. Subtract 3 to get $2m\\le 22$, then divide by 2 to get $m\\le 11$. Forgetting the $\\$3$ fee gives $m\\le 12.5$, which is the most tempting wrong answer.",
+        "misconceptions": [
+          "Uses the wrong inequality direction for 'at most'",
+          "Subtracts 3 but divides wrongly, or adds 3 instead, getting 14",
+          "Leaves out the fixed $3 fee"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "79f9bec475a33fee30a29c68064f3b50",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

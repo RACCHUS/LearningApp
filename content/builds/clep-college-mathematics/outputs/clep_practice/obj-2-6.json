@@ -4,162 +4,162 @@
     "items": [
       {
         "concept_slug": "math-expected-value",
-        "prompt": "A fair six-sided die is rolled. You win $\\$6$ if it shows a 6, $\\$2$ if it shows a 5, and nothing otherwise. What is the expected prize?",
+        "prompt": "A fair six-sided die is rolled. You win $\\$6$ if it shows a 6, $\\$2$ if it shows a 5, and nothing otherwise. What is the expected prize per roll?",
         "options": [
           "$\\$1.33$",
-          "$\\$8.00$",
+          "$\\$2.00$",
           "$\\$4.00$",
-          "$\\$2.00$"
+          "$\\$8.00$"
         ],
-        "correct_index": 3,
-        "explanation": "Multiply each prize by its probability: $6\\cdot\\frac{1}{6}+2\\cdot\\frac{1}{6}=1+\\frac{1}{3}$, which is about $\\$1.33$. Wait-free check: $\\frac{6+2}{6}=\\frac{8}{6}\\approx1.33$. The value $\\$8.00$ comes from adding the prizes without using probabilities.",
+        "correct_index": 0,
+        "explanation": "Multiply each prize by its probability: $6\\cdot\\frac{1}{6}+2\\cdot\\frac{1}{6}=\\frac{8}{6}\\approx 1.33$. Adding the prizes without using probabilities gives $\\$8$, which is the most tempting mistake.",
         "misconceptions": [
-          "Adds prizes and divides by 6 but keeps only part of the total",
-          "Adds the prizes and ignores probabilities",
-          "Averages the two prizes without using their probabilities"
+          "Used only the 6 outcome and the 5 outcome averaged wrongly, ignoring the zero outcomes and the 1/6 probabilities",
+          "Averaged the two prizes and ignored the probabilities",
+          "Added the prizes without multiplying by probabilities"
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
         "verify": {
-          "expression": "6/6+2/6",
+          "expression": "6*Rational(1,6)+2*Rational(1,6)",
           "options": [
-            "4/3",
-            "8",
+            "Rational(4,3)",
+            "2",
             "4",
-            "2"
+            "8"
           ]
         }
       },
       {
         "concept_slug": "math-expected-value",
-        "prompt": "A game costs $\\$5$ to play. You win $\\$20$ with probability $0.1$ and $\\$5$ with probability $0.2$. Otherwise you win $\\$0$. What is the expected net gain per play?",
+        "prompt": "A store gives a scratch card at checkout. The chance of winning $\\$20$ is $0.05$. The chance of winning $\\$5$ is $0.10$. Otherwise you win nothing. The card is free. What is the expected value of one card?",
         "options": [
-          "$-\\$2.00$",
-          "$\\$3.00$",
-          "$-\\$3.00$",
-          "$\\$1.00$"
-        ],
-        "correct_index": 2,
-        "explanation": "Expected prize is $20(0.1)+5(0.2)=2+1=\\$3$. Subtract the $\\$5$ cost to get $-\\$2$. The value $\\$3$ is only the expected prize, not the net gain.",
-        "misconceptions": [
-          "correct",
-          "Reports the expected prize and forgets the cost",
-          "Subtracts the cost from the prize in the wrong direction",
-          "Subtracts only part of the cost"
-        ],
-        "difficulty": "intermediate",
-        "cognitive_level": "application",
-        "verify": {
-          "expression": "20*0.1+5*0.2-5",
-          "options": [
-            "-2",
-            "3",
-            "-3",
-            "1"
-          ]
-        }
-      },
-      {
-        "concept_slug": "math-fair-game-decision",
-        "prompt": "A charity sells 500 tickets. One ticket wins a $\\$300$ TV and another wins a $\\$100$ gift card. A ticket costs $\\$1$. What is the expected net gain for one ticket?",
-        "options": [
-          "$-\\$0.20$",
-          "$\\$0.80$",
-          "$-\\$0.80$",
-          "$\\$0.20$"
+          "$\\$1.50$",
+          "$\\$0.75$",
+          "$\\$25.00$",
+          "$\\$12.50$"
         ],
         "correct_index": 0,
-        "explanation": "Expected prize is $\\frac{300+100}{500}=\\$0.80$. Net gain is $0.80-1=-\\$0.20$. The game favors the charity. The value $\\$0.80$ forgets the ticket cost.",
+        "explanation": "Compute $20(0.05)+5(0.10)=1+0.5=1.50$. Over many cards, you average $\\$1.50$ per card. Adding $20+5$ ignores the probabilities.",
         "misconceptions": [
-          "Uses the expected prize and ignores the ticket cost",
-          "Gets the sign and the size wrong by treating the prize as a loss",
-          "Reverses the sign of the net gain"
+          "Multiplied only one prize by its probability, using $5\\cdot0.05$ or a similar slip, and dropped the other",
+          "Added the prizes and ignored probabilities",
+          "Averaged the two prizes without using probabilities"
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
         "verify": {
-          "expression": "(300+100)/500-1",
+          "expression": "20*0.05+5*0.10",
           "options": [
-            "-0.2",
-            "0.8",
-            "-0.8",
-            "0.2"
+            "1.5",
+            "0.75",
+            "25",
+            "12.5"
           ]
         }
       },
       {
         "concept_slug": "math-fair-game-decision",
-        "prompt": "A game has an expected net value of $0$ per play. Which statement is best?",
+        "prompt": "A game costs $\\$5$ to play. You win $\\$20$ with probability $0.2$ and nothing otherwise. What is the expected net gain, and how does the game look to you?",
         "options": [
-          "You win every second play.",
-          "The game is fair; in the long run nobody has an edge.",
-          "You will break even on every single play.",
-          "The game favors the house a little."
+          "$-\\$1$; it favors the house",
+          "$\\$0$; it is fair",
+          "$+\\$1$; it favors you",
+          "$-\\$5$; it favors the house"
         ],
         "correct_index": 1,
-        "explanation": "An expected value of 0 means the long-run average result is zero, so the game is fair. It does not tell you what happens on one play. Single plays can still win or lose.",
+        "explanation": "Expected prize is $20(0.2)=4$. Net is $4-5=-1$. Wait is not needed: the net is negative, so the game favors the house.",
         "misconceptions": [
-          "Confuses expected value with a win rate of one half",
-          "Thinks expected value describes each single play",
-          "Thinks zero favors the house"
+          "correct",
+          "Thought the expected prize equals the cost, so called it fair",
+          "Subtracted in the wrong order and got a positive value",
+          "Used only the cost and ignored the prize"
         ],
-        "difficulty": "foundational",
-        "cognitive_level": "understanding",
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
         "verify": null
       },
       {
         "concept_slug": "math-fair-game-decision",
-        "prompt": "A phone repair plan costs $\\$30$ a year. There is a $0.05$ chance of a $\\$400$ repair that the plan fully covers. Ignoring peace of mind, what is the expected net value of buying the plan?",
+        "prompt": "A raffle sells 500 tickets at $\\$3$ each. There is one prize worth $\\$900$. What is the expected net gain for one ticket?",
         "options": [
-          "$\\$20$",
-          "$-\\$10$",
-          "$\\$10$",
-          "$-\\$20$"
+          "$-\\$1.20$",
+          "$\\$1.80$",
+          "$\\$897.00$",
+          "$-\\$3.00$"
         ],
-        "correct_index": 1,
-        "explanation": "Expected coverage is $0.05\\cdot400=\\$20$. The plan costs $\\$30$, so net value is $20-30=-\\$10$. On average the plan costs more than it pays back. Choosing $\\$10$ gets the sign wrong.",
+        "correct_index": 0,
+        "explanation": "Expected prize is $900\\cdot\\frac{1}{500}=1.80$. Net gain is $1.80-3=-1.20$. Stopping at $\\$1.80$ forgets to subtract the ticket cost.",
         "misconceptions": [
-          "Uses the expected coverage and ignores the cost",
-          "Gets the right size but the wrong sign",
-          "Subtracts the wrong amounts"
+          "Gave the expected prize but did not subtract the ticket price",
+          "Subtracted the ticket price from the prize without using the probability",
+          "Counted only the loss and ignored the chance to win"
         ],
         "difficulty": "intermediate",
-        "cognitive_level": "analysis",
+        "cognitive_level": "application",
         "verify": {
-          "expression": "0.05*400-30",
+          "expression": "900*Rational(1,500)-3",
           "options": [
-            "20",
-            "-10",
-            "10",
-            "-20"
+            "-1.2",
+            "1.8",
+            "897",
+            "-3"
           ]
         }
       },
       {
         "concept_slug": "math-fair-game-decision",
-        "prompt": "A shop owner picks one plan. Plan A earns $\\$900$ with probability $0.6$ and loses $\\$200$ otherwise. Plan B earns $\\$600$ with probability $0.7$ and loses $\\$100$ otherwise. Which plan has the higher expected value, and by how much?",
+        "prompt": "A phone repair plan costs $\\$30$ a year. There is a $0.1$ chance of a $\\$200$ repair that the plan would fully cover. What is the expected net value of buying the plan, ignoring other factors?",
         "options": [
-          "Plan B, by $\\$20$",
-          "Plan A, by $\\$40$",
-          "Plan B, by $\\$60$",
-          "Plan A, by $\\$20$"
+          "$-\\$10$",
+          "$\\$10$",
+          "$-\\$30$",
+          "$\\$170$"
         ],
-        "correct_index": 3,
-        "explanation": "Plan A: $900(0.6)-200(0.4)=540-80=\\$460$. Plan B: $600(0.7)-100(0.3)=420-30=\\$390$. Plan A is higher by $\\$70$. Check: $460-390=70$, so none of the listed values match unless computed carefully.",
+        "correct_index": 0,
+        "explanation": "Expected repair savings are $200(0.1)=20$. Net value is $20-30=-10$. So on average the plan costs you $\\$10$ more than it saves.",
         "misconceptions": [
-          "Picks the plan with the higher chance of winning",
-          "Miscalculates the difference",
-          "Picks by the larger chance and a wrong difference"
+          "Subtracted in the wrong order and got the wrong sign",
+          "Ignored the savings and counted only the cost",
+          "Subtracted the cost from the repair without using probability"
         ],
         "difficulty": "advanced",
         "cognitive_level": "analysis",
         "verify": {
-          "expression": "(900*0.6-200*0.4)-(600*0.7-100*0.3)",
+          "expression": "200*0.1-30",
           "options": [
-            "-20",
-            "40",
-            "-60",
-            "20"
+            "-10",
+            "10",
+            "-30",
+            "170"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-expected-value",
+        "prompt": "You pay $\\$2$ to play. You win $\\$10$ with probability $0.1$, win $\\$3$ with probability $0.3$, and win $\\$0$ otherwise. These prizes are what you receive. What is the expected net gain?",
+        "options": [
+          "$-\\$0.10$",
+          "$\\$1.90$",
+          "$\\$0.10$",
+          "$-\\$2.00$"
+        ],
+        "correct_index": 0,
+        "explanation": "Expected prize is $10(0.1)+3(0.3)=1+0.9=1.90$. Net gain is $1.90-2=-0.10$. Forgetting the cost gives $\\$1.90$.",
+        "misconceptions": [
+          "Gave expected prize without subtracting the cost",
+          "Reversed the subtraction and got a positive sign",
+          "Counted only the cost as the loss"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "10*0.1+3*0.3-2",
+          "options": [
+            "-0.1",
+            "1.9",
+            "0.1",
+            "-2"
           ]
         }
       }
@@ -167,14 +167,11 @@
   },
   "status": "failed",
   "problems": [
-    "items[0]: SymPy: the keyed option does not equal the answer",
-    "items[1]: needs 3 misconceptions, one per wrong option",
-    "items[1]: SymPy: the keyed option does not equal the answer",
-    "items[5]: SymPy: the keyed option does not equal the answer"
+    "items[2]: needs 3 misconceptions, one per wrong option"
   ],
   "repairs": [
     "items[0]: dropped the keyed option's misconception slot",
-    "items[2]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
     "items[3]: dropped the keyed option's misconception slot",
     "items[4]: dropped the keyed option's misconception slot",
     "items[5]: dropped the keyed option's misconception slot"
@@ -185,7 +182,7 @@
     "pack": "clep_practice",
     "pack_version": 2,
     "fingerprint": "c7a638ae2d133f2fff8efcc3f5afac9e",
-    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "batch": "0b897205-8d59-4d1f-a0f4-8d2982b7d57e",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }

@@ -1005,17 +1005,41 @@ def import_results(build: Path, results_path: Path, summary_path: Path | None,
 # Blind answers and scores
 # --------------------------------------------------------------------------
 
+# A count that differs from the one asked for is a problem with the set, not with any question.
+SET_COUNT = re.compile(r"^\d+ questions, asked for \d+$")
+
+
+def sound_questions(record: dict[str, Any]) -> list[tuple[int, dict[str, Any]]]:
+    """The questions of an item set that passed every check, by their index in the set.
+
+    A set fails when any of its questions does; its other questions are still sound when every
+    problem names a question (items[n]) or is only the set's count. A problem with the set as a
+    whole (concepts left out, for example) leaves none sound. Accepted sets keep all of theirs."""
+    out = record.get("output") or {}
+    items = out.get("items") or []
+    if record.get("status") == "accepted":
+        return list(enumerate(items))
+    bad: set[int] = set()
+    for problem in record.get("problems") or []:
+        match = re.match(r"items\[(\d+)\]", problem)
+        if match:
+            bad.add(int(match.group(1)))
+        elif not SET_COUNT.match(problem):
+            return []
+    return [(n, q) for n, q in enumerate(items) if n not in bad]
+
+
 def blind_items(build: Path, source_pack: str = "practice_mcq") -> list[dict[str, Any]]:
     items = []
     for path in sorted((build / "outputs" / source_pack).glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
-        if data.get("status") != "accepted":
-            continue
         out = data["output"]
-        # A single question (practice_mcq), or a set of them (item_set packs), each answered
-        # on its own as "<pack>-<item>-q<n>" so a disagreement points at one question.
+        if "items" not in out and data.get("status") != "accepted":
+            continue
+        # A single question (practice_mcq), or the sound questions of a set (item_set packs), each
+        # answered on its own as "<pack>-<item>-q<n>" so a disagreement points at one question.
         questions = [(data["item"], out)] if "items" not in out else [
-            (f"{source_pack}-{data['item']}-q{n}", q) for n, q in enumerate(out["items"])]
+            (f"{source_pack}-{data['item']}-q{n}", q) for n, q in sound_questions(data)]
         for blind_id, q in questions:
             items.append({
                 "id": blind_id,

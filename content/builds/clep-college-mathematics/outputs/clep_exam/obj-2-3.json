@@ -1,0 +1,79 @@
+{
+  "item": "obj-2-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-probability-with-counting",
+        "prompt": "A drawer has 12 socks: 5 black and 7 white. Two socks are pulled out at random without looking. What is the probability that both socks are white?",
+        "options": [
+          "$\\frac{7}{22}$",
+          "$\\frac{7}{12}$",
+          "$\\frac{49}{144}$",
+          "$\\frac{7}{11}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Total ways to pick 2 socks: $C(12,2)=66$. Ways to pick 2 white socks: $C(7,2)=21$. So the probability is $\\frac{21}{66}=\\frac{7}{22}$. The value $\\frac{49}{144}$ comes from forgetting that the first sock is not put back.",
+        "misconceptions": [
+          "Gives the chance that only the first sock is white and ignores the second pick.",
+          "Multiplies $\\frac{7}{12}\\cdot\\frac{7}{12}$, treating the picks as if the sock is put back.",
+          "Uses $\\frac{7}{12}\\cdot\\frac{6}{11}$ wrongly simplified, or divides 7 by 11 after removing only one sock."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(21,66)",
+          "options": [
+            "Rational(7,22)",
+            "Rational(7,12)",
+            "Rational(49,144)",
+            "Rational(7,11)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-at-least-one-probability",
+        "prompt": "A call center agent makes 3 calls. Each call is answered with probability $0.4$, and the calls do not affect each other. What is the probability that at least one call is answered?",
+        "options": [
+          "$0.784$",
+          "$0.216$",
+          "$1.2$",
+          "$0.936$"
+        ],
+        "correct_index": 0,
+        "explanation": "The chance a call is not answered is $0.6$. The chance none of 3 calls is answered is $0.6^3=0.216$. So at least one is answered with probability $1-0.216=0.784$. The value $0.216$ is the chance of none, which is the most tempting mistake.",
+        "misconceptions": [
+          "Stops after finding the probability of none and forgets to subtract from 1.",
+          "Adds $0.4$ three times instead of using the complement, giving a value above 1.",
+          "Uses $1-0.4^3=0.936$, which takes the wrong chance for none."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1-0.6**3",
+          "options": [
+            "0.784",
+            "0.216",
+            "1.2",
+            "0.936"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "4c7e7bc8d4adf9d1214c4c2a53ce5666",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

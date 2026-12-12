@@ -1,0 +1,82 @@
+{
+  "item": "obj-2-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-factorials-permutations",
+        "prompt": "A bakery displays 9 different cakes. The owner puts 4 of them in a row in the front window, and the order of the row matters to her. How many different window displays are possible?",
+        "options": [
+          "3,024",
+          "126",
+          "6,561",
+          "15,120"
+        ],
+        "correct_index": 0,
+        "explanation": "The order of the row matters, so use $P(9,4)=9\\cdot8\\cdot7\\cdot6=3{,}024$. The value 126 comes from $C(9,4)$, which ignores order.",
+        "misconceptions": [
+          "Used a combination, $C(9,4)=126$, ignoring that order matters.",
+          "Computed $9^4$, which allows the same cake to be used more than once.",
+          "Multiplied five numbers, $9\\cdot8\\cdot7\\cdot6\\cdot5$, using one factor too many."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "9*8*7*6",
+          "options": [
+            "3024",
+            "126",
+            "6561",
+            "15120"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "A company has 8 employees. It picks 3 to attend a conference, all in the same role. Separately, it picks one of the 8 to be team lead and one other to be assistant lead. How many ways can the conference group be chosen, times the ways to pick the two leaders?",
+        "options": [
+          "3,136",
+          "1,568",
+          "336",
+          "56"
+        ],
+        "correct_index": 1,
+        "explanation": "The conference group has no order, so $C(8,3)=56$. The two leaders have different roles, so $P(8,2)=56$. The two parts are separate, so multiply: $56\\cdot56=3{,}136$.",
+        "misconceptions": [
+          "Wrong option placeholder.",
+          "Wrong option placeholder.",
+          "Wrong option placeholder.",
+          "Wrong option placeholder."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "56*56",
+          "options": [
+            "3136",
+            "1568",
+            "336",
+            "56"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[1]: needs 3 misconceptions, one per wrong option",
+    "items[1]: SymPy: the keyed option does not equal the answer"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "82a7537955582c2669e2961a63715d66",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

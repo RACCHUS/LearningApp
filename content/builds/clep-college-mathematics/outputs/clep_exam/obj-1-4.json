@@ -1,0 +1,71 @@
+{
+  "item": "obj-1-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-match-function-forms",
+        "prompt": "A savings account balance is given by $f(t)=500\\cdot 1.04^t$ dollars after $t$ years. Which table matches this function? Values are rounded to the nearest dollar.",
+        "options": [
+          "$t=0,1,2$ gives $500, 520, 541$",
+          "$t=0,1,2$ gives $500, 520, 540$",
+          "$t=0,1,2$ gives $520, 541, 563$",
+          "$t=0,1,2$ gives $500, 504, 508$"
+        ],
+        "correct_index": 0,
+        "explanation": "At $t=0$, $f(0)=500$. Then $f(1)=500(1.04)=520$ and $f(2)=520(1.04)=540.8$, which rounds to 541. The table with 540 treats the growth as linear, adding 20 each year, but the function multiplies by 1.04 each year.",
+        "misconceptions": [
+          "Treats exponential growth as linear by adding the same $20 each year.",
+          "Starts the table at $f(1)$ instead of $f(0)$, shifting every value one year.",
+          "Adds 4 dollars each year instead of multiplying the balance by 1.04."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-intercepts",
+        "prompt": "A worker's pay for a week is $P(h)=18h-270$ dollars after $h$ hours of work, where a loss counts as a negative amount. At how many hours is the x-intercept of the graph?",
+        "options": [
+          "15 hours",
+          "18 hours",
+          "$-270$ hours",
+          "$-15$ hours"
+        ],
+        "correct_index": 0,
+        "explanation": "The x-intercept is where $P(h)=0$. Solve $18h-270=0$, so $h=270/18=15$. The value $-270$ is the y-intercept (the output at $h=0$), not the x-intercept.",
+        "misconceptions": [
+          "Uses the slope 18 as the x-intercept.",
+          "Gives the y-intercept $-270$ instead of the x-intercept.",
+          "Gets the sign wrong when solving, writing $h=-270/18$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "270/18",
+          "options": [
+            "15",
+            "18",
+            "-270",
+            "-15"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "b4fe5026298288fa1c0d0211db04167b",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "item": "obj-5-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-similar-missing-lengths",
+        "prompt": "A tree casts a shadow of 18 ft. At the same time, a 4 ft tall fence post casts a shadow of 3 ft. A second tree is 5 ft shorter than the first tree. How tall is the second tree?",
+        "options": [
+          "19 ft",
+          "24 ft",
+          "13.5 ft",
+          "15 ft"
+        ],
+        "correct_index": 0,
+        "explanation": "The fence post and its shadow give the ratio $\\frac{4}{3}$. The first tree is $\\frac{4}{3}\\times 18=24$ ft tall. The second tree is 5 ft shorter, so it is 19 ft tall. Stopping at 24 ft forgets the last step.",
+        "misconceptions": [
+          "Found the first tree's height (24 ft) but did not subtract 5 ft.",
+          "Used 18 times 3/4 and got the wrong ratio, upside down.",
+          "Subtracted 5 ft from the shadow instead of the height, then scaled wrongly."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4/3*18-5",
+          "options": [
+            "19",
+            "24",
+            "13.5",
+            "15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-scale-factor-perimeter-area",
+        "prompt": "A rectangular garden plan is 6 in by 4 in. The real garden is similar to the plan, and its long side is 30 ft. What is the area of the real garden?",
+        "options": [
+          "500 sq ft",
+          "120 sq ft",
+          "100 sq ft",
+          "25 sq ft"
+        ],
+        "correct_index": 0,
+        "explanation": "The scale factor is $30\\div 6=5$. The short side is $4\\times 5=20$ ft. The area is $30\\times 20=600$ sq ft, which is the area of the plan $24$ times $5^2=25$. So the answer is 600 sq ft.",
+        "misconceptions": [
+          "Multiplied the plan area 24 by the scale factor 5 instead of by 25.",
+          "Used the perimeter-like sum 30+20+30+20 as the area.",
+          "Used the scale factor squared alone."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "30*20",
+          "options": [
+            "500",
+            "120",
+            "100",
+            "25"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[1]: SymPy: the keyed option does not equal the answer"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "b1e91e6a21b06ac34c6aedaa638fc828",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

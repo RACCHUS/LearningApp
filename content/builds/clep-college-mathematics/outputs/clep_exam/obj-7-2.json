@@ -1,0 +1,71 @@
+{
+  "item": "obj-7-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-order-of-operations",
+        "prompt": "A painter charges a $35 fee plus $12 per hour. A job takes 6 hours, and she gives a $15 discount for each of 2 returning clients. Which value equals $35+12\\cdot 6-15\\cdot 2$?",
+        "options": [
+          "$77$",
+          "$-1$",
+          "$1{,}020$",
+          "$107$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply first: $12\\cdot 6=72$ and $15\\cdot 2=30$. Then $35+72-30=77$. Adding and subtracting from left to right before multiplying gives $(35+12)\\cdot 6-15\\cdot 2=252$, a typical slip; the wrong order of other kinds gives values like $-1$.",
+        "misconceptions": [
+          "Subtracted 15 first and multiplied the sums left to right, ignoring the order of operations",
+          "Did all the additions and subtractions first, then multiplied",
+          "Forgot to subtract the second discount: computed $35+72=107$"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "35+12*6-15*2",
+          "options": [
+            "77",
+            "-1",
+            "1020",
+            "107"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-closure-rational-irrational",
+        "prompt": "Let $r$ be a nonzero rational number and $s$ an irrational number. Which number must be irrational?",
+        "options": [
+          "$r\\cdot s$",
+          "$s\\cdot s$",
+          "$r+(-r)$",
+          "$s-s$"
+        ],
+        "correct_index": 0,
+        "explanation": "A nonzero rational times an irrational is always irrational. The product $s\\cdot s$ can be rational, such as $\\sqrt{2}\\cdot\\sqrt{2}=2$, so it is not always irrational. Also $r+(-r)=0$ and $s-s=0$ are rational.",
+        "misconceptions": [
+          "Thought an irrational times an irrational is always irrational, but $\\sqrt{2}\\cdot\\sqrt{2}=2$",
+          "Thought any sum involving $r$ stays like $r$ in type, but $r+(-r)=0$ is rational",
+          "Thought subtracting an irrational always gives an irrational, but $s-s=0$ is rational"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "549baa57a49e156114c1d7aeda267370",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

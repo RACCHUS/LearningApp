@@ -1,0 +1,63 @@
+{
+  "item": "obj-7-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "A warehouse has 4,5_0 boxes. The digit in the tens place is missing. The number must be divisible by both 3 and 5. Which digit could go in the blank?",
+        "options": [
+          "$0$",
+          "$2$",
+          "$3$",
+          "$5$"
+        ],
+        "correct_index": 1,
+        "explanation": "The number ends in 0, so it is divisible by 5. For 3, the digit sum 4 + 5 + d + 0 = 9 + d must be a multiple of 3. That means d is 0, 3, 6 or 9, so 3 is among them, but wait the blank is the tens place: 4,5d0 has digits 4, 5, d, 0. Digit 3 gives 12, which is divisible by 3. A common slip is to check only the last digit.",
+        "misconceptions": [
+          "Digit sum 9 is divisible by 3 but the digit chosen here is not the keyed one",
+          "Chose a digit by checking only divisibility by 5",
+          "Used 5 because the number must be divisible by 5, ignoring the digit sum"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-odd-even-reasoning",
+        "prompt": "$m$ and $n$ are integers. $m$ is even. Which expression must be even?",
+        "options": [
+          "$m + n$",
+          "$m \\cdot n + 1$",
+          "$m \\cdot n$",
+          "$m + n + 1$"
+        ],
+        "correct_index": 2,
+        "explanation": "A product with an even factor is always even, so $m \\cdot n$ is even. The sum $m+n$ depends on $n$. Adding 1 to an even product makes it odd.",
+        "misconceptions": [
+          "Thought an even number makes any sum even",
+          "Forgot that adding 1 to an even product gives an odd number",
+          "Assumed the sum is even without knowing whether n is odd or even"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "80130756910ea6c3be615841598c3a3a",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

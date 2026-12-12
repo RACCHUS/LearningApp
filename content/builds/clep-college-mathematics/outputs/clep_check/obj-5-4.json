@@ -1,0 +1,208 @@
+{
+  "item": "obj-5-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-similar-figures",
+        "prompt": "Triangle $ABC$ has angles $40^\\circ$, $60^\\circ$ and $80^\\circ$. Triangle $DEF$ has angles $40^\\circ$, $60^\\circ$ and $80^\\circ$, but its sides are 5, 7 and 9, while $ABC$ has sides 10, 12 and 14. Which statement is true?",
+        "options": [
+          "The triangles are similar because the angles match.",
+          "The triangles are not similar because the sides differ by the same amount.",
+          "The triangles are not similar because the sides are different lengths.",
+          "The triangles are similar only if the sides are equal."
+        ],
+        "correct_index": 0,
+        "explanation": "Triangles with three equal angles are similar. Their sides must be in the same ratio, and this follows from the angles. The sides here are not equal, but that does not matter: similar figures can have different sizes.",
+        "misconceptions": [
+          "Thinks a constant difference in sides is needed instead of a constant ratio.",
+          "Thinks similar figures must have the same side lengths.",
+          "Confuses similar with congruent."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-similar-figures",
+        "prompt": "Quadrilateral $A$ has sides 3, 5, 3 and 5. Quadrilateral $B$ has sides 6, 10, 6 and 10. Both are rectangles. Which statement is true?",
+        "options": [
+          "They are similar because angles match and sides have ratio 2.",
+          "They are not similar because B is bigger.",
+          "They are not similar because 6 minus 3 is not 10 minus 5.",
+          "They are similar only if they have equal areas."
+        ],
+        "correct_index": 0,
+        "explanation": "All angles are $90^\\circ$, so the angles match. Each side of B is 2 times the matching side of A, so the sides are proportional. Both conditions hold, so the rectangles are similar.",
+        "misconceptions": [
+          "Thinks size must be equal for similarity.",
+          "Uses differences of sides instead of ratios.",
+          "Confuses similar with equal area."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-similar-missing-lengths",
+        "prompt": "A tree casts a 18 ft shadow. At the same time, a 4 ft fence post casts a 3 ft shadow. How tall is the tree?",
+        "options": [
+          "24 ft",
+          "13.5 ft",
+          "22 ft",
+          "27 ft"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $\\frac{h}{18}=\\frac{4}{3}$. Then $h=\\frac{4\\cdot 18}{3}=24$. Flipping one ratio gives 13.5, which is wrong.",
+        "misconceptions": [
+          "Flipped one ratio: 3 times 18 divided by 4.",
+          "Added the 4 ft difference of shadow and post: 18+4.",
+          "Multiplied 18 by 1.5 instead of 4/3."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4*18/3",
+          "options": [
+            "24",
+            "13.5",
+            "22",
+            "27"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-similar-missing-lengths",
+        "prompt": "Two similar quadrilaterals have matching sides 9 cm and 15 cm. In the smaller one, another side is 12 cm. How long is the matching side in the larger one?",
+        "options": [
+          "20 cm",
+          "7.2 cm",
+          "18 cm",
+          "16 cm"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $\\frac{12}{x}=\\frac{9}{15}$. Then $x=\\frac{12\\cdot15}{9}=20$. Flipping the ratio gives 7.2, which is smaller than 12, but the larger figure must have longer sides.",
+        "misconceptions": [
+          "Flipped the ratio.",
+          "Added 6, the difference of 9 and 15, to 12.",
+          "Added 4 by guessing a constant increase."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "12*15/9",
+          "options": [
+            "20",
+            "7.2",
+            "18",
+            "16"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-scale-factor-perimeter-area",
+        "prompt": "A small triangle is scaled by a factor of 4 to make a similar large triangle. The small triangle has an area of 5 sq m. What is the area of the large triangle?",
+        "options": [
+          "80 sq m",
+          "20 sq m",
+          "25 sq m",
+          "16 sq m"
+        ],
+        "correct_index": 0,
+        "explanation": "Area scales by $k^2=16$. So the area is $5\\cdot16=80$ sq m. Multiplying by 4 only is the common slip.",
+        "misconceptions": [
+          "Multiplied area by k, not k squared.",
+          "Squared the area 5 instead of the factor.",
+          "Used k squared alone, forgetting to multiply by 5."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "5*4**2",
+          "options": [
+            "80",
+            "20",
+            "25",
+            "16"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-scale-factor-perimeter-area",
+        "prompt": "Two similar rectangular gardens have a scale factor of $\\frac{1}{3}$ from the big one to the small one. The big garden has a perimeter of 90 ft. What is the perimeter of the small garden?",
+        "options": [
+          "30 ft",
+          "10 ft",
+          "270 ft",
+          "45 ft"
+        ],
+        "correct_index": 0,
+        "explanation": "Perimeter scales by $k$, so $90\\cdot\\frac{1}{3}=30$ ft. Using $k^2$ would give 10, but that is for area.",
+        "misconceptions": [
+          "Used k squared for perimeter.",
+          "Multiplied by 3 instead of dividing.",
+          "Halved the perimeter."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "90/3",
+          "options": [
+            "30",
+            "10",
+            "270",
+            "45"
+          ]
+        }
+      },
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-5",
+        "prompt": "A recipe uses 3 cups of flour for 20 cookies. How many cups of flour are needed for 50 cookies?",
+        "options": [
+          "7.5 cups",
+          "6 cups",
+          "30 cups",
+          "2.5 cups"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $\\frac{3}{20}=\\frac{x}{50}$. Then $x=\\frac{3\\cdot50}{20}=7.5$. Adding 30 to 3 would not keep the ratio.",
+        "misconceptions": [
+          "Doubled the flour, ignoring that 50 is 2.5 times 20.",
+          "Multiplied 3 by the 10 difference in a wrong way.",
+          "Flipped the ratio: 20 times 3 divided by 50 mistakes."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3*50/20",
+          "options": [
+            "7.5",
+            "6",
+            "30",
+            "2.5"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "523669c0f238c6b96e26da45873e516a",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

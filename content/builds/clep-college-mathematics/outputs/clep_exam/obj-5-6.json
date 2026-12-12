@@ -1,0 +1,79 @@
+{
+  "item": "obj-5-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-central-angle-arc",
+        "prompt": "A circular garden is cut into three flower beds by lines from the center. The central angles of two beds are $105^\\circ$ and $148^\\circ$. The third bed is edged by an arc. What is the measure of that arc, in degrees?",
+        "options": [
+          "$107$",
+          "$253$",
+          "$73$",
+          "$126.5$"
+        ],
+        "correct_index": 0,
+        "explanation": "The three central angles must add to $360^\\circ$. So the third angle is $360-105-148=107^\\circ$, and a central angle equals its arc. The value $73$ comes from subtracting from $180^\\circ$ instead of $360^\\circ$.",
+        "misconceptions": [
+          "Adds the two known angles and stops without subtracting from 360.",
+          "Subtracts from 180 instead of 360, treating the circle as a half circle.",
+          "Halves the answer as if the angle were inscribed."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "360-105-148",
+          "options": [
+            "107",
+            "253",
+            "73",
+            "126.5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle",
+        "prompt": "Points $A$, $B$, $C$ and $D$ lie on a circle in that order around it. Arc $AB$ is $80^\\circ$, arc $BC$ is $95^\\circ$ and arc $CD$ is $70^\\circ$. What is the inscribed angle $ABD$, in degrees? (Angle $ABD$ has its point at $B$ and sees arc $AD$ that does not contain $B$.)",
+        "options": [
+          "$57.5$",
+          "$115$",
+          "$47.5$",
+          "$95$"
+        ],
+        "correct_index": 0,
+        "explanation": "Arc $AD$ not containing $B$ is the rest of the circle: $360-80-95-70=115^\\circ$. An inscribed angle is half its arc, so angle $ABD=57.5^\\circ$. Answering $115$ forgets to halve the arc.",
+        "misconceptions": [
+          "Gives the arc itself and forgets to halve it.",
+          "Halves the wrong arc, using arc BC plus arc CD minus another piece, or a slip in the subtraction.",
+          "Uses arc BC alone, which is not the arc the angle sees."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "(360-80-95-70)/2",
+          "options": [
+            "57.5",
+            "115",
+            "47.5",
+            "95"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "a3ce69c53da1e350fe573f00fa6b9b98",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

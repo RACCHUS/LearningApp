@@ -1,0 +1,216 @@
+{
+  "item": "obj-2-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-factorials-permutations",
+        "prompt": "A manager must assign 4 different jobs to 4 workers, one job each. How many ways can the jobs be assigned?",
+        "options": [
+          "24",
+          "16",
+          "12",
+          "4"
+        ],
+        "correct_index": 0,
+        "explanation": "Each assignment is an ordered arrangement of 4 workers, so the count is $4! = 4\\cdot3\\cdot2\\cdot1 = 24$. The value 16 comes from computing $4\\cdot4$ instead of reducing the choices at each step.",
+        "misconceptions": [
+          "Multiplied 4 by 4 instead of using 4, 3, 2, 1",
+          "Computed 4 times 3 and stopped early",
+          "Gave the number of workers instead of counting arrangements"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "factorial(4)",
+          "options": [
+            "24",
+            "16",
+            "12",
+            "4"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-factorials-permutations",
+        "prompt": "A store has 9 different books. It puts 3 of them on a shelf in a row, left to right. How many different shelf arrangements are possible?",
+        "options": [
+          "504",
+          "84",
+          "729",
+          "27"
+        ],
+        "correct_index": 0,
+        "explanation": "Order on the shelf matters, so use $P(9,3)=9\\cdot8\\cdot7=504$. The value 84 is $C(9,3)$, which ignores the order.",
+        "misconceptions": [
+          "Used the combination formula and ignored order",
+          "Computed 9 to the power 3, allowing repeats",
+          "Multiplied 9 by 3"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "factorial(9)/factorial(6)",
+          "options": [
+            "504",
+            "84",
+            "729",
+            "27"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-combinations",
+        "prompt": "A teacher picks 3 students from a group of 8 to clean the room. All three do the same job. How many groups are possible?",
+        "options": [
+          "56",
+          "336",
+          "24",
+          "512"
+        ],
+        "correct_index": 0,
+        "explanation": "The jobs are the same, so order does not matter. $C(8,3)=\\frac{8!}{3!\\,5!}=56$. The value 336 is $P(8,3)$, which counts each group 6 times.",
+        "misconceptions": [
+          "Used permutations and did not divide by 3!",
+          "Multiplied 8 by 3",
+          "Computed 8 to the power 3"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "factorial(8)/(factorial(3)*factorial(5))",
+          "options": [
+            "56",
+            "336",
+            "24",
+            "512"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-combinations",
+        "prompt": "Which number equals $C(6,6)$, also found at the end of row 6 in Pascal's triangle?",
+        "options": [
+          "1",
+          "6",
+          "36",
+          "720"
+        ],
+        "correct_index": 0,
+        "explanation": "$C(6,6)=\\frac{6!}{6!\\,0!}=1$, because $0!=1$. There is only one way to choose all 6 items. The value 720 is $6!$ and forgets to divide.",
+        "misconceptions": [
+          "Thought choosing 6 from 6 gives 6 ways",
+          "Squared 6",
+          "Used 6! and did not divide by 6!0!"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": {
+          "expression": "factorial(6)/(factorial(6)*factorial(0))",
+          "options": [
+            "1",
+            "6",
+            "36",
+            "720"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "Which task is counted with a permutation?",
+        "options": [
+          "Choosing which 4 of 10 people sit in a row of 4 chairs",
+          "Choosing 4 of 10 people for a team",
+          "Choosing 4 of 10 raffle winners who each get the same prize",
+          "Choosing 4 of 10 fruits for a bag"
+        ],
+        "correct_index": 0,
+        "explanation": "Swapping two people in the row gives a different seating, so order matters and a permutation is used. In the other tasks, swapping two chosen items gives the same group.",
+        "misconceptions": [
+          "Thought any choosing of people needs order",
+          "Thought a prize draw needs order even though prizes are equal",
+          "Thought choosing from a list always means order matters"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "A gym has 7 trainers. It picks 2 to lead morning classes (same role), and then 3 other trainers from the remaining 5 to be ranked first, second and third for a prize. How many outcomes are possible?",
+        "options": [
+          "1260",
+          "210",
+          "630",
+          "35"
+        ],
+        "correct_index": 0,
+        "explanation": "The two class leaders have no order: $C(7,2)=21$. The ranked three from the other 5 are ordered: $P(5,3)=60$. Multiply: $21\\cdot60=1260$. Using $C(5,3)=10$ gives 210.",
+        "misconceptions": [
+          "Used a combination for the ranked prize",
+          "Used a permutation for the leaders, 42 times 10 times... mixed up the parts",
+          "Added the counts instead of multiplying, or other mix-up"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "(factorial(7)/(factorial(2)*factorial(5)))*(factorial(5)/factorial(2))",
+          "options": [
+            "1260",
+            "210",
+            "630",
+            "35"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "A lock code uses 3 different digits from 0 to 9, and the order of digits matters. A second lock opens with any 3 of the 10 buttons pressed together. How many more codes does the first lock have than the second?",
+        "options": [
+          "600",
+          "720",
+          "120",
+          "840"
+        ],
+        "correct_index": 0,
+        "explanation": "First lock: $P(10,3)=720$. Second lock: $C(10,3)=120$. The difference is $720-120=600$. Giving 720 forgets to subtract the second lock.",
+        "misconceptions": [
+          "Gave only the permutation count",
+          "Gave only the combination count",
+          "Added the two counts"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "factorial(10)/factorial(7)-factorial(10)/(factorial(3)*factorial(7))",
+          "options": [
+            "600",
+            "720",
+            "120",
+            "840"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "9b353180e9e81200a804792adb15c394",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

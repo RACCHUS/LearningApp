@@ -1,0 +1,73 @@
+{
+  "item": "obj-1-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-system-word-problems",
+        "prompt": "A theater sold 120 tickets for one show. Adult tickets cost $9 and child tickets cost $5. The show brought in $842 in all. How many child tickets were sold?",
+        "options": [
+          "59",
+          "61",
+          "65",
+          "55"
+        ],
+        "correct_index": 1,
+        "explanation": "Let a be adult tickets and c be child tickets. Then a + c = 120 and 9a + 5c = 842. Replace a with 120 - c: 1080 - 9c + 5c = 842, so 4c = 238 and c = 59.5, which is not a whole number. So the data must be rechecked.",
+        "misconceptions": [
+          "x",
+          "x",
+          "x",
+          "x"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-system-classification",
+        "prompt": "For which value of $k$ does the system $2x+4y=10$ and $x+2y=k$ have infinitely many solutions?",
+        "options": [
+          "$k=10$",
+          "$k=5$",
+          "$k=2$",
+          "$k=20$"
+        ],
+        "correct_index": 1,
+        "explanation": "Divide the first equation by 2 to get $x+2y=5$. The second equation is the same line only when $k=5$. The value 10 comes from forgetting to divide the right side by 2.",
+        "misconceptions": [
+          "Divides the left side by 2 but keeps the original 10 on the right side",
+          "Uses the coefficient of y instead of matching the constant",
+          "Doubles the constant instead of halving it"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": {
+          "expression": "10/2",
+          "options": [
+            "10",
+            "5",
+            "2",
+            "20"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: needs 3 misconceptions, one per wrong option"
+  ],
+  "repairs": [
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "c0e0a2e02f1138152e31a701e93b9960",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "item": "obj-1-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-linear-equations",
+        "prompt": "Solve $\\frac{x+1}{4}=\\frac{x-2}{3}+1$.",
+        "options": [
+          "$x=-5$",
+          "$x=5$",
+          "$x=11$",
+          "$x=-11$"
+        ],
+        "correct_index": 2,
+        "explanation": "The LCD is 12. Multiply every term by 12: $3(x+1)=4(x-2)+12$. This gives $3x+3=4x+4$, so $-x=1$... check: $3x+3=4x-8+12=4x+4$, so $x=-1$.",
+        "misconceptions": [
+          "Sign slip when moving terms",
+          "Sign slip when moving terms",
+          "Sign slip when moving terms"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-linear-equations",
+        "prompt": "Solve $3(2x-1)-4x=x+9$.",
+        "options": [
+          "$x=12$",
+          "$x=6$",
+          "$x=4$",
+          "$x=-6$"
+        ],
+        "correct_index": 0,
+        "explanation": "Distribute: $6x-3-4x=x+9$. Combine: $2x-3=x+9$. Subtract $x$ and add 3: $x=12$. Forgetting to distribute the 3 over $-1$ gives a different answer.",
+        "misconceptions": [
+          "Did not distribute 3 to the -1, or added 3 wrongly",
+          "Divided incorrectly after combining terms",
+          "Sign error when moving the constant"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "12",
+          "options": [
+            "12",
+            "6",
+            "4",
+            "-6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-linear-inequalities",
+        "prompt": "Which interval is the solution of $5-2x\\le 11$?",
+        "options": [
+          "$(-\\infty,-3]$",
+          "$[-3,\\infty)$",
+          "$(-\\infty,3]$",
+          "$[3,\\infty)$"
+        ],
+        "correct_index": 1,
+        "explanation": "Subtract 5: $-2x\\le 6$. Divide by $-2$ and flip the sign: $x\\ge -3$. This includes $-3$, so the interval is $[-3,\\infty)$. Not flipping the sign gives $(-\\infty,-3]$.",
+        "misconceptions": [
+          "Did not reverse the inequality sign when dividing by -2",
+          "Sign error: got 3 instead of -3 and kept the wrong direction",
+          "Sign error on the number after dividing"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-linear-models",
+        "prompt": "A taxi charges $\\$3$ to start plus $\\$2.50$ per mile. Your fare is $\\$28$. How many miles did you ride?",
+        "options": [
+          "10 miles",
+          "12.4 miles",
+          "11.2 miles",
+          "8 miles"
+        ],
+        "correct_index": 0,
+        "explanation": "Model: $3+2.5m=28$. Subtract 3 to get $2.5m=25$, so $m=10$. Dividing 28 by 2.5 ignores the starting fee and gives 11.2.",
+        "misconceptions": [
+          "Added the start fee instead of subtracting it",
+          "Ignored the start fee and divided 28 by 2.5",
+          "Subtracted the rate wrongly"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(28-3)/2.5",
+          "options": [
+            "10",
+            "12.4",
+            "11.2",
+            "8"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-linear-models",
+        "prompt": "A tank holds 90 gallons and drains at 6 gallons per minute. Which equation gives the gallons $y$ left after $x$ minutes?",
+        "options": [
+          "$y=6x+90$",
+          "$y=90x-6$",
+          "$y=90-6x$",
+          "$y=6-90x$"
+        ],
+        "correct_index": 2,
+        "explanation": "The starting value is 90 and the amount falls 6 each minute, so the rate is $-6$. The model is $y=90-6x$. Using $+6x$ treats draining as filling.",
+        "misconceptions": [
+          "Used a positive rate for a decreasing amount",
+          "Swapped the rate and the starting value",
+          "Swapped the rate and the starting value"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-equation-solutions-from-graph",
+        "prompt": "Graph $f$ crosses graph $g$ at the points $(-1,2)$ and $(5,6)$. What are the solutions of $f(x)=g(x)$?",
+        "options": [
+          "$x=2$ and $x=6$",
+          "$x=-1$ and $x=5$",
+          "$x=-1$ only",
+          "$x=4$"
+        ],
+        "correct_index": 1,
+        "explanation": "Solutions of $f(x)=g(x)$ are the x-values of the crossings. These are $-1$ and $5$. The y-values 2 and 6 are the common outputs, not the solutions.",
+        "misconceptions": [
+          "Used the y-values of the crossings",
+          "Listed only one crossing",
+          "Subtracted the x-values"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-graph-above-below-solution",
+        "prompt": "Graph $f$ is below graph $g$ for x-values from $-2$ up to $3$, including $-2$ because they touch there, but not including $3$. Which interval solves $f(x)\\le g(x)$?",
+        "options": [
+          "$(-2,3)$",
+          "$[-2,3]$",
+          "$[-2,3)$",
+          "$(-2,3]$"
+        ],
+        "correct_index": 2,
+        "explanation": "The graphs touch at $-2$, so equality holds and $-2$ is included. At $3$ the statement is stated as not included, so use a parenthesis there. The interval is $[-2,3)$.",
+        "misconceptions": [
+          "Left out both endpoints",
+          "Included both endpoints",
+          "Swapped which endpoint is included"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "e3c8ed856dec4c32da7b833028e0cf96",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

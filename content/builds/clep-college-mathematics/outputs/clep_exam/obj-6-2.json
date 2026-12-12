@@ -1,0 +1,63 @@
+{
+  "item": "obj-6-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-converse-inverse-contrapositive",
+        "prompt": "A shop policy says: 'If an item is on sale, then it cannot be returned.' Which statement is the contrapositive of this policy?",
+        "options": [
+          "If an item can be returned, then it is not on sale.",
+          "If an item cannot be returned, then it is on sale.",
+          "If an item is not on sale, then it can be returned.",
+          "If an item is on sale, then it can be returned."
+        ],
+        "correct_index": 0,
+        "explanation": "Let p be 'an item is on sale' and q be 'it cannot be returned.' The contrapositive is 'if not q, then not p': if an item can be returned, then it is not on sale. The statement 'If an item cannot be returned, then it is on sale' is the converse, which is the most tempting wrong choice.",
+        "misconceptions": [
+          "Wrote the converse by swapping the parts but did not negate them.",
+          "Wrote the inverse by negating both parts but did not swap them.",
+          "Negated only the conclusion and kept the parts in the same order."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-counterexample",
+        "prompt": "A manager says: 'If an employee works more than 40 hours in a week, then the employee gets overtime pay.' Which employee shows the manager's statement is false?",
+        "options": [
+          "Works 45 hours and gets no overtime pay",
+          "Works 38 hours and gets no overtime pay",
+          "Works 45 hours and gets overtime pay",
+          "Works 38 hours and gets overtime pay"
+        ],
+        "correct_index": 0,
+        "explanation": "A counterexample makes the hypothesis true and the conclusion false. Working 45 hours is more than 40, and getting no overtime pay breaks the statement. The case with 38 hours and no overtime does not test the statement, because the hypothesis is false there.",
+        "misconceptions": [
+          "Chose a case where the hypothesis is false; this cannot disprove a conditional.",
+          "Chose a case where both parts are true, which agrees with the statement.",
+          "Chose a case where the hypothesis is false and the conclusion is true, which does not break the statement."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "ca8dfa208766a403301267a17b2a76d2",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

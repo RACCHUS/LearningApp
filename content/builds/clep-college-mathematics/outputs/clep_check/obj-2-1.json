@@ -1,0 +1,216 @@
+{
+  "item": "obj-2-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-multiplication-rule",
+        "prompt": "A lunch special lets you choose 1 of 5 sandwiches, 1 of 3 soups and 1 of 4 drinks. How many different lunches are possible?",
+        "options": [
+          "12",
+          "60",
+          "20",
+          "15"
+        ],
+        "correct_index": 1,
+        "explanation": "There are three separate choices, so multiply: $5 \\times 3 \\times 4 = 60$. Adding the options gives 12, but that counts only the options, not the full lunches.",
+        "misconceptions": [
+          "Added the options: 5+3+4.",
+          "Multiplied only two of the steps (5 and 4).",
+          "Multiplied only two of the steps (5 and 3)."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "5*3*4",
+          "options": [
+            "12",
+            "60",
+            "20",
+            "15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-multiplication-rule",
+        "prompt": "A school gives each student a locker code made of 3 different letters from A to J (10 letters). A letter cannot be used twice. How many codes are possible?",
+        "options": [
+          "1000",
+          "30",
+          "720",
+          "504"
+        ],
+        "correct_index": 2,
+        "explanation": "With no repeats, the options drop by one each step: $10 \\times 9 \\times 8 = 720$. Using 10 each time allows repeats and gives 1000.",
+        "misconceptions": [
+          "Allowed repeats and used 10 at every step.",
+          "Added or multiplied wrongly: 10 x 3.",
+          "Started at 9 instead of 10: 9 x 8 x 7."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "10*9*8",
+          "options": [
+            "1000",
+            "30",
+            "720",
+            "504"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-multiplication-rule",
+        "prompt": "A store sells a jacket in 4 colors and 6 sizes. It also offers 2 types of zipper. How many different jackets can you order?",
+        "options": [
+          "12",
+          "24",
+          "48",
+          "32"
+        ],
+        "correct_index": 2,
+        "explanation": "Multiply the options for color, size and zipper: $4 \\times 6 \\times 2 = 48$. Multiplying only color and size gives 24 and leaves out the zipper step.",
+        "misconceptions": [
+          "Added the options: 4+6+2.",
+          "Left out the zipper step.",
+          "Multiplied 4 x 6 x 2 incorrectly as 4 x 8."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4*6*2",
+          "options": [
+            "12",
+            "24",
+            "48",
+            "32"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-multiplication-rule",
+        "prompt": "A quiz has 6 true-or-false questions. Each question is answered with True or False. How many different ways can the quiz be answered?",
+        "options": [
+          "12",
+          "36",
+          "64",
+          "720"
+        ],
+        "correct_index": 2,
+        "explanation": "Each question has 2 choices, and the choices repeat. So $2^6 = 64$. Multiplying 6 by 2 forgets that each question is a separate step.",
+        "misconceptions": [
+          "Multiplied 6 x 2.",
+          "Computed 6 x 6.",
+          "Treated it as no repeats: 6 x 5 x 4 x 3 x 2 x 1."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2**6",
+          "options": [
+            "12",
+            "36",
+            "64",
+            "720"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-counting-steps",
+        "prompt": "A phone code has 5 digits. The first digit cannot be 0 or 1. Digits may repeat. How many codes are possible?",
+        "options": [
+          "100000",
+          "80000",
+          "90000",
+          "30240"
+        ],
+        "correct_index": 1,
+        "explanation": "The first digit has 8 options (2 to 9). Each of the other 4 digits has 10 options. So $8 \\times 10^4 = 80000$. Using 10 for the first digit ignores the restriction.",
+        "misconceptions": [
+          "Ignored the restriction on the first digit.",
+          "Removed only 0 from the first digit: 9 options.",
+          "Used no repeats: 8 x 9 x 8 x 7 x 6."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "8*10*10*10*10",
+          "options": [
+            "100000",
+            "80000",
+            "90000",
+            "30240"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-counting-steps",
+        "prompt": "Five friends sit in a row of 5 seats. Mia must sit in the first seat. How many seating orders are possible?",
+        "options": [
+          "120",
+          "24",
+          "20",
+          "5"
+        ],
+        "correct_index": 1,
+        "explanation": "Mia's seat is fixed, so that step has 1 option. The other 4 friends fill 4 seats with no repeats: $4 \\times 3 \\times 2 \\times 1 = 24$. Using 120 ignores Mia's restriction.",
+        "misconceptions": [
+          "Ignored the restriction and counted all 5 friends.",
+          "Stopped after 4 x 5.",
+          "Only counted the number of friends."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "1*4*3*2*1",
+          "options": [
+            "120",
+            "24",
+            "20",
+            "5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-counting-steps",
+        "prompt": "A code has 1 letter (26 choices) then 3 digits. The digits are all different and the first digit cannot be 0. Which total is correct?",
+        "options": [
+          "$26 \\times 10 \\times 9 \\times 8 = 18{,}720$",
+          "$26 \\times 9 \\times 9 \\times 8 = 16{,}848$",
+          "$26 \\times 9 \\times 10 \\times 10 = 23{,}400$",
+          "$26 \\times 9 \\times 8 \\times 7 = 13{,}104$"
+        ],
+        "correct_index": 1,
+        "explanation": "The first digit has 9 options (not 0). The second digit can be 0 but not the first digit, so 9 options. The third has 8. So $26 \\times 9 \\times 9 \\times 8 = 16{,}848$.",
+        "misconceptions": [
+          "Ignored the restriction on the first digit.",
+          "Allowed digits to repeat.",
+          "Dropped the options by one from 9 and forgot 0 is allowed later."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "a883e793ac380660c43ba40898218c13",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
