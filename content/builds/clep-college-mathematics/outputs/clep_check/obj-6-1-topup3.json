@@ -1,0 +1,42 @@
+{
+  "item": "obj-6-1-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-logical-statement",
+        "prompt": "Which sentence is a statement that is true?",
+        "options": [
+          "Is 15 an odd number?",
+          "Please add 15 and 9.",
+          "The number 15 is odd.",
+          "Odd numbers are boring."
+        ],
+        "correct_index": 2,
+        "explanation": "A statement is a sentence that is true or false. 'The number 15 is odd' is a statement, and it is true. The question and the command have no truth value. 'Boring' is an opinion, so it is also not a statement.",
+        "misconceptions": [
+          "A question has no truth value, so it is not a statement.",
+          "A command has no truth value, so it is not a statement.",
+          "An opinion is not true or false in a fixed way, so it is not a statement."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "7d6d5cfd7430d383a669dd4501314d59",
+    "batch": "77712820-b924-442b-adf7-2665324a6730",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

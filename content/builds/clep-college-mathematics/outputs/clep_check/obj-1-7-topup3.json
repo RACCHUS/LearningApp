@@ -1,0 +1,42 @@
+{
+  "item": "obj-1-7-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "A graph is symmetric about the x-axis. It contains the point $(-5,2)$ and the point $(3,-4)$. Which point must also be on the graph?",
+        "options": [
+          "$(-5,-2)$",
+          "$(5,2)$",
+          "$(5,-2)$",
+          "$(-3,-4)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Symmetry about the x-axis turns $(a,b)$ into $(a,-b)$. So $(-5,2)$ gives $(-5,-2)$. The tempting choice $(5,-2)$ changes both signs, which is origin symmetry, not x-axis symmetry.",
+        "misconceptions": [
+          "Used origin symmetry and changed both signs instead of only the y-value.",
+          "Flipped the x-value and kept the y-value, which is y-axis symmetry applied to the wrong point.",
+          "Used y-axis symmetry on the point $(3,-4)$ instead of x-axis symmetry on the given point."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "27988861675d96e87b35d885c27e2db4",
+    "batch": "77712820-b924-442b-adf7-2665324a6730",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

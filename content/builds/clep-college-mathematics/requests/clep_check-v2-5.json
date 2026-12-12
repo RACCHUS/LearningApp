@@ -1,0 +1,541 @@
+{
+  "label": "College Math top-up 4 clep_check - last held-out gaps",
+  "requests": [
+    {
+      "custom_id": "clep_check-v2-obj-1-6-topup4",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write held-out check questions for LearningApp, a free learning app for adults preparing for a\ncredit-by-exam test. Many of them left school years ago, some read English as a second language, and\nmost study on a phone. A check measures whether the learner can do one skill on their own: it is\nnever shown in a lesson or in practice, and the app uses the answers to estimate what the learner is\nready for. So each question must test one concept cleanly, at the level of a typical exam question,\nwith nothing in its wording that gives the answer away, and it must be clearly different from every\nquestion the learner has already seen.\n\nHow to write each question:\n- Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.\n  Spread the questions over the concepts: every given concept gets at least one.\n- Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able\n  to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or\n  website.\n- Do not reuse any question listed under \"Already seen\", and do not change only its numbers: use a\n  different situation, different numbers and a different way of asking.\n- Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,\n  shopping, a loan, a recipe, a survey). No idioms, no double negatives, no \"all of the following\n  except\", no \"all of the above\" or \"none of the above\".\n- Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a\n  misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the\n  same order as `options`: the word \"correct\" for the correct option, and for each wrong option the\n  mistake that leads to it. No entry is ever empty.\n- Keep options similar in length and form. Options will be shuffled, so the explanation must never\n  refer to an option by its letter or position (\"the second option\"); name its value instead.\n- The explanation says, in two to four sentences, why the correct answer is right and which mistake\n  leads to the most tempting wrong option.\n- Write math in LaTeX between single dollar signs. Money inside math is written with \\$ (for\n  example $\\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).\n- When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that\n  computes the answer from the question's data (for example \"2*pi*13\" or \"log(3)/log(Rational(105,100))\"),\n  with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that\n  gives it. `options` lists each option's number in order (for example \"Rational(1,4)\" or \"81.7\"). An\n  option that shows a rounded number shows the same digits as its `options` entry.\n  Never adjust the expression or a value so that a check passes: if they disagree, the question is\n  wrong and must be rewritten. When the answer is not a single number (a property, a statement, an\n  interval, a set, a graph reading), set `verify` to null.\n- Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`\n  (recall, understanding, application, analysis).\n\n- The explanation is final text for the learner. Never put your working, second thoughts or\n  corrections in it (\"Wait\", \"let me check\", \"check the options again\"): if you find a mistake while\n  checking, rewrite the question.\n\nBefore you finish, solve every question yourself from scratch, check that the keyed option is the\nonly correct one, and check that every given concept has a question.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n1.6 Shift and reflect the graph of a function (core). Domain: Algebra and Functions. Describe and sketch how a graph changes under vertical and horizontal translations and under reflections across the x-axis or y-axis. Match the new equation, such as f(x - 2) + 3 or -f(x), to its graph, using the listed function types.\n\nConcepts (every one needs at least one question):\n- alg-reflections: Reflections Across Axes - -f(x) reflects across the x-axis; f(-x) reflects across the y-axis. Includes: Negating the outside negates y-coordinates; negating the inside negates x-coordinates. (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)\n- math-combined-transformations: Combined shifts and reflections - Describe and sketch a graph changed by a shift and a reflection together, such as f(x - 2) + 3 or -f(x). Includes: Read an equation to find the horizontal shift, vertical shift and reflection, and match it to a graph. Uses the listed function types only, no stretches. (Needs first: alg-shifts, alg-reflections, math-basic-function-graphs.)\n\nWhat the lesson teaches (summary of LearningApp's own lesson):\nKey idea: Changes outside the function act on y (up/down, flip over the x-axis); changes inside act on x in the opposite way you might expect (minus moves right, plus moves left, and $f(-x)$ flips over the y-axis). For combined changes, track one key point.\n\nSummary:\n- $f(x)+k$ moves the graph up (or down if $k<0$).\n- $f(x-h)$ moves it right (or left if $h<0$).\n- $-f(x)$ flips it across the x-axis: $(a,b)\\to(a,-b)$.\n- $f(-x)$ flips it across the y-axis: $(a,b)\\to(-a,b)$.\n- For combined equations, read the inside, the reflection, and the outside, then follow a key point.\n- These moves keep the shape the same.\n\nTerms:\n- translation (shift): A move of a whole graph up, down, left or right without changing its shape.\n- vertical shift: A shift caused by adding a number k outside the function, as in f(x) + k.\n- horizontal shift: A shift caused by changing x inside the function, as in f(x - h).\n- reflection: A flip of a graph across an axis, like a mirror image.\n- reflection across the x-axis: The flip given by -f(x), which changes every y-coordinate to its opposite.\n- reflection across the y-axis: The flip given by f(-x), which changes every x-coordinate to its opposite.\n- combined transformation: A graph change that uses a shift and a reflection together, such as -f(x - 2) + 3.\n\nAlready seen by the learner (do not reuse or lightly change these):\n- How does the graph of $y=f(x+4)-5$ compare with the graph of $y=f(x)$?\n- The point $(3,-2)$ is on the graph of $y=f(x)$. Which point is on the graph of $y=f(-x)$?\n- The graph of $f(x)=x^2$ opens upward with its vertex at $(0,0)$. What does the graph of $y=-x^2$ look like?\n- The graph of $f(x)=|x|$ has its vertex at $(0,0)$. Where is the vertex of $y=-|x-2|+3$?\n- Which equation moves the graph of $f$ right 1, reflects it across the x-axis, and moves it down 2?\n- The point $(4,1)$ is on $y=f(x)$. Which point is on $y=-f(x-2)+3$?\n- A graph of $y=f(x)$ is moved 6 units to the left. Which equation gives the new graph?\n- The point $(-5,2)$ is on the graph of $y=f(x)$. Which point must be on the graph of $y=-f(x)$?\n- A graph has a corner point at $(-1,5)$. The graph is changed to $y=f(x-3)-4$. Where is the corner point now?\n- The graph of $y=f(x)$ has a high point at $(2,7)$. A worker draws $y=f(-x)$. Which statement describes the new graph?\n- The graph of $y=f(x)$ has a low point at $(1,-2)$. Which equation gives a graph whose matching point is $(-1,5)$?\n- A store's profit graph is $y=f(x)$. The owner plots $y=f(x)-7$. How does the new graph compare with the old one?\n- A delivery company's cost graph is $y=f(x)$. The manager plots $y=f(x-5)$ instead. How does the new graph compare with the old one?\n- Which equation gives the graph of $y=f(x)$ moved 3 units left, then flipped across the x-axis?\n- A graph of $y=f(x)$ rises from left to right. A new graph is $y=-f(x)$. What does the new graph do?\n\nExpressions from the lesson and these questions; a check must not use any of them, and must not repeat their wording:\n- $y=(x+3)^2-4$\n- $f(x+3)-4$\n- $(2,-5),(-1,-3)$\n- $(-2,5),(1,3)$\n- $y=-f(x-2)+3$\n- $y=-|x-2|+3$\n- $(0,0)\\to(2,0)\\to(2,0)\\to(2,3)$\n- $y=\\sqrt{-x}+1$\n- $(0,0)\\to(0,1)$\n- $y=f(x-7)$\n- $(10,\\$900)$\n- $y=-f(x+3)+1$\n- $y=f(x+4)-5$\n- $-f(x+1)-2$\n- $-f(x-1)+2$\n- $-f(x-1)-2$\n- $f(-x-1)-2$\n- $y=f(x+6)$\n- $y=f(x-6)$\n- $y=f(x)+6$\n- $y=f(x)-6$\n- $y=f(x-3)-4$\n- $(1,-2)\\to(1,2)$\n- $-f(x+2)+3$\n- $y=-f(x+2)+3$\n- $y=f(x+2)+3$\n- $y=-f(x+2)-3$\n- $y=f(x)-7$\n- $y=f(x-5)$\n\nEvery option must have a different value: no wrong option may equal the key or another option when simplified (for example 10\\times10^5 and 1\\times10^6).\n\nWrite exactly 2 questions."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "enum": [
+                          "foundational",
+                          "intermediate",
+                          "advanced"
+                        ]
+                      },
+                      "cognitive_level": {
+                        "type": "string",
+                        "enum": [
+                          "recall",
+                          "understanding",
+                          "application",
+                          "analysis"
+                        ]
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "difficulty",
+                      "cognitive_level",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_check-v2-obj-1-7-topup4",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write held-out check questions for LearningApp, a free learning app for adults preparing for a\ncredit-by-exam test. Many of them left school years ago, some read English as a second language, and\nmost study on a phone. A check measures whether the learner can do one skill on their own: it is\nnever shown in a lesson or in practice, and the app uses the answers to estimate what the learner is\nready for. So each question must test one concept cleanly, at the level of a typical exam question,\nwith nothing in its wording that gives the answer away, and it must be clearly different from every\nquestion the learner has already seen.\n\nHow to write each question:\n- Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.\n  Spread the questions over the concepts: every given concept gets at least one.\n- Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able\n  to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or\n  website.\n- Do not reuse any question listed under \"Already seen\", and do not change only its numbers: use a\n  different situation, different numbers and a different way of asking.\n- Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,\n  shopping, a loan, a recipe, a survey). No idioms, no double negatives, no \"all of the following\n  except\", no \"all of the above\" or \"none of the above\".\n- Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a\n  misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the\n  same order as `options`: the word \"correct\" for the correct option, and for each wrong option the\n  mistake that leads to it. No entry is ever empty.\n- Keep options similar in length and form. Options will be shuffled, so the explanation must never\n  refer to an option by its letter or position (\"the second option\"); name its value instead.\n- The explanation says, in two to four sentences, why the correct answer is right and which mistake\n  leads to the most tempting wrong option.\n- Write math in LaTeX between single dollar signs. Money inside math is written with \\$ (for\n  example $\\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).\n- When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that\n  computes the answer from the question's data (for example \"2*pi*13\" or \"log(3)/log(Rational(105,100))\"),\n  with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that\n  gives it. `options` lists each option's number in order (for example \"Rational(1,4)\" or \"81.7\"). An\n  option that shows a rounded number shows the same digits as its `options` entry.\n  Never adjust the expression or a value so that a check passes: if they disagree, the question is\n  wrong and must be rewritten. When the answer is not a single number (a property, a statement, an\n  interval, a set, a graph reading), set `verify` to null.\n- Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`\n  (recall, understanding, application, analysis).\n\n- The explanation is final text for the learner. Never put your working, second thoughts or\n  corrections in it (\"Wait\", \"let me check\", \"check the options again\"): if you find a mistake while\n  checking, rewrite the question.\n\nBefore you finish, solve every question yourself from scratch, check that the keyed option is the\nonly correct one, and check that every given concept has a question.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n1.7 Decide whether a graph is symmetric about the x-axis, the y-axis or the origin (recommended). Domain: Algebra and Functions. Test a graph or equation for symmetry about the x-axis, the y-axis or the origin, both by looking at the graph and by substituting -x or -y. Use symmetry to find missing points or to rule out answer choices.\n\nConcepts (every one needs at least one question):\n- math-use-symmetry: Using symmetry to find points and rule out choices - Use a known symmetry to find mirror-image points or discard graphs that cannot match. Includes: Given a point on a symmetric graph, find the matching points across an axis or the origin. Use symmetry to eliminate answer choices. (Needs first: math-symmetry-tests.)\n\nWhat the lesson teaches (summary of LearningApp's own lesson):\nKey idea: Replace $x$ with $-x$ for the y-axis, $y$ with $-y$ for the x-axis, and both for the origin; if the equation is unchanged, the symmetry holds. Then each point $(a,b)$ gives a mirror partner you can use to find points or reject choices.\n\nSummary:\n- Even: $f(-x)=f(x)$, y-axis symmetry.\n- Odd: $f(-x)=-f(x)$, origin symmetry.\n- Most functions are neither.\n- Equation tests: $y\\to-y$ for x-axis, $x\\to-x$ for y-axis, both for origin.\n- A function graph has x-axis symmetry only when $y=0$.\n- Mirror points: $(a,-b)$, $(-a,b)$, $(-a,-b)$.\n- Use these to find missing points and eliminate choices.\n\nTerms:\n- Even function: A function where f(-x) = f(x) for every x, so its graph is symmetric about the y-axis.\n- Odd function: A function where f(-x) = -f(x) for every x, so its graph is symmetric about the origin.\n- Symmetry: A graph has symmetry when a flip or turn leaves it looking exactly the same.\n- Symmetry about the x-axis: The graph is unchanged when flipped over the x-axis; (x, y) on it means (x, -y) is on it.\n- Symmetry about the origin: The graph is unchanged when turned half a circle about (0, 0); (x, y) on it means (-x, -y) is on it.\n- Mirror-image point: The matching point you get by reflecting a point across an axis or through the origin.\n\nAlready seen by the learner (do not reuse or lightly change these):\n- Which statement is true about $f(x)=x^3+2x$?\n- Which equation has y-axis symmetry?\n- The equation $x^2+y^2=9$ has which symmetry?\n- A graph is symmetric about the y-axis and contains $(4,-3)$. Which point must also be on it?\n- A graph is symmetric about the origin and contains $(2,5)$. Which graph feature could rule out a choice?\n- Let $f(x)=x^4-3x^2+7$. What is true about $f$?\n- Let $f(x)=x^3-x+2$. Which statement is correct?\n- Which equation has a graph that is symmetric about the x-axis?\n- Which equation has a graph that is symmetric about the origin?\n- The graph of an odd function contains the point $(-3,6)$. Which point must also be on the graph?\n- A function $f$ is even. A table shows $f(2)=5$ and $f(-4)=1$. A graph must contain which pair of points?\n- Let $f(x)=5x^5-4x^3$. Which statement is true about $f$?\n- Let $f(x)=\\frac{x}{x^2+1}$. Which statement is true?\n- Let $f(x)=x^2+x$. Which value of $f(-3)$ and $f(3)$ shows that $f$ is neither even nor odd?\n- Which equation has a graph symmetric about the origin but not about the y-axis?\n- Which equation has a graph symmetric about the x-axis?\n\nExpressions from the lesson and these questions; a check must not use any of them, and must not repeat their wording:\n- $f(x)=x^2+3$\n- $f(-x)=(-x)^2+3=x^2+3=f(x)$\n- $x=(-y)^2-4=y^2-4$\n- $-x=y^2-4$\n- $(-x)(-y)=xy=6$\n- $f(-x)=-x^3+1$\n- $g(x)=\\frac{x^3}{x^2+1}$\n- $g(-x)=\\frac{(-x)^3}{(-x)^2+1}=\\frac{-x^3}{x^2+1}=-g(x)$\n- $f(x)=x^3+2x$\n- $f(-x)=(-x)^3+2(-x)=-x^3-2x=-f(x)$\n- $x^2+y^2=9$\n- $f(x)=x^4-3x^2+7$\n- $(-x)^4-3(-x)^2+7=x^4-3x^2+7$\n- $f(x)=x^3-x+2$\n- $f(-x)=-x^3+x+2$\n- $-f(x)=-x^3+x-2$\n- $-y=x^2-4$\n- $-y=4/(-x)$\n- $f(x)=5x^5-4x^3$\n- $f(x)=\\frac{x}{x^2+1}$\n\nEvery option must have a different value: no wrong option may equal the key or another option when simplified (for example 10\\times10^5 and 1\\times10^6).\n\nWrite exactly 1 questions."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "enum": [
+                          "foundational",
+                          "intermediate",
+                          "advanced"
+                        ]
+                      },
+                      "cognitive_level": {
+                        "type": "string",
+                        "enum": [
+                          "recall",
+                          "understanding",
+                          "application",
+                          "analysis"
+                        ]
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "difficulty",
+                      "cognitive_level",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_check-v2-obj-2-5-topup4",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write held-out check questions for LearningApp, a free learning app for adults preparing for a\ncredit-by-exam test. Many of them left school years ago, some read English as a second language, and\nmost study on a phone. A check measures whether the learner can do one skill on their own: it is\nnever shown in a lesson or in practice, and the app uses the answers to estimate what the learner is\nready for. So each question must test one concept cleanly, at the level of a typical exam question,\nwith nothing in its wording that gives the answer away, and it must be clearly different from every\nquestion the learner has already seen.\n\nHow to write each question:\n- Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.\n  Spread the questions over the concepts: every given concept gets at least one.\n- Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able\n  to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or\n  website.\n- Do not reuse any question listed under \"Already seen\", and do not change only its numbers: use a\n  different situation, different numbers and a different way of asking.\n- Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,\n  shopping, a loan, a recipe, a survey). No idioms, no double negatives, no \"all of the following\n  except\", no \"all of the above\" or \"none of the above\".\n- Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a\n  misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the\n  same order as `options`: the word \"correct\" for the correct option, and for each wrong option the\n  mistake that leads to it. No entry is ever empty.\n- Keep options similar in length and form. Options will be shuffled, so the explanation must never\n  refer to an option by its letter or position (\"the second option\"); name its value instead.\n- The explanation says, in two to four sentences, why the correct answer is right and which mistake\n  leads to the most tempting wrong option.\n- Write math in LaTeX between single dollar signs. Money inside math is written with \\$ (for\n  example $\\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).\n- When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that\n  computes the answer from the question's data (for example \"2*pi*13\" or \"log(3)/log(Rational(105,100))\"),\n  with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that\n  gives it. `options` lists each option's number in order (for example \"Rational(1,4)\" or \"81.7\"). An\n  option that shows a rounded number shows the same digits as its `options` entry.\n  Never adjust the expression or a value so that a check passes: if they disagree, the question is\n  wrong and must be rewritten. When the answer is not a single number (a property, a statement, an\n  interval, a set, a graph reading), set `verify` to null.\n- Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`\n  (recall, understanding, application, analysis).\n\n- The explanation is final text for the learner. Never put your working, second thoughts or\n  corrections in it (\"Wait\", \"let me check\", \"check the options again\"): if you find a mistake while\n  checking, rewrite the question.\n\nBefore you finish, solve every question yourself from scratch, check that the keyed option is the\nonly correct one, and check that every given concept has a question.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n2.5 Find conditional probabilities and decide whether events are independent (core). Domain: Counting and Probability. Find the probability of an event given that another has happened, from a two-way table, a description or the formula P(A|B) = P(A and B)/P(B). Use the multiplication rule for independent events, and tell independent events apart from mutually exclusive ones in word problems.\n\nConcepts (every one needs at least one question):\n- math-independent-vs-exclusive: Independent versus mutually exclusive - Mutually exclusive events cannot both happen, while independent events do not affect each other's probability. Includes: Tell them apart in word problems. Events with positive probability that are mutually exclusive are never independent. (Needs first: math-independent-events, math-mutually-exclusive-events.)\n\nWhat the lesson teaches (summary of LearningApp's own lesson):\nKey idea: $P(A|B)$ means restrict to B, then find the share that is A. Events are independent when $P(A|B)=P(A)$, and then you multiply; mutually exclusive events with positive probability are never independent.\n\nSummary:\n- $P(A|B)=P(A \\text{ and } B)/P(B)$; B is the given group.\n- In a table, use only the given row or column.\n- Independent: $P(A|B)=P(A)$, so $P(A \\text{ and } B)=P(A)P(B)$.\n- Mutually exclusive: $P(A \\text{ and } B)=0$.\n- Mutually exclusive events with positive probabilities are not independent.\n\nTerms:\n- Conditional probability: The probability that A happens given that B has already happened, written $P(A|B)$.\n- Given event: The event after the word 'given'; it is the new, smaller group you look at.\n- Independent events: Events where one happening does not change the probability of the other.\n- Multiplication rule: For independent events, $P(A \\text{ and } B) = P(A)\\cdot P(B)$.\n- Mutually exclusive events: Events that cannot both happen at the same time.\n\nAlready seen by the learner (do not reuse or lightly change these):\n- In a class of 50 students, 20 are in band, and 6 of the band students are also in choir. What is P(choir | band)?\n- A fair coin is tossed 3 times. What is the probability of getting heads all 3 times?\n- $P(A)=0.5$, $P(B)=0.4$ and $P(A \\text{ and } B)=0.2$. Which statement is right?\n- On one roll of a die, A is 'roll a 2' and B is 'roll an odd number'. Which description is correct?\n- A survey of 100 workers asked how they get to work. Of 60 women, 24 drive. Of 40 men, 28 drive. A worker is chosen at random. Given that the worker drives, what is the probability the worker is a woman?\n- For two events, $P(A \\text{ and } B)=0.12$ and $P(B)=0.30$. What is $P(A|B)$?\n- A shop knows 30% of customers pay with cash. Separately, 50% of customers buy a drink. Payment type and buying a drink are independent. What is the probability a customer pays with cash and buys a drink?\n- In a town, 40% of adults own a bike. Among adults who own a car, 25% own a bike. Which statement is correct?\n- A card is drawn from a full deck. Event H is 'the card is a heart'. Event S is 'the card is a spade'. Which statement is correct?\n- Two events have $P(A)=0.5$ and $P(B)=0.2$. They are independent. What is $P(A \\text{ or } B)$?\n- A bag has 5 red and 3 blue marbles. Two marbles are drawn one after the other without putting the first back. What is the probability the second is red, given that the first was red?\n- A clinic records 80 patients. Of the 30 patients who got a flu shot, 3 caught the flu. Of the 50 patients who did not get a shot, 15 caught the flu. A patient is chosen at random. Given that the patient caught the flu, what is the probability the patient got a shot?\n- For a company, $P(\\text{late}) = 0.20$ and $P(\\text{late and rain}) = 0.08$. Also $P(\\text{rain}) = 0.40$. What is the probability a delivery is late, given that it rains?\n- A box has 4 red pens and 6 black pens. Two pens are taken one after the other and not put back. What is the probability that the second pen is black, given that the first pen was black?\n- A fair die is rolled and a fair coin is tossed. What is the probability of rolling a 6 and getting tails?\n- In a group of 200 adults, 80 wear glasses. Of the 50 left-handed adults, 20 wear glasses. Is wearing glasses independent of being left-handed?\n- A machine part passes test 1 with probability 0.9. It passes test 2 with probability 0.8. The tests are independent. What is the probability the part passes both tests?\n\nExpressions from the lesson and these questions; a check must not use any of them, and must not repeat their wording:\n- $\\frac12\\cdot\\frac12\\cdot\\frac12=\\frac18$\n- $P(A)=0.5$\n- $P(B)=0.4$\n- $P(A\\text{and}B)=0.2$\n- $0.5\\times0.4=0.2$\n- $0.5\\cdot0.4\\ne0.2$\n- $0.5+0.4\\ne0.2$\n- $0.5\\cdot0.4=0.2$\n- $P(A|B)=0\\neP(A)=\\frac16$\n- $P(A\\text{and}B)=0.12$\n- $P(B)=0.30$\n- $P(B)=0.2$\n- $P(A \\text{ and } B)=0.2$\n- $P(A \\text{ and } B)=0.12$\n- $P(\\text{late}) = 0.20$\n- $P(\\text{late and rain}) = 0.08$\n- $P(\\text{rain}) = 0.40$\n\nEvery option must have a different value: no wrong option may equal the key or another option when simplified (for example 10\\times10^5 and 1\\times10^6).\n\nWrite exactly 1 questions."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "enum": [
+                          "foundational",
+                          "intermediate",
+                          "advanced"
+                        ]
+                      },
+                      "cognitive_level": {
+                        "type": "string",
+                        "enum": [
+                          "recall",
+                          "understanding",
+                          "application",
+                          "analysis"
+                        ]
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "difficulty",
+                      "cognitive_level",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_check-v2-obj-6-5-topup4",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write held-out check questions for LearningApp, a free learning app for adults preparing for a\ncredit-by-exam test. Many of them left school years ago, some read English as a second language, and\nmost study on a phone. A check measures whether the learner can do one skill on their own: it is\nnever shown in a lesson or in practice, and the app uses the answers to estimate what the learner is\nready for. So each question must test one concept cleanly, at the level of a typical exam question,\nwith nothing in its wording that gives the answer away, and it must be clearly different from every\nquestion the learner has already seen.\n\nHow to write each question:\n- Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.\n  Spread the questions over the concepts: every given concept gets at least one.\n- Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able\n  to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or\n  website.\n- Do not reuse any question listed under \"Already seen\", and do not change only its numbers: use a\n  different situation, different numbers and a different way of asking.\n- Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,\n  shopping, a loan, a recipe, a survey). No idioms, no double negatives, no \"all of the following\n  except\", no \"all of the above\" or \"none of the above\".\n- Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a\n  misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the\n  same order as `options`: the word \"correct\" for the correct option, and for each wrong option the\n  mistake that leads to it. No entry is ever empty.\n- Keep options similar in length and form. Options will be shuffled, so the explanation must never\n  refer to an option by its letter or position (\"the second option\"); name its value instead.\n- The explanation says, in two to four sentences, why the correct answer is right and which mistake\n  leads to the most tempting wrong option.\n- Write math in LaTeX between single dollar signs. Money inside math is written with \\$ (for\n  example $\\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).\n- When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that\n  computes the answer from the question's data (for example \"2*pi*13\" or \"log(3)/log(Rational(105,100))\"),\n  with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that\n  gives it. `options` lists each option's number in order (for example \"Rational(1,4)\" or \"81.7\"). An\n  option that shows a rounded number shows the same digits as its `options` entry.\n  Never adjust the expression or a value so that a check passes: if they disagree, the question is\n  wrong and must be rewritten. When the answer is not a single number (a property, a statement, an\n  interval, a set, a graph reading), set `verify` to null.\n- Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`\n  (recall, understanding, application, analysis).\n\n- The explanation is final text for the learner. Never put your working, second thoughts or\n  corrections in it (\"Wait\", \"let me check\", \"check the options again\"): if you find a mistake while\n  checking, rewrite the question.\n\nBefore you finish, solve every question yourself from scratch, check that the keyed option is the\nonly correct one, and check that every given concept has a question.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n6.5 Find the union, intersection and complement of sets (core). Domain: Logic and Sets. Combine sets using union, intersection and complement, including several operations together, and shade or read the matching region of a Venn diagram. Learners should handle both listed sets and sets described in words.\n\nConcepts (every one needs at least one question):\n- math-set-union-intersection: Union and intersection - A union B has the elements in either set; A intersect B has the elements in both. Includes: Find them for listed sets and for sets described in words. (Needs first: math-set-notation.)\n\nWhat the lesson teaches (summary of LearningApp's own lesson):\nKey idea: Union means \"or\" (everything combined), intersection means \"and\" (only the shared part), and complement means \"not in the set\" within $U$. Do parentheses first, then the complement, and build Venn shading one piece at a time.\n\nSummary:\n- $A \\cup B$ holds elements in A or B or both; list each once.\n- $A \\cap B$ holds elements in both.\n- $A'$ is everything in $U$ not in A.\n- In combined expressions, work parentheses first and write each step.\n- In Venn diagrams, shade each part, then combine: union adds shading, intersection keeps overlap of shadings.\n- Sets in words follow the same rules: or, and, not.\n\nTerms:\n- Union: The union $A \\cup B$ is the set of elements that are in A, in B, or in both.\n- Intersection: The intersection $A \\cap B$ is the set of elements that are in both A and B.\n- Universal set: The universal set $U$ is the set of all elements being considered in a problem.\n- Complement: The complement $A'$ is the set of elements in $U$ that are not in A.\n- Venn region: A part of a Venn diagram, such as the overlap of two circles, that stands for a set expression.\n\nAlready seen by the learner (do not reuse or lightly change these):\n- Let $A=\\{2,4,6,8\\}$ and $B=\\{4,8,12\\}$. What is $A \\cap B$?\n- Let $U=\\{1,2,3,4,5,6,7,8,9\\}$ and $A=\\{1,3,5,7,9\\}$. What is $A'$?\n- Let $U=\\{1,2,3,4,5,6\\}$, $A=\\{1,2,3\\}$, $B=\\{3,4\\}$. What is $(A \\cup B)'$?\n- Of 50 students, 20 take French (F) and 15 take Spanish (S), with 5 taking both. How many students are in $(F \\cup S)'$?\n- In a two-circle Venn diagram of A and B, which region is $A' \\cap B$?\n- In a three-circle Venn diagram, which region is $A \\cap (B \\cup C)$?\n- The universal set U is all workers at a shop. A is the set of workers who drive to work. Which describes $A'$?\n- Let $U=\\{1,2,3,4,5,6,7,8\\}$, $A=\\{1,2,3,4\\}$ and $B=\\{3,4,5,6\\}$. What is $A' \\cap B$?\n- In a two-circle Venn diagram of A and B inside a box U, which set expression matches the region that is in exactly one of the circles, but not in the overlap?\n- A survey of 80 people found that 45 own a dog (D), 30 own a cat (C), and 10 own both. How many people are in $(D \\cup C)'$, meaning they own neither?\n- A three-circle Venn diagram shows sets A, B and C inside a box U. Which part of the diagram is shaded for $(A \\cap B) \\setminus C$, meaning in both A and B but not in C?\n- The universal set U is the numbers 10, 20, 30, 40, 50, 60. Set M = {10, 30, 50} and set N = {30, 40, 50}. What is $M \\cap N'$?\n- At a gym, set R is the members who use the rowing machine. Set T is the members who use the treadmill. Which phrase describes $R \\cap T$?\n- A store has 40 items. Set S is the 14 items on sale. How many items are in $S'$?\n- Of 60 workers, 25 drive (D) and 18 bike (B). Nobody both drives and bikes. How many workers are in $(D \\cup B)'$?\n\nExpressions from the lesson and these questions; a check must not use any of them, and must not repeat their wording:\n- $\\{1,2,3\\}$\n- $A=\\{1,2,3,4,5\\}$\n- $B=\\{4,5,6,7\\}$\n- $A\\cupB=\\{1,2,3,4,5,6,7\\}$\n- $A\\capB=\\{4,5\\}$\n- $\\{1,2,3,4,5,6,7\\}$\n- $U=\\{1,2,3,4,5,6,7,8\\}$\n- $A=\\{2,4,6,8\\}$\n- $A'=\\{1,3,5,7\\}$\n- $A=\\{1,2,3,4\\}$\n- $B=\\{3,4,5,6\\}$\n- $A\\cupB=\\{1,2,3,4,5,6\\}$\n- $(A\\cupB)'=\\{7,8\\}$\n- $A'=\\{5,6,7,8\\}$\n- $\\{3,4,5,6\\}$\n- $30+40-10=60$\n- $100-60=40$\n- $U=\\{1,2,3,4,5,6,7,8,9,10\\}$\n- $A=\\{2,4,6,8,10\\}$\n- $B=\\{1,2,3,4,5\\}$\n- $C=\\{4,5,6,7\\}$\n- $A\\capB=\\{2,4\\}$\n- $C'=\\{1,2,3,8,9,10\\}$\n- $\\{1,2,3,4,8,9,10\\}$\n- $B=\\{4,8,12\\}$\n- $\\{2,4,6,8,12\\}$\n- $\\{2,6,12\\}$\n- $\\{4,4,8,8\\}$\n- $U=\\{1,2,3,4,5,6,7,8,9\\}$\n- $A=\\{1,3,5,7,9\\}$\n- $\\{1,3,5,7,9\\}$\n- $\\{2,4,6,8\\}$\n- $\\{2,4,6,8,10\\}$\n- $\\{1,2,3,4,5,6,7,8,9\\}$\n- $U=\\{1,2,3,4,5,6\\}$\n- $A=\\{1,2,3\\}$\n- $B=\\{3,4\\}$\n- $A\\cupB=\\{1,2,3,4\\}$\n- $\\{4,5,6\\}$\n- $\\{1,2,4,5,6\\}$\n- $20+15-5=30$\n- $50-30=20$\n- $45+30-10=65$\n- $80-65=15$\n\nEvery option must have a different value: no wrong option may equal the key or another option when simplified (for example 10\\times10^5 and 1\\times10^6).\n\nWrite exactly 1 questions."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "enum": [
+                          "foundational",
+                          "intermediate",
+                          "advanced"
+                        ]
+                      },
+                      "cognitive_level": {
+                        "type": "string",
+                        "enum": [
+                          "recall",
+                          "understanding",
+                          "application",
+                          "analysis"
+                        ]
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "difficulty",
+                      "cognitive_level",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

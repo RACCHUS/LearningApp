@@ -8,11 +8,18 @@ a script, no model. It reads only owner-approved or accepted build files:
 - content/builds/clep-college-mathematics/outputs/clep_lesson/*.json (accepted lessons,
   with the hand corrections in corrections/clep_lesson.yaml already applied on import)
 - content/builds/clep-college-mathematics/inputs/clep_lesson.yaml (further-reading lines)
+- content/practice/clep_college_mathematics.yaml (reviewed graded practice, D-14/D-16):
+  approved items follow each lesson's own questions, copied exactly as written
+- content/builds/clep-college-mathematics/exam.yaml (the 60 reviewed practice-exam
+  questions, picked by tool/clep_math_item_banks.py at the blueprint's domain quotas):
+  each becomes a protected simulation item of its objective's lesson
 
 Concepts that other published courses already define are declared with
 ``canonical_concept`` and their existing words, so ingestion links to them and never
-creates a duplicate or changes them. Practice, held-out checks, flashcards and a
-practice exam come from later stages (4 and 5) and are not in this version.
+creates a duplicate or changes them. The held-out checks
+(content/held_out/clep_college_mathematics.yaml) are loaded separately and never appear
+here. Each concept gets one flashcard (its name and approved short definition) in the
+objective that first teaches it.
 
 Usage:
     python tool/generate_clep_mathematics_course.py          # write the manifest
@@ -40,6 +47,30 @@ EXISTING_MANIFESTS = [
     "content/credit_reports_and_scores.yaml",
 ]
 CM_BOOK = "https://openstax.org/books/contemporary-mathematics/pages/"
+PRACTICE_PATH = ROOT / "content/practice/clep_college_mathematics.yaml"
+EXAM_PATH = BUILD / "exam.yaml"
+EXAM_QUESTIONS = 60
+# What a simulation item carries into the manifest; verify, provenance and review stay in
+# the bank files, which the checkers read.
+SIM_FIELDS = ("id", "prompt", "interaction_type", "response_spec", "scoring_spec", "explanation",
+              "difficulty", "cognitive_level", "citation", "concept_slugs")
+# Flashcard backs for concepts whose short definition writes math as plain text. The
+# definitions themselves are the approved concept map (or another course's words), so the
+# cards say the same thing in the course's LaTeX (data/notation_profiles.yaml).
+FLASHCARD_BACKS = {
+    "alg-exponential-equations": r"Techniques for solving $b^u=b^v$ and $a^u=c$ using logarithms.",
+    "math-exponential-growth-factor": r"Model growth or decay with $y=a\cdot b^t$, where $b$ is the factor per step.",
+    "alg-growth-decay-models": r"Continuous compounding $A=Pe^{rt}$ and exponential decay $N(t)=N_0e^{-kt}$ models.",
+    "math-compound-interest-formula": r"$A=P\left(1+\frac{r}{n}\right)^{nt}$ gives the amount after $n$ compoundings a year for $t$ years.",
+    "math-pythagorean-theorem": r"In a right triangle, $a^2+b^2=c^2$, where $c$ is the hypotenuse.",
+    "math-right-triangle-test": r"Three lengths form a right triangle if $a^2+b^2=c^2$ for the longest side $c$.",
+    "math-circle-area": r"Area $=\pi r^2$.",
+    "math-sector-area": r"Sector area $=\frac{\text{central angle}}{360}\times\pi r^2$.",
+    "alg-absolute-value-definition": r"Algebraic definition: $|x|=x$ for $x\ge0$ and $|x|=-x$ for $x<0$.",
+    "alg-scientific-notation": r"Expression of numbers in the form $a\times10^n$ where $1\le|a|<10$ and $n$ is an integer.",
+}
+PIPELINE_DIFFICULTY = {"foundational": "beginner"}
+PIPELINE_LEVEL = {"understanding": "comprehension"}
 
 # Lesson section kind -> manifest block. Explanations, examples, the real-world case,
 # the table and the summary are Markdown; the key idea and the pitfalls are callouts.
@@ -146,6 +177,57 @@ def balance_answer_positions(questions: list[dict]) -> None:
         counts[target] += 1
 
 
+def approved(item: dict) -> bool:
+    review = item.get("review")
+    return isinstance(review, dict) and review.get("review_status") == "approved"
+
+
+def approved_practice_by_objective(path: Path = PRACTICE_PATH) -> dict[str, list[dict]]:
+    """Approved practice items as lesson questions, grouped by objective code."""
+    if not path.exists():
+        return {}
+    out: dict[str, list[dict]] = {}
+    for item in (load_yaml(path) or {}).get("items") or []:
+        if not approved(item):
+            continue
+        out.setdefault(str(item["objective"]), []).append({
+            "id": item["id"],
+            "question_text": item["prompt"],
+            "options": list(item["response_spec"]["options"]),
+            "correct_answer": item["scoring_spec"]["correct_index"],
+            "explanation": item["explanation"],
+            "concept_slugs": list(item["concept_slugs"]),
+            "citation": item["citation"],
+        })
+    return out
+
+
+def exam_items_by_objective(blueprint: dict, path: Path = EXAM_PATH) -> dict[str, list[dict]]:
+    """The practice exam's simulation items, grouped by objective code (none until all 60
+    are approved)."""
+    if not path.exists():
+        return {}
+    questions = [q for q in (load_yaml(path) or {}).get("questions") or [] if approved(q)]
+    if len(questions) != EXAM_QUESTIONS:
+        return {}
+    domain_of = {o["code"]: d["code"] for d in blueprint["domains"] for o in d["objectives"]}
+    out: dict[str, list[dict]] = {}
+    for q in questions:
+        item = {key: q[key] for key in SIM_FIELDS}
+        # The packs use the revised Bloom words; the manifest vocabulary is the pipeline's.
+        item["difficulty"] = PIPELINE_DIFFICULTY.get(item["difficulty"], item["difficulty"])
+        item["cognitive_level"] = PIPELINE_LEVEL.get(item["cognitive_level"], item["cognitive_level"])
+        item["metadata"] = {
+            "bank": "simulation_exam",
+            "item_role": "summative_simulation",
+            "is_protected": True,
+            "exposure": "timed_exam_only",
+            "domain_code": domain_of[str(q["objective"])],
+        }
+        out.setdefault(str(q["objective"]), []).append(item)
+    return out
+
+
 def build_manifest() -> dict:
     blueprint = load_yaml(BUILD / "blueprint.approved.yaml")
     concept_map = load_yaml(BUILD / "concept_map.approved.yaml")
@@ -154,6 +236,8 @@ def build_manifest() -> dict:
     reused = existing_concepts()
     by_objective = {o["code"]: o for o in concept_map["objectives"]}
     first_seen: dict[str, str] = {}
+    practice = approved_practice_by_objective()
+    exam = exam_items_by_objective(blueprint)
 
     def concept(slug: str, code: str) -> dict:
         first_seen.setdefault(slug, code)
@@ -204,16 +288,26 @@ def build_manifest() -> dict:
                 "blocks": blocks_for(out["sections"]) + [further_reading_block(len(out["sections"]) + 1, reference)],
                 "questions": questions,
             }
-            objectives.append({
+            if exam.get(code):
+                lesson["assessment_items"] = exam[code]
+            concepts = [concept(s, code) for s in slugs]
+            entry = {
                 "code": code,
                 "title": objective["title"],
                 "description": objective["description"],
                 "sort_order": o_index,
                 "importance": objective["importance"],
                 "citation": f"College Board CLEP College Mathematics, objective {code}",
-                "concepts": [concept(s, code) for s in slugs],
+                "concepts": concepts,
                 "lessons": [lesson],
-            })
+            }
+            if practice or exam:
+                # One card per concept, where the course first teaches it: its name and its
+                # approved short definition.
+                entry["flashcards"] = [{"front": c["name"], "back": FLASHCARD_BACKS.get(c["slug"], c["short_definition"]),
+                                        "concept_slugs": [c["slug"]]}
+                                       for c in concepts if first_seen[c["slug"]] == code]
+            objectives.append(entry)
         domains.append({
             "code": domain["code"],
             "title": domain["title"],
@@ -226,6 +320,12 @@ def build_manifest() -> dict:
         })
 
     balance_answer_positions([q for d in domains for o in d["objectives"] for l in o["lessons"] for q in l["questions"]])
+    # Reviewed practice follows the lesson's own questions, exactly as written (its answer
+    # positions were spread when the bank was assembled), so the practice checker can
+    # match each item to the manifest.
+    for d in domains:
+        for o in d["objectives"]:
+            o["lessons"][0]["questions"] += practice.get(o["code"], [])
     return {
         "source_releases": [
             {
@@ -248,6 +348,8 @@ def build_manifest() -> dict:
                     "passing_score": 50,
                     "time_limit_minutes": 90,
                     "question_count_approx": 60,
+                    "practice_time_limit_minutes": 90,
+                    "default_question_count": 60,
                     "allowed_tools": ["calculator"],
                     "recommending_body": "ACE",
                     # From data/catalog/clep_official_catalog_2026.json (verified 2026-11-07).
@@ -297,11 +399,15 @@ def build_manifest() -> dict:
             "target_type": "standardized_exam",
             "needs_first": ["reading", "numbers", "open-openstax-prealgebra-1e"],
             # 2026-R1 (2026-12-12): 49 lessons from the Claude content builder, one per
-            # objective, with formative questions. Practice, held-out checks,
-            # flashcards and a practice exam come in later versions.
-            "version_code": "2026-R1",
+            # objective, with formative questions.
+            # 2026-R2 (2026-12-12): reviewed graded practice to 10 per objective and a
+            # 60-question practice exam at the blueprint's domain weights; the held-out
+            # checks (at least 6 per objective) load separately for the diagnostic.
+            "version_code": "2026-R2" if practice or exam else "2026-R1",
             "version_title": "CLEP College Mathematics (2026)",
-            "version_description": "Lessons for all 7 topic areas of the College Board's CLEP College Mathematics exam. Made by LearningApp with AI help, with links to OpenStax Contemporary Mathematics for further reading. Not a College Board course.",
+            "version_description": ("Lessons, graded practice and a 60-question practice exam for all 7 topic areas of the College Board's CLEP College Mathematics exam. "
+                                    if practice or exam else "Lessons for all 7 topic areas of the College Board's CLEP College Mathematics exam. ")
+            + "Made by LearningApp with AI help, with links to OpenStax Contemporary Mathematics for further reading. Not a College Board course.",
             "volatility_class": "V3",
             "review_by": "2027-06-30",
         },

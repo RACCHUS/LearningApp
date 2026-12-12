@@ -1,0 +1,42 @@
+{
+  "item": "obj-1-2-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-system-by-graphing",
+        "prompt": "A graph shows the line $y=x-1$ and the line $y=-x+5$. At what point do the lines cross?",
+        "options": [
+          "$(3, 2)$",
+          "$(2, 3)$",
+          "$(0, -1)$",
+          "$(5, 0)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Set the two y-values equal: $x-1=-x+5$, so $x=3$ and $y=2$. The point $(3,2)$ works in both equations: $2=3-1$ and $2=-3+5$. Writing the point as $(2,3)$ swaps x and y, which fails both checks.",
+        "misconceptions": [
+          "Swapped the x and y values of the crossing point.",
+          "Used the y-intercept of the first line, which is not on the second line.",
+          "Used the x-intercept of the second line, which is not on the first line."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "1688c2f2f5617e225004e23d9764dac9",
+    "batch": "77712820-b924-442b-adf7-2665324a6730",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

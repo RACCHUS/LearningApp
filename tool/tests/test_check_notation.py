@@ -27,6 +27,10 @@ class FindingTests(unittest.TestCase):
         self.assertEqual(f["bare_latex"], [])
         self.assertEqual(f["plain_math"], [])
 
+    def test_money_inside_math_does_not_end_it(self):
+        f = n.findings(manifest(r"Plan B is $\$500(1.5)^t$. It costs $40 a day."), LATEX)
+        self.assertEqual(f["plain_math"], [])
+
     def test_bare_latex_and_plain_math_outside_dollars(self):
         f = n.findings(manifest(r"Simplify \sqrt{8} where x^2 <= 4 and $x > 0$."), LATEX)
         self.assertEqual(len(f["bare_latex"]), 1)

@@ -38,7 +38,8 @@ BASELINE = REPO / "data" / "notation_baseline.json"
 # Fields that are not shown to learners as course text.
 SKIP = frozenset({"citation", "source_url", "url", "slug", "concept_slugs", "tags", "emoji", "id",
                   "source_release_id", "locator", "scoring_spec", "metadata"})
-MATH = re.compile(r"\$\$[^$]+\$\$|\$(?!\s)[^$\n]+?(?<!\s)\$")
+# An escaped dollar (\$, a money sign inside math) neither opens nor closes math.
+MATH = re.compile(r"\$\$[^$]+\$\$|(?<!\\)\$(?!\s)(?:\\\$|[^$\n])+?(?<![\s\\])\$")
 LATEX_CMD = re.compile(r"\\[A-Za-z]+")
 PLAIN_MATH = re.compile(r"[A-Za-z0-9)\]]\^[A-Za-z0-9({-]|<=|>=|!=|\bsqrt\(")
 EXCEL_FN = re.compile(r"(?<![\w$.])(sum|average|min|max|count|counta|if|round|vlookup|xlookup|"

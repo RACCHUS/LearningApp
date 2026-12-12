@@ -1,0 +1,44 @@
+{
+  "item": "obj-6-5-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-set-union-intersection",
+        "prompt": "Set P is the languages a company's staff speak at home: P = {English, Spanish, Hindi, Korean}. Set Q = {Korean, Arabic, English}. What is $P \\cup Q$?",
+        "options": [
+          "{English, Spanish, Hindi, Korean, Arabic}",
+          "{English, Korean}",
+          "{English, Spanish, Hindi, Korean, Arabic, English, Korean}",
+          "{Spanish, Hindi, Arabic}"
+        ],
+        "correct_index": 0,
+        "explanation": "The union holds every language that is in P, in Q, or in both. List each one once: English, Spanish, Hindi, Korean, Arabic. The tempting wrong answer {English, Korean} is the intersection, which keeps only the shared languages.",
+        "misconceptions": [
+          "Finds the intersection (only shared elements) instead of the union.",
+          "Lists shared elements twice instead of writing each element once.",
+          "Keeps only the elements that are in just one set and drops the shared ones."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: option lengths differ too much (56/15)"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "2bd67db14ea46cd3215fe5101b16d9be",
+    "batch": "77712820-b924-442b-adf7-2665324a6730",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

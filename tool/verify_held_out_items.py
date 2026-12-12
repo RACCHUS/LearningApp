@@ -151,7 +151,8 @@ def _norm(text: str) -> str:
 
 
 def _option_norm(text: str) -> str:
-    return re.sub(r"[\s.,;:!?]+", "", text.lower())
+    """Spacing and punctuation removed; a decimal point stays (4.2 and 42 differ)."""
+    return re.sub(r"[\s,;:!?]+|\.(?!\d)", "", text.lower())
 
 
 def _math_norm(text: str) -> str:
@@ -169,6 +170,7 @@ _MATH = re.compile(r"(?<!\\)\$((?:\\\$|[^$])+?)(?<!\\)\$")
 # Notation that adds length but not content: a degree mark, thin spaces, a dollar sign, a
 # thousands comma.
 _NOTATION = re.compile(r"\^\{?\\circ\}?|\\[,;! ]|\\\$|\{,\}")
+_EXPONENT = re.compile(r"\^(?:\{[^{}]*\}|\d)")
 _SIMPLE_FRACTION = re.compile(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}")
 
 
@@ -182,9 +184,11 @@ def math_segments(prompt: str) -> list[str]:
     """The $...$ expressions of a prompt, normalized, long enough to matter. A degree mark does
     not count toward the length, so "$35^\\circ$" is as short as "35" (angles recur by chance),
     and text between a plain money sign and the next math, which reads as words
-    ("5.Whatisitsvalueafter"), is not math."""
+    ("5.Whatisitsvalueafter"), is not math. An expression with no number in it is notation or
+    a formula ($f(x)=g(x)$, $a^2+b^2=c^2$) that a topic cannot be asked without, and gives no
+    answer away, so it is not counted either (copied wording is still caught by shingles)."""
     segs = [_math_norm(m).rstrip(".,;:") for m in _MATH.findall(prompt)]
-    return [s for s in segs if _content_length(s) >= MIN_REUSED_MATH
+    return [s for s in segs if _content_length(s) >= MIN_REUSED_MATH and re.search(r"\d", _EXPONENT.sub("", s))
             and not re.search(r"(?<![\\A-Za-z{])[A-Za-z]{6,}", s)]
 
 

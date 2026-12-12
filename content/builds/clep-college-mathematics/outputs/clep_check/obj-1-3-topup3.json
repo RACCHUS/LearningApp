@@ -1,0 +1,42 @@
+{
+  "item": "obj-1-3-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-function-context-meaning",
+        "prompt": "A store sells paint. $G(d)$ is the number of gallons left in a tank after $d$ days of use. The graph of $G$ goes down from the point $(0, 50)$. What does the point $(0, 50)$ mean?",
+        "options": [
+          "At the start (day 0), the tank has 50 gallons.",
+          "After 50 days, the tank has 0 gallons.",
+          "The tank uses 50 gallons each day.",
+          "After 50 days, the tank has 50 gallons."
+        ],
+        "correct_index": 0,
+        "explanation": "The first number is the input, days. The second number is the output, gallons. So at day 0 there are 50 gallons. The tempting wrong choice swaps the input and output, which gives 50 days and 0 gallons.",
+        "misconceptions": [
+          "Swaps input and output, reading the point as (gallons, days).",
+          "Reads the output value as a rate of change per day.",
+          "Reads the same number 50 as both the day and the gallons."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "33bc5c3b98b5ed5041a5e46cd9c6591d",
+    "batch": "77712820-b924-442b-adf7-2665324a6730",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "item": "obj-7-1-topup3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "A student says: \"The product of any two irrational numbers is irrational.\" Which pair of numbers shows this statement is false?",
+        "options": [
+          "$\\sqrt{7}$ and $\\sqrt{7}$",
+          "$\\pi$ and $\\sqrt{3}$",
+          "$\\sqrt{2}$ and $\\sqrt{5}$",
+          "$\\pi$ and $2\\pi$"
+        ],
+        "correct_index": 0,
+        "explanation": "A counterexample needs two irrational numbers whose product is rational. $\\sqrt{7}\\times\\sqrt{7}=7$, and 7 is rational, so the claim is false. The other pairs give irrational products, such as $\\sqrt{10}$ for $\\sqrt{2}$ and $\\sqrt{5}$. Many learners think that any two irrational numbers must give an irrational number.",
+        "misconceptions": [
+          "Assumes that a product with $\\pi$ is always rational, but $\\pi\\sqrt{3}$ is irrational.",
+          "Thinks that two different square roots multiply to a whole number, but $\\sqrt{10}$ is irrational.",
+          "Thinks that $\\pi\\times 2\\pi=2\\pi^2$ is rational because it contains a whole number 2."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "6a746721e10900abbea2b15666322d1e",
+    "batch": "77712820-b924-442b-adf7-2665324a6730",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
