@@ -86,7 +86,22 @@ items:
       of $f(x)=4$?
 
       - Graph $f$ is above graph $g$ for x-values between their crossings at $x=-1$ and $x=4$, and below
-      elsewhere. Which interval solves $f(x)<g(x)$ for these graphs?'
+      elsewhere. Which interval solves $f(x)<g(x)$ for these graphs?
+
+      - Solve $\frac{x}{2}+\frac{x}{3}=10$.
+
+      - Solve $5x-2(x-4)=19$.
+
+      - Which interval is the solution of $-3 \le 2x-1 < 7$?
+
+      - A plumber charges a $\$45$ visit fee plus $\$38$ per hour. A bill is $\$235$. How many hours did
+      the job take?
+
+      - Line $f$ passes through $(0,1)$ and $(4,9)$. Line $g$ is the horizontal line $y=5$. At what x-value
+      do they cross, so that $f(x)=g(x)$?
+
+      - The graph of $f$ is above the line $y=2$ when $x<-3$ and when $x\ge 1$. It is on or below the
+      line for other x-values. Which interval notation solves $f(x)>2$?'
     count: '2'
 - id: obj-1-2
   inputs:
@@ -165,7 +180,19 @@ items:
       - Line 1 is $y=x+2$ and line 2 is $y=-2x+8$. Where do they cross?
 
       - Plan A costs $\$10+\$2$ per visit. Plan B costs $\$4$ per visit. After how many visits do they
-      cost the same?'
+      cost the same?
+
+      - Solve the system $2x+3y=12$ and $x-3y=3$. What is $x$?
+
+      - Look at $3x-6y=9$ and $x-2y=5$. How many solutions does this system have?
+
+      - You graph $y=2x-1$ and $y=-x+5$. The lines cross at one point. Which point is it?
+
+      - A gym charges $20 to join plus $15 per month. A second gym has no joining fee and charges $25
+      per month. After how many months do the two gyms cost the same?
+
+      - A store sold 40 shirts, some at $12 and the rest at $8. Total sales were $400. How many $12 shirts
+      were sold?'
     count: '2'
 - id: obj-1-3
   inputs:
@@ -245,7 +272,20 @@ items:
 
       - $h(x)=x+4$ if $x<2$, and $h(x)=3x-1$ if $x\ge2$. What is $h(2)$?
 
-      - $C(m)$ is the cost in dollars of a taxi ride of $m$ miles, and $C(6)=21$. What does this mean?'
+      - $C(m)$ is the cost in dollars of a taxi ride of $m$ miles, and $C(6)=21$. What does this mean?
+
+      - A table lists pairs (input, output): (1, 4), (2, 7), (3, 4), (2, 9). Why is this table NOT a function?
+
+      - Let $g(x)=2x^2+5x$. What is $g(-4)$?
+
+      - A graph of a plant''s height in cm shows a straight line going up between day 4 (height 10) and
+      day 6 (height 16). About what is the height on day 5?
+
+      - A gym charges $20 for the first 10 visits in a month. Each visit after 10 costs $3 more. Let $C(v)=20$
+      for $v\le10$ and $C(v)=20+3(v-10)$ for $v>10$. What is $C(14)$?
+
+      - $T(h)$ is the temperature in degrees Fahrenheit of a cup of coffee $h$ hours after it was poured.
+      $T(2)=95$. What does this mean?'
     count: '2'
 - id: obj-1-4
   inputs:
@@ -410,7 +450,19 @@ items:
       - Solving $\sqrt{x+2}=x$ gives $x^2-x-2=0$. Which answer(s) work in the original equation?
 
       - The graph of $f$ crosses the line $y=4$ at the points $(-1,4)$ and $(3,4)$. What are the solutions
-      of $f(x)=4$?'
+      of $f(x)=4$?
+
+      - A rectangular garden has an area of 40 square meters. Its length is 3 meters more than its width
+      $w$. So $w(w+3)=40$. What is the width?
+
+      - Use the quadratic formula on $x^2+4x+1=0$. What are the solutions?
+
+      - An account grows by 5% each year. How many years until $\$1{,}000$ becomes $\$2{,}000$? Solve
+      $1.05^t=2$. Round to one decimal.
+
+      - Solve $\log(x+1)+\log(x-2)=1$. Which value is the solution?
+
+      - Solving $\sqrt{3x+4}=x$ gives $x^2-3x-4=0$, so $x=4$ or $x=-1$. Which statement is correct?'
     count: '2'
 - id: obj-1-6
   inputs:
@@ -481,7 +533,20 @@ items:
       - Which equation moves the graph of $f$ right 1, reflects it across the x-axis, and moves it down
       2?
 
-      - The point $(4,1)$ is on $y=f(x)$. Which point is on $y=-f(x-2)+3$?'
+      - The point $(4,1)$ is on $y=f(x)$. Which point is on $y=-f(x-2)+3$?
+
+      - A graph of $y=f(x)$ is moved 6 units to the left. Which equation gives the new graph?
+
+      - The point $(-5,2)$ is on the graph of $y=f(x)$. Which point must be on the graph of $y=-f(x)$?
+
+      - A graph has a corner point at $(-1,5)$. The graph is changed to $y=f(x-3)-4$. Where is the corner
+      point now?
+
+      - The graph of $y=f(x)$ has a high point at $(2,7)$. A worker draws $y=f(-x)$. Which statement describes
+      the new graph?
+
+      - The graph of $y=f(x)$ has a low point at $(1,-2)$. Which equation gives a graph whose matching
+      point is $(-1,5)$?'
     count: '2'
 - id: obj-1-7
   inputs:
@@ -958,7 +1023,24 @@ items:
 
       - One card is drawn from a 52-card deck. What is P(king or queen)?
 
-      - A die is rolled once. Which pair of events is mutually exclusive?'
+      - A die is rolled once. Which pair of events is mutually exclusive?
+
+      - A store records 200 customers. The table shows who paid by card or cash, and who used a coupon.
+      Coupon and card: 45. Coupon and cash: 25. No coupon and card: 75. No coupon and cash: 55. What is
+      P(coupon and card)?
+
+      - At a clinic, 30% of patients are over 60. 45% of patients have high blood pressure. 15% are over
+      60 and have high blood pressure. What percent are over 60 or have high blood pressure?
+
+      - A bag has 20 marbles: 8 red, 7 blue and 5 green. One marble is drawn. What is P(red or green)?
+
+      - In a group of 50 workers, 28 drive to work and 22 take the bus. Nobody does both. One worker is
+      picked. Which is P(drive or bus)?
+
+      - In a survey of 80 adults, 35 said they read news online, 30 said they read print news, and 50
+      said they read at least one kind. How many read both, and what is P(both)?
+
+      - For two events, P(A)=0.3, P(B)=0.5 and P(A or B)=0.8. What does this show?'
     count: '2'
 - id: obj-2-5
   inputs:
@@ -1333,7 +1415,25 @@ items:
       Which graph fits best?
 
       - A school wants to show how its yearly budget is split among teachers, buildings and supplies.
-      Which graph fits best?'
+      Which graph fits best?
+
+      - A histogram shows the minutes 50 customers waited in line. The bars are 0-4 min: 12, 5-9 min:
+      18, 10-14 min: 13, 15-19 min: 7. How many customers waited fewer than 10 minutes?
+
+      - A histogram of test scores has a tall bar in the middle. The bars get shorter by about the same
+      amount on both sides. Which describes its shape?
+
+      - A histogram of household incomes has most bars on the right side, high. A few short bars stretch
+      far to the left, toward low incomes. Which statement is true?
+
+      - A scatterplot shows weekly study hours ($x$) and quiz score ($y$). One point is at $(6, 85)$.
+      What does this point mean?
+
+      - A scatterplot of monthly ice cream sales and monthly sunburn cases shows points rising from left
+      to right. A friend says ice cream causes sunburn. What is the best reply?
+
+      - A store owner has the monthly sales for each of the last 12 months. She wants to see how sales
+      changed over time. Which graph fits best?'
     count: '2'
 - id: obj-3-4
   inputs:
@@ -1710,7 +1810,21 @@ items:
 
       - $45$ is $30\%$ of what number?
 
-      - A store has $\$40$ in sales tax collected, which is $8\%$ of its sales. What were the total sales?'
+      - A store has $\$40$ in sales tax collected, which is $8\%$ of its sales. What were the total sales?
+
+      - What is $\frac{3}{8}$ written as a percent?
+
+      - A report says $0.7\%$ of parts are faulty. What is $0.7\%$ as a decimal?
+
+      - A jacket costs $120. It is on sale for $15\%$ off. How many dollars do you save?
+
+      - Maria pays $210 of her $1{,}400 monthly income in rent. What percent of her income is rent?
+
+      - A survey found that $72$ people prefer tea. This is $40\%$ of the people surveyed. How many people
+      were surveyed?
+
+      - A worker earned a raise of $\$3$ per hour. This was $4\%$ of her old hourly pay. Which step finds
+      her old hourly pay, and what is it?'
     count: '2'
 - id: obj-4-2
   inputs:
@@ -2352,7 +2466,22 @@ items:
 
       - A line has slope $\frac{2}{5}$. What is the slope of a line perpendicular to it?
 
-      - Line $A$ is $y=3x+1$. Line $B$ passes through $(0,4)$ and $(3,3)$. How are the lines related?'
+      - Line $A$ is $y=3x+1$. Line $B$ passes through $(0,4)$ and $(3,3)$. How are the lines related?
+
+      - Two streets cross each other. One angle between them measures $52^\circ$. What is the angle directly
+      across from it, where the streets cross?
+
+      - A picture frame corner is made by two perpendicular boards. A brace splits the corner into two
+      angles. One angle is $(2x+10)^\circ$ and the other is $(x+5)^\circ$. What is the larger angle?
+
+      - Lines $p$ and $q$ are parallel. A transversal crosses them. Two alternate exterior angles are
+      $(5x-20)^\circ$ and $(3x+30)^\circ$. What is the measure of each angle?
+
+      - Two roads are crossed by a third road. On one side, the corresponding angles measure $72^\circ$
+      and $78^\circ$. What can you say about the two roads?
+
+      - A line has equation $y=-\frac{3}{4}x+2$. A new line is perpendicular to it and goes through the
+      origin. Which point is on the new line?'
     count: '2'
 - id: obj-5-2
   inputs:
@@ -2507,7 +2636,22 @@ items:
 
       - A rectangle is 20 m long and 15 m wide. How long is its diagonal?
 
-      - A triangle has base 16 cm and two equal sides of 10 cm. What is its area?'
+      - A triangle has base 16 cm and two equal sides of 10 cm. What is its area?
+
+      - A right triangle has legs of 6 in and 7 in. What is the length of the hypotenuse, to the nearest
+      tenth of an inch?
+
+      - A right triangle has a hypotenuse of 26 cm and one leg of 10 cm. What is the other leg?
+
+      - Which set of lengths forms a right triangle: 7, 24, 25?
+
+      - A carpenter checks a corner with sides 9 ft and 12 ft. The distance between their ends is 14 ft.
+      What does the check show?
+
+      - A 13 ft ladder leans on a wall. Its foot is 5 ft from the wall. How high up the wall does the
+      ladder reach?
+
+      - A triangular sign has two equal sides of 17 in and a base of 30 in. What is its area?'
     count: '2'
 - id: obj-5-4
   inputs:
@@ -2735,7 +2879,25 @@ items:
       $C$, in degrees?
 
       - Points $P$ and $Q$ are ends of a diameter. $R$ is on the circle with arc $PR=50^\circ$ (not containing
-      $Q$). What is angle $PQR$, in degrees?'
+      $Q$). What is angle $PQR$, in degrees?
+
+      - A circle is cut into three arcs. Two arcs measure $135^\circ$ and $100^\circ$. What is the third
+      arc, in degrees?
+
+      - A pie chart is a circle. One slice has a central angle of $72^\circ$. What fraction of the whole
+      pie is that slice?
+
+      - Points $A$, $B$ and $C$ are on a circle. Arc $AB$ is $70^\circ$ and arc $BC$ is $110^\circ$, and
+      they do not overlap. Angle $ACB$ sees arc $AB$. What is angle $ACB$, in degrees?
+
+      - An inscribed angle is $(3x)^\circ$ and its intercepted arc is $(5x+20)^\circ$. What is the measure
+      of the angle, in degrees?
+
+      - $MN$ is a diameter of a circle. $P$ is another point on the circle. Angle $PMN$ is $40^\circ$
+      more than angle $PNM$. What is angle $PMN$, in degrees?
+
+      - A round table has a diameter of 6 feet. Two points $A$ and $B$ are at opposite ends of the diameter.
+      Point $C$ is on the edge. Angle $ACB$ is made by lines to $A$ and $B$. What is angle $ACB$, in degrees?'
     count: '2'
 - id: obj-5-7
   inputs:
@@ -2964,7 +3126,22 @@ items:
 
       - Which number is a counterexample to ''If a number is a multiple of 3, then it is odd''?
 
-      - Which example shows ''All birds can fly'' is false?'
+      - Which example shows ''All birds can fly'' is false?
+
+      - A store sign says: ''If you spend $50, then you get a free bag.'' Which situation shows the store
+      broke its promise?
+
+      - The original statement is: ''If a shape is a square, then it has four sides.'' Which statement
+      is its inverse?
+
+      - The statement ''If a number is divisible by 6, then it is even'' is true. Which statement is the
+      converse, and is it true?
+
+      - Maria claims: ''If a number is greater than 10, then it is divisible by 2.'' Which number shows
+      her claim is false?
+
+      - Consider: ''If a number is a multiple of 4, then it is a multiple of 2.'' Which pair names the
+      hypothesis and gives the truth value of the statement?'
     count: '2'
 - id: obj-6-3
   inputs:
@@ -3493,7 +3670,21 @@ items:
 
       - The number 7,3_6 has a missing middle digit. Which digit makes it divisible by 3?
 
-      - If $a$ is odd and $b$ is even, which expression is always odd?'
+      - If $a$ is odd and $b$ is even, which expression is always odd?
+
+      - Which list shows all the factors of 18?
+
+      - A store restocks every 12 days. Which list shows the first four multiples of 12?
+
+      - Which number is divisible by 4?
+
+      - Which number is divisible by 6?
+
+      - The number 2,48_ must be divisible by 8 using a digit in the last place. Which digit works?
+
+      - $n$ is any integer. Which expression is always even?
+
+      - $x$ and $y$ are both odd integers. Which result is always true?'
     count: '2'
 - id: obj-7-4
   inputs:
@@ -3635,7 +3826,22 @@ items:
       are they vertically?
 
       - On Monday the low was $-4^\circ$F and on Tuesday the low was $-15^\circ$F. By how many degrees
-      did the low differ?'
+      did the low differ?
+
+      - For which value of $x$ does $|x|=-x$ give a correct statement with $|x|=7$?
+
+      - What is the value of $|3-8|-|-2|\cdot 4$?
+
+      - A point $x$ is within $4$ units of $10$ on the number line. Which statement says this?
+
+      - Point $P$ is at $-7.5$ and point $Q$ is at $-2$ on a number line. What is the distance from $Q$
+      to $P$?
+
+      - A hiker starts at an elevation of 120 feet above sea level and walks down into a canyon at 45
+      feet below sea level. What is the change in elevation?
+
+      - A freezer should stay at $-18^\circ$C. At noon it reads $-11^\circ$C. At 6 pm it reads $-20^\circ$C.
+      At which time is it farther from $-18^\circ$C, and by how many degrees?'
     count: '2'
 - id: obj-7-6
   inputs:
@@ -3771,5 +3977,20 @@ items:
 
       - A patio is 50 $\text{ft}^2$. What is its area in $\text{yd}^2$? (1 yd = 3 ft)
 
-      - A wall is 3.4 m long. Using 1 m = 3.281 ft, which answer has sensible precision?'
+      - A wall is 3.4 m long. Using 1 m = 3.281 ft, which answer has sensible precision?
+
+      - A ribbon is 252 inches long. How many yards is that? (1 yd = 36 in)
+
+      - A bag of flour weighs 5 lb. Using 1 lb = 0.4536 kg, about how many kilograms is that?
+
+      - A pipe fills a tank at 8 gallons per minute. How many gallons is that per hour?
+
+      - A storage box has a volume of 2 $\text{yd}^3$. What is its volume in $\text{ft}^3$? (1 yd = 3
+      ft)
+
+      - A board is 2.5 m long, measured to the nearest tenth of a meter. Using 1 m = 3.281 ft, which length
+      in feet has sensible precision?
+
+      - A runner goes 6 miles per hour. About how many feet per second is that? (1 mi = 5,280 ft; 1 h
+      = 3,600 s)'
     count: '2'

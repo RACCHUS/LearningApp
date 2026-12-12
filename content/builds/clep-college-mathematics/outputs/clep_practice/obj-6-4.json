@@ -4,19 +4,19 @@
     "items": [
       {
         "concept_slug": "math-set-notation",
-        "prompt": "Let $S=\\{x \\mid x$ is a month of the year that starts with the letter J$\\}$. Which list shows the set S?",
+        "prompt": "Set $P$ is the set of whole numbers greater than 3 and less than 8. Which list shows $P$?",
         "options": [
-          "$\\{$January, June, July$\\}$",
-          "$\\{$January, July$\\}$",
-          "$\\{$June, July, August$\\}$",
-          "$\\{$January, February, June, July$\\}$"
+          "$\\{4,5,6,7\\}$",
+          "$\\{3,4,5,6,7,8\\}$",
+          "$\\{4,5,6,7,8\\}$",
+          "$\\{3,4,5,6,7\\}$"
         ],
         "correct_index": 0,
-        "explanation": "The months that start with J are January, June and July. Listing a set this way is called roster form. The option with only January and July leaves out June, which is a common slip when reading the months quickly.",
+        "explanation": "Greater than 3 leaves out 3, and less than 8 leaves out 8. So $P=\\{4,5,6,7\\}$. Many learners include the end numbers 3 and 8 by mistake.",
         "misconceptions": [
-          "",
-          "Left out June by checking only some months.",
-          "Included August, which does not start with J."
+          "Included both end numbers 3 and 8",
+          "Included 8 but left out 3 correctly",
+          "Included 3 but left out 8 correctly"
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
@@ -24,19 +24,19 @@
       },
       {
         "concept_slug": "math-set-notation",
-        "prompt": "Let $B=\\{5,10,15,20\\}$. Which statement is true?",
+        "prompt": "Which statement about the empty set is true?",
         "options": [
-          "$15\\in B$",
-          "$12\\in B$",
-          "$\\{5\\}\\in B$",
-          "$B=\\varnothing$"
+          "It has no elements.",
+          "It has one element, 0.",
+          "It is written $\\{0\\}$.",
+          "It has one element, the empty set."
         ],
         "correct_index": 0,
-        "explanation": "The symbol $\\in$ means 'is an element of'. The number 15 is listed in B, so $15\\in B$ is true. The set $\\{5\\}$ is a set, not an element of B, so $\\in$ does not fit there.",
+        "explanation": "The empty set, written $\\{\\}$ or $\\varnothing$, has no elements at all. The set $\\{0\\}$ is different: it has one element, the number 0.",
         "misconceptions": [
-          "",
-          "Thought 12 belongs because it is between listed numbers.",
-          "Confused a set holding 5 with the element 5."
+          "Thinks zero as a number is the same as nothing",
+          "Confuses $\\{0\\}$ with the empty set",
+          "Thinks an empty set holds itself as an element"
         ],
         "difficulty": "foundational",
         "cognitive_level": "recall",
@@ -44,67 +44,67 @@
       },
       {
         "concept_slug": "math-subset-equal-sets",
-        "prompt": "A store sells $P=\\{$pens, tape, glue$\\}$. A second list is $Q=\\{$glue, pens, tape, stamps$\\}$. Which statement is true?",
+        "prompt": "Let $A=\\{a,b,c\\}$. A student lists all the subsets of $A$. How many subsets are there that do NOT include the whole set $A$ itself?",
         "options": [
-          "$P\\subseteq Q$ and $P\\neq Q$",
-          "$Q\\subseteq P$ and $P\\neq Q$",
-          "$P=Q$",
-          "$P$ and $Q$ are disjoint"
+          "7",
+          "8",
+          "6",
+          "3"
         ],
         "correct_index": 0,
-        "explanation": "Every item in P is also in Q, so P is a subset of Q. But Q has stamps, which P lacks, so the sets are not equal. Order does not matter, which is why the different order of the lists does not change anything.",
+        "explanation": "A set with 3 elements has $2^3=8$ subsets. One of them is $A$ itself, so $8-1=7$ remain. Choosing 8 forgets to remove $A$.",
         "misconceptions": [
-          "",
-          "Reversed the direction of the subset.",
-          "Thought same items in a different order plus one extra still means equal."
+          "Counted all subsets including A itself",
+          "Also removed the empty set",
+          "Counted only the single-element subsets"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2**3-1",
+          "options": [
+            "7",
+            "8",
+            "6",
+            "3"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-subset-equal-sets",
+        "prompt": "Let $R=\\{1,2,3,4,5\\}$, $S=\\{2,4\\}$ and $T=\\{4,2\\}$. Which statement is true?",
+        "options": [
+          "$S=T$ and $S\\subseteq R$",
+          "$S\\subseteq T$ but $S\\neq T$",
+          "$R\\subseteq S$",
+          "$S=T$ but $S\\not\\subseteq R$"
+        ],
+        "correct_index": 0,
+        "explanation": "Order does not matter, so $S$ and $T$ have the same elements and are equal. Both 2 and 4 are in $R$, so $S\\subseteq R$. Equal sets are also subsets of each other, so the second option is false.",
+        "misconceptions": [
+          "Thinks equal sets cannot be subsets of each other",
+          "Reverses the direction of the subset",
+          "Thinks order of listing changes the set, or misses that 2 and 4 are in R"
         ],
         "difficulty": "intermediate",
         "cognitive_level": "understanding",
         "verify": null
       },
       {
-        "concept_slug": "math-subset-equal-sets",
-        "prompt": "A pizza shop offers 5 toppings. A customer may pick any group of toppings, including none or all. How many different groups can the customer pick?",
-        "options": [
-          "32",
-          "25",
-          "10",
-          "16"
-        ],
-        "correct_index": 0,
-        "explanation": "Each group is a subset of the 5 toppings. A set with $n$ elements has $2^n$ subsets, so $2^5=32$. Computing $5^2=25$ swaps the base and the exponent.",
-        "misconceptions": [
-          "",
-          "Computed $5^2$ instead of $2^5$.",
-          "Doubled 5 instead of using a power of 2."
-        ],
-        "difficulty": "intermediate",
-        "cognitive_level": "application",
-        "verify": {
-          "expression": "2**5",
-          "options": [
-            "32",
-            "25",
-            "10",
-            "16"
-          ]
-        }
-      },
-      {
         "concept_slug": "math-disjoint-sets",
-        "prompt": "A class has $M=\\{$Ana, Ben, Cy, Di$\\}$ who take math, and $H=\\{$Di, Eli, Fay$\\}$ who take history. Which statement is correct?",
+        "prompt": "A shop sells items in set $M=\\{\\text{milk, eggs, rice}\\}$. Another shop sells set $N=\\{\\text{beans, rice, tea}\\}$. Which statement is correct?",
         "options": [
-          "M and H are not disjoint because Di is in both",
-          "M and H are disjoint because they have different sizes",
-          "M and H are disjoint because most names differ",
-          "M and H are equal because both have names"
+          "$M$ and $N$ are not disjoint because both have rice.",
+          "$M$ and $N$ are disjoint because they have different sizes.",
+          "$M$ and $N$ are disjoint because they are not equal.",
+          "$M$ and $N$ are not disjoint because both have 3 items."
         ],
         "correct_index": 0,
-        "explanation": "Disjoint sets share no elements. Di is in both sets, so they are not disjoint. Having mostly different names is not enough; even one shared element breaks disjointness.",
+        "explanation": "Disjoint sets share no elements. Rice is in both sets, so they are not disjoint. Being unequal does not make sets disjoint.",
         "misconceptions": [
-          "",
-          "Used set size, which has nothing to do with disjointness.",
-          "Thought mostly different elements is enough for disjoint."
+          "Thinks sets of different sizes are disjoint",
+          "Thinks unequal sets must be disjoint",
+          "Thinks equal size means sharing elements"
         ],
         "difficulty": "intermediate",
         "cognitive_level": "analysis",
@@ -112,44 +112,45 @@
       },
       {
         "concept_slug": "math-venn-diagram-basics",
-        "prompt": "Let $A$ be the set of even numbers and $B$ the set of odd numbers. Which Venn diagram fits A and B?",
+        "prompt": "In a survey, set $C$ is people who own a car and set $B$ is people who own a bike. Some people own both, and some own only one. How should the circles be drawn?",
         "options": [
-          "Two separate circles that do not touch",
-          "One circle fully inside the other",
           "Two circles that cross each other",
+          "One circle fully inside the other",
+          "Two circles far apart",
           "Two circles drawn exactly on top of each other"
         ],
         "correct_index": 0,
-        "explanation": "No number is both even and odd, so the sets are disjoint. Disjoint sets are drawn as separate circles. Crossing circles would mean some numbers are in both sets.",
+        "explanation": "Some people are in both sets, so the sets share elements, but each also has members the other lacks. That needs crossing circles. Nested circles would mean one set is a subset of the other.",
         "misconceptions": [
-          "",
-          "Used nested circles, which show a subset, not disjoint sets.",
-          "Used crossing circles, which show a shared region."
+          "Treats sharing as a subset relation",
+          "Treats sets with common members as disjoint",
+          "Treats them as equal sets"
         ],
         "difficulty": "intermediate",
-        "cognitive_level": "understanding",
+        "cognitive_level": "application",
         "verify": null
       }
     ]
   },
   "status": "failed",
   "problems": [
-    "items[0]: a misconception is blank",
-    "items[1]: a misconception is blank",
-    "items[2]: a misconception is blank",
-    "items[2]: option lengths differ too much (20/3)",
-    "items[3]: a misconception is blank",
-    "items[4]: a misconception is blank",
-    "items[5]: a misconception is blank"
+    "items[3]: the explanation names an option by its place (options are reordered)"
   ],
-  "repairs": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
   "provenance": {
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "pack": "clep_practice",
-    "pack_version": 1,
-    "fingerprint": "544ac455e5e4490abc60615808415674",
-    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "pack_version": 2,
+    "fingerprint": "4898777d6bbbde615a5bb9a0935e708e",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }

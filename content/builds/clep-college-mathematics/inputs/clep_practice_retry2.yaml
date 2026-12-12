@@ -1,0 +1,413 @@
+# The 6 practice sets that still failed their checks after the v2 retry (batch ca97752d),
+# sent once more with pack v2. A copy of their items in inputs/clep_practice.yaml.
+items:
+- id: obj-1-4
+  inputs:
+    course: CLEP College Mathematics
+    objective: '1.4 Move between a function''s formula, table, graph and verbal description (core). Domain:
+      Algebra and Functions. Given one form of a linear, polynomial, radical, exponential, logarithmic
+      or piecewise function, choose the matching table, graph or description. Read key facts such as intercepts
+      and where the function increases or decreases from the graph, and interpret them in context.'
+    concepts:
+    - '- math-basic-function-graphs: Shapes of basic function graphs - Recognize the typical graph shape
+      of linear, polynomial, radical, exponential, logarithmic and piecewise functions. Includes: Know
+      the general look of lines, parabolas and cubics, square root, exponential growth and decay, and
+      logarithmic curves, and how piecewise graphs join pieces. Used for sketching and matching, not for
+      plotting with technology. (Needs first: alg-function-evaluation.)'
+    - '- math-match-function-forms: Matching formula, table, graph and description - Choose the table,
+      graph or words that go with a given formula, and the reverse. Includes: Test a few input values
+      or key features such as intercepts, growth pattern and end behavior to match representations of
+      the same function. Limited to the listed function types. (Needs first: math-basic-function-graphs,
+      math-evaluate-from-table-graph.)'
+    - '- alg-function-intercepts: Intercepts of Functions - Algebraic determination of y-intercept f(0)
+      and x-intercepts f(x) = 0. Includes: The y-intercept is where graph crosses the y-axis (at most
+      one for functions); x-intercepts are real zeros of the function. (Also taught in CLEP College Algebra;
+      keep it consistent and teach it fully here.)'
+    - '- alg-extrema-intervals: Extrema and Increasing/Decreasing Intervals - Identifying local maxima,
+      local minima, and intervals where f(x) rises or falls. Includes: A function is increasing on an
+      interval if f(a) < f(b) whenever a < b, and decreasing if f(a) > f(b). (Also taught in CLEP College
+      Algebra; keep it consistent and teach it fully here.)'
+    - '- math-function-context-meaning: Meaning of input and output in context - Say what an input and
+      an output stand for in a real situation, with units. Includes: Translate a statement like f(3) =
+      40 into words, naming the quantities and units. Also interpret intercepts and increasing or decreasing
+      parts in context. (Needs first: alg-function-definition.)'
+    lesson: 'Key idea: Each function type has a recognizable shape, and you match forms by testing a few
+      points, the intercepts and the growth pattern. In context, always name the input, the output and
+      their units.
+
+
+      Summary:
+
+      - Know the shapes: line, parabola, cubic, square root, exponential, logarithmic, piecewise.
+
+      - Match forms by testing $f(0)$, a few values, growth pattern and end behavior.
+
+      - y-intercept: $f(0)$. x-intercepts: solve $f(x)=0$.
+
+      - Read left to right: rising is increasing, falling is decreasing; peaks and valleys are local extrema.
+
+      - Interpret $f(a)=b$ with units, and read intercepts and trends in context.
+
+
+      Terms:
+
+      - Linear function: A function whose graph is a straight line, written $f(x)=mx+b$.
+
+      - Exponential function: A function like $f(x)=a\cdot b^x$ where the input is in the exponent, giving
+      growth if $b>1$ and decay if $0<b<1$.
+
+      - Piecewise function: A function made of different formulas on different input intervals.
+
+      - End behavior: What the graph does as $x$ gets very large or very negative.
+
+      - y-intercept: The point where the graph crosses the y-axis, found by computing $f(0)$.
+
+      - x-intercept: A point where the graph meets the x-axis, found by solving $f(x)=0$.
+
+      - Local maximum or minimum: A peak or valley of the graph: the highest or lowest output among nearby
+      inputs.
+
+      - Increasing / decreasing: A function is increasing on an interval if the graph rises left to right,
+      and decreasing if it falls.
+
+      - Input and output: The input is the quantity you choose or plug in; the output is the quantity
+      the function gives back.'
+    avoid: '- Which function has a graph that starts high on the left, falls quickly, then flattens toward
+      the x-axis without touching it?
+
+      - A table shows $x=0,1,2,3$ with $y=4,7,10,13$. Which formula matches?
+
+      - What are the x-intercepts of $f(x)=x^2-9$?
+
+      - A graph falls from $x=-3$ to $x=1$, then rises from $x=1$ to $x=5$. Which statement is correct?
+
+      - $C(d)$ is the cost in dollars of renting a car for $d$ days, and $C(3)=135$. What does this mean?'
+    count: '6'
+- id: obj-2-6
+  inputs:
+    course: CLEP College Mathematics
+    objective: '2.6 Calculate and interpret expected value (recommended). Domain: Counting and Probability.
+      Find the expected value of a game, bet or decision by multiplying each outcome''s value by its probability
+      and adding the results. Use it to judge whether a situation is fair or worth it in real-life word
+      problems.'
+    concepts:
+    - '- math-expected-value: Expected value - The sum of each outcome''s value times its probability.
+      Includes: Build a table of outcomes, values (including net gain or loss) and probabilities, then
+      multiply and add. Interpret it as a long-run average. (Needs first: math-basic-probability.)'
+    - '- math-fair-game-decision: Judging fairness and worth with expected value - A game is fair if its
+      expected value is 0; a positive or negative value shows whether it favors you. Includes: Compare
+      expected value to the cost to play, and decide among options in real situations such as raffles
+      or insurance. (Needs first: math-expected-value.)'
+    lesson: 'Key idea: Expected value is the sum of (net value × probability) over all outcomes. Zero
+      means fair, positive favors you, and negative favors the house.
+
+
+      Summary:
+
+      - List outcomes, net values and probabilities.
+
+      - Multiply each value by its probability and add.
+
+      - EV is a long-run average per play.
+
+      - $EV=0$ means a fair game.
+
+      - Compare expected prize with cost to decide if it is worth it.
+
+      - For choices, pick the option with the higher EV.
+
+
+      Terms:
+
+      - Expected value: The long-run average result, found by multiplying each outcome''s value by its
+      probability and adding.
+
+      - Outcome: One possible result of a game or event, such as winning a prize or losing your bet.
+
+      - Net gain: What you win minus what you paid to play; it is negative if you lose money.
+
+      - Fair game: A game whose expected value is 0, so nobody has an edge in the long run.
+
+      - Cost to play: The price paid to enter a game, which must be compared with the expected winnings.'
+    avoid: '- You pay $\$1$ to flip a fair coin. Heads pays you $\$3$ back; tails pays nothing. What is
+      the expected net gain per play?
+
+      - A spinner gives $\$10$ with probability $0.2$, $\$4$ with probability $0.3$, and $\$0$ otherwise.
+      What is the expected value of the prize?
+
+      - A game costs $\$4$ to play and the expected prize is $\$3$. What is the expected net value, and
+      who is favored?
+
+      - A raffle has 200 tickets and one $\$100$ prize. What ticket price makes the raffle fair?
+
+      - Option A gives $\$50$ for sure. Option B gives $\$120$ with probability $0.4$ and $\$0$ otherwise.
+      Which has the higher expected value, and what is it?'
+    count: '6'
+- id: obj-3-4
+  inputs:
+    course: CLEP College Mathematics
+    objective: '3.4 Find the mean, median, mode and range of a data set (core). Domain: Data Analysis
+      and Statistics. Compute each summary from a list, a table or a graph of values, using the built-in
+      calculator when it helps. The exam asks both direct calculations and reverse problems, such as finding
+      a missing value that gives a stated mean.'
+    concepts:
+    - '- math-mean: Mean - The mean is the sum of the values divided by how many there are. Includes:
+      Add the values and divide by the count, with a calculator if needed. Also called the average. (Needs
+      first: none.)'
+    - '- math-median: Median - The median is the middle value of an ordered list, or the average of the
+      two middle values. Includes: Order the data, then find the middle for odd or even counts. (Needs
+      first: none.)'
+    - '- math-mode: Mode - The mode is the value that occurs most often. Includes: Find the most frequent
+      value, and recognize data with two modes or no mode. (Needs first: none.)'
+    - '- math-range: Range - The range is the largest value minus the smallest value. Includes: Find the
+      maximum and minimum and subtract. The range shows total spread but uses only two values. (Needs
+      first: none.)'
+    - '- math-summaries-from-tables-graphs: Summaries from tables and graphs of data - Find the mean,
+      median, mode and range when data is given in a frequency table or graph. Includes: Use frequencies
+      as repeated values, for example weighting each value by its count. Read the values from a graph
+      first. (Needs first: math-mean, math-median, math-mode, math-range, math-read-table-bar-line.)'
+    - '- math-missing-value-for-mean: Finding a missing value for a given mean - Find the unknown data
+      value that makes the mean a stated number. Includes: Multiply the target mean by the count to get
+      the needed total and subtract the known values. Includes test-score examples. (Needs first: math-mean,
+      alg-linear-equations.)'
+    lesson: 'Key idea: Mean uses all values, median is the middle of the ordered list, mode is the most
+      common, and range is largest minus smallest. For a missing value, find the total needed with mean
+      times count, then subtract what you have.
+
+
+      Summary:
+
+      - Mean = sum ÷ count.
+
+      - Median = middle of ordered data; average the two middle values if the count is even.
+
+      - Mode = most frequent value; there can be two modes or none.
+
+      - Range = maximum − minimum.
+
+      - For tables and graphs, treat frequencies as repeats and weight each value by its count.
+
+      - Missing value = (target mean × count) − known sum.
+
+
+      Terms:
+
+      - Mean: The sum of the values divided by how many values there are, also called the average.
+
+      - Median: The middle value of a list put in order, or the average of the two middle values when
+      the count is even.
+
+      - Mode: The value that occurs most often in a data set.
+
+      - Range: The largest value minus the smallest value.
+
+      - Frequency: The number of times a value appears in a data set.
+
+      - Target mean: The mean you want to reach, used to work out the total needed and so a missing value.'
+    avoid: '- What is the mean of 8, 12, 5, 10 and 15?
+
+      - What is the median of 14, 3, 9, 20, 6, 11?
+
+      - Which value is a mode of 4, 7, 7, 9, 4, 2, 7, 4?
+
+      - A shop''s daily sales (in dollars) were 240, 180, 310, 275 and 205. What is the range?
+
+      - A table shows scores 1 (frequency 2), 2 (frequency 3), 3 (frequency 5). What is the mean score?
+
+      - Four test scores are 70, 82, 76 and 88. What score on a fifth test gives a mean of 80?'
+    count: '5'
+- id: obj-6-4
+  inputs:
+    course: CLEP College Mathematics
+    objective: '6.4 Describe how sets relate using subsets, equal sets, disjoint sets and Venn diagrams
+      (core). Domain: Logic and Sets. List and describe sets, decide whether one set is a subset of another,
+      whether two sets are equal, or whether they are disjoint, and show these relationships in a Venn
+      diagram. The exam expects learners to read relationships from a diagram and to draw the right diagram
+      from a description.'
+    concepts:
+    - '- math-set-notation: Sets and set notation - A set is a collection of items, written in braces
+      by listing or by describing them. Includes: Use roster and description forms, element symbols, and
+      the empty set. (Needs first: none.)'
+    - '- math-subset-equal-sets: Subsets and equal sets - A is a subset of B if every element of A is
+      in B; sets are equal if they have exactly the same elements. Includes: Decide these relationships
+      and list the subsets of a small set. (Needs first: math-set-notation.)'
+    - '- math-disjoint-sets: Disjoint sets - Sets with no elements in common. Includes: Decide whether
+      two listed or described sets are disjoint. (Needs first: math-set-notation.)'
+    - '- math-venn-diagram-basics: Venn diagrams - A diagram of overlapping circles in a rectangle showing
+      how sets relate. Includes: Draw nested, overlapping and separate circles for subset, overlap and
+      disjoint cases, and read relationships from them. (Needs first: math-subset-equal-sets, math-disjoint-sets.)'
+    lesson: 'Key idea: Subset means every element of A is in B; disjoint means no element is shared. Venn
+      circles show these: inside, crossing, or apart.
+
+
+      Summary:
+
+      - A set is written in braces by listing or describing; $\in$ marks elements.
+
+      - The empty set has no elements.
+
+      - $A\subseteq B$ if all of A is in B; equal sets have the same elements.
+
+      - A set with $n$ elements has $2^n$ subsets.
+
+      - Disjoint sets share nothing.
+
+      - Venn diagrams: nested for subset, crossing for overlap, apart for disjoint.
+
+
+      Terms:
+
+      - Set: A collection of items, called elements, written inside braces.
+
+      - Element: An item that belongs to a set, shown with the symbol $\in$.
+
+      - Empty set: The set with no elements, written $\{\}$ or $\varnothing$.
+
+      - Subset: Set A is a subset of B, written $A \subseteq B$, if every element of A is also in B.
+
+      - Equal sets: Sets that have exactly the same elements, in any order.
+
+      - Disjoint sets: Sets that have no elements in common.
+
+      - Venn diagram: A picture of circles inside a rectangle that shows how sets relate.'
+    avoid: '- Let $A=\{2,4,6,8\}$. Which statement is true?
+
+      - How many subsets does $\{x,y,z,w\}$ have?
+
+      - Let $A=\{1,2,3\}$ and $B=\{3,2,1,1\}$. Which describes A and B?
+
+      - Which pair of sets is disjoint?
+
+      - All nurses are healthcare workers. Which Venn diagram shows this?'
+    count: '6'
+- id: obj-6-5
+  inputs:
+    course: CLEP College Mathematics
+    objective: '6.5 Find the union, intersection and complement of sets (core). Domain: Logic and Sets.
+      Combine sets using union, intersection and complement, including several operations together, and
+      shade or read the matching region of a Venn diagram. Learners should handle both listed sets and
+      sets described in words.'
+    concepts:
+    - '- math-set-union-intersection: Union and intersection - A union B has the elements in either set;
+      A intersect B has the elements in both. Includes: Find them for listed sets and for sets described
+      in words. (Needs first: math-set-notation.)'
+    - '- math-set-complement: Complement of a set - The complement of A is everything in the universal
+      set that is not in A. Includes: Find complements for listed sets and sets described in words. (Needs
+      first: math-set-notation.)'
+    - '- math-combined-set-operations: Combining several set operations - Work out expressions mixing
+      union, intersection and complement, such as (A union B)''. Includes: Evaluate step by step, using
+      parentheses first. (Needs first: math-set-union-intersection, math-set-complement.)'
+    - '- math-venn-region-shading: Shading and reading Venn regions - Shade or read the region of a Venn
+      diagram that matches a set expression. Includes: Match regions with unions, intersections and complements
+      in two- and three-circle diagrams. (Needs first: math-venn-diagram-basics, math-combined-set-operations.)'
+    lesson: 'Key idea: Union means "or" (everything combined), intersection means "and" (only the shared
+      part), and complement means "not in the set" within $U$. Do parentheses first, then the complement,
+      and build Venn shading one piece at a time.
+
+
+      Summary:
+
+      - $A \cup B$ holds elements in A or B or both; list each once.
+
+      - $A \cap B$ holds elements in both.
+
+      - $A''$ is everything in $U$ not in A.
+
+      - In combined expressions, work parentheses first and write each step.
+
+      - In Venn diagrams, shade each part, then combine: union adds shading, intersection keeps overlap
+      of shadings.
+
+      - Sets in words follow the same rules: or, and, not.
+
+
+      Terms:
+
+      - Union: The union $A \cup B$ is the set of elements that are in A, in B, or in both.
+
+      - Intersection: The intersection $A \cap B$ is the set of elements that are in both A and B.
+
+      - Universal set: The universal set $U$ is the set of all elements being considered in a problem.
+
+      - Complement: The complement $A''$ is the set of elements in $U$ that are not in A.
+
+      - Venn region: A part of a Venn diagram, such as the overlap of two circles, that stands for a set
+      expression.'
+    avoid: '- Let $A=\{2,4,6,8\}$ and $B=\{4,8,12\}$. What is $A \cap B$?
+
+      - Let $U=\{1,2,3,4,5,6,7,8,9\}$ and $A=\{1,3,5,7,9\}$. What is $A''$?
+
+      - Let $U=\{1,2,3,4,5,6\}$, $A=\{1,2,3\}$, $B=\{3,4\}$. What is $(A \cup B)''$?
+
+      - Of 50 students, 20 take French (F) and 15 take Spanish (S), with 5 taking both. How many students
+      are in $(F \cup S)''$?
+
+      - In a two-circle Venn diagram of A and B, which region is $A'' \cap B$?
+
+      - In a three-circle Venn diagram, which region is $A \cap (B \cup C)$?'
+    count: '5'
+- id: obj-7-6
+  inputs:
+    course: CLEP College Mathematics
+    objective: '7.6 Write and compute with numbers in scientific notation (core). Domain: Numbers. Change
+      numbers between standard form and scientific notation, and multiply, divide and compare them, with
+      or without the built-in TI-30XS calculator. Apply this to very large or very small real-world quantities.'
+    concepts:
+    - '- alg-scientific-notation: Scientific Notation - Expression of numbers in the form a * 10^n where
+      1 <= |a| < 10 and n is an integer. Includes: Facilitates calculation with extremely large or small
+      quantities through exponent addition and subtraction. (Also taught in CLEP College Algebra; keep
+      it consistent and teach it fully here.)'
+    - '- math-sci-notation-multiply-divide: Multiplying and dividing in scientific notation - Multiply
+      the coefficients and add exponents, or divide coefficients and subtract exponents, then fix the
+      form. Includes: Adjust the result so the coefficient is between 1 and 10. Includes doing these calculations
+      on the built-in TI-30XS calculator and reading its scientific notation display. (Needs first: alg-scientific-notation,
+      alg-exponent-rules.)'
+    - '- math-sci-notation-compare: Comparing numbers in scientific notation - Compare exponents first,
+      then coefficients. Includes: Order very large or very small real-world quantities. (Needs first:
+      alg-scientific-notation.)'
+    lesson: 'Key idea: Scientific notation is $a\times10^n$ with $1\le a<10$. Multiply or divide the coefficients,
+      add or subtract the exponents, then fix the form. To compare, look at exponents first and coefficients
+      second.
+
+
+      Summary:
+
+      - Write numbers as $a\times10^n$ with $1\le|a|<10$.
+
+      - Big numbers have positive $n$; small numbers between 0 and 1 have negative $n$.
+
+      - Multiply: multiply coefficients, add exponents.
+
+      - Divide: divide coefficients, subtract exponents.
+
+      - Always fix the coefficient afterward.
+
+      - On the TI-30XS use the $\times10^n$ key; read $E$ as "times 10 to the".
+
+      - Compare exponents first, then coefficients.
+
+
+      Terms:
+
+      - Scientific notation: A way to write a number as $a \times 10^n$ with $1 \le |a| < 10$ and $n$
+      an integer.
+
+      - Coefficient: The number $a$ in front of the power of 10; it must be at least 1 and less than 10.
+
+      - Exponent: The power $n$ of 10, which tells how many places the decimal point moves.
+
+      - Adjusting the form: Moving the decimal point in the coefficient and changing the exponent to match,
+      so the coefficient is back between 1 and 10.
+
+      - $\times10^n$ key: The TI-30XS key that enters "times 10 to a power" in one step.
+
+      - Order of magnitude: The size of a number as shown by its power of 10, used to compare numbers
+      quickly.'
+    avoid: '- Which is $0.000075$ written in scientific notation?
+
+      - What is $(5\times10^4)(8\times10^6)$ in scientific notation?
+
+      - What is $\dfrac{9\times10^{3}}{3\times10^{-2}}$?
+
+      - Which number is the largest?'
+    count: '7'

@@ -9,14 +9,14 @@
           "1, 2, 3, 6, 9, 18",
           "1, 2, 3, 6, 9",
           "1, 2, 4, 9, 18",
-          "1, 3, 6, 9, 18"
+          "2, 3, 6, 9"
         ],
         "correct_index": 0,
-        "explanation": "Find factors in pairs: 1 and 18, 2 and 9, 3 and 6. This gives 1, 2, 3, 6, 9, 18. Leaving out 18 is a common slip, because a number is a factor of itself.",
+        "explanation": "Factors come in pairs: 1 and 18, 2 and 9, 3 and 6. So the factors are 1, 2, 3, 6, 9 and 18. The list that stops at 9 leaves out the number itself, which is always a factor.",
         "misconceptions": [
-          "Forgets that the number itself, 18, is a factor.",
-          "Includes 4, which does not divide 18 evenly, and misses 3 and 6.",
-          "Misses 2, the pair of 9."
+          "Forgets that the number itself (18) is a factor.",
+          "Includes 4, which does not divide 18 evenly, and leaves out 3 and 6.",
+          "Leaves out 1 and 18, the first factor pair."
         ],
         "difficulty": "foundational",
         "cognitive_level": "recall",
@@ -24,19 +24,39 @@
       },
       {
         "concept_slug": "math-factors-multiples",
-        "prompt": "A store sells pens in boxes of 12. Which total number of pens can be made using only full boxes?",
+        "prompt": "A store restocks every 12 days. Which list shows the first four multiples of 12?",
         "options": [
-          "60",
-          "52",
-          "90",
-          "100"
+          "12, 24, 36, 48",
+          "1, 2, 3, 4, 6, 12",
+          "12, 22, 32, 42",
+          "0, 12, 24, 36"
         ],
         "correct_index": 0,
-        "explanation": "Totals made of full boxes are multiples of 12. $12\\times 5=60$. The number 90 is tempting because it is a multiple of 6 and 10, but $90\\div 12$ leaves a remainder of 6.",
+        "explanation": "Multiples of 12 are 12 times 1, 2, 3, 4, and so on. That gives 12, 24, 36, 48. Do not confuse these with factors, which are the numbers that divide 12.",
         "misconceptions": [
-          "Picks 90, which is a multiple of 6 but not of 12.",
-          "Picks 52, which ends in a digit like many multiples but is not divisible by 12.",
-          "Picks 100, a round number that is not a multiple of 12."
+          "Lists factors of 12 instead of multiples.",
+          "Adds 10 each time instead of adding 12.",
+          "Starts at 0, but the first multiple uses 1 times the number, so 48 is missed."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "Which number is divisible by 4?",
+        "options": [
+          "5,316",
+          "5,322",
+          "5,314",
+          "5,330"
+        ],
+        "correct_index": 0,
+        "explanation": "For 4, check the last two digits. 16 is divisible by 4, so 5,316 is too. 22, 14 and 30 are not divisible by 4. The number 5,330 is a tempting choice because it ends in 0, but 30 is not a multiple of 4.",
+        "misconceptions": [
+          "Sees an even number and assumes it works, but 22 is not a multiple of 4.",
+          "Sees an even number and assumes it works, but 14 is not a multiple of 4.",
+          "Thinks ending in 0 is enough, but 30 is not a multiple of 4."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
@@ -46,17 +66,17 @@
         "concept_slug": "math-divisibility-rules",
         "prompt": "Which number is divisible by 6?",
         "options": [
-          "4,128",
-          "4,135",
-          "4,142",
-          "4,150"
+          "4,716",
+          "4,718",
+          "4,725",
+          "4,712"
         ],
         "correct_index": 0,
-        "explanation": "A number divisible by 6 must be even and have a digit sum divisible by 3. For 4,128 the digit sum is 15, and it is even. The number 4,142 is even, but its digit sum is 11, so it fails the test for 3.",
+        "explanation": "A number divisible by 6 must be divisible by both 2 and 3. 4,716 is even and its digit sum 4+7+1+6=18 is divisible by 3. 4,712 is even, but its digit sum is 14. 4,725 has digit sum 18 but is odd.",
         "misconceptions": [
-          "4,135 has digit sum 13 and is odd, so it fails both tests.",
-          "4,142 is even but its digit sum 11 is not a multiple of 3.",
-          "4,150 is even but its digit sum 10 is not a multiple of 3."
+          "Even, but digit sum 20 is not divisible by 3.",
+          "Digit sum is divisible by 3, but the number is odd so it fails the test for 2.",
+          "Even, but digit sum 14 is not divisible by 3."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
@@ -64,39 +84,19 @@
       },
       {
         "concept_slug": "math-divisibility-rules",
-        "prompt": "Which number is divisible by 8?",
+        "prompt": "The number 2,48_ must be divisible by 8 using a digit in the last place. Which digit works?",
         "options": [
-          "5,216",
-          "5,214",
-          "5,218",
-          "5,212"
-        ],
-        "correct_index": 0,
-        "explanation": "For 8, check the last three digits. $216\\div 8=27$, so 5,216 works. Numbers ending in 214, 218 or 212 are even, but none divides by 8 evenly.",
-        "misconceptions": [
-          "214 divided by 8 leaves 6; being even is not enough.",
-          "218 divided by 8 leaves 2; being even is not enough.",
-          "212 divided by 8 leaves 4; it is divisible by 4 but not by 8."
-        ],
-        "difficulty": "intermediate",
-        "cognitive_level": "application",
-        "verify": null
-      },
-      {
-        "concept_slug": "math-divisibility-rules",
-        "prompt": "The number 2,4_0 has a missing tens digit. Which digit makes the number divisible by 4 but the digit sum not a multiple of 3?",
-        "options": [
-          "4",
+          "8",
           "2",
-          "6",
-          "8"
+          "4",
+          "6"
         ],
         "correct_index": 0,
-        "explanation": "Divisible by 4 needs the last two digits, _0, to form a multiple of 4: 40 and 80 work (also 00). Of the choices, 4 gives 2,440 and 8 gives 2,480. Digit sum of 2,440 is 10 and of 2,480 is 14, neither a multiple of 3. But the question needs a single answer: with 2 gives 20 (divisible by 4), digit sum 8, also fine; so check the options again: only 4 gives 40, 2 gives 20, 8 gives 80, all divisible by 4.",
+        "explanation": "For 8, check the last three digits. 488 divided by 8 is 61, so it works. 482, 484 and 486 leave remainders when divided by 8. A digit that only makes the number even is not enough.",
         "misconceptions": [
-          "Not applicable",
-          "Not applicable",
-          "Not applicable"
+          "Picks an even digit, but 482 is not a multiple of 8.",
+          "Picks an even digit, but 484 is not a multiple of 8.",
+          "Picks an even digit, but 486 is not a multiple of 8."
         ],
         "difficulty": "advanced",
         "cognitive_level": "analysis",
@@ -104,7 +104,7 @@
       },
       {
         "concept_slug": "math-odd-even-reasoning",
-        "prompt": "Let $n$ be any integer. Which expression is always even?",
+        "prompt": "$n$ is any integer. Which expression is always even?",
         "options": [
           "$n(n+1)$",
           "$n+1$",
@@ -112,11 +112,11 @@
           "$n+n+1$"
         ],
         "correct_index": 0,
-        "explanation": "Either $n$ or $n+1$ is even, since they are consecutive integers. A product with an even factor is even. The expression $n+1$ is tempting, but it is odd when $n$ is even.",
+        "explanation": "Of two consecutive integers, one is even. So the product $n(n+1)$ has an even factor and is even. The expressions $2n+1$ and $n+n+1$ are always odd, and $n+1$ depends on $n$.",
         "misconceptions": [
-          "$n+1$ is odd whenever $n$ is even.",
-          "$2n+1$ is always odd because $2n$ is even.",
-          "$n+n+1$ equals $2n+1$, which is always odd."
+          "Is even only when n is odd, so it is not always even.",
+          "2n is even, so adding 1 makes it odd.",
+          "n+n is even, so adding 1 makes it odd."
         ],
         "difficulty": "advanced",
         "cognitive_level": "analysis",
@@ -124,19 +124,19 @@
       },
       {
         "concept_slug": "math-odd-even-reasoning",
-        "prompt": "A worker adds three whole numbers. Two are odd and one is even. Is the total odd or even?",
+        "prompt": "$x$ and $y$ are both odd integers. Which result is always true?",
         "options": [
-          "Even",
-          "Odd",
-          "Either one",
-          "Cannot be told"
+          "$x+y$ is even",
+          "$x+y$ is odd",
+          "$xy$ is even",
+          "$x+y+1$ is even"
         ],
         "correct_index": 0,
-        "explanation": "Odd + odd is even. Then even + even is even. So the total is always even. Some learners think each odd number makes the total odd.",
+        "explanation": "Odd plus odd is always even, for example 3+5=8. A product of two odd numbers is odd, so $xy$ is not even. Adding 1 to an even sum gives an odd number.",
         "misconceptions": [
-          "Thinks any odd number in a sum makes the total odd.",
-          "Thinks the result changes with the numbers chosen.",
-          "Thinks the sum depends on the actual sizes of the numbers."
+          "Thinks adding two odd numbers keeps the result odd.",
+          "Thinks any product is even, but odd times odd is odd.",
+          "Forgets that adding 1 to an even sum makes it odd."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "understanding",
@@ -144,18 +144,24 @@
       }
     ]
   },
-  "status": "failed",
-  "problems": [
-    "items[4]: explanation: a drafting remark was left in ('check the options again')"
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
   ],
-  "repairs": [],
   "provenance": {
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "pack": "clep_practice",
-    "pack_version": 1,
-    "fingerprint": "32f175bb28a8e37fe4e28d4468b458b6",
-    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "pack_version": 2,
+    "fingerprint": "5496283ad37b614cbeccbb36e468a5bd",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }

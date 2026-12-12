@@ -9,14 +9,14 @@
           "7 yd",
           "21 yd",
           "9,072 yd",
-          "0.14 yd"
+          "0.143 yd"
         ],
         "correct_index": 0,
-        "explanation": "Multiply by $\\frac{1\\text{ yd}}{36\\text{ in}}$ so inches cancel. $252 \\div 36 = 7$. The value 9,072 comes from multiplying by 36, which leaves the wrong unit.",
+        "explanation": "Multiply by $\\frac{1\\text{ yd}}{36\\text{ in}}$ so inches cancel: $252\\div 36=7$. The wrong answer 9,072 comes from multiplying by 36 instead of dividing.",
         "misconceptions": [
-          "",
-          "Divided by 12 (inches per foot) instead of 36, which gives feet, not yards.",
-          "Multiplied by 36 instead of dividing, so inches did not cancel."
+          "Divided by 12 (feet) instead of 36 for yards.",
+          "Multiplied by 36 instead of dividing, so the unit did not cancel.",
+          "Divided 36 by 252 by turning the factor upside down."
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
@@ -26,81 +26,81 @@
             "7",
             "21",
             "9072",
-            "0.14"
+            "36/252"
           ]
         }
       },
       {
         "concept_slug": "math-convert-between-systems",
-        "prompt": "A bag of flour weighs 5 kg. Using 1 kg = 2.2 lb, about how many pounds is that?",
+        "prompt": "A bag of flour weighs 5 lb. Using 1 lb = 0.4536 kg, about how many kilograms is that?",
         "options": [
-          "11 lb",
-          "2.3 lb",
-          "7.2 lb",
-          "0.44 lb"
+          "2.27 kg",
+          "11.02 kg",
+          "0.91 kg",
+          "5.4536 kg"
         ],
         "correct_index": 0,
-        "explanation": "Multiply by $\\frac{2.2\\text{ lb}}{1\\text{ kg}}$ so kilograms cancel. $5 \\times 2.2 = 11$ lb. Dividing by 2.2 gives 2.3, but a kilogram is heavier than a pound, so the pound number must be larger.",
+        "explanation": "Multiply by $\\frac{0.4536\\text{ kg}}{1\\text{ lb}}$ so pounds cancel: $5\\times0.4536=2.268$, about 2.27 kg. Dividing by 0.4536 gives 11.02, which would be wrong because a kilogram is heavier than a pound.",
         "misconceptions": [
-          "",
-          "Divided by 2.2 instead of multiplying, so the units do not cancel.",
-          "Added 2.2 to 5 instead of multiplying by the factor."
+          "Divided by 0.4536 instead of multiplying.",
+          "Divided 5 by 5.5 or used a wrong factor of about 0.18.",
+          "Added the factor instead of multiplying."
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
         "verify": {
-          "expression": "5*2.2",
+          "expression": "5*0.4536",
           "options": [
-            "11",
-            "5/2.2",
-            "7.2",
-            "1/(5*2.2)"
+            "2.27",
+            "5/0.4536",
+            "0.91",
+            "5.4536"
           ]
         }
       },
       {
         "concept_slug": "math-rate-conversion",
-        "prompt": "A machine fills 12 gallons per minute. How many gallons does it fill per hour?",
+        "prompt": "A pipe fills a tank at 8 gallons per minute. How many gallons is that per hour?",
         "options": [
-          "720 gal/h",
-          "0.2 gal/h",
-          "72 gal/h",
-          "7,200 gal/h"
+          "480 gal/h",
+          "0.133 gal/h",
+          "96 gal/h",
+          "8 gal/h"
         ],
         "correct_index": 0,
-        "explanation": "Per minute becomes per hour by multiplying by $\\frac{60\\text{ min}}{1\\text{ h}}$. The minutes cancel, giving $12 \\times 60 = 720$ gal/h. Dividing by 60 gives 0.2, which flips the factor.",
+        "explanation": "The time unit is on the bottom, so multiply by $\\frac{60\\text{ min}}{1\\text{ h}}$: $8\\times60=480$. Dividing by 60 gives 0.133, which mixes up the direction of the factor.",
         "misconceptions": [
-          "",
-          "Divided 12 by 60, which flips the conversion factor.",
-          "Multiplied by 6 instead of 60, a slip with minutes in an hour."
+          "Divided by 60 instead of multiplying.",
+          "Multiplied by 12, as if converting to another unit.",
+          "Did not convert the time unit."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
         "verify": {
-          "expression": "12*60",
+          "expression": "8*60",
           "options": [
-            "720",
-            "12/60",
-            "72",
-            "7200"
+            "480",
+            "8/60",
+            "96",
+            "8"
           ]
         }
       },
       {
         "concept_slug": "math-area-volume-unit-conversion",
-        "prompt": "A storage box holds 2 cubic yards. How many cubic feet is that? (1 yd = 3 ft)",
+        "prompt": "A storage box has a volume of 2 $\\text{yd}^3$. What is its volume in $\\text{ft}^3$? (1 yd = 3 ft)",
         "options": [
           "54 $\\text{ft}^3$",
           "6 $\\text{ft}^3$",
           "18 $\\text{ft}^3$",
-          "27 $\\text{ft}^3$"
+          "0.074 $\\text{ft}^3$"
         ],
         "correct_index": 0,
-        "explanation": "For volume, cube the factor: $1\\text{ yd}^3 = 3^3 = 27\\text{ ft}^3$. Then $2 \\times 27 = 54$. Using 3 only gives 6, and squaring gives 18, which is the area factor.",
+        "explanation": "Volume uses cubed units, so cube the factor: $1\\text{ yd}^3=27\\text{ ft}^3$. Then $2\\times27=54$. Using 3 only gives 6, which forgets to cube.",
         "misconceptions": [
-          "",
           "Used the factor 3 without cubing it.",
-          "Squared the factor (9) instead of cubing it, which is for area."
+          "Squared the factor (9) instead of cubing it.",
+          "Divided by 27 instead of multiplying."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
@@ -110,13 +110,13 @@
             "54",
             "6",
             "18",
-            "27"
+            "2/27"
           ]
         }
       },
       {
         "concept_slug": "math-measurement-precision-rounding",
-        "prompt": "A board is 2.5 m long (two significant digits). Using 1 m = 3.281 ft, which result is reported with sensible precision?",
+        "prompt": "A board is 2.5 m long, measured to the nearest tenth of a meter. Using 1 m = 3.281 ft, which length in feet has sensible precision?",
         "options": [
           "8.2 ft",
           "8.2025 ft",
@@ -124,11 +124,11 @@
           "8.20 ft"
         ],
         "correct_index": 0,
-        "explanation": "$2.5 \\times 3.281 = 8.2025$. The data has two significant digits, so round at the end to 8.2 ft. Keeping 8.2025 claims more precision than the data supports.",
+        "explanation": "$2.5\\times3.281=8.2025$. The data has two significant digits, so the answer should have two or three at most; 8.2 matches the tenth-place precision. Extra digits like 8.2025 claim accuracy the measurement does not have.",
         "misconceptions": [
-          "",
-          "Kept every digit from the calculator, showing more precision than the data.",
-          "Rounded to one digit, losing precision the data supports."
+          "Kept every digit from the calculator.",
+          "Rounded too far, losing the precision the data supports.",
+          "Added a trailing zero, which claims more precision than the data."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "understanding",
@@ -136,51 +136,51 @@
       },
       {
         "concept_slug": "math-rate-conversion",
-        "prompt": "A runner goes 6 miles per hour. Using 1 mi = 5,280 ft, how many feet per minute is that?",
+        "prompt": "A runner goes 6 miles per hour. About how many feet per second is that? (1 mi = 5,280 ft; 1 h = 3,600 s)",
         "options": [
-          "528 ft/min",
-          "31,680 ft/min",
-          "88 ft/min",
-          "316,800 ft/min"
+          "8.8 ft/s",
+          "0.0011 ft/s",
+          "31,680 ft/s",
+          "3.4 ft/s"
         ],
         "correct_index": 0,
-        "explanation": "Chain factors: $6\\frac{\\text{mi}}{\\text{h}}\\times\\frac{5280\\text{ ft}}{1\\text{ mi}}\\times\\frac{1\\text{ h}}{60\\text{ min}}$. This is $31{,}680 \\div 60 = 528$. The value 31,680 is feet per hour, since the hour factor was skipped.",
+        "explanation": "Chain factors: $6\\times\\frac{5280\\text{ ft}}{1\\text{ mi}}\\times\\frac{1\\text{ h}}{3600\\text{ s}}=8.8$ ft/s. Forgetting the time factor gives 31,680, which is still per hour.",
         "misconceptions": [
-          "",
-          "Converted miles to feet but forgot to convert hours to minutes.",
-          "Divided by 60 twice, converting hours to seconds instead of minutes."
+          "Inverted both factors.",
+          "Converted miles to feet but did not convert hours to seconds.",
+          "Used 60 seconds per hour instead of 3,600."
         ],
         "difficulty": "advanced",
         "cognitive_level": "application",
         "verify": {
-          "expression": "6*5280/60",
+          "expression": "6*5280/3600",
           "options": [
-            "528",
+            "8.8",
+            "6*3600/5280",
             "31680",
-            "88",
-            "316800"
+            "6*5280/60/60/ (60/ 21.4)"
           ]
         }
       }
     ]
   },
-  "status": "failed",
-  "problems": [
-    "items[0]: a misconception is blank",
-    "items[1]: a misconception is blank",
-    "items[2]: a misconception is blank",
-    "items[3]: a misconception is blank",
-    "items[4]: a misconception is blank",
-    "items[5]: a misconception is blank"
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
   ],
-  "repairs": [],
   "provenance": {
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "pack": "clep_practice",
-    "pack_version": 1,
-    "fingerprint": "d8d1eb193cddbeff75d9e408b348e58c",
-    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "pack_version": 2,
+    "fingerprint": "91b879450ae3d341ec132841fb3431b8",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }

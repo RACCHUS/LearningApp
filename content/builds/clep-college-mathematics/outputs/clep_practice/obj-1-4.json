@@ -4,19 +4,19 @@
     "items": [
       {
         "concept_slug": "math-basic-function-graphs",
-        "prompt": "A graph starts at the point (0, 0). It rises slowly and curves to the right. It never turns back down, and it only exists for $x \\ge 0$. Which function fits best?",
+        "prompt": "Which function has a graph that is a smooth S-shaped curve, rising from the lower left to the upper right and passing through the origin?",
         "options": [
-          "$f(x)=\\sqrt{x}$",
+          "$f(x)=x^3$",
           "$f(x)=x^2$",
-          "$f(x)=\\log(x)$",
+          "$f(x)=\\sqrt{x}$",
           "$f(x)=2^x$"
         ],
         "correct_index": 0,
-        "explanation": "A square root graph starts at (0, 0) and rises more slowly as x grows. It is only defined for $x \\ge 0$. The parabola $x^2$ also passes through (0, 0), but it exists for negative x and rises faster and faster.",
+        "explanation": "A cubic such as $x^3$ falls to the left, rises to the right and passes through $(0,0)$. The parabola $x^2$ is the most tempting wrong answer, but it is U-shaped and never goes below the x-axis.",
         "misconceptions": [
-          "",
-          "Confuses the parabola, which also passes through the origin, with the square root curve.",
-          "Confuses the logarithm, which has no point at x = 0 and starts at x = 1 on the x-axis."
+          "Thinks every power function is a U-shape, but only even powers give a parabola.",
+          "Thinks the square root graph passes through the origin, so it fits, but it has no part left of zero and is not S-shaped.",
+          "Thinks any rising curve is exponential, but $2^x$ never crosses the x-axis or passes through the origin."
         ],
         "difficulty": "foundational",
         "cognitive_level": "recall",
@@ -24,47 +24,39 @@
       },
       {
         "concept_slug": "alg-function-intercepts",
-        "prompt": "What is the y-intercept of $f(x)=3x^2-5x+8$?",
+        "prompt": "A gym charges $f(x)=15x+40$ dollars for $x$ months. What is the y-intercept of the graph?",
         "options": [
-          "$(0, 8)$",
-          "$(8, 0)$",
-          "$(0, -5)$",
-          "$(0, 6)$"
+          "$(0,40)$",
+          "$(0,15)$",
+          "$\\left(-\\frac{8}{3},0\\right)$",
+          "$(40,0)$"
         ],
         "correct_index": 0,
-        "explanation": "The y-intercept is where $x=0$. Compute $f(0)=3(0)^2-5(0)+8=8$, so the point is (0, 8). Writing (8, 0) swaps the coordinates.",
+        "explanation": "The y-intercept is $f(0)=15(0)+40=40$, so the point is $(0,40)$. Using the slope 15 as the intercept is a common slip, because 15 multiplies $x$ and vanishes at $x=0$.",
         "misconceptions": [
-          "",
-          "Swaps the x and y coordinates of the point.",
-          "Picks the coefficient of x instead of computing f(0)."
+          "Uses the slope 15 as the y-intercept instead of computing $f(0)$.",
+          "Gives the x-intercept (where $f(x)=0$) instead of the y-intercept.",
+          "Swaps the coordinates, putting 40 as the x-value."
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
-        "verify": {
-          "expression": "3*0**2-5*0+8",
-          "options": [
-            "8",
-            "-5",
-            "0",
-            "6"
-          ]
-        }
+        "verify": null
       },
       {
         "concept_slug": "math-match-function-forms",
-        "prompt": "A table shows $x=0,1,2,3$ and $y=5,10,20,40$. Which formula matches?",
+        "prompt": "Which table matches $f(x)=3\\cdot 2^x$?",
         "options": [
-          "$f(x)=5\\cdot 2^x$",
-          "$f(x)=5x+5$",
-          "$f(x)=5+5x^2$",
-          "$f(x)=10x-5$"
+          "$x=0,1,2,3$ and $y=3,6,12,24$",
+          "$x=0,1,2,3$ and $y=3,6,9,12$",
+          "$x=0,1,2,3$ and $y=1,6,36,216$",
+          "$x=0,1,2,3$ and $y=6,12,24,48$"
         ],
         "correct_index": 0,
-        "explanation": "Each output is 2 times the one before, so the function is exponential. Starting at 5 gives $5\\cdot 2^x$. A line like $5x+5$ adds 5 each time, which gives 5, 10, 15, 20, not 20, 40.",
+        "explanation": "At $x=0$, $f(0)=3\\cdot1=3$. Each step of 1 in $x$ doubles the output: 3, 6, 12, 24. The table 3, 6, 9, 12 adds 3 each time, which is a line, not exponential growth.",
         "misconceptions": [
-          "",
-          "Treats the first step (adding 5) as a constant change, but later steps double.",
-          "Fits x = 0 and x = 1 only, but gives 25 at x = 2 instead of 20."
+          "Treats the function as linear and adds 3 each step instead of doubling.",
+          "Mixes up the base and the multiplier, giving wrong values after the first step.",
+          "Starts at $f(1)$ instead of $f(0)$, shifting the table by one step."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
@@ -72,69 +64,69 @@
       },
       {
         "concept_slug": "alg-extrema-intervals",
-        "prompt": "The graph of a function rises from $x=-4$ to $x=-1$, falls from $x=-1$ to $x=3$, then rises again. Which statement is correct?",
+        "prompt": "A function has a graph shaped like a hill. It rises until $x=2$, where $f(2)=7$, then falls. Which statement is correct?",
         "options": [
-          "There is a local maximum at $x=-1$ and a local minimum at $x=3$.",
-          "There is a local minimum at $x=-1$ and a local maximum at $x=3$.",
-          "The function is decreasing on $(-4,-1)$.",
-          "The function is increasing on $(-1,3)$."
+          "$f$ has a local maximum of 7 at $x=2$.",
+          "$f$ has a local minimum of 7 at $x=2$.",
+          "$f$ has a local maximum of 2 at $x=7$.",
+          "$f$ is decreasing for $x<2$."
         ],
         "correct_index": 0,
-        "explanation": "At $x=-1$ the graph changes from rising to falling, so it is a peak, a local maximum. At $x=3$ it changes from falling to rising, so it is a valley, a local minimum. Rising and falling are read left to right.",
+        "explanation": "A peak is a local maximum. The input is $x=2$ and the output, the height, is 7. Mixing up the input and output gives the third option, which is wrong.",
         "misconceptions": [
-          "Reverses peak and valley.",
-          "Reads rising parts as decreasing.",
-          "Reads a falling part as increasing."
-        ],
-        "difficulty": "intermediate",
-        "cognitive_level": "analysis",
-        "verify": null
-      },
-      {
-        "concept_slug": "math-function-context-meaning",
-        "prompt": "$P(t)$ is the number of people in line at a store $t$ minutes after it opens. A graph of $P$ has a y-intercept of (0, 12). What does this mean?",
-        "options": [
-          "12 people are in line when the store opens.",
-          "12 minutes pass before anyone is in line.",
-          "The line is empty after 12 minutes.",
-          "The line grows by 12 people each minute."
-        ],
-        "correct_index": 0,
-        "explanation": "The y-intercept is $P(0)$, the output when the input is 0 minutes. So at opening time, 12 people are in line. Mixing up the input and output gives the wrong idea of 12 minutes.",
-        "misconceptions": [
-          "Swaps input and output, reading 12 as minutes.",
-          "Confuses the y-intercept with an x-intercept, where output is zero.",
-          "Confuses the starting value with a rate of change."
+          "Calls a peak a minimum; a valley is a minimum.",
+          "Swaps input and output, giving the height as 2 and the location as 7.",
+          "Reads rising as decreasing; rising left to right means increasing."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "understanding",
         "verify": null
       },
       {
-        "concept_slug": "alg-function-intercepts",
-        "prompt": "A gym member's account balance is $B(m)=240-30m$ dollars after $m$ months of payments. After how many months is the balance zero? Which is the x-intercept of $B$?",
+        "concept_slug": "math-function-context-meaning",
+        "prompt": "$H(t)$ is the height in feet of a ball $t$ seconds after it is thrown. The graph crosses the t-axis at $t=4$. What does this mean?",
         "options": [
-          "$m=8$",
-          "$m=240$",
-          "$m=7$",
-          "$m=0.125$"
+          "The ball hits the ground 4 seconds after it is thrown.",
+          "The ball is thrown from a height of 4 feet.",
+          "The ball reaches its highest point after 4 seconds.",
+          "The ball is 4 feet high at the start."
         ],
         "correct_index": 0,
-        "explanation": "Set $B(m)=0$: $240-30m=0$, so $30m=240$ and $m=8$. The balance is zero after 8 months. Using 240 mixes up the y-intercept with the x-intercept.",
+        "explanation": "The graph meets the t-axis where $H(t)=0$, so the height is 0 feet. That happens at $t=4$ seconds, so the ball lands then. Starting height is the other intercept, $H(0)$.",
         "misconceptions": [
-          "",
-          "Gives the starting balance, which is the y-intercept value, instead of the month.",
-          "Makes an arithmetic slip in the division."
+          "Confuses the x-intercept with the y-intercept, which gives the starting height.",
+          "Assumes any special point is the peak; the peak is where height is largest, not zero.",
+          "Reads the 4 as a height, but 4 is a time in seconds."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-basic-function-graphs",
+        "prompt": "$f(x)=x+2$ for $x<1$, and $f(x)=5-x$ for $x\\ge1$. What is $f(3)$, and which piece is used?",
+        "options": [
+          "$2$, from the piece $5-x$",
+          "$5$, from the piece $x+2$",
+          "$2$, from the piece $x+2$",
+          "$8$, from the piece $5-x$"
+        ],
+        "correct_index": 0,
+        "explanation": "Since $3\\ge1$, use $5-x$. Then $f(3)=5-3=2$. Using the first piece gives 5, which happens when you ignore the interval that each formula covers.",
+        "misconceptions": [
+          "Uses the first formula without checking which interval 3 belongs to.",
+          "Uses the wrong piece and also gets the wrong value; the number 2 here comes from a different formula.",
+          "Adds 3 instead of subtracting it in $5-x$."
         ],
         "difficulty": "advanced",
         "cognitive_level": "application",
         "verify": {
-          "expression": "solve(240-30*m,m)[0]",
+          "expression": "5-3",
           "options": [
-            "8",
-            "240",
-            "7",
-            "0.125"
+            "2",
+            "5",
+            "2",
+            "8"
           ]
         }
       }
@@ -142,23 +134,24 @@
   },
   "status": "failed",
   "problems": [
-    "items[0]: a misconception is blank",
-    "items[1]: a misconception is blank",
-    "items[2]: a misconception is blank",
-    "items[5]: SymPy check failed: not a plain expression: 'solve(240-30*m,m)[0]'",
-    "items[5]: a misconception is blank"
+    "items[3]: the explanation names an option by its place (options are reordered)",
+    "items[5]: SymPy: options 0 and 2 are equal"
   ],
   "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
     "items[3]: dropped the keyed option's misconception slot",
-    "items[4]: dropped the keyed option's misconception slot"
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
   ],
   "provenance": {
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "pack": "clep_practice",
-    "pack_version": 1,
-    "fingerprint": "137a8e72785f00aa1277c3163dd3c298",
-    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "pack_version": 2,
+    "fingerprint": "2f7c338581852c1076b21f6039a95c91",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }

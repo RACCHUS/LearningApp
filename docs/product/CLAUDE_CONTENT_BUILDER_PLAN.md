@@ -297,6 +297,22 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
       - 8 SymPy checks use `solve(...)`;
       - 2 answer keys are wrong, which the checks caught;
     - pack v2 asks for one note per option, with "correct" in the key's slot, plain-arithmetic checks, and no working in explanations. The 21 sets are rendered again as `requests/clep_practice-v2-1.json`. That is $1.94 reserved at most, about $0.25 expected. It waits for the owner's yes.
+  - **Retry (sent 2026-12-12 after the owner's "Yes, send retry"; batch `ca97752d`, $0.23):**
+    - 15 of 21 sets now pass, so 43 of 49 pass in all;
+    - the remaining 14 bad questions in 6 sets are real mistakes, which the checks caught:
+      - wrong keys, for example an expected value of $1.33 keyed as $2.00;
+      - explanations that point to "the second option";
+      - two options with the same value where only the form differs;
+    - they are not hand-edited; the 6 sets are sent again (`clep_practice-v2-2.json`);
+  - **Next round, rendered and not sent:**
+
+    | Request file | What | Most reserved | Expected |
+    |---|---|---|---|
+    | `clep_check-v2-1.json` | 343 held-out checks; "Already seen" holds the lesson questions and the 43 accepted practice sets | $4.55 | about $0.65 |
+    | `clep_exam-v2-1.json` | 98 exam candidates | $3.58 | about $0.30 |
+    | `clep_practice-v2-2.json` | the 6 sets | $0.55 | about $0.07 |
+
+    That is about $1 in all. The assembler checks that no check repeats any practice question.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ### Built in P1c (2026-12-11)

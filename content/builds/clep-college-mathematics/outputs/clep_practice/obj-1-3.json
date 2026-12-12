@@ -4,19 +4,19 @@
     "items": [
       {
         "concept_slug": "alg-function-definition",
-        "prompt": "A table pairs inputs with outputs. Which table does NOT show y as a function of x?",
+        "prompt": "A table lists pairs (input, output): (1, 4), (2, 7), (3, 4), (2, 9). Why is this table NOT a function?",
         "options": [
-          "(1, 4), (2, 4), (3, 4), (4, 4)",
-          "(0, 5), (1, 7), (2, 9), (3, 11)",
-          "(2, 1), (3, 6), (2, 8), (5, 0)",
-          "(1, 3), (2, 1), (3, 3), (4, 1)"
+          "The input 2 has two different outputs, 7 and 9",
+          "The output 4 is used twice",
+          "The inputs are not in order from smallest to largest",
+          "The outputs are bigger than the inputs"
         ],
-        "correct_index": 2,
-        "explanation": "A function gives each input only one output. In the third table, the input 2 gives both 1 and 8, so it is not a function. The first table is a function even though every output is 4. Repeated outputs are allowed. Repeated inputs with different outputs are not.",
+        "correct_index": 0,
+        "explanation": "A function gives exactly one output for each input. The input 2 is paired with both 7 and 9, so the table fails. Many learners think a repeated output, like 4, is a problem, but different inputs may share an output.",
         "misconceptions": [
-          "Thinks repeating the same output breaks the rule; only repeated inputs with different outputs do.",
-          "Thinks a table with steady growth is not a function; it is one.",
-          "Thinks repeating outputs 3 and 1 breaks the rule; each input still has one output."
+          "Thinks repeated outputs break the rule; only repeated inputs with different outputs do",
+          "Thinks inputs must be listed in order; order does not matter",
+          "Thinks outputs must be smaller than inputs; there is no such rule"
         ],
         "difficulty": "foundational",
         "cognitive_level": "understanding",
@@ -24,123 +24,126 @@
       },
       {
         "concept_slug": "alg-function-evaluation",
-        "prompt": "If $g(x)=2x^2-5x+1$, what is $g(-2)$?",
+        "prompt": "Let $g(x)=2x^2+5x$. What is $g(-4)$?",
         "options": [
-          "$-1$",
-          "$19$",
-          "$-17$",
-          "$9$"
+          "12",
+          "52",
+          "-12",
+          "-52"
         ],
-        "correct_index": 1,
-        "explanation": "Replace x with $(-2)$: $2(4)-5(-2)+1=8+10+1=19$. The tempting answer $-1$ comes from squaring wrongly as $-4$ and getting $-8+10+1=3$ or similar sign slips. Always square the whole negative number.",
+        "correct_index": 0,
+        "explanation": "Replace x with (-4): $2(-4)^2+5(-4)=2(16)-20=32-20=12$. The tempting wrong answer is 52, which comes from forgetting the sign on the 5x term and getting $32+20$.",
         "misconceptions": [
-          "Treats $(-2)^2$ as $-4$ and mishandles signs.",
-          "Gets $-5(-2)$ wrong as $-10$, giving $8-10+1$ type errors.",
-          "Uses a sign error on both terms."
+          "Treated 5(-4) as +20",
+          "Squared incorrectly as -16, giving -32-20",
+          "Made both signs wrong"
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
         "verify": {
-          "expression": "2*(-2)**2-5*(-2)+1",
+          "expression": "2*(-4)**2+5*(-4)",
           "options": [
-            "-1",
-            "19",
-            "-17",
-            "9"
+            "12",
+            "52",
+            "-12",
+            "-52"
           ]
         }
       },
       {
         "concept_slug": "math-evaluate-from-table-graph",
-        "prompt": "A graph of a plant's height (in cm) over time is a straight line. It passes through (2 days, 10 cm) and (4 days, 18 cm). About how tall is the plant at 3 days?",
+        "prompt": "A graph of a plant's height in cm shows a straight line going up between day 4 (height 10) and day 6 (height 16). About what is the height on day 5?",
         "options": [
-          "$12$ cm",
-          "$14$ cm",
-          "$13$ cm",
-          "$28$ cm"
+          "13 cm",
+          "10 cm",
+          "16 cm",
+          "5 cm"
         ],
-        "correct_index": 1,
-        "explanation": "Day 3 is halfway between day 2 and day 4 on a straight line. The height is halfway between 10 and 18, which is 14 cm. Picking 12 comes from adding only 2 to the first value instead of finding the midpoint.",
+        "correct_index": 0,
+        "explanation": "Day 5 is halfway between day 4 and day 6. On a straight line, the height is halfway between 10 and 16, which is 13 cm. Picking 5 confuses the input day with the output height.",
         "misconceptions": [
-          "Adds 2 to 10 without using the line's slope.",
-          "Gives 13, a guess that is not the midpoint.",
-          "Adds 10 and 18 instead of finding the middle."
+          "Used the value at day 4 instead of day 5",
+          "Used the value at day 6 instead of day 5",
+          "Gave the input, 5, instead of reading the output"
         ],
-        "difficulty": "intermediate",
+        "difficulty": "foundational",
         "cognitive_level": "application",
         "verify": {
-          "expression": "(10+18)/2",
+          "expression": "(10+16)/2",
           "options": [
-            "12",
-            "14",
             "13",
-            "28"
+            "10",
+            "16",
+            "5"
           ]
         }
       },
       {
         "concept_slug": "math-piecewise-functions",
-        "prompt": "A parking garage charges $4 per hour for the first 3 hours. After that, it charges $2 per hour for each extra hour. Total cost for 5 hours is the first 3 hours plus the extra hours. How much does 5 hours cost?",
+        "prompt": "A gym charges $20 for the first 10 visits in a month. Each visit after 10 costs $3 more. Let $C(v)=20$ for $v\\le10$ and $C(v)=20+3(v-10)$ for $v>10$. What is $C(14)$?",
         "options": [
-          "$20",
-          "$16",
-          "$14",
-          "$10"
+          "$\\$32$",
+          "$\\$62$",
+          "$\\$20$",
+          "$\\$42$"
         ],
-        "correct_index": 2,
-        "explanation": "The first 3 hours cost $3\\cdot4=12$. The 2 extra hours cost $2\\cdot2=4$. The total is $16$ dollars. Wait: 12+4=16, so the correct value is 16.",
+        "correct_index": 0,
+        "explanation": "14 is greater than 10, so use the second rule: $20+3(14-10)=20+12=32$. The tempting answer 62 comes from multiplying 3 by 14 instead of by the extra visits.",
         "misconceptions": [
-          "Charges all 5 hours at $4.",
-          "Gets the extra hours wrong.",
-          "Counts only the first 3 hours plus 2 dollars."
+          "Used 3 times all 14 visits, then added 20",
+          "Used the first rule although 14 is above 10",
+          "Added 3 times 14 minus nothing, then fees wrongly: 20+3(14)-20+... slip of using 22 extra"
         ],
-        "difficulty": "intermediate",
+        "difficulty": "advanced",
         "cognitive_level": "application",
         "verify": {
-          "expression": "3*4+2*2",
+          "expression": "20+3*(14-10)",
           "options": [
+            "32",
+            "62",
             "20",
-            "16",
-            "14",
-            "10"
+            "42"
           ]
         }
       },
       {
         "concept_slug": "math-function-context-meaning",
-        "prompt": "$T(h)$ is the temperature in degrees Fahrenheit in a room $h$ hours after the heat is turned on, and $T(0)=55$. What does this mean?",
+        "prompt": "$T(h)$ is the temperature in degrees Fahrenheit of a cup of coffee $h$ hours after it was poured. $T(2)=95$. What does this mean?",
         "options": [
-          "The room reaches 55 degrees after 0 hours of heat.",
-          "The heat stays on for 55 hours.",
-          "The room is 55 degrees when the heat is turned on.",
-          "The room warms by 55 degrees each hour."
+          "After 2 hours, the coffee is 95 degrees Fahrenheit",
+          "After 95 hours, the coffee is 2 degrees Fahrenheit",
+          "The coffee cooled by 95 degrees in 2 hours",
+          "The coffee is 2 degrees hotter than 95 hours ago"
         ],
-        "correct_index": 2,
-        "explanation": "The input 0 means the moment the heat is turned on. The output 55 is the temperature in degrees Fahrenheit. So the room starts at 55 degrees. This is the y-intercept in context.",
+        "correct_index": 0,
+        "explanation": "In $T(2)=95$, the input 2 is hours and the output 95 is temperature in degrees Fahrenheit. So at 2 hours the coffee is 95 degrees. Swapping input and output gives the tempting wrong answer about 95 hours.",
         "misconceptions": [
-          "Mixes up input and output wording.",
-          "Treats the output as a time in hours.",
-          "Treats the output as a rate of change."
+          "Swapped the input and output",
+          "Read the output as a change instead of a temperature",
+          "Mixed up the units and meaning of the numbers"
         ],
-        "difficulty": "foundational",
+        "difficulty": "intermediate",
         "cognitive_level": "understanding",
         "verify": null
       }
     ]
   },
-  "status": "failed",
-  "problems": [
-    "items[3]: SymPy: the keyed option does not equal the answer",
-    "items[3]: explanation: a drafting remark was left in ('Wait:')"
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
   ],
-  "repairs": [],
   "provenance": {
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "pack": "clep_practice",
-    "pack_version": 1,
-    "fingerprint": "a09cce7091c6966e1e22e2e05ba643af",
-    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "pack_version": 2,
+    "fingerprint": "242acf15141a08b1fd410ede84e79214",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }

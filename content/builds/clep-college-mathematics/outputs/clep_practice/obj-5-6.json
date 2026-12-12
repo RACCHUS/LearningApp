@@ -4,29 +4,29 @@
     "items": [
       {
         "concept_slug": "math-central-angle-arc",
-        "prompt": "A circle is cut into three arcs. One arc is $120^\\circ$ and another is $95^\\circ$. What is the third arc, in degrees?",
+        "prompt": "A circle is cut into three arcs. Two arcs measure $135^\\circ$ and $100^\\circ$. What is the third arc, in degrees?",
         "options": [
-          "$145^\\circ$",
-          "$85^\\circ$",
-          "$215^\\circ$",
-          "$65^\\circ$"
+          "125",
+          "95",
+          "225",
+          "135"
         ],
         "correct_index": 0,
-        "explanation": "A full circle is $360^\\circ$. Add the known arcs: $120+95=215$. Then $360-215=145$. The value $65^\\circ$ comes from subtracting from $180^\\circ$, which is a half circle, not the full circle.",
+        "explanation": "A full circle is $360^\\circ$. The third arc is $360-135-100=125$. Using $180^\\circ$ instead of $360^\\circ$ gives $95$, which is a common mistake.",
         "misconceptions": [
-          "",
-          "Subtracted only one arc from $180^\\circ$ instead of using the full circle: $180-95=85$.",
-          "Stopped after adding the two known arcs and did not subtract from $360^\\circ$."
+          "Used 180 as the total instead of 360",
+          "Added the two arcs and stopped",
+          "Repeated one of the given arcs"
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
         "verify": {
-          "expression": "360-120-95",
+          "expression": "360-135-100",
           "options": [
-            "145",
-            "85",
-            "215",
-            "65"
+            "125",
+            "95",
+            "225",
+            "135"
           ]
         }
       },
@@ -36,151 +36,159 @@
         "options": [
           "$\\frac{1}{5}$",
           "$\\frac{1}{4}$",
-          "$\\frac{2}{5}$",
-          "$\\frac{1}{10}$"
+          "$\\frac{1}{10}$",
+          "$\\frac{2}{5}$"
         ],
         "correct_index": 0,
-        "explanation": "The whole circle is $360^\\circ$. The slice is $\\frac{72}{360}=\\frac{1}{5}$. Using $180^\\circ$ as the whole gives $\\frac{2}{5}$, which is a common slip.",
+        "explanation": "The whole circle is $360^\\circ$. The slice is $\\frac{72}{360}=\\frac{1}{5}$. Dividing by $180^\\circ$ gives $\\frac{2}{5}$, which is a mistake.",
         "misconceptions": [
-          "",
-          "Guessed a common fraction without dividing by $360$.",
-          "Divided by $180^\\circ$, a half circle, instead of $360^\\circ$."
+          "Guessed a common fraction without dividing by 360",
+          "Halved the fraction by mistake",
+          "Divided by 180 instead of 360"
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
-        "verify": null
-      },
-      {
-        "concept_slug": "math-inscribed-angle",
-        "prompt": "In a circle, angle $ABC$ is inscribed and its arc $AC$ is the arc $x$. A central angle also cuts off arc $AC$ and measures $98^\\circ$. What is the inscribed angle $ABC$, in degrees?",
-        "options": [
-          "$49^\\circ$",
-          "$98^\\circ$",
-          "$196^\\circ$",
-          "$82^\\circ$"
-        ],
-        "correct_index": 0,
-        "explanation": "The central angle equals its arc, so arc $AC=98^\\circ$. The inscribed angle is half of that arc: $98\\div2=49$. Keeping $98^\\circ$ treats the inscribed angle like a central angle.",
-        "misconceptions": [
-          "",
-          "Treated the inscribed angle as equal to the arc.",
-          "Doubled the arc instead of halving it."
-        ],
-        "difficulty": "intermediate",
-        "cognitive_level": "understanding",
         "verify": {
-          "expression": "98/2",
+          "expression": "Rational(72,360)",
           "options": [
-            "49",
-            "98",
-            "196",
-            "82"
+            "Rational(1,5)",
+            "Rational(1,4)",
+            "Rational(1,10)",
+            "Rational(2,5)"
           ]
         }
       },
       {
         "concept_slug": "math-inscribed-angle",
-        "prompt": "Points $A$, $B$, $C$ and $D$ are on a circle in order. Arc $AB=70^\\circ$, arc $BC=110^\\circ$ and arc $CD=100^\\circ$. What is inscribed angle $ABD$... that is, the angle at $B$ that sees arc $AD$ (the arc not containing $B$), in degrees?",
+        "prompt": "Points $A$, $B$ and $C$ are on a circle. Arc $AB$ is $70^\\circ$ and arc $BC$ is $110^\\circ$, and they do not overlap. Angle $ACB$ sees arc $AB$. What is angle $ACB$, in degrees?",
         "options": [
-          "$40^\\circ$",
-          "$80^\\circ$",
-          "$100^\\circ$",
-          "$180^\\circ$"
+          "35",
+          "70",
+          "55",
+          "140"
         ],
         "correct_index": 0,
-        "explanation": "The arcs add to $360^\\circ$, so arc $DA=360-70-110-100=80$. The angle at $B$ is half of arc $DA$: $40^\\circ$. The value $80^\\circ$ is the arc itself, not the angle.",
+        "explanation": "Angle $ACB$ is inscribed and intercepts arc $AB$, which is $70^\\circ$. An inscribed angle is half its arc, so it is $35^\\circ$. Saying $70^\\circ$ treats it like a central angle.",
         "misconceptions": [
-          "",
-          "Gave the arc measure instead of halving it.",
-          "Halved the wrong arc, $CD$, or confused it with another arc: $200\\div2$ gives $100$."
-        ],
-        "difficulty": "advanced",
-        "cognitive_level": "analysis",
-        "verify": {
-          "expression": "(360-70-110-100)/2",
-          "options": [
-            "40",
-            "80",
-            "100",
-            "180"
-          ]
-        }
-      },
-      {
-        "concept_slug": "math-inscribed-angle-diameter",
-        "prompt": "Segment $MN$ is a diameter of a circle. Point $K$ is on the circle. Angle $KMN=38^\\circ$. What is the arc $KN$ (not containing $M$), in degrees?",
-        "options": [
-          "$76^\\circ$",
-          "$19^\\circ$",
-          "$52^\\circ$",
-          "$104^\\circ$"
-        ],
-        "correct_index": 0,
-        "explanation": "Angle $KMN$ is inscribed and stands on arc $KN$. The arc is twice the angle: $2\\times38=76$. The value $52^\\circ$ is angle $N$ in the triangle, since angle $K=90^\\circ$ and $180-90-38=52$, but it is not the arc.",
-        "misconceptions": [
-          "",
-          "Halved the angle instead of doubling it.",
-          "Found the third triangle angle but did not double it to get the arc."
+          "Treated the inscribed angle as equal to its arc",
+          "Halved the other arc, 110",
+          "Doubled the arc instead of halving"
         ],
         "difficulty": "intermediate",
-        "cognitive_level": "analysis",
+        "cognitive_level": "application",
         "verify": {
-          "expression": "2*38",
+          "expression": "70/2",
           "options": [
-            "76",
-            "19",
-            "52",
-            "104"
+            "35",
+            "70",
+            "55",
+            "140"
           ]
         }
       },
       {
-        "concept_slug": "math-inscribed-angle-diameter",
-        "prompt": "A round table has a straight bar across its center from point $A$ to point $B$. A lamp at point $C$ is on the edge. Angle $CAB=2x$ and angle $CBA=x+30$ in degrees. What is $x$?",
+        "concept_slug": "math-inscribed-angle",
+        "prompt": "An inscribed angle is $(3x)^\\circ$ and its intercepted arc is $(5x+20)^\\circ$. What is the measure of the angle, in degrees?",
         "options": [
-          "$20$",
-          "$30$",
-          "$40$",
-          "$60$"
+          "60",
+          "30",
+          "40",
+          "120"
         ],
         "correct_index": 0,
-        "explanation": "The bar is a diameter, so angle $C=90^\\circ$. The other two angles add to $90^\\circ$: $2x+x+30=90$, so $3x=60$ and $x=20$. Using $180$ instead of $90$ gives $x=50$, which ignores the right angle.",
+        "explanation": "The arc is twice the angle: $5x+20=6x$, so $x=20$. The angle is $3(20)=60^\\circ$. Setting them equal gives a wrong value.",
         "misconceptions": [
-          "",
-          "Solved $x+30=60$ incorrectly or guessed from the $90^\\circ$ total.",
-          "Set $2x=80$ from $180-100$ without using the right angle."
+          "Gave the angle as half of the correct answer",
+          "Set angle equal to arc, giving x=10 and then 40 by slip",
+          "Gave the arc, not the angle"
         ],
         "difficulty": "advanced",
-        "cognitive_level": "application",
+        "cognitive_level": "analysis",
         "verify": {
-          "expression": "(90-30)/3",
+          "expression": "3*20",
           "options": [
-            "20",
+            "60",
             "30",
             "40",
+            "120"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle-diameter",
+        "prompt": "$MN$ is a diameter of a circle. $P$ is another point on the circle. Angle $PMN$ is $40^\\circ$ more than angle $PNM$. What is angle $PMN$, in degrees?",
+        "options": [
+          "65",
+          "25",
+          "50",
+          "115"
+        ],
+        "correct_index": 0,
+        "explanation": "Angle $MPN$ stands on the diameter, so it is $90^\\circ$. The other two angles add to $90^\\circ$. If $PNM=x$, then $x+(x+40)=90$, so $x=25$ and $PMN=65$. Answer 25 is the smaller angle.",
+        "misconceptions": [
+          "Found the smaller angle, not PMN",
+          "Split 90 equally with a slip",
+          "Used 180 instead of 90 for the two angles"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "(90+40)/2",
+          "options": [
+            "65",
+            "25",
+            "50",
+            "115"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle-diameter",
+        "prompt": "A round table has a diameter of 6 feet. Two points $A$ and $B$ are at opposite ends of the diameter. Point $C$ is on the edge. Angle $ACB$ is made by lines to $A$ and $B$. What is angle $ACB$, in degrees?",
+        "options": [
+          "90",
+          "180",
+          "45",
+          "60"
+        ],
+        "correct_index": 0,
+        "explanation": "The diameter $AB$ cuts off a $180^\\circ$ arc. The inscribed angle $ACB$ is half of that, $90^\\circ$. The answer 180 forgets to halve.",
+        "misconceptions": [
+          "Used the arc measure without halving",
+          "Halved the right angle again",
+          "Assumed an equilateral shape"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": {
+          "expression": "180/2",
+          "options": [
+            "90",
+            "180",
+            "45",
             "60"
           ]
         }
       }
     ]
   },
-  "status": "failed",
-  "problems": [
-    "items[0]: a misconception is blank",
-    "items[1]: a misconception is blank",
-    "items[2]: a misconception is blank",
-    "items[3]: a misconception is blank",
-    "items[4]: a misconception is blank",
-    "items[5]: a misconception is blank"
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
   ],
-  "repairs": [],
   "provenance": {
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "pack": "clep_practice",
-    "pack_version": 1,
-    "fingerprint": "736c1e3fedc11be7dd8878b4629d6448",
-    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "pack_version": 2,
+    "fingerprint": "a25fd52a9ac098982027bbe3cdd9948c",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }
