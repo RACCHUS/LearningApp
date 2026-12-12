@@ -1,0 +1,79 @@
+{
+  "item": "obj-4-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-time-in-years",
+        "prompt": "A lender uses a 360-day year. You borrow $\\$4{,}800$ at $7.5\\%$ simple interest for 120 days. How much interest do you owe?",
+        "options": [
+          "$\\$120$",
+          "$\\$118.36$",
+          "$\\$1{,}200$",
+          "$\\$12$"
+        ],
+        "correct_index": 0,
+        "explanation": "Time is $120/360 = 1/3$ year. Interest is $4800 \\times 0.075 \\times 1/3 = 120$. Using 365 days gives $\\$118.36$, but the lender uses 360.",
+        "misconceptions": [
+          "Used 365 days although the problem says 360.",
+          "Used 120 as the time in years divided by... mistakenly multiplied by 10, a decimal slip.",
+          "Used 7.5 as 0.075 but divided time wrongly by 3600, giving a result ten times too small."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4800*0.075*120/360",
+          "options": [
+            "120",
+            "4800*0.075*120/365",
+            "1200",
+            "12"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-simple-interest-unknowns",
+        "prompt": "Sam invests $\\$6{,}000$ at simple interest for 15 months. He earns $\\$375$ in interest. What is the yearly interest rate?",
+        "options": [
+          "$5\\%$",
+          "$6.25\\%$",
+          "$0.05\\%$",
+          "$75\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Time is $15/12 = 1.25$ years. Then $r = 375/(6000 \\times 1.25) = 0.05$, which is $5\\%$. Using 15 as the time gives $0.42\\%$-type errors; leaving the rate as 0.05 without converting gives $0.05\\%$.",
+        "misconceptions": [
+          "Used 1 year as the time: 375/6000 = 6.25%, ignoring the months.",
+          "Forgot to change the decimal 0.05 back to a percent.",
+          "Used 15 months as time in years and mixed up the division, getting a rate far too large."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "375/(6000*15/12)*100",
+          "options": [
+            "5",
+            "6.25",
+            "0.05",
+            "75"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "ccd8d08f1ec752b73c773eaf0e4cf004",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

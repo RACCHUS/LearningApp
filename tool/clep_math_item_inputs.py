@@ -14,19 +14,32 @@ the lesson's own, and, once the practice batch is back, the accepted practice to
 exam candidates are written in a separate run that sees the practice (plan §4: held-out checks never
 repeat a practice question). No textbook text is used.
 
-    python tool/clep_math_item_inputs.py           # write all three inputs files
-    python tool/clep_math_item_inputs.py --check   # fail if they are out of date
+Once a pack's batch has been sent, its inputs file is frozen: it records what was sent (the
+ledger holds the same inputs), so it is no longer rewritten or compared with a fresh render.
+
+Top-ups: `--topup N` writes inputs/<pack>_topupN.yaml for objectives still short after keeping
+only the sound questions (claude_builder.sound_questions): practice below 10 graded items with
+the lesson's questions, checks below 6, or a concept with no check. Each top-up asks for exactly
+what is missing, and its "Already seen" list holds every sound question of that objective so far.
+
+    python tool/clep_math_item_inputs.py             # write the inputs of packs not yet sent
+    python tool/clep_math_item_inputs.py --check     # fail if one of those is out of date
+    python tool/clep_math_item_inputs.py --topup 1   # write the top-up inputs
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tool"))
+import claude_builder as cb  # noqa: E402
+
 BUILD = ROOT / "content/builds/clep-college-mathematics"
 GRADED_PER_OBJECTIVE = 10  # tool/verify_practice_items.py min_practice_per_objective
 SPARE = 1
@@ -54,6 +67,51 @@ def accepted_prompts(pack: str, item_id: str) -> list[str]:
         return []
     record = json.loads(path.read_text(encoding="utf-8"))
     return [q["prompt"] for q in record["output"]["items"]] if record.get("status") == "accepted" else []
+
+
+def sound(pack: str, objective_id: str) -> list[dict]:
+    """Every sound question for an objective: its set and any top-ups (<id>-topupN)."""
+    out = []
+    for path in sorted((BUILD / "outputs" / pack).glob(f"{objective_id}*.json")):
+        stem = path.stem
+        if stem == objective_id or stem.startswith(f"{objective_id}-topup"):
+            out += [q for _, q in cb.sound_questions(json.loads(path.read_text(encoding="utf-8")))]
+    return out
+
+
+def sent(pack: str) -> bool:
+    ledger = cb.load_ledger(BUILD)
+    return any(e["pack"] == pack and e.get("status") != "pending" for e in ledger["items"].values())
+
+
+def topups(n: int) -> dict[str, list[dict]]:
+    lesson_inputs = yaml.safe_load((BUILD / "inputs/clep_lesson.yaml").read_text(encoding="utf-8"))["items"]
+    base = {p: {i["id"]: i["inputs"] for i in yaml.safe_load(
+        (BUILD / "inputs" / f"{p}.yaml").read_text(encoding="utf-8"))["items"]} for p in ("clep_practice", "clep_check")}
+    out: dict[str, list[dict]] = {"clep_practice": [], "clep_check": []}
+    for item in lesson_inputs:
+        oid = item["id"]
+        lesson = json.loads((BUILD / "outputs/clep_lesson" / f"{oid}.json").read_text(encoding="utf-8"))["output"]
+        practice, checks = sound("clep_practice", oid), sound("clep_check", oid)
+        concept_lines = list(item["inputs"]["concepts"])
+        slugs = [re.match(r"- ([a-z0-9-]+):", line).group(1) for line in concept_lines]
+        seen_practice = [q["prompt"] for q in lesson["questions"]] + [q["prompt"] for q in practice]
+        short = GRADED_PER_OBJECTIVE - len(lesson["questions"]) - len(practice)
+        if short > 0:
+            out["clep_practice"].append({"id": f"{oid}-topup{n}", "inputs": {
+                **base["clep_practice"][oid], "count": str(short),
+                "avoid": "\n".join(f"- {one_line(p)}" for p in seen_practice)}})
+        covered = {s: sum(q["concept_slug"] == s for q in checks) for s in slugs}
+        missing = [s for s in slugs if not covered[s]]
+        short = max(CHECKS_PER_OBJECTIVE - 1 - len(checks), len(missing))
+        if short > 0:
+            # Ask about the concepts with fewest checks; the check pack wants each given concept asked.
+            chosen = sorted(slugs, key=lambda s: (covered[s], slugs.index(s)))[:short]
+            out["clep_check"].append({"id": f"{oid}-topup{n}", "inputs": {
+                **base["clep_check"][oid], "count": str(short),
+                "concepts": [line for line, s in zip(concept_lines, slugs) if s in chosen],
+                "avoid": "\n".join(f"- {one_line(p)}" for p in seen_practice + [q["prompt"] for q in checks])}})
+    return out
 
 
 def build_items() -> dict[str, list[dict]]:
@@ -98,9 +156,23 @@ def render() -> dict[str, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="fail if an inputs file is out of date")
+    parser.add_argument("--topup", type=int, help="write top-up inputs number N")
     args = parser.parse_args()
+    if args.topup:
+        for pack, items in topups(args.topup).items():
+            if not items:
+                continue
+            path = BUILD / "inputs" / f"{pack}_topup{args.topup}.yaml"
+            path.write_text(f"# GENERATED by tool/clep_math_item_inputs.py --topup {args.topup}: what is still missing\n"
+                            "# after keeping only the sound questions. Do not edit by hand.\n"
+                            + yaml.safe_dump({"items": items}, sort_keys=False, allow_unicode=True, width=100),
+                            encoding="utf-8", newline="\n")
+            print(f"wrote {path.relative_to(ROOT)}: " + ", ".join(f"{i['id']} x{i['inputs']['count']}" for i in items))
+        return 0
     stale = 0
     for pack, text in render().items():
+        if sent(pack):
+            continue  # frozen: the ledger records what was sent
         path = BUILD / "inputs" / f"{pack}.yaml"
         if args.check:
             current = path.read_text(encoding="utf-8").replace("\r\n", "\n") if path.exists() else ""

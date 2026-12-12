@@ -1,0 +1,215 @@
+{
+  "item": "obj-1-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-quadratic-methods",
+        "prompt": "A ball's height in feet is given by $h=-16t^2+64t$. At what time $t>0$ does the ball return to the ground? Solve $-16t^2+64t=0$.",
+        "options": [
+          "$t=4$ seconds",
+          "$t=2$ seconds",
+          "$t=16$ seconds",
+          "$t=64$ seconds"
+        ],
+        "correct_index": 0,
+        "explanation": "Factor: $-16t(t-4)=0$, so $t=0$ or $t=4$. The ball is on the ground at the start and again at 4 seconds. Choosing 2 finds the highest point, not the landing time.",
+        "misconceptions": [
+          "Finds the time of the highest point (half of 4), not the landing time",
+          "Uses the coefficient -16 as the answer instead of solving",
+          "Uses the coefficient 64 as the answer instead of solving"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "64/16",
+          "options": [
+            "4",
+            "2",
+            "16",
+            "64"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-quadratic-methods",
+        "prompt": "Solve $x^2-6x+2=0$ with the quadratic formula. Which are the solutions?",
+        "options": [
+          "$x=3\\pm\\sqrt{7}$",
+          "$x=-3\\pm\\sqrt{7}$",
+          "$x=3\\pm\\sqrt{11}$",
+          "$x=6\\pm\\sqrt{7}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Here $a=1$, $b=-6$, $c=2$. Then $b^2-4ac=36-8=28$, so $x=\\frac{6\\pm\\sqrt{28}}{2}=3\\pm\\sqrt{7}$. Using $-6$ instead of $6$ for $-b$ gives the wrong sign.",
+        "misconceptions": [
+          "Uses $b=-6$ directly as $-b$, so the sign of the first term is wrong",
+          "Computes $36+8$ instead of $36-8$ under the root sign",
+          "Forgets to divide by $2a$"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-exponential-equations",
+        "prompt": "Solve $4^{x+1}=64$.",
+        "options": [
+          "$x=2$",
+          "$x=3$",
+          "$x=15$",
+          "$x=4$"
+        ],
+        "correct_index": 0,
+        "explanation": "Write $64=4^3$. The bases match, so $x+1=3$ and $x=2$. Answer 3 forgets to subtract the 1.",
+        "misconceptions": [
+          "Sets the exponent equal to 3 and forgets the +1",
+          "Subtracts 1 from 4 and then subtracts again from 64 instead of matching bases",
+          "Divides 64 by 4 and adds 1 to the quotient incorrectly"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3-1",
+          "options": [
+            "2",
+            "3",
+            "15",
+            "4"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-exponential-equations",
+        "prompt": "A car loses 10% of its value each year. After how many years is it worth half its price? Solve $0.9^t=0.5$. Round to one decimal.",
+        "options": [
+          "6.6 years",
+          "5.0 years",
+          "0.1 years",
+          "7.6 years"
+        ],
+        "correct_index": 0,
+        "explanation": "Take ln of both sides: $t=\\frac{\\ln 0.5}{\\ln 0.9}\\approx 6.6$. Answering 5 assumes the value falls 10% of the start each year in a straight line.",
+        "misconceptions": [
+          "Assumes a straight 10% of the original loss each year",
+          "Divides ln 0.9 by ln 0.5 upside down... giving the reciprocal ratio",
+          "Rounds or miscomputes the logs incorrectly"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(0.5)/log(0.9)",
+          "options": [
+            "6.6",
+            "5.0",
+            "0.152",
+            "7.6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-logarithmic-equations",
+        "prompt": "Solve $\\log_3(x)+\\log_3(x+6)=3$. Which value is the solution?",
+        "options": [
+          "$x=3$",
+          "$x=-9$",
+          "$x=9$",
+          "$x=1$"
+        ],
+        "correct_index": 0,
+        "explanation": "Condense: $\\log_3(x(x+6))=3$, so $x^2+6x=27$. Then $(x+9)(x-3)=0$. $x=-9$ makes the arguments negative, so only $x=3$ works.",
+        "misconceptions": [
+          "Keeps the root that makes the log arguments negative",
+          "Sets $x+6=3^2$ and mishandles the product",
+          "Splits the equation into two separate logs equal to 3"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-radical-equations",
+        "prompt": "Solve $\\sqrt{x+7}=x+1$. Which value is the solution?",
+        "options": [
+          "$x=2$",
+          "$x=-3$",
+          "$x=2$ and $x=-3$",
+          "$x=6$"
+        ],
+        "correct_index": 0,
+        "explanation": "Square: $x+7=x^2+2x+1$, so $x^2+x-6=0$ and $x=2$ or $x=-3$. Check $x=-3$: $\\sqrt{4}=2$ but $x+1=-2$, so it fails. Only $x=2$ works.",
+        "misconceptions": [
+          "Accepts the extraneous root only",
+          "Does not test answers after squaring",
+          "Forgets to expand $(x+1)^2$ fully and adds 7 to 1 wrongly"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-extraneous-solution-check",
+        "prompt": "Solving $\\log(x)+\\log(x-3)=\\log(4)$ gives $x^2-3x-4=0$, so $x=4$ or $x=-1$. Which statement is correct?",
+        "options": [
+          "Only $x=4$ works, because $x=-1$ makes a log argument negative.",
+          "Both work, because both solve the quadratic.",
+          "Only $x=-1$ works, because it is the smaller value.",
+          "Neither works, because the logs cannot be combined."
+        ],
+        "correct_index": 0,
+        "explanation": "Put $x=-1$ in the original: $\\log(-1)$ is not defined. Put $x=4$: $\\log4+\\log1=\\log4$, true. So only $x=4$ stays.",
+        "misconceptions": [
+          "Believes solving the quadratic is enough and skips the check",
+          "Picks the smaller root with no reason",
+          "Thinks log terms can never be condensed"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-equation-solutions-from-graph",
+        "prompt": "The graph of $f$ crosses the graph of $g$ at the points $(1,5)$ and $(4,2)$. What are the solutions of $f(x)=g(x)$?",
+        "options": [
+          "$x=1$ and $x=4$",
+          "$x=5$ and $x=2$",
+          "$x=1$ only",
+          "$x=3$"
+        ],
+        "correct_index": 0,
+        "explanation": "Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. These are 1 and 4. The y-values 5 and 2 are the outputs, not the solutions.",
+        "misconceptions": [
+          "Reads the y-values instead of the x-values",
+          "Lists only one crossing point",
+          "Subtracts the x-values 4 and 1"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "8 questions, asked for 7"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot",
+    "items[7]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "56a59915c53b4fff2acbc6d6d97194d4",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

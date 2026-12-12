@@ -1,0 +1,168 @@
+{
+  "item": "obj-3-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-normal-curve",
+        "prompt": "A histogram of the heights of 5,000 adults looks like a smooth bell, with the same shape on the left and right of the center. The mean height is 170 cm. What is the median height most likely to be?",
+        "options": [
+          "About 170 cm",
+          "Well below 170 cm",
+          "Well above 170 cm",
+          "About half of 170 cm"
+        ],
+        "correct_index": 0,
+        "explanation": "In a normal curve, the mean, median and mode are all at the center. So the median is about 170 cm. The mistake of thinking the median differs from the mean applies to skewed data, not a symmetric bell.",
+        "misconceptions": [
+          "Thinks the median is lower than the mean, as in data skewed to the right.",
+          "Thinks the median is higher than the mean, as in data skewed to the left.",
+          "Confuses the median with half of the mean."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-normal-curve",
+        "prompt": "Curve A and curve B are both normal. They have the same center. Curve A is tall and narrow. Curve B is short and wide. Which statement is true?",
+        "options": [
+          "Curve B has the larger standard deviation",
+          "Curve A has the larger standard deviation",
+          "Curve B has the larger mean",
+          "Curve A has the larger mean"
+        ],
+        "correct_index": 0,
+        "explanation": "The standard deviation sets the spread. A wider, flatter curve means values are more spread out, so curve B has the larger SD. The centers are the same, so the means are equal.",
+        "misconceptions": [
+          "Thinks a tall curve means more spread.",
+          "Thinks a wider curve has a larger mean, mixing up center and spread.",
+          "Thinks a taller curve has a larger mean, mixing up height and center."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Lengths of a part made in a factory are normal with a mean of 80 mm and an SD of 2 mm. About what percent of parts are between 76 mm and 84 mm?",
+        "options": [
+          "95%",
+          "68%",
+          "99.7%",
+          "50%"
+        ],
+        "correct_index": 0,
+        "explanation": "76 and 84 are each 4 mm from the mean, which is 2 SD. About 95% of normal data lie within 2 SD of the mean. Choosing 68% would use only 1 SD.",
+        "misconceptions": [
+          "Uses 1 SD instead of 2 SD.",
+          "Uses 3 SD instead of 2 SD.",
+          "Thinks the middle part holds half the data."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Daily sales at a shop are normal with a mean of $500 and an SD of $50. About what percent of days have sales below $400?",
+        "options": [
+          "2.5%",
+          "5%",
+          "16%",
+          "0.15%"
+        ],
+        "correct_index": 0,
+        "explanation": "$400 is 2 SD below the mean. About 95% lie within 2 SD, so 5% lie outside, split evenly in two tails. Each tail holds about 2.5%. Choosing 5% forgets to split the tails.",
+        "misconceptions": [
+          "Counts both tails instead of just the lower one.",
+          "Uses the 68% rule, which gives 16% below 1 SD.",
+          "Uses the 3 SD tail, which is about 0.15%."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Commute times are normal with a mean of 40 minutes and an SD of 6 minutes. About what percent of commutes are between 40 and 52 minutes?",
+        "options": [
+          "47.5%",
+          "95%",
+          "68%",
+          "34%"
+        ],
+        "correct_index": 0,
+        "explanation": "52 is 2 SD above the mean. About 95% lie within 2 SD, and half of that is on each side. So about 47.5% lie between the mean and 52. Choosing 95% forgets that only the upper half is included.",
+        "misconceptions": [
+          "Uses both sides of the mean instead of one side.",
+          "Uses the 1 SD percent for the whole interval.",
+          "Uses the half of 68% for 1 SD instead of 2 SD."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Scores on a test are normal with a mean of 60 and an SD of 10. A learner scores 90. Which statement best describes this score?",
+        "options": [
+          "It is 3 SD above the mean, so it is very unusual",
+          "It is 3 SD above the mean, so it is typical",
+          "It is 30 SD above the mean, so it is very unusual",
+          "It is 1 SD above the mean, so it is typical"
+        ],
+        "correct_index": 0,
+        "explanation": "90 minus 60 is 30, and 30 divided by the SD of 10 is 3. A value 3 SD above the mean is in the extreme tail, since 99.7% of values lie within 3 SD. So it is very unusual.",
+        "misconceptions": [
+          "Counts the distance correctly but thinks 3 SD from the mean is common.",
+          "Forgets to divide the distance by the SD.",
+          "Divides wrongly and judges a typical position."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-normal-curve",
+        "prompt": "Two normal curves have the same SD. Curve A has a mean of 25 and curve B has a mean of 45. How do the curves look?",
+        "options": [
+          "Same shape, with B shifted to the right of A",
+          "Same shape, with B shifted to the left of A",
+          "B is wider than A, with the same center",
+          "B is taller than A, with the same center"
+        ],
+        "correct_index": 0,
+        "explanation": "The mean sets the center and the SD sets the shape. With equal SDs, the curves have the same shape. Curve B has the larger mean, so it sits to the right of A.",
+        "misconceptions": [
+          "Reverses which mean is larger.",
+          "Thinks a larger mean makes the curve wider.",
+          "Thinks a larger mean makes the curve taller."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "564f94980325ec4ab0bfc849d01b2ef0",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

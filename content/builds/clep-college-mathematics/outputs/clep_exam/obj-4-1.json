@@ -1,0 +1,79 @@
+{
+  "item": "obj-4-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-percent-of-amount",
+        "prompt": "A restaurant bill is $64. You leave a tip of $18\\%$ of the bill. What is the total you pay, including the tip?",
+        "options": [
+          "$\\$75.52$",
+          "$\\$11.52$",
+          "$\\$82.00$",
+          "$\\$64.18$"
+        ],
+        "correct_index": 0,
+        "explanation": "The tip is $0.18 \\times 64 = 11.52$. The total is $64 + 11.52 = 75.52$ dollars. The tempting wrong answer $\\$11.52$ is only the tip, not the total.",
+        "misconceptions": [
+          "Found only the tip and forgot to add it to the bill.",
+          "Added 18 to the bill instead of finding 18% of it.",
+          "Added 0.18 to the bill instead of 18% of it."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "64+0.18*64",
+          "options": [
+            "75.52",
+            "11.52",
+            "82",
+            "64.18"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-what-percent",
+        "prompt": "A company had 250 workers last year and 290 workers this year. By what percent did the number of workers grow?",
+        "options": [
+          "$16\\%$",
+          "$13.8\\%$",
+          "$40\\%$",
+          "$116\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "The increase is $290 - 250 = 40$ workers. Compare it to last year's amount: $40 \\div 250 = 0.16$, which is $16\\%$. Dividing by 290 gives $13.8\\%$, which uses the wrong whole.",
+        "misconceptions": [
+          "Divided the increase by the new number instead of the old number.",
+          "Used the increase of 40 as the percent.",
+          "Divided the new number by the old number and did not subtract 100%."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(290-250)/250*100",
+          "options": [
+            "16",
+            "13.8",
+            "40",
+            "116"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "1a57f775770da323ec2aedb3a014131f",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

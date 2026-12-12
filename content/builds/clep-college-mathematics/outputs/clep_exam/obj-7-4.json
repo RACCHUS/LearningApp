@@ -1,0 +1,71 @@
+{
+  "item": "obj-7-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-primes-composites",
+        "prompt": "A clerk says that 221 is a prime number. Which statement is correct?",
+        "options": [
+          "221 is composite because $13\\cdot17=221$",
+          "221 is prime because it is odd",
+          "221 is prime because it is not divisible by 3, 5 or 7",
+          "221 is composite because it ends in 1"
+        ],
+        "correct_index": 0,
+        "explanation": "Since $13\\cdot17=221$, the number has factors other than 1 and itself, so it is composite. Many learners check only 3, 5 and 7 and stop too early. You must keep testing primes until the prime squared is more than the number, and 13 divides 221.",
+        "misconceptions": [
+          "Thinks all odd numbers are prime.",
+          "Stops testing primes too soon, before reaching 13.",
+          "Believes the last digit decides whether a number is prime."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "A gym has 3 classes. Class A has $2^2\\cdot3\\cdot5$ members, class B has $2\\cdot3^2\\cdot5$ members, and class C has $2^3\\cdot3\\cdot7$ members. What is the GCF of the three class sizes?",
+        "options": [
+          "$6$",
+          "$12$",
+          "$2\\cdot3\\cdot5=30$",
+          "$2^3\\cdot3^2\\cdot5\\cdot7=2520$"
+        ],
+        "correct_index": 0,
+        "explanation": "The GCF uses only primes shared by all three numbers, each with its smallest exponent. Both 2 and 3 are shared, each with smallest exponent 1, so the GCF is $2\\cdot3=6$. The prime 5 is not in class C, so including it gives the tempting wrong answer 30.",
+        "misconceptions": [
+          "Uses the larger exponent of 2, which is a rule for the LCM, not the GCF.",
+          "Includes 5 even though it is not a factor of all three numbers.",
+          "Finds the LCM instead of the GCF."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2*3",
+          "options": [
+            "6",
+            "12",
+            "30",
+            "2520"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "e96ba39a79b3c8cff3108fd43dda4c56",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

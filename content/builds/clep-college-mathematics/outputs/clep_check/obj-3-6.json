@@ -1,0 +1,170 @@
+{
+  "item": "obj-3-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-standard-deviation-meaning",
+        "prompt": "A gym records how many minutes members stay. The mean is 45 minutes and the standard deviation is 30 minutes. Which statement fits best?",
+        "options": [
+          "Stay times are widely scattered around 45 minutes.",
+          "Most members stay about 45 minutes.",
+          "Members stay 30 minutes at most.",
+          "The shortest stay is 15 minutes."
+        ],
+        "correct_index": 0,
+        "explanation": "A standard deviation of 30 is large compared with a mean of 45. This means values are typically far from the mean, so times are widely scattered. Reading the standard deviation as a limit on the values is a common mistake.",
+        "misconceptions": [
+          "Thinks values bunch near the mean, which would need a small standard deviation.",
+          "Treats the standard deviation as the largest possible value.",
+          "Treats mean minus standard deviation as the minimum value."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-deviation-meaning",
+        "prompt": "Two workers each have a mean of 8 hours of work per day. Worker A has a standard deviation of 0.5 hours. Worker B has a standard deviation of 3 hours. What is true?",
+        "options": [
+          "Worker A's hours stay closer to 8 each day.",
+          "Worker B works more hours in total.",
+          "Worker B's hours stay closer to 8 each day.",
+          "Worker A has a smaller mean."
+        ],
+        "correct_index": 0,
+        "explanation": "A smaller standard deviation means values are typically closer to the mean. Worker A's days are close to 8 hours. The means are equal, so the totals are equal too.",
+        "misconceptions": [
+          "Thinks a larger standard deviation means a larger total or mean.",
+          "Thinks a larger standard deviation means values are closer to the mean.",
+          "Thinks a smaller standard deviation means a smaller mean."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-standard-deviation-meaning",
+        "prompt": "Every student in a class scores exactly 72 on a quiz. Which is the standard deviation of the scores?",
+        "options": [
+          "0",
+          "72",
+          "1",
+          "8.5"
+        ],
+        "correct_index": 0,
+        "explanation": "All values equal the mean of 72, so no value is away from the mean. The standard deviation is 0. Many learners wrongly give the mean itself.",
+        "misconceptions": [
+          "Confuses the standard deviation with the mean.",
+          "Thinks the smallest possible standard deviation is 1.",
+          "Guesses a positive number, forgetting equal values give no spread."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "Set A is 10, 20, 30, 40, 50. Set B is 28, 29, 30, 31, 32. Both have a mean of 30. Which statement is correct?",
+        "options": [
+          "Set A has the larger standard deviation.",
+          "Set B has the larger standard deviation.",
+          "Both have the same standard deviation.",
+          "Set B has a standard deviation of 0."
+        ],
+        "correct_index": 0,
+        "explanation": "Set A ranges from 10 to 50, so its values lie far from 30. Set B values are all within 2 of 30. So Set A has more spread and a larger standard deviation.",
+        "misconceptions": [
+          "Reverses the link between spread and standard deviation.",
+          "Thinks equal means force equal standard deviations.",
+          "Thinks bunched values mean zero; zero needs all values equal."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "Two histograms of ages both center at 40. Histogram R has most bars near 40, with a few short bars at 20 and 60. Histogram S has most bars at 20 and 60, with few near 40. Which has the larger standard deviation?",
+        "options": [
+          "Histogram S",
+          "Histogram R",
+          "They are equal",
+          "It cannot be told without the mean"
+        ],
+        "correct_index": 0,
+        "explanation": "In S, most values lie far from the center of 40, at 20 and 60. In R, most values lie near 40. So S has more spread. The range is the same, but the shape decides here.",
+        "misconceptions": [
+          "Looks at the tall bar at the center and thinks it means more spread.",
+          "Thinks equal range means equal standard deviation.",
+          "Thinks the mean is unknown, but both are said to center at 40."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "Set X is 100, 102, 104. Set Y is 5, 9, 13. Which statement is correct?",
+        "options": [
+          "Set Y has the larger standard deviation because its values are farther apart.",
+          "Set X has the larger standard deviation because its mean is larger.",
+          "Both have the same standard deviation because both have 3 values.",
+          "Set X has the larger standard deviation because its values are larger."
+        ],
+        "correct_index": 0,
+        "explanation": "Set X has a range of 4 and set Y has a range of 8. Y's values lie farther from its mean. The size of the mean or of the values does not decide spread.",
+        "misconceptions": [
+          "Thinks a larger mean means more spread.",
+          "Thinks the number of values decides spread.",
+          "Thinks bigger values mean more spread."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-spread",
+        "prompt": "Two bus routes both average 20 minutes. Route 1 trips take 18 to 22 minutes. Route 2 trips take 10 to 30 minutes. A rider wants the route with the smaller standard deviation. Which is best?",
+        "options": [
+          "Route 1, because its times vary less.",
+          "Route 2, because its range is larger.",
+          "Route 2, because it has faster trips.",
+          "Neither, because the means are equal."
+        ],
+        "correct_index": 0,
+        "explanation": "Route 1 has a range of 4 and Route 2 a range of 20. Route 1 times stay closer to 20, so its standard deviation is smaller. Equal means do not mean equal spread.",
+        "misconceptions": [
+          "Thinks a larger range means a smaller standard deviation.",
+          "Confuses fast trips with small spread.",
+          "Thinks equal means give equal standard deviations."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[4]: option lengths differ too much (34/11)"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "de5bb4a3bec6f42607e8aaf64010d01b",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

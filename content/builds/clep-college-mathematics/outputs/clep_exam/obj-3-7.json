@@ -1,0 +1,71 @@
+{
+  "item": "obj-3-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "The lengths of bolts made by a machine are normal with a mean of 80 mm and an SD of 2 mm. A box has 1,000 bolts. About how many bolts are between 76 mm and 82 mm long?",
+        "options": [
+          "815",
+          "950",
+          "680",
+          "975"
+        ],
+        "correct_index": 0,
+        "explanation": "76 mm is 2 SD below the mean and 82 mm is 1 SD above it. The share within 2 SD is 95%, so each side of the mean holds 47.5%. The share from the mean to 1 SD above is 34%. The total is 47.5% + 34% = 81.5%, so about 815 bolts. The tempting wrong answer 950 treats both ends as 2 SD.",
+        "misconceptions": [
+          "Treats both ends as 2 SD from the mean and uses 95% for the whole range.",
+          "Treats both ends as 1 SD from the mean and uses 68%.",
+          "Adds 95% and 34% without splitting the 95% in half."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1000*(0.475+0.34)",
+          "options": [
+            "815",
+            "950",
+            "680",
+            "975"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-normal-curve",
+        "prompt": "Two normal curves show the daily sales of two shops. Shop A has a mean of $500 and an SD of $40. Shop B has a mean of $500 and an SD of $90. Which statement is true?",
+        "options": [
+          "Both curves peak at $500, and Shop B's curve is wider and lower.",
+          "Both curves peak at $500, and Shop B's curve is narrower and taller.",
+          "Shop B's curve peaks at a higher value than Shop A's curve.",
+          "Shop B's median is higher than Shop A's median."
+        ],
+        "correct_index": 0,
+        "explanation": "The mean sets the center, so both curves peak at $500 with the same median and mode. A larger SD spreads the data out, so Shop B's curve is wider and lower. Thinking a larger SD makes a taller curve is a common slip.",
+        "misconceptions": [
+          "Thinks a larger SD makes a narrower, taller curve.",
+          "Thinks a larger SD moves the center to the right.",
+          "Thinks a larger SD raises the median even when the mean is the same."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "ca1393c0dc0c124c0231af3cab572f41",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

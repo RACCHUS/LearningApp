@@ -313,6 +313,24 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
     | `clep_practice-v2-2.json` | the 6 sets | $0.55 | about $0.07 |
 
     That is about $1 in all. The assembler checks that no check repeats any practice question.
+  - **That round (sent 2026-12-12 after the owner's "Yes, send next round"; $0.96):**
+
+    | Batch | Cost | Sets that passed |
+    |---|---|---|
+    | checks `40779761` | $0.63 | 36 of 49 |
+    | exam candidates `5844f6bf` | $0.27 | 39 of 49 |
+    | practice `0b897205` | $0.07 | 2 of 6 |
+
+    - most failed sets have one or two bad questions, so a failed set now keeps its sound questions. Sound means no problem names the question, and the set has no problem as a whole beyond its count (`claude_builder.sound_questions`). That gives 285 practice questions, 329 checks and 86 exam candidates;
+    - the exam domain quotas are met: domain 1 has exactly 12, and the others have spare;
+    - what is still missing is a top-up:
+      - practice 7.6 needs 2 more;
+      - checks 4.7, 6.2 and 6.5 need 1 each, and 6.5 has no check yet on Venn-diagram shading;
+    - top-ups are `clep_practice-v2-3.json` and `clep_check-v2-2.json`, each with "Already seen" holding every sound question so far: $0.37 reserved at most;
+    - blind answers (Haiku) for the 700 sound questions are `blind_answer-v1-1..3.json`: $0.70 reserved at most, about $0.15 expected;
+    - the 5 top-up questions get no blind answer, only the review;
+    - an inputs file is frozen once its batch is sent, and its test now compares it with the ledger;
+    - the held-out checker gained `verify: {round_to: n}` for options that show a rounded number.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ### Built in P1c (2026-12-11)

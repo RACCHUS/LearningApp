@@ -4,79 +4,87 @@
     "items": [
       {
         "concept_slug": "math-basic-function-graphs",
-        "prompt": "Which function has a graph that is a smooth S-shaped curve, rising from the lower left to the upper right and passing through the origin?",
+        "prompt": "Which function has a graph that is a curve starting at the point (0, 0) and rising slowly to the right, only for x values of 0 or more?",
         "options": [
-          "$f(x)=x^3$",
-          "$f(x)=x^2$",
           "$f(x)=\\sqrt{x}$",
-          "$f(x)=2^x$"
+          "$f(x)=x^2$",
+          "$f(x)=2^x$",
+          "$f(x)=x^3$"
         ],
         "correct_index": 0,
-        "explanation": "A cubic such as $x^3$ falls to the left, rises to the right and passes through $(0,0)$. The parabola $x^2$ is the most tempting wrong answer, but it is U-shaped and never goes below the x-axis.",
+        "explanation": "The square root function is defined only for $x\\ge 0$. It starts at (0, 0) and rises more and more slowly. The parabola $x^2$ and the cubic $x^3$ also pass through (0, 0), but they have points for negative x as well.",
         "misconceptions": [
-          "Thinks every power function is a U-shape, but only even powers give a parabola.",
-          "Thinks the square root graph passes through the origin, so it fits, but it has no part left of zero and is not S-shaped.",
-          "Thinks any rising curve is exponential, but $2^x$ never crosses the x-axis or passes through the origin."
+          "Thinks a parabola only has points to the right of the origin.",
+          "Thinks exponential growth starts at the origin, but it passes through (0, 1).",
+          "Thinks a cubic stops at the origin, but it also has a branch for negative x."
         ],
         "difficulty": "foundational",
         "cognitive_level": "recall",
         "verify": null
       },
       {
-        "concept_slug": "alg-function-intercepts",
-        "prompt": "A gym charges $f(x)=15x+40$ dollars for $x$ months. What is the y-intercept of the graph?",
-        "options": [
-          "$(0,40)$",
-          "$(0,15)$",
-          "$\\left(-\\frac{8}{3},0\\right)$",
-          "$(40,0)$"
-        ],
-        "correct_index": 0,
-        "explanation": "The y-intercept is $f(0)=15(0)+40=40$, so the point is $(0,40)$. Using the slope 15 as the intercept is a common slip, because 15 multiplies $x$ and vanishes at $x=0$.",
-        "misconceptions": [
-          "Uses the slope 15 as the y-intercept instead of computing $f(0)$.",
-          "Gives the x-intercept (where $f(x)=0$) instead of the y-intercept.",
-          "Swaps the coordinates, putting 40 as the x-value."
-        ],
-        "difficulty": "foundational",
-        "cognitive_level": "application",
-        "verify": null
-      },
-      {
         "concept_slug": "math-match-function-forms",
-        "prompt": "Which table matches $f(x)=3\\cdot 2^x$?",
+        "prompt": "A table shows $x=0,1,2,3$ with $y=5,10,20,40$. Which formula matches the table?",
         "options": [
-          "$x=0,1,2,3$ and $y=3,6,12,24$",
-          "$x=0,1,2,3$ and $y=3,6,9,12$",
-          "$x=0,1,2,3$ and $y=1,6,36,216$",
-          "$x=0,1,2,3$ and $y=6,12,24,48$"
+          "$f(x)=5\\cdot 2^x$",
+          "$f(x)=5x+5$",
+          "$f(x)=5x^2+5$",
+          "$f(x)=5+2^x$"
         ],
         "correct_index": 0,
-        "explanation": "At $x=0$, $f(0)=3\\cdot1=3$. Each step of 1 in $x$ doubles the output: 3, 6, 12, 24. The table 3, 6, 9, 12 adds 3 each time, which is a line, not exponential growth.",
+        "explanation": "The output doubles each time x goes up by 1, so the function is exponential with $f(0)=5$ and base 2. Check: $5\\cdot 2^3=40$. The formula $5x+5$ fits the first two rows only, giving 15 at $x=2$.",
         "misconceptions": [
-          "Treats the function as linear and adds 3 each step instead of doubling.",
-          "Mixes up the base and the multiplier, giving wrong values after the first step.",
-          "Starts at $f(1)$ instead of $f(0)$, shifting the table by one step."
+          "Sees the first step of +5 and assumes the table is linear.",
+          "Assumes any fast growth is a parabola, but $x=2$ gives 25, not 20.",
+          "Adds 2^x to 5 instead of multiplying; at x=1 this gives 7, not 10."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
         "verify": null
       },
       {
-        "concept_slug": "alg-extrema-intervals",
-        "prompt": "A function has a graph shaped like a hill. It rises until $x=2$, where $f(2)=7$, then falls. Which statement is correct?",
+        "concept_slug": "alg-function-intercepts",
+        "prompt": "What is the y-intercept of $f(x)=3x^2-12x+7$?",
         "options": [
-          "$f$ has a local maximum of 7 at $x=2$.",
-          "$f$ has a local minimum of 7 at $x=2$.",
-          "$f$ has a local maximum of 2 at $x=7$.",
-          "$f$ is decreasing for $x<2$."
+          "$7$",
+          "$-12$",
+          "$\\frac{7}{3}$",
+          "$0$"
         ],
         "correct_index": 0,
-        "explanation": "A peak is a local maximum. The input is $x=2$ and the output, the height, is 7. Mixing up the input and output gives the third option, which is wrong.",
+        "explanation": "The y-intercept is $f(0)$. Put in 0: $3(0)^2-12(0)+7=7$. The tempting wrong answer $-12$ is the coefficient of x, which does not give the y-intercept.",
         "misconceptions": [
-          "Calls a peak a minimum; a valley is a minimum.",
-          "Swaps input and output, giving the height as 2 and the location as 7.",
-          "Reads rising as decreasing; rising left to right means increasing."
+          "Takes the coefficient of x as the y-intercept.",
+          "Solves for a zero by dividing 7 by 3 instead of computing f(0).",
+          "Assumes every graph goes through the origin."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3*0**2-12*0+7",
+          "options": [
+            "7",
+            "-12",
+            "Rational(7,3)",
+            "0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-extrema-intervals",
+        "prompt": "A graph rises from x = -4 to x = -1, falls from x = -1 to x = 2, then rises again after x = 2. Which statement is correct?",
+        "options": [
+          "There is a local maximum at $x=-1$ and a local minimum at $x=2$.",
+          "There is a local minimum at $x=-1$ and a local maximum at $x=2$.",
+          "The function is decreasing on $(-4,-1)$.",
+          "The function is increasing on $(-1,2)$."
+        ],
+        "correct_index": 0,
+        "explanation": "At x = -1 the graph changes from rising to falling, which is a peak, so a local maximum. At x = 2 it changes from falling to rising, which is a valley, so a local minimum. Mixing these up reverses the peak and valley.",
+        "misconceptions": [
+          "Swaps the peak and valley.",
+          "Reads rising parts as decreasing.",
+          "Reads the falling part as increasing."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "understanding",
@@ -84,59 +92,48 @@
       },
       {
         "concept_slug": "math-function-context-meaning",
-        "prompt": "$H(t)$ is the height in feet of a ball $t$ seconds after it is thrown. The graph crosses the t-axis at $t=4$. What does this mean?",
+        "prompt": "$W(t)$ is the water in a tank in gallons, $t$ minutes after a pump is turned on. The graph of $W$ crosses the vertical axis at 80. What does this mean?",
         "options": [
-          "The ball hits the ground 4 seconds after it is thrown.",
-          "The ball is thrown from a height of 4 feet.",
-          "The ball reaches its highest point after 4 seconds.",
-          "The ball is 4 feet high at the start."
+          "The tank held 80 gallons when the pump was turned on.",
+          "The tank is empty after 80 minutes.",
+          "The pump runs for 80 minutes.",
+          "The tank gains 80 gallons each minute."
         ],
         "correct_index": 0,
-        "explanation": "The graph meets the t-axis where $H(t)=0$, so the height is 0 feet. That happens at $t=4$ seconds, so the ball lands then. Starting height is the other intercept, $H(0)$.",
+        "explanation": "The vertical-axis crossing is $W(0)$, the output when time is 0. So the tank had 80 gallons at the start. Saying 80 minutes mixes up the input and the output.",
         "misconceptions": [
-          "Confuses the x-intercept with the y-intercept, which gives the starting height.",
-          "Assumes any special point is the peak; the peak is where height is largest, not zero.",
-          "Reads the 4 as a height, but 4 is a time in seconds."
+          "Treats 80 as a time (input) and as an x-intercept.",
+          "Treats 80 as a time the pump runs, confusing output with input.",
+          "Treats the y-intercept as a rate of change."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
         "verify": null
       },
       {
-        "concept_slug": "math-basic-function-graphs",
-        "prompt": "$f(x)=x+2$ for $x<1$, and $f(x)=5-x$ for $x\\ge1$. What is $f(3)$, and which piece is used?",
+        "concept_slug": "math-match-function-forms",
+        "prompt": "A phone plan costs $20 for up to 5 GB of data. Each extra GB costs $8. Which piecewise function gives the cost $C(g)$ for $g$ GB?",
         "options": [
-          "$2$, from the piece $5-x$",
-          "$5$, from the piece $x+2$",
-          "$2$, from the piece $x+2$",
-          "$8$, from the piece $5-x$"
+          "$C(g)=20$ for $g\\le5$; $C(g)=20+8(g-5)$ for $g>5$",
+          "$C(g)=20$ for $g\\le5$; $C(g)=8g$ for $g>5$",
+          "$C(g)=20$ for $g\\le5$; $C(g)=20+8g$ for $g>5$",
+          "$C(g)=8g$ for $g\\le5$; $C(g)=20+8(g-5)$ for $g>5$"
         ],
         "correct_index": 0,
-        "explanation": "Since $3\\ge1$, use $5-x$. Then $f(3)=5-3=2$. Using the first piece gives 5, which happens when you ignore the interval that each formula covers.",
+        "explanation": "Up to 5 GB the cost is flat at $20. Beyond 5 GB you pay $8 only for the GB over 5, so $20+8(g-5)$. At $g=6$ this gives $28$. Using $20+8g$ charges for all GB, not only the extra ones.",
         "misconceptions": [
-          "Uses the first formula without checking which interval 3 belongs to.",
-          "Uses the wrong piece and also gets the wrong value; the number 2 here comes from a different formula.",
-          "Adds 3 instead of subtracting it in $5-x$."
+          "Forgets the $20 base and charges $8 for every GB.",
+          "Charges $8 on all GB, not only those over 5.",
+          "Uses a per-GB price for the flat part."
         ],
         "difficulty": "advanced",
-        "cognitive_level": "application",
-        "verify": {
-          "expression": "5-3",
-          "options": [
-            "2",
-            "5",
-            "2",
-            "8"
-          ]
-        }
+        "cognitive_level": "analysis",
+        "verify": null
       }
     ]
   },
-  "status": "failed",
-  "problems": [
-    "items[3]: the explanation names an option by its place (options are reordered)",
-    "items[5]: SymPy: options 0 and 2 are equal"
-  ],
+  "status": "accepted",
+  "problems": [],
   "repairs": [
     "items[0]: dropped the keyed option's misconception slot",
     "items[1]: dropped the keyed option's misconception slot",
@@ -151,7 +148,7 @@
     "pack": "clep_practice",
     "pack_version": 2,
     "fingerprint": "2f7c338581852c1076b21f6039a95c91",
-    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
+    "batch": "0b897205-8d59-4d1f-a0f4-8d2982b7d57e",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }

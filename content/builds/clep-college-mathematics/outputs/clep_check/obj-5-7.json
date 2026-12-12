@@ -1,0 +1,192 @@
+{
+  "item": "obj-5-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-sector-area",
+        "prompt": "A round cake has a radius of 9 inches. A slice has a central angle of $40^\\circ$. What is the area of the slice?",
+        "options": [
+          "$9\\pi$ square inches",
+          "$81\\pi$ square inches",
+          "$2\\pi$ square inches",
+          "$18\\pi$ square inches"
+        ],
+        "correct_index": 0,
+        "explanation": "The slice is $\\frac{40}{360}=\\frac{1}{9}$ of the circle. The circle's area is $\\pi \\cdot 9^2 = 81\\pi$. One ninth of that is $9\\pi$. Using the circumference formula gives $2\\pi$ times 9 times one ninth, which is $2\\pi$, the wrong answer.",
+        "misconceptions": [
+          "Used the whole circle's area and did not take the fraction.",
+          "Used the circumference formula instead of the area formula, giving a length-type value.",
+          "Used $2\\pi r$ without the fraction, getting $18\\pi$."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sector-area",
+        "prompt": "A window is a sector of a circle with a diameter of 10 feet and a central angle of $180^\\circ$. What is its area?",
+        "options": [
+          "$12.5\\pi$ square feet",
+          "$25\\pi$ square feet",
+          "$50\\pi$ square feet",
+          "$5\\pi$ square feet"
+        ],
+        "correct_index": 0,
+        "explanation": "The radius is half of 10, so $r=5$. The circle's area is $25\\pi$. The fraction is $\\frac{180}{360}=\\frac12$, so the area is $12.5\\pi$. Using 10 as the radius would give $50\\pi$.",
+        "misconceptions": [
+          "Forgot to take the fraction of the circle.",
+          "Used the diameter 10 as the radius, then halved: $\\frac12 \\cdot 100\\pi$.",
+          "Used the arc length formula instead of area."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(180/360)*pi*5**2",
+          "options": [
+            "12.5*pi",
+            "25*pi",
+            "50*pi",
+            "5*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-arc-length",
+        "prompt": "A bike path follows an arc with a central angle of $45^\\circ$ on a circle with radius 16 m. What is the length of the path?",
+        "options": [
+          "$4\\pi$ m",
+          "$32\\pi$ m",
+          "$2\\pi$ m",
+          "$8\\pi$ m"
+        ],
+        "correct_index": 0,
+        "explanation": "The fraction is $\\frac{45}{360}=\\frac18$. The circumference is $2\\pi\\cdot16=32\\pi$. One eighth of $32\\pi$ is $4\\pi$ m. Skipping the fraction gives $32\\pi$.",
+        "misconceptions": [
+          "Used the whole circumference without the fraction.",
+          "Used the radius 16 in place of the diameter or halved wrongly, getting $2\\pi$.",
+          "Used $\\pi r$ times the fraction incorrectly, doubling to $8\\pi$."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-arc-length",
+        "prompt": "A runner goes around a curve that is an arc of a circle with radius 30 m. The central angle is $210^\\circ$. How long is the curve in meters? Use the exact value.",
+        "options": [
+          "$35\\pi$",
+          "$70\\pi$",
+          "$105\\pi$",
+          "$17.5\\pi$"
+        ],
+        "correct_index": 0,
+        "explanation": "The fraction is $\\frac{210}{360}=\\frac{7}{12}$. The circumference is $2\\pi\\cdot30=60\\pi$. Then $\\frac{7}{12}\\cdot60\\pi=35\\pi$. Using the area formula would give a much larger value.",
+        "misconceptions": [
+          "Used the diameter-style 120 instead of 60 in the circumference.",
+          "Used the area formula: $\\frac{7}{12}\\cdot900\\pi$ divided wrongly, mixing in $r^2$.",
+          "Used $\\pi r$ instead of $2\\pi r$, halving the answer."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sector-unknown-angle",
+        "prompt": "A sector of a circle with radius 6 cm has an area of $9\\pi$ square cm. What is its central angle?",
+        "options": [
+          "$90^\\circ$",
+          "$45^\\circ$",
+          "$180^\\circ$",
+          "$25^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "The whole circle has area $36\\pi$. The fraction is $\\frac{9\\pi}{36\\pi}=\\frac14$. Then $\\frac14\\cdot360=90^\\circ$. Using $r=3$ by mistake would give a different angle.",
+        "misconceptions": [
+          "Halved the correct fraction by using the wrong whole area.",
+          "Used $\\frac{9\\pi}{18\\pi}$, comparing with $\\pi d$ or $3\\pi r$ type value.",
+          "Divided 9 by 36 and multiplied by 100 instead of 360."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "9/36*360",
+          "options": [
+            "90",
+            "45",
+            "180",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sector-unknown-angle",
+        "prompt": "A curved garden edge is an arc $5\\pi$ m long on a circle with radius 9 m. What is the central angle?",
+        "options": [
+          "$100^\\circ$",
+          "$200^\\circ$",
+          "$50^\\circ$",
+          "$180^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "The full circumference is $2\\pi\\cdot9=18\\pi$. The fraction is $\\frac{5\\pi}{18\\pi}=\\frac{5}{18}$. Then $\\frac{5}{18}\\cdot360=100^\\circ$. Using $\\pi r$ as the whole would give $200^\\circ$.",
+        "misconceptions": [
+          "Used $\\pi r = 9\\pi$ as the whole circle, not $2\\pi r$.",
+          "Used $\\frac{5}{36}$, a wrong whole, and got half the angle... then mixed up.",
+          "Used the area $81\\pi$ as the whole value."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-sector-unknown-angle",
+        "prompt": "A sector has a central angle of $120^\\circ$ and an area of $48\\pi$ square inches. What is the radius?",
+        "options": [
+          "12 inches",
+          "6 inches",
+          "24 inches",
+          "16 inches"
+        ],
+        "correct_index": 0,
+        "explanation": "The fraction is $\\frac{120}{360}=\\frac13$. So $\\frac13\\pi r^2=48\\pi$, which gives $r^2=144$. Then $r=12$. Forgetting to take the square root gives 144, and stopping at $r^2=48$ is also a trap.",
+        "misconceptions": [
+          "Divided 144 by 24 instead of taking the square root.",
+          "Doubled the radius after solving.",
+          "Used $\\frac{1}{3}\\pi r=48\\pi$ and got $r=144$ then divided wrongly to 16."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "sqrt(48*3)",
+          "options": [
+            "12",
+            "6",
+            "24",
+            "16"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "0474f14cfa9a9593e3491811a5694b80",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

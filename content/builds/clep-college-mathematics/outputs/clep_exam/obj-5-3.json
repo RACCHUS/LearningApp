@@ -1,0 +1,71 @@
+{
+  "item": "obj-5-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-pythagorean-applications",
+        "prompt": "A hiker walks 8 km east and then 15 km north. How far is she from her starting point in a straight line, to the nearest tenth of a kilometer?",
+        "options": [
+          "17.0 km",
+          "23.0 km",
+          "12.7 km",
+          "13.0 km"
+        ],
+        "correct_index": 0,
+        "explanation": "The east and north paths are the legs of a right triangle, and the straight line is the hypotenuse. Then $\\sqrt{8^2+15^2}=\\sqrt{289}=17$. Adding the legs to get 23 km is the most tempting mistake, because it gives the walking distance, not the straight-line distance.",
+        "misconceptions": [
+          "Added the two legs and did not use the theorem",
+          "Subtracted the squares instead of adding them: $\\sqrt{225-64}$",
+          "Took the difference of the legs plus a guess; did not square and add"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "sqrt(8**2+15**2)",
+          "options": [
+            "17.0",
+            "23.0",
+            "12.7",
+            "13.0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-right-triangle-test",
+        "prompt": "A worker measures three sides of a triangular plot: 11 m, 60 m and 61 m. Which statement is true?",
+        "options": [
+          "It is a right triangle, because $11^2+60^2=61^2$.",
+          "It is not a right triangle, because $11^2+60^2\\neq 61^2$.",
+          "It is a right triangle, because $11+60=71$ is more than 61.",
+          "It is not a right triangle, because no side is 90 m."
+        ],
+        "correct_index": 0,
+        "explanation": "Square the two smaller sides and add: $121+3600=3721$. The longest side squared is $61^2=3721$. They match, so the plot is a right triangle. Checking only that the sum of the sides is larger than 61 does not test for a right angle.",
+        "misconceptions": [
+          "Made an arithmetic slip in the squares and decided they do not match",
+          "Used the sum of lengths, which only shows a triangle exists, not a right angle",
+          "Thought a side must equal 90 to get a right angle"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "413e042b58e909d8ec207f03affc5ea0",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

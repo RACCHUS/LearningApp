@@ -1,0 +1,216 @@
+{
+  "item": "obj-4-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-compound-interest-formula",
+        "prompt": "You deposit $1500 at 4% interest compounded quarterly. You leave it for 3 years. What is the amount, to the nearest cent?",
+        "options": [
+          "$1690.24",
+          "$2401.55",
+          "$1687.30",
+          "$1545.45"
+        ],
+        "correct_index": 0,
+        "explanation": "Quarterly means n = 4, so the rate each period is 0.04/4 = 0.01 and there are 4 × 3 = 12 periods. A = 1500(1.01)^12 ≈ $1690.24. Using the full 4% each period gives $2401.55, which is the most tempting slip.",
+        "misconceptions": [
+          "Used the full yearly rate 0.04 for each of the 12 quarters instead of dividing by 4.",
+          "Compounded only once a year for 3 years, ignoring the quarterly periods.",
+          "Used the quarterly rate but only 3 periods instead of 12."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1500*(1+0.04/4)**12",
+          "options": [
+            "1690.24",
+            "2401.55",
+            "1687.30",
+            "1545.45"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compound-interest-formula",
+        "prompt": "You invest $2500 at 3% interest compounded daily (365 times a year) for 2 years. What is the amount, to the nearest dollar?",
+        "options": [
+          "$2655",
+          "$2650",
+          "$2652",
+          "$2500"
+        ],
+        "correct_index": 0,
+        "explanation": "Use A = P(1 + r/n)^(nt) with n = 365 and t = 2. A = 2500(1 + 0.03/365)^730 ≈ $2655. Simple interest would give only $2650, because it does not let interest earn interest.",
+        "misconceptions": [
+          "Used simple interest: 3% of $2500 for 2 years, so no interest on interest.",
+          "Compounded only yearly: 2500(1.03)^2.",
+          "Used the daily rate for only 2 periods, so almost no growth."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2500*(1+0.03/365)**730",
+          "options": [
+            "2655",
+            "2650",
+            "2652",
+            "2500"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "You invest $6000 at 3.5% compounded continuously for 5 years. What is the amount, to the nearest dollar?",
+        "options": [
+          "$7147",
+          "$7126",
+          "$7050",
+          "$8514"
+        ],
+        "correct_index": 0,
+        "explanation": "Use A = Pe^(rt) with r = 0.035 and t = 5. So A = 6000e^0.175 ≈ $7147. Yearly compounding gives the smaller amount $7126.",
+        "misconceptions": [
+          "Used yearly compounding 6000(1.035)^5 instead of continuous.",
+          "Used simple interest: 6000(1 + 0.035 × 5).",
+          "Used t = 10 instead of 5 in the exponent."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "6000*exp(0.035*5)",
+          "options": [
+            "7147",
+            "7126",
+            "7050",
+            "8514"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "Money grows at 7% per year compounded continuously. About how many years does it take to double?",
+        "options": [
+          "9.90",
+          "14.29",
+          "28.57",
+          "0.10"
+        ],
+        "correct_index": 0,
+        "explanation": "Set 2 = e^(0.07t). Taking ln gives t = ln 2 / 0.07 ≈ 9.90 years. Dividing 1 by 0.07 forgets the ln 2 step and gives 14.29.",
+        "misconceptions": [
+          "Used 1/r and forgot the natural log of 2.",
+          "Used 2/r instead of ln 2 / r.",
+          "Divided the rate by ln 2 instead of ln 2 by the rate."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(2)/0.07",
+          "options": [
+            "9.90",
+            "14.29",
+            "28.57",
+            "0.10"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "A chemical decays by N = N0·e^(-0.035t), where t is in days. About how many days is its half-life?",
+        "options": [
+          "19.8",
+          "28.6",
+          "57.1",
+          "0.05"
+        ],
+        "correct_index": 0,
+        "explanation": "Half-life solves 1/2 = e^(-0.035t). So t = ln 2 / 0.035 ≈ 19.8 days. Using 1/k gives 28.6, which skips the ln 2 step.",
+        "misconceptions": [
+          "Used 1/k and forgot the natural log of 2.",
+          "Used 2/k instead of ln 2 / k.",
+          "Divided k by ln 2 instead of ln 2 by k."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(2)/0.035",
+          "options": [
+            "19.8",
+            "28.6",
+            "57.1",
+            "0.05"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-compounding",
+        "prompt": "The same sum earns 5% for 4 years. First it is compounded monthly. Then it is compounded daily. What happens to the final amount?",
+        "options": [
+          "It rises by a small amount.",
+          "It rises by a large amount.",
+          "It stays exactly the same.",
+          "It goes down."
+        ],
+        "correct_index": 0,
+        "explanation": "More compounding periods give a larger amount, but the gains get smaller each time. Going from monthly to daily adds only a little, because the amount is already close to the continuous limit.",
+        "misconceptions": [
+          "Thought each extra compounding step gives a big jump instead of smaller gains.",
+          "Thought the number of compounding periods does not matter.",
+          "Thought more frequent compounding lowers the rate paid each time, so the total falls."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-compounding",
+        "prompt": "You invest $10,000 at 5% for 1 year. How much more interest do you earn with continuous compounding than with yearly compounding?",
+        "options": [
+          "$12.71",
+          "$50.00",
+          "$512.71",
+          "$6.35"
+        ],
+        "correct_index": 0,
+        "explanation": "Continuous: 10000e^0.05 ≈ $10,512.71. Yearly: 10000(1.05) = $10,500. The difference is about $12.71. The $512.71 option is the total continuous interest, not the extra amount.",
+        "misconceptions": [
+          "Gave the yearly interest, not the difference.",
+          "Gave the total continuous interest instead of the difference.",
+          "Halved the difference by mistake."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "10000*exp(0.05)-10000*1.05",
+          "options": [
+            "12.71",
+            "50.00",
+            "512.71",
+            "6.35"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "dfcdafb2ca780e2c488d9e9c5e142e5d",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

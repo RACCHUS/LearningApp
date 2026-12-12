@@ -1,0 +1,176 @@
+{
+  "item": "obj-6-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-logical-statement",
+        "prompt": "Which of these sentences is a statement that is true?",
+        "options": [
+          "Please close the door.",
+          "A triangle has three sides.",
+          "Is 9 an odd number?",
+          "Blue is the best color."
+        ],
+        "correct_index": 1,
+        "explanation": "A triangle has three sides is a fact, so it is true or false, and it is true. A command, a question and an opinion are not statements.",
+        "misconceptions": [
+          "A command is not true or false, so it is not a statement.",
+          "A question is not true or false, so it is not a statement.",
+          "An opinion has no single truth value, so it is not a statement."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negation",
+        "prompt": "A clerk says: 'Some of the boxes are damaged.' Which sentence is the negation?",
+        "options": [
+          "Some of the boxes are not damaged.",
+          "All of the boxes are damaged.",
+          "None of the boxes are damaged.",
+          "All of the boxes are not damaged at once."
+        ],
+        "correct_index": 2,
+        "explanation": "The negation of 'some are damaged' is 'none are damaged'. Saying some are not damaged can be true at the same time as the original, so it is not a negation.",
+        "misconceptions": [
+          "Confuses the negation of some with 'some are not'; both can be true together.",
+          "Changes some to all, which does not give the opposite truth value.",
+          "Vague wording that does not say none are damaged."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-conjunction-disjunction",
+        "prompt": "Let p be 'May has 31 days' (true) and q be 'A week has 8 days' (false). Which statement is true?",
+        "options": [
+          "p and q",
+          "p and not p",
+          "not p or q",
+          "p or q"
+        ],
+        "correct_index": 3,
+        "explanation": "An or statement is true when at least one part is true. Here p is true, so p or q is true. The and statement fails because q is false.",
+        "misconceptions": [
+          "Thinks and is true if one part is true.",
+          "Thinks a statement and its negation can both be true.",
+          "Forgets that not p is false and q is false, so both parts are false."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-truth-tables",
+        "prompt": "For the statement $\\neg(p\\vee q)$, what are the truth values in the rows $(p,q)$ = TT, TF, FT, FF?",
+        "options": [
+          "F, F, F, T",
+          "F, T, T, T",
+          "T, F, F, F",
+          "T, T, T, F"
+        ],
+        "correct_index": 0,
+        "explanation": "p or q is T, T, T, F in those rows. Negating flips each value to F, F, F, T. Only when both p and q are false is the negation true.",
+        "misconceptions": [
+          "This is the table for not (p and q).",
+          "This is the table for p or q with the first row negated wrongly; it only flips the first row.",
+          "This is the table for p or q, with no negation applied."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negate-quantified-statements",
+        "prompt": "An office rule says: 'Every employee has a badge and a key.' Which sentence is the negation?",
+        "options": [
+          "Some employee has no badge and no key.",
+          "No employee has a badge or a key.",
+          "Some employee has no badge or has no key.",
+          "Every employee has no badge or no key."
+        ],
+        "correct_index": 2,
+        "explanation": "Negate all to 'some ... not', and swap and with or. So some employee lacks a badge or lacks a key. Keeping and gives a statement that is too strong.",
+        "misconceptions": [
+          "Keeps and instead of changing it to or.",
+          "Changes all to none, which is too strong.",
+          "Keeps the word every, so it is not the opposite."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negate-quantified-statements",
+        "prompt": "Which sentence is the negation of 'It is not raining and it is not windy'?",
+        "options": [
+          "It is raining and it is windy.",
+          "It is raining or it is windy.",
+          "It is not raining or it is not windy.",
+          "It is not raining and it is windy."
+        ],
+        "correct_index": 1,
+        "explanation": "De Morgan: not (A and B) is not A or not B. Here A is 'not raining', so its negation is 'raining'. The result is: it is raining or it is windy.",
+        "misconceptions": [
+          "Negates each part but keeps and.",
+          "Swaps and to or but forgets to negate the parts.",
+          "Negates only one part and keeps and."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-truth-tables",
+        "prompt": "A table has 4 statements p, q, r and s. How many rows does it need?",
+        "options": [
+          "8",
+          "16",
+          "12",
+          "4"
+        ],
+        "correct_index": 1,
+        "explanation": "A table for n statements has $2^n$ rows. With 4 statements, $2^4=16$ rows. Counting 4 times 2 or 4 times 3 gives wrong totals.",
+        "misconceptions": [
+          "Uses 2^3, the count for three statements.",
+          "Multiplies 4 by 3.",
+          "Uses the number of statements as the number of rows."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": {
+          "expression": "2**4",
+          "options": [
+            "8",
+            "16",
+            "12",
+            "4"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "cad4c9dc2fb8021ba13fa9b82ce07eb7",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

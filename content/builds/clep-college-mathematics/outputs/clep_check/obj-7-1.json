@@ -1,0 +1,170 @@
+{
+  "item": "obj-7-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-real-number-subsets",
+        "prompt": "A store clerk records a temperature of $-4$ degrees in the freezer. Which list names every set that contains $-4$?",
+        "options": [
+          "Integers, rational numbers, real numbers",
+          "Whole numbers, integers, rational numbers",
+          "Natural numbers, integers, real numbers",
+          "Integers, irrational numbers, real numbers"
+        ],
+        "correct_index": 0,
+        "explanation": "$-4$ is a negative whole-number value, so it is an integer. Every integer can be written as a fraction like $\\frac{-4}{1}$, so it is rational and real. It is not whole or natural, because those sets have no negatives.",
+        "misconceptions": [
+          "Thinks whole numbers include negatives.",
+          "Thinks natural numbers include negatives and forgets it is rational.",
+          "Thinks a negative number must be irrational."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-real-number-subsets",
+        "prompt": "Which number is a whole number but NOT a natural number?",
+        "options": [
+          "$0$",
+          "$1$",
+          "$-1$",
+          "$\\frac{1}{2}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Whole numbers are the natural numbers plus 0. So 0 is whole but not natural. The number $1$ is both, $-1$ is only an integer, and $\\frac{1}{2}$ is only rational.",
+        "misconceptions": [
+          "Thinks 1 is not a natural number.",
+          "Thinks negatives are whole numbers.",
+          "Thinks fractions are whole numbers."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "A carpenter cuts boards with these lengths in feet. Which length is irrational?",
+        "options": [
+          "$\\sqrt{20}$",
+          "$\\sqrt{36}$",
+          "$0.125$",
+          "$0.\\overline{27}$"
+        ],
+        "correct_index": 0,
+        "explanation": "20 is not a perfect square, so $\\sqrt{20}$ never ends or repeats and is irrational. $\\sqrt{36}=6$ is an integer. $0.125$ ends, and $0.\\overline{27}$ repeats, so both are rational.",
+        "misconceptions": [
+          "Thinks any square root is irrational.",
+          "Thinks a decimal with several digits is irrational.",
+          "Thinks a repeating decimal is irrational."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "A decimal begins $0.1010010001\\ldots$, with one more zero each time before the next 1. It never repeats in a pattern. What kind of number is it?",
+        "options": [
+          "Irrational, because it never ends or repeats",
+          "Rational, because it has a pattern",
+          "Rational, because it uses only 0 and 1",
+          "An integer, because it is less than 1"
+        ],
+        "correct_index": 0,
+        "explanation": "The number of zeros grows each time, so no block of digits repeats forever. A decimal that never ends and never repeats is irrational. Having some pattern is not the same as repeating.",
+        "misconceptions": [
+          "Confuses any pattern with a repeating block.",
+          "Thinks few different digits make it rational.",
+          "Thinks numbers below 1 are integers."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "A student says $\\pi$ is rational because a calculator shows $3.14159265$, which ends. What is the best reply?",
+        "options": [
+          "The calculator rounds; the true decimal of $\\pi$ never ends or repeats",
+          "$\\pi$ is rational because $\\frac{22}{7}$ equals it exactly",
+          "$\\pi$ is an integer because it is near 3",
+          "$\\pi$ is rational because it is a real number"
+        ],
+        "correct_index": 0,
+        "explanation": "A calculator shows only some digits of $\\pi$. The full decimal never ends and never repeats, so $\\pi$ is irrational. The fraction $\\frac{22}{7}$ is only close to $\\pi$, not equal.",
+        "misconceptions": [
+          "Thinks an approximate fraction equals pi.",
+          "Thinks rounding to 3 makes it an integer.",
+          "Thinks all real numbers are rational."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "Which number is a counterexample to the statement 'Every rational number is an integer'?",
+        "options": [
+          "$\\frac{3}{4}$",
+          "$-6$",
+          "$\\sqrt{16}$",
+          "$\\pi$"
+        ],
+        "correct_index": 0,
+        "explanation": "A counterexample must be rational but not an integer. $\\frac{3}{4}$ is a fraction of integers, so it is rational, but it is not an integer. $-6$ and $\\sqrt{16}=4$ are integers, and $\\pi$ is not rational.",
+        "misconceptions": [
+          "Picks a rational number that is an integer, so it does not disprove the claim.",
+          "Does not see that the square root of 16 is 4, an integer.",
+          "Picks an irrational number, which is not rational."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "Which statement is true?",
+        "options": [
+          "Every integer is a rational number.",
+          "Every rational number is a whole number.",
+          "Some irrational numbers are fractions of integers.",
+          "Every real number is rational."
+        ],
+        "correct_index": 0,
+        "explanation": "Any integer $n$ can be written as $\\frac{n}{1}$, so every integer is rational. Rational numbers like $\\frac{1}{2}$ are not whole. Irrational numbers cannot be fractions, and $\\sqrt{2}$ is real but not rational.",
+        "misconceptions": [
+          "Ignores fractions and negative rational numbers.",
+          "Thinks some irrational numbers can be fractions.",
+          "Forgets irrational numbers are real too."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[6]: repeats a question the learner has already seen"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "764daf747392cd4a5f7283f4dec2404b",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

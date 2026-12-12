@@ -28,6 +28,8 @@ Checks every file in content/held_out/:
     three distinct options, no "all/none of the above" options, a written
     reason the key is the single best answer, no 8-word run of the prompt
     taken from the lessons, and the key is not usually the longest option;
+  * rounding: ``verify: {expression, round_to: n, options}`` keys the answer
+    rounded to n decimal places, for options that show a rounded number;
   * mathematics, with sympy (numbers, logarithms, complex numbers, real
     solution sets and intervals, inverses, even/odd): the keyed numeric
     value or option is right and
@@ -297,7 +299,13 @@ def keyed_value(item: dict) -> sp.Expr | None:
     """The mathematically correct answer the verify block describes."""
     v = item.get("verify") or {}
     if "expression" in v:
-        return option_value(v, v["expression"])
+        value = option_value(v, v["expression"])
+        if "round_to" in v:
+            # The options show the answer rounded to this many decimal places
+            # ("About 81.7 inches" for 2*pi*13), so the key is the rounded value.
+            places = int(v["round_to"])
+            value = sp.Rational(str(round(sp.N(value, 30), places)))
+        return value
     sheet = v.get("spreadsheet")
     if sheet:
         if "cell_count_of" in sheet:

@@ -1,0 +1,71 @@
+{
+  "item": "obj-4-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-profit-loss-amount",
+        "prompt": "A florist buys 25 plants for $6 each. She sells 18 plants for $11 each. She sells the other 7 plants for $4 each. What is her total profit or loss?",
+        "options": [
+          "Profit of $76",
+          "Profit of $48",
+          "Loss of $76",
+          "Profit of $226"
+        ],
+        "correct_index": 0,
+        "explanation": "Cost is $25\\times 6=150$ dollars. Sales are $18\\times 11=198$ plus $7\\times 4=28$, which is $226$ dollars. Profit is $226-150=76$ dollars. Giving $226$ forgets to subtract the cost.",
+        "misconceptions": [
+          "Ignores the 7 plants sold at $4 and uses only part of the sales, or subtracts the wrong total",
+          "Reverses the subtraction, so a profit looks like a loss",
+          "Reports total sales and forgets to subtract the cost"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "18*11+7*4-25*6",
+          "options": [
+            "76",
+            "48",
+            "-76",
+            "226"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-deals",
+        "prompt": "Deal 1: a dealer buys a TV for $400 and sells it for $460. Deal 2: a dealer buys a radio for $50 and sells it for $65. Which statement is true?",
+        "options": [
+          "Deal 1 has the greater profit in dollars, and Deal 2 has the greater percent profit.",
+          "Deal 1 has the greater profit in dollars and the greater percent profit.",
+          "Deal 2 has the greater profit in dollars and the greater percent profit.",
+          "Both deals have the same percent profit."
+        ],
+        "correct_index": 0,
+        "explanation": "Deal 1 profit is $60$ dollars, which is $60/400=15\\%$ of cost. Deal 2 profit is $15$ dollars, which is $15/50=30\\%$ of cost. So Deal 1 is greater in dollars, but Deal 2 is greater in percent. Looking only at dollars hides this.",
+        "misconceptions": [
+          "Assumes the larger dollar profit must also be the larger percent",
+          "Mixes up which deal has the larger profit in dollars",
+          "Thinks the profits are equal because both are about one fifth or less, without dividing by cost"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "531a843b102f863bbec428021dcefe91",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

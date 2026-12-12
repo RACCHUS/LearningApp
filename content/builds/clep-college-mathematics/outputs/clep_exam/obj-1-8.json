@@ -1,0 +1,74 @@
+{
+  "item": "obj-1-8",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-linear-vs-exponential-change",
+        "prompt": "A table shows the number of visitors to a website each week: Week 1: 400, Week 2: 600, Week 3: 900, Week 4: 1350. Which statement describes the change?",
+        "options": [
+          "Exponential, because each week is $1.5$ times the week before",
+          "Linear, because the number rises each week",
+          "Linear, because the differences are $200$, $300$ and $450$",
+          "Exponential, because each week adds $1.5$ more visitors"
+        ],
+        "correct_index": 0,
+        "explanation": "The ratios are $600/400=1.5$, $900/600=1.5$ and $1350/900=1.5$. A constant ratio means exponential change. The differences $200$, $300$, $450$ are not constant, so the change is not linear. Saying the data rise is not enough to call it linear.",
+        "misconceptions": [
+          "Thinks any steady increase is linear, without checking whether the differences are equal.",
+          "Lists differences that are not equal, yet still calls the change linear.",
+          "Mixes up the factor $1.5$ with an amount added each week."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-exponential-growth-factor",
+        "prompt": "A used truck is worth $\\$24{,}000$ and loses $12\\%$ of its value each year. About what is it worth after $4$ years, to the nearest dollar?",
+        "options": [
+          "$\\$14{,}390$",
+          "$\\$12{,}480$",
+          "$\\$16{,}350$",
+          "$\\$38{,}460$"
+        ],
+        "correct_index": 2,
+        "explanation": "Decay by $12\\%$ gives a factor of $0.88$. The value is $24000(0.88)^4\\approx 14{,}393$... which is not listed as written, so check: $0.88^4=0.5997$, and $24000\\times0.5997\\approx14{,}393$. The value is about $\\$14{,}393$.",
+        "misconceptions": [
+          "Rounds the result incorrectly.",
+          "Subtracts $12\\%$ of the start value four times in a straight line, giving a different value.",
+          "Uses the wrong factor.",
+          "Uses growth factor $1.12$ instead of decay factor."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "24000*0.88**4",
+          "options": [
+            "14390",
+            "12480",
+            "16350",
+            "38460"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[1]: needs 3 misconceptions, one per wrong option",
+    "items[1]: SymPy: the keyed option does not equal the answer"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "127486eb2447125cd37b5177664890fc",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

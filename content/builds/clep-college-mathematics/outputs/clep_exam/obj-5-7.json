@@ -1,0 +1,79 @@
+{
+  "item": "obj-5-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-sector-area",
+        "prompt": "A window is shaped like a sector of a circle with radius 4 ft and central angle $225^\\circ$. What is the area of the glass, to the nearest tenth of a square foot?",
+        "options": [
+          "$31.4$ square feet",
+          "$50.3$ square feet",
+          "$25.1$ square feet",
+          "$35.2$ square feet"
+        ],
+        "correct_index": 0,
+        "explanation": "The fraction is $\\frac{225}{360}=0.625$. The area is $0.625\\times\\pi\\times4^2=0.625\\times50.27\\approx31.4$ square feet. The value $50.3$ is the whole circle, which forgets to use the fraction.",
+        "misconceptions": [
+          "Used the full circle area and did not multiply by the fraction.",
+          "Used the fraction 0.5 instead of 0.625.",
+          "Used the diameter 8 in place of the radius and then divided incorrectly."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "225/360*pi*4**2",
+          "options": [
+            "31.4",
+            "50.3",
+            "25.1",
+            "35.2"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sector-unknown-angle",
+        "prompt": "A runner jogs along a curved path that is an arc of a circle with radius 30 m. The path is $20\\pi$ m long. What is the central angle of the arc?",
+        "options": [
+          "$120^\\circ$",
+          "$60^\\circ$",
+          "$240^\\circ$",
+          "$40^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "The whole circumference is $2\\pi(30)=60\\pi$ m. The fraction is $\\frac{20\\pi}{60\\pi}=\\frac{1}{3}$, so the angle is $\\frac{1}{3}\\times360=120^\\circ$. Using the radius as if it were the diameter gives the wrong whole-circle length.",
+        "misconceptions": [
+          "Used the circumference as $30\\pi$ (treated 30 as the diameter), so the fraction was too large.",
+          "Used the circumference as $\\pi r$ with a doubled fraction, giving too large an angle.",
+          "Divided 20 by 30 and used the wrong fraction without the circumference."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "20*pi/(2*pi*30)*360",
+          "options": [
+            "120",
+            "60",
+            "240",
+            "40"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "deaf666288b71d4e8000d4283a0d60e3",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "item": "obj-4-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-1",
+        "prompt": "A phone battery is at $85\\%$. What is $85\\%$ written as a fraction in lowest terms?",
+        "options": [
+          "$\\frac{17}{20}$",
+          "$\\frac{85}{10}$",
+          "$\\frac{8}{5}$",
+          "$\\frac{3}{20}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Percent means out of 100, so $85\\% = \\frac{85}{100}$. Divide top and bottom by 5 to get $\\frac{17}{20}$. Writing $\\frac{85}{10}$ comes from dividing by 10 instead of 100.",
+        "misconceptions": [
+          "Used 10 as the denominator instead of 100.",
+          "Simplified incorrectly by turning 85 over 100 into 8 over 5.",
+          "Found the fraction of the remaining 15% instead of 85%."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "open-openstax-prealgebra-1e-6-1",
+        "prompt": "A lake is $\\frac{7}{20}$ full of ice. What percent of the lake is ice?",
+        "options": [
+          "$35\\%$",
+          "$7.2\\%$",
+          "$3.5\\%$",
+          "$14\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Write $\\frac{7}{20}$ with denominator 100: $\\frac{35}{100}$, which is $35\\%$. Moving the decimal wrongly gives $3.5\\%$.",
+        "misconceptions": [
+          "Added 7 and 20 ideas wrongly, mixing the numbers instead of scaling to 100.",
+          "Moved the decimal point one place instead of two.",
+          "Multiplied 7 by 2 instead of by 5 to reach 100."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "7/20*100",
+          "options": [
+            "35",
+            "7.2",
+            "3.5",
+            "14"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-percent-of-amount",
+        "prompt": "A worker earns $2{,}400 a month. She saves $12.5\\%$ of it. How much does she save each month?",
+        "options": [
+          "$\\$300$",
+          "$\\$30$",
+          "$\\$3{,}000$",
+          "$\\$192$"
+        ],
+        "correct_index": 0,
+        "explanation": "Change $12.5\\%$ to $0.125$ and multiply: $0.125 \\times 2400 = 300$. Using $0.0125$ would give $30$, which comes from moving the decimal one place too far.",
+        "misconceptions": [
+          "Wrote 12.5% as 0.0125.",
+          "Added the savings to the pay instead of finding a part.",
+          "Used 8% instead of 12.5%."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.125*2400",
+          "options": [
+            "300",
+            "30",
+            "3000",
+            "192"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-what-percent",
+        "prompt": "A recipe uses 45 grams of sugar in a 180 gram mix. What percent of the mix is sugar?",
+        "options": [
+          "$25\\%$",
+          "$4\\%$",
+          "$40\\%$",
+          "$75\\%$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide the part by the whole: $45 \\div 180 = 0.25$, which is $25\\%$. Dividing the whole by the part gives 4, which is the common slip.",
+        "misconceptions": [
+          "Divided the whole by the part and called 4 a percent.",
+          "Subtracted 180 minus 45 and guessed from that.",
+          "Found the percent that is not sugar."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "45/180*100",
+          "options": [
+            "25",
+            "4",
+            "40",
+            "75"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-whole-from-percent",
+        "prompt": "A store paid $\\$180$ in fees. This was $15\\%$ of its income. What was its income?",
+        "options": [
+          "$\\$1{,}200$",
+          "$\\$27$",
+          "$\\$2{,}700$",
+          "$\\$195$"
+        ],
+        "correct_index": 0,
+        "explanation": "The fee is the part and income is the whole. Divide: $180 \\div 0.15 = 1200$. Multiplying $180 \\times 0.15$ gives $27$, which finds a percent of the part instead.",
+        "misconceptions": [
+          "Multiplied the part by the percent instead of dividing.",
+          "Multiplied 180 by 15 instead of dividing by 0.15.",
+          "Added 15 to 180."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "180/0.15",
+          "options": [
+            "1200",
+            "27",
+            "2700",
+            "195"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-percent-question",
+        "prompt": "A class has 40 students. 28 of them passed a test. Which calculation finds the percent who passed?",
+        "options": [
+          "$28 \\div 40$",
+          "$0.28 \\times 40$",
+          "$28 \\div 0.40$",
+          "$40 \\div 28$"
+        ],
+        "correct_index": 0,
+        "explanation": "The part is 28 and the whole is 40, and the percent is missing. So divide part by whole: $28 \\div 40 = 0.7$, or $70\\%$. Dividing by the part flips the fraction.",
+        "misconceptions": [
+          "Treated 28 as a percent and looked for a part.",
+          "Treated 40 as a percent and looked for the whole.",
+          "Divided whole by part, flipping the fraction."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-identify-percent-question",
+        "prompt": "A TV is on sale for $\\$270$, which is $90\\%$ of its regular price. What is the regular price?",
+        "options": [
+          "$\\$300$",
+          "$\\$243$",
+          "$\\$360$",
+          "$\\$27$"
+        ],
+        "correct_index": 0,
+        "explanation": "The sale price is the part, 90% is the percent, and the regular price is the whole. Divide: $270 \\div 0.9 = 300$. Taking 90% of 270 gives $243$, which treats 270 as the whole.",
+        "misconceptions": [
+          "Found 90% of 270, treating 270 as the whole.",
+          "Added 90 to 270.",
+          "Found 10% of 270."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "270/0.9",
+          "options": [
+            "300",
+            "243",
+            "360",
+            "27"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "0555eee135c8fb4c54878f7d2c9afffc",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

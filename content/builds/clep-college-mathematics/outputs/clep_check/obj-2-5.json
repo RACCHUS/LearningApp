@@ -1,0 +1,208 @@
+{
+  "item": "obj-2-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-conditional-probability",
+        "prompt": "A clinic records 80 patients. Of the 30 patients who got a flu shot, 3 caught the flu. Of the 50 patients who did not get a shot, 15 caught the flu. A patient is chosen at random. Given that the patient caught the flu, what is the probability the patient got a shot?",
+        "options": [
+          "$\\frac{3}{18}$",
+          "$\\frac{3}{30}$",
+          "$\\frac{3}{80}$",
+          "$\\frac{15}{18}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Restrict to patients who caught the flu: 3 + 15 = 18. Of these, 3 got a shot, so the probability is 3/18. The tempting answer 3/30 uses the shot group as the given instead of the flu group.",
+        "misconceptions": [
+          "Used the shot group as the given instead of the flu group.",
+          "Divided by the total of 80 instead of the given group.",
+          "Found the share who did not get a shot, not those who did."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3/18",
+          "options": [
+            "3/18",
+            "3/30",
+            "3/80",
+            "15/18"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-conditional-probability",
+        "prompt": "For a company, $P(\\text{late}) = 0.20$ and $P(\\text{late and rain}) = 0.08$. Also $P(\\text{rain}) = 0.40$. What is the probability a delivery is late, given that it rains?",
+        "options": [
+          "$0.20$",
+          "$0.08$",
+          "$0.50$",
+          "$0.32$"
+        ],
+        "correct_index": 0,
+        "explanation": "Use P(late | rain) = 0.08 / 0.40 = 0.20. Rain is the given, so divide by P(rain). Dividing by P(late) instead gives 0.40, and 0.50 comes from a different slip.",
+        "misconceptions": [
+          "Gave the joint probability without dividing by the given.",
+          "Divided 0.20 by 0.40, using the wrong events.",
+          "Subtracted 0.40 - 0.08 instead of dividing."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.08/0.40",
+          "options": [
+            "0.20",
+            "0.08",
+            "0.50",
+            "0.32"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-conditional-probability",
+        "prompt": "A box has 4 red pens and 6 black pens. Two pens are taken one after the other and not put back. What is the probability that the second pen is black, given that the first pen was black?",
+        "options": [
+          "$\\frac{5}{9}$",
+          "$\\frac{6}{10}$",
+          "$\\frac{6}{9}$",
+          "$\\frac{5}{10}$"
+        ],
+        "correct_index": 0,
+        "explanation": "After one black pen is removed, 9 pens remain and 5 are black. So the probability is 5/9. Using 6/10 ignores that the first pen was not put back.",
+        "misconceptions": [
+          "Ignored that the first pen was removed.",
+          "Removed a pen from the total but not from the black pens.",
+          "Removed a black pen but left the total at 10."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "5/9",
+          "options": [
+            "5/9",
+            "6/10",
+            "6/9",
+            "5/10"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-independent-events",
+        "prompt": "A fair die is rolled and a fair coin is tossed. What is the probability of rolling a 6 and getting tails?",
+        "options": [
+          "$\\frac{1}{12}$",
+          "$\\frac{2}{3}$",
+          "$\\frac{1}{8}$",
+          "$\\frac{7}{12}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The die and coin do not affect each other, so multiply: 1/6 × 1/2 = 1/12. Adding the probabilities is the common slip and gives 2/3.",
+        "misconceptions": [
+          "Added 1/6 and 1/2 instead of multiplying.",
+          "Used 1/8 by mixing up the number of die faces.",
+          "Added the probabilities and subtracted the product."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(1,6)*Rational(1,2)",
+          "options": [
+            "Rational(1,12)",
+            "Rational(2,3)",
+            "Rational(1,8)",
+            "Rational(7,12)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-independent-events",
+        "prompt": "In a group of 200 adults, 80 wear glasses. Of the 50 left-handed adults, 20 wear glasses. Is wearing glasses independent of being left-handed?",
+        "options": [
+          "Yes, because 20/50 equals 80/200",
+          "No, because 20 is not equal to 80",
+          "No, because 20/50 is more than 20/200",
+          "Yes, because 50 is less than 80"
+        ],
+        "correct_index": 0,
+        "explanation": "Independent means P(glasses | left-handed) = P(glasses). Here 20/50 = 0.4 and 80/200 = 0.4, so they are equal and the events are independent. Comparing raw counts does not test this.",
+        "misconceptions": [
+          "Compared counts instead of probabilities.",
+          "Compared to the wrong total, not the whole group.",
+          "Compared group sizes, which says nothing about independence."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-independent-events",
+        "prompt": "A machine part passes test 1 with probability 0.9. It passes test 2 with probability 0.8. The tests are independent. What is the probability the part passes both tests?",
+        "options": [
+          "$0.72$",
+          "$0.85$",
+          "$0.98$",
+          "$0.17$"
+        ],
+        "correct_index": 0,
+        "explanation": "For independent events, multiply: 0.9 × 0.8 = 0.72. The average, 0.85, is a common wrong idea.",
+        "misconceptions": [
+          "Averaged the two probabilities.",
+          "Used P(A) + P(B) - P(A)P(B), which is the chance of passing at least one.",
+          "Subtracted the probabilities."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.9*0.8",
+          "options": [
+            "0.72",
+            "0.85",
+            "0.98",
+            "0.17"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-independent-vs-exclusive",
+        "prompt": "A worker is picked at random. Event A: the worker is in sales, P(A) = 0.3. Event B: the worker is in IT, P(B) = 0.2. Each worker is in one department only. Which statement is correct?",
+        "options": [
+          "A and B are mutually exclusive, so they are not independent",
+          "A and B are mutually exclusive, so they are independent",
+          "A and B are independent because $0.3 \\times 0.2 = 0.06$",
+          "A and B are not mutually exclusive because both have positive probability"
+        ],
+        "correct_index": 0,
+        "explanation": "A worker cannot be in both departments, so P(A and B) = 0. Independence would need 0.3 × 0.2 = 0.06. Since 0 is not 0.06, the events are not independent.",
+        "misconceptions": [
+          "Thought exclusive events are automatically independent.",
+          "Multiplied the probabilities without checking the real joint probability of 0.",
+          "Thought positive probability means events can overlap."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "41264fbaecb1523422b6368c84a4fbf0",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

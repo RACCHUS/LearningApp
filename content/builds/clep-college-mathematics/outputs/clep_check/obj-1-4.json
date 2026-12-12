@@ -1,0 +1,168 @@
+{
+  "item": "obj-1-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-basic-function-graphs",
+        "prompt": "Which function has a graph that starts at the point (0, 0) and curves upward to the right, but only exists for x values that are 0 or larger?",
+        "options": [
+          "$f(x)=\\sqrt{x}$",
+          "$f(x)=x^2$",
+          "$f(x)=2^x$",
+          "$f(x)=\\log(x)$"
+        ],
+        "correct_index": 0,
+        "explanation": "The square root graph starts at (0, 0) and only exists for $x\\ge 0$. It rises slowly and bends over. $x^2$ exists for all x and has a U shape. The exponential graph starts at (0, 1). The log graph does not include x = 0.",
+        "misconceptions": [
+          "Thinks a parabola is limited to nonnegative x because its vertex is at the origin.",
+          "Thinks exponential growth passes through the origin, but $2^0=1$.",
+          "Thinks the log graph passes through the origin, but $\\log(1)=0$ and x=0 is not allowed."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-basic-function-graphs",
+        "prompt": "A piecewise function uses $f(x)=x+1$ for $x<2$ and $f(x)=5$ for $x\\ge 2$. What does its graph look like?",
+        "options": [
+          "A rising line that ends at x = 2, then a flat horizontal line at height 5",
+          "A rising line that continues past x = 2 with the same slope",
+          "A flat line at height 5, then a falling line",
+          "A U-shaped curve with its lowest point at x = 2"
+        ],
+        "correct_index": 0,
+        "explanation": "For $x<2$ the graph is a line with slope 1, reaching height 3 near x = 2. At $x=2$ the second piece starts, a horizontal line at 5. The pieces do not join, so there is a jump.",
+        "misconceptions": [
+          "Ignores the second piece and uses one formula everywhere.",
+          "Reverses the order of the pieces.",
+          "Thinks any change in formula makes a parabola."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-match-function-forms",
+        "prompt": "Which table matches $f(x)=3\\cdot 2^x$?",
+        "options": [
+          "x: 0, 1, 2, 3 and f(x): 3, 6, 12, 24",
+          "x: 0, 1, 2, 3 and f(x): 3, 6, 9, 12",
+          "x: 0, 1, 2, 3 and f(x): 6, 12, 24, 48",
+          "x: 0, 1, 2, 3 and f(x): 3, 5, 9, 17"
+        ],
+        "correct_index": 0,
+        "explanation": "At $x=0$, $f(0)=3\\cdot1=3$. Each step in x multiplies the output by 2, giving 3, 6, 12, 24. Adding 3 each time would be a linear pattern, not exponential.",
+        "misconceptions": [
+          "Treats the function as linear with slope 3 (adds instead of multiplies).",
+          "Starts at f(1) instead of f(0).",
+          "Uses a pattern of adding powers of 2 instead of multiplying by 2."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-intercepts",
+        "prompt": "What is the y-intercept of $f(x)=2x^2-5x+7$?",
+        "options": [
+          "7",
+          "$-5$",
+          "$\\frac{7}{2}$",
+          "0"
+        ],
+        "correct_index": 0,
+        "explanation": "The y-intercept is $f(0)$. Putting 0 in gives $2(0)-5(0)+7=7$. The graph crosses the y-axis at (0, 7).",
+        "misconceptions": [
+          "Picks the coefficient of x, thinking it is the intercept.",
+          "Divides the constant by the leading coefficient.",
+          "Confuses the y-intercept with an x-intercept and assumes the graph passes through the origin."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-function-intercepts",
+        "prompt": "What is the x-intercept of $f(x)=4x-10$?",
+        "options": [
+          "$x=2.5$",
+          "$x=-10$",
+          "$x=-2.5$",
+          "$x=6$"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $f(x)=0$: $4x-10=0$, so $4x=10$ and $x=2.5$. The graph meets the x-axis at (2.5, 0).",
+        "misconceptions": [
+          "Gives the y-intercept instead of the x-intercept.",
+          "Makes a sign error when moving 10 to the other side.",
+          "Subtracts 4 from 10 instead of dividing."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-extrema-intervals",
+        "prompt": "A graph rises from (-4, -2) to a peak at (0, 6), then falls to (3, 1) and keeps falling. Which statement is correct?",
+        "options": [
+          "The function has a local maximum at x = 0 and is decreasing for x > 0.",
+          "The function has a local minimum at x = 0 and is decreasing for x > 0.",
+          "The function has a local maximum at x = 6 and is increasing for x > 0.",
+          "The function is increasing for all x."
+        ],
+        "correct_index": 0,
+        "explanation": "A peak is a local maximum. The peak is at x = 0, where the output is 6. After the peak the graph falls, so the function is decreasing for x > 0.",
+        "misconceptions": [
+          "Mixes up peak and valley.",
+          "Gives the output value as the location of the peak and reverses the trend.",
+          "Looks only at the start of the graph and ignores the fall."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-function-context-meaning",
+        "prompt": "$H(t)$ is the height in feet of a drone $t$ seconds after takeoff. The graph of $H$ crosses the vertical axis at 12. What does this mean?",
+        "options": [
+          "The drone was 12 feet high at the start, when t = 0.",
+          "The drone hit the ground after 12 seconds.",
+          "The drone rises 12 feet each second.",
+          "The drone reached its highest point at 12 seconds."
+        ],
+        "correct_index": 0,
+        "explanation": "The vertical-axis crossing is $H(0)$, the output when time is 0. So the drone started at 12 feet. The 12 is a height in feet, not a time or a rate.",
+        "misconceptions": [
+          "Reads the 12 as an input time instead of an output height.",
+          "Confuses the intercept with a rate of change.",
+          "Thinks the intercept marks a maximum."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "1bb7ac48c65af0f598f176cec5cc4b5f",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

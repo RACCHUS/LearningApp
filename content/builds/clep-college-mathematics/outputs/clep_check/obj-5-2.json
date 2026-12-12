@@ -1,0 +1,224 @@
+{
+  "item": "obj-5-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-perimeter-polygons",
+        "prompt": "A triangular lot has sides of 35 ft, 48 ft and 29 ft. A worker puts a wire along every side. How many feet of wire does the worker need?",
+        "options": [
+          "112 ft",
+          "83 ft",
+          "77 ft",
+          "840 ft"
+        ],
+        "correct_index": 0,
+        "explanation": "Perimeter is the sum of all sides: 35 + 48 + 29 = 112 ft. Adding only two sides gives 83 ft, which leaves part of the lot without wire.",
+        "misconceptions": [
+          "Left out one side when adding",
+          "Added only the two shortest sides",
+          "Multiplied the sides instead of adding"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "35+48+29",
+          "options": [
+            "112",
+            "83",
+            "77",
+            "840"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-rect-parallelogram",
+        "prompt": "A parallelogram-shaped sign has a base of 15 in. Its slanted side is 10 in. The perpendicular height is 8 in. What is its area?",
+        "options": [
+          "120 in²",
+          "150 in²",
+          "80 in²",
+          "50 in²"
+        ],
+        "correct_index": 0,
+        "explanation": "Area of a parallelogram is base times perpendicular height: 15 × 8 = 120 in². Using the slanted side, 15 × 10 = 150, is the common mistake.",
+        "misconceptions": [
+          "Used the slanted side instead of the height",
+          "Multiplied the slanted side by the height",
+          "Added the three numbers' parts incorrectly"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "15*8",
+          "options": [
+            "120",
+            "150",
+            "80",
+            "50"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-triangle",
+        "prompt": "A triangular sail has a base of 9 m along the bottom. The matching height is 12 m. What is the area of the sail?",
+        "options": [
+          "54 m²",
+          "108 m²",
+          "21 m²",
+          "42 m²"
+        ],
+        "correct_index": 0,
+        "explanation": "Triangle area is one half times base times height: 0.5 × 9 × 12 = 54 m². Forgetting the one half gives 108 m².",
+        "misconceptions": [
+          "Forgot to take half",
+          "Added base and height",
+          "Halved the sum of base and height and doubled incorrectly"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.5*9*12",
+          "options": [
+            "54",
+            "108",
+            "21",
+            "42"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-trapezoid",
+        "prompt": "A trapezoid-shaped table top has parallel edges of 40 cm and 60 cm. The distance between them is 30 cm. The slanted edges are each 31 cm. What is the area?",
+        "options": [
+          "1,500 cm²",
+          "3,000 cm²",
+          "1,860 cm²",
+          "1,200 cm²"
+        ],
+        "correct_index": 0,
+        "explanation": "Use one half times the sum of the parallel sides times the height: 0.5 × (40 + 60) × 30 = 1,500 cm². Forgetting the half gives 3,000 cm².",
+        "misconceptions": [
+          "Forgot to take half",
+          "Used the slanted side as the height",
+          "Used only one parallel side with the height"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.5*(40+60)*30",
+          "options": [
+            "1500",
+            "3000",
+            "1860",
+            "1200"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-composite-polygon-area",
+        "prompt": "A hallway floor is a 12 ft by 5 ft rectangle. A right triangle with base 5 ft and height 4 ft is joined to one 5 ft end. Tile costs are not needed. What is the total floor area?",
+        "options": [
+          "70 ft²",
+          "80 ft²",
+          "60 ft²",
+          "65 ft²"
+        ],
+        "correct_index": 0,
+        "explanation": "Rectangle: 12 × 5 = 60 ft². Triangle: 0.5 × 5 × 4 = 10 ft². Add them to get 70 ft². Using the full 5 × 4 for the triangle gives 80 ft².",
+        "misconceptions": [
+          "Forgot to halve the triangle",
+          "Left out the triangle",
+          "Subtracted the triangle instead of adding"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "12*5+0.5*5*4",
+          "options": [
+            "70",
+            "80",
+            "60",
+            "65"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-missing-side-from-area-perimeter",
+        "prompt": "A triangle has an area of 60 cm². Its base is 15 cm. What is the matching height?",
+        "options": [
+          "8 cm",
+          "4 cm",
+          "16 cm",
+          "2 cm"
+        ],
+        "correct_index": 0,
+        "explanation": "Write 60 = 0.5 × 15 × h, so 60 = 7.5h and h = 8 cm. Dividing 60 by 15 without the half gives 4 cm.",
+        "misconceptions": [
+          "Ignored the one half when solving, 60 ÷ 15",
+          "Doubled the wrong way, 60 × 2 ÷ 15 then doubled again",
+          "Divided 15 by 60 times 8 incorrectly"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2*60/15",
+          "options": [
+            "8",
+            "4",
+            "16",
+            "2"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-missing-side-from-area-perimeter",
+        "prompt": "A trapezoid has area 90 m². Its parallel sides are 7 m and 11 m. What is the height?",
+        "options": [
+          "10 m",
+          "5 m",
+          "20 m",
+          "8.2 m"
+        ],
+        "correct_index": 0,
+        "explanation": "Write 90 = 0.5 × (7 + 11) × h, so 90 = 9h and h = 10 m. Forgetting the half gives 5 m.",
+        "misconceptions": [
+          "Forgot the half and divided 90 by 18",
+          "Divided 90 by 9 then doubled",
+          "Divided 90 by 11"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2*90/(7+11)",
+          "options": [
+            "10",
+            "5",
+            "20",
+            "8.2"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "7eda3501b9adba9c2c1a59065c11af28",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

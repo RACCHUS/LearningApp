@@ -1,0 +1,71 @@
+{
+  "item": "obj-6-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-subset-equal-sets",
+        "prompt": "A pizza shop has 5 toppings: mushrooms, onions, peppers, olives and sausage. A customer may pick any set of toppings, including none or all of them. How many different topping choices are possible?",
+        "options": [
+          "32",
+          "25",
+          "10",
+          "31"
+        ],
+        "correct_index": 0,
+        "explanation": "Each topping is either on the pizza or not. A set of 5 items has $2^5=32$ subsets, and the empty set (no toppings) and the full set both count. Answering 31 leaves out the empty set.",
+        "misconceptions": [
+          "Multiplies 5 by 5 instead of using 2 to the power 5.",
+          "Multiplies 5 by 2 instead of using 2 to the power 5.",
+          "Leaves out the empty set and counts only non-empty choices."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2**5",
+          "options": [
+            "32",
+            "25",
+            "10",
+            "31"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-venn-diagram-basics",
+        "prompt": "In a survey of 40 workers, set $B$ is the workers who bike to work and set $C$ is the workers who drive. No worker both bikes and drives. Which Venn diagram shows $B$ and $C$?",
+        "options": [
+          "Two circles inside the rectangle that do not touch",
+          "Two circles that cross each other",
+          "One circle fully inside the other circle",
+          "Two circles drawn exactly on top of each other"
+        ],
+        "correct_index": 0,
+        "explanation": "No worker is in both sets, so the sets are disjoint. Disjoint sets are drawn as separate circles that do not touch. Crossing circles would mean some workers both bike and drive.",
+        "misconceptions": [
+          "Crossing circles show a shared region, which means some elements are in both sets.",
+          "Nested circles mean one set is a subset of the other, which is not stated.",
+          "Identical circles mean the sets are equal, but these sets share nothing."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "73443f24124008d7b2f144f1b34c8a84",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

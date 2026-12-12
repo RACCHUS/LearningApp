@@ -581,6 +581,15 @@ class ItemSetTest(unittest.TestCase):
         self.assertEqual(cb.repair_output(pack, out), ["items[0]: dropped the keyed option's misconception slot"])
         self.assertEqual(q["misconceptions"], ["added wrong", "subtracted", "joined digits"])
 
+    def test_sound_questions_of_a_failed_set(self):
+        items = [self.question("k-one", "A?"), self.question("k-two", "B?"), self.question("k-one", "C?")]
+        record = {"status": "failed", "output": {"items": items},
+                  "problems": ["items[1]: SymPy: the keyed option does not equal the answer", "4 questions, asked for 3"]}
+        self.assertEqual([n for n, _ in cb.sound_questions(record)], [0, 2])
+        record["problems"].append("concepts with no question: ['k-three']")
+        self.assertEqual(cb.sound_questions(record), [])
+        self.assertEqual(len(cb.sound_questions({"status": "accepted", "output": {"items": items}})), 3)
+
     def test_blind_items_split_a_set_into_questions(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "outputs" / "clep_check"
@@ -598,12 +607,18 @@ class ItemSetTest(unittest.TestCase):
         import clep_math_item_inputs as inputs  # noqa: PLC0415
 
         build = ROOT / "content/builds/clep-college-mathematics"
+        ledger = cb.load_ledger(build)
         for pack, text in inputs.render().items():
-            self.assertEqual((build / "inputs" / f"{pack}.yaml").read_text(encoding="utf-8").replace("\r\n", "\n"),
-                             text, f"{pack}: run python tool/clep_math_item_inputs.py")
             lessons = cb.load_items(build / "inputs/clep_lesson.yaml")
             items = cb.load_items(build / "inputs" / f"{pack}.yaml")
             self.assertEqual([i["id"] for i in items], [i["id"] for i in lessons])
+            if inputs.sent(pack):
+                # Frozen once sent: the file is what the ledger says was sent.
+                for item in items:
+                    self.assertEqual(ledger["items"][f"{pack}:{item['id']}"]["inputs"], item["inputs"], item["id"])
+                continue
+            self.assertEqual((build / "inputs" / f"{pack}.yaml").read_text(encoding="utf-8").replace("\r\n", "\n"),
+                             text, f"{pack}: run python tool/clep_math_item_inputs.py")
         practice = cb.load_items(build / "inputs/clep_practice.yaml")
         for item in practice:
             seen = len(re.findall(r"^- ", item["inputs"]["avoid"], re.M))

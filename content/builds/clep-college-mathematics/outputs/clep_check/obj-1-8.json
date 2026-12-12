@@ -1,0 +1,194 @@
+{
+  "item": "obj-1-8",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-linear-vs-exponential-change",
+        "prompt": "A table shows $t=0,1,2,3$ and $y=81,27,9,3$. Which statement describes the change in $y$?",
+        "options": [
+          "Exponential: each value is multiplied by $\\frac{1}{3}$",
+          "Linear: each value drops by the same amount",
+          "Exponential: each value is multiplied by $3$",
+          "Linear: each value drops by $\\frac{1}{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The ratios are $27/81=1/3$, $9/27=1/3$ and $3/9=1/3$. The ratios are constant, so the change is exponential decay. The differences are $-54$, $-18$ and $-6$, so they are not constant.",
+        "misconceptions": [
+          "Sees that values go down and assumes it is linear, without checking the differences, which are not equal.",
+          "Reverses the ratio and uses 3 instead of 1/3.",
+          "Mixes up the factor with a subtracted amount and calls it linear."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-linear-vs-exponential-change",
+        "prompt": "Which situation is an example of exponential change?",
+        "options": [
+          "A bacteria count doubles every hour",
+          "A plumber charges $50 plus $30 for each hour",
+          "A tank is filled by 12 gallons each minute",
+          "A runner adds 2 miles each week to her training"
+        ],
+        "correct_index": 0,
+        "explanation": "Doubling means multiplying by the same factor, 2, at every step. The other situations add the same amount each step, so they are linear.",
+        "misconceptions": [
+          "Treats a fixed fee plus hourly rate as exponential because it has a starting amount; it adds the same amount each hour.",
+          "Thinks any steady growth is exponential, but adding 12 each minute is linear.",
+          "Thinks any growth over weeks is exponential, but adding 2 miles each week is linear."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-exponential-growth-factor",
+        "prompt": "A used truck is worth $\\$24{,}000$. It loses $12\\%$ of its value each year. What is it worth after $4$ years, to the nearest dollar?",
+        "options": [
+          "$\\$14{,}392$",
+          "$\\$12{,}480$",
+          "$\\$16{,}359$",
+          "$\\$37{,}765$"
+        ],
+        "correct_index": 0,
+        "explanation": "The decay factor is $1-0.12=0.88$. Value $=24000(0.88)^4\\approx14{,}392$. Subtracting 12% of the start each year gives $12{,}480$, but the loss is 12% of the current value, which gets smaller.",
+        "misconceptions": [
+          "Subtracts 12% of the original value each year, which is linear change.",
+          "Uses the factor 0.88 only 2 times or a wrong exponent.",
+          "Uses a growth factor 1.12 instead of the decay factor 0.88."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "24000*0.88**4",
+          "options": [
+            "14392",
+            "12480",
+            "16359",
+            "37765"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-exponential-growth-factor",
+        "prompt": "Which formula models a quantity that starts at 300 and grows $8\\%$ each step $t$?",
+        "options": [
+          "$y=300(1.08)^t$",
+          "$y=300(0.08)^t$",
+          "$y=300(0.92)^t$",
+          "$y=300+1.08t$"
+        ],
+        "correct_index": 0,
+        "explanation": "Growth of 8% means a factor of $1+0.08=1.08$ each step. So $y=300(1.08)^t$. A factor below 1 would be decay.",
+        "misconceptions": [
+          "Uses the rate 0.08 as the factor, which would shrink the amount a lot.",
+          "Uses 1 - r, which models decay rather than growth.",
+          "Adds the factor each step, which is linear change instead of multiplying."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "A sample decays by $N=N_0e^{-kt}$ with $k=0.04$ per day. Using $\\ln2\\approx0.693$, about how many days is its half-life?",
+        "options": [
+          "$17.3$",
+          "$0.03$",
+          "$34.7$",
+          "$25.0$"
+        ],
+        "correct_index": 0,
+        "explanation": "Half-life $=\\ln2/k=0.693/0.04\\approx17.3$ days. Multiplying instead of dividing gives a tiny number.",
+        "misconceptions": [
+          "Multiplies 0.693 by 0.04 instead of dividing.",
+          "Divides by 0.02, using half of k, or doubles the answer.",
+          "Divides 1 by k and ignores the logarithm."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.693/0.04",
+          "options": [
+            "17.3",
+            "0.03",
+            "34.7",
+            "25.0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "An investment of $\\$3{,}000$ earns continuous interest at $7\\%$ per year, $A=Pe^{rt}$. What is its value after $5$ years, to the nearest dollar?",
+        "options": [
+          "$\\$4{,}257$",
+          "$\\$4{,}050$",
+          "$\\$3{,}210$",
+          "$\\$29{,}300$"
+        ],
+        "correct_index": 0,
+        "explanation": "Use $A=3000e^{0.07\\cdot5}=3000e^{0.35}\\approx3000(1.4191)\\approx4{,}257$. Simple interest would give only $4{,}050$.",
+        "misconceptions": [
+          "Uses simple interest: 3000 + 3000(0.07)(5), which ignores compounding.",
+          "Uses t=1 only, forgetting to multiply the rate by 5.",
+          "Uses 7 instead of 0.07 for the rate."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3000*exp(0.35)",
+          "options": [
+            "4257",
+            "4050",
+            "3210",
+            "29300"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-growth-over-time",
+        "prompt": "Town A has $1{,}000$ people and adds $100$ each year. Town B has $400$ people and doubles each year. After $5$ years, which statement is true?",
+        "options": [
+          "Town B is larger: $12{,}800$ to $1{,}500$",
+          "Town A is larger: $1{,}500$ to $800$",
+          "Town A is larger: $1{,}500$ to $2{,}000$",
+          "Town B is larger: $12{,}800$ to $5{,}000$"
+        ],
+        "correct_index": 0,
+        "explanation": "Town A: $1000+100(5)=1500$. Town B: $400(2^5)=12{,}800$. Town B starts lower but doubling soon passes adding a fixed amount.",
+        "misconceptions": [
+          "Thinks the town with the higher start stays ahead, and multiplies B by 2 only once.",
+          "Computes B as 400 + 400(5) = 2,400 style linear growth and misjudges the comparison.",
+          "Computes A as 1000 × 5 instead of adding 100 each year."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[2]: SymPy: the keyed option does not equal the answer"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "e4cc785c716a94483a1644af861ee994",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

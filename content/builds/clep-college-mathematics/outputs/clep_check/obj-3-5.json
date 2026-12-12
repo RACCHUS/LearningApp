@@ -1,0 +1,176 @@
+{
+  "item": "obj-3-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-choose-best-center",
+        "prompt": "A city lists the time (in minutes) that 9 people waited at a clinic: 10, 12, 12, 15, 15, 18, 20, 22, 150. The clinic wants one number for a typical wait. Which is the best choice?",
+        "options": [
+          "The median, 15 minutes",
+          "The mean, about 30.4 minutes",
+          "The range, 140 minutes",
+          "The maximum, 150 minutes"
+        ],
+        "correct_index": 0,
+        "explanation": "The wait of 150 minutes is an outlier. The median is 15 and ignores how large the outlier is, so it shows a typical wait. The mean of about 30.4 is pulled up by the one long wait and is larger than 8 of the 9 waits.",
+        "misconceptions": [
+          "Thinks the mean is always best because it uses every value, ignoring the outlier's pull",
+          "Confuses the range, which shows spread, with a typical value",
+          "Picks the largest value instead of a center"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-choose-best-center",
+        "prompt": "A class has test scores of 78, 80, 81, 83, 84, 85, 87. There are no unusual values. Which statement is best?",
+        "options": [
+          "The mean is a good summary because the data are even",
+          "The mean cannot be used because the scores differ",
+          "The mode is best because it is always the most useful",
+          "The median is wrong because it ignores the high scores"
+        ],
+        "correct_index": 0,
+        "explanation": "With no outliers and values close together, the mean is close to the median and describes the data well. The mean uses every value, so it is a fine choice here. The mode is not useful because no score repeats.",
+        "misconceptions": [
+          "Believes the mean only works when all values are equal",
+          "Thinks the mode is always the best center, even with no repeated value",
+          "Believes the median is invalid when there are no outliers"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-choose-best-center",
+        "prompt": "A café owner records the drink ordered by each of 200 customers: coffee, tea, juice, and so on. She wants to know which drink to prepare the most. Which summary should she use?",
+        "options": [
+          "Mode",
+          "Mean",
+          "Median",
+          "Range"
+        ],
+        "correct_index": 0,
+        "explanation": "The drinks are categories, so they cannot be added or put in order. The mode is the drink ordered most often, which answers her question directly.",
+        "misconceptions": [
+          "Tries to average categories, which are not numbers",
+          "Tries to find the middle of categories, which have no order",
+          "Uses the range, which measures spread, not most common"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Delivery times in minutes are 20, 25, 30, 35, 40. The mean is 30. A new delivery takes 10 minutes. Which statement is true?",
+        "options": [
+          "The mean goes down and the range goes up",
+          "The mean goes down and the range stays the same",
+          "The mean goes up and the range goes up",
+          "The mean stays 30 and the range goes up"
+        ],
+        "correct_index": 0,
+        "explanation": "10 is below the mean of 30, so the mean goes down (the new mean is 160/6, about 26.7). 10 is also below the old minimum of 20, so the range grows from 20 to 30. Many learners forget that a new minimum changes the range.",
+        "misconceptions": [
+          "Forgets that a new smallest value changes the range",
+          "Thinks a low value raises the mean",
+          "Thinks the mean stays the same when the range changes"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "A store paid 5 workers $12, $14, $15, $16 and $18 per hour. The store gives every worker a $2 raise. What happens to the median and the range?",
+        "options": [
+          "The median goes up by $2 and the range stays the same",
+          "The median goes up by $2 and the range goes up by $2",
+          "The median stays the same and the range goes up by $2",
+          "The median stays the same and the range stays the same"
+        ],
+        "correct_index": 0,
+        "explanation": "Adding $2 to every value moves every value up by $2, so the median moves from $15 to $17. The gap between the largest and smallest stays $6, so the range does not change.",
+        "misconceptions": [
+          "Thinks the range also increases when all values increase",
+          "Thinks the median ignores a raise to everyone",
+          "Thinks nothing changes when values shift"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Six monthly bills are $40, $45, $50, $55, $60 and $200. The $200 bill is removed. The mean of the remaining 5 bills is how much?",
+        "options": [
+          "$50",
+          "$75",
+          "$55",
+          "$250"
+        ],
+        "correct_index": 0,
+        "explanation": "The remaining bills add to 40+45+50+55+60 = 250. Dividing by 5 gives $50. The old mean was 450/6 = $75, so removing the outlier lowers the mean a lot.",
+        "misconceptions": [
+          "Keeps the old mean of 75 after removing the outlier",
+          "Uses 55, the median of the old data, or divides by the wrong count",
+          "Gives the sum instead of dividing by 5"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(40+45+50+55+60)/5",
+          "options": [
+            "50",
+            "75",
+            "55",
+            "250"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Ages in a club are 30, 32, 34, 36, 38. The median is 34. A new member aged 80 joins. Which describes the change best?",
+        "options": [
+          "The median rises a little, to 35, and the mean rises a lot",
+          "The median rises a lot, to 80, and the mean rises a little",
+          "The median and the mean both rise by the same amount",
+          "The median stays 34 and the range stays 8"
+        ],
+        "correct_index": 0,
+        "explanation": "With 6 values, the median is the average of 34 and 36, which is 35. The mean goes from 34 to 250/6, about 41.7, a bigger rise. The range also grows from 8 to 50.",
+        "misconceptions": [
+          "Thinks the median follows the outlier",
+          "Thinks the median and mean react equally to an outlier",
+          "Ignores that a new maximum changes the range and the median position"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "ce7395604f9822216de0e666f1b24e81",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

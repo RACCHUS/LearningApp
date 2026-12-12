@@ -1,0 +1,83 @@
+{
+  "item": "obj-3-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-read-circle-graph",
+        "prompt": "A circle graph shows how a family spends its yearly vacation money. Hotels are $32\\%$, food is $21\\%$, and travel is $27\\%$. The rest is for fun. Fun costs $\\$1{,}200$. What is the total vacation money?",
+        "options": [
+          "$\\$3{,}000$",
+          "$\\$2{,}400$",
+          "$\\$6{,}000$",
+          "$\\$4{,}000$"
+        ],
+        "correct_index": 0,
+        "explanation": "The known shares add to $32+21+27=80\\%$, so fun is $100-80=20\\%$. The total is $1200\\div0.20=\\$6{,}000$. Wait, this must be checked: $1200\\div0.20=6000$.",
+        "misconceptions": [
+          "Divides by 0.40, a slip in the missing share",
+          "Uses 50% for fun",
+          "correct",
+          "Divides by 0.30 after miscounting the missing share"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1200/(1-0.80)",
+          "options": [
+            "3000",
+            "2400",
+            "6000",
+            "4000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-graph-amounts",
+        "prompt": "A circle graph shows 2,400 customer calls. Billing calls are $30\\%$ and repair calls are $18\\%$. How many more billing calls than repair calls are there?",
+        "options": [
+          "288",
+          "432",
+          "720",
+          "1,152"
+        ],
+        "correct_index": 0,
+        "explanation": "The difference in shares is $30-18=12\\%$. Then $2400\\times0.12=288$. Finding only the repair amount gives 432, which does not answer the question.",
+        "misconceptions": [
+          "Finds only the number of repair calls",
+          "Finds only the number of billing calls",
+          "Adds the two amounts instead of subtracting"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2400*(0.30-0.18)",
+          "options": [
+            "288",
+            "432",
+            "720",
+            "1152"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: needs 3 misconceptions, one per wrong option",
+    "items[0]: SymPy: the keyed option does not equal the answer",
+    "items[0]: explanation: a drafting remark was left in ('Wait,')"
+  ],
+  "repairs": [
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "7b35e7508ba6cdec2702eaf28c5edd82",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

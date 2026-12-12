@@ -1,0 +1,79 @@
+{
+  "item": "obj-4-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-compound-interest-formula",
+        "prompt": "You deposit $8000 in an account that pays 3.6% a year, compounded monthly. You leave it for 5 years and add nothing. What is the amount, to the nearest dollar?",
+        "options": [
+          "$9575",
+          "$9440",
+          "$8293",
+          "$8121"
+        ],
+        "correct_index": 0,
+        "explanation": "Use $A=P(1+r/n)^{nt}$ with $r=0.036$, $n=12$ and $t=5$. This gives $A=8000(1.003)^{60}\\approx 9575$. The value $9440$ comes from simple interest, which ignores interest earning interest.",
+        "misconceptions": [
+          "Used simple interest, $8000(1+0.036\\cdot5)$, so interest did not earn interest.",
+          "Used only 12 compounding periods instead of $12\\cdot5=60$.",
+          "Used only 5 compounding periods, forgetting to multiply $n$ by $t$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "8000*(1+0.036/12)**60",
+          "options": [
+            "9575",
+            "9440",
+            "8293",
+            "8121"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "You invest $6000 at 5% a year, compounded continuously. About how many years until the account reaches $9000?",
+        "options": [
+          "8.1 years",
+          "13.9 years",
+          "0.41 years",
+          "10.0 years"
+        ],
+        "correct_index": 0,
+        "explanation": "Solve $9000=6000e^{0.05t}$. Then $e^{0.05t}=1.5$, so $t=\\ln(1.5)/0.05\\approx 8.1$ years. The value $13.9$ is the doubling time, which is not what is asked.",
+        "misconceptions": [
+          "Found the doubling time $\\ln2/0.05$ instead of the time to reach 1.5 times the principal.",
+          "Found $\\ln(1.5)$ but forgot to divide by the rate 0.05.",
+          "Used simple interest: $0.5/0.05=10$ years."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(1.5)/0.05",
+          "options": [
+            "8.1",
+            "13.9",
+            "0.41",
+            "10.0"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "ebafe2358715e458612c4a2a6caa6908",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

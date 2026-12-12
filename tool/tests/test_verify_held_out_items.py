@@ -36,6 +36,17 @@ class ItemMathTests(unittest.TestCase):
         it["scoring_spec"]["correct_index"] = 0
         self.assertTrue(any("is not equal" in p for p in v.check_item(it)))
 
+    def test_rounded_key(self):
+        it = {"id": "x-ho-1", "interaction_type": "single_choice",
+              "response_spec": {"options": ["About 81.7 inches", "About 40.8 inches", "About 163.4 inches", "About 81 inches"]},
+              "scoring_spec": {"correct_index": 0},
+              "verify": {"expression": "2*pi*13", "round_to": 1, "options": ["81.7", "40.8", "163.4", "81"]}}
+        self.assertEqual(v.check_item(it), [])
+        it["verify"]["round_to"] = 0  # 82: now no option is the key
+        self.assertTrue(any("is not equal" in p for p in v.check_item(it)))
+        del it["verify"]["round_to"]  # exact 26*pi is none of the options
+        self.assertTrue(any("is not equal" in p for p in v.check_item(it)))
+
     def test_a_second_correct_option_fails(self):
         it = item("ca1e-ho-1-4-d")
         it["verify"]["options"][0] = "x**2 - 8*x + 16"

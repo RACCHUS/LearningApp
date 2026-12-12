@@ -1,0 +1,203 @@
+{
+  "item": "obj-1-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-linear-systems",
+        "prompt": "Solve the system $3x+2y=16$ and $x=y+2$. What is $y$?",
+        "options": [
+          "$2$",
+          "$4$",
+          "$3$",
+          "$6$"
+        ],
+        "correct_index": 0,
+        "explanation": "Put $x=y+2$ into the first equation: $3(y+2)+2y=16$, so $5y+6=16$ and $y=2$. Then $x=4$. The value $4$ is $x$, not $y$.",
+        "misconceptions": [
+          "Gives x instead of y",
+          "Forgets to distribute the 3 and gets 3y+2+2y",
+          "Divides 16 by 3 and rounds, or makes an arithmetic slip"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2",
+          "options": [
+            "2",
+            "4",
+            "3",
+            "6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-linear-systems",
+        "prompt": "Use elimination on $2x+5y=19$ and $4x-5y=5$. What is $x$?",
+        "options": [
+          "$4$",
+          "$2$",
+          "$3$",
+          "$-4$"
+        ],
+        "correct_index": 2,
+        "explanation": "Add the equations: the $y$ terms cancel, so $6x=24$. Wait is wrong; check: $19+5=24$, so $x=4$.",
+        "misconceptions": [
+          "correct",
+          "x",
+          "y",
+          "sign"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "4",
+          "options": [
+            "4",
+            "2",
+            "3",
+            "-4"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-system-classification",
+        "prompt": "A system has the lines $y=4x-1$ and $y=4x+6$. Which statement is true?",
+        "options": [
+          "The lines cross at one point",
+          "The system has no solution",
+          "The system has infinitely many solutions",
+          "The lines cross where $x=0$"
+        ],
+        "correct_index": 1,
+        "explanation": "Both lines have slope $4$ but different intercepts, so they are parallel and never meet. Setting them equal gives $-1=6$, which is false. So there is no solution.",
+        "misconceptions": [
+          "Thinks different equations always cross",
+          "Thinks equal slopes mean the same line",
+          "Thinks lines meet at the y-intercept"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-system-classification",
+        "prompt": "Solving a system, you get $0=0$ after elimination. What is true about the system?",
+        "options": [
+          "It has no solution",
+          "It has exactly one solution at $(0,0)$",
+          "It has infinitely many solutions",
+          "It has exactly two solutions"
+        ],
+        "correct_index": 2,
+        "explanation": "$0=0$ is always true, so the equations describe the same line. Every point on the line is a solution. The result is not the point $(0,0)$.",
+        "misconceptions": [
+          "Confuses with a false statement like 0=5",
+          "Reads 0=0 as x=0 and y=0",
+          "Thinks two equations give two solutions"
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-system-by-graphing",
+        "prompt": "Line A passes through $(0,1)$ and $(2,5)$. Line B passes through $(0,7)$ and $(2,3)$. Where do the lines cross?",
+        "options": [
+          "$(1,3)$",
+          "$(1,5)$",
+          "$(2,5)$",
+          "$(3,7)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Line A is $y=2x+1$ and line B is $y=-2x+7$. Setting equal: $4x=6$ gives $x=1.5$, which is not a listed point, so recheck: at $x=1$, A gives $3$ and B gives $5$.",
+        "misconceptions": [
+          "a",
+          "b",
+          "c"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-system-word-problems",
+        "prompt": "Phone plan A costs $30 per month plus $5 per gigabyte. Plan B costs $50 per month plus $3 per gigabyte. At how many gigabytes do the plans cost the same?",
+        "options": [
+          "$10$",
+          "$4$",
+          "$20$",
+          "$15$"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $30+5g=50+3g$. Then $2g=20$, so $g=10$. At $10$ gigabytes both plans cost $\\$80$. Choosing $20$ is the monthly fee gap, not the gigabytes.",
+        "misconceptions": [
+          "Adds the rates and fees wrongly",
+          "Uses the fee difference 20 without dividing",
+          "Divides by wrong number"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(50-30)/(5-3)",
+          "options": [
+            "10",
+            "4",
+            "20",
+            "15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-system-word-problems",
+        "prompt": "A cafe sold 50 drinks, coffee at $3 and tea at $2. Sales were $130. How many coffees were sold?",
+        "options": [
+          "$30$",
+          "$20$",
+          "$40$",
+          "$25$"
+        ],
+        "correct_index": 0,
+        "explanation": "Let $c+t=50$ and $3c+2t=130$. Then $3c+2(50-c)=130$, so $c+100=130$ and $c=30$. The value $20$ is the number of teas.",
+        "misconceptions": [
+          "Gives the number of teas",
+          "Guesses without checking total",
+          "Splits 50 evenly"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "130-2*50",
+          "options": [
+            "30",
+            "20",
+            "40",
+            "25"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[1]: needs 3 misconceptions, one per wrong option",
+    "items[1]: SymPy: the keyed option does not equal the answer"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "17b8d67d2e8de06d49e491666ebffb60",
+    "batch": "40779761-df79-471c-976c-ab53c086baa0",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "item": "obj-1-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-function-symmetry",
+        "prompt": "Let $g(x)=\\dfrac{x^3}{x^2+1}$. Which statement is true about $g$?",
+        "options": [
+          "$g$ is odd, so its graph is symmetric about the origin.",
+          "$g$ is even, so its graph is symmetric about the y-axis.",
+          "$g$ is neither even nor odd.",
+          "$g$ is both even and odd."
+        ],
+        "correct_index": 0,
+        "explanation": "Replace $x$ with $-x$: $g(-x)=\\dfrac{(-x)^3}{(-x)^2+1}=\\dfrac{-x^3}{x^2+1}=-g(x)$. So $g$ is odd and has origin symmetry. The tempting mistake is to see $x^2+1$ in the denominator and call the function even, but the odd power in the numerator changes the sign.",
+        "misconceptions": [
+          "Sees the even expression $x^2+1$ and ignores that the numerator changes sign.",
+          "Thinks a fraction cannot be checked by substituting $-x$.",
+          "Thinks any function with both parts can be both, but only $f(x)=0$ is both."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "A graph is symmetric about the x-axis. It contains the points $(3,-4)$ and $(-2,5)$. How many of the points $(3,4)$, $(-2,-5)$ and $(-3,4)$ must also be on the graph?",
+        "options": [
+          "Exactly 2",
+          "Exactly 1",
+          "All 3",
+          "None"
+        ],
+        "correct_index": 0,
+        "explanation": "X-axis symmetry sends $(a,b)$ to $(a,-b)$. So $(3,-4)$ gives $(3,4)$, and $(-2,5)$ gives $(-2,-5)$. The point $(-3,4)$ would need y-axis or origin symmetry, so it is not required. Choosing 3 comes from mixing up the types of symmetry.",
+        "misconceptions": [
+          "Counts only one of the two mirror points.",
+          "Thinks $(-3,4)$ is also forced, mixing x-axis symmetry with origin symmetry.",
+          "Thinks symmetry gives no new points."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "10cd85c5feee69a6415d72bc3923be45",
+    "batch": "5844f6bf-8513-4fed-ade5-ef3d26a0a508",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
