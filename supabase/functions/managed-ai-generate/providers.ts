@@ -26,6 +26,7 @@ export type ProviderSuccess = {
   ok: true;
   text: string;
   provider: 'claude' | 'gemini';
+  // The exact model the reply came from.
   model: string;
 };
 
@@ -144,7 +145,7 @@ async function settle(d: ProviderDeps, reservation: string, usage: ClaudeUsageEn
 async function tryGemini(d: ProviderDeps, claudeOn: boolean): Promise<ProviderOutcome> {
   const result = await d.callGemini(d.prompt);
   if (result.ok) {
-    return { ok: true, text: result.text, provider: 'gemini', model: d.geminiModel };
+    return { ok: true, text: result.text, provider: 'gemini', model: result.model ?? d.geminiModel };
   }
   switch (result.code) {
     case 'daily_quota': {
@@ -165,4 +166,34 @@ async function tryGemini(d: ProviderDeps, claudeOn: boolean): Promise<ProviderOu
     default:
       return fail(502, result.code);
   }
+}
+
+// Server-side prompt pack version for free AI. None yet: the app builds the
+// prompt, and server-side packs arrive in P6 (content builder plan §8).
+export const FREE_AI_PROMPT_VERSION: string | null = null;
+
+/**
+ * Records who wrote a reply (public.ai_managed_record_generation) and
+ * returns the receipt id the app passes back when it saves the lesson, so
+ * the lesson's provider, model and date come from here, never from the app.
+ * A failed record returns null: the reply still goes back, and the saved
+ * lesson then shows that its details were not recorded.
+ */
+export async function recordGeneration(
+  rpc: Rpc,
+  userId: string,
+  success: ProviderSuccess,
+  promptVersion: string | null = FREE_AI_PROMPT_VERSION,
+): Promise<string | null> {
+  const recorded = await rpc('ai_managed_record_generation', {
+    p_user: userId,
+    p_provider: success.provider === 'claude' ? 'anthropic' : 'gemini',
+    p_model: success.model,
+    p_prompt_version: promptVersion,
+  });
+  if (recorded.error) {
+    console.error('ai_managed_record_generation failed', recorded.error.code);
+    return null;
+  }
+  return typeof recorded.data === 'string' ? recorded.data : null;
 }

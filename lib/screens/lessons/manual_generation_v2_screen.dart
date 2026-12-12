@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:learning_pwa/models/content_generation/slot_plan.dart';
+import 'package:learning_pwa/models/lesson_ai_provenance.dart';
 import 'package:learning_pwa/providers/byok_session_provider.dart';
 import 'package:learning_pwa/providers/learning_support_controller_provider.dart';
 import 'package:learning_pwa/providers/managed_ai_provider.dart';
@@ -446,7 +447,13 @@ class _ManualGenerationV2ScreenState
           .ask(_prompt(s));
       if (!mounted) return;
       _paste.text = reply;
-      _check(s);
+      final model = ref.read(byokSessionProvider).config?.model ?? '';
+      _check(
+        s,
+        source: aiModelIdPattern.hasMatch(model)
+            ? AiReplySource.ownKey(model)
+            : null,
+      );
     } on LlmException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
@@ -497,8 +504,13 @@ class _ManualGenerationV2ScreenState
     try {
       final reply = await controller.ask(_prompt(s));
       if (!mounted) return;
-      _paste.text = reply;
-      _check(s);
+      _paste.text = reply.text;
+      _check(
+        s,
+        source: reply.generationId == null
+            ? null
+            : AiReplySource.freeAi(reply.generationId!),
+      );
     } on ManagedAiException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
@@ -668,10 +680,12 @@ class _ManualGenerationV2ScreenState
     }
   }
 
-  void _check(ManualJobSession s) {
+  /// [source] is set when the app asked an AI for this reply, so the saved
+  /// lesson can say who wrote the items it adds.
+  void _check(ManualJobSession s, {AiReplySource? source}) {
     if (_paste.text.trim().isEmpty) return;
     setState(() {
-      final outcome = s.applyPaste(_paste.text);
+      final outcome = s.applyPaste(_paste.text, source: source);
       _observe(s, outcome);
       // Redone slots no longer need their notes once accepted again.
       outcome.newlyAccepted.forEach(_fixNotes.remove);
@@ -687,6 +701,7 @@ class _ManualGenerationV2ScreenState
     try {
       final id = await ref.read(manualDraftImporterProvider)(
         jsonEncode(lesson),
+        sources: s.aiSources,
       );
       await _store.clear(_owner);
       if (!mounted) return;

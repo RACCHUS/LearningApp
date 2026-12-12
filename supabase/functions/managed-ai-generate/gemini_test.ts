@@ -91,3 +91,15 @@ Deno.test('no connection', async () => {
   });
   assertEquals(result, { ok: false, code: 'network' });
 });
+
+Deno.test('the exact model comes from the reply, not the alias that was asked for', async () => {
+  const result = await generateWithGemini('p', {
+    apiKey: 'k',
+    model: 'gemini-flash-latest',
+    fetchImpl: fakeFetch(200, {
+      candidates: [{ content: { parts: [{ text: 'A' }] }, finishReason: 'STOP' }],
+      modelVersion: 'gemini-2.5-flash',
+    }),
+  });
+  assertEquals(result, { ok: true, text: 'A', model: 'gemini-2.5-flash' });
+});

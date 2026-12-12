@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_pwa/models/content_generation/slot_plan.dart';
+import 'package:learning_pwa/models/lesson_ai_provenance.dart';
 import 'package:learning_pwa/services/content_generation/manual_job.dart';
 import 'package:learning_pwa/services/content_generation/manual_prompt_builder.dart';
 import 'package:learning_pwa/services/lesson/lesson_import_service.dart';
@@ -283,6 +284,51 @@ void main() {
         (s.toPersonalLesson(title: 't')['questions'] as List?) ?? const [],
         isEmpty,
       );
+    });
+  });
+
+  group('AI reply sources (content builder plan P1c)', () {
+    const receipt = '0b7f6f7e-1f1a-4c55-9a43-1b2c3d4e5f60';
+
+    test('each accepted slot keeps the source of the reply that filled it', () {
+      final j = job(questions: 1, terms: false, ideas: ['One']);
+      final s = ManualJobSession(j)
+        ..applyPaste(
+          package(j, [explanation('S1', 'C1')]),
+          source: const AiReplySource.freeAi(receipt),
+        );
+      // A later paste of the same slot does not change its source.
+      s.applyPaste(
+        package(j, [explanation('S1', 'C1'), mcq('S2', 'C1')]),
+        source: const AiReplySource.ownKey('gpt-4o-mini'),
+      );
+      expect(s.aiSources.receiptIds, [receipt]);
+      expect(s.aiSources.ownKeyModels, ['gpt-4o-mini']);
+
+      // A slot set aside for a redo takes its source with it.
+      s.discard(['S2']);
+      expect(s.aiSources.ownKeyModels, isEmpty);
+      s.applyPaste(package(j, [mcq('S2', 'C1')]));
+      expect(s.aiSources.ownKeyModels, isEmpty, reason: 'pasted by hand');
+      expect(s.aiSources.receiptIds, [receipt]);
+    });
+
+    test('sources survive saving and a damaged source is dropped', () {
+      final j = job(questions: 1, terms: false, ideas: ['One']);
+      final s = ManualJobSession(j)
+        ..applyPaste(
+          package(j, [explanation('S1', 'C1'), mcq('S2', 'C1')]),
+          source: const AiReplySource.freeAi(receipt),
+        );
+      final back = ManualJobSession.fromJson(s.toJson())!;
+      expect(back.aiSources.receiptIds, [receipt]);
+
+      final saved = s.toJson();
+      saved['sources'] = {
+        'S1': {'receipt': 'forged'},
+        'S9': {'receipt': receipt},
+      };
+      expect(ManualJobSession.fromJson(saved)!.aiSources.isEmpty, isTrue);
     });
   });
 
