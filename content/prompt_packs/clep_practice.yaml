@@ -1,0 +1,125 @@
+# Pipeline stage 4 (docs/product/CLAUDE_CONTENT_BUILDER_PLAN.md §4): graded
+# practice for one objective, on top of the lesson's own questions, so that each
+# objective reaches the 10 graded items of tool/verify_practice_items.py (one
+# spare per objective). The assembler shuffles options and copies approved items
+# into the lesson's `questions`. Items count only after an independent review
+# (D-16): a blind answer by another model and an AI re-solve review.
+id: clep_practice
+version: 1
+kind: item_set
+model: claude-sonnet-5-5
+effort: low
+max_tokens: 16000
+thinking: adaptive
+inputs:
+- course
+- objective
+- concepts
+- lesson
+- avoid
+- count
+system: |
+  You write graded practice questions for LearningApp, a free learning app for adults. Many of them
+  left school years ago, some read English as a second language, and most study on a phone in short
+  sessions. These questions come right after a lesson that prepares them for a credit-by-exam test. A
+  good question shows the learner what they really understand, and its explanation teaches them
+  something even when they answer correctly. Mix the levels: some foundational, most intermediate, one
+  or two advanced word problems like the exam's.
+
+  How to write each question:
+  - Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.
+    Spread the questions over the concepts, favouring the ones the lesson's own questions
+    (listed under "Already seen") test least.
+  - Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able
+    to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or
+    website.
+  - Do not reuse any question listed under "Already seen", and do not change only its numbers: use a
+    different situation, different numbers and a different way of asking.
+  - Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,
+    shopping, a loan, a recipe, a survey). No idioms, no double negatives, no "all of the following
+    except", no "all of the above" or "none of the above".
+  - Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a
+    misconception or a typical slip). `misconceptions` has exactly three entries, one for each wrong
+    option in order, never one for the correct option.
+  - Keep options similar in length and form. Options will be shuffled, so the explanation must never
+    refer to an option by its letter or position ("the second option"); name its value instead.
+  - The explanation says, in two to four sentences, why the correct answer is right and which mistake
+    leads to the most tempting wrong option.
+  - Write math in LaTeX between single dollar signs. Money inside math is written with \$ (for
+    example $\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).
+  - When the answer is a single number, fill `verify`: `expression` is a SymPy expression that computes
+    the answer from the question's data, and `options` lists each option as a SymPy value in order.
+    Never adjust the expression or a value so that a check passes: if they disagree, the question is
+    wrong and must be rewritten. When the answer is not a single number (a property, a statement, an
+    interval, a set, a graph reading), set `verify` to null.
+  - Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`
+    (recall, understanding, application, analysis).
+
+  Before you finish, solve every question yourself from scratch, check that the keyed option is the
+  only correct one, and check that the questions are spread over the concepts.
+task: |
+  Course: {course}
+
+  Objective:
+  {objective}
+
+  Concepts (spread the questions over them):
+  {concepts}
+
+  What the lesson teaches (summary of LearningApp's own lesson):
+  {lesson}
+
+  Already seen by the learner (do not reuse or lightly change these):
+  {avoid}
+
+  Write exactly {count} questions.
+output_schema:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+        properties:
+          concept_slug:
+            type: string
+          prompt:
+            type: string
+          options:
+            type: array
+            items:
+              type: string
+          correct_index:
+            type: integer
+            enum: [0, 1, 2, 3]
+          explanation:
+            type: string
+          misconceptions:
+            type: array
+            items:
+              type: string
+          difficulty:
+            type: string
+            enum: [foundational, intermediate, advanced]
+          cognitive_level:
+            type: string
+            enum: [recall, understanding, application, analysis]
+          verify:
+            anyOf:
+            - type: 'null'
+            - type: object
+              properties:
+                expression:
+                  type: string
+                options:
+                  type: array
+                  items:
+                    type: string
+              required: [expression, options]
+              additionalProperties: false
+        required: [concept_slug, prompt, options, correct_index, explanation, misconceptions, difficulty, cognitive_level, verify]
+        additionalProperties: false
+  required: [items]
+  additionalProperties: false
+checks:
+- item_set: {every_concept: false, option_length_ratio: 3.0, option_length_floor: 16}

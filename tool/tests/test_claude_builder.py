@@ -523,6 +523,74 @@ class LessonCheckTest(unittest.TestCase):
         self.assertTrue(all(p in items for p in pilot))
 
 
+class ItemSetTest(unittest.TestCase):
+    """Stage 4 packs (clep_practice, clep_check, clep_exam): a set of questions per objective."""
+
+    INPUTS = {"course": "C", "objective": "O", "lesson": "L", "count": "2",
+              "concepts": "- k-one: One - first\n- k-two: Two - second",
+              "avoid": "- What is $2+2$?"}
+
+    @staticmethod
+    def question(concept, prompt, key=0, explanation="Because 3 + 4 = 7."):
+        return {"concept_slug": concept, "prompt": prompt, "options": ["$7$", "$12$", "$1$", "$34$"],
+                "correct_index": key, "explanation": explanation,
+                "misconceptions": ["multiplied", "subtracted", "wrote digits side by side"],
+                "difficulty": "foundational", "cognitive_level": "application",
+                "verify": {"expression": "3+4", "options": ["7", "12", "1", "34"]}}
+
+    def problems(self, items, every_concept=True, **inputs):
+        pack = {"checks": [{"item_set": {"every_concept": every_concept, "option_length_ratio": 3.0}}]}
+        return cb.run_checks(pack, {"items": items}, {**self.INPUTS, **inputs})
+
+    def test_sound_set_passes(self):
+        items = [self.question("k-one", "What is $3+4$?"), self.question("k-two", "Add $3$ and $4$.")]
+        self.assertEqual(self.problems(items), [])
+
+    def test_count_concepts_repeats_and_keys(self):
+        one = self.question("k-one", "What is $3+4$?")
+        self.assertIn("1 questions, asked for 2", self.problems([one]))
+        self.assertIn("concepts with no question: ['k-two']", self.problems([one, one]))
+        self.assertNotIn("concepts with no question: ['k-two']", self.problems([one, one], every_concept=False))
+        self.assertIn("items[1]: the same question as items[0]", self.problems([one, one]))
+        seen = self.problems([one, self.question("k-two", "What is $2 + 2$?")])
+        self.assertIn("items[1]: repeats a question the learner has already seen", seen)
+        stray = self.problems([one, self.question("k-three", "Add $3$ and $4$.")])
+        self.assertIn("questions name concepts that were not given: ['k-three']", stray)
+        wrong = self.problems([one, self.question("k-two", "Add $3$ and $4$.", key=1)])
+        self.assertIn("items[1]: SymPy: the keyed option does not equal the answer", wrong)
+        placed = self.problems([one, self.question("k-two", "Add $3$ and $4$.",
+                                                   explanation="The first option is the sum.")])
+        self.assertTrue(any("names an option by its place" in p for p in placed))
+
+    def test_blind_items_split_a_set_into_questions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "outputs" / "clep_check"
+            out.mkdir(parents=True)
+            items = [self.question("k-one", "What is $3+4$?"), self.question("k-two", "Add $3$ and $4$.")]
+            (out / "obj-1-1.json").write_text(json.dumps({"item": "obj-1-1", "status": "accepted",
+                                                          "output": {"items": items}}), encoding="utf-8")
+            blind = cb.blind_items(Path(tmp), "clep_check")
+        self.assertEqual([b["id"] for b in blind], ["clep_check-obj-1-1-q0", "clep_check-obj-1-1-q1"])
+        self.assertEqual(blind[1]["inputs"]["prompt"], "Add $3$ and $4$.")
+        self.assertTrue(blind[0]["inputs"]["options"].startswith("0. $7$\n1. $12$"))
+
+    def test_college_math_stage4_inputs_are_current(self):
+        sys.path.insert(0, str(ROOT / "tool"))
+        import clep_math_item_inputs as inputs  # noqa: PLC0415
+
+        build = ROOT / "content/builds/clep-college-mathematics"
+        for pack, text in inputs.render().items():
+            self.assertEqual((build / "inputs" / f"{pack}.yaml").read_text(encoding="utf-8").replace("\r\n", "\n"),
+                             text, f"{pack}: run python tool/clep_math_item_inputs.py")
+            lessons = cb.load_items(build / "inputs/clep_lesson.yaml")
+            items = cb.load_items(build / "inputs" / f"{pack}.yaml")
+            self.assertEqual([i["id"] for i in items], [i["id"] for i in lessons])
+        practice = cb.load_items(build / "inputs/clep_practice.yaml")
+        for item in practice:
+            seen = len(re.findall(r"^- ", item["inputs"]["avoid"], re.M))
+            self.assertEqual(int(item["inputs"]["count"]) + seen, inputs.GRADED_PER_OBJECTIVE + inputs.SPARE)
+
+
 class CorrectionsTest(unittest.TestCase):
     OUTPUT = {"sections": [{"title": "Recap", "text": "x is 41.15 km"}], "terms": [{"term": "EE key", "definition": "d"}],
               "questions": [{"options": ["a", "b"], "correct_index": 1, "verify": {"expression": "1", "options": []}}]}

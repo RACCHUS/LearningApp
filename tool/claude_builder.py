@@ -63,7 +63,7 @@ KNOWN_CHECKS = {
     "non_empty", "options_count", "options_unique", "misconceptions_count",
     "support_known", "sympy_verify", "banned_phrases",
     "equals_input", "count_between", "each_support_known", "facts_covered", "titles_unique",
-    "concept_map", "lesson",
+    "concept_map", "lesson", "item_set",
 }
 SCHEMA_KEYS = {"type", "properties", "required", "additionalProperties", "items", "enum", "anyOf"}
 
@@ -578,9 +578,16 @@ def lesson_problems(output: dict[str, Any], inputs: dict[str, Any], arg: dict[st
         problems.append(f"questions name concepts that were not given: {sorted(asked - given)}")
     texts = [(f"section {sec.get('title')!r}", sec.get("text", "")) for sec in output.get("sections") or []]
     texts += [(f"term {t.get('term')!r}", t.get("definition", "")) for t in terms]
+    problems += text_problems(texts)
     for i, q in enumerate(questions):
-        texts += [(f"questions[{i}]", q.get("prompt", "")), (f"questions[{i}]", q.get("explanation", ""))]
-        texts += [(f"questions[{i}]", o) for o in q.get("options") or []]
+        problems += [f"questions[{i}]: {p}" for p in question_problems(q, inputs, arg)]
+    return problems
+
+
+def text_problems(texts: list[tuple[str, Any]]) -> list[str]:
+    """What the learner would see wrongly: words read as math, a table cell broken by
+    a '|' inside math, or a drafting remark left in."""
+    problems: list[str] = []
     for where, text in texts:
         for span in prose_in_math(text):
             problems.append(f"{where}: words would show as math (write money as \\$): {span!r}")
@@ -589,16 +596,69 @@ def lesson_problems(output: dict[str, Any], inputs: dict[str, Any], arg: dict[st
         draft = DRAFT_REMARK.search(str(text))
         if draft:
             problems.append(f"{where}: a drafting remark was left in ({draft.group(0)!r})")
+    return problems
+
+
+def question_problems(q: dict[str, Any], inputs: dict[str, Any], arg: dict[str, Any]) -> list[str]:
+    """One multiple-choice question: four distinct options, a note per wrong option,
+    SymPy agrees with the key, options read as the learner sees them, and no option
+    stands out by its length."""
+    problems = list(run_checks({"checks": QUESTION_CHECKS}, q, inputs))
+    problems += shown_option_problems(q)
+    problems += text_problems([("prompt", q.get("prompt", "")), ("explanation", q.get("explanation", ""))]
+                              + [("option", o) for o in q.get("options") or []])
     ratio = arg.get("option_length_ratio")
     floor = arg.get("option_length_floor", 16)
-    for i, q in enumerate(questions):
-        for p in run_checks({"checks": QUESTION_CHECKS}, q, inputs):
-            problems.append(f"questions[{i}]: {p}")
-        problems += [f"questions[{i}]: {p}" for p in shown_option_problems(q)]
-        lengths = [len(visible_text(o)) for o in q.get("options") or []]
-        if (ratio and lengths and min(lengths) > 0 and max(lengths) / min(lengths) > ratio
-                and max(lengths) - min(lengths) >= floor):
-            problems.append(f"questions[{i}]: option lengths differ too much ({max(lengths)}/{min(lengths)})")
+    lengths = [len(visible_text(o)) for o in q.get("options") or []]
+    if (ratio and lengths and min(lengths) > 0 and max(lengths) / min(lengths) > ratio
+            and max(lengths) - min(lengths) >= floor):
+        problems.append(f"option lengths differ too much ({max(lengths)}/{min(lengths)})")
+    return problems
+
+
+def _prompt_key(text: Any) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", visible_text(str(text)).lower()).strip()
+
+
+# A question that names an option by its place cannot have its options reordered.
+POSITIONAL = re.compile(r"(?i)\b(first|second|third|fourth|last)\s+(option|choice)|\boption\s+(one|two|three|four|[A-D1-4])\b")
+
+
+def item_set_problems(output: dict[str, Any], inputs: dict[str, Any], arg: dict[str, Any]) -> list[str]:
+    """Stage 4: a set of questions for one objective (practice, held-out checks or
+    practice-exam candidates). The count asked for, only the given concepts, every
+    concept asked about, no repeat of a question the learner has already seen (the
+    `avoid` input) or of another in the set, and each question a sound item."""
+    problems: list[str] = []
+    concepts = re.findall(r"^- ([a-z0-9-]+):", _input_text(inputs.get("concepts", "")), re.M)
+    given = set(concepts)
+    items = output.get("items") or []
+    try:
+        wanted = int(str(inputs.get("count", "")).strip())
+    except ValueError:
+        wanted = None
+    if wanted is not None and len(items) != wanted:
+        problems.append(f"{len(items)} questions, asked for {wanted}")
+    asked = {str(q.get("concept_slug")) for q in items}
+    if asked - given:
+        problems.append(f"questions name concepts that were not given: {sorted(asked - given)}")
+    if arg.get("every_concept", True):
+        unasked = [c for c in concepts if c not in asked]
+        if unasked:
+            problems.append(f"concepts with no question: {unasked}")
+    seen_before = {_prompt_key(line[2:]) for line in _input_text(inputs.get("avoid", "")).splitlines()
+                   if line.startswith("- ")}
+    keys: list[str] = []
+    for i, q in enumerate(items):
+        key = _prompt_key(q.get("prompt", ""))
+        if key in seen_before:
+            problems.append(f"items[{i}]: repeats a question the learner has already seen")
+        if key in keys:
+            problems.append(f"items[{i}]: the same question as items[{keys.index(key)}]")
+        keys.append(key)
+        if POSITIONAL.search(str(q.get("explanation", ""))):
+            problems.append(f"items[{i}]: the explanation names an option by its place (options are reordered)")
+        problems += [f"items[{i}]: {p}" for p in question_problems(q, inputs, arg)]
     return problems
 
 
@@ -754,6 +814,8 @@ def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, A
             problems += concept_map_problems(output, inputs, arg)
         elif name == "lesson":
             problems += lesson_problems(output, inputs, arg)
+        elif name == "item_set":
+            problems += item_set_problems(output, inputs, arg)
         elif name == "banned_phrases":
             text = json.dumps(output, ensure_ascii=False).lower()
             for phrase in arg:
@@ -930,13 +992,18 @@ def blind_items(build: Path, source_pack: str = "practice_mcq") -> list[dict[str
         if data.get("status") != "accepted":
             continue
         out = data["output"]
-        items.append({
-            "id": data["item"],
-            "inputs": {
-                "prompt": out["prompt"],
-                "options": "\n".join(f"{i}. {o}" for i, o in enumerate(out["options"])),
-            },
-        })
+        # A single question (practice_mcq), or a set of them (item_set packs), each answered
+        # on its own as "<pack>-<item>-q<n>" so a disagreement points at one question.
+        questions = [(data["item"], out)] if "items" not in out else [
+            (f"{source_pack}-{data['item']}-q{n}", q) for n, q in enumerate(out["items"])]
+        for blind_id, q in questions:
+            items.append({
+                "id": blind_id,
+                "inputs": {
+                    "prompt": q["prompt"],
+                    "options": "\n".join(f"{i}. {o}" for i, o in enumerate(q["options"])),
+                },
+            })
     return items
 
 
@@ -1058,6 +1125,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("blind", help="render blind-answer requests for accepted practice items")
     p.add_argument("build", type=Path)
     p.add_argument("--label", required=True)
+    p.add_argument("--source", default="practice_mcq", help="pack whose accepted outputs are answered")
 
     p = sub.add_parser("estimate", help="worst case a request file reserves")
     p.add_argument("request", type=Path)
@@ -1089,7 +1157,7 @@ def main(argv: list[str] | None = None) -> int:
         render(args.build, pack, items, args.label, args.include_pending)
         return 0
     if args.command == "blind":
-        items = blind_items(args.build)
+        items = blind_items(args.build, args.source)
         if not items:
             print("no accepted practice items to answer")
             return 0
