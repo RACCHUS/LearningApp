@@ -292,7 +292,7 @@ items:
     correct_index: 2
   explanation: 'Distribute: $6x-3-4x=x+9$. Combine: $2x-3=x+9$. Subtract $x$ and add 3: $x=12$. Forgetting
     to distribute the 3 over $-1$ gives a different answer.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: '12'
@@ -380,7 +380,7 @@ items:
     correct_index: 0
   explanation: 'Model: $3+2.5m=28$. Subtract 3 to get $2.5m=25$, so $m=10$. Dividing 28 by 2.5 ignores
     the starting fee and gives 11.2.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: (28-3)/Rational(25,10)
@@ -427,7 +427,7 @@ items:
   explanation: The starting value is 90 and the amount falls 6 each minute, so the rate is $-6$. The model
     is $y=90-6x$. Using $+6x$ treats draining as filling.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The starting value is 90 and the amount falls 6 each minute, so the rate is $-6$. The
@@ -468,8 +468,8 @@ items:
     correct_index: 3
   explanation: Solutions of $f(x)=g(x)$ are the x-values of the crossings. These are $-1$ and $5$. The
     y-values 2 and 6 are the common outputs, not the solutions.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Solutions of $f(x)=g(x)$ are the x-values of the crossings. These are $-1$ and $5$.
@@ -554,8 +554,8 @@ items:
     correct_index: 2
   explanation: A solution of $f(x)=g(x)$ is the x-value where the graphs cross. The crossings are at $x=1$
     and $x=5$. The y-values 6 and 2 are the outputs, not the solutions.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A solution of $f(x)=g(x)$ is the x-value where the graphs cross. The crossings are
@@ -597,8 +597,8 @@ items:
     correct_index: 2
   explanation: The solutions of $f(x)=g(x)$ are the x-values where the graphs cross. The crossings are
     at $x=-5$, $x=0$ and $x=4$. The values $2$, $-1$ and $3$ are y-values, so they do not answer the question.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The solutions of $f(x)=g(x)$ are the x-values where the graphs cross. The crossings
@@ -685,8 +685,8 @@ items:
     correct_index: 2
   explanation: Both lines have slope $4$ but different intercepts, so they are parallel and never meet.
     Setting them equal gives $-1=6$, which is false. So there is no solution.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Both lines have slope $4$ but different intercepts, so they are parallel and never
@@ -727,8 +727,8 @@ items:
     correct_index: 3
   explanation: $0=0$ is always true, so the equations describe the same line. Every point on the line
     is a solution. The result is not the point $(0,0)$.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: $0=0$ is always true, so the equations describe the same line. Every point on the line
@@ -904,7 +904,7 @@ items:
   explanation: 'Set the two y-values equal: $x-1=-x+5$, so $x=3$ and $y=2$. The point $(3,2)$ works in
     both equations: $2=3-1$ and $2=-3+5$. Writing the point as $(2,3)$ swaps x and y, which fails both
     checks.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -948,8 +948,8 @@ items:
   explanation: A function gives each input only one output. In the first table, every input appears once.
     Two inputs may share the same output, so the repeated 6 and 9 are fine. The other tables repeat an
     input (2, 5 or 1) with different outputs.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A function gives each input only one output. In the first table, every input appears
@@ -1036,7 +1036,7 @@ items:
     correct_index: 0
   explanation: Set $5x+2=27$. Subtract 2 to get $5x=25$, so $x=5$. The wrong answer 29 comes from adding
     2 instead of subtracting it.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: (27-2)/5
@@ -1082,7 +1082,7 @@ items:
     correct_index: 1
   explanation: 'Look up each output: $C(6)=50$ and $C(2)=18$. Then $50-18=32$. The wrong answer 4 subtracts
     the inputs, not the outputs.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 50-18
@@ -1221,8 +1221,8 @@ items:
   explanation: The first number is the input, days. The second number is the output, gallons. So at day
     0 there are 50 gallons. The tempting wrong choice swaps the input and output, which gives 50 days
     and 0 gallons.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The first number is the input, days. The second number is the output, gallons. So at
@@ -1266,7 +1266,7 @@ items:
   explanation: The square root graph starts at (0, 0) and only exists for $x\ge 0$. It rises slowly and
     bends over. $x^2$ exists for all x and has a U shape. The exponential graph starts at (0, 1). The
     log graph does not include x = 0.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -1351,7 +1351,7 @@ items:
     correct_index: 1
   explanation: The y-intercept is $f(0)$. Putting 0 in gives $2(0)-5(0)+7=7$. The graph crosses the y-axis
     at (0, 7).
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -1392,7 +1392,7 @@ items:
   scoring_spec:
     correct_index: 0
   explanation: 'Set $f(x)=0$: $4x-10=0$, so $4x=10$ and $x=2.5$. The graph meets the x-axis at (2.5, 0).'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -1479,7 +1479,7 @@ items:
   explanation: The vertical-axis crossing is $H(0)$, the output when time is 0. So the drone started at
     12 feet. The 12 is a height in feet, not a time or a rate.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The vertical-axis crossing is $H(0)$, the output when time is 0. So the drone started
@@ -1523,7 +1523,7 @@ items:
   explanation: A cubic such as $x^3$ goes down on the far left and up on the far right, and it flattens
     as it passes through the origin. A parabola has both ends pointing the same way. A logarithmic curve
     exists only for positive x. A line has no flat spot or bend.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -1567,7 +1567,7 @@ items:
     correct_index: 0
   explanation: 'Factor: $-16t(t-4)=0$, so $t=0$ or $t=4$. The ball is on the ground at the start and again
     at 4 seconds. Choosing 2 finds the highest point, not the landing time.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 64/16
@@ -1654,7 +1654,7 @@ items:
     correct_index: 3
   explanation: Write $64=4^3$. The bases match, so $x+1=3$ and $x=2$. Answer 3 forgets to subtract the
     1.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 3-1
@@ -1831,8 +1831,8 @@ items:
     correct_index: 3
   explanation: Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. These are 1 and 4. The
     y-values 5 and 2 are the outputs, not the solutions.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. These are 1 and 4.
@@ -1874,7 +1874,7 @@ items:
     correct_index: 3
   explanation: 'Put each value in $\sqrt{5x+6}=x$. For $x=6$: $\sqrt{36}=6$, which is true. For $x=-1$:
     $\sqrt{1}=1$, but $x=-1$, so it fails. Squaring can add a false answer, so $x=-1$ is extraneous.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -1917,8 +1917,8 @@ items:
     correct_index: 1
   explanation: Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. They meet at $(-2,5)$
     and $(4,5)$, so $x=-2$ and $x=4$. The value 5 is the shared y-value, not a solution for $x$.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. They meet at $(-2,5)$
@@ -1960,8 +1960,8 @@ items:
     correct_index: 2
   explanation: Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. They meet at $(-2,5)$
     and $(2,5)$, so $x=-2$ and $x=2$. The value 5 is the height of the line, not an x-value.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. They meet at $(-2,5)$
@@ -2003,7 +2003,7 @@ items:
     correct_index: 1
   explanation: Moving right 5 means $x-5$ inside the function. Moving down 3 means $-3$ outside. Many
     learners put $+5$ inside for a move right, which actually moves the graph left.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -2047,7 +2047,7 @@ items:
   explanation: The minus sign outside flips the graph across the x-axis. Every y-value becomes its opposite,
     so a rising graph becomes a falling graph. The shape stays the same, only flipped.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The minus sign outside flips the graph across the x-axis. Every y-value becomes its
@@ -2131,8 +2131,8 @@ items:
     correct_index: 2
   explanation: Subtracting 7 outside the function lowers every y-value by 7, so the graph moves down 7
     units. Some learners think a number changes x, but only numbers inside the parentheses do that.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Subtracting 7 outside the function lowers every y-value by 7, so the graph moves down
@@ -2218,8 +2218,8 @@ items:
   explanation: Subtracting 5 from x inside the function moves every point 5 units to the right. A point
     $(a,b)$ becomes $(a+5,b)$. Many learners think a minus sign means left, but inside the function it
     moves the graph right.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Subtracting 5 from x inside the function moves every point 5 units to the right. A
@@ -2347,7 +2347,7 @@ items:
   explanation: Negating x inside the function flips the graph across the y-axis. Each point $(a,b)$ becomes
     $(-a,b)$, so $(6,-1)$ becomes $(-6,-1)$ and $(-2,4)$ becomes $(2,4)$. The tempting wrong choice with
     $(6,1)$ and $(-2,-4)$ flips the y-values, which is $-f(x)$.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -2521,7 +2521,7 @@ items:
   explanation: Replace y with -y in $x=y^2-5$. Since $(-y)^2=y^2$, the equation is unchanged, so the graph
     is symmetric about the x-axis. The equation $y=x^2-5$ is unchanged for -x instead, which gives y-axis
     symmetry.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -2567,7 +2567,7 @@ items:
     only x changes it, there is no y-axis symmetry. Having none of the single-flip tests pass means only
     origin symmetry holds.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Replacing both x and y and getting the same equation shows origin symmetry. Since replacing
@@ -2696,7 +2696,7 @@ items:
     correct_index: 3
   explanation: Doubling means multiplying by the same factor, 2, at every step. The other situations add
     the same amount each step, so they are linear.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -2738,7 +2738,7 @@ items:
     correct_index: 2
   explanation: Growth of 8% means a factor of $1+0.08=1.08$ each step. So $y=300(1.08)^t$. A factor below
     1 would be decay.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -2872,8 +2872,8 @@ items:
   explanation: 'Each value is one third of the one before: 27/81 = 9/27 = 3/9 = 1/3. The ratios are constant,
     so the change is exponential decay. The differences are 54, 18 and 6, so they are not constant, which
     rules out linear change.'
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: 'Each value is one third of the one before: 27/81 = 9/27 = 3/9 = 1/3. The ratios are
@@ -3009,7 +3009,7 @@ items:
     correct_index: 0
   explanation: 'There are three separate choices, so multiply: $5 \times 3 \times 4 = 60$. Adding the
     options gives 12, but that counts only the options, not the full lunches.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 5*3*4
@@ -3055,7 +3055,7 @@ items:
     correct_index: 0
   explanation: 'With no repeats, the options drop by one each step: $10 \times 9 \times 8 = 720$. Using
     10 each time allows repeats and gives 1000.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 10*9*8
@@ -3101,7 +3101,7 @@ items:
     correct_index: 0
   explanation: 'Multiply the options for color, size and zipper: $4 \times 6 \times 2 = 48$. Multiplying
     only color and size gives 24 and leaves out the zipper step.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 4*6*2
@@ -3328,7 +3328,7 @@ items:
     correct_index: 3
   explanation: Each assignment is an ordered arrangement of 4 workers, so the count is $4! = 4\cdot3\cdot2\cdot1
     = 24$. The value 16 comes from computing $4\cdot4$ instead of reducing the choices at each step.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: factorial(4)
@@ -3420,7 +3420,7 @@ items:
     correct_index: 1
   explanation: The jobs are the same, so order does not matter. $C(8,3)=\frac{8!}{3!\,5!}=56$. The value
     336 is $P(8,3)$, which counts each group 6 times.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: factorial(8)/(factorial(3)*factorial(5))
@@ -3466,7 +3466,7 @@ items:
   explanation: $C(6,6)=\frac{6!}{6!\,0!}=1$, because $0!=1$. There is only one way to choose all 6 items.
     The value 720 is $6!$ and forgets to divide.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     expression: factorial(6)/(factorial(6)*factorial(0))
     options:
@@ -3510,8 +3510,8 @@ items:
     correct_index: 1
   explanation: Swapping two people in the row gives a different seating, so order matters and a permutation
     is used. In the other tasks, swapping two chosen items gives the same group.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Swapping two people in the row gives a different seating, so order matters and a permutation
@@ -3646,7 +3646,7 @@ items:
     correct_index: 1
   explanation: The even numbers greater than 3 are 4, 6 and 8. That is 3 favorable outcomes out of 8.
     Counting all even numbers gives $\frac{4}{8}$, which forgets the "greater than 3" rule.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 3/8
@@ -3693,7 +3693,7 @@ items:
     so the probability is $\frac{2}{4}=\frac{1}{2}$. Using only 3 outcomes (HH, HT, TT) wrongly gives
     $\frac{1}{3}$.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     expression: 2/4
     options:
@@ -3831,7 +3831,7 @@ items:
     correct_index: 3
   explanation: The chance of no rain is $1-\frac{3}{8}=\frac{5}{8}$. The odds-style answer $\frac{3}{5}$
     compares rain to no rain instead of subtracting from 1.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 1-3/8
@@ -3876,7 +3876,7 @@ items:
     correct_index: 3
   explanation: There are 13 hearts, so $P(\text{heart})=\frac{13}{52}=\frac{1}{4}$. Then $P(\text{not
     heart})=1-\frac{1}{4}=\frac{3}{4}$. Giving $\frac{1}{4}$ is the chance of a heart.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 1-13/52
@@ -3974,7 +3974,7 @@ items:
     correct_index: 3
   explanation: The cell for 40 or older and pool is 24. Divide by all 150 members to get $\frac{24}{150}$.
     Dividing by a row or column total, such as 54 or 70, gives a different probability.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 24/150
@@ -4020,7 +4020,7 @@ items:
     correct_index: 1
   explanation: The overlap is the 5 employees who do both. Divide by the total of 12 to get $\frac{5}{12}$.
     Adding 7 and 8 gives 15, which counts the overlap twice and is more than the group size.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 5/12
@@ -4203,7 +4203,7 @@ items:
     correct_index: 2
   explanation: 'One spin cannot land on both blue and yellow, so the events are mutually exclusive. Just
     add: 0.4+0.3=0.7. Multiplying gives 0.12, which is not the rule for or.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 4/10+3/10
@@ -4342,7 +4342,7 @@ items:
     correct_index: 1
   explanation: After one black pen is removed, 9 pens remain and 5 are black. So the probability is 5/9.
     Using 6/10 ignores that the first pen was not put back.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 5/9
@@ -4388,7 +4388,7 @@ items:
     correct_index: 1
   explanation: 'The die and coin do not affect each other, so multiply: 1/6 × 1/2 = 1/12. Adding the probabilities
     is the common slip and gives 2/3.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(1,6)*Rational(1,2)
@@ -4477,7 +4477,7 @@ items:
     correct_index: 2
   explanation: 'For independent events, multiply: 0.9 × 0.8 = 0.72. The average, 0.85, is a common wrong
     idea.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(9,10)*Rational(8,10)
@@ -4571,7 +4571,7 @@ items:
   explanation: 'Multiply each value by its probability: $5(0.2)+2(0.3)+0(0.5)=1+0.6=1.6$. Adding the values
     and not weighting them gives a much larger wrong number. Using only the money cards without the zero
     cards also gives a wrong answer.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 5*Rational(2,10)+2*Rational(3,10)
@@ -4663,8 +4663,8 @@ items:
     correct_index: 3
   explanation: Expected value is a long-run average per play. Single cards pay different amounts, and
     short runs can differ from the average.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Expected value is a long-run average per play. Single cards pay different amounts,
@@ -4750,8 +4750,8 @@ items:
   scoring_spec:
     correct_index: 2
   explanation: A positive expected value means you gain on average. Only an expected value of 0 is fair.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A positive expected value means you gain on average. Only an expected value of 0 is
@@ -4839,7 +4839,7 @@ items:
     correct_index: 0
   explanation: 'Multiply each prize by its probability and add: $50(0.02)+8(0.10)=1+0.8=1.8$. The expected
     value is $\$1.80$. Adding the prizes ($50+8=58$) ignores the probabilities.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 50*Rational(2,100)+8*Rational(10,100)
@@ -4930,7 +4930,7 @@ items:
     correct_index: 0
   explanation: 'Monday: Route 5 has 275 and Route 3 has 240. The difference is 275 - 240 = 35, so Route
     5 has 35 more. Using the Friday column would give the wrong comparison.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -5019,7 +5019,7 @@ items:
     correct_index: 3
   explanation: The highest is Dune at $1,400 and the lowest is Ames at $900. The difference is 1,400 -
     900 = 500. Other options come from comparing the wrong bars.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 1400-900
@@ -5110,8 +5110,8 @@ items:
   scoring_spec:
     correct_index: 3
   explanation: Each day the level is lower than the day before, so the overall direction is falling.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Each day the level is lower than the day before, so the overall direction is falling.
@@ -5244,7 +5244,7 @@ items:
     correct_index: 2
   explanation: The shares add to 100%. Known shares total 32 + 18 + 27 = 77%. The missing share is 100%
     - 77% = 23%. The tempting answer 77% is the sum of the known shares, not the missing share.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 100-(32+18+27)
@@ -5333,7 +5333,7 @@ items:
     correct_index: 2
   explanation: Part = total times percent as a decimal. $2400 \times 0.15 = 360$. Using 1.5 instead of
     0.15 would give the wrong size, and subtracting gives the amount not spent on food.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 2400*Rational(15,100)
@@ -5563,7 +5563,7 @@ items:
     correct_index: 2
   explanation: 'Add the bars for 10-19 and 20-29: 9 + 11 = 20 workers. Using only the tallest bar gives
     11. Adding the 0-9 bar by mistake gives 24.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 9+11
@@ -5610,7 +5610,7 @@ items:
   explanation: The long tail points toward the low values (left), so the data are skewed left. Skew is
     named for the tail, not for where the tall bars are.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The long tail points toward the low values (left), so the data are skewed left. Skew
@@ -5698,8 +5698,8 @@ items:
     correct_index: 3
   explanation: 'Falling points mean a negative association: as $x$ rises, $y$ tends to fall. A scatterplot
     shows a pattern but does not prove cause.'
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: 'Falling points mean a negative association: as $x$ rises, $y$ tends to fall. A scatterplot
@@ -5784,7 +5784,7 @@ items:
     correct_index: 1
   explanation: A histogram shows how one set of numbers is spread across ranges. A scatterplot needs two
     quantities. A line graph is for change over time.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -5827,7 +5827,7 @@ items:
     correct_index: 0
   explanation: The types are separate categories, so a bar graph fits best. A histogram is for number
     ranges. A line graph needs time, and a scatterplot needs two number values.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -5870,7 +5870,7 @@ items:
     correct_index: 2
   explanation: 'Add the costs: 42 + 38 + 45 + 40 + 51 + 36 = 252. Divide by 6 fill-ups to get $42. Using
     the median, $41, ignores the size of the values.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: (42+38+45+40+51+36)/6
@@ -6146,7 +6146,7 @@ items:
   explanation: 15 appears two times and 18 appears two times. No other value appears more than once. So
     the data have two modes, 15 and 18. Choosing only one of them ignores the tie.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: 15 appears two times and 18 appears two times. No other value appears more than once.
@@ -6234,8 +6234,8 @@ items:
   explanation: With no outliers and values close together, the mean is close to the median and describes
     the data well. The mean uses every value, so it is a fine choice here. The mode is not useful because
     no score repeats.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: With no outliers and values close together, the mean is close to the median and describes
@@ -6278,7 +6278,7 @@ items:
     correct_index: 1
   explanation: The drinks are categories, so they cannot be added or put in order. The mode is the drink
     ordered most often, which answers her question directly.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -6367,7 +6367,7 @@ items:
   explanation: Adding $2 to every value moves every value up by $2, so the median moves from $15 to $17.
     The gap between the largest and smallest stays $6, so the range does not change.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Adding $2 to every value moves every value up by $2, so the median moves from $15 to
@@ -6500,7 +6500,7 @@ items:
     far from the mean, so times are widely scattered. Reading the standard deviation as a limit on the
     values is a common mistake.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A standard deviation of 30 is large compared with a mean of 45. This means values are
@@ -6543,8 +6543,8 @@ items:
     correct_index: 1
   explanation: A smaller standard deviation means values are typically closer to the mean. Worker A's
     days are close to 8 hours. The means are equal, so the totals are equal too.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A smaller standard deviation means values are typically closer to the mean. Worker
@@ -6586,7 +6586,7 @@ items:
     correct_index: 2
   explanation: All values equal the mean of 72, so no value is away from the mean. The standard deviation
     is 0. Many learners wrongly give the mean itself.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -6629,7 +6629,7 @@ items:
     correct_index: 2
   explanation: Set A ranges from 10 to 50, so its values lie far from 30. Set B values are all within
     2 of 30. So Set A has more spread and a larger standard deviation.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -6759,8 +6759,8 @@ items:
   explanation: In a normal curve, the mean, median and mode are all at the center. So the median is about
     170 cm. The mistake of thinking the median differs from the mean applies to skewed data, not a symmetric
     bell.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: In a normal curve, the mean, median and mode are all at the center. So the median is
@@ -6975,8 +6975,8 @@ items:
     correct_index: 1
   explanation: The mean sets the center and the SD sets the shape. With equal SDs, the curves have the
     same shape. Curve B has the larger mean, so it sits to the right of A.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The mean sets the center and the SD sets the shape. With equal SDs, the curves have
@@ -7017,7 +7017,7 @@ items:
     correct_index: 0
   explanation: Percent means out of 100, so $85\% = \frac{85}{100}$. Divide top and bottom by 5 to get
     $\frac{17}{20}$. Writing $\frac{85}{10}$ comes from dividing by 10 instead of 100.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -7059,7 +7059,7 @@ items:
     correct_index: 2
   explanation: 'Write $\frac{7}{20}$ with denominator 100: $\frac{35}{100}$, which is $35\%$. Moving the
     decimal wrongly gives $3.5\%$.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 7/20*100
@@ -7327,7 +7327,7 @@ items:
     correct_index: 0
   explanation: 'The whole is $850 and the percent is 12%, which is 0.12 as a decimal. Multiply: $0.12\times850=102$.
     The wrong answer $70.83 comes from dividing 850 by 12 instead of multiplying by the decimal.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(12,100)*850
@@ -7373,7 +7373,7 @@ items:
     correct_index: 0
   explanation: 'The change is $75-60=15$. Divide by the old value: $15/60=0.25$, which is $25\%$. Dividing
     by the new value gives $20\%$, which is the most tempting mistake.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: (75-60)/60*100
@@ -7461,7 +7461,7 @@ items:
     correct_index: 3
   explanation: 'Multiply by $1.05$: $18\times1.05=18.90$. Adding 5 dollars to the pay uses the percent
     as a dollar amount, which gives $23.00$ and is wrong.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 18*Rational(105,100)
@@ -7687,7 +7687,7 @@ items:
     correct_index: 3
   explanation: The markup is $0.35\times 64=22.40$. The selling price is $64+22.40=86.40$. The option
     $\$22.40$ is only the markup, not the price.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 64*Rational(135,100)
@@ -7733,7 +7733,7 @@ items:
     correct_index: 0
   explanation: The discount is $0.15\times 140=21$. The sale price would be $\$119$, but the question
     asks for the amount taken off. Many learners give the sale price by mistake.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(15,100)*140
@@ -7962,7 +7962,7 @@ items:
     correct_index: 1
   explanation: 'The change is $80-68=12$. Divide by the original: $12\div80=0.15$, or 15%. Dividing by
     the new price gives 17.6%, which is wrong.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: (80-68)/80*100
@@ -8054,8 +8054,8 @@ items:
     correct_index: 1
   explanation: The selling price $120 is less than the cost $145. Profit is $120 - 145 = -25$, so it is
     a loss of $25. Switching the subtraction order gives a profit of $25, which is wrong.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The selling price $120 is less than the cost $145. Profit is $120 - 145 = -25$, so
@@ -8096,7 +8096,7 @@ items:
     correct_index: 1
   explanation: Profit is $150 - 120 = \$30$. The base is cost, so $30 \div 120 = 0.25$, or 25%. Using
     the selling price as the base gives 20%, which is the tempting mistake.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: (150-120)/120*100
@@ -8318,7 +8318,7 @@ items:
     correct_index: 2
   explanation: Use $I = Prt = 4500 \times 0.06 \times 4 = 1080$. The interest is $\$1{,}080$. Forgetting
     to multiply by 4 years gives $\$270$.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 4500*Rational(6,100)*4
@@ -8409,7 +8409,7 @@ items:
     correct_index: 2
   explanation: The lender says 360 days make a year, so $t = 45/360 = 0.125$. Using 365 gives $0.1233$,
     which does not follow the lender's rule.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 45/360
@@ -8454,7 +8454,7 @@ items:
     correct_index: 2
   explanation: 'Divide months by 12: $30/12 = 2.5$ years. Writing 3 years rounds the time up and is not
     exact.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 30/12
@@ -8639,7 +8639,7 @@ items:
     correct_index: 1
   explanation: Use $I = Prt$ with $r = 0.03$. Then $I = 4600 \times 0.03 \times 5 = 690$. The wrong answer
     $\$4{,}690$ is tempting but it is not the interest alone; it adds only part of the amount to the principal.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 4600*Rational(3,100)*5
@@ -8685,7 +8685,7 @@ items:
     correct_index: 2
   explanation: 'Divide the days by 365: $120 \div 365 \approx 0.329$. The value $0.333$ comes from using
     360 days, which the problem did not say to use.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 120/365
@@ -8733,7 +8733,7 @@ items:
   explanation: Quarterly means n = 4, so the rate each period is 0.04/4 = 0.01 and there are 4 × 3 = 12
     periods. A = 1500(1.01)^12 ≈ $1690.24. Using the full 4% each period gives $2401.55, which is the
     most tempting slip.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 1500*(1+Rational(4,100)/4)**12
@@ -8967,7 +8967,7 @@ items:
   explanation: More compounding periods give a larger amount, but the gains get smaller each time. Going
     from monthly to daily adds only a little, because the amount is already close to the continuous limit.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: More compounding periods give a larger amount, but the gains get smaller each time.
@@ -9058,8 +9058,8 @@ items:
   explanation: With the same nominal rate, more frequent compounding gives a larger EAR. Daily is the
     most frequent here, so it gives the most growth. Yearly compounding gives an EAR equal to the nominal
     rate.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: With the same nominal rate, more frequent compounding gives a larger EAR. Daily is
@@ -9103,7 +9103,7 @@ items:
   explanation: APR is a nominal yearly rate. Monthly compounding gives (1 + 0.12/12)^12 - 1 ≈ 12.68%,
     which is higher than the APR. Many learners wrongly think APR already includes compounding.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: APR is a nominal yearly rate. Monthly compounding gives (1 + 0.12/12)^12 - 1 ≈ 12.68%,
@@ -9145,7 +9145,7 @@ items:
   explanation: APR is the yearly cost of borrowing stated by the lender as a nominal rate. It does not
     usually show the effect of compounding, so the effective rate can be higher. It is not a dollar amount
     or a payment.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -9371,7 +9371,7 @@ items:
     correct_index: 0
   explanation: 'Time must be in years: 18 months is 1.5 years. Then A = 1200(1 + 0.045 × 1.5) = 1200 ×
     1.0675 = $1281.00. Using 18 as the time gives a far too large amount.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 1200*(1+Rational(45,1000)*Rational(15,10))
@@ -9466,7 +9466,7 @@ items:
     is the goal divided by the growth factor, so P = 15000 / (1.025)^12. Multiplying would give a future
     value, not a deposit.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The rate per period is 0.05/2 = 0.025, and there are 2 × 6 = 12 periods. Present value
@@ -9742,7 +9742,7 @@ items:
     correct_index: 0
   explanation: Perpendicular lines make a $90^\circ$ angle $AOC$. Angle $EOC$ is $90-35=55^\circ$. Using
     180 gives $145^\circ$, which is wrong because angle $AOC$ is a right angle.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 90-35
@@ -9787,8 +9787,8 @@ items:
     correct_index: 2
   explanation: Vertical angles are equal, and angles next to each other add to $180^\circ$. So every angle
     is $90^\circ$, and the lines are perpendicular.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Vertical angles are equal, and angles next to each other add to $180^\circ$. So every
@@ -9965,7 +9965,7 @@ items:
     correct_index: 3
   explanation: 'Perimeter is the sum of all sides: 35 + 48 + 29 = 112 ft. Adding only two sides gives
     83 ft, which leaves part of the lot without wire.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 35+48+29
@@ -10057,7 +10057,7 @@ items:
     correct_index: 1
   explanation: 'Triangle area is one half times base times height: 0.5 × 9 × 12 = 54 m². Forgetting the
     one half gives 108 m².'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(5,10)*9*12
@@ -10283,7 +10283,7 @@ items:
     correct_index: 2
   explanation: 'Subtract the squares: $15^2-12^2=225-144=81$. Then $\sqrt{81}=9$. Adding the squares gives
     19.2, which is wrong because 15 is the hypotenuse.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: sqrt(15**2-12**2)
@@ -10552,8 +10552,8 @@ items:
   explanation: 'Triangles with three equal angles are similar. Their sides must be in the same ratio,
     and this follows from the angles. The sides here are not equal, but that does not matter: similar
     figures can have different sizes.'
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: 'Triangles with three equal angles are similar. Their sides must be in the same ratio,
@@ -10822,7 +10822,7 @@ items:
     correct_index: 1
   explanation: Set $\frac{3}{20}=\frac{x}{50}$. Then $x=\frac{3\cdot50}{20}=7.5$. Adding 30 to 3 would
     not keep the ratio.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 3*50/20
@@ -10915,7 +10915,7 @@ items:
     correct_index: 1
   explanation: 'The trim goes around the edge, so use circumference: $C=2\pi r=2\pi(9)\approx 56.5$ inches.
     Using $\pi r^2$ gives 254.5, which is area, not length.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 2*pi*9
@@ -10962,7 +10962,7 @@ items:
     correct_index: 1
   explanation: The radius is half of 8, so $r=4$. Then $A=\pi r^2=\pi(16)\approx 50$ square feet. Squaring
     the diameter gives 201, which is too big.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: pi*4**2
@@ -11244,7 +11244,7 @@ items:
     correct_index: 3
   explanation: A full circle is $360^\circ$. The three known beds total $90+120+65=275$, so the fourth
     is $360-275=85$. Giving $275$ forgets to subtract from $360$.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 360-(90+120+65)
@@ -11336,7 +11336,7 @@ items:
     correct_index: 2
   explanation: An arc is twice its inscribed angle, so $2\times35=70^\circ$. Using $35^\circ$ confuses
     the angle with a central angle.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 2*35
@@ -11613,7 +11613,7 @@ items:
   explanation: The slice is $\frac{40}{360}=\frac{1}{9}$ of the circle. The circle's area is $\pi \cdot
     9^2 = 81\pi$. One ninth of that is $9\pi$. Using the circumference formula gives $2\pi$ times 9 times
     one ninth, which is $2\pi$, the wrong answer.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -11703,7 +11703,7 @@ items:
     correct_index: 1
   explanation: The fraction is $\frac{45}{360}=\frac18$. The circumference is $2\pi\cdot16=32\pi$. One
     eighth of $32\pi$ is $4\pi$ m. Skipping the fraction gives $32\pi$.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -11921,7 +11921,7 @@ items:
     correct_index: 1
   explanation: An or statement is true when at least one part is true. Here p is true, so p or q is true.
     The and statement fails because q is false.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -12047,7 +12047,7 @@ items:
     correct_index: 0
   explanation: A table for n statements has $2^n$ rows. With 4 statements, $2^4=16$ rows. Counting 4 times
     2 or 4 times 3 gives wrong totals.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     expression: 2**4
@@ -12093,8 +12093,8 @@ items:
   explanation: A statement is a sentence that is true or false. 'The number 15 is odd' is a statement,
     and it is true. The question and the command have no truth value. 'Boring' is an opinion, so it is
     also not a statement.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A statement is a sentence that is true or false. 'The number 15 is odd' is a statement,
@@ -12138,7 +12138,7 @@ items:
   explanation: A conditional is false only when the hypothesis is true and the conclusion is false. Ana
     worked 40 hours, so the hypothesis is true, but she got no bonus. Many learners pick Cy, but when
     the hypothesis is false the promise is not broken.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -12226,7 +12226,7 @@ items:
     correct_index: 2
   explanation: A counterexample must end in 5 and not be divisible by 10. The number 25 does both. The
     numbers 30 and 40 are divisible by 10 but do not end in 5, and 12 fits neither part.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -12318,7 +12318,7 @@ items:
     it did not rain, so the hypothesis is false. The conditional is therefore true. The tempting answer
     that it is false comes from looking only at the conclusion.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A conditional is false only when the hypothesis is true and the conclusion is false.
@@ -12406,7 +12406,7 @@ items:
   explanation: The contrapositive of "if p, then q" is "if not q, then not p", and it is always equivalent.
     Switching the parts without negating them gives the converse, and negating without switching gives
     the inverse. Neither is equivalent.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -12451,7 +12451,7 @@ items:
   explanation: Validity depends on form only. If both premises are true, the conclusion must be true (modus
     ponens). Real-world facts do not change this.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Validity depends on form only. If both premises are true, the conclusion must be true
@@ -12492,7 +12492,7 @@ items:
     correct_index: 0
   explanation: Valid means the conclusion must be true whenever all the premises are true. So with a valid
     form and true premises, the conclusion is true. It does not need to repeat a premise.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -12535,7 +12535,7 @@ items:
     correct_index: 3
   explanation: 'This is modus tollens: if p then q, not q, so not p. If the pool were open, Ana would
     swim. She does not, so the pool is not open.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -12665,7 +12665,7 @@ items:
     correct_index: 0
   explanation: 10 is listed in S, so $10\in S$ is true. 12 is not listed. The symbol $\in$ is for single
     elements, so $\{5\}\in S$ is wrong because $\{5\}$ is a set, not an element of S.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -12708,7 +12708,7 @@ items:
   explanation: No month has 32 days, so that set has no elements. The set $\{0\}$ has one element, 0.
     The set $\{\varnothing\}$ has one element, the empty set. The even primes set has the element 2.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: No month has 32 days, so that set has no elements. The set $\{0\}$ has one element,
@@ -12881,8 +12881,8 @@ items:
     correct_index: 0
   explanation: A circle inside another means the first set is a subset of the second. So every element
     of A is also in B. B may have more elements that are not in A.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A circle inside another means the first set is a subset of the second. So every element
@@ -12924,7 +12924,7 @@ items:
     correct_index: 1
   explanation: No one is in both groups, so the sets are disjoint. Disjoint sets are drawn as separate
     circles that do not touch or cross.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -12966,7 +12966,7 @@ items:
     correct_index: 0
   explanation: The union holds every element that is in A, in B, or in both. Each element is listed once,
     so the union is $\{a,b,c,d,e,f,g\}$. Giving only $\{c,d\}$ is the intersection.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -13010,7 +13010,7 @@ items:
   explanation: Intersection means "and". $R \cap T$ is the members in both sets, so they use both machines.
     Members who use at least one machine describes the union.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Intersection means "and". $R \cap T$ is the members in both sets, so they use both
@@ -13051,7 +13051,7 @@ items:
     correct_index: 1
   explanation: S' is every item in U that is not on sale. That is $40-14=26$. Adding gives 54, which is
     more than the whole store.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 40-14
@@ -13233,7 +13233,7 @@ items:
   explanation: The union lists every fruit in P or Q, with each fruit written once. The shared fruits
     are pear and fig. So the union is apple, pear, plum, fig, grape, lime, kiwi, which is 7 fruits. Adding
     4 + 5 = 9 counts pear and fig twice.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 4+5-2
@@ -13325,7 +13325,7 @@ items:
     correct_index: 1
   explanation: Laptop only = laptop total − both = 60 − 35 = 25. People who own both are already counted
     in the 60, so they must be removed.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 60-35
@@ -13464,7 +13464,7 @@ items:
     correct_index: 0
   explanation: The 14 who use A and B include the 10 in the center. Exactly two = pair total − center
     = 14 − 10 = 4.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 14-10
@@ -13601,7 +13601,7 @@ items:
   explanation: $-4$ is a negative whole-number value, so it is an integer. Every integer can be written
     as a fraction like $\frac{-4}{1}$, so it is rational and real. It is not whole or natural, because
     those sets have no negatives.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -13644,7 +13644,7 @@ items:
     correct_index: 1
   explanation: Whole numbers are the natural numbers plus 0. So 0 is whole but not natural. The number
     $1$ is both, $-1$ is only an integer, and $\frac{1}{2}$ is only rational.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -13865,7 +13865,7 @@ items:
     correct_index: 3
   explanation: Sam swaps 7 and 4 (commutative) and then groups 25 and 4 (associative). Both properties
     apply to multiplication. No sum is being multiplied, so the distributive property is not used.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -13995,7 +13995,7 @@ items:
     correct_index: 3
   explanation: 'Divide and multiply left to right: $12\div 3=4$, then $4\cdot 2=8$. Then $6+8-1=13$. Doing
     $3\cdot 2$ first gives 6 and a wrong answer.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 6+12/3*2-1
@@ -14127,7 +14127,7 @@ items:
   explanation: A row size must be a factor of 30. The factors of 30 are 1, 2, 3, 5, 6, 10, 15 and 30.
     Since 30 divided by 8 leaves remainder 6, 8 does not work. Some learners pick 6 or 10 by mistake,
     but both divide 30 evenly.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -14382,8 +14382,8 @@ items:
     correct_index: 3
   explanation: Odd plus odd is always even, so $p+q$ is even. The product of two odd numbers is odd, so
     $p\cdot q$ and $p\cdot q+2$ are odd. $p+q+1$ is even plus 1, which is odd.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Odd plus odd is always even, so $p+q$ is even. The product of two odd numbers is odd,
@@ -14466,8 +14466,8 @@ items:
     correct_index: 0
   explanation: 15 is odd but $15=3\cdot5$, so it has more than two factors and is composite. The numbers
     7, 11 and 13 are odd primes and do not disprove the claim.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: 15 is odd but $15=3\cdot5$, so it has more than two factors and is composite. The numbers
@@ -14508,7 +14508,7 @@ items:
     correct_index: 1
   explanation: $360=8\cdot45=2^3\cdot3^2\cdot5$. The option with 10 is not fully broken into primes, since
     10 is composite. The others give wrong products.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -14681,7 +14681,7 @@ items:
     correct_index: 3
   explanation: $|-6|=6$ and $|5-9|=|-4|=4$, so the sum is $10$. The tempting wrong answer $2$ comes from
     treating $|-6|$ as $-6$ and adding $4$.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: abs(-6)+abs(5-9)
@@ -14772,7 +14772,7 @@ items:
   explanation: Absolute value is a distance from zero, so it is never negative. It can equal $0$ when
     $x=0$, so $|x|>0$ is not always true. $|x|=x$ only holds when $x\ge0$.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Absolute value is a distance from zero, so it is never negative. It can equal $0$ when
@@ -14856,7 +14856,7 @@ items:
   explanation: $|x-c|<r$ means $x$ is within $r$ of $c$. Here $c=5$ and $r=3$, so $x$ is within 3 units
     of 5, from 2 to 8.
   difficulty: advanced
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: $|x-c|<r$ means $x$ is within $r$ of $c$. Here $c=5$ and $r=3$, so $x$ is within 3
@@ -14898,7 +14898,7 @@ items:
     correct_index: 2
   explanation: Distance is $|38-(-62)|=|100|=100$ feet. The tempting answer 24 comes from subtracting
     the sizes of the numbers as if both were on the same side of zero.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: abs(38-(-62))
@@ -14943,7 +14943,7 @@ items:
     correct_index: 0
   explanation: The exponent 9 means move the decimal point 9 places right. 4.6 becomes 4,600,000,000.
     Using 9 zeros after the 4.6 instead of moving 9 places gives too large a number.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -15028,7 +15028,7 @@ items:
     correct_index: 0
   explanation: The E means "times 10 to the". So 7.5E-4 is $7.5\times10^{-4}$, which is 0.00075. Reading
     E as a power of 7.5 is a common mistake.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -15202,7 +15202,7 @@ items:
     correct_index: 2
   explanation: 'Multiply by the factor with inches on top: $4.5 \times 36 = 162$ in. Dividing by 36 would
     cancel the wrong unit and give 0.125. Using 12 (feet to inches) gives 54.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(45,10)*36
@@ -15294,7 +15294,7 @@ items:
     correct_index: 3
   explanation: 'Multiply by $\frac{24\text{ h}}{1\text{ day}}$ so hours cancel: $120 \times 24 = 2{,}880$
     mL per day. Dividing by 24 gives 5, which uses the factor upside down.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 120*24

@@ -49,6 +49,13 @@ class ItemMathTests(unittest.TestCase):
         it["response_spec"]["options"][1] = "$x > 2$."
         self.assertTrue(any("two options are the same" in p for p in v.check_item(it)))
 
+    def test_difficulty_and_level_use_the_database_words(self):
+        self.assertEqual(v.app_vocab("foundational", "understanding"), ("beginner", "comprehension"))
+        self.assertEqual(v.app_vocab("advanced", "analysis"), ("advanced", "analysis"))
+        bad = v.check_vocab({"id": "x", "difficulty": "foundational", "cognitive_level": "understanding"})
+        self.assertEqual(len(bad), 2)
+        self.assertEqual(v.check_vocab({"id": "x", "difficulty": "beginner", "cognitive_level": "comprehension"}), [])
+
     def test_shingles_keep_each_expression_whole(self):
         lesson = r"Is the graph of $y=f(x+2)$ moved left or right by two?"
         check = r"Is the graph of $y=f(-x)$ moved left or right by two?"

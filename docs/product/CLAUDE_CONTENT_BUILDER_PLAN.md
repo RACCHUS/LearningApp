@@ -14,6 +14,7 @@ Pilot: **CLEP College Mathematics** (`clep-college-mathematics`), chosen 2026-12
 Background:
 - `docs/product/AI_CONTENT_GENERATION_REVIEW.md`: why our current prompts can't build courses.
 - `docs/engineering/CLAUDE_API_GUIDE.md`: how to use the API.
+- `docs/content_intelligence/CONTENT_BUILDER_ISSUES.md`: known problems and their fixes. Read it before changing a pack or a checker, or before building a course. Every engine change adds an entry.
 
 ## 1. Goal
 

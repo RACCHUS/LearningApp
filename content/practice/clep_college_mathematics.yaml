@@ -156,7 +156,7 @@ items:
     correct_index: 1
   explanation: The model is $45+38h=235$. Subtract 45 to get $38h=190$, so $h=5$. Dividing 235 by 38 ignores
     the fee and gives about 6.2.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: (235-45)/38
@@ -370,7 +370,7 @@ items:
     correct_index: 1
   explanation: 'Set $2x-1=-x+5$. Then $3x=6$ and $x=2$, so $y=3$. Check: $2(2)-1=3$ and $-2+5=3$. $(1,4)$
     fits only the second line, and $(0,-1)$ fits only the first.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -501,8 +501,8 @@ items:
   explanation: A function gives exactly one output for each input. The input 2 is paired with both 7 and
     9, so the table fails. Many learners think a repeated output, like 4, is a problem, but different
     inputs may share an output.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A function gives exactly one output for each input. The input 2 is paired with both
@@ -586,7 +586,7 @@ items:
     correct_index: 0
   explanation: Day 5 is halfway between day 4 and day 6. On a straight line, the height is halfway between
     10 and 16, which is 13 cm. Picking 5 confuses the input day with the output height.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: (10+16)/2
@@ -676,7 +676,7 @@ items:
     So at 2 hours the coffee is 95 degrees. Swapping input and output gives the tempting wrong answer
     about 95 hours.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: In $T(2)=95$, the input 2 is hours and the output 95 is temperature in degrees Fahrenheit.
@@ -718,7 +718,7 @@ items:
   explanation: The square root function is defined only for $x\ge 0$. It starts at (0, 0) and rises more
     and more slowly. The parabola $x^2$ and the cubic $x^3$ also pass through (0, 0), but they have points
     for negative x as well.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -801,7 +801,7 @@ items:
     correct_index: 0
   explanation: 'The y-intercept is $f(0)$. Put in 0: $3(0)^2-12(0)+7=7$. The tempting wrong answer $-12$
     is the coefficient of x, which does not give the y-intercept.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 3*0**2-12*0+7
@@ -847,7 +847,7 @@ items:
     At x = 2 it changes from falling to rising, which is a valley, so a local minimum. Mixing these up
     reverses the peak and valley.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: At x = -1 the graph changes from rising to falling, which is a peak, so a local maximum.
@@ -1177,7 +1177,7 @@ items:
     correct_index: 0
   explanation: 'A change inside the function acts on x in the opposite way. Moving left 6 means adding
     6 inside: $f(x+6)$. The option $f(x-6)$ is tempting, but it moves the graph right.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -1217,7 +1217,7 @@ items:
     correct_index: 3
   explanation: The minus sign outside the function changes each y-coordinate to its opposite. So $(-5,2)$
     becomes $(-5,-2)$. The point $(5,2)$ comes from $f(-x)$, which changes x instead.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -1300,7 +1300,7 @@ items:
   explanation: Negating x inside the function changes each x-coordinate to its opposite. The point $(2,7)$
     becomes $(-2,7)$, a flip across the y-axis. The x-axis flip, $-f(x)$, would change y instead.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Negating x inside the function changes each x-coordinate to its opposite. The point
@@ -1381,7 +1381,7 @@ items:
   explanation: 'Replace $x$ with $-x$: $(-x)^4-3(-x)^2+7=x^4-3x^2+7$. This equals $f(x)$, so $f$ is even.
     A learner may think the constant 7 breaks the pattern, but constants do not change with the sign of
     $x$, and only odd powers change sign.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -1549,7 +1549,7 @@ items:
   explanation: An odd function has origin symmetry, so $(a,b)$ means $(-a,-b)$ is on the graph. Here $a=-3$
     and $b=6$, so the partner is $(3,-6)$. The point $(3,6)$ would come from y-axis symmetry, which is
     a different symmetry.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -1635,8 +1635,8 @@ items:
   explanation: The differences are 30, 30, 30, so the same amount is added each month. That is linear
     change. Growing every month does not make a change exponential. The ratios are 1.25, 1.2, 1.17, which
     are not equal.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The differences are 30, 30, 30, so the same amount is added each month. That is linear
@@ -1677,7 +1677,7 @@ items:
     correct_index: 1
   explanation: A 3% drop means the town keeps 97% each year, so the factor is $1-0.03=0.97$. The formula
     is $8000(0.97)^t$. Using 0.03 as the factor would keep only 3% each year.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -1851,7 +1851,7 @@ items:
     correct_index: 3
   explanation: 'There are three steps, so multiply: $3 \times 5 \times 4 = 60$. Adding the options gives
     12, but that counts the options and not the full pizzas.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 3*5*4
@@ -1895,7 +1895,7 @@ items:
     correct_index: 2
   explanation: Each of the 4 steps has 10 options because repeats are allowed. So $10^4 = 10{,}000$. The
     value 5040 comes from wrongly removing one option at each step.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 10**4
@@ -2155,7 +2155,7 @@ items:
     correct_index: 1
   explanation: By definition $0! = 1$ and $4! = 4\cdot3\cdot2\cdot1 = 24$, so the sum is $25$. The most
     tempting wrong answer is $24$, which treats $0!$ as $0$.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     expression: factorial(0)+factorial(4)
@@ -2243,7 +2243,7 @@ items:
     correct_index: 1
   explanation: Pepper and onion is the same pizza as onion and pepper, so use $C(6,2)=\frac{6\cdot5}{2}=15$.
     The tempting answer $30$ is $P(6,2)$, which counts each pair twice.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: binomial(6,2)
@@ -2375,7 +2375,7 @@ items:
     correct_index: 1
   explanation: Blue and green marbles total $3+2=5$ out of $10$ marbles. So the probability is $\frac{5}{10}=\frac{1}{2}$.
     Using only the blue marbles gives $\frac{3}{10}$, which leaves out green.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(5,10)
@@ -2463,7 +2463,7 @@ items:
     correct_index: 3
   explanation: Use $1-P(A)$. That is $100\%-64\%=36\%$. The two probabilities must add to 100%. Swapping
     the digits gives 46%, a common slip.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 100-64
@@ -2692,7 +2692,7 @@ items:
     correct_index: 0
   explanation: The cell for coupon and card is 45. Divide by the total of 200 customers to get $\frac{45}{200}$.
     A common slip is to divide by the coupon total (70), which gives a different kind of probability.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 45/200
@@ -2736,7 +2736,7 @@ items:
     correct_index: 3
   explanation: 'Add the two percents and subtract the overlap: 30 + 45 - 15 = 60. Patients in both groups
     were counted twice in the sum of 75, so the overlap must be removed.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 30+45-15
@@ -2992,7 +2992,7 @@ items:
     correct_index: 1
   explanation: Use P(A|B) = P(A and B)/P(B) = 0.12/0.30 = 0.40. The tempting answer 0.36 comes from multiplying
     0.12 by 0.30 instead of dividing.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     expression: Rational(12,100)/Rational(30,100)
@@ -3037,7 +3037,7 @@ items:
     correct_index: 1
   explanation: 'For independent events, multiply: 0.30 × 0.50 = 0.15. Adding gives 0.80, which is the
     mistake of using the addition idea for an ''and'' question.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(3,10)*Rational(1,2)
@@ -3123,7 +3123,7 @@ items:
   explanation: A card cannot be both a heart and a spade, so the events are mutually exclusive. Each has
     positive probability, so P(H and S) = 0 is not equal to P(H)P(S). They are not independent.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A card cannot be both a heart and a spade, so the events are mutually exclusive. Each
@@ -3251,7 +3251,7 @@ items:
     correct_index: 1
   explanation: 'Multiply each prize by its probability: $6\cdot\frac{1}{6}+2\cdot\frac{1}{6}=\frac{8}{6}\approx
     1.33$. Adding the prizes without using probabilities gives $\$8$, which is the most tempting mistake.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 6*Rational(1,6)+2*Rational(1,6)
@@ -3473,7 +3473,7 @@ items:
     correct_index: 2
   explanation: 'Find Luis''s row, then read the Tuesday and Wednesday columns: 4 and 9. Add them: 4 +
     9 = 13. The value 12 comes from reading Maria''s Tuesday (8) plus Luis''s Tuesday (4) instead.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     expression: 4+9
@@ -3517,8 +3517,8 @@ items:
     correct_index: 1
   explanation: The label says the axis is in tens, so a reading of 30 means 30 tens, or 300 cars. Reading
     30 alone ignores the units. Always check the axis label first.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     expression: 30*10
     options:
@@ -3602,7 +3602,7 @@ items:
     correct_index: 2
   explanation: 'Change is new minus old: 620 − 850 = −230. The negative sign shows a fall. The answer
     $230 gives the size but drops the direction.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 620-850
@@ -3776,7 +3776,7 @@ items:
     correct_index: 1
   explanation: The known shares add to $45+20+12=77$. Savings is $100-77=23$, so $23\%$. The tempting
     wrong answer $77\%$ is the sum of the known parts, not the missing part.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 100-(45+20+12)
@@ -3861,7 +3861,7 @@ items:
     correct_index: 1
   explanation: 'Part = total times percent: $2500\times0.18=450$. Dividing or using the wrong decimal
     gives a different size. Check: $10\%$ is 250, so $18\%$ is a bit less than double that.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 2500*Rational(18,100)
@@ -4081,7 +4081,7 @@ items:
     correct_index: 3
   explanation: 'Fewer than 10 minutes means the 0-4 and 5-9 bars. Add them: 12 + 18 = 30. Choosing 18
     uses only the tallest bar and ignores the other bar that is also under 10.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 12+18
@@ -4126,8 +4126,8 @@ items:
   explanation: When the bars fall off evenly on both sides of one middle peak, the shape is symmetric.
     A skewed shape would have a long tail on one side. Two peaks would need two tall bars with a dip between
     them.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: When the bars fall off evenly on both sides of one middle peak, the shape is symmetric.
@@ -4211,7 +4211,7 @@ items:
     correct_index: 2
   explanation: A point is an $(x, y)$ pair. The first number is study hours, 6, and the second is the
     score, 85. Swapping the order gives the wrong meaning.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -4424,8 +4424,8 @@ items:
     correct_index: 2
   explanation: Both 8 and 9 appear two times. No other size appears more than once. So the data has two
     modes. Choosing only one ignores the tie.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Both 8 and 9 appear two times. No other size appears more than once. So the data has
@@ -4465,7 +4465,7 @@ items:
     correct_index: 1
   explanation: 'The range is largest minus smallest: $610-450=160$. The highest value alone is not the
     range.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 610-450
@@ -4510,8 +4510,8 @@ items:
   explanation: The owner's pay is an outlier. It pulls the mean far above what most workers earn. The
     median stays near the middle of the workers' pay, so it is fairer. Choosing the mean because it uses
     every value ignores that it follows outliers.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The owner's pay is an outlier. It pulls the mean far above what most workers earn.
@@ -4552,7 +4552,7 @@ items:
     correct_index: 1
   explanation: Colors are categories, so they cannot be added or put in order. The mode is the color that
     appears most often. The mean and median need numbers.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -4638,7 +4638,7 @@ items:
     The gap between largest and smallest does not change, so the range stays 12. Adding 1 to both ends
     does not make the range bigger.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Adding the same amount to every value shifts the mean by that amount, so it rises by
@@ -4767,8 +4767,8 @@ items:
     correct_index: 0
   explanation: Standard deviation measures how far values typically are from the mean. A small value means
     the scores are bunched near the mean. It says nothing about whether the mean itself is high or low.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Standard deviation measures how far values typically are from the mean. A small value
@@ -4808,7 +4808,7 @@ items:
     correct_index: 2
   explanation: Standard deviation is a distance from the mean, so it is never negative. It can be $0$
     when all values are equal. Small decimals and large numbers are both fine.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -5057,8 +5057,8 @@ items:
   explanation: A normal curve is symmetric, so the mean, median and mode are all at the center. The median
     is 500 g. Many learners think the mean and median can differ, but that happens with skewed data, not
     with a normal curve.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A normal curve is symmetric, so the mean, median and mode are all at the center. The
@@ -5140,7 +5140,7 @@ items:
     correct_index: 3
   explanation: 25 and 35 are each 5 minutes, or 1 SD, from the mean of 30. About 68% of normal data lie
     within 1 SD of the mean. The tempting 34% is only the share on one side of the mean.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -5305,7 +5305,7 @@ items:
     correct_index: 3
   explanation: Divide $3 \div 8 = 0.375$. Move the decimal point 2 places to the right to get $37.5\%$.
     The value $0.375\%$ comes from forgetting to move the decimal point.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     expression: 3/8*100
@@ -5349,7 +5349,7 @@ items:
   explanation: 'Move the decimal point 2 places to the left: $0.7\% = 0.007$. The value $0.07$ comes from
     moving it only one place. A percent less than $1\%$ is a decimal less than $0.01$.'
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     expression: Rational(7,10)/100
     options:
@@ -5562,7 +5562,7 @@ items:
     correct_index: 1
   explanation: 'The change is $20-25=-5$. Divide by the old value: $-5/25=-0.20$, a $20\%$ decrease. Dividing
     by the new value, $20$, gives $25\%$, which is the most tempting mistake.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: (20-25)/25*100
@@ -5649,7 +5649,7 @@ items:
     correct_index: 2
   explanation: For an increase, multiply by $1+0.15=1.15$. So $300\times1.15=345$. Adding only $15$ treats
     $15\%$ as $15$ dollars, which gives $315$.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 300*Rational(115,100)
@@ -5865,7 +5865,7 @@ items:
   explanation: 'The markup is a percent of cost: $0.75\times 12=9$, so the markup is $\$9$. The tempting
     wrong answer $\$21$ is the selling price, which is cost plus markup. The question asks only for the
     markup.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(75,100)*12
@@ -5911,7 +5911,7 @@ items:
     the single discount is 40%. Adding 25% and 20% to get 45% is wrong because the second discount is
     taken from a smaller price.'
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     expression: 100*(1-Rational(75,100)*Rational(80,100))
     options:
@@ -6087,7 +6087,7 @@ items:
     correct_index: 3
   explanation: Sales are $9 \times 6 = 54$ dollars. Profit is $54 - 42 = 12$ dollars. Using $54$ alone
     as the profit forgets to subtract the cost.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -6127,7 +6127,7 @@ items:
     correct_index: 3
   explanation: 'Profit is selling price minus cost: $28 - 35 = -7$. A negative result is a loss of $7.
     Dropping the sign calls it a profit.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -6211,7 +6211,7 @@ items:
     correct_index: 2
   explanation: Profit is $30 - 24 = 6$. Base is cost unless told otherwise, so $6 \div 24 = 0.25$, or
     25%. Dividing by the selling price gives 20%.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: (30-24)/24*100
@@ -6382,7 +6382,7 @@ items:
     correct_index: 3
   explanation: 'Divide the days by 365: $90 \div 365 \approx 0.2466$. Using 360 would give $0.25$, but
     this lender uses 365. Dividing by 12 is for months, not days.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(90,365)
@@ -6426,7 +6426,7 @@ items:
     correct_index: 0
   explanation: 'There are 12 months in a year, so divide: $18 \div 12 = 1.5$ years. Multiplying by 12
     gives 216, which is the wrong direction. Leaving 18 uses months instead of years.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(18,12)
@@ -6646,7 +6646,7 @@ items:
     correct_index: 2
   explanation: Use $A=5000(1+0.03)^4$. This is $5000(1.1255088)\approx \$5627.54$. The tempting $5600.00
     comes from adding 3% of $5000 four times. That ignores interest earning interest.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: round(5000*(1+Rational(3,100))**4,2)
@@ -6735,7 +6735,7 @@ items:
     already very close to that limit. So continuous is larger, but only by a small amount. Many learners
     think continuous must be far larger.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: More compounding gives more money, but never more than the continuous amount. Daily
@@ -6864,7 +6864,7 @@ items:
     correct_index: 0
   explanation: Semiannual compounding means n = 2, so each period pays 3%. EAR = $(1.03)^2 - 1 = 0.0609$,
     or 6.09%. Using 6.18% comes from compounding monthly instead.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: round(((1+Rational(6,200))**2-1)*100,2)
@@ -6952,8 +6952,8 @@ items:
     correct_index: 0
   explanation: 'APR is a nominal yearly rate set by the lender. With monthly compounding, the effective
     rate is higher: $(1.015)^{12}-1 \approx 19.56\%$. Many learners think APR already includes compounding.'
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: 'APR is a nominal yearly rate set by the lender. With monthly compounding, the effective
@@ -7298,7 +7298,7 @@ items:
     correct_index: 0
   explanation: Simple interest gives $A=P(1+rt)$. So $P=2700/(1+0.05\cdot3)=2700/1.15\approx\$2348$. Taking
     15% off $2700$ gives $2295$, but interest is earned on the smaller amount borrowed, not on $2700$.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: round(2700/(1+Rational(15,100)))
@@ -7343,7 +7343,7 @@ items:
   explanation: The angle directly across a crossing is a vertical angle, so it is equal to $52^\circ$.
     The angle $128^\circ$ is tempting, but it is the angle next to it on a straight line, not the one
     across.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     expression: '52'
@@ -7557,7 +7557,7 @@ items:
   explanation: 'Perimeter is the sum of all four sides: $20+32+13+15=80$ ft. Adding only the parallel
     sides gives 52 ft, which leaves out the slanted sides. Multiplying the sides together does not give
     a distance around.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 20+32+13+15
@@ -7647,7 +7647,7 @@ items:
     the one half gives 60 m². Mixing the 8 m side with the 6 m height does not work, because that height
     belongs to the 10 m side.'
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     expression: 10*6/2
     options:
@@ -7778,7 +7778,7 @@ items:
     correct_index: 2
   explanation: 'Add the squares: $6^2+7^2=36+49=85$. Then take the square root: $\sqrt{85}\approx 9.2$.
     The tempting answer 13.0 comes from adding the legs and skipping the squares.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: sqrt(6**2+7**2)
@@ -7947,7 +7947,7 @@ items:
     correct_index: 1
   explanation: 'The ladder is the hypotenuse. The height is a leg: $13^2-5^2=169-25=144$, and $\sqrt{144}=12$.
     The tempting 14 ft comes from adding the squares as if the ladder were a leg.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: sqrt(13**2-5**2)
@@ -8035,8 +8035,8 @@ items:
   explanation: 'Compare matching sides: $\frac{4}{6}=\frac{2}{3}$ and $\frac{10}{15}=\frac{2}{3}$. The
     ratios are equal and all angles are 90°, so the rectangles are similar. Many learners think that adding
     the same amount to each side is needed, but similar figures use multiplying, not adding.'
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: 'Compare matching sides: $\frac{4}{6}=\frac{2}{3}$ and $\frac{10}{15}=\frac{2}{3}$.
@@ -8164,7 +8164,7 @@ items:
     correct_index: 2
   explanation: 'Cross multiply: $4x=12\times15=180$. Then $x=180\div4=45$. Stopping at 180 forgets the
     final division by 4.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 12*15/4
@@ -8252,7 +8252,7 @@ items:
     correct_index: 0
   explanation: One turn moves the bike one circumference. $C=2\pi r=2\pi(13)\approx 81.7$ inches. The
     value 40.8 comes from using $\pi r$ and forgetting the 2.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 2*pi*13
@@ -8475,7 +8475,7 @@ items:
     correct_index: 3
   explanation: A full circle is $360^\circ$. The third arc is $360-135-100=125$. Using $180^\circ$ instead
     of $360^\circ$ gives $95$, which is a common mistake.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 360-135-100
@@ -8695,8 +8695,8 @@ items:
     correct_index: 1
   explanation: The diameter $AB$ cuts off a $180^\circ$ arc. The inscribed angle $ACB$ is half of that,
     $90^\circ$. The answer 180 forgets to halve.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     expression: 180/2
     options:
@@ -8739,7 +8739,7 @@ items:
     correct_index: 3
   explanation: The radius is 8 inches, so the pizza area is $\pi \cdot 8^2 = 64\pi$. One slice is $\frac{1}{8}$
     of that, which is $8\pi$. Using 16 as the radius gives $256\pi/8 = 32\pi$, the most tempting mistake.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: pi*8**2/8
@@ -8783,7 +8783,7 @@ items:
     correct_index: 3
   explanation: The fraction is $\frac{90}{360}=\frac14$. The circumference is $2\pi \cdot 10 = 20\pi$.
     One fourth of that is $5\pi$ m. Using the area formula gives $25\pi$, but length uses the circumference.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: Rational(90,360)*2*pi*10
@@ -8959,8 +8959,8 @@ items:
     correct_index: 0
   explanation: The sector uses $\frac{150}{360}$ of the circle. This simplifies to $\frac{5}{12}$. The
     sector's area is then $\frac{5}{12}\pi r^2$. Dividing 360 by 150 is a common slip.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The sector uses $\frac{150}{360}$ of the circle. This simplifies to $\frac{5}{12}$.
@@ -9086,7 +9086,7 @@ items:
   explanation: '''The number 9 is even'' is either true or false, and it is false because 9 is odd. A
     question and a command have no truth value. ''Best color'' is an opinion, so it has no truth value
     either.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -9131,7 +9131,7 @@ items:
     is not the opposite of 'not closed'... in fact it is equal to the negation, but it is not the best
     match here; the direct negation is 'closed on Monday'.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Negating 'not closed' gives 'closed'. The negation must have the opposite truth value
@@ -9174,7 +9174,7 @@ items:
   explanation: '''p and q'' needs both parts true, but q is false, so it is false. ''p or q'' is true
     because p is true. The most tempting mistake is to think one true part is enough for ''and''. That
     rule is for ''or''.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -9301,7 +9301,7 @@ items:
   explanation: A conditional is false only when the hypothesis is true and the conclusion is false. Spending
     $60 makes the hypothesis true, and no bag makes the conclusion false. Spending $30 does not test the
     promise at all, which is the most tempting mistake.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -9430,7 +9430,7 @@ items:
   explanation: A counterexample makes the hypothesis true and the conclusion false. The number 15 is greater
     than 10 but is not divisible by 2. The number 9 is odd, but it is not greater than 10, so it does
     not test the claim.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -9515,8 +9515,8 @@ items:
   explanation: The contrapositive of "if p, then q" is "if not q, then not p." It always has the same
     truth value as the original. The statement "if Maria works, then the store is open" is the converse,
     which is the most tempting mistake. It is not equivalent.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The contrapositive of "if p, then q" is "if not q, then not p." It always has the same
@@ -9644,7 +9644,7 @@ items:
     Validity is about the form, not real-world facts. The conclusion is actually false, because the first
     premise is false. A false conclusion does not by itself make an argument invalid.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: If both premises were true, the conclusion would have to be true, so the argument is
@@ -9685,7 +9685,7 @@ items:
     correct_index: 2
   explanation: 'This is a chain: $p\to q$ and $q\to r$ give $p\to r$. The conclusion is still a conditional.
     Writing "I will sell my car" alone is tempting, but nothing says the job was actually obtained.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -9769,7 +9769,7 @@ items:
     correct_index: 1
   explanation: Greater than 3 means 3 is left out. Less than 8 means 8 is left out. So $P=\{4,5,6,7\}$.
     The most tempting wrong option, $\{3,4,5,6,7,8\}$, includes the end numbers by mistake.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -9810,7 +9810,7 @@ items:
   explanation: The symbol $\in$ means "is an element of." The number 10 is listed in $C$, so $10\in C$
     is true. The set $\{10\}$ is a subset of $C$, not an element of it.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The symbol $\in$ means "is an element of." The number 10 is listed in $C$, so $10\in
@@ -9976,7 +9976,7 @@ items:
     $H$. Some helmet owners have no bike, so $H$ is bigger than $B$. The reverse nesting would say every
     helmet owner has a bike.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Every bike owner is a helmet owner, so $B\subseteq H$ and circle $B$ sits inside circle
@@ -10017,8 +10017,8 @@ items:
     correct_index: 3
   explanation: The complement is everything in U that is not in A. So $A'$ is the workers who do not drive
     to work. All workers would be U itself.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The complement is everything in U that is not in A. So $A'$ is the workers who do not
@@ -10186,7 +10186,7 @@ items:
   explanation: 'Start with the overlap: 15 use both. Weight room only = 38 − 15 = 23. The wrong value
     30 comes from 45 − 15, which is pool only. The weight room total of 38 already includes the 15 in
     both.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 38-15
@@ -10447,7 +10447,7 @@ items:
     correct_index: 2
   explanation: 'Coupon only = 64 − 28 = 36. Card only = 50 − 28 = 22. Add the only parts and both: 36
     + 22 + 28 = 86. Adding 64 + 50 gives 114, which counts the 28 twice.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 64+50-28
@@ -10583,7 +10583,7 @@ items:
   explanation: Whole numbers are the natural numbers 1, 2, 3... together with 0. Natural numbers start
     at 1, so they leave out 0. Irrational numbers are not fractions, and 0 is the fraction 0/1, so it
     is not irrational.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -10625,8 +10625,8 @@ items:
   explanation: 49 is a perfect square, so $\sqrt{49}=7$. The number 7 is an integer, and it can be written
     as $\frac{7}{1}$, so it is rational. A square root sign alone does not make a number irrational; only
     roots of non-perfect squares are irrational.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: 49 is a perfect square, so $\sqrt{49}=7$. The number 7 is an integer, and it can be
@@ -10838,7 +10838,7 @@ items:
     correct_index: 2
   explanation: The numbers stay in the same order, but the grouping changes. That is the associative property.
     The commutative property would change the order of the numbers, not the grouping.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -10880,7 +10880,7 @@ items:
     the answer is $-\frac{5}{2}$. The value $\frac{2}{5}$ is the additive inverse, not the multiplicative
     one.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The inverse is the number that gives product 1. Since $-\frac{2}{5}\cdot\left(-\frac{5}{2}\right)=1$,
@@ -11090,7 +11090,7 @@ items:
     correct_index: 3
   explanation: 'Factors come in pairs: 1 and 18, 2 and 9, 3 and 6. So the factors are 1, 2, 3, 6, 9 and
     18. The list that stops at 9 leaves out the number itself, which is always a factor.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -11130,7 +11130,7 @@ items:
     correct_index: 2
   explanation: Multiples of 12 are 12 times 1, 2, 3, 4, and so on. That gives 12, 24, 36, 48. Do not confuse
     these with factors, which are the numbers that divide 12.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -11335,7 +11335,7 @@ items:
   explanation: Odd plus odd is always even, for example 3+5=8. A product of two odd numbers is odd, so
     $xy$ is not even. Adding 1 to an even sum gives an odd number.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Odd plus odd is always even, for example 3+5=8. A product of two odd numbers is odd,
@@ -11375,7 +11375,7 @@ items:
   explanation: A prime needs exactly two factors. A composite needs more than two. The number 1 has only
     one factor, itself, so it is neither. Calling it prime is the most tempting mistake, because it seems
     to have only 1 and itself as factors.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: recall
   verify:
     conceptual: true
@@ -11417,7 +11417,7 @@ items:
   explanation: 143 equals 11 times 13, so it has factors other than 1 and 143. That makes it composite.
     Many learners think odd numbers are prime, but odd numbers can be composite, as 143 shows.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: 143 equals 11 times 13, so it has factors other than 1 and 143. That makes it composite.
@@ -11669,8 +11669,8 @@ items:
     correct_index: 2
   explanation: The rule $|x|=-x$ applies when $x<0$. If $x=-7$, then $-x=7$, and $|-7|=7$. The tempting
     answer $x=7$ fails because $-7$ is not the absolute value of $7$.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The rule $|x|=-x$ applies when $x<0$. If $x=-7$, then $-x=7$, and $|-7|=7$. The tempting
@@ -11753,7 +11753,7 @@ items:
   explanation: Distance from $x$ to $10$ is $|x-10|$. Within $4$ means that distance is less than $4$.
     The option $|x-4|<10$ swaps the center and the distance.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Distance from $x$ to $10$ is $|x-10|$. Within $4$ means that distance is less than
@@ -11837,7 +11837,7 @@ items:
     correct_index: 0
   explanation: Elevations are $120$ and $-45$. The difference is $|120-(-45)|=165$ feet. Subtracting 45
     from 120 gives 75, which forgets that below sea level is negative.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: abs(120-(-45))
@@ -11923,7 +11923,7 @@ items:
     Many learners pick $x=6$ because they think the bars always remove a minus sign, but then $-x=-6$
     and $|6|=6$ does not equal $-6$.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: The rule $|x|=-x$ applies when $x<0$. If $x=-6$, then $-x=6$, which is positive, and
@@ -11964,7 +11964,7 @@ items:
   explanation: Move the decimal point 7 places right to get 1.2. Moving right for a small number gives
     a negative exponent, so $n=-7$. The option with $10^{-6}$ comes from counting one place too few. The
     option with 12 as the coefficient is not in correct form.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -12005,7 +12005,7 @@ items:
     correct_index: 1
   explanation: Move the decimal point left until the coefficient is 4.2. That takes 9 places, so the exponent
     is 9. The option with $10^8$ misses one place. The option with 42 has a coefficient that is too big.
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     conceptual: true
@@ -12089,8 +12089,8 @@ items:
     correct_index: 1
   explanation: Compare exponents first. $3.4\times10^5=340{,}000$ and $8.9\times10^4=89{,}000$. Town A
     is about four times larger. Comparing only the coefficients gives the wrong answer.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Compare exponents first. $3.4\times10^5=340{,}000$ and $8.9\times10^4=89{,}000$. Town
@@ -12218,7 +12218,7 @@ items:
     correct_index: 2
   explanation: 'Multiply by $\frac{1\text{ yd}}{36\text{ in}}$ so inches cancel: $252\div 36=7$. The wrong
     answer 9,072 comes from multiplying by 36 instead of dividing.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 252/36
@@ -12262,7 +12262,7 @@ items:
   explanation: 'Multiply by $\frac{0.4536\text{ kg}}{1\text{ lb}}$ so pounds cancel: $5\times0.4536=2.268$,
     about 2.27 kg. Dividing by 0.4536 gives 11.02, which would be wrong because a kilogram is heavier
     than a pound.'
-  difficulty: foundational
+  difficulty: beginner
   cognitive_level: application
   verify:
     expression: 5*Rational(4536,10000)
@@ -12396,7 +12396,7 @@ items:
     two or three at most; 8.2 matches the tenth-place precision. Extra digits like 8.2025 claim accuracy
     the measurement does not have.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: $2.5\times3.281=8.2025$. The data has two significant digits, so the answer should
