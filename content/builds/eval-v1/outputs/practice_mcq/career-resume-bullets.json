@@ -1,0 +1,39 @@
+{
+  "item": "career-resume-bullets",
+  "output": {
+    "prompt": "Mia worked at a cafe. She wants a resume bullet that shows a clear result. Which bullet is the strongest?",
+    "options": [
+      "Responsible for helping customers at the cafe",
+      "Served customers quickly and with a smile",
+      "Served about 80 customers each shift",
+      "Was a hard worker who served many customers"
+    ],
+    "correct_index": 2,
+    "explanation": "This bullet starts with an action verb (\"Served\") and adds a number (80 customers each shift) that shows the size of the work. \"Served customers quickly and with a smile\" is tempting because it starts with a verb, but it has no number to show the size of the result.",
+    "misconceptions": [
+      "Starts with a phrase about duties, not an action verb, and has no number",
+      "Starts with an action verb but has no number, so the size of the result is unclear",
+      "Does not start with an action verb and uses a vague word, \"many\", instead of a number"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "32e24ec48c8b9e4e6e095df423bf4f0d",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "item": "hello",
+  "output": {
+    "sentence": "The sky looks blue because sunlight scatters off air molecules, and blue light scatters more strongly than red light."
+  },
+  "status": "accepted",
+  "problems": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "smoke",
+    "pack_version": 1,
+    "fingerprint": "ba085e5c2aca8ba39f3fb8e24353ebce",
+    "batch": "eb332e5c-3f13-4bb4-ab7a-9dead9859ffa",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

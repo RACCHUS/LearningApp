@@ -1,7 +1,16 @@
 {
-  "batches": [],
+  "batches": [
+    {
+      "batch": "eb332e5c-3f13-4bb4-ab7a-9dead9859ffa",
+      "cost_micros": 25,
+      "imported_on": "2026-12-11",
+      "not_billed": 0,
+      "succeeded": 1
+    }
+  ],
   "items": {
     "smoke:hello": {
+      "batch": "eb332e5c-3f13-4bb4-ab7a-9dead9859ffa",
       "custom_id": "smoke-v1-hello",
       "fingerprint": "ba085e5c2aca8ba39f3fb8e24353ebce",
       "inputs": {
@@ -9,10 +18,12 @@
       },
       "item": "hello",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "smoke",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/smoke-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     }
   }
 }

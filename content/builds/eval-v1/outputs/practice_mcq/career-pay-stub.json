@@ -1,0 +1,48 @@
+{
+  "item": "career-pay-stub",
+  "output": {
+    "prompt": "Maria's pay stub shows gross pay of $\\$500$ and total deductions of $\\$100$. What is her net pay?",
+    "options": [
+      "$\\$400$",
+      "$\\$600$",
+      "$\\$100$",
+      "$\\$500$"
+    ],
+    "correct_index": 0,
+    "explanation": "Net pay is gross pay minus total deductions. So $500 - 100 = 400$, and her net pay is $\\$400$. Choosing $\\$500$ means you gave the gross pay, which is the amount before deductions.",
+    "misconceptions": [
+      "Added the deductions to gross pay instead of subtracting them",
+      "Gave the deductions amount, not the net pay",
+      "Gave the gross pay, forgetting that deductions are taken out"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "verify": {
+      "expression": "500 - 100",
+      "options": [
+        "400",
+        "600",
+        "100",
+        "500"
+      ]
+    }
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "ab583da8a0a2f235237c074dc83173ce",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

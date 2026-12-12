@@ -1,0 +1,47 @@
+{
+  "item": "math-simple-interest",
+  "output": {
+    "prompt": "Maria borrows $\\$2{,}000$ from a friend. The simple interest rate is $6\\%$ per year. She pays it all back after 3 years. How much does she pay back in total?",
+    "options": [
+      "$\\$2{,}360$",
+      "$\\$360$",
+      "$\\$2{,}120$",
+      "$\\$2{,}006$"
+    ],
+    "correct_index": 0,
+    "explanation": "Interest is $I = 2000 \\times 0.06 \\times 3 = 360$. The total owed is the principal plus the interest: $2000 + 360 = 2360$. Choosing $\\$360$ means you found the interest but forgot to add the principal.",
+    "misconceptions": [
+      "Found the interest only and did not add the principal",
+      "Used only 1 year of interest, so left out the time of 3 years",
+      "Used 6 instead of 0.06 for the rate in decimal form, then slipped on the size of the interest"
+    ],
+    "difficulty": "intermediate",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": {
+      "expression": "2000 + 2000*Rational(6,100)*3",
+      "options": [
+        "2360",
+        "360",
+        "2120",
+        "2006"
+      ]
+    }
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "670eb470a194f8ffe64a8dbf05353cb4",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

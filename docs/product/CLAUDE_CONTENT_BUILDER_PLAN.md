@@ -183,6 +183,32 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
 - **Builds** (`content/builds/`, README there):
   - `smoke`: 1 request, worst case $0.0003;
   - `eval-v1`: the 20 evaluation topics for `practice_mcq`, worst case about $0.78; the real cost is expected to be well under that.
+- **Smoke test run 2026-12-11** (switches on with migration `20261213590000`):
+  - one Haiku request, batch `eb332e5c`;
+  - ended in about 2 minutes;
+  - structured JSON output works inside a batch: the reply was valid against the schema, with `stop_reason: end_turn`;
+  - 262 prompt and 45 output tokens; real cost 25 micro-dollars ($0.000025), against 280 reserved;
+  - settled in the shared ledger under `content_builder`.
+- **Evaluation round 1, 2026-12-11** (owner: "Yes, run it"; batch `5cf229c7`, `practice_mcq` v1 on Sonnet 5.5):
+  - all 20 came back in under 5 minutes;
+  - real cost $0.0416, about $0.002 a question, against $0.78 reserved;
+  - the prompt cache worked: one write, then 19 reads of the 1,822-token rules;
+  - adaptive thinking at `low` effort used no thinking tokens;
+  - on reading, every question and answer key was correct;
+  - 16 passed the checks as they were. The other 4 had one misconception note per option, with a blank in the correct answer's slot. The import tool now repairs exactly that shape and records the repair, so all 20 are accepted;
+  - the next pack version should ask for "one note for each wrong option, never one for the correct option";
+  - the blind answers (`blind_answer-v1-1.json`, Haiku, worst case $0.02) are rendered and wait to be sent.
+- **P2 started 2026-12-11** (owner: "Yes, start P2"):
+  - **Stage 1 pack:** `clep_blueprint` v1. Opus 5.5 at `medium`, one request per official domain.
+  - **Inputs:** `content/builds/clep-college-mathematics/inputs/`. The seven domains with the College Board's own topic lines (F codes) and exam-wide facts (C codes), copied from the official page on 2026-12-11. The weights add up to 100%.
+  - **Checks:**
+    - the domain name is unchanged;
+    - 3 to 10 objectives;
+    - every objective names outline lines that were given;
+    - every topic line is covered by at least one objective;
+    - no two objectives share a title.
+  - **Worst case:** $0.84 for the 7 requests.
+  - **Why the outline is copied in, not fetched:** the plan had stage 1 fetch the outline from the web. The builder sends no tools, and copied lines can be checked one by one, so the outline is copied into the inputs instead. The concept-map pack (stage 2) is written after the owner approves the blueprint, against the real objectives.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ## 7. Evaluation set (built before the pilot)

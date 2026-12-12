@@ -61,6 +61,7 @@ PACK_FIELDS = {
 KNOWN_CHECKS = {
     "non_empty", "options_count", "options_unique", "misconceptions_count",
     "support_known", "sympy_verify", "banned_phrases",
+    "equals_input", "count_between", "each_support_known", "facts_covered", "titles_unique",
 }
 SCHEMA_KEYS = {"type", "properties", "required", "additionalProperties", "items", "enum", "anyOf"}
 
@@ -391,6 +392,31 @@ def _sympy_value(text: str):
     return sympy.sympify(text, locals={n: getattr(sympy, n) for n in SYMPY_NAMES}, rational=True)
 
 
+def repair_output(pack: dict[str, Any], output: Any) -> list[str]:
+    """Fix one known, content-neutral slip in place and say what was fixed.
+
+    Seen in the first evaluation round (4 of 20): the model wrote one
+    misconception per option, with a blank or "this is the correct answer"
+    in the keyed option's slot, instead of one per wrong option. Only that
+    exact shape is repaired: the keyed slot is dropped and the rest keep
+    their order. Anything else is left for the checks to fail.
+    """
+    if not isinstance(output, dict):
+        return []
+    wanted = next((c["misconceptions_count"] for c in pack.get("checks") or []
+                   if "misconceptions_count" in c), None)
+    notes, options, key = output.get("misconceptions"), output.get("options"), output.get("correct_index")
+    if (wanted is None or not isinstance(notes, list) or not isinstance(options, list)
+            or not isinstance(key, int) or len(notes) != len(options) or len(notes) != wanted + 1
+            or not 0 <= key < len(notes)):
+        return []
+    slot = str(notes[key]).strip().lower()
+    if slot and "correct" not in slot:
+        return []
+    output["misconceptions"] = [n for i, n in enumerate(notes) if i != key]
+    return ["dropped the keyed option's misconception slot (one note per option was written)"]
+
+
 def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, Any]) -> list[str]:
     problems: list[str] = []
     for check in pack.get("checks") or []:
@@ -435,6 +461,34 @@ def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, A
                                     problems.append(f"SymPy: options {j} and {i} are equal")
                 except Exception as exc:  # noqa: BLE001 - any failure means the check failed
                     problems.append(f"SymPy check failed: {exc}")
+        elif name == "equals_input":
+            field, input_name = arg
+            if str(output.get(field, "")).strip() != str(inputs.get(input_name, "")).strip():
+                problems.append(f"{field} is not the {input_name} that was given")
+        elif name == "count_between":
+            field, low, high = arg
+            n = len(output.get(field) or [])
+            if not low <= n <= high:
+                problems.append(f"{field}: {n}, expected {low} to {high}")
+        elif name == "each_support_known":
+            known = set(re.findall(r"\b[FC]\d+\b", _input_text(inputs.get("facts", ""))))
+            for i, row in enumerate(output.get(arg) or []):
+                support = row.get("support") or []
+                if not support:
+                    problems.append(f"{arg}[{i}] names no outline line")
+                unknown = [c for c in support if c not in known]
+                if unknown:
+                    problems.append(f"{arg}[{i}] cites lines that were not given: {unknown}")
+        elif name == "facts_covered":
+            wanted = set(re.findall(r"\bF\d+\b", _input_text(inputs.get("facts", ""))))
+            used = {c for row in output.get(arg) or [] for c in row.get("support") or []}
+            missing = sorted(wanted - used, key=lambda c: int(c[1:]))
+            if missing:
+                problems.append(f"outline lines no {arg[:-1] if arg.endswith('s') else arg} covers: {missing}")
+        elif name == "titles_unique":
+            titles = [re.sub(r"\s+", " ", str(row.get("title", ""))).strip().lower() for row in output.get(arg) or []]
+            if len(set(titles)) != len(titles):
+                problems.append(f"two {arg} have the same title")
         elif name == "banned_phrases":
             text = json.dumps(output, ensure_ascii=False).lower()
             for phrase in arg:
@@ -485,6 +539,7 @@ def import_results(build: Path, results_path: Path, summary_path: Path | None,
             output = reply_json(message)
         except (ValueError, TypeError):
             problems.append("reply is not JSON")
+        repairs = repair_output(pack, output)
         if output is not None:
             problems += schema_problems(output, pack["output_schema"])
             if not problems:
@@ -499,6 +554,7 @@ def import_results(build: Path, results_path: Path, summary_path: Path | None,
             "output": output,
             "status": entry["status"],
             "problems": problems,
+            "repairs": repairs,
             "provenance": {
                 "provider": "anthropic",
                 "model": message.get("model"),

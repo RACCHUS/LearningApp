@@ -1,0 +1,39 @@
+{
+  "item": "software-word-styles",
+  "output": {
+    "prompt": "Mia is writing a report in Word. She wants Word to build a table of contents for her. What should she do with her section titles?",
+    "options": [
+      "Make the titles bold and increase the font size",
+      "Apply a heading style, such as Heading 1, to each title",
+      "Type the titles again at the top of the document",
+      "Apply the Normal style to each title"
+    ],
+    "correct_index": 1,
+    "explanation": "Word builds a table of contents from paragraphs that use heading styles, so Mia should apply Heading 1 or a similar style to each title. Making text bold and large may look like a heading, but Word does not treat it as one.",
+    "misconceptions": [
+      "Thought a title that looks like a heading is a heading, but only a heading style counts",
+      "Thought retyping titles at the top creates a table of contents, but Word needs heading styles to build it",
+      "Confused the Normal style, used for regular text, with a heading style"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F3"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "d20fa8442874ec959e7006398ce21f93",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}
