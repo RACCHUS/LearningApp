@@ -60,7 +60,7 @@ This is public information, not personal financial advice. The wording must neve
 
 ## Part 4A. GJ-4 as built (2026-12-11)
 
-**Switch:** `content.pay_and_demand`, seeded OFF (migration `20261213630000_pay_and_demand.sql`), turned on by `20261213640000_activate_pay_and_demand.sql` after the owner's yes on 2026-12-12 ("Approve and turn on"). Production holds the data (import run 48971540029, 2026-12-12).
+**Switch:** `content.pay_and_demand`, seeded OFF (migration `20261213630000_pay_and_demand.sql`), turned on by `20261213640000_activate_pay_and_demand.sql` after the owner's yes on 2026-12-12 ("Approve and turn on"; "Approve both"). Production holds the data (import run 48971540029, 2026-12-12).
 
 **Data.**
 - **Pay:** the national median annual wage per detailed SOC 2018 occupation from the BLS Occupational Employment and Wage Statistics (OEWS), **May 2025** estimates, published 15 May 2026. BLS work is a federal work in the public domain; every figure cites BLS. The file `data/pay/bls_oews_national_may_2025.json` is fetched from the BLS public data API (series `OEUN0000000000000<soc>13`) for the 867 SOC 2018 detailed codes (Census copy of the SOC list, pinned by SHA-256), reviewed in the PR and pinned by SHA-256 in `tool/catalog_bls_pay.py`. CI runs `tool/catalog_bls_pay.py --check` offline. No OOH text or photographs are used.
@@ -79,6 +79,8 @@ This is public information, not personal financial advice. The wording must neve
 **Cost:** zero. One read per screen (job lists batch up to 50 jobs per call); the read returns at once without touching any table while the switch is off.
 
 ### GJ-4 words: approved by the owner 2026-12-12
+
+Approved as written below: "Approve and turn on" (GJ-4 session) and "Approve both" (figure-it-out session, after seeing this table and the plan), both 2026-12-12.
 
 Every new learner-facing text, in `lib/models/pathways/pay_and_demand.dart` (`PayTexts`):
 

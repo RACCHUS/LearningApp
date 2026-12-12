@@ -1,7 +1,7 @@
 -- ====================================================================
 -- LearningApp Consolidated Turnkey Self-Hosting Database Schema Bundle
 -- Automatically compiled from 284 immutable migrations
--- Generated: 2026-12-12T13:45:28.055289Z
+-- Generated: 2026-12-12T13:49:52.166039Z
 -- ====================================================================
 
 BEGIN;
@@ -102125,11 +102125,12 @@ INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261
 -- [284/284] Migration: 20261213640000_activate_pay_and_demand.sql
 -- --------------------------------------------------------------------
 -- Activation (2026-12-12 UTC, owner: "Approve and turn on", in the GJ-4
--- session) of content.pay_and_demand, seeded off in 20261213630000 (#656):
--- typical pay (BLS OEWS national median, May 2025) and projected job openings
--- (BLS Employment Projections 2025-35) on the job page, job cards, the goal
--- page's career list and the Help me figure it out plan card (GJ-4,
--- docs/product/CHOOSING_GOALS_AND_AFTER_LEARNING.md Part 4A). The same yes
+-- session, and "Approve both", in the figure-it-out session, after seeing the
+-- words table and the plan) of content.pay_and_demand, seeded off in
+-- 20261213630000 (#656): typical pay (BLS OEWS national median, May 2025)
+-- and projected job openings (BLS Employment Projections 2025-35) on the job
+-- page, job cards, the goal page's career list and the Help me figure it out
+-- plan card (GJ-4, docs/product/CHOOSING_GOALS_AND_AFTER_LEARNING.md Part 4A). The same yes
 -- approved the words in Part 4A, as built.
 --
 -- The data is already in production (BLS pay import run 48971540029, owner
@@ -102140,8 +102141,9 @@ INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261
 -- profile. The private tables stay closed to anon and authenticated
 -- (pay_and_demand_test checks the bypasses and the teen rule).
 --
--- Deploy only after the web release that carries #656 (GJ-4) is live, so the
--- switch never points at a missing card.
+-- Either deploy order is safe: a web build without #656 (GJ-4) never calls
+-- the read, so turning this on first shows nothing until the web release that
+-- carries the cards is live.
 --
 -- Mirrors public.admin_set_site_feature: release-ready plus enabled, the
 -- revision bumped, one audit row. actor_id is NULL because a migration has no
@@ -102168,7 +102170,7 @@ INSERT INTO private.site_feature_change_audit
    next_maturity, previous_revision, new_revision, reason)
 SELECT b.feature_key, NULL, b.enabled, true, b.maturity, b.maturity,
        b.revision, b.revision + 1,
-       'Owner-approved activation 2026-12-12 ("Approve and turn on", in the GJ-4 session; CHOOSING_GOALS_AND_AFTER_LEARNING.md Part 4A words); data imported by run 48971540029; pay never shown to under-18s; the app side is in the live web release; stays labelled Experimental (migration 20261213640000)'
+       'Owner-approved activation 2026-12-12 ("Approve and turn on", in the GJ-4 session, and "Approve both", in the figure-it-out session; CHOOSING_GOALS_AND_AFTER_LEARNING.md Part 4A words); data imported by run 48971540029; pay never shown to under-18s; the cards ship in the web release carrying #656; stays labelled Experimental (migration 20261213640000)'
 FROM before b JOIN changed USING (feature_key);
 
 INSERT INTO supabase_migrations.schema_migrations (version, name) VALUES ('20261213640000', 'activate_pay_and_demand') ON CONFLICT (version) DO NOTHING;
