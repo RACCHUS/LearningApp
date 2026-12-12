@@ -836,8 +836,9 @@ KNOWN_DIAGNOSTIC_GAPS: dict[str, str] = {}
 # check once the concept is covered, so it cannot outlive its fix.
 KNOWN_CONCEPT_GAPS: dict[tuple[str, str], str] = {
     ("clep-college-mathematics", "math-use-symmetry"): (
-        "its only check was rejected in review (CONTENT_BUILDER_ISSUES.md E3); top-up 5 "
-        "(requests/clep_check-v2-6.json) asks for it and waits for the owner's yes; then a new version"),
+        "its only check was rejected in review (CONTENT_BUILDER_ISSUES.md E3); top-up 5 gave one approved "
+        "check that shares the lesson's wording and one with two correct options (C6); top-up 6 "
+        "(requests/clep_check-v2-7.json) asks again and waits for the owner's yes; then a new version"),
 }
 
 

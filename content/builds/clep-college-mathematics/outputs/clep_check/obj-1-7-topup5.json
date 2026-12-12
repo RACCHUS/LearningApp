@@ -1,0 +1,63 @@
+{
+  "item": "obj-1-7-topup5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "A graph is symmetric about the x-axis. It contains the point $(-6,2)$. Which point must also be on the graph?",
+        "options": [
+          "$(-6,-2)$",
+          "$(6,2)$",
+          "$(6,-2)$",
+          "$(2,-6)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Symmetry about the x-axis keeps x the same and changes the sign of y. So $(-6,2)$ gives $(-6,-2)$. The point $(6,-2)$ is tempting, but it is the mirror image through the origin, not across the x-axis.",
+        "misconceptions": [
+          "Changed the sign of x instead of y, which is the y-axis mirror image.",
+          "Changed both signs, which is the origin mirror image.",
+          "Swapped x and y, which is a reflection over the line y = x."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-use-symmetry",
+        "prompt": "A graph is symmetric about the y-axis and passes through $(3,-4)$ and $(-1,5)$. Which point must also be on it?",
+        "options": [
+          "$(1,5)$",
+          "$(1,-5)$",
+          "$(-3,-4)$",
+          "$(-3,4)$"
+        ],
+        "correct_index": 0,
+        "explanation": "For y-axis symmetry, $(a,b)$ gives $(-a,b)$. From $(-1,5)$ we get $(1,5)$. The point $(1,-5)$ comes from using the origin rule, which this graph is not known to have.",
+        "misconceptions": [
+          "Changed both signs, which is the origin rule, not the y-axis rule.",
+          "Changed the wrong pair: $(-3,-4)$ is a mirror point of $(3,-4)$ and is also on the graph, but the question asks for one that must be on it from a different given point; this choice is also correct only if misread.",
+          "Changed both signs of $(3,-4)$, using the origin rule."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "dc1d0e85b26751411962883d68d33ccf",
+    "batch": "8e330746-6533-4449-9e67-e68600ad7146",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -50,6 +50,12 @@ held_out_dropped:
 - id: clep-math-ho-1-7-k
   source: clep_check:obj-1-7-topup4:q0
   reason: shares the words 'a graph is symmetric about the x axis' with what learners see
+- id: clep-math-ho-1-7-l
+  source: clep_check:obj-1-7-topup5:q0
+  reason: shares the words 'a graph is symmetric about the x axis' with what learners see
+- id: clep-math-ho-1-7-m
+  source: clep_check:obj-1-7-topup5:q1
+  reason: shares the words 'a graph is symmetric about the y axis' with what learners see
 - id: clep-math-ho-1-8-a
   source: clep_check:obj-1-8:q0
   reason: reuses $t=0,1,2,3$ from what learners see

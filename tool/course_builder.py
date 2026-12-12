@@ -212,6 +212,15 @@ DISTINCT_VALUES = ("\n\nEvery option must have a different value: no wrong optio
                    "option when simplified (for example 10\\times10^5 and 1\\times10^6).")
 
 
+# Held-out checks are dropped when they share a run of 8 words with the lesson (the lesson's own
+# definition sentence, "a graph is symmetric about the x axis", is the usual culprit), which was
+# only found after the batch was paid for and reviewed (issues C6).
+NEW_WORDING = ("\n\nWord every question freshly: never reuse a run of 8 or more words from the lesson, "
+               "including its definition sentences. For example, write \"the graph has x-axis symmetry\" "
+               "or \"the graph is its own mirror image across the x-axis\", not \"a graph is symmetric "
+               "about the x-axis\".")
+
+
 def lesson_output(course: Course, objective_id: str) -> dict:
     return json.loads((course.build / "outputs" / course.pack("lesson") / f"{objective_id}.json").read_text(
         encoding="utf-8"))["output"]
@@ -280,7 +289,7 @@ def topups(course: Course, n: int) -> dict[str, list[dict]]:
                 "avoid": "\n".join(f"- {one_line(p)}" for p in seen)
                 + ("\n\nExpressions from the lesson and these questions; a check must not use any of them, "
                    "and must not repeat their wording:\n" + "\n".join(f"- ${m}$" for m in found) if found else "")
-                + DISTINCT_VALUES}})
+                + DISTINCT_VALUES + NEW_WORDING}})
     # Practice-exam domains short of their quota: one more candidate from each of the domain's
     # objectives with the fewest approved, until the shortfall (with spares) is asked for.
     ids_all = [i["id"] for i in lesson_inputs(course)]

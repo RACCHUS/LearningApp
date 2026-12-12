@@ -46,6 +46,7 @@ The checks keep held-out questions from repeating what learners see. Each false 
 | C3 | $4.2\times10^8$ equalled $42\times10^8$ | `_option_norm` dropped decimal points | A `.` before a digit is kept | same |
 | C4 | The same sentence around a different expression counted as copied wording ("changed to $y=f(-x)$" and "… $y=f(x+2)$") | The 8-word shingles split math into its letters and digits | Each `$…$` is one word (its normalized content) in the shingles | same |
 | C5 | A practice question mirrors a held-out check | Generated separately | Practice segments are checked as substrings of the normalized held-out prompts | `verify_practice_items.py`; `course_builder.py banks` |
+| C6 (partly open) | A held-out check passes review, then the banks drop it for sharing 8 words with the lesson (`clep_check:obj-1-7-topup5:q0`: "a graph is symmetric about the x axis"). The batch and the review were spent for nothing | The model restates the lesson's definition sentence; the pack asks for no repeated wording but gives no example, and the overlap check runs only when the banks are built | Check top-ups now add `NEW_WORDING` (never reuse 8 words of the lesson, with a worked example). To do: put the rule in the `clep_check` pack itself, and run the banks' overlap check on import so a set reports it before review | `course_builder.py banks` (`dropped.yaml`); `gaps` |
 
 ## D. Assembly and pipeline
 
@@ -60,7 +61,7 @@ The checks keep held-out questions from repeating what learners see. Each false 
 
 | # | Symptom | Cause | Fix | Caught by |
 |---|---|---|---|---|
-| E1 | Questions that pass every check are still wrong (35 of 704: wrong keys, no correct option, ambiguity) | Checks test form, not sense | A blind review by a model other than the author is a required stage. The reviewer solves every question without the key. Disagreements are settled and recorded in `reviews/items.yaml` | the review itself; the banks only take approved items |
+| E1 | Questions that pass every check are still wrong (35 of 704: wrong keys, no correct option, ambiguity; top-up 5: a symmetry question giving two points had two correct options) | Checks test form, not sense | A blind review by a model other than the author is a required stage. The reviewer solves every question without the key. Disagreements are settled and recorded in `reviews/items.yaml` | the review itself; the banks only take approved items |
 | E2 | The bank's count is overstated | Rejected questions stay in the file as review records | Count and report only `review_status: approved`; the ingest skips the rest | `verify_held_out_items.py` (≥6 approved per objective) |
 | E3 | Production had no diagnostic question for concept `math-use-symmetry`, though the verifier passed | `verify_held_out_items.py` counted rejected items toward depth, concept coverage and diagnostic reach; the concept's only check was rejected in review | The verifier counts only items the ingest loads (`loads()`: approved for content and rights) and still checks every item. Top-up 5 asks for the missing check; the course needs a new version with it | `test_verify_held_out_items.py` (`test_only_items_the_ingest_loads_count`); `course_builder.py gaps` |
 
