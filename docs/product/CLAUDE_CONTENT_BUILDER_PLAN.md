@@ -262,6 +262,30 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
   - the subject (Mathematics & Statistics) comes from a small migration that sets only `field_id`. It is `20261213620000_clep_mathematics_course_subject.sql`, added after the course was loaded into production on 2026-12-12 (owner: "Yes, load it"; ingestion run 48934471738: 49 public lessons, 248 questions, 141 new concepts), because run earlier it finds no course and does nothing (a manifest cannot name a subject);
   - the local walk (guest and signed in) found money written as math, such as `$\$30$`, showing as "$$30$": the app's math pattern stopped at the `\$`. This also affected 10 places in College Algebra. `markdown_math.dart` now reads `\$` inside math as a dollar sign, as LaTeX does, and the builder's copy of the pattern matches;
   - lessons only. Practice, held-out checks, flashcards and the 60-item practice exam are stages 4–5, and they need further batches, each with its own owner yes. Loading into production also needs its own owner yes.
+- **Stages 4, 5 and 7 for College Mathematics (planned 2026-12-12 after the owner's "Yes, plan it"; nothing sent).** Three packs write a set of questions per objective. Each gets the objective, its concepts, a summary of LearningApp's own lesson (key idea, summary, terms) and every question the learner can already see, under "Already seen":
+  - `clep_practice` (Sonnet 5.5, `low`) tops each objective up to the 10 graded items that `verify_practice_items.py` needs, plus one spare. That is 291 questions in 49 requests;
+  - `clep_check` writes 7 held-out checks per objective: 6 are required, 1 is a spare. That is 343 questions. They go in a **separate, later batch**, and its "Already seen" list also holds the accepted practice. `tool/clep_math_item_inputs.py` regenerates the inputs once the practice is back, so checks never repeat a practice question;
+  - `clep_exam` writes 2 practice-exam candidates per objective, 98 in all, in the same batch as the checks. The assembler picks 60 by the exam's domain weights (12/6/9/12/6/9/6), and the rest are spares;
+  - the `item_set` check, which runs on import, makes sure:
+    - the count is right and only the given concepts are used;
+    - every concept is asked about (checks only);
+    - nothing repeats a question the learner has seen, or another question in the set;
+    - no explanation names an option by its place, since options are shuffled;
+    - every question passes the lesson checks: SymPy agrees with the key, four distinct options, a note per wrong option, money written so it shows, and similar option lengths;
+  - **blind answers:** Haiku 5.5 answers every accepted question without the key (`claude_builder.py blind --source <pack>`, one request per question). A disagreement sends the question to be rewritten or dropped;
+  - **review (D-16):** a different model from the author, Claude Opus 5.5, solves every question in a Claude Code session with its own SymPy. It records the review on each item, as for College Algebra. This costs no API money;
+  - **cost:** about $1 each for practice and checks, $0.40 for the exam candidates, $0.15 for the blind answers and $0.50 for a fix round. That is $2.50 to $3.50 expected, with $13.50 reserved at worst, against the $78.60 left of the $80 budget. Each batch needs its own owner yes;
+  - **stage 5:**
+    - flashcards are made from the 319 lesson terms by the generator, with no Claude batch;
+    - the diagnostic sample is the held-out checks, since the diagnostic serves their choice questions;
+    - no Bridge is needed, because the three `needs_first` courses (Reading, Numbers, Prealgebra) are live;
+    - "Put it to use" tasks and next-step links wait for P4 (links);
+  - **assembly (no Claude):**
+    - `content/practice/clep_college_mathematics.yaml` (options shuffled so the answers are spread), copied into the lessons;
+    - `content/held_out/clep_college_mathematics.yaml`, with `objective_concepts` from the concept map and at least one diagnostic item per concept;
+    - 60 protected `simulation_exam` items, with College Mathematics added to `tool/clep_content_pipeline.py` so that `--require-simulation` checks the quotas;
+    - flashcards;
+    - the course becomes version 2026-R2. Loading it, with `held_out`, needs its own owner yes.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ### Built in P1c (2026-12-11)
