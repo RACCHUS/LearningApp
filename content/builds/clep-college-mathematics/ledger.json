@@ -6,6 +6,13 @@
       "imported_on": "2026-12-11",
       "not_billed": 0,
       "succeeded": 7
+    },
+    {
+      "batch": "51dc7aa1-6aca-43d6-90cf-57f83bd9ead0",
+      "cost_micros": 167451,
+      "imported_on": "2026-12-11",
+      "not_billed": 0,
+      "succeeded": 1
     }
   ],
   "items": {
@@ -208,6 +215,7 @@
       "status": "accepted"
     },
     "concept_map:clep-college-mathematics": {
+      "batch": "51dc7aa1-6aca-43d6-90cf-57f83bd9ead0",
       "custom_id": "concept_map-v1-clep-college-mathematics",
       "fingerprint": "43edfa66988af5c0eeadbb148efe4748",
       "inputs": {
@@ -369,10 +377,12 @@
       },
       "item": "clep-college-mathematics",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "concept_map",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/concept_map-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     }
   }
 }
