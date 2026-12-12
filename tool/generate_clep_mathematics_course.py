@@ -54,6 +54,21 @@ EXAM_QUESTIONS = 60
 # the bank files, which the checkers read.
 SIM_FIELDS = ("id", "prompt", "interaction_type", "response_spec", "scoring_spec", "explanation",
               "difficulty", "cognitive_level", "citation", "concept_slugs")
+# Flashcard backs for concepts whose short definition writes math as plain text. The
+# definitions themselves are the approved concept map (or another course's words), so the
+# cards say the same thing in the course's LaTeX (data/notation_profiles.yaml).
+FLASHCARD_BACKS = {
+    "alg-exponential-equations": r"Techniques for solving $b^u=b^v$ and $a^u=c$ using logarithms.",
+    "math-exponential-growth-factor": r"Model growth or decay with $y=a\cdot b^t$, where $b$ is the factor per step.",
+    "alg-growth-decay-models": r"Continuous compounding $A=Pe^{rt}$ and exponential decay $N(t)=N_0e^{-kt}$ models.",
+    "math-compound-interest-formula": r"$A=P\left(1+\frac{r}{n}\right)^{nt}$ gives the amount after $n$ compoundings a year for $t$ years.",
+    "math-pythagorean-theorem": r"In a right triangle, $a^2+b^2=c^2$, where $c$ is the hypotenuse.",
+    "math-right-triangle-test": r"Three lengths form a right triangle if $a^2+b^2=c^2$ for the longest side $c$.",
+    "math-circle-area": r"Area $=\pi r^2$.",
+    "math-sector-area": r"Sector area $=\frac{\text{central angle}}{360}\times\pi r^2$.",
+    "alg-absolute-value-definition": r"Algebraic definition: $|x|=x$ for $x\ge0$ and $|x|=-x$ for $x<0$.",
+    "alg-scientific-notation": r"Expression of numbers in the form $a\times10^n$ where $1\le|a|<10$ and $n$ is an integer.",
+}
 PIPELINE_DIFFICULTY = {"foundational": "beginner"}
 PIPELINE_LEVEL = {"understanding": "comprehension"}
 
@@ -289,7 +304,8 @@ def build_manifest() -> dict:
             if practice or exam:
                 # One card per concept, where the course first teaches it: its name and its
                 # approved short definition.
-                entry["flashcards"] = [{"front": c["name"], "back": c["short_definition"], "concept_slugs": [c["slug"]]}
+                entry["flashcards"] = [{"front": c["name"], "back": FLASHCARD_BACKS.get(c["slug"], c["short_definition"]),
+                                        "concept_slugs": [c["slug"]]}
                                        for c in concepts if first_seen[c["slug"]] == code]
             objectives.append(entry)
         domains.append({

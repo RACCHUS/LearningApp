@@ -2519,7 +2519,7 @@ domains:
       concept_slugs:
       - alg-quadratic-methods
     - front: Solving Exponential Equations
-      back: Techniques for solving b^u = b^v and a^u = c using logarithms.
+      back: Techniques for solving $b^u=b^v$ and $a^u=c$ using logarithms.
       concept_slugs:
       - alg-exponential-equations
     - front: Solving Logarithmic Equations
@@ -3877,11 +3877,11 @@ domains:
       concept_slugs:
       - math-linear-vs-exponential-change
     - front: Exponential models with a growth factor
-      back: Model growth or decay with y = a * b^t, where b is the factor per step.
+      back: Model growth or decay with $y=a\cdot b^t$, where $b$ is the factor per step.
       concept_slugs:
       - math-exponential-growth-factor
     - front: Exponential Growth, Decay, and Compound Interest
-      back: Continuous compounding A = P e^(rt) and exponential decay N(t) = N0 e^(-kt) models.
+      back: Continuous compounding $A=Pe^{rt}$ and exponential decay $N(t)=N_0e^{-kt}$ models.
       concept_slugs:
       - alg-growth-decay-models
     - front: Comparing which quantity becomes larger
@@ -11705,7 +11705,8 @@ domains:
           domain_code: '4.0'
     flashcards:
     - front: Compound interest formula
-      back: A = P(1 + r/n)^(nt) gives the amount after n compoundings a year for t years.
+      back: $A=P\left(1+\frac{r}{n}\right)^{nt}$ gives the amount after $n$ compoundings a year for $t$
+        years.
       concept_slugs:
       - math-compound-interest-formula
     - front: Effect of compounding frequency
@@ -13888,11 +13889,11 @@ domains:
           domain_code: '5.0'
     flashcards:
     - front: Pythagorean theorem
-      back: In a right triangle, a^2 + b^2 = c^2, where c is the hypotenuse.
+      back: In a right triangle, $a^2+b^2=c^2$, where $c$ is the hypotenuse.
       concept_slugs:
       - math-pythagorean-theorem
     - front: Testing for a right triangle
-      back: Three lengths form a right triangle if a^2 + b^2 = c^2 for the longest side c.
+      back: Three lengths form a right triangle if $a^2+b^2=c^2$ for the longest side $c$.
       concept_slugs:
       - math-right-triangle-test
     - front: Pythagorean theorem in real settings
@@ -14761,7 +14762,7 @@ domains:
       concept_slugs:
       - math-circle-circumference
     - front: Area of a circle
-      back: Area = pi r^2.
+      back: Area $=\pi r^2$.
       concept_slugs:
       - math-circle-area
     - front: Radius from circumference or area
@@ -15535,7 +15536,7 @@ domains:
         citation: College Board CLEP College Mathematics, objective 5.7 (alignment only; original item)
     flashcards:
     - front: Area of a sector
-      back: Sector area = (central angle / 360) x pi r^2.
+      back: Sector area $=\frac{\text{central angle}}{360}\times\pi r^2$.
       concept_slugs:
       - math-sector-area
     - front: Arc length
@@ -20142,7 +20143,7 @@ domains:
           domain_code: '7.0'
     flashcards:
     - front: Piecewise Definition of Absolute Value
-      back: Algebraic definition |x| = x for x >= 0 and |x| = -x for x < 0.
+      back: 'Algebraic definition: $|x|=x$ for $x\ge0$ and $|x|=-x$ for $x<0$.'
       concept_slugs:
       - alg-absolute-value-definition
     - front: Distance on the Real Number Line
@@ -20536,7 +20537,7 @@ domains:
           domain_code: '7.0'
     flashcards:
     - front: Scientific Notation
-      back: Expression of numbers in the form a * 10^n where 1 <= |a| < 10 and n is an integer.
+      back: Expression of numbers in the form $a\times10^n$ where $1\le|a|<10$ and $n$ is an integer.
       concept_slugs:
       - alg-scientific-notation
     - front: Multiplying and dividing in scientific notation
