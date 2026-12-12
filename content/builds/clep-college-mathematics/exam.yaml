@@ -64,7 +64,7 @@ questions:
   explanation: Divide the first equation by 2 to get $x+2y=5$. The second equation is the same line only
     when $k=5$. The value 10 comes from forgetting to divide the right side by 2.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     expression: 10/2
     options:
@@ -1168,7 +1168,7 @@ questions:
   explanation: 'Falling points mean a negative association: as temperature goes up, soup sales go down.
     So lower temperatures go with more soup. The scatterplot shows a pattern only and cannot prove cause.'
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: 'Falling points mean a negative association: as temperature goes up, soup sales go
@@ -2487,7 +2487,7 @@ questions:
   explanation: A product with an even factor is always even, so $m \cdot n$ is even. The sum $m+n$ depends
     on $n$. Adding 1 to an even product makes it odd.
   difficulty: intermediate
-  cognitive_level: understanding
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: A product with an even factor is always even, so $m \cdot n$ is even. The sum $m+n$
@@ -2613,8 +2613,8 @@ questions:
   explanation: Compare exponents first. The exponent 6 is the largest, so $1.2\times10^{6}$ is the greatest,
     which is 1,200,000. The value $9.4\times10^{5}$ is tempting because its coefficient is larger, but
     its exponent is smaller, so it is only 940,000.
-  difficulty: foundational
-  cognitive_level: understanding
+  difficulty: beginner
+  cognitive_level: comprehension
   verify:
     conceptual: true
     key_rationale: Compare exponents first. The exponent 6 is the largest, so $1.2\times10^{6}$ is the

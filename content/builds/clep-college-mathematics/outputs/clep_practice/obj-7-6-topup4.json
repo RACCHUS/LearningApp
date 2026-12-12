@@ -1,0 +1,50 @@
+{
+  "item": "obj-7-6-topup4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "A printer uses $2.5\\times10^{-3}$ liters of ink per page. How many liters does it use for $4\\times10^{5}$ pages? Write the answer in scientific notation.",
+        "options": [
+          "$1\\times10^{3}$ liters",
+          "$10\\times10^{2}$ liters",
+          "$1\\times10^{-2}$ liters",
+          "$6.5\\times10^{2}$ liters"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply the coefficients: $2.5\\times4=10$. Add the exponents: $-3+5=2$. This gives $10\\times10^{2}$, but the coefficient must be less than 10, so move the decimal point: $1\\times10^{3}$. The option $10\\times10^{2}$ has the right value but is not in scientific notation.",
+        "misconceptions": [
+          "Forgot to fix the form; the coefficient 10 is not less than 10.",
+          "Subtracted the exponents instead of adding them, then fixed the coefficient.",
+          "Added the coefficients and the exponents instead of multiplying the coefficients."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2.5*4*10**(-3+5)/10**3",
+          "options": [
+            "1",
+            "10",
+            "0.00001",
+            "6.5"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "cb023923d5b96e9255886c5d23b04de4",
+    "batch": "061926c9-bcf5-43d3-b831-a2b13fda91b4",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

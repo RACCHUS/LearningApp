@@ -1,0 +1,42 @@
+{
+  "item": "obj-2-5-topup4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-independent-vs-exclusive",
+        "prompt": "At a company, 30% of workers are in sales and 20% of workers are in accounting. Each worker is in only one department. A worker is chosen at random. Which statement is correct?",
+        "options": [
+          "The events are mutually exclusive and not independent.",
+          "The events are independent and not mutually exclusive.",
+          "The events are both mutually exclusive and independent.",
+          "The events are neither mutually exclusive nor independent."
+        ],
+        "correct_index": 0,
+        "explanation": "Each worker is in only one department, so a worker cannot be in both. The events are mutually exclusive. Both have positive probability, so knowing a worker is in sales changes the chance of accounting to 0, which is not 20%. So the events are not independent. The tempting mistake is to think that events which do not overlap do not affect each other.",
+        "misconceptions": [
+          "Thinks that separate groups do not affect each other, so confuses mutually exclusive with independent.",
+          "Thinks the events can share workers, which goes against the one-department rule.",
+          "Thinks events that cannot both happen can be independent, or ignores the one-department rule."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "6c59da0b9238eefdbd9bd82fbfd6d626",
+    "batch": "fbf109f3-11a6-4844-bc77-0ae87f557a91",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

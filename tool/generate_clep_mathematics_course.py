@@ -37,6 +37,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tool"))
+import verify_held_out_items as ho  # noqa: E402
 BUILD = ROOT / "content/builds/clep-college-mathematics"
 OUTPUT_PATH = ROOT / "content/clep_college_mathematics.yaml"
 # The courses whose concepts the approved concept map reuses (inputs/concept_map.yaml).
@@ -69,8 +71,6 @@ FLASHCARD_BACKS = {
     "alg-absolute-value-definition": r"Algebraic definition: $|x|=x$ for $x\ge0$ and $|x|=-x$ for $x<0$.",
     "alg-scientific-notation": r"Expression of numbers in the form $a\times10^n$ where $1\le|a|<10$ and $n$ is an integer.",
 }
-PIPELINE_DIFFICULTY = {"foundational": "beginner"}
-PIPELINE_LEVEL = {"understanding": "comprehension"}
 
 # Lesson section kind -> manifest block. Explanations, examples, the real-world case,
 # the table and the summary are Markdown; the key idea and the pitfalls are callouts.
@@ -215,8 +215,7 @@ def exam_items_by_objective(blueprint: dict, path: Path = EXAM_PATH) -> dict[str
     for q in questions:
         item = {key: q[key] for key in SIM_FIELDS}
         # The packs use the revised Bloom words; the manifest vocabulary is the pipeline's.
-        item["difficulty"] = PIPELINE_DIFFICULTY.get(item["difficulty"], item["difficulty"])
-        item["cognitive_level"] = PIPELINE_LEVEL.get(item["cognitive_level"], item["cognitive_level"])
+        item["difficulty"], item["cognitive_level"] = ho.app_vocab(item["difficulty"], item["cognitive_level"])
         item["metadata"] = {
             "bank": "simulation_exam",
             "item_role": "summative_simulation",

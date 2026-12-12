@@ -7,57 +7,48 @@ exam_short: {}
 held_out_dropped:
 - id: clep-math-ho-1-3-f
   source: clep_check:obj-1-3:q5
-  reason: shares the words 'graph of w crosses the vertical axis at' with what learners see
+  reason: shares the words 'graph of $W$ crosses the vertical axis at' with what learners see
 - id: clep-math-ho-1-3-h
   source: clep_check:obj-1-3-topup2:q0
-  reason: shares the words 'a pump is turned on the graph of' with what learners see
+  reason: shares the words '$t$ minutes after a pump is turned on' with what learners see
 - id: clep-math-ho-1-4-b
   source: clep_check:obj-1-4:q1
   reason: reuses $f(x)=x+1$ from what learners see
-- id: clep-math-ho-1-4-d
-  source: clep_check:obj-1-4:q3
-  reason: shares the words 'what is the y intercept of f x' with what learners see
 - id: clep-math-ho-1-5-g
   source: clep_check:obj-1-5:q6
   reason: reuses $x^2-3x-4=0$ from what learners see
-- id: clep-math-ho-1-6-a
-  source: clep_check:obj-1-6:q0
-  reason: shares the words 'a graph of y f x is moved' with what learners see
 - id: clep-math-ho-1-6-b
   source: clep_check:obj-1-6:q1
   reason: reuses $y=f(x+4)$ from what learners see
 - id: clep-math-ho-1-6-c
   source: clep_check:obj-1-6:q2
-  reason: shares the words 'be on the graph of y f x' with what learners see
+  reason: shares the words 'which point must be on the graph of' with what learners see
 - id: clep-math-ho-1-6-e
   source: clep_check:obj-1-6:q4
-  reason: shares the words '0 0 where is the vertex of y' with what learners see
-- id: clep-math-ho-1-6-f
-  source: clep_check:obj-1-6:q5
-  reason: shares the words 'f x which point is on y f' with what learners see
+  reason: shares the words 'has its vertex at $(0,0)$ where is the' with what learners see
 - id: clep-math-ho-1-6-i
   source: clep_check:obj-1-6-topup2:q1
   reason: reuses $y=f(x+2)$ from what learners see
 - id: clep-math-ho-1-6-j
   source: clep_check:obj-1-6-topup2:q2
-  reason: shares the words 'be on the graph of y f x' with what learners see
+  reason: shares the words 'point must be on the graph of $y=-f(x)$' with what learners see
 - id: clep-math-ho-1-6-k
   source: clep_check:obj-1-6-topup2:q3
   reason: reuses $y=-f(x+3)+1$ from what learners see
 - id: clep-math-ho-1-6-n
   source: clep_check:obj-1-6-topup3:q1
-  reason: shares the words 'be on the graph of y f x' with what learners see
-- id: clep-math-ho-1-6-o
-  source: clep_check:obj-1-6-topup3:q2
-  reason: shares the words 'the graph of y f x has a' with what learners see
-- id: clep-math-ho-1-7-e
-  source: clep_check:obj-1-7:q4
-  reason: shares the words 'both x with x and y with y' with what learners see
+  reason: shares the words '$y=f(x)$ which point must be on the graph' with what learners see
+- id: clep-math-ho-1-6-r
+  source: clep_check:obj-1-6-topup4:q1
+  reason: shares the words 'is the matching point on the new graph' with what learners see
 - id: clep-math-ho-1-7-i
   source: clep_check:obj-1-7-topup2:q1
   reason: shares the words 'a graph is symmetric about the x axis' with what learners see
 - id: clep-math-ho-1-7-j
   source: clep_check:obj-1-7-topup3:q0
+  reason: shares the words 'a graph is symmetric about the x axis' with what learners see
+- id: clep-math-ho-1-7-k
+  source: clep_check:obj-1-7-topup4:q0
   reason: shares the words 'a graph is symmetric about the x axis' with what learners see
 - id: clep-math-ho-1-8-a
   source: clep_check:obj-1-8:q0
@@ -91,7 +82,7 @@ held_out_dropped:
   reason: shares the words 'of these sentences is a statement that is' with what learners see
 - id: clep-math-ho-6-1-d
   source: clep_check:obj-6-1:q3
-  reason: shares the words 'are the truth values in the rows p' with what learners see
+  reason: shares the words 'are the truth values in the rows $(p,q)$' with what learners see
 - id: clep-math-ho-6-1-h
   source: clep_check:obj-6-1-topup2:q0
   reason: shares the words 'of these sentences is a statement that is' with what learners see
@@ -115,7 +106,7 @@ held_out_dropped:
   reason: reuses $3.14159265$ from what learners see
 - id: clep-math-ho-7-2-b
   source: clep_check:obj-7-2:q1
-  reason: shares the words 'is true for all real numbers a and' with what learners see
+  reason: shares the words 'is true for all real numbers $a$ and' with what learners see
 - id: clep-math-ho-7-4-f
   source: clep_check:obj-7-4:q5
   reason: reuses $24=2^3\cdot3$ from what learners see

@@ -406,7 +406,16 @@ _COMBINED_OPTION = re.compile(r"^(all|none|both|neither) of (the )?(above|these|
 
 
 def _words(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", text.lower())
+    """Lower-case words; each $...$ expression is one word, its normalized content, so the
+    same sentence around a different expression ("the graph is changed to $y=f(-x)$" and
+    "... to $y=f(x+2)$") is not shared wording, while the same expression still is."""
+    out: list[str] = []
+    pos = 0
+    for m in _MATH.finditer(text):
+        out += re.findall(r"[a-z0-9]+", text[pos:m.start()].lower())
+        out.append("$" + _math_norm(m.group(1)) + "$")
+        pos = m.end()
+    return out + re.findall(r"[a-z0-9]+", text[pos:].lower())
 
 
 def shingles(text: str, n: int = SHINGLE_WORDS) -> set[tuple[str, ...]]:
@@ -602,6 +611,31 @@ def check_item(item: dict) -> list[str]:
 
 REVIEW_STATUSES = {"approved", "pending", "rejected"}
 
+# The values public.assessment_items accepts (its CHECK constraints). Prompt packs use the
+# pipeline words (foundational, understanding); app_vocab() maps them. A value outside these
+# lists makes the production held-out ingest fail, so the check runs on every item.
+APP_DIFFICULTY = {"beginner", "intermediate", "advanced"}
+APP_COGNITIVE_LEVEL = {"recall", "comprehension", "application", "analysis", "evaluation"}
+_PACK_DIFFICULTY = {"foundational": "beginner"}
+_PACK_COGNITIVE_LEVEL = {"understanding": "comprehension"}
+
+
+def app_vocab(difficulty: str | None, cognitive_level: str | None) -> tuple[str | None, str | None]:
+    """Prompt-pack difficulty and cognitive level in the words the database accepts."""
+    return (_PACK_DIFFICULTY.get(difficulty, difficulty),
+            _PACK_COGNITIVE_LEVEL.get(cognitive_level, cognitive_level))
+
+
+def check_vocab(item: dict) -> list[str]:
+    iid = item.get("id", "?")
+    problems = []
+    if item.get("difficulty") is not None and item["difficulty"] not in APP_DIFFICULTY:
+        problems.append(f"{iid}: difficulty {item['difficulty']!r} is not one of {sorted(APP_DIFFICULTY)}")
+    if item.get("cognitive_level") is not None and item["cognitive_level"] not in APP_COGNITIVE_LEVEL:
+        problems.append(
+            f"{iid}: cognitive_level {item['cognitive_level']!r} is not one of {sorted(APP_COGNITIVE_LEVEL)}")
+    return problems
+
 
 def check_review(item: dict, author: str) -> list[str]:
     """An optional review block must be complete and by someone else (D-14)."""
@@ -727,6 +761,7 @@ def check_file(path: Path) -> list[str]:
         if not str(item.get("citation", "")).strip():
             problems.append(f"{name}: {iid} needs a citation")
         problems += [f"{name}: {p}" for p in check_review(item, author)]
+        problems += [f"{name}: {p}" for p in check_vocab(item)]
         problems += [f"{name}: {p}" for p in check_item_concepts(item, mapped)]
         if _norm(item.get("prompt", "")) in seen_prompts:
             problems.append(f"{name}: {iid} repeats a lesson prompt, so it isn't held out")

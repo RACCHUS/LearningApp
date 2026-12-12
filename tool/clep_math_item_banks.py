@@ -182,8 +182,8 @@ def item(row: dict, reviews: dict, meta: dict) -> dict:
         "response_spec": {"options": row["options"]},
         "scoring_spec": {"correct_index": row["key"]},
         "explanation": q["explanation"],
-        "difficulty": q["difficulty"],
-        "cognitive_level": q["cognitive_level"],
+        "difficulty": ho.app_vocab(q["difficulty"], q["cognitive_level"])[0],
+        "cognitive_level": ho.app_vocab(q["difficulty"], q["cognitive_level"])[1],
         "verify": verify_block(row),
         "provenance": {"model": row["model"], "batch": row["batch"], "source": row["source"]},
     }

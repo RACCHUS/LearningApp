@@ -4610,3 +4610,39 @@ questions:
   reviewer_flags: []
   blind_answer_index_original_order: null
   note: 2500*0.06=150=1.5x10^2; 15x10^1 is not scientific notation
+- source: clep_practice:obj-7-6-topup4:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 2.5e-3*4e5=1000=1x10^3; option 1 (10x10^2) equals 1000 but is not scientific notation, as the prompt requires
+- source: clep_check:obj-1-6-topup4:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 'f(-x) reflects over y-axis: (x,y)->(-x,y): (-6,-1),(2,4)'
+- source: clep_check:obj-1-6-topup4:q1
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: '(x,y)->(x-1,-y-4): (3,2)->(2,-6) (becomes a highest point)'
+- source: clep_check:obj-1-7-topup4:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: 'x-axis symmetry (x,y)->(x,-y): (-5,-2),(3,4)'
+- source: clep_check:obj-2-5-topup4:q0
+  verdict: approved
+  reviewer_answer_index: 0
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: P(both)=0 so mutually exclusive; 0 != 0.3*0.2=0.06 so not independent
+- source: clep_check:obj-6-5-topup4:q0
+  verdict: approved
+  reviewer_answer_index: 1
+  reviewer_flags: []
+  blind_answer_index_original_order: null
+  note: union = apple,pear,plum,fig,grape,lime,kiwi = 7
