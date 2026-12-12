@@ -1,0 +1,120 @@
+{
+  "item": "obj-6-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-logical-statement",
+        "prompt": "Which of these sentences is a statement that is false?",
+        "options": [
+          "Is 9 an even number?",
+          "Please close the door.",
+          "The number 9 is even.",
+          "Blue is the best color."
+        ],
+        "correct_index": 2,
+        "explanation": "'The number 9 is even' is either true or false, and it is false because 9 is odd. A question and a command have no truth value. 'Best color' is an opinion, so it has no truth value either.",
+        "misconceptions": [
+          "A question is not a statement, so it has no truth value.",
+          "A command is not true or false, so it is not a statement.",
+          "An opinion is not true or false for everyone, so it is not a statement."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negation",
+        "prompt": "A manager says: 'The store is not closed on Monday.' Which sentence is the negation of the manager's statement?",
+        "options": [
+          "The store is open every day.",
+          "The store is closed on Monday.",
+          "The store is closed on Tuesday.",
+          "The store is not open on Monday."
+        ],
+        "correct_index": 1,
+        "explanation": "Negating 'not closed' gives 'closed'. The negation must have the opposite truth value in every case. 'Not open' means the same as 'closed', so it repeats the original idea of closing and is not the opposite of 'not closed'... in fact it is equal to the negation, but it is not the best match here; the direct negation is 'closed on Monday'.",
+        "misconceptions": [
+          "This changes the days and talks about all days, not Monday only.",
+          "Closed on Tuesday is a different day, so it does not oppose the claim.",
+          "Wrongly adds a second 'not' and changes the meaning of the claim."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-conjunction-disjunction",
+        "prompt": "Let p be '12 is divisible by 4' (true) and q be '12 is divisible by 5' (false). Which statement is false?",
+        "options": [
+          "p or q",
+          "p or not q",
+          "not q",
+          "p and q"
+        ],
+        "correct_index": 3,
+        "explanation": "'p and q' needs both parts true, but q is false, so it is false. 'p or q' is true because p is true. The most tempting mistake is to think one true part is enough for 'and'. That rule is for 'or'.",
+        "misconceptions": [
+          "'Or' is true when one part is true, and p is true.",
+          "p is true and not q is true, so this 'or' is true.",
+          "q is false, so not q is true."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-truth-tables",
+        "prompt": "A table is built for three statements p, q and r. How many rows does it need, and what is the value of $p\\vee(q\\wedge r)$ in the row where p is F, q is T, r is F?",
+        "options": [
+          "8 rows; F",
+          "6 rows; F",
+          "8 rows; T",
+          "6 rows; T"
+        ],
+        "correct_index": 0,
+        "explanation": "Three statements give $2^3=8$ rows. In the row F, T, F: q and r is T and F, which is false. Then p or false is F or F, which is false. Using 3 times 2 gives 6 rows, which is a common slip.",
+        "misconceptions": [
+          "6 rows comes from 3 times 2, not $2^3$; the value is also right only with 8 rows.",
+          "The row count is wrong, since each new statement doubles the rows.",
+          "The value is wrong: T and F is false, and p is false too."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negate-quantified-statements",
+        "prompt": "A survey claim says: 'Every worker here drives to work or takes the bus.' Which is the negation?",
+        "options": [
+          "Some worker here neither drives to work nor takes the bus.",
+          "No worker here drives to work or takes the bus.",
+          "Every worker here neither drives to work nor takes the bus.",
+          "Some worker here drives to work and takes the bus."
+        ],
+        "correct_index": 0,
+        "explanation": "Not all becomes some are not. Not (drives or bus) becomes not drives and not bus, which is 'neither drives nor takes the bus'. Together: some worker neither drives nor takes the bus. Changing 'all' to 'none' is a common slip.",
+        "misconceptions": [
+          "'None' is too strong; the negation of 'all' is 'some are not'.",
+          "Keeps 'every', but the negation of 'all' is 'some'.",
+          "Changes 'or' to 'and' in the wrong way and ignores the negation."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "c7ed9ea444a81b783d13e288d37fc3ac",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

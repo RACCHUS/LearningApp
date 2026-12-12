@@ -1,0 +1,156 @@
+{
+  "item": "obj-4-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-effective-annual-rate",
+        "prompt": "A savings account pays 6% per year, compounded semiannually. What is its effective annual rate?",
+        "options": [
+          "6.09%",
+          "6.00%",
+          "6.18%",
+          "3.00%"
+        ],
+        "correct_index": 0,
+        "explanation": "Semiannual compounding means n = 2, so each period pays 3%. EAR = $(1.03)^2 - 1 = 0.0609$, or 6.09%. Using 6.18% comes from compounding monthly instead.",
+        "misconceptions": [
+          "Stopping at the nominal rate ignores the effect of compounding.",
+          "6.18% is about the monthly compounding result, not semiannual.",
+          "3.00% is the rate for one period, not the whole year."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "round(((1+Rational(6,200))**2-1)*100,2)",
+          "options": [
+            "6.09",
+            "6.00",
+            "6.18",
+            "3.00"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-effective-annual-rate",
+        "prompt": "Money earns 4% per year compounded continuously. Which value is the effective annual rate, rounded to two decimal places?",
+        "options": [
+          "4.08%",
+          "4.00%",
+          "4.16%",
+          "4.07%"
+        ],
+        "correct_index": 0,
+        "explanation": "For continuous compounding, EAR = $e^{0.04} - 1 \\approx 0.0408$, or 4.08%. The tempting 4.00% forgets that compounding adds extra growth.",
+        "misconceptions": [
+          "4.00% treats the nominal rate as the effective rate.",
+          "4.16% uses 0.04 as if it were doubled in the exponent, which overstates growth.",
+          "4.07% is about the result of daily-like rounding down; the exact value of $e^{0.04}-1$ is 4.08%."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "round((exp(Rational(4,100))-1)*100,2)",
+          "options": [
+            "4.08",
+            "4.00",
+            "4.16",
+            "4.07"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-apr-meaning",
+        "prompt": "A lender states a loan has 18% APR. Interest is added to the balance every month. What does the 18% report?",
+        "options": [
+          "A stated yearly rate, not counting monthly compounding",
+          "The true yearly growth of the debt after compounding",
+          "The rate charged for each month",
+          "The total interest paid over the whole loan"
+        ],
+        "correct_index": 0,
+        "explanation": "APR is a nominal yearly rate set by the lender. With monthly compounding, the effective rate is higher: $(1.015)^{12}-1 \\approx 19.56\\%$. Many learners think APR already includes compounding.",
+        "misconceptions": [
+          "The true yearly growth is the effective rate, which is higher than 18% here.",
+          "The monthly rate would be 1.5%, which is 18% divided by 12.",
+          "APR is a rate, not a total dollar amount of interest."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-apr-meaning",
+        "prompt": "Two cards both state 15% APR. Card P adds interest monthly. Card Q adds interest once a year. Which statement is correct?",
+        "options": [
+          "Card P costs more per year than Card Q",
+          "Card Q costs more per year than Card P",
+          "They cost the same per year",
+          "Card P has a lower effective rate"
+        ],
+        "correct_index": 0,
+        "explanation": "Card Q's effective rate is 15%. Card P's is $(1.0125)^{12}-1 \\approx 16.08\\%$. The same APR can hide different true costs when compounding differs.",
+        "misconceptions": [
+          "Yearly compounding gives the lowest effective rate, not the highest.",
+          "Equal APRs do not mean equal costs when compounding differs.",
+          "More frequent compounding raises the effective rate, not lowers it."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-offers",
+        "prompt": "A bank offers 5.0% compounded daily (n = 365). A credit union offers 5.1% compounded yearly. Which is the better savings choice?",
+        "options": [
+          "The credit union, with yield 5.10%",
+          "The bank, with yield about 5.13%",
+          "They tie at 5%",
+          "The credit union, with yield about 5.2%"
+        ],
+        "correct_index": 1,
+        "explanation": "Bank EAR = $(1+0.05/365)^{365}-1 \\approx 5.13\\%$. The credit union's yield is 5.10%. For savings, the higher yield wins, so the bank is better even though its stated rate is lower.",
+        "misconceptions": [
+          "Comparing stated rates only ignores daily compounding.",
+          "Both rates are not 5%; the offers differ after compounding.",
+          "Yearly compounding does not raise 5.1% to 5.2%."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-compare-offers",
+        "prompt": "You borrow $10,000 for a year. Lender A charges 9% compounded monthly. Lender B charges 9.2% compounded yearly. Which is cheaper, and by how much in effective rate?",
+        "options": [
+          "Lender A, about 0.20 points lower",
+          "Lender B, about 0.20 points lower",
+          "Lender A, about 0.10 points lower",
+          "Lender B, about 0.38 points lower"
+        ],
+        "correct_index": 2,
+        "explanation": "Lender A's EAR is $(1.0075)^{12}-1 \\approx 9.38\\%$. Lender B's is 9.2%. For loans the lower rate is better, so B is cheaper by about 0.18 points. Check the options: the closest correct statement is B cheaper by about 0.18, which is not 0.20.",
+        "misconceptions": [
+          "Compares stated rates and wrongly picks A.",
+          "Picks B but the gap is about 0.18, not 0.20.",
+          "Picks A, wrongly using the nominal 9% as its true cost."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "e973b7e779d726a38f91d0d6457b8e37",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

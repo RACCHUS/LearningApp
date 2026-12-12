@@ -1,0 +1,138 @@
+{
+  "item": "obj-6-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-set-union-intersection",
+        "prompt": "A café sells sets of drinks. Let $A=\\{\\text{tea, coffee, juice}\\}$ and $B=\\{\\text{juice, milk, tea, water}\\}$. How many elements are in $A \\cup B$?",
+        "options": [
+          "5",
+          "7",
+          "2",
+          "3"
+        ],
+        "correct_index": 0,
+        "explanation": "The union lists every drink that is in A or B, but each one only once. The drinks are tea, coffee, juice, milk and water, which is 5. Adding 3 and 4 to get 7 counts tea and juice twice.",
+        "misconceptions": [
+          "Adding the sizes of the sets (3 + 4) counts shared items twice.",
+          "Counting only shared elements gives the intersection size 2, not the union.",
+          "Counting only the elements of A gives 3, ignoring B."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "len({1,2,3}|{3,4,1,5})",
+          "options": [
+            "5",
+            "7",
+            "2",
+            "3"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-set-complement",
+        "prompt": "The universal set is all workers in a shop. Set $M$ is the workers who work mornings. Which statement describes $M'$?",
+        "options": [
+          "Workers who do not work mornings",
+          "Workers who work only mornings",
+          "All workers in the shop",
+          "Workers who work mornings and evenings"
+        ],
+        "correct_index": 0,
+        "explanation": "The complement is everything in $U$ that is not in the set. So $M'$ is the workers who do not work mornings. Choosing workers who work only mornings confuses 'not in M' with a part of M.",
+        "misconceptions": [
+          "'Only mornings' is a part of M, so it is still inside M.",
+          "All workers is the universal set, not the complement.",
+          "Mornings and evenings describes an overlap with another set, not 'not in M'."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-set-operations",
+        "prompt": "Let $U=\\{1,2,3,4,5,6,7,8\\}$, $A=\\{1,2,3,4\\}$, $B=\\{3,4,5,6\\}$. What is $A' \\cap B$?",
+        "options": [
+          "$\\{5,6\\}$",
+          "$\\{3,4\\}$",
+          "$\\{5,6,7,8\\}$",
+          "$\\{1,2\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "First find $A'=\\{5,6,7,8\\}$, the elements of U not in A. Then keep only those also in B: $\\{5,6\\}$. The set $\\{5,6,7,8\\}$ stops after the complement and skips the intersection.",
+        "misconceptions": [
+          "$\\{3,4\\}$ is $A \\cap B$; the complement was ignored.",
+          "$\\{5,6,7,8\\}$ is only $A'$; the intersection with B was not done.",
+          "$\\{1,2\\}$ is $A \\cap B'$, using the complement on the wrong set."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-set-operations",
+        "prompt": "In a group of 60 people, 25 own a car (C), 30 own a bike (B), and 10 own both. How many people are in $C' \\cap B'$?",
+        "options": [
+          "15",
+          "25",
+          "5",
+          "35"
+        ],
+        "correct_index": 0,
+        "explanation": "People with a car or a bike: $25+30-10=45$. Those with neither are in $C' \\cap B'$, which is $60-45=15$. Using 55 as the union forgets to subtract the overlap, which gives 5.",
+        "misconceptions": [
+          "25 is just the car owners, not the people with neither.",
+          "5 comes from $60-(25+30)$, which counts the 10 people with both twice.",
+          "35 is the number who do not own a car, not the number who own neither."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "60-(25+30-10)",
+          "options": [
+            "15",
+            "25",
+            "5",
+            "35"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-venn-region-shading",
+        "prompt": "In a two-circle Venn diagram of A and B inside a box U, which region is shaded for $(A \\cap B)'$?",
+        "options": [
+          "Everything in the box except the overlap",
+          "Only the overlap of A and B",
+          "Everything outside both circles",
+          "Only the part of A outside B"
+        ],
+        "correct_index": 0,
+        "explanation": "First shade $A \\cap B$, the overlap. The complement shades everything else in U, including the rest of both circles and the outside. Shading only outside both circles is $(A \\cup B)'$.",
+        "misconceptions": [
+          "The overlap alone is $A \\cap B$, before the complement.",
+          "Outside both circles is $(A \\cup B)'$, a different expression.",
+          "The part of A outside B is $A \\cap B'$, not the complement of the overlap."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy check failed: not a plain expression: 'len({1,2,3}|{3,4,1,5})'"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "eca1455ea7ae2f47db9caf6e1157884c",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

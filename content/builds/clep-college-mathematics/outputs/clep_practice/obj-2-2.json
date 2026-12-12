@@ -1,0 +1,160 @@
+{
+  "item": "obj-2-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-factorials-permutations",
+        "prompt": "What is the value of $0! + 4!$?",
+        "options": [
+          "$24$",
+          "$25$",
+          "$4$",
+          "$28$"
+        ],
+        "correct_index": 1,
+        "explanation": "By definition $0! = 1$ and $4! = 4\\cdot3\\cdot2\\cdot1 = 24$, so the sum is $25$. The most tempting wrong answer is $24$, which treats $0!$ as $0$.",
+        "misconceptions": [
+          "Treats $0!$ as $0$, so the sum is only $24$.",
+          "Computes $4!$ as $4$ and adds $0!$ as $0$, giving $4$.",
+          "Adds $4 + 0! $ incorrectly as $4!+4$, giving $28$."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": {
+          "expression": "factorial(0)+factorial(4)",
+          "options": [
+            "24",
+            "25",
+            "4",
+            "28"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-factorials-permutations",
+        "prompt": "A race has 8 runners. Gold, silver and bronze medals go to three different runners. How many ways can the medals be given?",
+        "options": [
+          "$56$",
+          "$24$",
+          "$336$",
+          "$512$"
+        ],
+        "correct_index": 2,
+        "explanation": "Order matters because gold differs from silver. Use $P(8,3)=8\\cdot7\\cdot6=336$. The wrong answer $56$ comes from using $C(8,3)$, which ignores which medal each runner gets.",
+        "misconceptions": [
+          "Uses $C(8,3)=56$, ignoring that the medals are different.",
+          "Computes $8+7+6+3$ or $4!$ style product, getting $24$.",
+          "Uses $8^3$, allowing the same runner to win several medals."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "factorial(8)/factorial(5)",
+          "options": [
+            "56",
+            "24",
+            "336",
+            "512"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-combinations",
+        "prompt": "A pizza shop has 6 toppings. You pick 2 different toppings for a pizza. How many pizzas are possible?",
+        "options": [
+          "$30$",
+          "$12$",
+          "$36$",
+          "$15$"
+        ],
+        "correct_index": 3,
+        "explanation": "Pepper and onion is the same pizza as onion and pepper, so use $C(6,2)=\\frac{6\\cdot5}{2}=15$. The tempting answer $30$ is $P(6,2)$, which counts each pair twice.",
+        "misconceptions": [
+          "Uses $P(6,2)=30$, counting each pair in both orders.",
+          "Computes $6\\cdot2=12$ instead of a selection count.",
+          "Uses $6^2=36$, allowing repeats and order."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "binomial(6,2)",
+          "options": [
+            "30",
+            "12",
+            "36",
+            "15"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-combinations",
+        "prompt": "In Pascal's triangle, the entry $C(7,2)$ equals which number?",
+        "options": [
+          "$42$",
+          "$14$",
+          "$35$",
+          "$21$"
+        ],
+        "correct_index": 3,
+        "explanation": "$C(7,2)=\\frac{7\\cdot6}{2\\cdot1}=21$, which is also an entry in row 7 of Pascal's triangle. Choosing $42$ is $P(7,2)$, which forgets to divide by $2!$.",
+        "misconceptions": [
+          "Uses $P(7,2)=42$ and forgets to divide by $2!$.",
+          "Multiplies $7\\cdot2=14$.",
+          "Gives $C(7,3)=35$, the wrong entry in the row."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "recall",
+        "verify": {
+          "expression": "binomial(7,2)",
+          "options": [
+            "42",
+            "14",
+            "35",
+            "21"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-matters-decision",
+        "prompt": "A club has 10 members. It picks 3 members for a committee with no roles. It also picks a president, a secretary and a treasurer from 10 members, in a separate election. How many more ways are there to fill the three offices than to form the committee?",
+        "options": [
+          "$600$",
+          "$720$",
+          "$120$",
+          "$840$"
+        ],
+        "correct_index": 0,
+        "explanation": "The offices differ, so order matters: $P(10,3)=720$. The committee has no roles, so $C(10,3)=120$. The difference is $720-120=600$. Using $720$ alone forgets to subtract.",
+        "misconceptions": [
+          "Gives only $P(10,3)$ and forgets to subtract the committee count.",
+          "Gives only $C(10,3)$, the committee count.",
+          "Adds the two counts, $720+120=840$, instead of finding the difference."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "factorial(10)/factorial(7)-binomial(10,3)",
+          "options": [
+            "600",
+            "720",
+            "120",
+            "840"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "3e82c1fa7c289c111673706304c7a2af",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

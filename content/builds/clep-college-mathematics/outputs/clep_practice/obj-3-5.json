@@ -1,0 +1,148 @@
+{
+  "item": "obj-3-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-choose-best-center",
+        "prompt": "A small company has 8 workers who earn $30{,}000$ to $38{,}000$ a year. The owner earns $400{,}000$. A job ad wants to state a typical salary. Which measure is the fairest?",
+        "options": [
+          "The median, because the owner's pay barely changes it",
+          "The mean, because it uses every salary",
+          "The range, because it shows all the pay",
+          "The mean, because the owner's pay is real"
+        ],
+        "correct_index": 0,
+        "explanation": "The owner's pay is an outlier. It pulls the mean far above what most workers earn. The median stays near the middle of the workers' pay, so it is fairer. Choosing the mean because it uses every value ignores that it follows outliers.",
+        "misconceptions": [
+          "Thinks using every value always makes the mean best.",
+          "Confuses range with a measure of center.",
+          "Believes an outlier must be included in the mean because it is real data."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-choose-best-center",
+        "prompt": "A survey asks 60 people which color of car they own. The answers are red, blue, white, black and so on. Which summary tells you the most common color?",
+        "options": [
+          "Mode",
+          "Mean",
+          "Median",
+          "Range"
+        ],
+        "correct_index": 0,
+        "explanation": "Colors are categories, so they cannot be added or put in order. The mode is the color that appears most often. The mean and median need numbers.",
+        "misconceptions": [
+          "Thinks the mean can be found for categories.",
+          "Thinks the median works without a numeric order.",
+          "Confuses range with most common value."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Five quiz scores are $70, 75, 80, 85, 90$. The mean is $80$. A student adds a sixth score of $60$. What happens to the mean and the range?",
+        "options": [
+          "The mean goes down and the range goes up",
+          "The mean goes down and the range stays the same",
+          "The mean goes up and the range goes up",
+          "The mean stays the same and the range goes up"
+        ],
+        "correct_index": 0,
+        "explanation": "60 is below the mean of 80, so the mean goes down. 60 is also below the old minimum of 70, so it is a new minimum. The range grows from 20 to 30. Many learners forget that a new minimum changes the range.",
+        "misconceptions": [
+          "Forgets that a new minimum changes the range.",
+          "Thinks a low value raises the mean.",
+          "Thinks the mean stays the same when a value is added."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Six workers have these ages: $22, 25, 28, 30, 31, 34$. Every worker has a birthday and is $1$ year older. What happens to the mean and the range?",
+        "options": [
+          "The mean goes up by 1 and the range stays the same",
+          "The mean goes up by 1 and the range goes up by 1",
+          "The mean stays the same and the range stays the same",
+          "The mean goes up by 6 and the range stays the same"
+        ],
+        "correct_index": 0,
+        "explanation": "Adding the same amount to every value shifts the mean by that amount, so it rises by 1. The gap between largest and smallest does not change, so the range stays 12. Adding 1 to both ends does not make the range bigger.",
+        "misconceptions": [
+          "Thinks the range also shifts when every value shifts.",
+          "Thinks a shift does not change the mean.",
+          "Adds 1 for each of the 6 workers to the mean."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "A bakery sold these numbers of cakes over 5 days: $12, 14, 15, 16, 18$. On a sixth day it sold $60$ cakes. Which statement is true?",
+        "options": [
+          "The mean rises a lot, but the median rises only a little",
+          "The mean and the median both rise a lot",
+          "The median rises a lot, but the mean rises only a little",
+          "Neither the mean nor the median changes"
+        ],
+        "correct_index": 0,
+        "explanation": "The new value 60 is an outlier. The mean goes from 15 to 25.8, a big jump. The median moves from 15 to 15.5, only to the next middle position. The median resists outliers, but the mean follows them.",
+        "misconceptions": [
+          "Thinks the median follows outliers as much as the mean.",
+          "Reverses which summary resists outliers.",
+          "Thinks adding a value cannot change the center."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-effect-of-changing-data",
+        "prompt": "Four friends have a mean of $\\$50$ in savings. A fifth friend joins with $\\$100$ in savings. What is the new mean?",
+        "options": [
+          "$\\$60$",
+          "$\\$75$",
+          "$\\$55$",
+          "$\\$100$"
+        ],
+        "correct_index": 0,
+        "explanation": "The old total is $4 \\times 50 = 200$. Adding 100 gives 300 for 5 friends, so the mean is $300 \\div 5 = 60$. The tempting $\\$75$ averages only 50 and 100, which ignores that four friends have 50.",
+        "misconceptions": [
+          "Averages only the old mean and the new value.",
+          "Adds half the new value's difference without dividing by 5.",
+          "Uses the new value as the mean."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(4*50+100)/5",
+          "options": [
+            "60",
+            "75",
+            "55",
+            "100"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "0d6eb6340cd7e81bec0db6c2f2448d20",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

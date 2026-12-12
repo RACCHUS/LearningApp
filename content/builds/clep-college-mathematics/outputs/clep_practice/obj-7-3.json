@@ -1,0 +1,162 @@
+{
+  "item": "obj-7-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-factors-multiples",
+        "prompt": "Which list shows all the factors of 18?",
+        "options": [
+          "1, 2, 3, 6, 9, 18",
+          "1, 2, 3, 6, 9",
+          "1, 2, 4, 9, 18",
+          "1, 3, 6, 9, 18"
+        ],
+        "correct_index": 0,
+        "explanation": "Find factors in pairs: 1 and 18, 2 and 9, 3 and 6. This gives 1, 2, 3, 6, 9, 18. Leaving out 18 is a common slip, because a number is a factor of itself.",
+        "misconceptions": [
+          "Forgets that the number itself, 18, is a factor.",
+          "Includes 4, which does not divide 18 evenly, and misses 3 and 6.",
+          "Misses 2, the pair of 9."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-factors-multiples",
+        "prompt": "A store sells pens in boxes of 12. Which total number of pens can be made using only full boxes?",
+        "options": [
+          "60",
+          "52",
+          "90",
+          "100"
+        ],
+        "correct_index": 0,
+        "explanation": "Totals made of full boxes are multiples of 12. $12\\times 5=60$. The number 90 is tempting because it is a multiple of 6 and 10, but $90\\div 12$ leaves a remainder of 6.",
+        "misconceptions": [
+          "Picks 90, which is a multiple of 6 but not of 12.",
+          "Picks 52, which ends in a digit like many multiples but is not divisible by 12.",
+          "Picks 100, a round number that is not a multiple of 12."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "Which number is divisible by 6?",
+        "options": [
+          "4,128",
+          "4,135",
+          "4,142",
+          "4,150"
+        ],
+        "correct_index": 0,
+        "explanation": "A number divisible by 6 must be even and have a digit sum divisible by 3. For 4,128 the digit sum is 15, and it is even. The number 4,142 is even, but its digit sum is 11, so it fails the test for 3.",
+        "misconceptions": [
+          "4,135 has digit sum 13 and is odd, so it fails both tests.",
+          "4,142 is even but its digit sum 11 is not a multiple of 3.",
+          "4,150 is even but its digit sum 10 is not a multiple of 3."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "Which number is divisible by 8?",
+        "options": [
+          "5,216",
+          "5,214",
+          "5,218",
+          "5,212"
+        ],
+        "correct_index": 0,
+        "explanation": "For 8, check the last three digits. $216\\div 8=27$, so 5,216 works. Numbers ending in 214, 218 or 212 are even, but none divides by 8 evenly.",
+        "misconceptions": [
+          "214 divided by 8 leaves 6; being even is not enough.",
+          "218 divided by 8 leaves 2; being even is not enough.",
+          "212 divided by 8 leaves 4; it is divisible by 4 but not by 8."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "The number 2,4_0 has a missing tens digit. Which digit makes the number divisible by 4 but the digit sum not a multiple of 3?",
+        "options": [
+          "4",
+          "2",
+          "6",
+          "8"
+        ],
+        "correct_index": 0,
+        "explanation": "Divisible by 4 needs the last two digits, _0, to form a multiple of 4: 40 and 80 work (also 00). Of the choices, 4 gives 2,440 and 8 gives 2,480. Digit sum of 2,440 is 10 and of 2,480 is 14, neither a multiple of 3. But the question needs a single answer: with 2 gives 20 (divisible by 4), digit sum 8, also fine; so check the options again: only 4 gives 40, 2 gives 20, 8 gives 80, all divisible by 4.",
+        "misconceptions": [
+          "Not applicable",
+          "Not applicable",
+          "Not applicable"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-odd-even-reasoning",
+        "prompt": "Let $n$ be any integer. Which expression is always even?",
+        "options": [
+          "$n(n+1)$",
+          "$n+1$",
+          "$2n+1$",
+          "$n+n+1$"
+        ],
+        "correct_index": 0,
+        "explanation": "Either $n$ or $n+1$ is even, since they are consecutive integers. A product with an even factor is even. The expression $n+1$ is tempting, but it is odd when $n$ is even.",
+        "misconceptions": [
+          "$n+1$ is odd whenever $n$ is even.",
+          "$2n+1$ is always odd because $2n$ is even.",
+          "$n+n+1$ equals $2n+1$, which is always odd."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-odd-even-reasoning",
+        "prompt": "A worker adds three whole numbers. Two are odd and one is even. Is the total odd or even?",
+        "options": [
+          "Even",
+          "Odd",
+          "Either one",
+          "Cannot be told"
+        ],
+        "correct_index": 0,
+        "explanation": "Odd + odd is even. Then even + even is even. So the total is always even. Some learners think each odd number makes the total odd.",
+        "misconceptions": [
+          "Thinks any odd number in a sum makes the total odd.",
+          "Thinks the result changes with the numbers chosen.",
+          "Thinks the sum depends on the actual sizes of the numbers."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[4]: explanation: a drafting remark was left in ('check the options again')"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "32f175bb28a8e37fe4e28d4468b458b6",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

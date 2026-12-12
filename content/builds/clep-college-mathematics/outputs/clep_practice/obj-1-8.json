@@ -1,0 +1,136 @@
+{
+  "item": "obj-1-8",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-linear-vs-exponential-change",
+        "prompt": "A gym had 120 members in January, 150 in February, 180 in March, and 210 in April. Which statement describes the change?",
+        "options": [
+          "Linear, because it adds 30 members each month",
+          "Exponential, because the number of members keeps growing",
+          "Linear, because it multiplies by 30 each month",
+          "Exponential, because it grows by 25% each month"
+        ],
+        "correct_index": 0,
+        "explanation": "The differences are 30, 30, 30, so the same amount is added each month. That is linear change. Growing every month does not make a change exponential. The ratios are 1.25, 1.2, 1.17, which are not equal.",
+        "misconceptions": [
+          "Thinks any growth is exponential.",
+          "Confuses adding 30 with multiplying by 30.",
+          "Uses only the first ratio (150/120 = 1.25) and assumes it repeats."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-exponential-growth-factor",
+        "prompt": "A town has 8,000 people. Its population falls 3% each year. Which formula gives the population after $t$ years?",
+        "options": [
+          "$P=8000(0.97)^t$",
+          "$P=8000(1.03)^t$",
+          "$P=8000(0.03)^t$",
+          "$P=8000-0.03t$"
+        ],
+        "correct_index": 0,
+        "explanation": "A 3% drop means the town keeps 97% each year, so the factor is $1-0.03=0.97$. The formula is $8000(0.97)^t$. Using 0.03 as the factor would keep only 3% each year.",
+        "misconceptions": [
+          "Uses 1.03, which is a growth factor, not decay.",
+          "Uses the rate 0.03 as the factor instead of 1 - 0.03.",
+          "Subtracts a rate as if it were a fixed amount, which is linear."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "A loan balance grows by $A=2000e^{0.06t}$, with $t$ in years. What is the balance after 10 years, to the nearest dollar?",
+        "options": [
+          "$\\$3{,}644$",
+          "$\\$3{,}200$",
+          "$\\$2{,}122$",
+          "$\\$5{,}000$"
+        ],
+        "correct_index": 0,
+        "explanation": "Here $rt=0.06\\cdot10=0.6$. Then $e^{0.6}\\approx1.8221$, so $A\\approx2000\\cdot1.8221=3644$. Using 1.6 as the multiplier (1 + 0.6) gives 3,200, which is too low.",
+        "misconceptions": [
+          "Uses 1 + rt = 1.6 instead of e^{rt}.",
+          "Computes e^{0.06} only and forgets to use t = 10.",
+          "Multiplies by 2.5, not tied to the formula."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2000*exp(0.6)",
+          "options": [
+            "3644",
+            "3200",
+            "2122",
+            "5000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-growth-over-time",
+        "prompt": "Plan A pays $\\$1{,}000+\\$100t$ after $t$ years. Plan B is $\\$500(1.5)^t$. Which statement is true?",
+        "options": [
+          "B is smaller at $t=2$ but larger at $t=8$",
+          "B is larger at every time, since it grows faster",
+          "A is larger at every time, since it starts higher",
+          "A and B are equal at $t=2$ and stay equal"
+        ],
+        "correct_index": 0,
+        "explanation": "At $t=2$, A is 1,200 and B is $500(2.25)=1{,}125$, so B is smaller. At $t=8$, A is 1,800 and B is $500(25.63)\\approx12{,}814$, so B is larger. Exponential growth can start lower and still pass a line.",
+        "misconceptions": [
+          "Ignores that B starts lower than A.",
+          "Thinks a higher start means A stays ahead forever.",
+          "Assumes a match at one time means they stay equal."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "A drug in the body decays by $N=N_0e^{-kt}$ with $k=0.2$ per hour. About how many hours is its half-life? (Use $\\ln2\\approx0.693$.)",
+        "options": [
+          "3.5 hours",
+          "0.14 hours",
+          "5 hours",
+          "1.4 hours"
+        ],
+        "correct_index": 0,
+        "explanation": "Half-life is $\\ln2/k=0.693/0.2\\approx3.5$ hours. Multiplying 0.693 by 0.2 gives 0.14, which is a common slip. Dividing 1 by 0.2 gives 5, which ignores the ln 2.",
+        "misconceptions": [
+          "Multiplies ln 2 by k instead of dividing.",
+          "Divides 1 by k and ignores ln 2.",
+          "Divides 0.2 by 0.693 and gets about 0.29, then misrounds to 1.4 via 0.693·2."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.693/0.2",
+          "options": [
+            "3.5",
+            "0.14",
+            "5",
+            "1.4"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "a59a4dfd6f84a00ef2bb393e86c34a29",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

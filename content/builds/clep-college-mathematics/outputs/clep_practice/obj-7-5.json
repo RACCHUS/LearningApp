@@ -1,0 +1,172 @@
+{
+  "item": "obj-7-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "For which value of $x$ does the rule $|x|=-x$ give the correct result?",
+        "options": [
+          "$x=-7$",
+          "$x=7$",
+          "$x=0.5$",
+          "$x=12$"
+        ],
+        "correct_index": 0,
+        "explanation": "The rule $|x|=-x$ applies when $x<0$. For $x=-7$, $-x=7$, which is $|-7|$. For positive $x$, using $-x$ would give a negative number, and absolute value is never negative.",
+        "misconceptions": [
+          "",
+          "Thinks the minus sign in the rule always makes a number negative, or that positive numbers also get flipped.",
+          "Thinks only whole numbers or large numbers use the flip rule."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "What is the value of $|-3|-|-8|$?",
+        "options": [
+          "$-5$",
+          "$5$",
+          "$11$",
+          "$-11$"
+        ],
+        "correct_index": 0,
+        "explanation": "Work out each bar first: $|-3|=3$ and $|-8|=8$. Then $3-8=-5$. The result can be negative because the subtraction happens outside the bars. Taking the absolute value of the whole answer would wrongly give 5.",
+        "misconceptions": [
+          "Puts bars around the final answer, but the bars only cover each number.",
+          "Adds 3 and 8 instead of subtracting.",
+          "Treats both numbers as negative after removing bars, giving the wrong sign."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "abs(-3)-abs(-8)",
+          "options": [
+            "-5",
+            "5",
+            "11",
+            "-11"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-absolute-value-definition",
+        "prompt": "If $x=-2$, what is the value of $|3x+1|$?",
+        "options": [
+          "$5$",
+          "$7$",
+          "$-5$",
+          "$-7$"
+        ],
+        "correct_index": 0,
+        "explanation": "Work out the inside first: $3(-2)+1=-5$. Then $|-5|=5$. A common slip is to take the absolute value of $x$ first, which gives $3(2)+1=7$.",
+        "misconceptions": [
+          "Changes $x$ to $2$ before calculating, which gives 7.",
+          "Forgets that absolute value is never negative.",
+          "Makes both slips: uses $|x|$ first and keeps a negative sign."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "abs(3*(-2)+1)",
+          "options": [
+            "5",
+            "7",
+            "-5",
+            "-7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-distance-real-line",
+        "prompt": "Point A is at $-2.5$ and point B is at $7$ on a number line. Which expression gives the distance between them?",
+        "options": [
+          "$|7-(-2.5)|$",
+          "$|7-2.5|$",
+          "$|7|-|-2.5|$",
+          "$7+(-2.5)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Distance is $|b-a|$, so $|7-(-2.5)|=|9.5|=9.5$. Subtracting a negative means adding. The option $|7-2.5|$ drops the negative sign and gives 4.5, which is wrong.",
+        "misconceptions": [
+          "Ignores the negative sign on $-2.5$.",
+          "Subtracts the distances from zero, which only works when both points are on the same side of zero.",
+          "Adds the coordinates instead of finding their difference."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-distance-real-line",
+        "prompt": "A machine part must be within $0.3$ cm of $12$ cm long. Which inequality says this, with $x$ as the length?",
+        "options": [
+          "$|x-12|\\le 0.3$",
+          "$|x-0.3|\\le 12$",
+          "$|x+12|\\le 0.3$",
+          "$|x|\\le 12.3$"
+        ],
+        "correct_index": 0,
+        "explanation": "$|x-c|\\le r$ means $x$ is within $r$ of $c$. Here the center is $12$ and the distance allowed is $0.3$, so $|x-12|\\le 0.3$. Swapping the center and the distance gives a different, wrong statement.",
+        "misconceptions": [
+          "Swaps the center 12 and the allowed distance 0.3.",
+          "Uses a plus sign, which would center the interval at $-12$.",
+          "Measures from zero instead of from 12, which allows lengths from 0 up to 12.3."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-absolute-value-real-situations",
+        "prompt": "A hiker starts at an elevation of $-40$ feet in a dry valley. She climbs to a point at $215$ feet. Later she goes to a lake at $-12$ feet. How far apart in elevation are the climb's top point and the lake?",
+        "options": [
+          "$227$ feet",
+          "$203$ feet",
+          "$255$ feet",
+          "$-227$ feet"
+        ],
+        "correct_index": 0,
+        "explanation": "Subtract the two elevations and take the absolute value: $|215-(-12)|=227$ feet. The valley start of $-40$ is not needed. Subtracting $12$ from $215$ gives 203, which ignores that the lake is below sea level. A distance is never negative.",
+        "misconceptions": [
+          "Treats $-12$ as $12$ and subtracts.",
+          "Uses the starting valley elevation $-40$ instead of the lake: $215+40$.",
+          "Leaves out the absolute value and gives a negative distance."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "abs(215-(-12))",
+          "options": [
+            "227",
+            "203",
+            "255",
+            "-227"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: a misconception is blank"
+  ],
+  "repairs": [
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "5f78ba24a2002e8cc086a83fd5d5e5ca",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

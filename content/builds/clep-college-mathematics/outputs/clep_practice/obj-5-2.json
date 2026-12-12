@@ -1,0 +1,166 @@
+{
+  "item": "obj-5-2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-perimeter-polygons",
+        "prompt": "A trapezoid-shaped yard has parallel sides of 20 ft and 32 ft. Its two slanted sides are 13 ft and 15 ft. How many feet of fence go around the whole yard?",
+        "options": [
+          "80 ft",
+          "60 ft",
+          "52 ft",
+          "390 ft"
+        ],
+        "correct_index": 0,
+        "explanation": "Perimeter is the sum of all four sides: $20+32+13+15=80$ ft. Adding only the parallel sides gives 52 ft, which leaves out the slanted sides. Multiplying the sides together does not give a distance around.",
+        "misconceptions": [
+          "Adds only three of the four sides.",
+          "Adds only the two parallel sides and skips the slanted sides.",
+          "Multiplies the side lengths instead of adding them."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "20+32+13+15",
+          "options": [
+            "80",
+            "60",
+            "52",
+            "390"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-rect-parallelogram",
+        "prompt": "A parallelogram-shaped tile has a base of 12 in and a slanted side of 9 in. The perpendicular height is 8 in. What is the area of the tile?",
+        "options": [
+          "96 in²",
+          "108 in²",
+          "48 in²",
+          "42 in²"
+        ],
+        "correct_index": 0,
+        "explanation": "Area of a parallelogram is base times perpendicular height: $12\\times 8=96$ in². The slanted side is not the height, so using 9 gives 108 in². Halving the product is only for triangles.",
+        "misconceptions": [
+          "Uses the slanted side 9 in as the height.",
+          "Halves the area, as if it were a triangle.",
+          "Adds the sides instead of multiplying base and height."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "12*8",
+          "options": [
+            "96",
+            "108",
+            "48",
+            "42"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-triangle",
+        "prompt": "A triangle has a side of 10 m. The perpendicular height to that side is 6 m. Another side is 8 m, and the height to it is unknown. What is the area of the triangle?",
+        "options": [
+          "30 m²",
+          "60 m²",
+          "48 m²",
+          "24 m²"
+        ],
+        "correct_index": 0,
+        "explanation": "Use a base with its matching height: $\\frac{1}{2}\\times 10\\times 6=30$ m². Forgetting the one half gives 60 m². Mixing the 8 m side with the 6 m height does not work, because that height belongs to the 10 m side.",
+        "misconceptions": [
+          "Forgets to multiply by one half.",
+          "Pairs the 8 m side with the 6 m height and does not halve it.",
+          "Pairs the 8 m side with the 6 m height, then halves it."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": {
+          "expression": "10*6/2",
+          "options": [
+            "30",
+            "60",
+            "48",
+            "24"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-trapezoid",
+        "prompt": "A flower bed is a trapezoid. The parallel sides are 9 ft and 15 ft. They are 7 ft apart. What is its area?",
+        "options": [
+          "84 ft²",
+          "105 ft²",
+          "168 ft²",
+          "63 ft²"
+        ],
+        "correct_index": 0,
+        "explanation": "Area is $\\frac{1}{2}(9+15)\\times 7=12\\times 7=84$ ft². Using only the longer base gives 105 ft², which is a triangle-like error. Leaving out the one half gives 168 ft².",
+        "misconceptions": [
+          "Uses $\\frac{1}{2}\\times 15\\times 7$ and ignores one parallel side.",
+          "Forgets the one half.",
+          "Uses only the shorter base 9 with the height: $9\\times 7$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(9+15)*7/2",
+          "options": [
+            "84",
+            "105",
+            "168",
+            "63"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-missing-side-from-area-perimeter",
+        "prompt": "A rectangular rug has an area of 54 ft² and a length of 9 ft. A second rug is a square with the same perimeter as the first rug. What is the side of the square?",
+        "options": [
+          "7.5 ft",
+          "15 ft",
+          "6 ft",
+          "30 ft"
+        ],
+        "correct_index": 0,
+        "explanation": "The width is $54\\div 9=6$ ft. The perimeter is $2(9+6)=30$ ft. A square has four equal sides, so each side is $30\\div 4=7.5$ ft. Stopping at 6 ft gives only the width.",
+        "misconceptions": [
+          "Gives half the perimeter, not one side of the square.",
+          "Stops after finding the width.",
+          "Gives the perimeter, not one side."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "2*(9+54/9)/4",
+          "options": [
+            "7.5",
+            "15",
+            "6",
+            "30"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "c0452e6f716bc4ff3e6f535f435efd71",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -562,6 +562,25 @@ class ItemSetTest(unittest.TestCase):
                                                    explanation="The first option is the sum.")])
         self.assertTrue(any("names an option by its place" in p for p in placed))
 
+    def test_rounded_answer_written_with_words(self):
+        q = self.question("k-one", "How far does a wheel of radius 13 in. roll in one turn?")
+        q.update(options=["About 81.7 inches", "About 40.8 inches", "About 530.9 inches", "About 163.4 inches"],
+                 verify={"expression": "2*pi*13", "options": ["81.7", "40.8", "530.9", "163.4"]})
+        self.assertEqual(cb.question_problems(q, self.INPUTS, {}), [])
+        q["correct_index"] = 1
+        self.assertIn("SymPy: the keyed option does not equal the answer", cb.question_problems(q, self.INPUTS, {}))
+        # The verify value must be the number the option shows.
+        q.update(correct_index=0, options=["About 82 inches", "About 41 inches", "About 531 inches", "About 163 inches"])
+        self.assertIn("SymPy: the keyed option does not equal the answer", cb.question_problems(q, self.INPUTS, {}))
+
+    def test_repair_drops_the_keys_note_in_a_set(self):
+        pack = {"checks": [{"item_set": {}}]}
+        q = self.question("k-one", "What is $3+4$?", key=1)
+        q["misconceptions"] = ["added wrong", "correct", "subtracted", "joined digits"]
+        out = {"items": [q]}
+        self.assertEqual(cb.repair_output(pack, out), ["items[0]: dropped the keyed option's misconception slot"])
+        self.assertEqual(q["misconceptions"], ["added wrong", "subtracted", "joined digits"])
+
     def test_blind_items_split_a_set_into_questions(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "outputs" / "clep_check"
@@ -712,8 +731,16 @@ class RepositoryBuildsTest(unittest.TestCase):
                 self.assertLessEqual(set(p), {"model", "max_tokens", "messages", "system", "thinking",
                                               "output_config", "stop_sequences", "cache_control", "metadata"})
             ledger = cb.load_ledger(request.parent.parent)
+            file_pack, file_version = re.fullmatch(r"(.+)-v(\d+)-\d+\.json", request.name).groups()
             for r in data["requests"]:
-                entry = next(e for e in ledger["items"].values() if e["custom_id"] == r["custom_id"])
+                entry = next((e for e in ledger["items"].values() if e["custom_id"] == r["custom_id"]), None)
+                if entry is None:
+                    # Sent again with a newer pack version: the ledger keeps only the newer request.
+                    newer = [e for e in ledger["items"].values() if e["pack"] == file_pack
+                             and e["pack_version"] > int(file_version)
+                             and r["custom_id"] == cb.custom_id({"id": file_pack, "version": int(file_version)}, e["item"])]
+                    self.assertEqual(len(newer), 1, f"{request.name}: {r['custom_id']} is not in the ledger")
+                    continue
                 pack = cb.find_pack(entry["pack"])
                 if pack["version"] == entry["pack_version"]:
                     self.assertEqual(cb.render_params(pack, entry["inputs"]), r["params"],

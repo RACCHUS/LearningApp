@@ -286,6 +286,17 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
     - 60 protected `simulation_exam` items, with College Mathematics added to `tool/clep_content_pipeline.py` so that `--require-simulation` checks the quotas;
     - flashcards;
     - the course becomes version 2026-R2. Loading it, with `held_out`, needs its own owner yes.
+  - **Practice batch (sent 2026-12-12 after the owner's "Yes, send practice"; batch `d424f33a`, $0.55):**
+    - all 49 came back; on import, 16 sets passed;
+    - two fixes to the checks, not the content, brought that to 28:
+      - an option such as "About 81.7 inches" is now checked as the rounded number it shows, when its `verify` value is that number. Ten correct questions had failed for this;
+      - the repair that drops a "correct" note in the key's slot now works on sets too;
+    - 21 sets still fail:
+      - 49 questions have a blank note, where Claude gave three notes with the key's slot left empty;
+      - 6 explanations contain second thoughts ("Wait: 12+4=16");
+      - 8 SymPy checks use `solve(...)`;
+      - 2 answer keys are wrong, which the checks caught;
+    - pack v2 asks for one note per option, with "correct" in the key's slot, plain-arithmetic checks, and no working in explanations. The 21 sets are rendered again as `requests/clep_practice-v2-1.json`. That is $1.94 reserved at most, about $0.25 expected. It waits for the owner's yes.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ### Built in P1c (2026-12-11)

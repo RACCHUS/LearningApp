@@ -27,6 +27,13 @@
       "imported_on": "2026-12-11",
       "not_billed": 0,
       "succeeded": 47
+    },
+    {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+      "cost_micros": 552301,
+      "imported_on": "2026-12-12",
+      "not_billed": 0,
+      "succeeded": 49
     }
   ],
   "items": {
@@ -1430,8 +1437,8 @@
       "status": "accepted"
     },
     "clep_practice:obj-1-1": {
-      "custom_id": "clep_practice-v1-obj-1-1",
-      "fingerprint": "28cc6573d9dc5f0c04f60bfaaeee4c2b",
+      "custom_id": "clep_practice-v2-obj-1-1",
+      "fingerprint": "bf838872bb6a04fdd09c47a18cfd9b20",
       "inputs": {
         "avoid": "- Solve $2(x+3)=\\frac{x}{3}+11$.\n- Which interval is the solution of $-4x+3>15$?\n- A gym charges a $\\$30$ sign-up fee plus $\\$15$ per month. After how many months has a member paid exactly $\\$180$?\n- The graph of $f$ crosses the line $y=4$ at the points $(-2,4)$ and $(3,4)$. What are the solutions of $f(x)=4$?\n- Graph $f$ is above graph $g$ for x-values between their crossings at $x=-1$ and $x=4$, and below elsewhere. Which interval solves $f(x)<g(x)$ for these graphs?",
         "concepts": [
@@ -1449,13 +1456,13 @@
       "item": "obj-1-1",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-1-2": {
-      "custom_id": "clep_practice-v1-obj-1-2",
-      "fingerprint": "8065eb2740b5ff40baf27582b30dcc62",
+      "custom_id": "clep_practice-v2-obj-1-2",
+      "fingerprint": "f2417af88952c9d6897afb7d07688cae",
       "inputs": {
         "avoid": "- What is the solution of $x+y=7$ and $x-y=3$?\n- Solve $y=3x$ and $x+y=12$. What is $y$?\n- Elimination on a system gives $0=6$. What does this tell you?\n- How many solutions do $y=2x+3$ and $2y=4x+6$ have?\n- Line 1 is $y=x+2$ and line 2 is $y=-2x+8$. Where do they cross?\n- Plan A costs $\\$10+\\$2$ per visit. Plan B costs $\\$4$ per visit. After how many visits do they cost the same?",
         "concepts": [
@@ -1472,13 +1479,13 @@
       "item": "obj-1-2",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-1-3": {
-      "custom_id": "clep_practice-v1-obj-1-3",
-      "fingerprint": "a09cce7091c6966e1e22e2e05ba643af",
+      "custom_id": "clep_practice-v2-obj-1-3",
+      "fingerprint": "242acf15141a08b1fd410ede84e79214",
       "inputs": {
         "avoid": "- Which description shows a graph that is NOT a function of $x$?\n- If $f(x)=x^2-2x$, what is $f(-3)$?\n- For $f(x)=3x-4$, which input gives $f(x)=11$?\n- A table gives $f(1)=5$, $f(2)=8$, $f(3)=13$, $f(4)=20$. What is $f(3)-f(2)$?\n- $h(x)=x+4$ if $x<2$, and $h(x)=3x-1$ if $x\\ge2$. What is $h(2)$?\n- $C(m)$ is the cost in dollars of a taxi ride of $m$ miles, and $C(6)=21$. What does this mean?",
         "concepts": [
@@ -1496,13 +1503,13 @@
       "item": "obj-1-3",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-1-4": {
-      "custom_id": "clep_practice-v1-obj-1-4",
-      "fingerprint": "137a8e72785f00aa1277c3163dd3c298",
+      "custom_id": "clep_practice-v2-obj-1-4",
+      "fingerprint": "2f7c338581852c1076b21f6039a95c91",
       "inputs": {
         "avoid": "- Which function has a graph that starts high on the left, falls quickly, then flattens toward the x-axis without touching it?\n- A table shows $x=0,1,2,3$ with $y=4,7,10,13$. Which formula matches?\n- What are the x-intercepts of $f(x)=x^2-9$?\n- A graph falls from $x=-3$ to $x=1$, then rises from $x=1$ to $x=5$. Which statement is correct?\n- $C(d)$ is the cost in dollars of renting a car for $d$ days, and $C(3)=135$. What does this mean?",
         "concepts": [
@@ -1520,13 +1527,13 @@
       "item": "obj-1-4",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-1-5": {
-      "custom_id": "clep_practice-v1-obj-1-5",
-      "fingerprint": "572de7fe54c23c527dec7a1ced5c40b8",
+      "custom_id": "clep_practice-v2-obj-1-5",
+      "fingerprint": "bee641836c33017441d3d7049bcbae49",
       "inputs": {
         "avoid": "- What are the solutions of $x^2-x-12=0$?\n- Solve $3^x=20$. Round to two decimals.\n- Solve $\\log_2(x)+\\log_2(x-2)=3$.\n- Solve $\\sqrt{2x+3}=5$.\n- Solving $\\sqrt{x+2}=x$ gives $x^2-x-2=0$. Which answer(s) work in the original equation?\n- The graph of $f$ crosses the line $y=4$ at the points $(-1,4)$ and $(3,4)$. What are the solutions of $f(x)=4$?",
         "concepts": [
@@ -1545,13 +1552,13 @@
       "item": "obj-1-5",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-1-6": {
-      "custom_id": "clep_practice-v1-obj-1-6",
-      "fingerprint": "0142e8da612040521138cd688c17ca36",
+      "custom_id": "clep_practice-v2-obj-1-6",
+      "fingerprint": "c4a5a3806d7a2b40636e7c9943ef224d",
       "inputs": {
         "avoid": "- How does the graph of $y=f(x+4)-5$ compare with the graph of $y=f(x)$?\n- The point $(3,-2)$ is on the graph of $y=f(x)$. Which point is on the graph of $y=f(-x)$?\n- The graph of $f(x)=x^2$ opens upward with its vertex at $(0,0)$. What does the graph of $y=-x^2$ look like?\n- The graph of $f(x)=|x|$ has its vertex at $(0,0)$. Where is the vertex of $y=-|x-2|+3$?\n- Which equation moves the graph of $f$ right 1, reflects it across the x-axis, and moves it down 2?\n- The point $(4,1)$ is on $y=f(x)$. Which point is on $y=-f(x-2)+3$?",
         "concepts": [
@@ -1567,11 +1574,12 @@
       "item": "obj-1-6",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-1-7": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-1-7",
       "fingerprint": "700304a740ea7ee7f71781054a8cc879",
       "inputs": {
@@ -1588,12 +1596,15 @@
       },
       "item": "obj-1-7",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-1-8": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-1-8",
       "fingerprint": "a59a4dfd6f84a00ef2bb393e86c34a29",
       "inputs": {
@@ -1611,12 +1622,15 @@
       },
       "item": "obj-1-8",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-2-1": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-2-1",
       "fingerprint": "cd69f2b7bdfeb747018553c069ca6b9b",
       "inputs": {
@@ -1632,12 +1646,15 @@
       },
       "item": "obj-2-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-2-2": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-2-2",
       "fingerprint": "3e82c1fa7c289c111673706304c7a2af",
       "inputs": {
@@ -1654,12 +1671,15 @@
       },
       "item": "obj-2-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-2-3": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-2-3",
       "fingerprint": "4a9b40dd0c074be9ac48fe3b2370bb64",
       "inputs": {
@@ -1677,14 +1697,16 @@
       },
       "item": "obj-2-3",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-2-4": {
-      "custom_id": "clep_practice-v1-obj-2-4",
-      "fingerprint": "e8b0d57e0ad07b63b5bfdf2d004d5416",
+      "custom_id": "clep_practice-v2-obj-2-4",
+      "fingerprint": "35fc2e085860b2b23a09b681645a37a6",
       "inputs": {
         "avoid": "- In a class of 40 students, 25 are in band, 15 are in choir, and 6 are in both. What is P(band and choir)?\n- For a group, P(A)=0.5, P(B)=0.4 and P(A and B)=0.2. What is P(A or B)?\n- In a survey of 100 people, 60 own a cat, 30 own a dog, and 10 own both. How many people have a cat or a dog?\n- One card is drawn from a 52-card deck. What is P(king or queen)?\n- A die is rolled once. Which pair of events is mutually exclusive?",
         "concepts": [
@@ -1700,11 +1722,12 @@
       "item": "obj-2-4",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-2-5": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-2-5",
       "fingerprint": "d4c8f332d482ae5023fc9270ce855e35",
       "inputs": {
@@ -1721,14 +1744,16 @@
       },
       "item": "obj-2-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-2-6": {
-      "custom_id": "clep_practice-v1-obj-2-6",
-      "fingerprint": "22b010a9d3f87d5fc36feeeae9603717",
+      "custom_id": "clep_practice-v2-obj-2-6",
+      "fingerprint": "c7a638ae2d133f2fff8efcc3f5afac9e",
       "inputs": {
         "avoid": "- You pay $\\$1$ to flip a fair coin. Heads pays you $\\$3$ back; tails pays nothing. What is the expected net gain per play?\n- A spinner gives $\\$10$ with probability $0.2$, $\\$4$ with probability $0.3$, and $\\$0$ otherwise. What is the expected value of the prize?\n- A game costs $\\$4$ to play and the expected prize is $\\$3$. What is the expected net value, and who is favored?\n- A raffle has 200 tickets and one $\\$100$ prize. What ticket price makes the raffle fair?\n- Option A gives $\\$50$ for sure. Option B gives $\\$120$ with probability $0.4$ and $\\$0$ otherwise. Which has the higher expected value, and what is it?",
         "concepts": [
@@ -1743,11 +1768,12 @@
       "item": "obj-2-6",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-3-1": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-3-1",
       "fingerprint": "a2e48317cbbf7eb1e6c74d24125a7d50",
       "inputs": {
@@ -1763,12 +1789,15 @@
       },
       "item": "obj-3-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-3-2": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-3-2",
       "fingerprint": "24b7973a27933bc7a3f134fda43ede27",
       "inputs": {
@@ -1784,14 +1813,16 @@
       },
       "item": "obj-3-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-3-3": {
-      "custom_id": "clep_practice-v1-obj-3-3",
-      "fingerprint": "e75f11a6d2bdfa0450d38e1e25cd2d77",
+      "custom_id": "clep_practice-v2-obj-3-3",
+      "fingerprint": "4aca968cd40fdb8fc2614d82ffee8a93",
       "inputs": {
         "avoid": "- A histogram of ages has bar heights 6 (0-9), 10 (10-19), 8 (20-29), 4 (30-39). How many people are 20 or older?\n- A histogram has its tallest bars on the left and a long tail stretching toward large values. How is it best described?\n- A scatterplot of car age ($x$) and resale price ($y$) has points falling from left to right. What does this show?\n- A manager wants to see whether hours of overtime and number of errors are related for 40 workers. Which graph fits best?\n- A school wants to show how its yearly budget is split among teachers, buildings and supplies. Which graph fits best?",
         "concepts": [
@@ -1807,13 +1838,13 @@
       "item": "obj-3-3",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-3-4": {
-      "custom_id": "clep_practice-v1-obj-3-4",
-      "fingerprint": "1795429175bf5bdffd69791efad6b759",
+      "custom_id": "clep_practice-v2-obj-3-4",
+      "fingerprint": "b1e3261c31524fbdf28a69683ff2c555",
       "inputs": {
         "avoid": "- What is the mean of 8, 12, 5, 10 and 15?\n- What is the median of 14, 3, 9, 20, 6, 11?\n- Which value is a mode of 4, 7, 7, 9, 4, 2, 7, 4?\n- A shop's daily sales (in dollars) were 240, 180, 310, 275 and 205. What is the range?\n- A table shows scores 1 (frequency 2), 2 (frequency 3), 3 (frequency 5). What is the mean score?\n- Four test scores are 70, 82, 76 and 88. What score on a fifth test gives a mean of 80?",
         "concepts": [
@@ -1832,11 +1863,12 @@
       "item": "obj-3-4",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-3-5": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-3-5",
       "fingerprint": "0d6eb6340cd7e81bec0db6c2f2448d20",
       "inputs": {
@@ -1852,12 +1884,15 @@
       },
       "item": "obj-3-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-3-6": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-3-6",
       "fingerprint": "86ea545b8b9bf49a1c0885b889fdb1c2",
       "inputs": {
@@ -1873,12 +1908,15 @@
       },
       "item": "obj-3-6",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-3-7": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-3-7",
       "fingerprint": "b93f95b16b7c026e1cf10d25ff08ef43",
       "inputs": {
@@ -1894,14 +1932,16 @@
       },
       "item": "obj-3-7",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-4-1": {
-      "custom_id": "clep_practice-v1-obj-4-1",
-      "fingerprint": "3d71d5cc1209acda8c7b5e53ea4045b5",
+      "custom_id": "clep_practice-v2-obj-4-1",
+      "fingerprint": "05cad4be6c3dfb560bf4d4d8d4d9e296",
       "inputs": {
         "avoid": "- What is $6\\%$ written as a decimal?\n- What is $35\\%$ of $60$?\n- A student answered $18$ of $24$ questions correctly. What percent is that?\n- $45$ is $30\\%$ of what number?\n- A store has $\\$40$ in sales tax collected, which is $8\\%$ of its sales. What were the total sales?",
         "concepts": [
@@ -1919,11 +1959,12 @@
       "item": "obj-4-1",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-4-2": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-4-2",
       "fingerprint": "eff1bd7b7876e5869fdca891c74f3da4",
       "inputs": {
@@ -1940,12 +1981,15 @@
       },
       "item": "obj-4-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-4-3": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-4-3",
       "fingerprint": "72981a591244f6c17f8413df37a4715c",
       "inputs": {
@@ -1964,12 +2008,15 @@
       },
       "item": "obj-4-3",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-4-4": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-4-4",
       "fingerprint": "3192e321fd5c7b6c40e36f880e5d91d8",
       "inputs": {
@@ -1986,12 +2033,15 @@
       },
       "item": "obj-4-4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-4-5": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-4-5",
       "fingerprint": "37623027ea875ef583ef1f7823725ddc",
       "inputs": {
@@ -2008,12 +2058,15 @@
       },
       "item": "obj-4-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-4-6": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-4-6",
       "fingerprint": "6165249455c2a59d671f2e7c0001cb6c",
       "inputs": {
@@ -2030,12 +2083,15 @@
       },
       "item": "obj-4-6",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-4-7": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-4-7",
       "fingerprint": "e973b7e779d726a38f91d0d6457b8e37",
       "inputs": {
@@ -2052,12 +2108,15 @@
       },
       "item": "obj-4-7",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-4-8": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-4-8",
       "fingerprint": "d95502fc0ab357cd3e8936c0a1673836",
       "inputs": {
@@ -2074,14 +2133,16 @@
       },
       "item": "obj-4-8",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-5-1": {
-      "custom_id": "clep_practice-v1-obj-5-1",
-      "fingerprint": "3223ca3ef974954573988f3e1b1448ca",
+      "custom_id": "clep_practice-v2-obj-5-1",
+      "fingerprint": "55e3d42095bb9eba902f5f2c2f3cab1d",
       "inputs": {
         "avoid": "- Two angles lie side by side on a straight line. One is $118^\\circ$. What is the other?\n- A right angle is split into two parts. One part is $(3x)^\\circ$ and the other is $36^\\circ$. What is $x$?\n- Parallel lines are cut by a transversal. One interior angle is $110^\\circ$. What is the same-side interior angle on the other line?\n- A transversal crosses two lines. Alternate interior angles are $(4x+5)^\\circ$ and $65^\\circ$. For what $x$ are the lines parallel?\n- A line has slope $\\frac{2}{5}$. What is the slope of a line perpendicular to it?\n- Line $A$ is $y=3x+1$. Line $B$ passes through $(0,4)$ and $(3,3)$. How are the lines related?",
         "concepts": [
@@ -2099,11 +2160,12 @@
       "item": "obj-5-1",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-5-2": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-5-2",
       "fingerprint": "c0452e6f716bc4ff3e6f535f435efd71",
       "inputs": {
@@ -2123,14 +2185,16 @@
       },
       "item": "obj-5-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-5-3": {
-      "custom_id": "clep_practice-v1-obj-5-3",
-      "fingerprint": "47d55aea15a088dbe1ab0ce2262a3e02",
+      "custom_id": "clep_practice-v2-obj-5-3",
+      "fingerprint": "1cc64747af576bb6a9c5739eb0e7d31d",
       "inputs": {
         "avoid": "- A right triangle has legs 9 and 12. What is the hypotenuse?\n- The hypotenuse of a right triangle is 17 and one leg is 8. What is the other leg?\n- Which set of lengths forms a right triangle?\n- A rectangle is 20 m long and 15 m wide. How long is its diagonal?\n- A triangle has base 16 cm and two equal sides of 10 cm. What is its area?",
         "concepts": [
@@ -2146,11 +2210,12 @@
       "item": "obj-5-3",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-5-4": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-5-4",
       "fingerprint": "79f313e7843d5bb4a2d30ae902dc01d8",
       "inputs": {
@@ -2168,12 +2233,15 @@
       },
       "item": "obj-5-4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-5-5": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-5-5",
       "fingerprint": "2bf93e30a9f98f6c0e95de98b399e472",
       "inputs": {
@@ -2191,14 +2259,16 @@
       },
       "item": "obj-5-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-5-6": {
-      "custom_id": "clep_practice-v1-obj-5-6",
-      "fingerprint": "736c1e3fedc11be7dd8878b4629d6448",
+      "custom_id": "clep_practice-v2-obj-5-6",
+      "fingerprint": "a25fd52a9ac098982027bbe3cdd9948c",
       "inputs": {
         "avoid": "- Two radii of a circle form a central angle of $85^\\circ$. What is the measure of the arc it cuts off, in degrees?\n- An inscribed angle intercepts an arc of $140^\\circ$. What is the angle, in degrees?\n- An inscribed angle measures $32^\\circ$. What is the measure of its intercepted arc, in degrees?\n- Triangle $ABC$ is inscribed in a circle and $AC$ is a diameter. Angle $A=25^\\circ$. What is angle $C$, in degrees?\n- Points $P$ and $Q$ are ends of a diameter. $R$ is on the circle with arc $PR=50^\\circ$ (not containing $Q$). What is angle $PQR$, in degrees?",
         "concepts": [
@@ -2214,11 +2284,12 @@
       "item": "obj-5-6",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-5-7": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-5-7",
       "fingerprint": "f2e651c5b848940144151c3aab6cbaca",
       "inputs": {
@@ -2235,12 +2306,15 @@
       },
       "item": "obj-5-7",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-6-1": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-6-1",
       "fingerprint": "c7ed9ea444a81b783d13e288d37fc3ac",
       "inputs": {
@@ -2259,14 +2333,16 @@
       },
       "item": "obj-6-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-6-2": {
-      "custom_id": "clep_practice-v1-obj-6-2",
-      "fingerprint": "1b48b3a5eaf2df483d0496f78070a4a6",
+      "custom_id": "clep_practice-v2-obj-6-2",
+      "fingerprint": "3f9f4b7c4d6d9ca5580f5b9a2ba22554",
       "inputs": {
         "avoid": "- In 'If a number ends in 0, then it is divisible by 5,' what is the conclusion?\n- Which conditional is false?\n- What is the contrapositive of 'If it is a cat, then it is a mammal'?\n- The original statement is true. Which statement must also be true?\n- Which number is a counterexample to 'If a number is a multiple of 3, then it is odd'?\n- Which example shows 'All birds can fly' is false?",
         "concepts": [
@@ -2282,11 +2358,12 @@
       "item": "obj-6-2",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-6-3": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-6-3",
       "fingerprint": "656dfdca2266e416e34d7c02eb365c77",
       "inputs": {
@@ -2304,14 +2381,16 @@
       },
       "item": "obj-6-3",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-6-4": {
-      "custom_id": "clep_practice-v1-obj-6-4",
-      "fingerprint": "544ac455e5e4490abc60615808415674",
+      "custom_id": "clep_practice-v2-obj-6-4",
+      "fingerprint": "4898777d6bbbde615a5bb9a0935e708e",
       "inputs": {
         "avoid": "- Let $A=\\{2,4,6,8\\}$. Which statement is true?\n- How many subsets does $\\{x,y,z,w\\}$ have?\n- Let $A=\\{1,2,3\\}$ and $B=\\{3,2,1,1\\}$. Which describes A and B?\n- Which pair of sets is disjoint?\n- All nurses are healthcare workers. Which Venn diagram shows this?",
         "concepts": [
@@ -2328,13 +2407,13 @@
       "item": "obj-6-4",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-6-5": {
-      "custom_id": "clep_practice-v1-obj-6-5",
-      "fingerprint": "eca1455ea7ae2f47db9caf6e1157884c",
+      "custom_id": "clep_practice-v2-obj-6-5",
+      "fingerprint": "cc83e4084bfaee5771505879450c06ff",
       "inputs": {
         "avoid": "- Let $A=\\{2,4,6,8\\}$ and $B=\\{4,8,12\\}$. What is $A \\cap B$?\n- Let $U=\\{1,2,3,4,5,6,7,8,9\\}$ and $A=\\{1,3,5,7,9\\}$. What is $A'$?\n- Let $U=\\{1,2,3,4,5,6\\}$, $A=\\{1,2,3\\}$, $B=\\{3,4\\}$. What is $(A \\cup B)'$?\n- Of 50 students, 20 take French (F) and 15 take Spanish (S), with 5 taking both. How many students are in $(F \\cup S)'$?\n- In a two-circle Venn diagram of A and B, which region is $A' \\cap B$?\n- In a three-circle Venn diagram, which region is $A \\cap (B \\cup C)$?",
         "concepts": [
@@ -2351,11 +2430,12 @@
       "item": "obj-6-5",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-6-6": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-6-6",
       "fingerprint": "42e91fd81af054c565fffef59f182d06",
       "inputs": {
@@ -2371,12 +2451,15 @@
       },
       "item": "obj-6-6",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-7-1": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-7-1",
       "fingerprint": "8ed7d8b60345eb73c32c553af5ce1bdc",
       "inputs": {
@@ -2393,12 +2476,15 @@
       },
       "item": "obj-7-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-7-2": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-7-2",
       "fingerprint": "d6188b6d7d7f4617cb4e268e45da4186",
       "inputs": {
@@ -2415,14 +2501,16 @@
       },
       "item": "obj-7-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-7-3": {
-      "custom_id": "clep_practice-v1-obj-7-3",
-      "fingerprint": "32f175bb28a8e37fe4e28d4468b458b6",
+      "custom_id": "clep_practice-v2-obj-7-3",
+      "fingerprint": "5496283ad37b614cbeccbb36e468a5bd",
       "inputs": {
         "avoid": "- How many factors does 20 have?\n- Which number is divisible by 9?\n- The number 7,3_6 has a missing middle digit. Which digit makes it divisible by 3?\n- If $a$ is odd and $b$ is even, which expression is always odd?",
         "concepts": [
@@ -2438,11 +2526,12 @@
       "item": "obj-7-3",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-7-4": {
+      "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
       "custom_id": "clep_practice-v1-obj-7-4",
       "fingerprint": "cbc5bab8c0b4a3426fbed2b30a972ade",
       "inputs": {
@@ -2459,14 +2548,16 @@
       },
       "item": "obj-7-4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_practice",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_practice-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_practice:obj-7-5": {
-      "custom_id": "clep_practice-v1-obj-7-5",
-      "fingerprint": "5f78ba24a2002e8cc086a83fd5d5e5ca",
+      "custom_id": "clep_practice-v2-obj-7-5",
+      "fingerprint": "92685f20e6dbf2af49c03977a5ebc954",
       "inputs": {
         "avoid": "- What is the value of $|4-11|$?\n- What is the value of $-|-9|+|2|$?\n- What is the distance between $-6$ and $5$ on the number line?\n- A submarine is at $-85$ meters and a boat is at $+3$ meters relative to sea level. How far apart are they vertically?\n- On Monday the low was $-4^\\circ$F and on Tuesday the low was $-15^\\circ$F. By how many degrees did the low differ?",
         "concepts": [
@@ -2482,13 +2573,13 @@
       "item": "obj-7-5",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-7-6": {
-      "custom_id": "clep_practice-v1-obj-7-6",
-      "fingerprint": "f714abd14ec0a477593292924b7b65e0",
+      "custom_id": "clep_practice-v2-obj-7-6",
+      "fingerprint": "3d248de272a4a417e903c6881afd7c9a",
       "inputs": {
         "avoid": "- Which is $0.000075$ written in scientific notation?\n- What is $(5\\times10^4)(8\\times10^6)$ in scientific notation?\n- What is $\\dfrac{9\\times10^{3}}{3\\times10^{-2}}$?\n- Which number is the largest?",
         "concepts": [
@@ -2504,13 +2595,13 @@
       "item": "obj-7-6",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "clep_practice:obj-7-7": {
-      "custom_id": "clep_practice-v1-obj-7-7",
-      "fingerprint": "d8d1eb193cddbeff75d9e408b348e58c",
+      "custom_id": "clep_practice-v2-obj-7-7",
+      "fingerprint": "91b879450ae3d341ec132841fb3431b8",
       "inputs": {
         "avoid": "- How many inches are in 5.5 ft?\n- Using 1 in = 2.54 cm, how many centimeters are in 10 in?\n- A car goes 30 m/s. How many meters per minute is that?\n- A patio is 50 $\\text{ft}^2$. What is its area in $\\text{yd}^2$? (1 yd = 3 ft)\n- A wall is 3.4 m long. Using 1 m = 3.281 ft, which answer has sensible precision?",
         "concepts": [
@@ -2528,8 +2619,8 @@
       "item": "obj-7-7",
       "model": "claude-sonnet-5-5",
       "pack": "clep_practice",
-      "pack_version": 1,
-      "request_file": "requests/clep_practice-v1-1.json",
+      "pack_version": 2,
+      "request_file": "requests/clep_practice-v2-1.json",
       "status": "pending"
     },
     "concept_map:clep-college-mathematics": {

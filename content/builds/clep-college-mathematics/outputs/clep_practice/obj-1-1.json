@@ -1,0 +1,174 @@
+{
+  "item": "obj-1-1",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-linear-equations",
+        "prompt": "Solve $\\frac{x}{2}+\\frac{x}{3}=10$.",
+        "options": [
+          "$x=12$",
+          "$x=6$",
+          "$x=60$",
+          "$x=25$"
+        ],
+        "correct_index": 0,
+        "explanation": "The LCD is 6. Multiply every term by 6: $3x+2x=60$, so $5x=60$ and $x=12$. A common slip is to multiply only the fractions and not the 10, which gives $x=2$ or other wrong values. Another is adding the denominators.",
+        "misconceptions": [
+          "Forgot to finish: stopped after dividing 60 by 10 instead of 5.",
+          "Multiplied the right side by 6 but not the left terms correctly, leaving 60 as the answer.",
+          "Added the fractions as $\\frac{2x}{5}$ and solved wrongly."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "solve(Eq(x/2+x/3,10),x)[0]",
+          "options": [
+            "12",
+            "6",
+            "60",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-linear-equations",
+        "prompt": "Solve $5(x-2)-3x=4x+6$.",
+        "options": [
+          "$x=-8$",
+          "$x=-2$",
+          "$x=8$",
+          "$x=2$"
+        ],
+        "correct_index": 0,
+        "explanation": "Distribute: $5x-10-3x=4x+6$. Combine: $2x-10=4x+6$. Subtract $4x$ and add 10: $-2x=16$, so $x=-8$. A common slip is to lose the minus sign when dividing by $-2$.",
+        "misconceptions": [
+          "Distributed 5 only to x, giving $5x-2$, and then made a sign error.",
+          "Dropped the negative sign when dividing 16 by $-2$.",
+          "Combined $5x-3x$ as $8x$ instead of $2x$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "solve(Eq(5*(x-2)-3*x,4*x+6),x)[0]",
+          "options": [
+            "-8",
+            "-2",
+            "8",
+            "2"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-linear-inequalities",
+        "prompt": "Which interval is the solution of $-3 \\le 2x-1 < 7$?",
+        "options": [
+          "$[-1,4)$",
+          "$(-1,4]$",
+          "$[-2,3)$",
+          "$[-1,4]$"
+        ],
+        "correct_index": 0,
+        "explanation": "Add 1 to all parts: $-2\\le 2x<8$. Divide by 2: $-1\\le x<4$. The left end is included (bracket) and the right end is not (parenthesis). Mixing up which end gets which symbol gives $(-1,4]$.",
+        "misconceptions": [
+          "Swapped the bracket and parenthesis on the two ends.",
+          "Forgot to divide by 2 after adding 1, or added 1 only to the middle.",
+          "Used a bracket on the right end even though the sign is strictly less than."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-linear-models",
+        "prompt": "A plumber charges a $\\$45$ visit fee plus $\\$60$ per hour. A bill is $\\$285$. How many hours did the job take?",
+        "options": [
+          "4 hours",
+          "5 hours",
+          "3.75 hours",
+          "4.75 hours"
+        ],
+        "correct_index": 0,
+        "explanation": "The model is $45+60h=285$. Subtract 45 to get $60h=240$, so $h=4$. Dividing 285 by 60 directly ignores the fee and gives 4.75 hours.",
+        "misconceptions": [
+          "Subtracted the fee wrongly or divided 300 by 60.",
+          "Subtracted 45 but then divided by 64 or made an arithmetic slip.",
+          "Ignored the visit fee and divided 285 by 60."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(285-45)/60",
+          "options": [
+            "4",
+            "5",
+            "3.75",
+            "4.75"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-equation-solutions-from-graph",
+        "prompt": "The graph of $f$ crosses the graph of $g$ at the points $(1,5)$ and $(6,2)$. What are the solutions of $f(x)=g(x)$?",
+        "options": [
+          "$x=1$ and $x=6$",
+          "$x=5$ and $x=2$",
+          "$x=1$ only",
+          "$x=2$ and $x=5$"
+        ],
+        "correct_index": 0,
+        "explanation": "Solutions of $f(x)=g(x)$ are the x-values where the graphs meet. The crossings are at $x=1$ and $x=6$. The y-values 5 and 2 are the common outputs, not the solutions.",
+        "misconceptions": [
+          "Used the y-values of the crossings instead of the x-values.",
+          "Counted only the first crossing.",
+          "Used the y-values and listed them in the other order."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-graph-above-below-solution",
+        "prompt": "The graph of $f$ is above the line $y=3$ when $x$ is less than $-2$ or greater than $5$. It is on or below the line for x-values from $-2$ to $5$, and it meets the line at both ends. Which set solves $f(x)>3$?",
+        "options": [
+          "$(-\\infty,-2)\\cup(5,\\infty)$",
+          "$(-2,5)$",
+          "$(-\\infty,-2]\\cup[5,\\infty)$",
+          "$[-2,5]$"
+        ],
+        "correct_index": 0,
+        "explanation": "We want where the graph is strictly above $y=3$. That is the left part and the right part. At $x=-2$ and $x=5$ the graph is equal to 3, not above, so those endpoints use parentheses. The interval $(-2,5)$ is where it is not above.",
+        "misconceptions": [
+          "Chose the stretch between the crossings, where the graph is below the line.",
+          "Included the endpoints even though the inequality is strict.",
+          "Chose the below region and included its endpoints."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy check failed: not a plain expression: 'solve(Eq(x/2+x/3,10),x)[0]'",
+    "items[1]: SymPy check failed: not a plain expression: 'solve(Eq(5*(x-2)-3*x,4*x+6),x)[0]'"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "28cc6573d9dc5f0c04f60bfaaeee4c2b",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

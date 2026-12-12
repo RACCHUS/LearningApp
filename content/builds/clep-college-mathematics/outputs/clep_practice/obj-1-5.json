@@ -1,0 +1,152 @@
+{
+  "item": "obj-1-5",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-quadratic-methods",
+        "prompt": "A rectangular garden has an area of 48 square feet. Its length is 2 feet more than its width $w$, so $w(w+2)=48$. What is the width?",
+        "options": [
+          "6 feet",
+          "8 feet",
+          "4 feet",
+          "-8 feet"
+        ],
+        "correct_index": 0,
+        "explanation": "Write $w^2+2w-48=0$. This factors as $(w+8)(w-6)=0$, so $w=6$ or $w=-8$. A width cannot be negative, so $w=6$. Many learners pick 8, which is the length, not the width.",
+        "misconceptions": [
+          "Gives the length (8) instead of the width.",
+          "Solves $w+2=6$ or guesses without checking that $4\\cdot 6=24\\neq 48$.",
+          "Gives the negative root, which cannot be a width."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "max(solve(w**2+2*w-48,w))",
+          "options": [
+            "6",
+            "8",
+            "4",
+            "-8"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-quadratic-methods",
+        "prompt": "Use the quadratic formula on $x^2-6x+7=0$. What are the solutions?",
+        "options": [
+          "$x=3\\pm\\sqrt{2}$",
+          "$x=-3\\pm\\sqrt{2}$",
+          "$x=6\\pm\\sqrt{2}$",
+          "$x=3\\pm 2\\sqrt{2}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Here $a=1$, $b=-6$, $c=7$. Then $b^2-4ac=36-28=8$, and $x=\\frac{6\\pm\\sqrt{8}}{2}=3\\pm\\sqrt{2}$ because $\\sqrt8=2\\sqrt2$. A common slip is forgetting that $-b$ is $+6$.",
+        "misconceptions": [
+          "Uses $b=-6$ directly as $-b=-6$ and gets the wrong sign.",
+          "Forgets to divide the 6 by $2a=2$.",
+          "Divides only the radical 2 part wrongly: leaves $\\sqrt8$ as $2\\sqrt2$ but does not divide it by 2."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-exponential-equations",
+        "prompt": "A savings account grows by 5% each year, so the balance is $1000(1.05)^t$. Which equation finds the years $t$ for the balance to reach $\\$2{,}000$, and what is $t$ to one decimal?",
+        "options": [
+          "$t=\\frac{\\ln 2}{\\ln 1.05}\\approx 14.2$",
+          "$t=\\frac{\\ln 1.05}{\\ln 2}\\approx 0.1$",
+          "$t=\\frac{2}{0.05}=40$",
+          "$t=\\ln 2\\cdot\\ln 1.05\\approx 0.03$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide by 1000 to get $1.05^t=2$. Take ln of both sides: $t\\ln1.05=\\ln2$, so $t=\\ln2/\\ln1.05\\approx14.2$ years. Flipping the fraction is a common slip.",
+        "misconceptions": [
+          "Inverts the quotient of the logarithms.",
+          "Treats growth as simple interest, ignoring compounding.",
+          "Multiplies the logs instead of dividing."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "round(log(2)/log(1.05),1)",
+          "options": [
+            "14.2",
+            "0.1",
+            "40",
+            "0.03"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-logarithmic-equations",
+        "prompt": "Solve $\\log_3(x+2)=2$.",
+        "options": [
+          "$x=7$",
+          "$x=4$",
+          "$x=1$",
+          "$x=-1$"
+        ],
+        "correct_index": 0,
+        "explanation": "Convert to exponential form: $x+2=3^2=9$, so $x=7$. Check: $\\log_3 9=2$. Getting 4 comes from multiplying $3\\cdot2$ instead of squaring.",
+        "misconceptions": [
+          "Uses $3\\cdot 2=6$ instead of $3^2$, then subtracts 2.",
+          "Uses $3^2$ as $3+... $ incorrectly, such as $x+2=3$.",
+          "Solves $x+2=1$ by mistaking the log value."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3**2-2",
+          "options": [
+            "7",
+            "4",
+            "1",
+            "-1"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-extraneous-solution-check",
+        "prompt": "Solving $\\sqrt{x+6}=x$ by squaring gives $x^2-x-6=0$, so $x=3$ or $x=-2$. Which statement is correct?",
+        "options": [
+          "Only $x=3$ works; $x=-2$ is extraneous.",
+          "Only $x=-2$ works; $x=3$ is extraneous.",
+          "Both 3 and -2 work.",
+          "Neither works."
+        ],
+        "correct_index": 0,
+        "explanation": "Test $x=3$: $\\sqrt9=3$, true. Test $x=-2$: $\\sqrt4=2$, but the right side is $-2$, so it fails. Squaring can create answers like this, so always check the original equation.",
+        "misconceptions": [
+          "Thinks a negative answer is right because $(-2)^2=4$ after squaring.",
+          "Believes all roots of the squared equation work.",
+          "Makes an arithmetic slip when checking 3."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy check failed: name 'max' is not allowed"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "572de7fe54c23c527dec7a1ced5c40b8",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "item": "obj-7-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-primes-composites",
+        "prompt": "Which statement about the number 1 is true?",
+        "options": [
+          "It is neither prime nor composite.",
+          "It is prime because it has only one factor.",
+          "It is composite because it divides every number.",
+          "It is both prime and composite."
+        ],
+        "correct_index": 0,
+        "explanation": "A prime needs exactly two factors. A composite needs more than two. The number 1 has only one factor, itself, so it is neither. Calling it prime is the most tempting mistake, because it seems to have only 1 and itself as factors.",
+        "misconceptions": [
+          "Thinks a number with only one factor counts as prime.",
+          "Thinks dividing every number makes a number composite.",
+          "Thinks a number can be both prime and composite."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-primes-composites",
+        "prompt": "To test whether 143 is prime, you divide by primes. Which result shows that 143 is composite?",
+        "options": [
+          "$143 = 11 \\cdot 13$",
+          "$143$ is odd",
+          "$143$ is not divisible by 3",
+          "$143$ is greater than 100"
+        ],
+        "correct_index": 0,
+        "explanation": "143 equals 11 times 13, so it has factors other than 1 and 143. That makes it composite. Many learners think odd numbers are prime, but odd numbers can be composite, as 143 shows.",
+        "misconceptions": [
+          "Believes odd numbers must be prime, so oddness is a clue of something else.",
+          "Thinks failing one divisibility test decides the answer.",
+          "Thinks size alone decides whether a number is composite."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-divisibility-primes",
+        "prompt": "A storage code is the number 252. What is its prime factorization?",
+        "options": [
+          "$2^2\\cdot3^2\\cdot7$",
+          "$2\\cdot3^2\\cdot7^2$",
+          "$2^2\\cdot 3\\cdot 21$",
+          "$4\\cdot 9\\cdot 7$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide by 2 twice to get 63. Then 63 is $3^2\\cdot7$. So 252 is $2^2\\cdot3^2\\cdot7$. The product $4\\cdot9\\cdot7$ is also 252, but 4 and 9 are not prime, so it is not a prime factorization.",
+        "misconceptions": [
+          "Gives the wrong exponents, which do not multiply to 252.",
+          "Leaves 21 in the product, which is composite.",
+          "Uses composite factors 4 and 9 instead of primes."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-divisibility-primes",
+        "prompt": "A number has prime factorization $2^3\\cdot5\\cdot7$. Which number is a factor of it?",
+        "options": [
+          "$35$",
+          "$25$",
+          "$49$",
+          "$16$"
+        ],
+        "correct_index": 0,
+        "explanation": "A factor uses only these primes, with exponents no larger than those given. $35=5\\cdot7$ fits. $25$ needs $5^2$, $49$ needs $7^2$, and $16$ needs $2^4$. None of those are available.",
+        "misconceptions": [
+          "Picks 25, but the number has only one 5.",
+          "Picks 49, but the number has only one 7.",
+          "Picks 16, but the number has only three 2s."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "For $72=2^3\\cdot3^2$ and $108=2^2\\cdot3^3$, what is the LCM?",
+        "options": [
+          "$216$",
+          "$36$",
+          "$432$",
+          "$180$"
+        ],
+        "correct_index": 0,
+        "explanation": "For the LCM, use the largest exponent of each prime: $2^3\\cdot3^3=8\\cdot27=216$. The value 36 is the GCF, which uses the smallest exponents. That is the most common mix-up.",
+        "misconceptions": [
+          "Uses the smallest exponents, which gives the GCF.",
+          "Multiplies the exponents wrongly and doubles the answer.",
+          "Adds the two numbers instead of using prime powers."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "lcm(72,108)",
+          "options": [
+            "216",
+            "36",
+            "432",
+            "180"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "A baker has 84 muffins and 126 cookies. She packs equal boxes with no items left over. Each box has only one kind of treat, and all boxes have the same count. What is the largest number of items per box?",
+        "options": [
+          "$42$",
+          "$252$",
+          "$21$",
+          "$6$"
+        ],
+        "correct_index": 0,
+        "explanation": "Equal grouping uses the GCF. $84=2^2\\cdot3\\cdot7$ and $126=2\\cdot3^2\\cdot7$. The shared smallest powers give $2\\cdot3\\cdot7=42$. The LCM, 252, is wrong because a box cannot hold more than the total of either treat.",
+        "misconceptions": [
+          "Uses the LCM, which fits schedules, not grouping.",
+          "Finds a common factor, but not the greatest one.",
+          "Stops at a small common factor, not the greatest."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "gcd(84,126)",
+          "options": [
+            "42",
+            "252",
+            "21",
+            "6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "Bus A leaves a stop every 18 minutes, bus B every 30 minutes, and bus C every 45 minutes. All leave together at 6:00 AM. After how many minutes do all three next leave together?",
+        "options": [
+          "$90$",
+          "$270$",
+          "$45$",
+          "$30$"
+        ],
+        "correct_index": 0,
+        "explanation": "$18=2\\cdot3^2$, $30=2\\cdot3\\cdot5$, $45=3^2\\cdot5$. The LCM uses the largest powers: $2\\cdot3^2\\cdot5=90$. Multiplying all three numbers or all their primes gives too large a number, such as 270.",
+        "misconceptions": [
+          "Multiplies in an extra factor of 3, giving too large a time.",
+          "Picks the largest time, 45, which 18 and 30 do not divide.",
+          "Picks one of the times, 30, which 18 and 45 do not divide."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "lcm(lcm(18,30),45)",
+          "options": [
+            "90",
+            "270",
+            "45",
+            "30"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "cbc5bab8c0b4a3426fbed2b30a972ade",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

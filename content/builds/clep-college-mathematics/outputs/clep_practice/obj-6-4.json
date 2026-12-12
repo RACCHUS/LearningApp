@@ -1,0 +1,156 @@
+{
+  "item": "obj-6-4",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-set-notation",
+        "prompt": "Let $S=\\{x \\mid x$ is a month of the year that starts with the letter J$\\}$. Which list shows the set S?",
+        "options": [
+          "$\\{$January, June, July$\\}$",
+          "$\\{$January, July$\\}$",
+          "$\\{$June, July, August$\\}$",
+          "$\\{$January, February, June, July$\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The months that start with J are January, June and July. Listing a set this way is called roster form. The option with only January and July leaves out June, which is a common slip when reading the months quickly.",
+        "misconceptions": [
+          "",
+          "Left out June by checking only some months.",
+          "Included August, which does not start with J."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-set-notation",
+        "prompt": "Let $B=\\{5,10,15,20\\}$. Which statement is true?",
+        "options": [
+          "$15\\in B$",
+          "$12\\in B$",
+          "$\\{5\\}\\in B$",
+          "$B=\\varnothing$"
+        ],
+        "correct_index": 0,
+        "explanation": "The symbol $\\in$ means 'is an element of'. The number 15 is listed in B, so $15\\in B$ is true. The set $\\{5\\}$ is a set, not an element of B, so $\\in$ does not fit there.",
+        "misconceptions": [
+          "",
+          "Thought 12 belongs because it is between listed numbers.",
+          "Confused a set holding 5 with the element 5."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-subset-equal-sets",
+        "prompt": "A store sells $P=\\{$pens, tape, glue$\\}$. A second list is $Q=\\{$glue, pens, tape, stamps$\\}$. Which statement is true?",
+        "options": [
+          "$P\\subseteq Q$ and $P\\neq Q$",
+          "$Q\\subseteq P$ and $P\\neq Q$",
+          "$P=Q$",
+          "$P$ and $Q$ are disjoint"
+        ],
+        "correct_index": 0,
+        "explanation": "Every item in P is also in Q, so P is a subset of Q. But Q has stamps, which P lacks, so the sets are not equal. Order does not matter, which is why the different order of the lists does not change anything.",
+        "misconceptions": [
+          "",
+          "Reversed the direction of the subset.",
+          "Thought same items in a different order plus one extra still means equal."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-subset-equal-sets",
+        "prompt": "A pizza shop offers 5 toppings. A customer may pick any group of toppings, including none or all. How many different groups can the customer pick?",
+        "options": [
+          "32",
+          "25",
+          "10",
+          "16"
+        ],
+        "correct_index": 0,
+        "explanation": "Each group is a subset of the 5 toppings. A set with $n$ elements has $2^n$ subsets, so $2^5=32$. Computing $5^2=25$ swaps the base and the exponent.",
+        "misconceptions": [
+          "",
+          "Computed $5^2$ instead of $2^5$.",
+          "Doubled 5 instead of using a power of 2."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2**5",
+          "options": [
+            "32",
+            "25",
+            "10",
+            "16"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-disjoint-sets",
+        "prompt": "A class has $M=\\{$Ana, Ben, Cy, Di$\\}$ who take math, and $H=\\{$Di, Eli, Fay$\\}$ who take history. Which statement is correct?",
+        "options": [
+          "M and H are not disjoint because Di is in both",
+          "M and H are disjoint because they have different sizes",
+          "M and H are disjoint because most names differ",
+          "M and H are equal because both have names"
+        ],
+        "correct_index": 0,
+        "explanation": "Disjoint sets share no elements. Di is in both sets, so they are not disjoint. Having mostly different names is not enough; even one shared element breaks disjointness.",
+        "misconceptions": [
+          "",
+          "Used set size, which has nothing to do with disjointness.",
+          "Thought mostly different elements is enough for disjoint."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-venn-diagram-basics",
+        "prompt": "Let $A$ be the set of even numbers and $B$ the set of odd numbers. Which Venn diagram fits A and B?",
+        "options": [
+          "Two separate circles that do not touch",
+          "One circle fully inside the other",
+          "Two circles that cross each other",
+          "Two circles drawn exactly on top of each other"
+        ],
+        "correct_index": 0,
+        "explanation": "No number is both even and odd, so the sets are disjoint. Disjoint sets are drawn as separate circles. Crossing circles would mean some numbers are in both sets.",
+        "misconceptions": [
+          "",
+          "Used nested circles, which show a subset, not disjoint sets.",
+          "Used crossing circles, which show a shared region."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: a misconception is blank",
+    "items[1]: a misconception is blank",
+    "items[2]: a misconception is blank",
+    "items[2]: option lengths differ too much (20/3)",
+    "items[3]: a misconception is blank",
+    "items[4]: a misconception is blank",
+    "items[5]: a misconception is blank"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "544ac455e5e4490abc60615808415674",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

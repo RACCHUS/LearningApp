@@ -1,0 +1,126 @@
+{
+  "item": "obj-1-6",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-shifts",
+        "prompt": "A graph of $y=f(x)$ is moved 3 units to the left. Which equation gives the new graph?",
+        "options": [
+          "$y=f(x+3)$",
+          "$y=f(x-3)$",
+          "$y=f(x)+3$",
+          "$y=f(x)-3$"
+        ],
+        "correct_index": 0,
+        "explanation": "A change inside the function acts on x in the opposite way. Adding 3 inside, $f(x+3)$, moves the graph left 3. The tempting choice $f(x-3)$ moves it right, because a minus inside means right.",
+        "misconceptions": [
+          "",
+          "Thinks left means subtract inside, like a number line direction.",
+          "Confuses a horizontal move with a vertical move."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "recall",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-shifts",
+        "prompt": "The point $(-2,5)$ is on the graph of $y=f(x)$. The graph is changed to $y=f(x-4)$. Which point is on the new graph?",
+        "options": [
+          "$(2,5)$",
+          "$(-6,5)$",
+          "$(-2,9)$",
+          "$(-2,1)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Subtracting 4 inside moves every point right 4. Only x changes: $-2+4=2$, so the point is $(2,5)$. The choice $(-6,5)$ comes from moving left instead.",
+        "misconceptions": [
+          "",
+          "Moves left because of the minus sign inside.",
+          "Changes y instead of x, treating it as an up move."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "A point $(6,-3)$ is on $y=f(x)$. Which point must be on $y=-f(x)$?",
+        "options": [
+          "$(6,3)$",
+          "$(-6,-3)$",
+          "$(-6,3)$",
+          "$(3,6)$"
+        ],
+        "correct_index": 0,
+        "explanation": "A negative outside the function changes the sign of y. So $(6,-3)$ becomes $(6,3)$, a flip across the x-axis. The point $(-6,-3)$ is what you get from $f(-x)$, which flips across the y-axis.",
+        "misconceptions": [
+          "",
+          "Flips the x-coordinate, which is the y-axis reflection.",
+          "Changes both signs, which is a double flip."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The graph of $y=f(x)$ has a peak at $(1,4)$. Where is the peak of $y=f(-x)+2$?",
+        "options": [
+          "$(-1,6)$",
+          "$(1,6)$",
+          "$(-1,2)$",
+          "$(-3,4)$"
+        ],
+        "correct_index": 0,
+        "explanation": "First, $f(-x)$ flips across the y-axis: $(1,4)$ becomes $(-1,4)$. Then $+2$ moves it up 2, giving $(-1,6)$. The choice $(1,6)$ forgets the flip.",
+        "misconceptions": [
+          "",
+          "Skips the reflection and only shifts up.",
+          "Flips over the x-axis and shifts down, mixing inside and outside changes."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The graph of $y=f(x)$ has a low point at $(2,-1)$. The new graph is $y=-f(x+3)-4$. Where is its high point?",
+        "options": [
+          "$(-1,-3)$",
+          "$(5,-3)$",
+          "$(-1,-5)$",
+          "$(-1,3)$"
+        ],
+        "correct_index": 0,
+        "explanation": "The $+3$ inside moves the point left 3: $(2,-1)\\to(-1,-1)$. The negative flips y: $(-1,1)$. Then $-4$ moves down 4: $(-1,-3)$. The choice $(5,-3)$ moves right instead of left.",
+        "misconceptions": [
+          "",
+          "Moves right 3 because it ignores the opposite effect of the inside.",
+          "Flips the sign of y incorrectly, applying the reflection to the point $(−1,−1)$ before shifting wrongly."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: a misconception is blank",
+    "items[1]: a misconception is blank",
+    "items[2]: a misconception is blank",
+    "items[3]: a misconception is blank",
+    "items[4]: a misconception is blank"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "0142e8da612040521138cd688c17ca36",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "item": "obj-7-7",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-unit-conversion-factors",
+        "prompt": "A ribbon is 252 inches long. How many yards is that? (1 yd = 36 in)",
+        "options": [
+          "7 yd",
+          "21 yd",
+          "9,072 yd",
+          "0.14 yd"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply by $\\frac{1\\text{ yd}}{36\\text{ in}}$ so inches cancel. $252 \\div 36 = 7$. The value 9,072 comes from multiplying by 36, which leaves the wrong unit.",
+        "misconceptions": [
+          "",
+          "Divided by 12 (inches per foot) instead of 36, which gives feet, not yards.",
+          "Multiplied by 36 instead of dividing, so inches did not cancel."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "252/36",
+          "options": [
+            "7",
+            "21",
+            "9072",
+            "0.14"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-convert-between-systems",
+        "prompt": "A bag of flour weighs 5 kg. Using 1 kg = 2.2 lb, about how many pounds is that?",
+        "options": [
+          "11 lb",
+          "2.3 lb",
+          "7.2 lb",
+          "0.44 lb"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply by $\\frac{2.2\\text{ lb}}{1\\text{ kg}}$ so kilograms cancel. $5 \\times 2.2 = 11$ lb. Dividing by 2.2 gives 2.3, but a kilogram is heavier than a pound, so the pound number must be larger.",
+        "misconceptions": [
+          "",
+          "Divided by 2.2 instead of multiplying, so the units do not cancel.",
+          "Added 2.2 to 5 instead of multiplying by the factor."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "5*2.2",
+          "options": [
+            "11",
+            "5/2.2",
+            "7.2",
+            "1/(5*2.2)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-rate-conversion",
+        "prompt": "A machine fills 12 gallons per minute. How many gallons does it fill per hour?",
+        "options": [
+          "720 gal/h",
+          "0.2 gal/h",
+          "72 gal/h",
+          "7,200 gal/h"
+        ],
+        "correct_index": 0,
+        "explanation": "Per minute becomes per hour by multiplying by $\\frac{60\\text{ min}}{1\\text{ h}}$. The minutes cancel, giving $12 \\times 60 = 720$ gal/h. Dividing by 60 gives 0.2, which flips the factor.",
+        "misconceptions": [
+          "",
+          "Divided 12 by 60, which flips the conversion factor.",
+          "Multiplied by 6 instead of 60, a slip with minutes in an hour."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "12*60",
+          "options": [
+            "720",
+            "12/60",
+            "72",
+            "7200"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-volume-unit-conversion",
+        "prompt": "A storage box holds 2 cubic yards. How many cubic feet is that? (1 yd = 3 ft)",
+        "options": [
+          "54 $\\text{ft}^3$",
+          "6 $\\text{ft}^3$",
+          "18 $\\text{ft}^3$",
+          "27 $\\text{ft}^3$"
+        ],
+        "correct_index": 0,
+        "explanation": "For volume, cube the factor: $1\\text{ yd}^3 = 3^3 = 27\\text{ ft}^3$. Then $2 \\times 27 = 54$. Using 3 only gives 6, and squaring gives 18, which is the area factor.",
+        "misconceptions": [
+          "",
+          "Used the factor 3 without cubing it.",
+          "Squared the factor (9) instead of cubing it, which is for area."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "2*3**3",
+          "options": [
+            "54",
+            "6",
+            "18",
+            "27"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-measurement-precision-rounding",
+        "prompt": "A board is 2.5 m long (two significant digits). Using 1 m = 3.281 ft, which result is reported with sensible precision?",
+        "options": [
+          "8.2 ft",
+          "8.2025 ft",
+          "8 ft",
+          "8.20 ft"
+        ],
+        "correct_index": 0,
+        "explanation": "$2.5 \\times 3.281 = 8.2025$. The data has two significant digits, so round at the end to 8.2 ft. Keeping 8.2025 claims more precision than the data supports.",
+        "misconceptions": [
+          "",
+          "Kept every digit from the calculator, showing more precision than the data.",
+          "Rounded to one digit, losing precision the data supports."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-rate-conversion",
+        "prompt": "A runner goes 6 miles per hour. Using 1 mi = 5,280 ft, how many feet per minute is that?",
+        "options": [
+          "528 ft/min",
+          "31,680 ft/min",
+          "88 ft/min",
+          "316,800 ft/min"
+        ],
+        "correct_index": 0,
+        "explanation": "Chain factors: $6\\frac{\\text{mi}}{\\text{h}}\\times\\frac{5280\\text{ ft}}{1\\text{ mi}}\\times\\frac{1\\text{ h}}{60\\text{ min}}$. This is $31{,}680 \\div 60 = 528$. The value 31,680 is feet per hour, since the hour factor was skipped.",
+        "misconceptions": [
+          "",
+          "Converted miles to feet but forgot to convert hours to minutes.",
+          "Divided by 60 twice, converting hours to seconds instead of minutes."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "6*5280/60",
+          "options": [
+            "528",
+            "31680",
+            "88",
+            "316800"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: a misconception is blank",
+    "items[1]: a misconception is blank",
+    "items[2]: a misconception is blank",
+    "items[3]: a misconception is blank",
+    "items[4]: a misconception is blank",
+    "items[5]: a misconception is blank"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "d8d1eb193cddbeff75d9e408b348e58c",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

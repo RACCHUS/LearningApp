@@ -1,0 +1,224 @@
+{
+  "item": "obj-2-3",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-basic-probability",
+        "prompt": "A bag has 5 red, 3 blue and 2 green marbles. One marble is picked at random. What is the probability it is blue or green?",
+        "options": [
+          "$\\frac{1}{2}$",
+          "$\\frac{3}{10}$",
+          "$\\frac{3}{5}$",
+          "$\\frac{5}{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Blue and green marbles total $3+2=5$ out of $10$ marbles. So the probability is $\\frac{5}{10}=\\frac{1}{2}$. Using only the blue marbles gives $\\frac{3}{10}$, which leaves out green.",
+        "misconceptions": [
+          "Counted only the blue marbles and forgot the green ones.",
+          "Divided by 5 red marbles' complement incorrectly, using 6 favorable out of 10 or similar slip.",
+          "Flipped the fraction so it is greater than 1; a probability cannot exceed 1."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(5,10)",
+          "options": [
+            "Rational(1,2)",
+            "Rational(3,10)",
+            "Rational(3,5)",
+            "Rational(5,3)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-basic-probability",
+        "prompt": "Two fair dice are rolled. What is the probability that the sum is 8?",
+        "options": [
+          "$\\frac{5}{36}$",
+          "$\\frac{1}{6}$",
+          "$\\frac{5}{12}$",
+          "$\\frac{8}{36}$"
+        ],
+        "correct_index": 0,
+        "explanation": "There are $6\\times6=36$ equally likely outcomes. The sums of 8 are (2,6), (3,5), (4,4), (5,3), (6,2), which is 5 outcomes. So the probability is $\\frac{5}{36}$. Many learners forget that (2,6) and (6,2) are different outcomes.",
+        "misconceptions": [
+          "Used 6 total outcomes for two dice instead of 36.",
+          "Divided by 12, the number of possible sums, which are not equally likely.",
+          "Used the sum 8 as the number of favorable outcomes."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(5,36)",
+          "options": [
+            "Rational(5,36)",
+            "Rational(1,6)",
+            "Rational(5,12)",
+            "Rational(8,36)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-complement-rule",
+        "prompt": "A survey says the chance a customer pays by card is 64%. What is the chance a customer does not pay by card?",
+        "options": [
+          "36%",
+          "46%",
+          "64%",
+          "26%"
+        ],
+        "correct_index": 0,
+        "explanation": "Use $1-P(A)$. That is $100\\%-64\\%=36\\%$. The two probabilities must add to 100%. Swapping the digits gives 46%, a common slip.",
+        "misconceptions": [
+          "Swapped the digits instead of subtracting from 100%.",
+          "Repeated the probability of the event itself.",
+          "Made a subtraction error, getting 26%."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "100-64",
+          "options": [
+            "36",
+            "46",
+            "64",
+            "26"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-complement-rule",
+        "prompt": "A card is drawn from a standard 52-card deck. What is the probability it is not a face card (jack, queen or king)?",
+        "options": [
+          "$\\frac{10}{13}$",
+          "$\\frac{3}{13}$",
+          "$\\frac{40}{12}$",
+          "$\\frac{3}{4}$"
+        ],
+        "correct_index": 0,
+        "explanation": "There are 12 face cards, so $P(\\text{face})=\\frac{12}{52}=\\frac{3}{13}$. The complement is $1-\\frac{3}{13}=\\frac{10}{13}$. The value $\\frac{3}{13}$ is the chance of a face card, not of a non-face card.",
+        "misconceptions": [
+          "Gave the probability of a face card and did not take the complement.",
+          "Divided favorable by the wrong count; a probability cannot exceed 1.",
+          "Counted only 3 face cards per suit's share as one fourth of the deck."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "1-Rational(12,52)",
+          "options": [
+            "Rational(10,13)",
+            "Rational(3,13)",
+            "Rational(40,12)",
+            "Rational(3,4)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-probability-with-counting",
+        "prompt": "A team has 6 women and 4 men. A manager picks 3 people at random for a task. What is the probability all 3 are women?",
+        "options": [
+          "$\\frac{1}{6}$",
+          "$\\frac{1}{5}$",
+          "$\\frac{3}{5}$",
+          "$\\frac{2}{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Total ways to pick 3 from 10 is $C(10,3)=120$. Ways to pick 3 women from 6 is $C(6,3)=20$. So the probability is $\\frac{20}{120}=\\frac{1}{6}$. Multiplying $0.6$ three times would wrongly ignore that people are not replaced.",
+        "misconceptions": [
+          "Used $\\frac{6}{10}\\cdot\\frac{6}{10}\\cdot\\frac{6}{10}$-style reasoning with replacement, giving about 0.22 and a wrong fraction.",
+          "Used the share of women, 6 out of 10, for all three picks.",
+          "Compared 6 women to 4 men and 3 picks incorrectly."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(binomial(6,3),binomial(10,3))",
+          "options": [
+            "Rational(1,6)",
+            "Rational(1,5)",
+            "Rational(3,5)",
+            "Rational(2,3)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-probability-with-counting",
+        "prompt": "Five friends, including Ana and Ben, line up at random for a photo. What is the probability that Ana is first and Ben is second?",
+        "options": [
+          "$\\frac{1}{20}$",
+          "$\\frac{1}{25}$",
+          "$\\frac{2}{5}$",
+          "$\\frac{1}{10}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Total lineups are $5!=120$. With Ana first and Ben second, the other 3 people can line up in $3!=6$ ways. So the probability is $\\frac{6}{120}=\\frac{1}{20}$. Using $\\frac{1}{5}\\cdot\\frac{1}{5}$ wrongly lets one person be used twice.",
+        "misconceptions": [
+          "Multiplied $\\frac{1}{5}\\cdot\\frac{1}{5}$ and forgot that one spot is used.",
+          "Added $\\frac{1}{5}+\\frac{1}{5}$ instead of multiplying.",
+          "Counted combinations of 2 people, ignoring that order matters here."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "Rational(factorial(3),factorial(5))",
+          "options": [
+            "Rational(1,20)",
+            "Rational(1,25)",
+            "Rational(2,5)",
+            "Rational(1,10)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-at-least-one-probability",
+        "prompt": "A quality check picks 3 phones at random from a box of 10. Exactly 2 phones in the box are faulty. What is the probability that at least one picked phone is faulty?",
+        "options": [
+          "$\\frac{8}{15}$",
+          "$\\frac{7}{15}$",
+          "$\\frac{3}{5}$",
+          "$\\frac{1}{5}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Find P(none faulty). Ways to pick 3 good phones from 8 is $C(8,3)=56$. Total ways is $C(10,3)=120$, so $P(\\text{none})=\\frac{56}{120}=\\frac{7}{15}$. Then $1-\\frac{7}{15}=\\frac{8}{15}$. The value $\\frac{7}{15}$ is the chance of none, not at least one.",
+        "misconceptions": [
+          "Stopped at P(none) and forgot to subtract from 1.",
+          "Multiplied 3 picks by the faulty share, $3\\cdot\\frac{2}{10}$.",
+          "Used $\\frac{2}{10}$, the share of faulty phones for one pick."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "1-Rational(binomial(8,3),binomial(10,3))",
+          "options": [
+            "Rational(8,15)",
+            "Rational(7,15)",
+            "Rational(3,5)",
+            "Rational(1,5)"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot",
+    "items[6]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "4a9b40dd0c074be9ac48fe3b2370bb64",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

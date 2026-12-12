@@ -1,0 +1,166 @@
+{
+  "item": "obj-4-8",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-future-value",
+        "prompt": "You deposit $3000 in an account that pays 2.5% interest, compounded continuously. About how much is in the account after 6 years?",
+        "options": [
+          "$3485.50",
+          "$3479.08",
+          "$3450.00",
+          "$450.00"
+        ],
+        "correct_index": 0,
+        "explanation": "With continuous compounding, use $A=Pe^{rt}$. Here $A=3000e^{0.025\\cdot 6}=3000e^{0.15}\\approx\\$3485.50$. The value $3479.08$ comes from compounding yearly instead. The value $3450.00$ comes from using simple interest.",
+        "misconceptions": [
+          "Used yearly compounding $P(1+r)^t$ instead of the continuous formula.",
+          "Used simple interest $P(1+rt)$ instead of the continuous formula.",
+          "Found only the interest from simple interest and did not add the deposit."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "3000*exp(0.15)",
+          "options": [
+            "3485.50",
+            "3479.08",
+            "3450.00",
+            "450.00"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-present-value",
+        "prompt": "You want $10,000 in 4 years. An account pays 6% compounded monthly. About how much must you deposit now?",
+        "options": [
+          "$7871",
+          "$7921",
+          "$8065",
+          "$9802"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide the goal by the growth factor: $P=10000/(1+0.06/12)^{48}=10000/1.005^{48}\\approx\\$7871$. There are $12\\cdot4=48$ periods. Using $1.06^4$ ignores monthly compounding and gives $7921$.",
+        "misconceptions": [
+          "Used yearly compounding and ignored the monthly periods.",
+          "Divided by the simple interest factor $1+0.06\\cdot4$.",
+          "Used the monthly rate but only 4 periods instead of 48."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "round(10000/(1+Rational(6,1200))**48)",
+          "options": [
+            "7871",
+            "7921",
+            "8065",
+            "9802"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-solve-time-rate-financial",
+        "prompt": "Money grows at 5% compounded yearly. About how many years does it take to triple?",
+        "options": [
+          "22.5 years",
+          "22.0 years",
+          "40.0 years",
+          "60.0 years"
+        ],
+        "correct_index": 0,
+        "explanation": "Triple means $1.05^t=3$. Take logs: $t=\\ln 3/\\ln 1.05\\approx22.5$ years. Using $\\ln 3/0.05$ skips the log of the growth factor and gives about 22.0. Using $2/0.05=40$ is the simple interest answer.",
+        "misconceptions": [
+          "Divided $\\ln 3$ by the rate 0.05 instead of by $\\ln 1.05$.",
+          "Used simple interest, where tripling needs $0.05t=2$.",
+          "Divided 3 by the rate, which does not match tripling."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "log(3)/log(Rational(105,100))",
+          "options": [
+            "22.5",
+            "22.0",
+            "40.0",
+            "60.0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-solve-time-rate-financial",
+        "prompt": "$4000 grows to $5000 in 3 years, with interest compounded quarterly. What is the yearly rate, to the nearest tenth of a percent?",
+        "options": [
+          "7.5%",
+          "7.7%",
+          "8.3%",
+          "1.9%"
+        ],
+        "correct_index": 0,
+        "explanation": "Solve $(1+r/4)^{12}=1.25$. Then $1+r/4=1.25^{1/12}\\approx1.0188$, so $r/4\\approx0.0188$ and $r\\approx7.5\\%$. The value 1.9% is the rate per quarter. The value 7.7% would be right only for yearly compounding.",
+        "misconceptions": [
+          "Used yearly compounding with a 3th root, ignoring the quarters.",
+          "Divided the total 25% growth by 3 years.",
+          "Gave the quarterly rate and did not multiply by 4."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "round(4*(Rational(5,4)**Rational(1,12)-1)*100,1)",
+          "options": [
+            "7.5",
+            "7.7",
+            "8.3",
+            "1.9"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-present-value",
+        "prompt": "A loan paid back after 3 years must total $2700. It uses 5% simple interest. What amount was borrowed, to the nearest dollar?",
+        "options": [
+          "$2348",
+          "$2295",
+          "$2332",
+          "$2565"
+        ],
+        "correct_index": 0,
+        "explanation": "Simple interest gives $A=P(1+rt)$. So $P=2700/(1+0.05\\cdot3)=2700/1.15\\approx\\$2348$. Taking 15% off $2700$ gives $2295$, but interest is earned on the smaller amount borrowed, not on $2700$.",
+        "misconceptions": [
+          "Took 15% off the final amount instead of dividing by 1.15.",
+          "Used compound interest, which this loan does not use.",
+          "Took only 5% off the final amount, ignoring the 3 years."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "round(2700/(1+Rational(15,100)))",
+          "options": [
+            "2348",
+            "2295",
+            "2332",
+            "2565"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 1,
+    "fingerprint": "d95502fc0ab357cd3e8936c0a1673836",
+    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
