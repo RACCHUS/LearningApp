@@ -1,0 +1,79 @@
+{
+  "item": "obj-6-6-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "A class has 45 students. 28 take art, 20 take music, and 8 take neither. How many students take both art and music?",
+        "options": [
+          "11",
+          "12",
+          "17",
+          "9"
+        ],
+        "correct_index": 0,
+        "explanation": "8 students take neither, so 45 − 8 = 37 take at least one class. Adding 28 + 20 = 48 counts the students in both twice. The extra is 48 − 37 = 11, so 11 take both. Choosing 17 comes from subtracting 28 − 11 incorrectly or using the wrong step; 12 and 9 come from slips in subtraction.",
+        "misconceptions": [
+          "Subtracted 48 − 36 by mistake instead of using 45 − 8 = 37",
+          "Found only the number who take art only, or mixed up regions",
+          "Forgot to remove the neither group correctly and made an arithmetic slip"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "28+20-(45-8)",
+          "options": [
+            "11",
+            "12",
+            "17",
+            "9"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "A survey of 90 people asked about tea, coffee and juice. 10 drink all three. 18 drink tea and coffee, 15 drink tea and juice, and 14 drink coffee and juice. Counts for pairs include those who drink all three. 25 drink tea only. How many drink tea in total?",
+        "options": [
+          "38",
+          "48",
+          "58",
+          "33"
+        ],
+        "correct_index": 1,
+        "explanation": "Start with the center: 10 drink all three. Tea and coffee only is 18 − 10 = 8. Tea and juice only is 15 − 10 = 5. Tea total is 25 + 8 + 5 + 10 = 48. Choosing 58 comes from adding the full pair totals plus the center again, which double counts.",
+        "misconceptions": [
+          "Left out the center group of 10",
+          "Added the full pair totals 18 and 15 and the center again, counting the center twice",
+          "Added only tea only and the two exactly-two parts, leaving out the center and a slip"
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": {
+          "expression": "25+(18-10)+(15-10)+10",
+          "options": [
+            "38",
+            "48",
+            "58",
+            "33"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_practice",
+    "pack_version": 2,
+    "fingerprint": "a020886dd6f5867ed7b728de3ba5654a",
+    "batch": "7fefa7cd-1cb9-4588-9e5a-9cce7cc91d79",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

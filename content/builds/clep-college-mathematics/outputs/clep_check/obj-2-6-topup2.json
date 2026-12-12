@@ -1,0 +1,71 @@
+{
+  "item": "obj-2-6-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-expected-value",
+        "prompt": "A weekly lottery ticket is free. It wins $\\$50$ with probability $0.02$ and $\\$8$ with probability $0.10$. Otherwise it wins nothing. What is the expected value of one ticket?",
+        "options": [
+          "$\\$1.80$",
+          "$\\$0.18$",
+          "$\\$58.00$",
+          "$\\$1.00$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply each prize by its probability and add: $50(0.02)+8(0.10)=1+0.8=1.8$. The expected value is $\\$1.80$. Adding the prizes ($50+8=58$) ignores the probabilities.",
+        "misconceptions": [
+          "Moves the decimal wrongly when multiplying and gets one tenth of the right value.",
+          "Adds the prizes without using the probabilities.",
+          "Multiplies only the larger prize by its probability and ignores the other prize."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "50*0.02+8*0.10",
+          "options": [
+            "1.8",
+            "0.18",
+            "58",
+            "1.0"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-fair-game-decision",
+        "prompt": "A club sells 400 raffle tickets for $\\$2$ each. One ticket wins a $\\$600$ prize. Which statement is correct for a buyer of one ticket?",
+        "options": [
+          "The raffle favors the buyer, with expected net gain of $+\\$0.50$.",
+          "The raffle favors the club, with expected net gain of $-\\$0.50$.",
+          "The raffle is fair, with expected net gain of $\\$0$.",
+          "The raffle favors the club, with expected net gain of $-\\$1.50$."
+        ],
+        "correct_index": 1,
+        "explanation": "The expected prize is $600\\cdot\\frac{1}{400}=1.50$. The net value is $1.50-2=-0.50$. It is negative, so the raffle favors the club. Forgetting to subtract the cost gives $+1.50$, which is wrong.",
+        "misconceptions": [
+          "Gets the sign wrong by subtracting the prize from the cost the wrong way.",
+          "Thinks a raffle with a big prize must be fair.",
+          "Subtracts the cost from the wrong amount and gets a loss of $\\$1.50$."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "fffd02325778bd9594c4421cb8720516",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

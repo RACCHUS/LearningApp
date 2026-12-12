@@ -1,0 +1,65 @@
+{
+  "item": "obj-7-1-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-rational-irrational-decimals",
+        "prompt": "A designer uses a square floor tile with an area of 50 square inches. The side length is $\\sqrt{50}$ inches. Which statement about the side length is correct?",
+        "options": [
+          "It is irrational, because 50 is not a perfect square.",
+          "It is rational, because 50 is a whole number.",
+          "It is rational, because a calculator shows a decimal.",
+          "It is an integer, because it is close to 7."
+        ],
+        "correct_index": 0,
+        "explanation": "The square root of a number that is not a perfect square is irrational. Since 50 is between 49 and 64, $\\sqrt{50}$ is not a whole number, and its decimal never ends or repeats. Some learners think a number under the root sign being whole makes the root rational.",
+        "misconceptions": [
+          "Thinks a whole number under the root makes the root rational.",
+          "Thinks any decimal shown on a calculator means the number is rational.",
+          "Rounds the root to 7 and calls it an integer."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-number-set-statements",
+        "prompt": "A student says: 'Every integer is a rational number.' Which reply is best?",
+        "options": [
+          "True, because every integer can be written as a fraction with 1 on the bottom.",
+          "False, because $-6$ is an integer but not rational.",
+          "False, because $0$ is an integer but not rational.",
+          "True, because every rational number is also an integer."
+        ],
+        "correct_index": 0,
+        "explanation": "Any integer $n$ can be written as $\\frac{n}{1}$, so every integer is rational. The integers sit inside the rational numbers. The reverse is not true, which is why the last option is wrong.",
+        "misconceptions": [
+          "Thinks negative numbers cannot be fractions.",
+          "Thinks zero cannot be written as a fraction of integers.",
+          "Reverses the nesting of the sets."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[1]: the explanation names an option by its place (options are reordered)"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "607af2ea28fe068f41d59ea9b5c32f4f",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

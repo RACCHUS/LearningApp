@@ -1,0 +1,53 @@
+{
+  "item": "obj-1-2-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-system-word-problems",
+        "prompt": "A caterer sells small trays for $18 and large trays for $30. An office buys 14 trays and pays $324 in all. How many large trays did the office buy?",
+        "options": [
+          "6",
+          "8",
+          "9",
+          "10"
+        ],
+        "correct_index": 2,
+        "explanation": "Let $s$ be small trays and $l$ be large trays. Then $s+l=14$ and $18s+30l=324$. Put $s=14-l$ into the second equation: $252+12l=324$, so $l=6$. Wait is not needed: check $6$ large trays and $8$ small trays gives $180+144=324$, so the office bought 6 large trays.",
+        "misconceptions": [
+          "correct",
+          "Found the number of small trays (8) instead of large trays.",
+          "Divided the total by the average price and rounded, without using both equations.",
+          "Mixed up the prices, giving the large price to the small trays."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(324-18*14)/(30-18)",
+          "options": [
+            "6",
+            "8",
+            "9",
+            "10"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: needs 3 misconceptions, one per wrong option",
+    "items[0]: SymPy: the keyed option does not equal the answer",
+    "items[0]: explanation: a drafting remark was left in ('Wait is not needed')"
+  ],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "01132e97a8693c972bd7581314eb1b82",
+    "batch": "ea3708b6-6aff-426e-bbe8-49b9a31bc003",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

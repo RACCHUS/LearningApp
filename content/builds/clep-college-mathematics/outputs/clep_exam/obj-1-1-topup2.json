@@ -1,0 +1,50 @@
+{
+  "item": "obj-1-1-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-linear-models",
+        "prompt": "A phone plan costs $\\$20$ per month plus $\\$0.10$ per text. Plan B costs $\\$14$ per month plus $\\$0.16$ per text. For how many texts in a month do the two plans cost the same?",
+        "options": [
+          "$100$",
+          "$60$",
+          "$10$",
+          "$200$"
+        ],
+        "correct_index": 0,
+        "explanation": "Set the costs equal: $20+0.10t=14+0.16t$. Subtract $14$ and $0.10t$ from both sides to get $6=0.06t$, so $t=100$. Adding the fees ($34$) instead of subtracting them gives a wrong number of texts.",
+        "misconceptions": [
+          "Divides the fee difference by the text price of the wrong plan, using $6/0.10$ instead of the rate difference",
+          "Divides $6$ by $0.6$, a decimal slip when finding the rate difference",
+          "Uses $0.03$ as the rate difference, getting $6/0.03$"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "(20-14)/(0.16-0.10)",
+          "options": [
+            "100",
+            "60",
+            "10",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_exam",
+    "pack_version": 2,
+    "fingerprint": "5788736bf588d629e5507ec543f309f7",
+    "batch": "ea3708b6-6aff-426e-bbe8-49b9a31bc003",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

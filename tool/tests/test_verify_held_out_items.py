@@ -45,6 +45,11 @@ class ItemMathTests(unittest.TestCase):
         it["response_spec"]["options"][1] = "$x > 2$."
         self.assertTrue(any("two options are the same" in p for p in v.check_item(it)))
 
+    def test_math_segments_count_amounts_and_fractions_as_read(self):
+        self.assertEqual(v.math_segments("It costs $\\$3{,}000$ and $\\frac{1}{3}$ of it."), [])
+        self.assertEqual(v.math_segments("Use $N=N_0e^{-kt}$."), ["N=N_0e^{-kt}"])
+        self.assertEqual(v.math_segments("So $\\frac{3x+1}{x-2}=5$."), ["\\frac{3x+1}{x-2}=5"])
+
     def test_math_segments_skip_money_and_degree_marks(self):
         self.assertEqual(v.math_segments(r"An angle of $35^\circ$ and $f(x)=g(x)$ cost $\$12.50$."), ["f(x)=g(x)"])
         self.assertEqual(v.math_segments(r"It costs $5. What is its value after $t$ years?"), [])

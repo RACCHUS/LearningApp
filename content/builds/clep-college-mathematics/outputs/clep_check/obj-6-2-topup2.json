@@ -1,0 +1,63 @@
+{
+  "item": "obj-6-2-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-conditional-statement",
+        "prompt": "Consider: 'If it rains on Friday, then the picnic is canceled.' It does not rain on Friday, and the picnic is held. What is true about the conditional?",
+        "options": [
+          "It is true, because the hypothesis is false",
+          "It is false, because the picnic was not canceled",
+          "It is false, because it did not rain",
+          "It cannot be true or false without more facts"
+        ],
+        "correct_index": 0,
+        "explanation": "A conditional is false only when the hypothesis is true and the conclusion is false. Here it did not rain, so the hypothesis is false. The conditional is therefore true. The tempting answer that it is false comes from looking only at the conclusion.",
+        "misconceptions": [
+          "Looks only at the conclusion being false and ignores that the hypothesis must be true too",
+          "Thinks a false hypothesis makes the whole conditional false",
+          "Thinks a conditional needs the hypothesis to happen before it has a truth value"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-counterexample",
+        "prompt": "A student says: 'If a whole number is greater than 1 and is odd, then it is prime.' Which number is a counterexample?",
+        "options": [
+          "9",
+          "7",
+          "4",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "A counterexample must make the hypothesis true and the conclusion false. The number 9 is greater than 1 and odd, but it is not prime because 9 = 3 × 3. The number 4 is not prime either, but it is not odd, so the hypothesis fails.",
+        "misconceptions": [
+          "7 fits the hypothesis but is prime, so the conclusion is true",
+          "4 is not prime but it is even, so the hypothesis is false and it is not a counterexample",
+          "1 is not greater than 1, so the hypothesis is false"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "30e98d3444f7ea5edf390ac7c5b090e7",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

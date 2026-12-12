@@ -1,0 +1,126 @@
+{
+  "item": "obj-1-6-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-shifts",
+        "prompt": "A store's profit graph is $y=f(x)$. The owner plots $y=f(x)-7$. How does the new graph compare with the old one?",
+        "options": [
+          "It moves down 7 units.",
+          "It moves up 7 units.",
+          "It moves left 7 units.",
+          "It moves right 7 units."
+        ],
+        "correct_index": 0,
+        "explanation": "Subtracting 7 outside the function lowers every y-value by 7, so the graph moves down 7 units. Some learners think a number changes x, but only numbers inside the parentheses do that.",
+        "misconceptions": [
+          "Thinks subtracting moves the graph up.",
+          "Thinks a number outside the function moves the graph sideways.",
+          "Thinks subtracting means moving right, mixing up outside and inside."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-shifts",
+        "prompt": "The graph of $y=f(x)$ has a peak at $(6,9)$. The graph of $y=f(x+2)$ is drawn. Where is the peak now?",
+        "options": [
+          "$(4,9)$",
+          "$(8,9)$",
+          "$(6,11)$",
+          "$(6,7)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Adding 2 inside the function moves the graph left 2 units. The x-value changes from 6 to 4, and the y-value stays 9. Choosing $(8,9)$ comes from thinking plus means right.",
+        "misconceptions": [
+          "Thinks plus inside moves the graph right.",
+          "Treats the inside number as a vertical shift up.",
+          "Treats the inside number as a vertical shift down."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "The graph of $y=f(x)$ passes through the point $(-3,8)$. Which point must be on the graph of $y=-f(x)$?",
+        "options": [
+          "$(-3,-8)$",
+          "$(3,8)$",
+          "$(3,-8)$",
+          "$(-8,3)$"
+        ],
+        "correct_index": 0,
+        "explanation": "A negative sign outside the function flips the graph across the x-axis. Only the y-value changes sign, so $(-3,8)$ becomes $(-3,-8)$. The point $(3,8)$ would come from $f(-x)$.",
+        "misconceptions": [
+          "Flips across the y-axis instead of the x-axis.",
+          "Changes the sign of both coordinates.",
+          "Swaps the x- and y-values."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The graph of $y=f(x)$ has a corner at $(1,4)$. Where is the matching corner on the graph of $y=-f(x+3)+1$?",
+        "options": [
+          "$(-2,-3)$",
+          "$(-2,5)$",
+          "$(4,-3)$",
+          "$(-2,-5)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Inside, $x+3$ moves the point left 3, so $(1,4)$ goes to $(-2,4)$. The negative sign flips it to $(-2,-4)$. Then adding 1 moves it up to $(-2,-3)$. Forgetting to flip gives $(-2,5)$.",
+        "misconceptions": [
+          "Forgets the reflection across the x-axis.",
+          "Moves right 3 instead of left 3.",
+          "Subtracts 1 instead of adding it after the flip."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "Which equation moves the graph of $y=f(x)$ left 4 units, flips it across the y-axis? Choose the one that matches only these steps in the order: shift left 4 first, then flip across the y-axis.",
+        "options": [
+          "$y=f(-(x+4))$",
+          "$y=f(-x+4)$",
+          "$y=-f(x+4)$",
+          "$y=f(-x-4)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Shift left 4 gives $f(x+4)$. Flipping across the y-axis replaces x with $-x$ everywhere, giving $f(-x+4)$ is wrong order-wise. Replacing x by $-x$ in $f(x+4)$ gives $f(-x+4)$.",
+        "misconceptions": [
+          "Treats this as the flip applied first.",
+          "Uses a negative outside, which flips across the x-axis.",
+          "Uses the wrong direction of shift."
+        ],
+        "difficulty": "advanced",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "a22540538585869de5405986fd839ad9",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

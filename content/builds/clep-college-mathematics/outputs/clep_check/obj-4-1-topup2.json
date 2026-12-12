@@ -1,0 +1,50 @@
+{
+  "item": "obj-4-1-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-percent-of-amount",
+        "prompt": "A worker earns $850 each week. She pays 12% of it for health insurance. How many dollars does she pay each week?",
+        "options": [
+          "$102",
+          "$70.83",
+          "$838",
+          "$1,020"
+        ],
+        "correct_index": 0,
+        "explanation": "The whole is $850 and the percent is 12%, which is 0.12 as a decimal. Multiply: $0.12\\times850=102$. The wrong answer $70.83 comes from dividing 850 by 12 instead of multiplying by the decimal.",
+        "misconceptions": [
+          "Divided the whole by 12 instead of multiplying by 0.12.",
+          "Subtracted 12 from 850 instead of finding 12% of it.",
+          "Used 1.2 instead of 0.12 by moving the decimal point only one place."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "0.12*850",
+          "options": [
+            "102",
+            "850/12",
+            "850-12",
+            "1.2*850"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "549027603c7e2653683c70d84e38ef1e",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

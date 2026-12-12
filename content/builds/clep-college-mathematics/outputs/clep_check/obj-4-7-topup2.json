@@ -1,0 +1,42 @@
+{
+  "item": "obj-4-7-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-compare-offers",
+        "prompt": "You want a savings account. Bank M pays 4.2% compounded quarterly. Bank N pays 4.3% compounded semiannually. Which account has the higher yield?",
+        "options": [
+          "Bank M, because it is compounded more often",
+          "Bank N, because its yield is about 4.35% and Bank M's is about 4.27%",
+          "Bank N, because 4.3% is larger than 4.2%, so no calculation is needed",
+          "They are equal, because the rates differ by only 0.1%"
+        ],
+        "correct_index": 1,
+        "explanation": "Bank M: $(1+0.042/4)^4-1\\approx 4.27\\%$. Bank N: $(1+0.043/2)^2-1\\approx 4.35\\%$. Bank N has the higher yield. Choosing Bank M only because it compounds more often ignores that the rate gap is larger than the compounding gain.",
+        "misconceptions": [
+          "Thinks more frequent compounding always wins, without computing the yields",
+          "Compares nominal rates only and skips the conversion to effective rates",
+          "Thinks a small nominal gap means equal yields"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "cd8f9cd72dc4880e28d3fe904d636d94",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

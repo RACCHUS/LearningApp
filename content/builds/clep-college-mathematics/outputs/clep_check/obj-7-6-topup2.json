@@ -1,0 +1,73 @@
+{
+  "item": "obj-7-6-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "alg-scientific-notation",
+        "prompt": "A factory makes $7\\times10^{3}$ bolts each hour. In a year the factory runs $1.2\\times10^{3}$ hours. How many bolts does it make in a year, in scientific notation?",
+        "options": [
+          "$8.4\\times10^{6}$",
+          "$8.4\\times10^{9}$",
+          "$84\\times10^{5}$",
+          "$5.8\\times10^{0}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply the coefficients: $7\\times1.2=8.4$. Add the exponents: $3+3=6$. The result is $8.4\\times10^{6}$, and the coefficient is already between 1 and 10. Writing $8.4\\times10^{9}$ comes from multiplying the exponents instead of adding them.",
+        "misconceptions": [
+          "Multiplied the exponents (3 times 3 = 9) instead of adding them.",
+          "Did not fix the form: the coefficient 84 is not between 1 and 10, and the exponent is also wrong.",
+          "Subtracted the coefficients and the exponents instead of multiplying and adding."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "7*1.2",
+          "options": [
+            "8.4",
+            "8.4",
+            "84",
+            "5.8"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sci-notation-compare",
+        "prompt": "A bacterium has mass $2.5\\times10^{-12}$ grams. A cell has mass $9.1\\times10^{-13}$ grams. A dust speck has mass $4.0\\times10^{-11}$ grams. Which list is in order from largest to smallest mass?",
+        "options": [
+          "dust speck, bacterium, cell",
+          "cell, bacterium, dust speck",
+          "bacterium, dust speck, cell",
+          "dust speck, cell, bacterium"
+        ],
+        "correct_index": 0,
+        "explanation": "Compare exponents first. The exponent $-11$ is the largest, then $-12$, then $-13$. So the order from largest is dust speck, bacterium, cell. Putting the cell above the bacterium comes from looking only at the coefficient 9.1.",
+        "misconceptions": [
+          "This is smallest to largest, not largest to smallest.",
+          "Placed the dust speck in the middle by mixing up how negative exponents compare.",
+          "Compared only the coefficients, so 9.1 looked larger than 2.5."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      }
+    ]
+  },
+  "status": "failed",
+  "problems": [
+    "items[0]: SymPy: options 0 and 1 are equal"
+  ],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "35212d62c1a7ee1dc52e2061e6cdcade",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}

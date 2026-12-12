@@ -1,0 +1,42 @@
+{
+  "item": "obj-1-1-topup2",
+  "output": {
+    "items": [
+      {
+        "concept_slug": "math-equation-solutions-from-graph",
+        "prompt": "A graph of $f$ is a curve. A graph of $g$ is a straight line. The two graphs cross at the points $(1,6)$ and $(5,2)$. What are all the solutions of $f(x)=g(x)$?",
+        "options": [
+          "$x=1$ and $x=5$",
+          "$x=6$ and $x=2$",
+          "$x=1$ only",
+          "$x=4$"
+        ],
+        "correct_index": 0,
+        "explanation": "A solution of $f(x)=g(x)$ is the x-value where the graphs cross. The crossings are at $x=1$ and $x=5$. The y-values 6 and 2 are the outputs, not the solutions.",
+        "misconceptions": [
+          "Reads the y-values of the crossing points instead of the x-values.",
+          "Counts only the first crossing and misses the second one.",
+          "Subtracts the two x-values instead of reading them."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_check",
+    "pack_version": 2,
+    "fingerprint": "a4da0211cf16ff97dae93b1abb7158be",
+    "batch": "2c5cbcec-6309-408d-b862-90e9792bb1eb",
+    "generated_on": "2026-12-12",
+    "review_status": "pending"
+  }
+}
