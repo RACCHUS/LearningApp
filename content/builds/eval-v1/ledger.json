@@ -1,7 +1,296 @@
 {
-  "batches": [],
+  "batches": [
+    {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+      "cost_micros": 41641,
+      "imported_on": "2026-12-11",
+      "not_billed": 0,
+      "succeeded": 20
+    }
+  ],
   "items": {
+    "blind_answer:career-customer-complaint": {
+      "custom_id": "blind_answer-v1-career-customer-complaint",
+      "fingerprint": "cc1900e50e73a714c9cf3d96c778b74f",
+      "inputs": {
+        "options": "0. Offer a refund right away so she will calm down\n1. Explain why the order was late so she understands\n2. Listen fully to her, then say you understand she is frustrated\n3. Tell her you will check on it and move to the next customer",
+        "prompt": "A customer comes to the counter upset. Her order arrived late and she is speaking loudly. What should you do first?"
+      },
+      "item": "career-customer-complaint",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:career-osha-right-to-know": {
+      "custom_id": "blind_answer-v1-career-osha-right-to-know",
+      "fingerprint": "7df3bae514a95246ed720a07484888a1",
+      "inputs": {
+        "options": "0. Tell her about the hazards of the chemicals she works with\n1. Ask her to find out about the chemicals on her own\n2. Tell her only if a chemical has already hurt someone\n3. Give her safety information only if she pays for it",
+        "prompt": "Maria starts a new job at a cleaning company. She will use strong chemicals every day. What is her employer required to do?"
+      },
+      "item": "career-osha-right-to-know",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:career-pay-stub": {
+      "custom_id": "blind_answer-v1-career-pay-stub",
+      "fingerprint": "7d628691be4b3f335920e2abb328b712",
+      "inputs": {
+        "options": "0. $\\$400$\n1. $\\$600$\n2. $\\$100$\n3. $\\$500$",
+        "prompt": "Maria's pay stub shows gross pay of $\\$500$ and total deductions of $\\$100$. What is her net pay?"
+      },
+      "item": "career-pay-stub",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:career-resume-bullets": {
+      "custom_id": "blind_answer-v1-career-resume-bullets",
+      "fingerprint": "c470662824f6648f2b5a2397c18c55e4",
+      "inputs": {
+        "options": "0. Responsible for helping customers at the cafe\n1. Served customers quickly and with a smile\n2. Served about 80 customers each shift\n3. Was a hard worker who served many customers",
+        "prompt": "Mia worked at a cafe. She wants a resume bullet that shows a clear result. Which bullet is the strongest?"
+      },
+      "item": "career-resume-bullets",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:career-star-method": {
+      "custom_id": "blind_answer-v1-career-star-method",
+      "fingerprint": "1cf5a89b579945f25c50528acab089fc",
+      "inputs": {
+        "options": "0. Describe a real past example and end with the result\n1. Explain how you would handle the problem in the future\n2. List your best skills and say you are a hard worker\n3. Describe a real past example and stop after your actions",
+        "prompt": "An interviewer asks, \"Tell me about a time you solved a problem at work.\" You want to use the STAR method. Which plan fits STAR?"
+      },
+      "item": "career-star-method",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:concept-classical-conditioning": {
+      "custom_id": "blind_answer-v1-concept-classical-conditioning",
+      "fingerprint": "e937e7a9eaf63c92fd05f81113f3486a",
+      "inputs": {
+        "options": "0. The bell\n1. The food\n2. The drooling\n3. The dog's hunger",
+        "prompt": "A dog hears a bell every time it is given food. After many pairings, the dog drools when it hears the bell, even with no food. In this example, what is the conditioned stimulus?"
+      },
+      "item": "concept-classical-conditioning",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:concept-credit-utilization": {
+      "custom_id": "blind_answer-v1-concept-credit-utilization",
+      "fingerprint": "72ee3e05a8642d0eef562b37213872de",
+      "inputs": {
+        "options": "0. 25%\n1. 75%\n2. 400%\n3. $500",
+        "prompt": "Maria has one credit card with a limit of $2,000. Her balance is now $500. What is her credit utilization?"
+      },
+      "item": "concept-credit-utilization",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:concept-photosynthesis": {
+      "custom_id": "blind_answer-v1-concept-photosynthesis",
+      "fingerprint": "e450e505aa55661a25d1e51cc787383a",
+      "inputs": {
+        "options": "0. Light energy, water and carbon dioxide\n1. Light energy, sugar and oxygen\n2. Water, oxygen and sugar\n3. Carbon dioxide, sugar and light energy",
+        "prompt": "Which list shows what a plant needs for photosynthesis?"
+      },
+      "item": "concept-photosynthesis",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:concept-separation-of-powers": {
+      "custom_id": "blind_answer-v1-concept-separation-of-powers",
+      "fingerprint": "8e48603219bb72adbb90aa6fc1f1a51f",
+      "inputs": {
+        "options": "0. Congress, the legislative branch\n1. The President, the executive branch\n2. The federal courts, the judicial branch\n3. The President and the courts together",
+        "prompt": "A new federal law says that all large cities must have clean drinking water. Which branch of the federal government writes this law?"
+      },
+      "item": "concept-separation-of-powers",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:concept-supply-demand": {
+      "custom_id": "blind_answer-v1-concept-supply-demand",
+      "fingerprint": "a72f8ed74356aba9836bda36a042f408",
+      "inputs": {
+        "options": "0. It will rise, because there is a shortage of pumpkins.\n1. It will fall, because there is a shortage of pumpkins.\n2. It will fall, because there is a surplus of pumpkins.\n3. It will stay the same, because the farmer set the price.",
+        "prompt": "At a weekend market, a farmer brings 100 pumpkins and sells them at $\\$4$ each. By noon, shoppers want to buy 150 pumpkins at that price. What is likely to happen to the price?"
+      },
+      "item": "concept-supply-demand",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:math-linear-equation": {
+      "custom_id": "blind_answer-v1-math-linear-equation",
+      "fingerprint": "3e199c0538ceec4734147bfd548b8a4c",
+      "inputs": {
+        "options": "0. $x = 5$\n1. $x = 25/3$\n2. $x = 15$\n3. $x = 3$",
+        "prompt": "Solve for $x$: $3x + 5 = 20$"
+      },
+      "item": "math-linear-equation",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:math-median": {
+      "custom_id": "blind_answer-v1-math-median",
+      "fingerprint": "cb24943a15b164a79577d50f21bdb02d",
+      "inputs": {
+        "options": "0. The mean is 20 and is greater than the median of 12.\n1. The mean is 12 and is the same as the median of 12.\n2. The mean is 20 and is less than the median of 14.\n3. The mean is 52 and is greater than the median of 12.",
+        "prompt": "Five friends each report how many hours they worked last week: 10, 12, 12, 14, and 52. Which statement is true?"
+      },
+      "item": "math-median",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:math-percent": {
+      "custom_id": "blind_answer-v1-math-percent",
+      "fingerprint": "df967352d8dac55b12b6783e35a07455",
+      "inputs": {
+        "options": "0. $\\$51$\n1. $\\$45$\n2. $\\$9$\n3. $\\$69$",
+        "prompt": "A pair of shoes costs $\\$60$. The store takes $15\\%$ off the price. What is the new price?"
+      },
+      "item": "math-percent",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:math-probability": {
+      "custom_id": "blind_answer-v1-math-probability",
+      "fingerprint": "f5970d5b77cb12d9abe774c7c21e4a86",
+      "inputs": {
+        "options": "0. $\\frac{2}{3}$\n1. $\\frac{1}{3}$\n2. $\\frac{5}{6}$\n3. $\\frac{1}{6}$",
+        "prompt": "A fair six-sided die is rolled once. What is the probability that the number rolled is NOT a 5 or a 6?"
+      },
+      "item": "math-probability",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:math-simple-interest": {
+      "custom_id": "blind_answer-v1-math-simple-interest",
+      "fingerprint": "8dca3c69906236efb0256adb1e0a7728",
+      "inputs": {
+        "options": "0. $\\$2{,}360$\n1. $\\$360$\n2. $\\$2{,}120$\n3. $\\$2{,}006$",
+        "prompt": "Maria borrows $\\$2{,}000$ from a friend. The simple interest rate is $6\\%$ per year. She pays it all back after 3 years. How much does she pay back in total?"
+      },
+      "item": "math-simple-interest",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:software-absolute-reference": {
+      "custom_id": "blind_answer-v1-software-absolute-reference",
+      "fingerprint": "efc7cafdd770342b828b91bc2a42aaf0",
+      "inputs": {
+        "options": "0. Change A1 to $A$1, so it is =B2*$A$1\n1. Change B2 to $B$2, so it is =$B$2*A1\n2. Leave A1 as it is, because copied formulas keep every cell\n3. Change A1 to A$2, so it is =B2*A$2",
+        "prompt": "Mia types the formula =B2*A1 in cell C2. She then copies it down to cell C3. She wants every row to keep using the tax rate in A1. What should she change in the formula before copying it?"
+      },
+      "item": "software-absolute-reference",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:software-sheets-sharing": {
+      "custom_id": "blind_answer-v1-software-sheets-sharing",
+      "fingerprint": "86e4df548f6d14313b57e705173ee641",
+      "inputs": {
+        "options": "0. Viewer\n1. Commenter\n2. Editor\n3. Owner",
+        "prompt": "Maria shares her budget sheet with her friend Sam. She wants Sam to read it and write comments, but she does not want Sam to change any numbers. Which access should Maria give Sam?"
+      },
+      "item": "software-sheets-sharing",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:software-slide-master": {
+      "custom_id": "blind_answer-v1-software-slide-master",
+      "fingerprint": "ed2894b2c923687d85e3dbf958af0a10",
+      "inputs": {
+        "options": "0. Copy the logo and paste it onto each slide by hand\n1. Place the logo once on the slide master\n2. Place the logo on the first slide only\n3. Place the logo on one layout and hope other slides match",
+        "prompt": "Mei is making a 40-slide deck for her team. She wants the company logo to appear in the same corner of every slide. What is the best way to do this?"
+      },
+      "item": "software-slide-master",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:software-sum-function": {
+      "custom_id": "blind_answer-v1-software-sum-function",
+      "fingerprint": "a93c7afd28fac6f14667ec61cf160bf5",
+      "inputs": {
+        "options": "0. =SUM(B2:B6)\n1. =SUM(B2:B5)\n2. =SUM(B3:B5)\n3. =SUM(B2,B6)",
+        "prompt": "A sheet has numbers in cells B2, B3, B4, B5 and B6. Which formula adds all five numbers?"
+      },
+      "item": "software-sum-function",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
+    "blind_answer:software-word-styles": {
+      "custom_id": "blind_answer-v1-software-word-styles",
+      "fingerprint": "55a536ad3753f42aa25a7a766769427f",
+      "inputs": {
+        "options": "0. Make the titles bold and increase the font size\n1. Apply a heading style, such as Heading 1, to each title\n2. Type the titles again at the top of the document\n3. Apply the Normal style to each title",
+        "prompt": "Mia is writing a report in Word. She wants Word to build a table of contents for her. What should she do with her section titles?"
+      },
+      "item": "software-word-styles",
+      "model": "claude-haiku-5-5",
+      "pack": "blind_answer",
+      "pack_version": 1,
+      "request_file": "requests/blind_answer-v1-1.json",
+      "status": "pending"
+    },
     "practice_mcq:career-customer-complaint": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-career-customer-complaint",
       "fingerprint": "5cf830d7102a8010679894893d2e3ab3",
       "inputs": {
@@ -17,12 +306,15 @@
       },
       "item": "career-customer-complaint",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:career-osha-right-to-know": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-career-osha-right-to-know",
       "fingerprint": "eaae724fb9224ec42bbf885c1826f925",
       "inputs": {
@@ -37,12 +329,15 @@
       },
       "item": "career-osha-right-to-know",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:career-pay-stub": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-career-pay-stub",
       "fingerprint": "ab583da8a0a2f235237c074dc83173ce",
       "inputs": {
@@ -58,12 +353,15 @@
       },
       "item": "career-pay-stub",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:career-resume-bullets": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-career-resume-bullets",
       "fingerprint": "32e24ec48c8b9e4e6e095df423bf4f0d",
       "inputs": {
@@ -78,12 +376,15 @@
       },
       "item": "career-resume-bullets",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:career-star-method": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-career-star-method",
       "fingerprint": "273fca0ea2ddae029520b37f76d5bda4",
       "inputs": {
@@ -98,12 +399,15 @@
       },
       "item": "career-star-method",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:concept-classical-conditioning": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-concept-classical-conditioning",
       "fingerprint": "1f4c5b6a8f6395700e369a9e819717cf",
       "inputs": {
@@ -119,12 +423,15 @@
       },
       "item": "concept-classical-conditioning",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:concept-credit-utilization": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-concept-credit-utilization",
       "fingerprint": "5dc5f19073337f393072ded410bc3588",
       "inputs": {
@@ -140,12 +447,15 @@
       },
       "item": "concept-credit-utilization",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:concept-photosynthesis": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-concept-photosynthesis",
       "fingerprint": "af127ab0cd2cd5ab7a46fb4a9a9d74cc",
       "inputs": {
@@ -161,12 +471,15 @@
       },
       "item": "concept-photosynthesis",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:concept-separation-of-powers": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-concept-separation-of-powers",
       "fingerprint": "b37325241ece9e85199a03ed63997e1c",
       "inputs": {
@@ -183,12 +496,15 @@
       },
       "item": "concept-separation-of-powers",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:concept-supply-demand": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-concept-supply-demand",
       "fingerprint": "90ec2e9f692614520d44bdc24f0609bd",
       "inputs": {
@@ -203,12 +519,15 @@
       },
       "item": "concept-supply-demand",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:math-linear-equation": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-math-linear-equation",
       "fingerprint": "dc3a491a415459d4b1d6bd2effa2a3b3",
       "inputs": {
@@ -223,12 +542,15 @@
       },
       "item": "math-linear-equation",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:math-median": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-math-median",
       "fingerprint": "c396f26d6b8a366a978ab1c0f64b5b0d",
       "inputs": {
@@ -244,12 +566,15 @@
       },
       "item": "math-median",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:math-percent": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-math-percent",
       "fingerprint": "a7b1814562797b434eb6f76b3d20bb27",
       "inputs": {
@@ -264,12 +589,15 @@
       },
       "item": "math-percent",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:math-probability": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-math-probability",
       "fingerprint": "791c3ddb845d11a2403f96c29dfc1b63",
       "inputs": {
@@ -285,12 +613,15 @@
       },
       "item": "math-probability",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:math-simple-interest": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-math-simple-interest",
       "fingerprint": "670eb470a194f8ffe64a8dbf05353cb4",
       "inputs": {
@@ -305,12 +636,15 @@
       },
       "item": "math-simple-interest",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:software-absolute-reference": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-software-absolute-reference",
       "fingerprint": "03486359f1aec9367ef83fc763319eda",
       "inputs": {
@@ -326,12 +660,15 @@
       },
       "item": "software-absolute-reference",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:software-sheets-sharing": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-software-sheets-sharing",
       "fingerprint": "598c4ac2db559ac0c55cbd76953bdf68",
       "inputs": {
@@ -346,12 +683,15 @@
       },
       "item": "software-sheets-sharing",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:software-slide-master": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-software-slide-master",
       "fingerprint": "cbd0fe9a7c2d9e0dad0423666a6590e9",
       "inputs": {
@@ -366,12 +706,15 @@
       },
       "item": "software-slide-master",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:software-sum-function": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-software-sum-function",
       "fingerprint": "6d13f0f43ef129b5acc576b953bab5b7",
       "inputs": {
@@ -386,12 +729,15 @@
       },
       "item": "software-sum-function",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:software-word-styles": {
+      "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
       "custom_id": "practice_mcq-v1-software-word-styles",
       "fingerprint": "d20fa8442874ec959e7006398ce21f93",
       "inputs": {
@@ -407,10 +753,12 @@
       },
       "item": "software-word-styles",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "practice_mcq",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/practice_mcq-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     }
   }
 }

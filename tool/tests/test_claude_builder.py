@@ -220,6 +220,21 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(any("are equal" in p for p in self.problems(
             verify={"expression": "60", "options": ["60", "Rational(120,2)", "20", "100"]})))
 
+    def test_repair_drops_only_the_keyed_slot(self):
+        for slot in ["", "This is the correct option.", "Not a mistake; this is the correct answer"]:
+            out = practice_output(misconceptions=[slot, "a", "b", "c"])
+            self.assertEqual(len(cb.repair_output(self.pack, out)), 1)
+            self.assertEqual(out["misconceptions"], ["a", "b", "c"])
+            self.assertEqual(cb.run_checks(self.pack, out, ITEM_INPUTS), [])
+        # A real note in the keyed slot, the wrong length or a good item: left alone.
+        for notes in [["x", "a", "b", "c"], ["", "a"], ["a", "b", "c"]]:
+            out = practice_output(misconceptions=list(notes))
+            self.assertEqual(cb.repair_output(self.pack, out), [])
+            self.assertEqual(out["misconceptions"], notes)
+        out = practice_output(correct_index=2, misconceptions=["a", "b", "", "c"])
+        cb.repair_output(self.pack, out)
+        self.assertEqual(out["misconceptions"], ["a", "b", "c"])
+
     def test_sympy_refuses_code(self):
         for text in ["__import__('os').system('x')", "open('f')", "x + 1", "lambda: 1", "1; 2"]:
             with self.assertRaises(ValueError, msg=text):
@@ -231,6 +246,54 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(cb.schema_problems({**practice_output(), "extra": 1}, schema))
         self.assertTrue(cb.schema_problems(practice_output(correct_index=7), schema))
         self.assertTrue(cb.schema_problems(practice_output(verify={"expression": 1, "options": []}), schema))
+
+
+class BlueprintCheckTest(unittest.TestCase):
+    INPUTS = {"exam": "E", "domain": "Geometry", "weight": "10%",
+              "facts": ["F1. Triangles", "F2. Circles", "F3. Applications", "C1. Calculator allowed"]}
+
+    def output(self, **changes):
+        out = {"domain": "Geometry", "description": "d", "notes": "", "objectives": [
+            {"title": "Find triangle areas", "description": "d", "importance": "core", "support": ["F1", "C1"]},
+            {"title": "Find circle areas", "description": "d", "importance": "core", "support": ["F2"]},
+            {"title": "Solve shape word problems", "description": "d", "importance": "recommended",
+             "support": ["F3", "F1"]},
+        ]}
+        out.update(changes)
+        return out
+
+    def problems(self, out):
+        pack = cb.find_pack("clep_blueprint")
+        self.assertEqual(cb.schema_problems(out, pack["output_schema"]), [])
+        return cb.run_checks(pack, out, self.INPUTS)
+
+    def test_good_blueprint_passes(self):
+        self.assertEqual(self.problems(self.output()), [])
+
+    def test_each_check(self):
+        self.assertIn("domain is not the domain that was given", self.problems(self.output(domain="Shapes")))
+        objectives = self.output()["objectives"]
+        self.assertIn("objectives: 2, expected 3 to 10", self.problems(self.output(objectives=objectives[:2])))
+        missing = [dict(o) for o in objectives]
+        missing[1]["support"] = ["F1"]
+        self.assertIn("outline lines no objective covers: ['F2']", self.problems(self.output(objectives=missing)))
+        unknown = [dict(o) for o in objectives]
+        unknown[0]["support"] = ["F9"]
+        self.assertTrue(any("not given: ['F9']" in p for p in self.problems(self.output(objectives=unknown))))
+        empty = [dict(o) for o in objectives]
+        empty[2]["support"] = []
+        self.assertIn("objectives[2] names no outline line", self.problems(self.output(objectives=empty)))
+        twice = [dict(o) for o in objectives]
+        twice[1]["title"] = " find TRIANGLE areas "
+        self.assertIn("two objectives have the same title", self.problems(self.output(objectives=twice)))
+
+    def test_college_math_inputs_follow_the_official_outline(self):
+        items = cb.load_items(ROOT / "content/builds/clep-college-mathematics/inputs/clep_blueprint.yaml")
+        self.assertEqual(len(items), 7)
+        self.assertEqual(sum(int(i["inputs"]["weight"].rstrip("%")) for i in items), 100)
+        for item in items:
+            self.assertTrue(any(f.startswith("F1. ") for f in item["inputs"]["facts"]), item["id"])
+            self.assertTrue(any(f.startswith("F") and "Applications" in f for f in item["inputs"]["facts"]))
 
 
 class _Handler(http.server.BaseHTTPRequestHandler):

@@ -1,0 +1,38 @@
+{
+  "item": "career-osha-right-to-know",
+  "output": {
+    "prompt": "Maria starts a new job at a cleaning company. She will use strong chemicals every day. What is her employer required to do?",
+    "options": [
+      "Tell her about the hazards of the chemicals she works with",
+      "Ask her to find out about the chemicals on her own",
+      "Tell her only if a chemical has already hurt someone",
+      "Give her safety information only if she pays for it"
+    ],
+    "correct_index": 0,
+    "explanation": "U.S. employers must tell workers about hazardous chemicals they work with. This is part of your basic safety rights. Waiting until someone is hurt is a common mistake, but the employer must share this information before there is a problem.",
+    "misconceptions": [
+      "Thinks workers must research chemical hazards themselves",
+      "Thinks the employer only has to share information after an injury",
+      "Thinks safety information is an extra service that workers must pay for"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "application",
+    "support": [
+      "F1"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "eaae724fb9224ec42bbf885c1826f925",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

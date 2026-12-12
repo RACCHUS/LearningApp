@@ -1,0 +1,41 @@
+{
+  "item": "career-star-method",
+  "output": {
+    "prompt": "An interviewer asks, \"Tell me about a time you solved a problem at work.\" You want to use the STAR method. Which plan fits STAR?",
+    "options": [
+      "Describe a real past example and end with the result",
+      "Explain how you would handle the problem in the future",
+      "List your best skills and say you are a hard worker",
+      "Describe a real past example and stop after your actions"
+    ],
+    "correct_index": 0,
+    "explanation": "STAR means Situation, Task, Action, Result. A STAR answer tells a real past example and ends with what happened as a result. Stopping after your actions is tempting, but it leaves out the Result, the last step.",
+    "misconceptions": [
+      "Used an imagined future example instead of a real past one",
+      "Gave a general list of skills instead of a story with steps",
+      "Left out the Result, so the answer is incomplete"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "understanding",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "dropped the keyed option's misconception slot (one note per option was written)"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "273fca0ea2ddae029520b37f76d5bda4",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

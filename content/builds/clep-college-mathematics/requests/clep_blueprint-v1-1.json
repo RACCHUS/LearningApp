@@ -1,0 +1,614 @@
+{
+  "label": "college math blueprint",
+  "requests": [
+    {
+      "custom_id": "clep_blueprint-v1-algebra-and-functions",
+      "params": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 10000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You plan courses for LearningApp, a free learning app for adults. Many of them left school years\nago, some read English as a second language, and most study on a phone in short sessions. A course\nthat prepares for a credit-by-exam test is only fair to them if it covers what the exam covers, no\nmore and no less, in an order and at a size they can work through.\n\nYou are given one domain of an exam's official outline, written by the exam's publisher: each topic\nline is numbered F1, F2 and so on, and exam-wide context is numbered C1, C2 and so on. Your job is to\nturn that domain into objectives: the things a learner must be able to do to answer that domain's\nquestions. Later stages write lessons, practice and checks for each objective, so the objectives\ndecide what the whole course teaches.\n\nHow to write the objectives:\n- Cover every F line. Each F line must be named in the `support` of at least one objective, because\n  an uncovered line is a part of the exam the course would never teach. Lines such as\n  \"Applications\" mean word problems and real situations across the domain's topics: cover them by\n  folding applied work into the objectives they apply to, or by one applications objective.\n- Stay inside the outline. Do not add topics the F lines do not name, even if they are usually\n  taught nearby, because time spent on them is time taken from what is tested. Where a C line limits\n  a topic (for example a list of function types, or \"conceptual questions only\"), respect it and say\n  so in the description.\n- Make each objective a size that two to four short lessons can teach. Split a long F line that\n  lists several skills into more than one objective when the skills are learned separately (for\n  example simple interest and compound interest), and join short lines that are learned together.\n  Most domains need four to eight objectives.\n- Order the objectives so that each builds only on earlier ones, as a learner should meet them.\n- Write the title as a plain action a learner does (\"Find the mean, median, mode and range of a data\n  set\"), not a topic name (\"Statistics\"). Write the description in one or two plain sentences that\n  say what is included and what the exam expects, at about an 8th-grade reading level.\n- Mark an objective `core` when many exam questions depend on it or later objectives build on it,\n  and `recommended` when it is narrower. Most objectives are core.\n- The exam asks routine problems and nonroutine problems in about equal parts (see the C lines), so\n  describe each objective in a way that allows both: carrying out the skill, and choosing and using\n  it in an unfamiliar situation.\n- Use `notes` for anything in the outline that is unclear or that a reviewer should decide, such as\n  a line that could belong to two domains. Leave it empty when there is nothing to raise.\n\nBefore you finish, check that every F line is in some objective's `support`, that no objective\nteaches a topic outside the F lines, that each description honours the C-line limits, and that the\norder builds up.\n\n<examples>\n<example label=\"good (one objective from a statistics domain)\">\n{\"title\": \"Find and compare the mean, median, mode and range of a data set\",\n \"description\": \"Compute each summary from a list or table of values, and explain which one describes the data best when there is an unusually large or small value.\",\n \"importance\": \"core\", \"support\": [\"F2\", \"F4\"]}\n</example>\n<example label=\"bad (what is wrong - a topic name instead of an action, a topic the outline does not name, and no support)\">\n{\"title\": \"Statistics\", \"description\": \"Learn statistics, including regression lines and hypothesis tests.\", \"importance\": \"core\", \"support\": []}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Solving equations, linear inequalities, and systems of linear equations by analytic and graphical methods\nF2. Interpretation, representation, and evaluation of functions: numerical, graphical, symbolic, and descriptive methods\nF3. Graphs of functions: translations, horizontal and vertical reflections, and symmetry about the x-axis, the y-axis, and the origin\nF4. Linear and exponential growth\nF5. Applications (word problems and real situations using this domain's topics)\nC1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.\nC2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).\nC3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.\nC4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.\nC5. Types of functions considered in this domain: linear, polynomial, radical, exponential, logarithmic, and piecewise defined.\n</facts>\n\nExam: CLEP College Mathematics (College Board)\nDomain: Algebra and Functions (about 20% of the exam)\n\nTurn this domain into objectives, using only the outline lines above. Set `domain` to the domain name\nexactly as given."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "objectives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "importance": {
+                        "type": "string",
+                        "enum": [
+                          "core",
+                          "recommended"
+                        ]
+                      },
+                      "support": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description",
+                      "importance",
+                      "support"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "notes": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain",
+                "description",
+                "objectives",
+                "notes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_blueprint-v1-counting-and-probability",
+      "params": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 10000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You plan courses for LearningApp, a free learning app for adults. Many of them left school years\nago, some read English as a second language, and most study on a phone in short sessions. A course\nthat prepares for a credit-by-exam test is only fair to them if it covers what the exam covers, no\nmore and no less, in an order and at a size they can work through.\n\nYou are given one domain of an exam's official outline, written by the exam's publisher: each topic\nline is numbered F1, F2 and so on, and exam-wide context is numbered C1, C2 and so on. Your job is to\nturn that domain into objectives: the things a learner must be able to do to answer that domain's\nquestions. Later stages write lessons, practice and checks for each objective, so the objectives\ndecide what the whole course teaches.\n\nHow to write the objectives:\n- Cover every F line. Each F line must be named in the `support` of at least one objective, because\n  an uncovered line is a part of the exam the course would never teach. Lines such as\n  \"Applications\" mean word problems and real situations across the domain's topics: cover them by\n  folding applied work into the objectives they apply to, or by one applications objective.\n- Stay inside the outline. Do not add topics the F lines do not name, even if they are usually\n  taught nearby, because time spent on them is time taken from what is tested. Where a C line limits\n  a topic (for example a list of function types, or \"conceptual questions only\"), respect it and say\n  so in the description.\n- Make each objective a size that two to four short lessons can teach. Split a long F line that\n  lists several skills into more than one objective when the skills are learned separately (for\n  example simple interest and compound interest), and join short lines that are learned together.\n  Most domains need four to eight objectives.\n- Order the objectives so that each builds only on earlier ones, as a learner should meet them.\n- Write the title as a plain action a learner does (\"Find the mean, median, mode and range of a data\n  set\"), not a topic name (\"Statistics\"). Write the description in one or two plain sentences that\n  say what is included and what the exam expects, at about an 8th-grade reading level.\n- Mark an objective `core` when many exam questions depend on it or later objectives build on it,\n  and `recommended` when it is narrower. Most objectives are core.\n- The exam asks routine problems and nonroutine problems in about equal parts (see the C lines), so\n  describe each objective in a way that allows both: carrying out the skill, and choosing and using\n  it in an unfamiliar situation.\n- Use `notes` for anything in the outline that is unclear or that a reviewer should decide, such as\n  a line that could belong to two domains. Leave it empty when there is nothing to raise.\n\nBefore you finish, check that every F line is in some objective's `support`, that no objective\nteaches a topic outside the F lines, that each description honours the C-line limits, and that the\norder builds up.\n\n<examples>\n<example label=\"good (one objective from a statistics domain)\">\n{\"title\": \"Find and compare the mean, median, mode and range of a data set\",\n \"description\": \"Compute each summary from a list or table of values, and explain which one describes the data best when there is an unusually large or small value.\",\n \"importance\": \"core\", \"support\": [\"F2\", \"F4\"]}\n</example>\n<example label=\"bad (what is wrong - a topic name instead of an action, a topic the outline does not name, and no support)\">\n{\"title\": \"Statistics\", \"description\": \"Learn statistics, including regression lines and hypothesis tests.\", \"importance\": \"core\", \"support\": []}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Counting problems: the multiplication rule, combinations, and permutations\nF2. Probability: union, intersection, independent events, mutually exclusive events, complementary events, conditional probabilities, and expected value\nF3. Applications (word problems and real situations using this domain's topics)\nC1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.\nC2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).\nC3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.\nC4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.\n</facts>\n\nExam: CLEP College Mathematics (College Board)\nDomain: Counting and Probability (about 10% of the exam)\n\nTurn this domain into objectives, using only the outline lines above. Set `domain` to the domain name\nexactly as given."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "objectives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "importance": {
+                        "type": "string",
+                        "enum": [
+                          "core",
+                          "recommended"
+                        ]
+                      },
+                      "support": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description",
+                      "importance",
+                      "support"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "notes": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain",
+                "description",
+                "objectives",
+                "notes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_blueprint-v1-data-analysis-and-statistics",
+      "params": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 10000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You plan courses for LearningApp, a free learning app for adults. Many of them left school years\nago, some read English as a second language, and most study on a phone in short sessions. A course\nthat prepares for a credit-by-exam test is only fair to them if it covers what the exam covers, no\nmore and no less, in an order and at a size they can work through.\n\nYou are given one domain of an exam's official outline, written by the exam's publisher: each topic\nline is numbered F1, F2 and so on, and exam-wide context is numbered C1, C2 and so on. Your job is to\nturn that domain into objectives: the things a learner must be able to do to answer that domain's\nquestions. Later stages write lessons, practice and checks for each objective, so the objectives\ndecide what the whole course teaches.\n\nHow to write the objectives:\n- Cover every F line. Each F line must be named in the `support` of at least one objective, because\n  an uncovered line is a part of the exam the course would never teach. Lines such as\n  \"Applications\" mean word problems and real situations across the domain's topics: cover them by\n  folding applied work into the objectives they apply to, or by one applications objective.\n- Stay inside the outline. Do not add topics the F lines do not name, even if they are usually\n  taught nearby, because time spent on them is time taken from what is tested. Where a C line limits\n  a topic (for example a list of function types, or \"conceptual questions only\"), respect it and say\n  so in the description.\n- Make each objective a size that two to four short lessons can teach. Split a long F line that\n  lists several skills into more than one objective when the skills are learned separately (for\n  example simple interest and compound interest), and join short lines that are learned together.\n  Most domains need four to eight objectives.\n- Order the objectives so that each builds only on earlier ones, as a learner should meet them.\n- Write the title as a plain action a learner does (\"Find the mean, median, mode and range of a data\n  set\"), not a topic name (\"Statistics\"). Write the description in one or two plain sentences that\n  say what is included and what the exam expects, at about an 8th-grade reading level.\n- Mark an objective `core` when many exam questions depend on it or later objectives build on it,\n  and `recommended` when it is narrower. Most objectives are core.\n- The exam asks routine problems and nonroutine problems in about equal parts (see the C lines), so\n  describe each objective in a way that allows both: carrying out the skill, and choosing and using\n  it in an unfamiliar situation.\n- Use `notes` for anything in the outline that is unclear or that a reviewer should decide, such as\n  a line that could belong to two domains. Leave it empty when there is nothing to raise.\n\nBefore you finish, check that every F line is in some objective's `support`, that no objective\nteaches a topic outside the F lines, that each description honours the C-line limits, and that the\norder builds up.\n\n<examples>\n<example label=\"good (one objective from a statistics domain)\">\n{\"title\": \"Find and compare the mean, median, mode and range of a data set\",\n \"description\": \"Compute each summary from a list or table of values, and explain which one describes the data best when there is an unusually large or small value.\",\n \"importance\": \"core\", \"support\": [\"F2\", \"F4\"]}\n</example>\n<example label=\"bad (what is wrong - a topic name instead of an action, a topic the outline does not name, and no support)\">\n{\"title\": \"Statistics\", \"description\": \"Learn statistics, including regression lines and hypothesis tests.\", \"importance\": \"core\", \"support\": []}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Data interpretation and representation: tables, bar graphs, line graphs, circle graphs, pie charts, scatterplots, and histograms\nF2. Numerical summaries of data: mean (average), median, mode, and range\nF3. Standard deviation and normal distribution (conceptual questions only)\nF4. Applications (word problems and real situations using this domain's topics)\nC1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.\nC2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).\nC3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.\nC4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.\n</facts>\n\nExam: CLEP College Mathematics (College Board)\nDomain: Data Analysis and Statistics (about 15% of the exam)\n\nTurn this domain into objectives, using only the outline lines above. Set `domain` to the domain name\nexactly as given."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "objectives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "importance": {
+                        "type": "string",
+                        "enum": [
+                          "core",
+                          "recommended"
+                        ]
+                      },
+                      "support": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description",
+                      "importance",
+                      "support"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "notes": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain",
+                "description",
+                "objectives",
+                "notes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_blueprint-v1-financial-mathematics",
+      "params": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 10000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You plan courses for LearningApp, a free learning app for adults. Many of them left school years\nago, some read English as a second language, and most study on a phone in short sessions. A course\nthat prepares for a credit-by-exam test is only fair to them if it covers what the exam covers, no\nmore and no less, in an order and at a size they can work through.\n\nYou are given one domain of an exam's official outline, written by the exam's publisher: each topic\nline is numbered F1, F2 and so on, and exam-wide context is numbered C1, C2 and so on. Your job is to\nturn that domain into objectives: the things a learner must be able to do to answer that domain's\nquestions. Later stages write lessons, practice and checks for each objective, so the objectives\ndecide what the whole course teaches.\n\nHow to write the objectives:\n- Cover every F line. Each F line must be named in the `support` of at least one objective, because\n  an uncovered line is a part of the exam the course would never teach. Lines such as\n  \"Applications\" mean word problems and real situations across the domain's topics: cover them by\n  folding applied work into the objectives they apply to, or by one applications objective.\n- Stay inside the outline. Do not add topics the F lines do not name, even if they are usually\n  taught nearby, because time spent on them is time taken from what is tested. Where a C line limits\n  a topic (for example a list of function types, or \"conceptual questions only\"), respect it and say\n  so in the description.\n- Make each objective a size that two to four short lessons can teach. Split a long F line that\n  lists several skills into more than one objective when the skills are learned separately (for\n  example simple interest and compound interest), and join short lines that are learned together.\n  Most domains need four to eight objectives.\n- Order the objectives so that each builds only on earlier ones, as a learner should meet them.\n- Write the title as a plain action a learner does (\"Find the mean, median, mode and range of a data\n  set\"), not a topic name (\"Statistics\"). Write the description in one or two plain sentences that\n  say what is included and what the exam expects, at about an 8th-grade reading level.\n- Mark an objective `core` when many exam questions depend on it or later objectives build on it,\n  and `recommended` when it is narrower. Most objectives are core.\n- The exam asks routine problems and nonroutine problems in about equal parts (see the C lines), so\n  describe each objective in a way that allows both: carrying out the skill, and choosing and using\n  it in an unfamiliar situation.\n- Use `notes` for anything in the outline that is unclear or that a reviewer should decide, such as\n  a line that could belong to two domains. Leave it empty when there is nothing to raise.\n\nBefore you finish, check that every F line is in some objective's `support`, that no objective\nteaches a topic outside the F lines, that each description honours the C-line limits, and that the\norder builds up.\n\n<examples>\n<example label=\"good (one objective from a statistics domain)\">\n{\"title\": \"Find and compare the mean, median, mode and range of a data set\",\n \"description\": \"Compute each summary from a list or table of values, and explain which one describes the data best when there is an unusually large or small value.\",\n \"importance\": \"core\", \"support\": [\"F2\", \"F4\"]}\n</example>\n<example label=\"bad (what is wrong - a topic name instead of an action, a topic the outline does not name, and no support)\">\n{\"title\": \"Statistics\", \"description\": \"Learn statistics, including regression lines and hypothesis tests.\", \"importance\": \"core\", \"support\": []}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Percents, percent change, markups, discounts, taxes, profit, and loss\nF2. Interest: simple, compound, continuous interest, effective interest rate, effective annual yield or annual percentage rate (APR)\nF3. Present value and future value\nF4. Applications (word problems and real situations using this domain's topics)\nC1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.\nC2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).\nC3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.\nC4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.\n</facts>\n\nExam: CLEP College Mathematics (College Board)\nDomain: Financial Mathematics (about 20% of the exam)\n\nTurn this domain into objectives, using only the outline lines above. Set `domain` to the domain name\nexactly as given."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "objectives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "importance": {
+                        "type": "string",
+                        "enum": [
+                          "core",
+                          "recommended"
+                        ]
+                      },
+                      "support": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description",
+                      "importance",
+                      "support"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "notes": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain",
+                "description",
+                "objectives",
+                "notes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_blueprint-v1-geometry",
+      "params": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 10000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You plan courses for LearningApp, a free learning app for adults. Many of them left school years\nago, some read English as a second language, and most study on a phone in short sessions. A course\nthat prepares for a credit-by-exam test is only fair to them if it covers what the exam covers, no\nmore and no less, in an order and at a size they can work through.\n\nYou are given one domain of an exam's official outline, written by the exam's publisher: each topic\nline is numbered F1, F2 and so on, and exam-wide context is numbered C1, C2 and so on. Your job is to\nturn that domain into objectives: the things a learner must be able to do to answer that domain's\nquestions. Later stages write lessons, practice and checks for each objective, so the objectives\ndecide what the whole course teaches.\n\nHow to write the objectives:\n- Cover every F line. Each F line must be named in the `support` of at least one objective, because\n  an uncovered line is a part of the exam the course would never teach. Lines such as\n  \"Applications\" mean word problems and real situations across the domain's topics: cover them by\n  folding applied work into the objectives they apply to, or by one applications objective.\n- Stay inside the outline. Do not add topics the F lines do not name, even if they are usually\n  taught nearby, because time spent on them is time taken from what is tested. Where a C line limits\n  a topic (for example a list of function types, or \"conceptual questions only\"), respect it and say\n  so in the description.\n- Make each objective a size that two to four short lessons can teach. Split a long F line that\n  lists several skills into more than one objective when the skills are learned separately (for\n  example simple interest and compound interest), and join short lines that are learned together.\n  Most domains need four to eight objectives.\n- Order the objectives so that each builds only on earlier ones, as a learner should meet them.\n- Write the title as a plain action a learner does (\"Find the mean, median, mode and range of a data\n  set\"), not a topic name (\"Statistics\"). Write the description in one or two plain sentences that\n  say what is included and what the exam expects, at about an 8th-grade reading level.\n- Mark an objective `core` when many exam questions depend on it or later objectives build on it,\n  and `recommended` when it is narrower. Most objectives are core.\n- The exam asks routine problems and nonroutine problems in about equal parts (see the C lines), so\n  describe each objective in a way that allows both: carrying out the skill, and choosing and using\n  it in an unfamiliar situation.\n- Use `notes` for anything in the outline that is unclear or that a reviewer should decide, such as\n  a line that could belong to two domains. Leave it empty when there is nothing to raise.\n\nBefore you finish, check that every F line is in some objective's `support`, that no objective\nteaches a topic outside the F lines, that each description honours the C-line limits, and that the\norder builds up.\n\n<examples>\n<example label=\"good (one objective from a statistics domain)\">\n{\"title\": \"Find and compare the mean, median, mode and range of a data set\",\n \"description\": \"Compute each summary from a list or table of values, and explain which one describes the data best when there is an unusually large or small value.\",\n \"importance\": \"core\", \"support\": [\"F2\", \"F4\"]}\n</example>\n<example label=\"bad (what is wrong - a topic name instead of an action, a topic the outline does not name, and no support)\">\n{\"title\": \"Statistics\", \"description\": \"Learn statistics, including regression lines and hypothesis tests.\", \"importance\": \"core\", \"support\": []}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Properties of triangles and quadrilaterals: perimeter, area, similarity, and the Pythagorean theorem\nF2. Parallel and perpendicular lines\nF3. Properties of circles: circumference, area, central angles, inscribed angles, and sectors\nF4. Applications (word problems and real situations using this domain's topics)\nC1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.\nC2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).\nC3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.\nC4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.\n</facts>\n\nExam: CLEP College Mathematics (College Board)\nDomain: Geometry (about 10% of the exam)\n\nTurn this domain into objectives, using only the outline lines above. Set `domain` to the domain name\nexactly as given."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "objectives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "importance": {
+                        "type": "string",
+                        "enum": [
+                          "core",
+                          "recommended"
+                        ]
+                      },
+                      "support": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description",
+                      "importance",
+                      "support"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "notes": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain",
+                "description",
+                "objectives",
+                "notes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_blueprint-v1-logic-and-sets",
+      "params": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 10000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You plan courses for LearningApp, a free learning app for adults. Many of them left school years\nago, some read English as a second language, and most study on a phone in short sessions. A course\nthat prepares for a credit-by-exam test is only fair to them if it covers what the exam covers, no\nmore and no less, in an order and at a size they can work through.\n\nYou are given one domain of an exam's official outline, written by the exam's publisher: each topic\nline is numbered F1, F2 and so on, and exam-wide context is numbered C1, C2 and so on. Your job is to\nturn that domain into objectives: the things a learner must be able to do to answer that domain's\nquestions. Later stages write lessons, practice and checks for each objective, so the objectives\ndecide what the whole course teaches.\n\nHow to write the objectives:\n- Cover every F line. Each F line must be named in the `support` of at least one objective, because\n  an uncovered line is a part of the exam the course would never teach. Lines such as\n  \"Applications\" mean word problems and real situations across the domain's topics: cover them by\n  folding applied work into the objectives they apply to, or by one applications objective.\n- Stay inside the outline. Do not add topics the F lines do not name, even if they are usually\n  taught nearby, because time spent on them is time taken from what is tested. Where a C line limits\n  a topic (for example a list of function types, or \"conceptual questions only\"), respect it and say\n  so in the description.\n- Make each objective a size that two to four short lessons can teach. Split a long F line that\n  lists several skills into more than one objective when the skills are learned separately (for\n  example simple interest and compound interest), and join short lines that are learned together.\n  Most domains need four to eight objectives.\n- Order the objectives so that each builds only on earlier ones, as a learner should meet them.\n- Write the title as a plain action a learner does (\"Find the mean, median, mode and range of a data\n  set\"), not a topic name (\"Statistics\"). Write the description in one or two plain sentences that\n  say what is included and what the exam expects, at about an 8th-grade reading level.\n- Mark an objective `core` when many exam questions depend on it or later objectives build on it,\n  and `recommended` when it is narrower. Most objectives are core.\n- The exam asks routine problems and nonroutine problems in about equal parts (see the C lines), so\n  describe each objective in a way that allows both: carrying out the skill, and choosing and using\n  it in an unfamiliar situation.\n- Use `notes` for anything in the outline that is unclear or that a reviewer should decide, such as\n  a line that could belong to two domains. Leave it empty when there is nothing to raise.\n\nBefore you finish, check that every F line is in some objective's `support`, that no objective\nteaches a topic outside the F lines, that each description honours the C-line limits, and that the\norder builds up.\n\n<examples>\n<example label=\"good (one objective from a statistics domain)\">\n{\"title\": \"Find and compare the mean, median, mode and range of a data set\",\n \"description\": \"Compute each summary from a list or table of values, and explain which one describes the data best when there is an unusually large or small value.\",\n \"importance\": \"core\", \"support\": [\"F2\", \"F4\"]}\n</example>\n<example label=\"bad (what is wrong - a topic name instead of an action, a topic the outline does not name, and no support)\">\n{\"title\": \"Statistics\", \"description\": \"Learn statistics, including regression lines and hypothesis tests.\", \"importance\": \"core\", \"support\": []}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Logical operations and statements: conditional statements, conjunctions, disjunctions, negations, hypotheses, logical conclusions, converses, inverses, counterexamples, contrapositives, and logical equivalence\nF2. Set relationships, subsets, disjoint sets, equality of sets, and Venn diagrams\nF3. Operations on sets: union, intersection, and complement\nF4. Applications (word problems and real situations using this domain's topics)\nC1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.\nC2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).\nC3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.\nC4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.\n</facts>\n\nExam: CLEP College Mathematics (College Board)\nDomain: Logic and Sets (about 15% of the exam)\n\nTurn this domain into objectives, using only the outline lines above. Set `domain` to the domain name\nexactly as given."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "objectives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "importance": {
+                        "type": "string",
+                        "enum": [
+                          "core",
+                          "recommended"
+                        ]
+                      },
+                      "support": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description",
+                      "importance",
+                      "support"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "notes": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain",
+                "description",
+                "objectives",
+                "notes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_blueprint-v1-numbers",
+      "params": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 10000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You plan courses for LearningApp, a free learning app for adults. Many of them left school years\nago, some read English as a second language, and most study on a phone in short sessions. A course\nthat prepares for a credit-by-exam test is only fair to them if it covers what the exam covers, no\nmore and no less, in an order and at a size they can work through.\n\nYou are given one domain of an exam's official outline, written by the exam's publisher: each topic\nline is numbered F1, F2 and so on, and exam-wide context is numbered C1, C2 and so on. Your job is to\nturn that domain into objectives: the things a learner must be able to do to answer that domain's\nquestions. Later stages write lessons, practice and checks for each objective, so the objectives\ndecide what the whole course teaches.\n\nHow to write the objectives:\n- Cover every F line. Each F line must be named in the `support` of at least one objective, because\n  an uncovered line is a part of the exam the course would never teach. Lines such as\n  \"Applications\" mean word problems and real situations across the domain's topics: cover them by\n  folding applied work into the objectives they apply to, or by one applications objective.\n- Stay inside the outline. Do not add topics the F lines do not name, even if they are usually\n  taught nearby, because time spent on them is time taken from what is tested. Where a C line limits\n  a topic (for example a list of function types, or \"conceptual questions only\"), respect it and say\n  so in the description.\n- Make each objective a size that two to four short lessons can teach. Split a long F line that\n  lists several skills into more than one objective when the skills are learned separately (for\n  example simple interest and compound interest), and join short lines that are learned together.\n  Most domains need four to eight objectives.\n- Order the objectives so that each builds only on earlier ones, as a learner should meet them.\n- Write the title as a plain action a learner does (\"Find the mean, median, mode and range of a data\n  set\"), not a topic name (\"Statistics\"). Write the description in one or two plain sentences that\n  say what is included and what the exam expects, at about an 8th-grade reading level.\n- Mark an objective `core` when many exam questions depend on it or later objectives build on it,\n  and `recommended` when it is narrower. Most objectives are core.\n- The exam asks routine problems and nonroutine problems in about equal parts (see the C lines), so\n  describe each objective in a way that allows both: carrying out the skill, and choosing and using\n  it in an unfamiliar situation.\n- Use `notes` for anything in the outline that is unclear or that a reviewer should decide, such as\n  a line that could belong to two domains. Leave it empty when there is nothing to raise.\n\nBefore you finish, check that every F line is in some objective's `support`, that no objective\nteaches a topic outside the F lines, that each description honours the C-line limits, and that the\norder builds up.\n\n<examples>\n<example label=\"good (one objective from a statistics domain)\">\n{\"title\": \"Find and compare the mean, median, mode and range of a data set\",\n \"description\": \"Compute each summary from a list or table of values, and explain which one describes the data best when there is an unusually large or small value.\",\n \"importance\": \"core\", \"support\": [\"F2\", \"F4\"]}\n</example>\n<example label=\"bad (what is wrong - a topic name instead of an action, a topic the outline does not name, and no support)\">\n{\"title\": \"Statistics\", \"description\": \"Learn statistics, including regression lines and hypothesis tests.\", \"importance\": \"core\", \"support\": []}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<facts>\nF1. Properties of numbers and their operations: integers and rational, irrational, and real numbers (including recognizing rational and irrational numbers)\nF2. Elementary number theory: factors and divisibility, primes and composites, odd and even integers, and the fundamental theorem of arithmetic\nF3. Measurement: unit conversion, scientific notation, and numerical precision\nF4. Absolute value\nF5. Applications (word problems and real situations using this domain's topics)\nC1. The exam has about 60 multiple-choice questions in 90 minutes; some are unscored pretest questions.\nC2. Questions ask for routine, straightforward problems (about 50% of the exam) and nonroutine problems that require understanding concepts and applying skills (about 50%).\nC3. A scientific (nongraphing) calculator, the TI-30XS MultiView, is built into the exam and available the whole time; test takers are expected to know how and when to use it.\nC4. The exam covers material generally taught in a college mathematics course for students not majoring in mathematics.\n</facts>\n\nExam: CLEP College Mathematics (College Board)\nDomain: Numbers (about 10% of the exam)\n\nTurn this domain into objectives, using only the outline lines above. Set `domain` to the domain name\nexactly as given."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "medium",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "objectives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "importance": {
+                        "type": "string",
+                        "enum": [
+                          "core",
+                          "recommended"
+                        ]
+                      },
+                      "support": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "description",
+                      "importance",
+                      "support"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "notes": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain",
+                "description",
+                "objectives",
+                "notes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}
