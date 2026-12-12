@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:learning_pwa/models/content_generation/content_resolution_decision.dart';
 import 'package:learning_pwa/models/content_generation/slot_plan.dart';
+import 'package:learning_pwa/models/lesson_ai_provenance.dart';
 import 'package:learning_pwa/services/content_generation/la_gen_parser.dart';
 import 'package:learning_pwa/services/content_generation/la_gen_personal_adapter.dart';
 import 'package:learning_pwa/services/content_generation/lesson_composer.dart';
@@ -159,6 +160,10 @@ class ManualJobSession {
   /// How the Reuse Gate resolved this plan (decision provenance, §6.3).
   final ContentResolutionDecision? resolution;
   final Map<String, LaGenSlot> _accepted = {};
+
+  /// Which reply filled each accepted slot, when an AI asked from the app
+  /// wrote it (free AI or the learner's own key). Pasted slots have none.
+  final Map<String, AiReplySource> _sources = {};
   PasteOutcome? lastOutcome;
 
   Map<String, LaGenSlot> get accepted => Map.unmodifiable(_accepted);
@@ -177,6 +182,7 @@ class ManualJobSession {
       for (final c in codes)
         if (_accepted.remove(c) != null) c,
     ];
+    removed.forEach(_sources.remove);
     if (removed.isNotEmpty) lastOutcome = null;
     return removed;
   }
@@ -185,7 +191,10 @@ class ManualJobSession {
   List<String> nextBatch(ModelSizeTier tier) =>
       missing.take(tier.slotsPerMessage).toList();
 
-  PasteOutcome applyPaste(String text) {
+  /// Checks [text] and keeps every newly valid slot. [source] says which
+  /// AI wrote it, when the app asked one; it is recorded for the new slots
+  /// only, so an earlier answer keeps its own source.
+  PasteOutcome applyPaste(String text, {AiReplySource? source}) {
     final result = LaGenParser.parse(text, job.plan);
     final fresh = <String>[];
     final repeat = <String>[];
@@ -196,6 +205,7 @@ class ManualJobSession {
         repeat.add(s.code);
       } else {
         _accepted[s.code] = slot;
+        if (source != null) _sources[s.code] = source;
         fresh.add(s.code);
       }
     }
@@ -205,6 +215,13 @@ class ManualJobSession {
       alreadyAccepted: repeat,
     );
   }
+
+  /// The AI replies behind the accepted slots, recorded on the lesson when
+  /// it is saved (content builder plan P1c).
+  LessonAiSources get aiSources => LessonAiSources.from([
+    for (final code in _accepted.keys)
+      if (_sources[code] case final s?) s,
+  ]);
 
   /// The accepted slots as one `la-gen/1.1` package, in plan order. Used
   /// for saving and for the learner's own export.
@@ -237,6 +254,11 @@ class ManualJobSession {
     },
     'job_code': job.plan.jobCode,
     'accepted': acceptedPackage(),
+    if (_sources.isNotEmpty)
+      'sources': {
+        for (final e in _sources.entries)
+          if (_accepted.containsKey(e.key)) e.key: e.value.toJson(),
+      },
     if (resolution case final r?)
       'resolution': {
         'kind': r.kind.wire,
@@ -270,6 +292,15 @@ class ManualJobSession {
       if (accepted is String && accepted.isNotEmpty) {
         session.applyPaste(accepted);
         session.lastOutcome = null;
+      }
+      final sources = json['sources'];
+      if (sources is Map) {
+        for (final e in sources.entries) {
+          final source = AiReplySource.fromJson(e.value);
+          if (source != null && session._accepted.containsKey(e.key)) {
+            session._sources[e.key as String] = source;
+          }
+        }
       }
       return session;
     } catch (_) {
@@ -315,7 +346,7 @@ class ManualJobSession {
     }.toList();
     return LaGenPersonalAdapter.toPersonalLesson(
       title: title,
-      description: 'Private draft made with your own AI chat. Not reviewed.',
+      description: 'Private draft written with AI. Not checked by a person.',
       tags: tags,
       result: LaGenParseResult(plan: job.plan, accepted: Map.of(_accepted)),
       orderBySlot: objectiveType == null

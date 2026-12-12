@@ -1,10 +1,13 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:learning_pwa/models/governance/site_feature_keys.dart';
+import 'package:learning_pwa/models/lesson_ai_provenance.dart';
 import 'package:learning_pwa/providers/auth_provider.dart';
 import 'package:learning_pwa/providers/available_lessons_provider.dart';
 import 'package:learning_pwa/providers/learning_context_provider.dart';
 import 'package:learning_pwa/providers/learning_support_controller_provider.dart';
+import 'package:learning_pwa/providers/lesson_ai_provenance_provider.dart';
 import 'package:learning_pwa/providers/lesson_provider.dart';
 import 'package:learning_pwa/providers/site_feature_provider.dart';
 import 'package:learning_pwa/services/content_generation/manual_job_store.dart';
@@ -27,15 +30,29 @@ final manualGenerationV2EnabledProvider = Provider<bool>((ref) {
 
 /// Imports personal-lesson JSON as the signed-in learner's private lesson
 /// through the existing validated importer, returning the new lesson ID.
-typedef ManualDraftImporter = Future<String> Function(String lessonJson);
+/// [sources] are the AI replies that filled it; the server copies their
+/// receipts onto the lesson (provider, model and date come from there).
+typedef ManualDraftImporter =
+    Future<String> Function(String lessonJson, {LessonAiSources sources});
 
 final manualDraftImporterProvider = Provider<ManualDraftImporter>((ref) {
-  return (lessonJson) async {
+  return (lessonJson, {sources = LessonAiSources.none}) async {
     final auth = ref.read(authProvider);
     final userId = auth is AuthSuccess ? auth.user.id : '';
     final lesson = await ref
         .read(lessonServiceProvider)
         .importLessonFromJson(lessonJson, userId);
+    if (!sources.isEmpty) {
+      try {
+        await ref
+            .read(lessonAiProvenanceApiProvider)
+            .record(lesson.id, sources);
+      } catch (e) {
+        // The lesson is saved either way; without these rows it says its
+        // details were not recorded.
+        debugPrint('Recording AI provenance failed: $e');
+      }
+    }
     ref.invalidate(availableLessonsCatalogProvider);
     ref.invalidate(remoteCatalogLessonsProvider);
     return lesson.id;

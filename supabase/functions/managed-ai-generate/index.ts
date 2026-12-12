@@ -20,11 +20,14 @@
 // not paused, under the shared and per-learner daily caps. A Claude call is
 // also reserved against the spend ceiling (public.ai_claude_reserve) and
 // settled with its real usage afterwards. With the switches OFF nothing
-// reaches a provider. Prompts and replies are never stored or logged.
+// reaches a provider. Prompts and replies are never stored or logged; each
+// reply's provider, exact model and date are recorded as a receipt
+// (public.ai_managed_record_generation) whose id goes back to the app, so a
+// saved lesson can say who wrote it (content builder plan P1c).
 import { createClient } from 'jsr:@supabase/supabase-js@2.49.4';
 import { DEFAULT_MODEL as DEFAULT_GEMINI_MODEL, generateWithGemini, MAX_PROMPT_CHARS } from './gemini.ts';
 import { generateWithClaude } from './claude.ts';
-import { runProviders } from './providers.ts';
+import { recordGeneration, type Rpc, runProviders } from './providers.ts';
 import { isOutsideClientToken } from '../_shared/outside_client.ts';
 
 const cors = {
@@ -89,11 +92,12 @@ Deno.serve(async (req) => {
   const geminiKey = Deno.env.get('GEMINI_API_KEY') || undefined;
   const geminiModel = Deno.env.get('GEMINI_MODEL') || DEFAULT_GEMINI_MODEL;
   const claudeKey = Deno.env.get('ANTHROPIC_API_KEY') || undefined;
+  const rpc: Rpc = async (fn, args) => {
+    const { data, error } = await admin.rpc(fn, args);
+    return { data, error: error ? { code: error.code } : null };
+  };
   const outcome = await runProviders({
-    rpc: async (fn, args) => {
-      const { data, error } = await admin.rpc(fn, args);
-      return { data, error: error ? { code: error.code } : null };
-    },
+    rpc,
     userId,
     prompt,
     claudeKey,
@@ -109,12 +113,15 @@ Deno.serve(async (req) => {
   });
 
   if (outcome.ok) {
+    // Who wrote it, kept server-side; the app sends the id back on save.
+    const generationId = await recordGeneration(rpc, userId, outcome);
     // Counts only: no prompt, reply or user id in logs.
     console.log('managed ai', { ok: true, provider: outcome.provider });
     return reply(200, {
       text: outcome.text,
       provider: outcome.provider,
       model: outcome.model,
+      generation_id: generationId,
       remaining_today: admit.remaining_today,
     });
   }

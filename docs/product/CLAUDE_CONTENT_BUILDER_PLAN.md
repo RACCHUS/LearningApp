@@ -222,6 +222,14 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
   - rendered: 1 request, worst case $0.20.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
+### Built in P1c (2026-12-11)
+
+- **Receipts on the server.** For every reply it returns, `managed-ai-generate` records a receipt (`public.ai_managed_record_generation`, service role only): provider (`anthropic` or `gemini`), the exact model the reply came from (Claude's `model`, Gemini's `modelVersion`), the prompt pack version (none yet; P6 adds server-side packs) and the time. The reply carries the receipt's `generation_id`. Prompts and replies are still never stored.
+- **On save.** The generator remembers which reply filled each slot. When the lesson is saved, the app sends those receipt ids to `public.lesson_record_ai_provenance`, which copies only the caller's own receipts onto the caller's own lesson tagged `ai-generated` (`public.lesson_ai_provenance`). The app never supplies provider, model or date. A reply from the learner's own key never reaches the server, so it is stored as provider `own_key` with the model the app used, and shown as "your own key".
+- **Who reads it.** Only the lesson's owner (RLS); anon reads nothing. Unused receipts are deleted after 30 days; deleting the lesson or the account removes the rows.
+- **What the learner sees.** One line on the lesson: "Written by AI (Claude Haiku 5.5) on 11 Dec 2026. Not checked by a person." Lessons saved before this: "Made with AI (details not recorded)." Rules: `docs/ui/study-screen.md` §5.6, "Who wrote it".
+- Migration `20261213600000`; tests in `supabase/tests/lesson_ai_provenance_test.sql`, the Edge Function's `providers_test.ts` and `gemini_test.ts`, and the Flutter model, widget, generator and local-database tests.
+
 ## 7. Evaluation set (built before the pilot)
 
 - **What it is:** 20 topics, of 4 kinds: math (checkable), conceptual (psychology-like), software (Excel-like) and a career. Each topic has the expected objectives and a few known-good items.
@@ -240,7 +248,7 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
 | P0 | This plan, the API guide, the content review, the spend-error fix (this PR) | $0 |
 | P1a (built 2026-12-11) | Master switch `ai.claude` (checked by free AI too), builder switch, `claude-builder` Edge Function with batch reservations, a ledger tag per use; all off | $0 |
 | P1b (built 2026-12-11) | Prompt pack format; evaluation set and scorer; builder workflow. A 1-request test batch first, to confirm structured outputs work in batches (the docs disagree) | under $0.01 for the smoke test, under $1 for the first evaluation round |
-| P1c | Provenance stored on learners' saved free-AI lessons (provider, model, pack, date) | $0 |
+| P1c (built 2026-12-11) | Provenance stored on learners' saved free-AI lessons (provider, model, pack, date) | $0 |
 | P2 | College Mathematics stages 1–2 (blueprint and concept map) for owner review | under $1 |
 | P3 | Stages 3–5 and 8: lessons, items, before and after; the course behind its switch | about $4–6 with review and one fix round (Batch prices) |
 | P4 | Stage 6, link proposals for College Mathematics | about $1 |

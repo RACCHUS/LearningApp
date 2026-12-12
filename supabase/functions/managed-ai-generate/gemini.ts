@@ -6,7 +6,9 @@ export const DEFAULT_MODEL = 'gemini-flash-latest';
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta';
 
 export type GeminiResult =
-  | { ok: true; text: string }
+  // model: the exact model that answered (the reply's modelVersion), when
+  // Google says; an alias such as gemini-flash-latest names no version.
+  | { ok: true; text: string; model?: string }
   | {
     ok: false;
     // daily_quota: the free daily quota is used up (pause until reset).
@@ -77,7 +79,8 @@ export async function generateWithGemini(
   }
   // A reply cut off at MAX_TOKENS is still returned: the app keeps the
   // finished items and asks only for the rest.
-  return { ok: true, text };
+  const version = typeof data.modelVersion === 'string' ? data.modelVersion.trim() : '';
+  return { ok: true, text, ...(version ? { model: version } : {}) };
 }
 
 export function classifyGeminiError(status: number, body: unknown): GeminiResult {
