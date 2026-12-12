@@ -44,7 +44,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "pay" / "bls_oews_national_may_2025.json"
 # SHA-256 of the reviewed data file (LF line endings).
-DATA_SHA256 = "PENDING"
+DATA_SHA256 = "e952defe86b861798825e94ab37a7614833d6336380e5aa23f1c3bc6e1a07f47"
 
 PROJECT = "xzvkdwebtbxlrxagtzlv"
 API_URL = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
