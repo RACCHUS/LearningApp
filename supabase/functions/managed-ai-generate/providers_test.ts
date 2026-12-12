@@ -1,7 +1,7 @@
 import { assertEquals } from 'jsr:@std/assert@1';
 import type { ClaudeResult } from './claude.ts';
 import type { GeminiResult } from './gemini.ts';
-import { type ProviderDeps, runProviders } from './providers.ts';
+import { type ProviderDeps, recordGeneration, type Rpc, runProviders } from './providers.ts';
 
 type Call = { fn: string; args?: Record<string, unknown> };
 
@@ -199,4 +199,74 @@ Deno.test('the reservation settings reach the Claude call', async () => {
   });
   await runProviders(deps);
   assertEquals(asked, ['claude:claude-haiku-5-5:medium:4096']);
+});
+
+Deno.test('Gemini: the saved model is the one that answered, else the configured one', async () => {
+  const exact = setup({
+    route: { claude_on: false },
+    gemini: { ok: true, text: 'G', model: 'gemini-2.5-flash' },
+  });
+  assertEquals(await runProviders(exact.deps), {
+    ok: true,
+    text: 'G',
+    provider: 'gemini',
+    model: 'gemini-2.5-flash',
+  });
+  const alias = setup({ route: { claude_on: false } });
+  assertEquals(await runProviders(alias.deps), {
+    ok: true,
+    text: 'G',
+    provider: 'gemini',
+    model: 'gemini-flash-latest',
+  });
+});
+
+Deno.test('a receipt records the provider, exact model and pack on the server', async () => {
+  const calls: Call[] = [];
+  const rpc: Rpc = (fn, args) => {
+    calls.push({ fn, args });
+    return Promise.resolve({ data: 'receipt-1', error: null });
+  };
+  const id = await recordGeneration(rpc, 'u1', {
+    ok: true,
+    text: 'C',
+    provider: 'claude',
+    model: 'claude-haiku-5-5',
+  });
+  assertEquals(id, 'receipt-1');
+  assertEquals(calls, [{
+    fn: 'ai_managed_record_generation',
+    args: {
+      p_user: 'u1',
+      p_provider: 'anthropic',
+      p_model: 'claude-haiku-5-5',
+      p_prompt_version: null,
+    },
+  }]);
+
+  await recordGeneration(rpc, 'u2', {
+    ok: true,
+    text: 'G',
+    provider: 'gemini',
+    model: 'gemini-2.5-flash',
+  }, 'free-ai-v1');
+  assertEquals(calls[1].args, {
+    p_user: 'u2',
+    p_provider: 'gemini',
+    p_model: 'gemini-2.5-flash',
+    p_prompt_version: 'free-ai-v1',
+  });
+});
+
+Deno.test('a receipt that cannot be recorded gives no id, and the reply still goes back', async () => {
+  const failing: Rpc = () => Promise.resolve({ data: null, error: { code: '42501' } });
+  assertEquals(
+    await recordGeneration(failing, 'u1', { ok: true, text: 'G', provider: 'gemini', model: 'g' }),
+    null,
+  );
+  const odd: Rpc = () => Promise.resolve({ data: { id: 1 }, error: null });
+  assertEquals(
+    await recordGeneration(odd, 'u1', { ok: true, text: 'G', provider: 'gemini', model: 'g' }),
+    null,
+  );
 });

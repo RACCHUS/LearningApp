@@ -24,7 +24,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_pwa/models/lesson_ai_provenance.dart';
 import 'package:learning_pwa/models/question.dart';
+import 'package:learning_pwa/services/lesson/lesson_ai_provenance_service.dart';
 import 'package:learning_pwa/services/lesson/lesson_content_service.dart';
 import 'package:learning_pwa/services/lesson/lesson_crud_service.dart';
 import 'package:learning_pwa/services/lesson/lesson_import_service.dart';
@@ -299,6 +301,93 @@ void main() {
     expect(visible, isEmpty);
     final leakedQuestions = await other.client.from('questions').select('id').eq('lesson_id', created.id);
     expect(leakedQuestions, isEmpty);
+  });
+
+  // Content builder plan P1c: the Edge Function records a receipt (service
+  // role); the learner copies it onto their saved lesson and reads it back.
+  Future<String> receipt(String userId, String provider, String model) async =>
+      await admin.rpc('ai_managed_record_generation', params: {
+        'p_user': userId,
+        'p_provider': provider,
+        'p_model': model,
+      }) as String;
+
+  Future<String> aiLesson(_Learner learner) async {
+    final json = _lessonJson('AI lesson ${const Uuid().v4()}')..['tags'] = ['ai-generated', 'unreviewed'];
+    return (await importer(learner.client).importLessonFromJson(jsonEncode(json), learner.id)).id;
+  }
+
+  test('free-AI provenance: recorded from the receipt, read back by the owner only', () async {
+    final owner = await newLearner();
+    final other = await newLearner();
+    final lessonId = await aiLesson(owner);
+    final claude = await receipt(owner.id, 'anthropic', 'claude-haiku-5-5');
+    final gemini = await receipt(owner.id, 'gemini', 'gemini-2.5-flash');
+    final api = SupabaseLessonAiProvenanceApi(owner.client);
+
+    expect(await api.forLesson(lessonId), isEmpty, reason: 'nothing recorded yet');
+    expect(
+      await api.record(lessonId, LessonAiSources(receiptIds: [claude, gemini], ownKeyModels: const ['gpt-4o-mini'])),
+      3,
+    );
+    final read = await api.forLesson(lessonId);
+    expect({for (final r in read) r.provider: r.model}, {
+      'anthropic': 'claude-haiku-5-5',
+      'gemini': 'gemini-2.5-flash',
+      'own_key': 'gpt-4o-mini',
+    });
+    expect(lessonAiProvenanceLine(read), startsWith('Written by AI (Claude Haiku 5.5, Gemini 2.5 Flash and your own key: gpt-4o-mini) on '));
+
+    // Another learner reads nothing and cannot borrow the owner's receipt.
+    expect(await SupabaseLessonAiProvenanceApi(other.client).forLesson(lessonId), isEmpty);
+    final otherLesson = await aiLesson(other);
+    await expectLater(
+      SupabaseLessonAiProvenanceApi(other.client).record(otherLesson, LessonAiSources(receiptIds: [claude])),
+      throwsA(isA<PostgrestException>()),
+    );
+    // A learner cannot write a receipt or a provenance row themselves.
+    await expectLater(
+      owner.client.rpc('ai_managed_record_generation', params: {
+        'p_user': owner.id,
+        'p_provider': 'anthropic',
+        'p_model': 'claude-opus-5-5',
+      }),
+      throwsA(isA<PostgrestException>()),
+    );
+    await expectLater(
+      owner.client.from('lesson_ai_provenance').insert({
+        'lesson_id': lessonId,
+        'user_id': owner.id,
+        'provider': 'anthropic',
+        'model': 'claude-opus-5-5',
+        'generated_at': DateTime.now().toUtc().toIso8601String(),
+      }),
+      throwsA(isA<PostgrestException>()),
+    );
+    // Signed out (anon key only): no access.
+    final anon = SupabaseClient(config.url, config.anonKey,
+        authOptions: const AuthClientOptions(autoRefreshToken: false));
+    await expectLater(
+      SupabaseLessonAiProvenanceApi(anon).forLesson(lessonId),
+      throwsA(isA<PostgrestException>()),
+    );
+  });
+
+  test('a guest (anonymous sign-in) records and reads provenance on their own lesson', () async {
+    final client = SupabaseClient(config.url, config.anonKey,
+        authOptions: const AuthClientOptions(autoRefreshToken: false));
+    final session = await client.auth.signInAnonymously();
+    final id = session.user!.id;
+    createdUserIds.add(id);
+    await client.from('users').insert({'id': id});
+    final guest = _Learner(id, client);
+    final lessonId = await aiLesson(guest);
+    final gemini = await receipt(id, 'gemini', 'gemini-2.5-flash');
+    final api = SupabaseLessonAiProvenanceApi(client);
+    expect(await api.record(lessonId, LessonAiSources(receiptIds: [gemini])), 1);
+    final read = await api.forLesson(lessonId);
+    expect(read.single.provider, 'gemini');
+    expect(read.single.model, 'gemini-2.5-flash');
   });
 
   test('configuration guard refuses non-local hosts', () {

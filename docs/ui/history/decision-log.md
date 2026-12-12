@@ -433,3 +433,11 @@ Topic directory, wave 3: skills, hobbies and sports (figure-it-out plan FIO-10, 
 | # | Finding | Resolution |
 |---|---|---|
 | **F11** | **Everyday things people want to learn were still missing from the search**: budgeting, a smartphone, Excel, a language, guitar, gardening, pickleball or coaching kids found nothing unless we had a goal for it. And a topic pointing at a goal of ours that is not in the catalog yet would have shown "In LearningApp" with nothing behind it (plan §7). | [`../learn.md`](../learn.md) §5.1A. `data/directory/skills.json`, `hobbies.json` and `sports.json` (154 topics; 100 new publishers in `sources.json`, every one linked only, each with the page where its terms were read) and a **Language** kind. A topic's goal counts as ours only once it is really in the catalog; until then the page offers the free ways and **Ask us to add this**. Publishers whose terms forbid linking (USTA) or name deep links (Apple) are not linked; trade associations and companies are left out (plan §11). The owner approved the new words on 2026-12-11 (plan §15.11). |
+
+### 1.42 Changes in v1.39 (2026-12-11)
+
+Who wrote a lesson made with AI (content builder plan P1c, `docs/product/CLAUDE_CONTENT_BUILDER_PLAN.md` §8). No new switch: it records what free AI (`ai.managed`) already returns.
+
+| # | Finding | Resolution |
+|---|---|---|
+| **F12** | **A saved AI lesson did not say which AI wrote it, or when**, and every one said "made with your own AI chat", even when LearningApp's free AI wrote it. A learner could not tell Claude from Gemini, or an AI draft from a checked lesson. | [`../study-screen.md`](../study-screen.md) §5.6, "Who wrote it". One quiet line under the lesson's top bar on lessons tagged `ai-generated`: "Written by AI (Claude Haiku 5.5) on 11 Dec 2026. Not checked by a person." The provider, exact model, prompt version and date come from the server's receipt for each free-AI reply (`public.lesson_ai_provenance`, owner-only); a learner's own key is named as such. Lessons saved before this say "Made with AI (details not recorded)"; anyone but the owner sees "Made with AI. Not checked by a person." The draft description now reads "Private draft written with AI. Not checked by a person." |

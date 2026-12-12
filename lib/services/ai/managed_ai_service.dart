@@ -1,3 +1,4 @@
+import 'package:learning_pwa/models/lesson_ai_provenance.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Why a free-AI request did not produce a reply. Codes come from the
@@ -118,39 +119,32 @@ class ManagedAiStatus {
       );
 }
 
-/// One free-AI reply and who wrote it.
+/// One free-AI reply and who wrote it. [generationId] is the server's
+/// receipt for this reply (provider, exact model, date); the app passes it
+/// back when the lesson is saved, so the lesson's provenance comes from the
+/// server. Null when the server could not record one.
 typedef ManagedAiReply = ({
   String text,
   int? remainingToday,
   String? provider,
   String? model,
+  String? generationId,
 });
 
 /// Learner-facing name of the AI that wrote a reply, for example
 /// "Claude Sonnet 5.5 (Anthropic)". Null when unknown.
 String? managedAiAuthorLabel(String? provider, String? model) {
-  switch (provider) {
-    case 'claude':
-      final m = RegExp(
-        r'^claude-([a-z]+)-(\d+)(?:-(\d+))?$',
-      ).firstMatch(model ?? '');
-      if (m == null) return 'Claude (Anthropic)';
-      final family = '${m[1]![0].toUpperCase()}${m[1]!.substring(1)}';
-      final version = m[3] == null ? m[2]! : '${m[2]}.${m[3]}';
-      return 'Claude $family $version (Anthropic)';
-    case 'gemini':
-      return 'Gemini (Google)';
-    default:
-      return null;
-  }
+  final name = aiModelDisplayName(provider, model);
+  if (name == null) return null;
+  return name.startsWith('Claude') ? '$name (Anthropic)' : '$name (Google)';
 }
 
 /// Talks to the server. Provider keys never leave the Edge Function.
 abstract class ManagedAiApi {
   Future<ManagedAiStatus> status();
 
-  /// Returns the reply text, how many requests the learner has left, and
-  /// which provider and model wrote it.
+  /// Returns the reply text, how many requests the learner has left,
+  /// which provider and model wrote it, and the server's receipt id.
   Future<ManagedAiReply> generate(String prompt);
 }
 
@@ -184,11 +178,15 @@ class SupabaseManagedAiApi implements ManagedAiApi {
       final left = data['remaining_today'];
       final provider = data['provider'];
       final model = data['model'];
+      final generationId = data['generation_id'];
       return (
         text: text,
         remainingToday: left is num ? left.toInt() : null,
         provider: provider is String ? provider : null,
         model: model is String ? model : null,
+        generationId: generationId is String && generationId.isNotEmpty
+            ? generationId
+            : null,
       );
     } on FunctionException catch (e) {
       final details = e.details;

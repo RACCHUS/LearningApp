@@ -102,9 +102,10 @@ class ManagedAiController extends StateNotifier<ManagedAiState> {
     } catch (_) {}
   }
 
-  /// Sends [prompt] through the server. Throws [ManagedAiException]; when
-  /// the free allowance runs out the state turns off and says why.
-  Future<String> ask(String prompt) async {
+  /// Sends [prompt] through the server and returns the reply with who
+  /// wrote it. Throws [ManagedAiException]; when the free allowance runs out
+  /// the state turns off and says why.
+  Future<ManagedAiReply> ask(String prompt) async {
     if (!state.ready || !state.adultConfirmed) {
       throw ManagedAiException(
         state.status.paused
@@ -130,7 +131,7 @@ class ManagedAiController extends StateNotifier<ManagedAiState> {
               lastAuthor: managedAiAuthorLabel(result.provider, result.model),
             );
           }
-          return result.text;
+          return result;
         } on ManagedAiException catch (e) {
           if (!mounted) rethrow;
           switch (e.failure) {
