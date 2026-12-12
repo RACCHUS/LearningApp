@@ -1,0 +1,39 @@
+{
+  "item": "concept-photosynthesis",
+  "output": {
+    "prompt": "Which list shows what a plant needs for photosynthesis?",
+    "options": [
+      "Light energy, water and carbon dioxide",
+      "Light energy, sugar and oxygen",
+      "Water, oxygen and sugar",
+      "Carbon dioxide, sugar and light energy"
+    ],
+    "correct_index": 0,
+    "explanation": "A plant takes in light energy, water and carbon dioxide. It uses them to make sugar and release oxygen. Choosing the list with sugar and oxygen mixes up what the plant makes with what it needs.",
+    "misconceptions": [
+      "Treated the outputs (sugar and oxygen) as things the plant needs, and left out water and carbon dioxide",
+      "Mixed inputs and outputs by listing sugar and oxygen with water, and left out light and carbon dioxide",
+      "Counted sugar, an output, as an input and left out water"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "recall",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "af127ab0cd2cd5ab7a46fb4a9a9d74cc",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

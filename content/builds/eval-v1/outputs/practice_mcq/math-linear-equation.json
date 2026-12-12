@@ -1,0 +1,47 @@
+{
+  "item": "math-linear-equation",
+  "output": {
+    "prompt": "Solve for $x$: $3x + 5 = 20$",
+    "options": [
+      "$x = 5$",
+      "$x = 25/3$",
+      "$x = 15$",
+      "$x = 3$"
+    ],
+    "correct_index": 0,
+    "explanation": "Subtract 5 from both sides to get $3x = 15$. Then divide both sides by 3 to get $x = 5$. Choosing $25/3$ means you added 5 instead of subtracting it.",
+    "misconceptions": [
+      "Added 5 to both sides instead of subtracting, then divided by 3, giving 25/3",
+      "Subtracted 5 but forgot to divide by 3, stopping at 15",
+      "Divided 15 by 5 instead of by 3, or mixed up the numbers, giving 3"
+    ],
+    "difficulty": "foundational",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": {
+      "expression": "Rational(20-5,3)",
+      "options": [
+        "5",
+        "Rational(25,3)",
+        "15",
+        "3"
+      ]
+    }
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "dc3a491a415459d4b1d6bd2effa2a3b3",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

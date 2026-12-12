@@ -1,0 +1,42 @@
+{
+  "item": "concept-classical-conditioning",
+  "output": {
+    "prompt": "A dog hears a bell every time it is given food. After many pairings, the dog drools when it hears the bell, even with no food. In this example, what is the conditioned stimulus?",
+    "options": [
+      "The bell",
+      "The food",
+      "The drooling",
+      "The dog's hunger"
+    ],
+    "correct_index": 0,
+    "explanation": "The bell started as a neutral stimulus. After it was paired with food many times, the bell alone caused drooling, so it is now the conditioned stimulus. The food is the tempting wrong answer. Food naturally causes drooling, so it is the unconditioned stimulus.",
+    "misconceptions": [
+      "Confused the unconditioned stimulus (food) with the conditioned stimulus",
+      "Confused the response (drooling) with the stimulus that causes it",
+      "Chose an inner state that is not a stimulus in the pairing described"
+    ],
+    "difficulty": "intermediate",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "dropped the keyed option's misconception slot (one note per option was written)"
+  ],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "1f4c5b6a8f6395700e369a9e819717cf",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

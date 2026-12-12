@@ -189,6 +189,15 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
   - structured JSON output works inside a batch: the reply was valid against the schema, with `stop_reason: end_turn`;
   - 262 prompt and 45 output tokens; real cost 25 micro-dollars ($0.000025), against 280 reserved;
   - settled in the shared ledger under `content_builder`.
+- **Evaluation round 1, 2026-12-11** (owner: "Yes, run it"; batch `5cf229c7`, `practice_mcq` v1 on Sonnet 5.5):
+  - all 20 came back in under 5 minutes;
+  - real cost $0.0416, about $0.002 a question, against $0.78 reserved;
+  - the prompt cache worked: one write, then 19 reads of the 1,822-token rules;
+  - adaptive thinking at `low` effort used no thinking tokens;
+  - on reading, every question and answer key was correct;
+  - 16 passed the checks as they were. The other 4 had one misconception note per option, with a blank in the correct answer's slot. The import tool now repairs exactly that shape and records the repair, so all 20 are accepted;
+  - the next pack version should ask for "one note for each wrong option, never one for the correct option";
+  - the blind answers (`blind_answer-v1-1.json`, Haiku, worst case $0.02) are rendered and wait to be sent.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ## 7. Evaluation set (built before the pilot)

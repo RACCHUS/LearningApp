@@ -391,6 +391,31 @@ def _sympy_value(text: str):
     return sympy.sympify(text, locals={n: getattr(sympy, n) for n in SYMPY_NAMES}, rational=True)
 
 
+def repair_output(pack: dict[str, Any], output: Any) -> list[str]:
+    """Fix one known, content-neutral slip in place and say what was fixed.
+
+    Seen in the first evaluation round (4 of 20): the model wrote one
+    misconception per option, with a blank or "this is the correct answer"
+    in the keyed option's slot, instead of one per wrong option. Only that
+    exact shape is repaired: the keyed slot is dropped and the rest keep
+    their order. Anything else is left for the checks to fail.
+    """
+    if not isinstance(output, dict):
+        return []
+    wanted = next((c["misconceptions_count"] for c in pack.get("checks") or []
+                   if "misconceptions_count" in c), None)
+    notes, options, key = output.get("misconceptions"), output.get("options"), output.get("correct_index")
+    if (wanted is None or not isinstance(notes, list) or not isinstance(options, list)
+            or not isinstance(key, int) or len(notes) != len(options) or len(notes) != wanted + 1
+            or not 0 <= key < len(notes)):
+        return []
+    slot = str(notes[key]).strip().lower()
+    if slot and "correct" not in slot:
+        return []
+    output["misconceptions"] = [n for i, n in enumerate(notes) if i != key]
+    return ["dropped the keyed option's misconception slot (one note per option was written)"]
+
+
 def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, Any]) -> list[str]:
     problems: list[str] = []
     for check in pack.get("checks") or []:
@@ -485,6 +510,7 @@ def import_results(build: Path, results_path: Path, summary_path: Path | None,
             output = reply_json(message)
         except (ValueError, TypeError):
             problems.append("reply is not JSON")
+        repairs = repair_output(pack, output)
         if output is not None:
             problems += schema_problems(output, pack["output_schema"])
             if not problems:
@@ -499,6 +525,7 @@ def import_results(build: Path, results_path: Path, summary_path: Path | None,
             "output": output,
             "status": entry["status"],
             "problems": problems,
+            "repairs": repairs,
             "provenance": {
                 "provider": "anthropic",
                 "model": message.get("model"),

@@ -1,0 +1,39 @@
+{
+  "item": "concept-supply-demand",
+  "output": {
+    "prompt": "At a weekend market, a farmer brings 100 pumpkins and sells them at $\\$4$ each. By noon, shoppers want to buy 150 pumpkins at that price. What is likely to happen to the price?",
+    "options": [
+      "It will rise, because there is a shortage of pumpkins.",
+      "It will fall, because there is a shortage of pumpkins.",
+      "It will fall, because there is a surplus of pumpkins.",
+      "It will stay the same, because the farmer set the price."
+    ],
+    "correct_index": 0,
+    "explanation": "Shoppers want 150 pumpkins, but only 100 are offered. When the quantity wanted is greater than the quantity offered, there is a shortage, and the price tends to rise. Choosing \"fall\" with a shortage mixes up the effect of a shortage with the effect of a surplus.",
+    "misconceptions": [
+      "Knew it was a shortage but thought a shortage makes the price fall",
+      "Mixed up which amount is larger and called it a surplus, so predicted a falling price",
+      "Thought a price set by the seller cannot change when the amounts do not match"
+    ],
+    "difficulty": "intermediate",
+    "cognitive_level": "application",
+    "support": [
+      "F1",
+      "F2"
+    ],
+    "verify": null
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "practice_mcq",
+    "pack_version": 1,
+    "fingerprint": "90ec2e9f692614520d44bdc24f0609bd",
+    "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

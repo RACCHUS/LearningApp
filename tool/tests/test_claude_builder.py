@@ -220,6 +220,21 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(any("are equal" in p for p in self.problems(
             verify={"expression": "60", "options": ["60", "Rational(120,2)", "20", "100"]})))
 
+    def test_repair_drops_only_the_keyed_slot(self):
+        for slot in ["", "This is the correct option.", "Not a mistake; this is the correct answer"]:
+            out = practice_output(misconceptions=[slot, "a", "b", "c"])
+            self.assertEqual(len(cb.repair_output(self.pack, out)), 1)
+            self.assertEqual(out["misconceptions"], ["a", "b", "c"])
+            self.assertEqual(cb.run_checks(self.pack, out, ITEM_INPUTS), [])
+        # A real note in the keyed slot, the wrong length or a good item: left alone.
+        for notes in [["x", "a", "b", "c"], ["", "a"], ["a", "b", "c"]]:
+            out = practice_output(misconceptions=list(notes))
+            self.assertEqual(cb.repair_output(self.pack, out), [])
+            self.assertEqual(out["misconceptions"], notes)
+        out = practice_output(correct_index=2, misconceptions=["a", "b", "", "c"])
+        cb.repair_output(self.pack, out)
+        self.assertEqual(out["misconceptions"], ["a", "b", "c"])
+
     def test_sympy_refuses_code(self):
         for text in ["__import__('os').system('x')", "open('f')", "x + 1", "lambda: 1", "1; 2"]:
             with self.assertRaises(ValueError, msg=text):
