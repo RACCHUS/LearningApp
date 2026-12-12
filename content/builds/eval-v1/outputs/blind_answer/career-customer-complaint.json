@@ -1,0 +1,20 @@
+{
+  "item": "career-customer-complaint",
+  "output": {
+    "answer_index": 2,
+    "reason": "The first step in de-escalating an upset customer is to listen fully and acknowledge her frustration. Offering a refund (0) or explaining the cause (1) before listening skips understanding her concern, and telling her you'll check and moving on (3) dismisses her."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "cc1900e50e73a714c9cf3d96c778b74f",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

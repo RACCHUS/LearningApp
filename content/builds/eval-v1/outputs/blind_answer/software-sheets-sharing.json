@@ -1,0 +1,20 @@
+{
+  "item": "software-sheets-sharing",
+  "output": {
+    "answer_index": 1,
+    "reason": "Commenter access lets Sam read the sheet and add comments without changing any cell values. Viewer access does not allow comments, Editor access allows changing numbers, and Owner access gives full control, so Commenter (option 1) is the only correct choice."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "86e4df548f6d14313b57e705173ee641",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

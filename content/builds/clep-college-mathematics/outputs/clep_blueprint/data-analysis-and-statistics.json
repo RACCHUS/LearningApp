@@ -1,0 +1,87 @@
+{
+  "item": "data-analysis-and-statistics",
+  "output": {
+    "domain": "Data Analysis and Statistics",
+    "description": "Read and make sense of data shown in tables and graphs, summarize data with the mean, median, mode and range, understand the ideas behind standard deviation and the normal distribution, and use these skills to answer questions about real situations. The exam's built-in scientific calculator can be used for the arithmetic.",
+    "objectives": [
+      {
+        "title": "Read values and find facts in tables, bar graphs and line graphs",
+        "description": "Pick out exact values, compare amounts, and find changes and trends over time from tables, bar graphs and line graphs. Questions may be direct look-ups or may ask you to combine several readings to answer a question about a real situation.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F4"
+        ]
+      },
+      {
+        "title": "Read circle graphs (pie charts) and turn their percents into amounts",
+        "description": "Read what share of the whole each part of a circle graph or pie chart shows, and use a total to find the actual amount for a part, or the reverse. Expect both simple readings and multi-step questions, such as comparing two parts or finding what share is missing.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F4"
+        ]
+      },
+      {
+        "title": "Read histograms and scatterplots to describe how data is spread and related",
+        "description": "Use a histogram to count how many values fall in each range and describe the shape of the data, and use a scatterplot to read points and tell whether two quantities rise together, move opposite ways, or show no clear pattern. Questions may also ask which graph type best fits a given set of data.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F4"
+        ]
+      },
+      {
+        "title": "Find the mean, median, mode and range of a data set",
+        "description": "Compute each summary from a list, a table or a graph of values, using the built-in calculator when it helps. The exam asks both direct calculations and reverse problems, such as finding a missing value that gives a stated mean.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F1",
+          "F4"
+        ]
+      },
+      {
+        "title": "Choose and compare summaries to describe data in real situations",
+        "description": "Explain which of the mean, median or mode describes a data set best, especially when there is an unusually large or small value, and predict how adding, removing or changing a value changes each summary. Questions often present an unfamiliar real situation and ask you to reason rather than just calculate.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F4"
+        ]
+      },
+      {
+        "title": "Explain what standard deviation measures and compare spread between data sets",
+        "description": "Understand that standard deviation measures how spread out values are from the mean, and judge which of two data sets or graphs has the larger spread without long calculations. The exam asks conceptual questions only on this topic, so the focus is meaning, not computing it by hand.",
+        "importance": "recommended",
+        "support": [
+          "F3",
+          "F4"
+        ]
+      },
+      {
+        "title": "Use the ideas of the normal distribution to describe data",
+        "description": "Recognize the bell-shaped normal curve, know that it is centered at the mean and spread by the standard deviation, and use the idea that most values lie within a few standard deviations of the mean to reason about a value's position. The exam asks conceptual questions only on this topic.",
+        "importance": "recommended",
+        "support": [
+          "F3",
+          "F4"
+        ]
+      }
+    ],
+    "notes": "F3 is limited to conceptual questions, so the standard deviation and normal distribution objectives avoid hand calculation; a reviewer should decide whether to name the 68-95-99.7 rule explicitly, since the outline does not name it. F1 lists 'circle graphs' and 'pie charts' separately though they are the same kind of graph; they are treated together. F4 is folded into each objective rather than given its own objective."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "pack": "clep_blueprint",
+    "pack_version": 1,
+    "fingerprint": "6a971cd8dc297b7da2b2207fdd8cc53d",
+    "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

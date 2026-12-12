@@ -1,0 +1,20 @@
+{
+  "item": "career-osha-right-to-know",
+  "output": {
+    "answer_index": 0,
+    "reason": "Under workplace health and safety rules (such as hazard communication requirements), employers must inform workers about the hazards of chemicals they use, typically through training and accessible safety information like safety data sheets and labels. Option 0 is the only one that reflects this duty; the others describe practices that are not required."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "7df3bae514a95246ed720a07484888a1",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

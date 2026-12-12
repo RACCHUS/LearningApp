@@ -1,0 +1,20 @@
+{
+  "item": "math-simple-interest",
+  "output": {
+    "answer_index": 0,
+    "reason": "Simple interest is I = P × r × t = 2000 × 0.06 × 3 = 360, so the total repaid is 2000 + 360 = 2360, which is option 0."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8dca3c69906236efb0256adb1e0a7728",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

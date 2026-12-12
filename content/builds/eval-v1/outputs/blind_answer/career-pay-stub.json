@@ -1,0 +1,20 @@
+{
+  "item": "career-pay-stub",
+  "output": {
+    "answer_index": 0,
+    "reason": "Net pay is gross pay minus total deductions: $500 - $100 = $400, which matches option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "7d628691be4b3f335920e2abb328b712",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

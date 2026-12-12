@@ -1,0 +1,77 @@
+{
+  "item": "counting-and-probability",
+  "output": {
+    "domain": "Counting and Probability",
+    "description": "Count the outcomes of a situation and use those counts to find probabilities and expected values, both in routine exercises and in unfamiliar word problems, at the level of a college math course for non-math majors.",
+    "objectives": [
+      {
+        "title": "Count outcomes using the multiplication rule",
+        "description": "Find the total number of ways a sequence of choices can happen by multiplying the number of options at each step, such as outfits, license plates or menu choices. Use it in straightforward exercises and in word problems where you must decide what the steps are.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F3"
+        ]
+      },
+      {
+        "title": "Count arrangements with permutations and selections with combinations",
+        "description": "Decide whether order matters in a situation, then count with permutations (order matters) or combinations (order does not), including factorials and using the built-in TI-30XS calculator's nPr and nCr keys. The exam expects you to pick the right method in unfamiliar word problems, not just compute.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F3"
+        ]
+      },
+      {
+        "title": "Find basic probabilities and the probability of the complement",
+        "description": "Find the probability of an event as favorable outcomes over equally likely total outcomes, using lists or the counting methods learned earlier. Use the complement rule, P(not A) = 1 − P(A), especially for \"at least one\" problems.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F3"
+        ]
+      },
+      {
+        "title": "Find probabilities of unions and intersections, including mutually exclusive events",
+        "description": "Find P(A or B) with the addition rule and P(A and B) from tables, diagrams or counts. Recognize mutually exclusive events, which cannot both happen, so their union is simply the sum of their probabilities.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F3"
+        ]
+      },
+      {
+        "title": "Find conditional probabilities and decide whether events are independent",
+        "description": "Find the probability of an event given that another has happened, from a two-way table, a description or the formula P(A|B) = P(A and B)/P(B). Use the multiplication rule for independent events, and tell independent events apart from mutually exclusive ones in word problems.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F3"
+        ]
+      },
+      {
+        "title": "Calculate and interpret expected value",
+        "description": "Find the expected value of a game, bet or decision by multiplying each outcome's value by its probability and adding the results. Use it to judge whether a situation is fair or worth it in real-life word problems.",
+        "importance": "recommended",
+        "support": [
+          "F2",
+          "F3"
+        ]
+      }
+    ],
+    "notes": "F3 (Applications) is folded into every objective as word problems rather than given its own objective. The outline does not say whether probability with combinations (for example, drawing several cards) should be tested. Objective 3 assumes it is, since it joins F1 and F2. The C lines give no limit beyond the non-math-major college level (C4), so topics such as probability distributions beyond expected value, and Bayes' theorem by name, are left out."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "pack": "clep_blueprint",
+    "pack_version": 1,
+    "fingerprint": "5d6690d2c24b4edfc642c28abc94c086",
+    "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "item": "software-absolute-reference",
+  "output": {
+    "answer_index": 0,
+    "reason": "Making A1 an absolute reference with $A$1 keeps the tax rate fixed when the formula is copied down, so C3 becomes =B3*$A$1. Option 1 fixes the wrong cell (B2 rather than the tax rate), option 2 is false because relative references do shift when copied, and option 3 uses a mixed reference that only locks the row, which would point to A2 instead of A1."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "efc7cafdd770342b828b91bc2a42aaf0",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

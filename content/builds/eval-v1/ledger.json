@@ -6,10 +6,18 @@
       "imported_on": "2026-12-11",
       "not_billed": 0,
       "succeeded": 20
+    },
+    {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+      "cost_micros": 1299,
+      "imported_on": "2026-12-11",
+      "not_billed": 0,
+      "succeeded": 20
     }
   ],
   "items": {
     "blind_answer:career-customer-complaint": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-career-customer-complaint",
       "fingerprint": "cc1900e50e73a714c9cf3d96c778b74f",
       "inputs": {
@@ -18,12 +26,15 @@
       },
       "item": "career-customer-complaint",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:career-osha-right-to-know": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-career-osha-right-to-know",
       "fingerprint": "7df3bae514a95246ed720a07484888a1",
       "inputs": {
@@ -32,12 +43,15 @@
       },
       "item": "career-osha-right-to-know",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:career-pay-stub": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-career-pay-stub",
       "fingerprint": "7d628691be4b3f335920e2abb328b712",
       "inputs": {
@@ -46,12 +60,15 @@
       },
       "item": "career-pay-stub",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:career-resume-bullets": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-career-resume-bullets",
       "fingerprint": "c470662824f6648f2b5a2397c18c55e4",
       "inputs": {
@@ -60,12 +77,15 @@
       },
       "item": "career-resume-bullets",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:career-star-method": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-career-star-method",
       "fingerprint": "1cf5a89b579945f25c50528acab089fc",
       "inputs": {
@@ -74,12 +94,15 @@
       },
       "item": "career-star-method",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:concept-classical-conditioning": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-concept-classical-conditioning",
       "fingerprint": "e937e7a9eaf63c92fd05f81113f3486a",
       "inputs": {
@@ -88,12 +111,15 @@
       },
       "item": "concept-classical-conditioning",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:concept-credit-utilization": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-concept-credit-utilization",
       "fingerprint": "72ee3e05a8642d0eef562b37213872de",
       "inputs": {
@@ -102,12 +128,15 @@
       },
       "item": "concept-credit-utilization",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:concept-photosynthesis": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-concept-photosynthesis",
       "fingerprint": "e450e505aa55661a25d1e51cc787383a",
       "inputs": {
@@ -116,12 +145,15 @@
       },
       "item": "concept-photosynthesis",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:concept-separation-of-powers": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-concept-separation-of-powers",
       "fingerprint": "8e48603219bb72adbb90aa6fc1f1a51f",
       "inputs": {
@@ -130,12 +162,15 @@
       },
       "item": "concept-separation-of-powers",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:concept-supply-demand": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-concept-supply-demand",
       "fingerprint": "a72f8ed74356aba9836bda36a042f408",
       "inputs": {
@@ -144,12 +179,15 @@
       },
       "item": "concept-supply-demand",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:math-linear-equation": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-math-linear-equation",
       "fingerprint": "3e199c0538ceec4734147bfd548b8a4c",
       "inputs": {
@@ -158,12 +196,15 @@
       },
       "item": "math-linear-equation",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:math-median": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-math-median",
       "fingerprint": "cb24943a15b164a79577d50f21bdb02d",
       "inputs": {
@@ -172,12 +213,15 @@
       },
       "item": "math-median",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:math-percent": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-math-percent",
       "fingerprint": "df967352d8dac55b12b6783e35a07455",
       "inputs": {
@@ -186,12 +230,15 @@
       },
       "item": "math-percent",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:math-probability": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-math-probability",
       "fingerprint": "f5970d5b77cb12d9abe774c7c21e4a86",
       "inputs": {
@@ -200,12 +247,15 @@
       },
       "item": "math-probability",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:math-simple-interest": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-math-simple-interest",
       "fingerprint": "8dca3c69906236efb0256adb1e0a7728",
       "inputs": {
@@ -214,12 +264,15 @@
       },
       "item": "math-simple-interest",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:software-absolute-reference": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-software-absolute-reference",
       "fingerprint": "efc7cafdd770342b828b91bc2a42aaf0",
       "inputs": {
@@ -228,12 +281,15 @@
       },
       "item": "software-absolute-reference",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:software-sheets-sharing": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-software-sheets-sharing",
       "fingerprint": "86e4df548f6d14313b57e705173ee641",
       "inputs": {
@@ -242,12 +298,15 @@
       },
       "item": "software-sheets-sharing",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:software-slide-master": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-software-slide-master",
       "fingerprint": "ed2894b2c923687d85e3dbf958af0a10",
       "inputs": {
@@ -256,12 +315,15 @@
       },
       "item": "software-slide-master",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:software-sum-function": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-software-sum-function",
       "fingerprint": "a93c7afd28fac6f14667ec61cf160bf5",
       "inputs": {
@@ -270,12 +332,15 @@
       },
       "item": "software-sum-function",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "blind_answer:software-word-styles": {
+      "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
       "custom_id": "blind_answer-v1-software-word-styles",
       "fingerprint": "55a536ad3753f42aa25a7a766769427f",
       "inputs": {
@@ -284,10 +349,12 @@
       },
       "item": "software-word-styles",
       "model": "claude-haiku-5-5",
+      "model_used": "claude-haiku-5-5",
       "pack": "blind_answer",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/blind_answer-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "practice_mcq:career-customer-complaint": {
       "batch": "5cf229c7-8fbb-44d4-836f-c736a7dd9cb0",

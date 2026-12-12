@@ -1,7 +1,16 @@
 {
-  "batches": [],
+  "batches": [
+    {
+      "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
+      "cost_micros": 102570,
+      "imported_on": "2026-12-11",
+      "not_billed": 0,
+      "succeeded": 7
+    }
+  ],
   "items": {
     "clep_blueprint:algebra-and-functions": {
+      "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
       "custom_id": "clep_blueprint-v1-algebra-and-functions",
       "fingerprint": "9582a99e52f0b32b83e14e32d86d8479",
       "inputs": {
@@ -23,12 +32,15 @@
       },
       "item": "algebra-and-functions",
       "model": "claude-opus-5-5",
+      "model_used": "claude-opus-5-5",
       "pack": "clep_blueprint",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_blueprint-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_blueprint:counting-and-probability": {
+      "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
       "custom_id": "clep_blueprint-v1-counting-and-probability",
       "fingerprint": "5d6690d2c24b4edfc642c28abc94c086",
       "inputs": {
@@ -47,12 +59,15 @@
       },
       "item": "counting-and-probability",
       "model": "claude-opus-5-5",
+      "model_used": "claude-opus-5-5",
       "pack": "clep_blueprint",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_blueprint-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_blueprint:data-analysis-and-statistics": {
+      "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
       "custom_id": "clep_blueprint-v1-data-analysis-and-statistics",
       "fingerprint": "6a971cd8dc297b7da2b2207fdd8cc53d",
       "inputs": {
@@ -72,12 +87,15 @@
       },
       "item": "data-analysis-and-statistics",
       "model": "claude-opus-5-5",
+      "model_used": "claude-opus-5-5",
       "pack": "clep_blueprint",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_blueprint-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_blueprint:financial-mathematics": {
+      "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
       "custom_id": "clep_blueprint-v1-financial-mathematics",
       "fingerprint": "e5d190f9f01b64b36e6efb0e1ada3b18",
       "inputs": {
@@ -97,12 +115,15 @@
       },
       "item": "financial-mathematics",
       "model": "claude-opus-5-5",
+      "model_used": "claude-opus-5-5",
       "pack": "clep_blueprint",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_blueprint-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_blueprint:geometry": {
+      "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
       "custom_id": "clep_blueprint-v1-geometry",
       "fingerprint": "0792a426d7ff0075e3295a9f2ef616ec",
       "inputs": {
@@ -122,12 +143,15 @@
       },
       "item": "geometry",
       "model": "claude-opus-5-5",
+      "model_used": "claude-opus-5-5",
       "pack": "clep_blueprint",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_blueprint-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_blueprint:logic-and-sets": {
+      "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
       "custom_id": "clep_blueprint-v1-logic-and-sets",
       "fingerprint": "53e49a6faecb53fab64d5d8182b99fbe",
       "inputs": {
@@ -147,12 +171,15 @@
       },
       "item": "logic-and-sets",
       "model": "claude-opus-5-5",
+      "model_used": "claude-opus-5-5",
       "pack": "clep_blueprint",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_blueprint-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_blueprint:numbers": {
+      "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
       "custom_id": "clep_blueprint-v1-numbers",
       "fingerprint": "31f1306b9163b65c0eb54c27f39ff0e8",
       "inputs": {
@@ -173,10 +200,12 @@
       },
       "item": "numbers",
       "model": "claude-opus-5-5",
+      "model_used": "claude-opus-5-5",
       "pack": "clep_blueprint",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_blueprint-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     }
   }
 }
