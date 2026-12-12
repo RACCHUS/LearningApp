@@ -611,25 +611,27 @@ class ItemSetTest(unittest.TestCase):
 
     def test_college_math_stage4_inputs_are_current(self):
         sys.path.insert(0, str(ROOT / "tool"))
-        import clep_math_item_inputs as inputs  # noqa: PLC0415
+        import course_builder  # noqa: PLC0415
 
-        build = ROOT / "content/builds/clep-college-mathematics"
+        course = course_builder.Course("clep-college-mathematics")
+        build = course.build
         ledger = cb.load_ledger(build)
-        for pack, text in inputs.render().items():
+        for pack, text in course_builder.render_inputs(course).items():
             lessons = cb.load_items(build / "inputs/clep_lesson.yaml")
             items = cb.load_items(build / "inputs" / f"{pack}.yaml")
             self.assertEqual([i["id"] for i in items], [i["id"] for i in lessons])
-            if inputs.sent(pack):
+            if course_builder.sent(course, pack):
                 # Frozen once sent: the file is what the ledger says was sent.
                 for item in items:
                     self.assertEqual(ledger["items"][f"{pack}:{item['id']}"]["inputs"], item["inputs"], item["id"])
                 continue
             self.assertEqual((build / "inputs" / f"{pack}.yaml").read_text(encoding="utf-8").replace("\r\n", "\n"),
-                             text, f"{pack}: run python tool/clep_math_item_inputs.py")
+                             text, f"{pack}: run python tool/course_builder.py inputs")
         practice = cb.load_items(build / "inputs/clep_practice.yaml")
         for item in practice:
             seen = len(re.findall(r"^- ", item["inputs"]["avoid"], re.M))
-            self.assertEqual(int(item["inputs"]["count"]) + seen, inputs.GRADED_PER_OBJECTIVE + inputs.SPARE)
+            self.assertEqual(int(item["inputs"]["count"]) + seen,
+                             course.counts["graded_per_objective"] + course.counts["spare"])
 
 
 class CorrectionsTest(unittest.TestCase):

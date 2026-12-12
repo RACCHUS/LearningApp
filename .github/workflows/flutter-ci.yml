@@ -363,14 +363,15 @@ jobs:
           "$venv/bin/python" -m pip list --format=freeze --disable-pip-version-check
           echo "CI_TEST_PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
 
-      - name: Check Claude prompt packs, test the content builder tool and check College Mathematics matches its generators (no network)
+      - name: Check Claude prompt packs, test the content builder tool and check every built course matches its build files (no network)
         run: |
           "$CI_TEST_PYTHON" tool/claude_builder.py check-packs
           "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_claude_builder.py' -v
-          "$CI_TEST_PYTHON" tool/clep_math_item_inputs.py --check
-          "$CI_TEST_PYTHON" tool/clep_math_item_banks.py --check
-          "$CI_TEST_PYTHON" tool/generate_clep_mathematics_course.py --check
-          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_generate_clep_mathematics_course.py' -v
+          "$CI_TEST_PYTHON" tool/course_builder.py inputs --check
+          "$CI_TEST_PYTHON" tool/course_builder.py banks --check
+          "$CI_TEST_PYTHON" tool/course_builder.py manifest --check
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_course_builder.py' -v
+          "$CI_TEST_PYTHON" -m unittest discover -s tool/tests -p 'test_claude_builder_batch.py' -v
 
       - name: Validate CLEP content production pipeline and psychometric integrity
         run: |

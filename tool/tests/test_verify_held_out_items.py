@@ -49,6 +49,24 @@ class ItemMathTests(unittest.TestCase):
         it["response_spec"]["options"][1] = "$x > 2$."
         self.assertTrue(any("two options are the same" in p for p in v.check_item(it)))
 
+    def test_only_items_the_ingest_loads_count(self):
+        ok = {"review_status": "approved", "rights_review_status": "approved"}
+        items = [{"id": "a", "review": ok}, {"id": "b", "review": dict(ok, review_status="rejected")},
+                 {"id": "c", "review": dict(ok, review_status="pending")}, {"id": "d"}]
+        self.assertEqual([i["id"] for i in v.loaded_items({"items": items})], ["a"])
+        mapped = {"1.1": ["x", "y"]}
+        data = {"target_slug": "t", "objective_concepts": mapped, "items": [
+            {"id": "a", "interaction_type": "single_choice", "objective": "1.1", "concepts": ["x"], "review": ok},
+            {"id": "b", "interaction_type": "single_choice", "objective": "1.1", "concepts": ["y"],
+             "review": dict(ok, review_status="rejected")}]}
+        problems = v.check_concept_depth([data], known_gaps={}, known_concept_gaps={})
+        self.assertTrue(any("concept y has no single-choice" in p for p in problems), problems)
+        # A known gap is allowed while open, and fails once it is covered.
+        problems = v.check_concept_depth([data], known_gaps={}, known_concept_gaps={("t", "y"): "fix"})
+        self.assertFalse(any("concept y has no" in p or "KNOWN_CONCEPT_GAPS" in p for p in problems), problems)
+        problems = v.check_concept_depth([data], known_gaps={}, known_concept_gaps={("t", "x"): "fix"})
+        self.assertTrue(any("remove it from KNOWN_CONCEPT_GAPS" in p for p in problems), problems)
+
     def test_difficulty_and_level_use_the_database_words(self):
         self.assertEqual(v.app_vocab("foundational", "understanding"), ("beginner", "comprehension"))
         self.assertEqual(v.app_vocab("advanced", "analysis"), ("advanced", "analysis"))
