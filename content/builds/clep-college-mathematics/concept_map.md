@@ -1,6 +1,6 @@
 # CLEP College Mathematics: draft concept map (stage 2)
 
-Status: **draft for the owner's review.** Nothing here reaches learners. Written by Claude Sonnet 5.5 (`concept_map` v1) on 2026-12-12 from the [approved blueprint](blueprint.approved.yaml), batch `51dc7aa1`, cost $0.17.
+Status: **approved by the owner 2026-12-12 with the recommended changes** ("Approve with changes"; review questions below). The approved version, with each edit listed, is [concept_map.approved.yaml](concept_map.approved.yaml): 141 new concepts. Nothing here reaches learners yet. Written by Claude Sonnet 5.5 (`concept_map` v1) on 2026-12-12 from the [approved blueprint](blueprint.approved.yaml), batch `51dc7aa1`, cost $0.17.
 
 **144 new concepts, 28 reused from the app's other math courses, across 49 objectives.** A reused concept means a learner who already learned it in College Algebra or Prealgebra gets credit for it here.
 

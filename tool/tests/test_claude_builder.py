@@ -373,6 +373,17 @@ class ConceptMapCheckTest(unittest.TestCase):
             self.assertLessEqual(wanted, covered, domain["id"])
 
 
+class ApprovedConceptMapTest(unittest.TestCase):
+    def test_approved_map_still_passes_its_checks(self):
+        build = ROOT / "content/builds/clep-college-mathematics"
+        approved = yaml.safe_load((build / "concept_map.approved.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(approved["provenance"]["review_status"], "approved")
+        item = cb.load_items(build / "inputs/concept_map.yaml")[0]
+        out = {k: approved[k] for k in ("new_concepts", "objectives", "notes")}
+        out["objectives"] = [{"code": o["code"], "concepts": o["concepts"]} for o in approved["objectives"]]
+        self.assertEqual(cb.concept_map_problems(out, item["inputs"], {"min_per_objective": 1}), [])
+
+
 class _Handler(http.server.BaseHTTPRequestHandler):
     seen: list = []
 
