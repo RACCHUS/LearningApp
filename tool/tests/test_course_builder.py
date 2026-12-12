@@ -160,6 +160,20 @@ class EngineTest(unittest.TestCase):
     def test_topups_ask_with_spares(self):
         self.assertEqual([gen.with_spares(n) for n in (1, 2, 3, 4)], [2, 3, 5, 6])
 
+    def test_answer_positions_never_move_once_given(self):
+        def row(i):
+            return {"id": f"q-{i}", "question": {"options": ["k", "a", "b", "c"], "correct_index": 0,
+                                                 "misconceptions": ["a", "b", "c"]},
+                    "options": ["k", "a", "b", "c"], "misconceptions": ["a", "b", "c"]}
+        first = gen.spread_keys([row(i) for i in range(12)])
+        self.assertEqual(sorted(collections.Counter(first.values()).values()), [3, 3, 3, 3])
+        # Adding and dropping questions leaves every earlier question's position alone.
+        rows = [row(i) for i in range(1, 20)]
+        again = gen.spread_keys(rows, {k: v for k, v in first.items() if k != "q-0"})
+        self.assertTrue(all(again[k] == first[k] for k in again if k in first and k != "q-0"))
+        self.assertLessEqual(max(collections.Counter(again.values()).values())
+                             - min(collections.Counter(again.values()).values()), 1)
+
     def test_gaps_report_only_the_known_gaps(self):
         """The finished course has no gap beyond those written down in KNOWN_CONCEPT_GAPS (each
         with its fix under way)."""

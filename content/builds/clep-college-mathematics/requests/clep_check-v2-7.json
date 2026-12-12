@@ -1,0 +1,139 @@
+{
+  "label": "College Math top-up 6: math-use-symmetry with fresh wording",
+  "requests": [
+    {
+      "custom_id": "clep_check-v2-obj-1-7-topup6",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write held-out check questions for LearningApp, a free learning app for adults preparing for a\ncredit-by-exam test. Many of them left school years ago, some read English as a second language, and\nmost study on a phone. A check measures whether the learner can do one skill on their own: it is\nnever shown in a lesson or in practice, and the app uses the answers to estimate what the learner is\nready for. So each question must test one concept cleanly, at the level of a typical exam question,\nwith nothing in its wording that gives the answer away, and it must be clearly different from every\nquestion the learner has already seen.\n\nHow to write each question:\n- Test exactly one of the given concepts, named in `concept_slug`, at the depth its description sets.\n  Spread the questions over the concepts: every given concept gets at least one.\n- Stay inside what the lesson summary below teaches: a learner who studied the lesson must be able\n  to answer. Write from your own knowledge; do not copy or closely paraphrase any textbook, test or\n  website.\n- Do not reuse any question listed under \"Already seen\", and do not change only its numbers: use a\n  different situation, different numbers and a different way of asking.\n- Plain, short sentences at about an 8th-grade reading level, with everyday adult situations (work,\n  shopping, a loan, a recipe, a survey). No idioms, no double negatives, no \"all of the following\n  except\", no \"all of the above\" or \"none of the above\".\n- Exactly four options, exactly one correct. Each wrong option is a mistake a real learner makes (a\n  misconception or a typical slip). `misconceptions` has exactly four entries, one per option in the\n  same order as `options`: the word \"correct\" for the correct option, and for each wrong option the\n  mistake that leads to it. No entry is ever empty.\n- Keep options similar in length and form. Options will be shuffled, so the explanation must never\n  refer to an option by its letter or position (\"the second option\"); name its value instead.\n- The explanation says, in two to four sentences, why the correct answer is right and which mistake\n  leads to the most tempting wrong option.\n- Write math in LaTeX between single dollar signs. Money inside math is written with \\$ (for\n  example $\\$1{,}250$); money in a sentence may be written plainly ($40 is fine outside math).\n- When the answer is a single number, fill `verify`: `expression` is plain arithmetic on numbers that\n  computes the answer from the question's data (for example \"2*pi*13\" or \"log(3)/log(Rational(105,100))\"),\n  with no variables, no solve, max, min or sets: work the answer out and write the arithmetic that\n  gives it. `options` lists each option's number in order (for example \"Rational(1,4)\" or \"81.7\"). An\n  option that shows a rounded number shows the same digits as its `options` entry.\n  Never adjust the expression or a value so that a check passes: if they disagree, the question is\n  wrong and must be rewritten. When the answer is not a single number (a property, a statement, an\n  interval, a set, a graph reading), set `verify` to null.\n- Give each question a `difficulty` (foundational, intermediate, advanced) and a `cognitive_level`\n  (recall, understanding, application, analysis).\n\n- The explanation is final text for the learner. Never put your working, second thoughts or\n  corrections in it (\"Wait\", \"let me check\", \"check the options again\"): if you find a mistake while\n  checking, rewrite the question.\n\nBefore you finish, solve every question yourself from scratch, check that the keyed option is the\nonly correct one, and check that every given concept has a question.",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n1.7 Decide whether a graph is symmetric about the x-axis, the y-axis or the origin (recommended). Domain: Algebra and Functions. Test a graph or equation for symmetry about the x-axis, the y-axis or the origin, both by looking at the graph and by substituting -x or -y. Use symmetry to find missing points or to rule out answer choices.\n\nConcepts (every one needs at least one question):\n- math-use-symmetry: Using symmetry to find points and rule out choices - Use a known symmetry to find mirror-image points or discard graphs that cannot match. Includes: Given a point on a symmetric graph, find the matching points across an axis or the origin. Use symmetry to eliminate answer choices. (Needs first: math-symmetry-tests.)\n\nWhat the lesson teaches (summary of LearningApp's own lesson):\nKey idea: Replace $x$ with $-x$ for the y-axis, $y$ with $-y$ for the x-axis, and both for the origin; if the equation is unchanged, the symmetry holds. Then each point $(a,b)$ gives a mirror partner you can use to find points or reject choices.\n\nSummary:\n- Even: $f(-x)=f(x)$, y-axis symmetry.\n- Odd: $f(-x)=-f(x)$, origin symmetry.\n- Most functions are neither.\n- Equation tests: $y\\to-y$ for x-axis, $x\\to-x$ for y-axis, both for origin.\n- A function graph has x-axis symmetry only when $y=0$.\n- Mirror points: $(a,-b)$, $(-a,b)$, $(-a,-b)$.\n- Use these to find missing points and eliminate choices.\n\nTerms:\n- Even function: A function where f(-x) = f(x) for every x, so its graph is symmetric about the y-axis.\n- Odd function: A function where f(-x) = -f(x) for every x, so its graph is symmetric about the origin.\n- Symmetry: A graph has symmetry when a flip or turn leaves it looking exactly the same.\n- Symmetry about the x-axis: The graph is unchanged when flipped over the x-axis; (x, y) on it means (x, -y) is on it.\n- Symmetry about the origin: The graph is unchanged when turned half a circle about (0, 0); (x, y) on it means (-x, -y) is on it.\n- Mirror-image point: The matching point you get by reflecting a point across an axis or through the origin.\n\nAlready seen by the learner (do not reuse or lightly change these):\n- Which statement is true about $f(x)=x^3+2x$?\n- Which equation has y-axis symmetry?\n- The equation $x^2+y^2=9$ has which symmetry?\n- A graph is symmetric about the y-axis and contains $(4,-3)$. Which point must also be on it?\n- A graph is symmetric about the origin and contains $(2,5)$. Which graph feature could rule out a choice?\n- Let $f(x)=x^4-3x^2+7$. What is true about $f$?\n- Let $f(x)=x^3-x+2$. Which statement is correct?\n- Which equation has a graph that is symmetric about the x-axis?\n- Which equation has a graph that is symmetric about the origin?\n- The graph of an odd function contains the point $(-3,6)$. Which point must also be on the graph?\n- A function $f$ is even. A table shows $f(2)=5$ and $f(-4)=1$. A graph must contain which pair of points?\n- Let $f(x)=5x^5-4x^3$. Which statement is true about $f$?\n- Let $f(x)=\\frac{x}{x^2+1}$. Which statement is true?\n- Let $f(x)=x^2+x$. Which value of $f(-3)$ and $f(3)$ shows that $f$ is neither even nor odd?\n- Which equation has a graph symmetric about the origin but not about the y-axis?\n- Which equation has a graph symmetric about the x-axis?\n- A graph is a curve that is unchanged when you replace both x with -x and y with -y, but changes if you replace only x with -x. Which symmetry does it have?\n\nExpressions from the lesson and these questions; a check must not use any of them, and must not repeat their wording:\n- $f(x)=x^2+3$\n- $f(-x)=(-x)^2+3=x^2+3=f(x)$\n- $x=(-y)^2-4=y^2-4$\n- $-x=y^2-4$\n- $(-x)(-y)=xy=6$\n- $f(-x)=-x^3+1$\n- $g(x)=\\frac{x^3}{x^2+1}$\n- $g(-x)=\\frac{(-x)^3}{(-x)^2+1}=\\frac{-x^3}{x^2+1}=-g(x)$\n- $f(x)=x^3+2x$\n- $f(-x)=(-x)^3+2(-x)=-x^3-2x=-f(x)$\n- $x^2+y^2=9$\n- $f(x)=x^4-3x^2+7$\n- $(-x)^4-3(-x)^2+7=x^4-3x^2+7$\n- $f(x)=x^3-x+2$\n- $f(-x)=-x^3+x+2$\n- $-f(x)=-x^3+x-2$\n- $-y=x^2-4$\n- $-y=4/(-x)$\n- $f(x)=5x^5-4x^3$\n- $f(x)=\\frac{x}{x^2+1}$\n\nEvery option must have a different value: no wrong option may equal the key or another option when simplified (for example 10\\times10^5 and 1\\times10^6).\n\nWord every question freshly: never reuse a run of 8 or more words from the lesson, including its definition sentences. For example, write \"the graph has x-axis symmetry\" or \"the graph is its own mirror image across the x-axis\", not \"a graph is symmetric about the x-axis\".\n\nWrite exactly 2 questions."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "enum": [
+                          "foundational",
+                          "intermediate",
+                          "advanced"
+                        ]
+                      },
+                      "cognitive_level": {
+                        "type": "string",
+                        "enum": [
+                          "recall",
+                          "understanding",
+                          "application",
+                          "analysis"
+                        ]
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "difficulty",
+                      "cognitive_level",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}
