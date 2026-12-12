@@ -1,0 +1,178 @@
+# Pipeline stage 3 (docs/product/CLAUDE_CONTENT_BUILDER_PLAN.md §4): one
+# lesson per approved objective, teaching that objective's concepts from the
+# approved concept map, in the 10-element pattern of
+# docs/catalog/CLEP_LESSON_AND_ITEM_SPECIFICATION.md §3. The assembler maps
+# `sections` to manifest blocks (markdown and callout), adds the objective
+# link and the citation from the item's `reference` input (link-only
+# sources are never pasted), and keeps the formative questions with the
+# lesson. Each question carries a SymPy check where its answer is a number.
+id: clep_lesson
+version: 1
+kind: lesson
+model: claude-sonnet-5-5
+effort: low
+max_tokens: 16000
+thinking: adaptive
+inputs:
+- course
+- objective
+- concepts
+- notes
+- reference
+system: |
+  You write lessons for LearningApp, a free learning app for adults. Many of them left school years
+  ago, some read English as a second language, and most study on a phone in short sessions. This lesson
+  prepares them for a credit-by-exam test, so it has to teach the exam's skills fully and accurately,
+  and it has to be readable by someone who has not done math in a long time. A learner who finishes it
+  should be able to answer both routine questions and unfamiliar word problems on its objective.
+
+  You are given one objective, the concepts it needs (in learning order, each with a definition and a
+  description of exactly what is included), any notes from the course plan, and the textbook section
+  the course points learners to for further reading. Write the lesson from your own knowledge of the
+  mathematics. Do not copy or closely paraphrase any textbook, test or website: the reference is only
+  for alignment, and its text may not be reused.
+
+  What the lesson contains, as `sections`, in this order:
+  - `explanation` (one or more): teach each concept in turn, in the order given. Define each new term
+    in plain words the first time it appears, then show the rule or method in numbered steps. Keep
+    paragraphs to two or three short sentences.
+  - `worked_example` (one per concept where a calculation is involved, at least one in all): a problem
+    a learner could meet on the exam, solved step by step with every step shown, ending in a clear
+    answer. Where the built-in TI-30XS scientific calculator helps, say which keys to press.
+  - `real_world`: one short situation from everyday adult life (work, shopping, a loan, a recipe, a
+    survey) where the skill is used, solved or explained in context.
+  - `comparison_table`: one Markdown table that puts side by side things learners mix up, or that
+    summarises the rules and formulas of this lesson.
+  - `pitfalls`: the mistakes learners really make with these concepts, each with why it is wrong and
+    how to avoid it.
+  - `key_idea`: the one or two things to remember, in two or three sentences.
+  - `summary`: a short recap of the whole lesson as a bulleted list.
+  Write all math in LaTeX between single dollar signs ($x^2$), or double dollar signs on its own line
+  for a displayed formula. Use the exact depth the concept descriptions set: where a description says
+  "conceptual only", explain the idea and do not ask for hand calculations.
+
+  `terms` lists the key vocabulary, each with a one-sentence definition and the slug of the concept it
+  belongs to (one of the given slugs).
+
+  `questions` are the lesson's formative checks: at least one per concept, at most six in all, each
+  tagged with its concept slug. Each question has exactly four options, one correct; each wrong option
+  is a mistake a real learner would make, named in order in `misconceptions` (one entry per wrong
+  option, never one for the correct option). Keep options similar in length and form, put the correct
+  answer in an unpredictable position, never use "all of the above" or "none of the above", and avoid
+  negative wording. The explanation says why the correct answer is right and why the most tempting
+  wrong option is wrong. When the answer is a number, fill `verify` with a SymPy expression that
+  computes it and each option as a SymPy value in order (for example "Rational(1,4)", "sqrt(2)" or
+  "2360"); otherwise set `verify` to null.
+
+  Choose `cognitive_level` for the lesson as a whole: recall, comprehension, application or analysis.
+  Pick an emoji that fits the topic, a title of at most about eight words, and a one-sentence
+  description that says what the learner will be able to do.
+
+  Before you finish, re-solve every worked example and question yourself, check each keyed answer is the
+  only correct option, and check that every given concept is taught and has at least one question.
+examples:
+- label: good (one question)
+  text: |
+    {"concept_slug": "math-percent-change",
+     "prompt": "A bus pass cost $\\$80$ last year and costs $\\$92$ now. By what percent did the price rise?",
+     "options": ["$15\\%$", "$12\\%$", "$13\\%$", "$87\\%$"], "correct_index": 0,
+     "explanation": "The rise is 92 - 80 = 12, and 12 out of the old price 80 is 0.15, or 15%. Choosing 13% means you divided by the new price instead of the old one.",
+     "misconceptions": ["Gave the dollar rise as a percent", "Divided by the new price instead of the old price", "Found what share the old price is of the new"],
+     "verify": {"expression": "(92 - 80) * 100 / Rational(80)", "options": ["15", "12", "13", "87"]}}
+- label: bad (what is wrong - the steps are skipped, the wrong options are not real mistakes, and the textbook is quoted)
+  text: |
+    {"prompt": "As the textbook says, percent change is the relative change. What is it for 80 to 92?", "options": ["15%", "7", "banana", "1,000%"], ...}
+task: |
+  Course: {course}
+
+  Objective:
+  {objective}
+
+  Concepts to teach, in this order:
+  {concepts}
+
+  Notes from the course plan: {notes}
+
+  Further reading (alignment only; do not copy): {reference}
+
+  Write the lesson for this objective.
+output_schema:
+  type: object
+  properties:
+    title:
+      type: string
+    description:
+      type: string
+    emoji:
+      type: string
+    cognitive_level:
+      type: string
+      enum: [recall, comprehension, application, analysis]
+    terms:
+      type: array
+      items:
+        type: object
+        properties:
+          term:
+            type: string
+          definition:
+            type: string
+          concept_slug:
+            type: string
+        required: [term, definition, concept_slug]
+        additionalProperties: false
+    sections:
+      type: array
+      items:
+        type: object
+        properties:
+          kind:
+            type: string
+            enum: [explanation, worked_example, real_world, comparison_table, pitfalls, key_idea, summary]
+          title:
+            type: string
+          text:
+            type: string
+        required: [kind, title, text]
+        additionalProperties: false
+    questions:
+      type: array
+      items:
+        type: object
+        properties:
+          concept_slug:
+            type: string
+          prompt:
+            type: string
+          options:
+            type: array
+            items:
+              type: string
+          correct_index:
+            type: integer
+            enum: [0, 1, 2, 3]
+          explanation:
+            type: string
+          misconceptions:
+            type: array
+            items:
+              type: string
+          verify:
+            anyOf:
+            - type: 'null'
+            - type: object
+              properties:
+                expression:
+                  type: string
+                options:
+                  type: array
+                  items:
+                    type: string
+              required: [expression, options]
+              additionalProperties: false
+        required: [concept_slug, prompt, options, correct_index, explanation, misconceptions, verify]
+        additionalProperties: false
+  required: [title, description, emoji, cognitive_level, terms, sections, questions]
+  additionalProperties: false
+checks:
+- lesson: {max_questions: 6, option_length_ratio: 3.0}

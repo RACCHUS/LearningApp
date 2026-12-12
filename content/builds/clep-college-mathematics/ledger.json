@@ -6,6 +6,13 @@
       "imported_on": "2026-12-11",
       "not_billed": 0,
       "succeeded": 7
+    },
+    {
+      "batch": "51dc7aa1-6aca-43d6-90cf-57f83bd9ead0",
+      "cost_micros": 167451,
+      "imported_on": "2026-12-11",
+      "not_billed": 0,
+      "succeeded": 1
     }
   ],
   "items": {
@@ -207,7 +214,70 @@
       "request_file": "requests/clep_blueprint-v1-1.json",
       "status": "accepted"
     },
+    "clep_lesson:obj-3-6": {
+      "custom_id": "clep_lesson-v1-obj-3-6",
+      "fingerprint": "15b5797047ff34e0df0f0618c022629a",
+      "inputs": {
+        "concepts": [
+          "- math-standard-deviation-meaning: Meaning of standard deviation - Standard deviation measures how far values typically are from the mean. Includes: Conceptual only: larger means more spread, 0 means all values are equal. No hand calculation. (Needs first: math-mean.)",
+          "- math-compare-spread: Comparing spread between data sets - Judge which data set or graph has the larger standard deviation by how spread out it looks. Includes: Compare lists or histograms with the same mean but different spread, without calculating. Conceptual only. (Needs first: math-standard-deviation-meaning, math-range, math-read-histogram.)"
+        ],
+        "course": "CLEP College Mathematics",
+        "notes": "none",
+        "objective": "3.6 Explain what standard deviation measures and compare spread between data sets (recommended). Domain: Data Analysis and Statistics. Understand that standard deviation measures how spread out values are from the mean, and judge which of two data sets or graphs has the larger spread without long calculations. The exam asks conceptual questions only on this topic, so the focus is meaning, not computing it by hand.",
+        "reference": "OpenStax Contemporary Mathematics (CC BY-NC-SA 4.0, link only), Section 8.4 Range and Standard Deviation, https://openstax.org/books/contemporary-mathematics/pages/8-4-range-and-standard-deviation"
+      },
+      "item": "obj-3-6",
+      "model": "claude-sonnet-5-5",
+      "pack": "clep_lesson",
+      "pack_version": 1,
+      "request_file": "requests/clep_lesson-v1-1.json",
+      "status": "pending"
+    },
+    "clep_lesson:obj-4-6": {
+      "custom_id": "clep_lesson-v1-obj-4-6",
+      "fingerprint": "e3deaf35e5720c3b0f27217fb33a811f",
+      "inputs": {
+        "concepts": [
+          "- math-compound-interest-formula: Compound interest formula - A = P(1 + r/n)^(nt) gives the amount after n compoundings a year for t years. Includes: Use it with yearly, quarterly, monthly or daily compounding, entering it with the calculator's exponent key. Interest earns interest. (Needs first: open-openstax-prealgebra-1e-6-4, alg-exponent-rules, open-openstax-prealgebra-1e-6-1.)",
+          "- alg-growth-decay-models: Exponential Growth, Decay, and Compound Interest - Continuous compounding A = P e^(rt) and exponential decay N(t) = N0 e^(-kt) models. Includes: Calculating doubling time, half-life, and interest growth using natural logarithms. (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)",
+          "- math-compare-compounding: Effect of compounding frequency - More compounding periods give a larger amount, up to a limit set by continuous compounding. Includes: Compare yearly, monthly, daily and continuous compounding for the same rate and time. (Needs first: math-compound-interest-formula, alg-growth-decay-models.)"
+        ],
+        "course": "CLEP College Mathematics",
+        "notes": "none",
+        "objective": "4.6 Calculate compound and continuous interest (core). Domain: Financial Mathematics. Use the compound interest formula for yearly, quarterly, monthly or daily compounding, and the formula A = Pe^rt for continuous compounding, using the calculator's exponent and e keys. Compare how the number of compounding periods changes the final amount.",
+        "reference": "OpenStax Contemporary Mathematics (CC BY-NC-SA 4.0, link only), Section 6.4 Compound Interest, https://openstax.org/books/contemporary-mathematics/pages/6-4-compound-interest"
+      },
+      "item": "obj-4-6",
+      "model": "claude-sonnet-5-5",
+      "pack": "clep_lesson",
+      "pack_version": 1,
+      "request_file": "requests/clep_lesson-v1-1.json",
+      "status": "pending"
+    },
+    "clep_lesson:obj-6-2": {
+      "custom_id": "clep_lesson-v1-obj-6-2",
+      "fingerprint": "031bb2cfdfbc71b2254a1bdb8d71898f",
+      "inputs": {
+        "concepts": [
+          "- math-conditional-statement: If-then statements - A conditional 'if p then q' has a hypothesis p and a conclusion q, and is false only when p is true and q is false. Includes: Name the parts and decide the truth value of a conditional. (Needs first: math-logical-statement.)",
+          "- math-converse-inverse-contrapositive: Converse, inverse and contrapositive - Three related if-then statements; only the contrapositive is equivalent to the original. Includes: Write each form, and tell which are equivalent to the original: the converse and inverse are equivalent to each other. (Needs first: math-conditional-statement, math-negation.)",
+          "- math-counterexample: Counterexamples - A case where the hypothesis is true and the conclusion is false shows a conditional is false. Includes: Find a counterexample to an if-then or an 'all' statement. (Needs first: math-conditional-statement, math-negate-quantified-statements.)"
+        ],
+        "course": "CLEP College Mathematics",
+        "notes": "none",
+        "objective": "6.2 Work with conditional statements and their converse, inverse and contrapositive (core). Domain: Logic and Sets. Name the hypothesis and conclusion of an if-then statement, write its converse, inverse and contrapositive, and tell which ones are logically equivalent to the original. Learners should also find a counterexample that shows a conditional statement is false.",
+        "reference": "OpenStax Contemporary Mathematics (CC BY-NC-SA 4.0, link only), Section 2.4 Truth Tables for the Conditional and Biconditional, https://openstax.org/books/contemporary-mathematics/pages/2-4-truth-tables-for-the-conditional-and-biconditional; OpenStax Contemporary Mathematics (CC BY-NC-SA 4.0, link only), Section 2.5 Equivalent Statements, https://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements"
+      },
+      "item": "obj-6-2",
+      "model": "claude-sonnet-5-5",
+      "pack": "clep_lesson",
+      "pack_version": 1,
+      "request_file": "requests/clep_lesson-v1-1.json",
+      "status": "pending"
+    },
     "concept_map:clep-college-mathematics": {
+      "batch": "51dc7aa1-6aca-43d6-90cf-57f83bd9ead0",
       "custom_id": "concept_map-v1-clep-college-mathematics",
       "fingerprint": "43edfa66988af5c0eeadbb148efe4748",
       "inputs": {
@@ -369,10 +439,12 @@
       },
       "item": "clep-college-mathematics",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "concept_map",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/concept_map-v1-1.json",
-      "status": "pending"
+      "status": "accepted"
     }
   }
 }

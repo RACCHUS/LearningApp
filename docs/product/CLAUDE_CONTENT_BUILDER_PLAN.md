@@ -220,6 +220,16 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
   - it reuses the 83 concepts of the app's math and money courses where they are the same idea, and gives new concepts the `math-` prefix;
   - the `concept_map` check covers: objective codes match the blueprint in order, every slug is known, new slugs are new and used, and prerequisites are known and never loop;
   - rendered: 1 request, worst case $0.20.
+- **P2 stage 2 result, 2026-12-12** (owner: "Yes, send it"):
+  - batch `51dc7aa1` was accepted with every check passing, for $0.17: 144 new concepts and 28 reused;
+  - the reply used 30,474 of its 32,000 output tokens, so any re-run must split the course or raise the cap;
+  - the owner approved it with edits ("Approve with changes"): `concept_map.approved.yaml` has 141 new concepts, the calculator-only concepts are folded into lesson notes, and set union is added as a prerequisite of the addition rule.
+- **P3 stage 3 built** (lessons):
+  - pack: `clep_lesson` v1, Sonnet 5.5 at `low`, one lesson per objective;
+  - each lesson follows the 10-element pattern as `sections` (explanation, worked example, real-world case, comparison table, pitfalls, key idea, summary), plus terms and one or more formative questions per concept, each with a SymPy check where the answer is a number;
+  - further reading points to OpenStax *Contemporary Mathematics* (CC BY-NC-SA 4.0, link only: section names only, never its text) and, where it has no section, to *College Algebra 1e*; the citation is added by the assembler, not written by Claude;
+  - the `lesson` check confirms that every section kind is there, the table is a real table, terms and questions use the given concepts, every concept has a question, and each question is a sound item (4 distinct options, 3 misconceptions, SymPy, option lengths within 3:1);
+  - a pilot of 3 lessons (3.6 standard deviation, 4.6 compound interest, 6.2 conditionals) is rendered, worst case $0.28; all 49 lessons together would be at most $4.54.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ### Built in P1c (2026-12-11)
