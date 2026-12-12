@@ -62,7 +62,7 @@ KNOWN_CHECKS = {
     "non_empty", "options_count", "options_unique", "misconceptions_count",
     "support_known", "sympy_verify", "banned_phrases",
     "equals_input", "count_between", "each_support_known", "facts_covered", "titles_unique",
-    "concept_map",
+    "concept_map", "lesson",
 }
 SCHEMA_KEYS = {"type", "properties", "required", "additionalProperties", "items", "enum", "anyOf"}
 
@@ -404,18 +404,78 @@ def repair_output(pack: dict[str, Any], output: Any) -> list[str]:
     """
     if not isinstance(output, dict):
         return []
+    if any("lesson" in c for c in pack.get("checks") or []):
+        notes = []
+        for i, q in enumerate(output.get("questions") or []):
+            if isinstance(q, dict) and _repair_misconceptions(q, 3):
+                notes.append(f"questions[{i}]: dropped the keyed option's misconception slot")
+        return notes
     wanted = next((c["misconceptions_count"] for c in pack.get("checks") or []
                    if "misconceptions_count" in c), None)
+    if wanted is None:
+        return []
+    if _repair_misconceptions(output, wanted):
+        return ["dropped the keyed option's misconception slot (one note per option was written)"]
+    return []
+
+
+def _repair_misconceptions(output: dict[str, Any], wanted: int) -> bool:
     notes, options, key = output.get("misconceptions"), output.get("options"), output.get("correct_index")
-    if (wanted is None or not isinstance(notes, list) or not isinstance(options, list)
+    if (not isinstance(notes, list) or not isinstance(options, list)
             or not isinstance(key, int) or len(notes) != len(options) or len(notes) != wanted + 1
             or not 0 <= key < len(notes)):
-        return []
+        return False
     slot = str(notes[key]).strip().lower()
     if slot and "correct" not in slot:
-        return []
+        return False
     output["misconceptions"] = [n for i, n in enumerate(notes) if i != key]
-    return ["dropped the keyed option's misconception slot (one note per option was written)"]
+    return True
+
+
+LESSON_SECTION_KINDS = ("explanation", "worked_example", "real_world", "comparison_table", "pitfalls",
+                        "key_idea", "summary")
+QUESTION_CHECKS = [{"options_count": 4}, {"options_unique": True}, {"misconceptions_count": 3},
+                   {"sympy_verify": True}, {"banned_phrases": ["all of the above", "none of the above"]}]
+
+
+def lesson_problems(output: dict[str, Any], inputs: dict[str, Any], arg: dict[str, Any]) -> list[str]:
+    """Stage 3: every section kind present, a real table, terms and questions tied
+    to the given concepts, every concept checked, each question a sound item."""
+    problems: list[str] = []
+    concepts = re.findall(r"^- ([a-z0-9-]+):", _input_text(inputs.get("concepts", "")), re.M)
+    given = set(concepts)
+    kinds = [str(sec.get("kind")) for sec in output.get("sections") or []]
+    missing = [k for k in LESSON_SECTION_KINDS if k not in kinds]
+    if missing:
+        problems.append(f"lesson is missing sections: {missing}")
+    for sec in output.get("sections") or []:
+        if sec.get("kind") == "comparison_table" and not re.search(r"^\s*\|.*\|\s*$\n^\s*\|[\s:|-]*-{3,}", str(sec.get("text", "")), re.M):
+            problems.append("comparison_table has no Markdown table")
+        if not str(sec.get("text", "")).strip():
+            problems.append(f"section {sec.get('title')!r} is empty")
+    terms = output.get("terms") or []
+    if len(terms) < 2:
+        problems.append("needs at least 2 terms")
+    bad_terms = sorted({str(t.get("concept_slug")) for t in terms} - given)
+    if bad_terms:
+        problems.append(f"terms name concepts that were not given: {bad_terms}")
+    questions = output.get("questions") or []
+    if len(questions) > arg.get("max_questions", 6):
+        problems.append(f"{len(questions)} questions, at most {arg.get('max_questions', 6)}")
+    asked = {str(q.get("concept_slug")) for q in questions}
+    unasked = [c for c in concepts if c not in asked]
+    if unasked:
+        problems.append(f"concepts with no question: {unasked}")
+    if asked - given:
+        problems.append(f"questions name concepts that were not given: {sorted(asked - given)}")
+    ratio = arg.get("option_length_ratio")
+    for i, q in enumerate(questions):
+        for p in run_checks({"checks": QUESTION_CHECKS}, q, inputs):
+            problems.append(f"questions[{i}]: {p}")
+        lengths = [len(str(o)) for o in q.get("options") or []]
+        if ratio and lengths and min(lengths) > 0 and max(lengths) / min(lengths) > ratio:
+            problems.append(f"questions[{i}]: option lengths differ too much ({max(lengths)}/{min(lengths)})")
+    return problems
 
 
 def concept_map_problems(output: dict[str, Any], inputs: dict[str, Any], arg: dict[str, Any]) -> list[str]:
@@ -553,6 +613,8 @@ def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, A
                 problems.append(f"two {arg} have the same title")
         elif name == "concept_map":
             problems += concept_map_problems(output, inputs, arg)
+        elif name == "lesson":
+            problems += lesson_problems(output, inputs, arg)
         elif name == "banned_phrases":
             text = json.dumps(output, ensure_ascii=False).lower()
             for phrase in arg:

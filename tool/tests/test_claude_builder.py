@@ -384,6 +384,73 @@ class ApprovedConceptMapTest(unittest.TestCase):
         self.assertEqual(cb.concept_map_problems(out, item["inputs"], {"min_per_objective": 1}), [])
 
 
+class LessonCheckTest(unittest.TestCase):
+    INPUTS = {"course": "C", "objective": "4.6 Interest", "notes": "none", "reference": "r",
+              "concepts": ["- math-a: A - a. Includes: a.", "- math-b: B - b. Includes: b."]}
+
+    def question(self, slug, **changes):
+        q = {"concept_slug": slug, "prompt": "p", "options": ["$60$", "$55$", "$20$", "$100$"], "correct_index": 0,
+             "explanation": "e", "misconceptions": ["x", "y", "z"],
+             "verify": {"expression": "80 - 20", "options": ["60", "55", "20", "100"]}}
+        q.update(changes)
+        return q
+
+    def lesson(self, **changes):
+        out = {"title": "t", "description": "d", "emoji": "x", "cognitive_level": "application",
+               "terms": [{"term": "a", "definition": "d", "concept_slug": "math-a"},
+                         {"term": "b", "definition": "d", "concept_slug": "math-b"}],
+               "sections": [{"kind": k, "title": k, "text": "| a | b |\n|---|---|\n| 1 | 2 |" if k == "comparison_table" else "text"}
+                            for k in cb.LESSON_SECTION_KINDS],
+               "questions": [self.question("math-a"), self.question("math-b", verify=None)]}
+        out.update(changes)
+        return out
+
+    def problems(self, out):
+        pack = cb.find_pack("clep_lesson")
+        self.assertEqual(cb.schema_problems(out, pack["output_schema"]), [])
+        return cb.run_checks(pack, out, self.INPUTS)
+
+    def test_good_lesson_passes(self):
+        self.assertEqual(self.problems(self.lesson()), [])
+
+    def test_each_problem(self):
+        good = self.lesson()
+        self.assertTrue(any("missing sections: ['pitfalls']" in p for p in self.problems(
+            self.lesson(sections=[x for x in good["sections"] if x["kind"] != "pitfalls"]))))
+        flat = copy.deepcopy(good)
+        next(x for x in flat["sections"] if x["kind"] == "comparison_table")["text"] = "no table here"
+        self.assertIn("comparison_table has no Markdown table", self.problems(flat))
+        self.assertTrue(any("concepts with no question: ['math-b']" in p for p in self.problems(
+            self.lesson(questions=[self.question("math-a")]))))
+        self.assertTrue(any("not given: ['math-z']" in p for p in self.problems(
+            self.lesson(questions=[self.question("math-a"), self.question("math-b"), self.question("math-z")]))))
+        self.assertTrue(any("questions[1]: SymPy: the keyed option" in p for p in self.problems(
+            self.lesson(questions=[self.question("math-a"), self.question("math-b", correct_index=2)]))))
+        self.assertTrue(any("option lengths differ" in p for p in self.problems(self.lesson(questions=[
+            self.question("math-a", verify=None, options=["a", "bb", "cc", "a much longer option"]),
+            self.question("math-b")]))))
+        self.assertTrue(any("7 questions" in p for p in self.problems(
+            self.lesson(questions=[self.question("math-a")] * 6 + [self.question("math-b")]))))
+
+    def test_repair_per_question(self):
+        out = self.lesson(questions=[self.question("math-a", misconceptions=["", "x", "y", "z"]), self.question("math-b")])
+        self.assertEqual(cb.repair_output(cb.find_pack("clep_lesson"), out),
+                         ["questions[0]: dropped the keyed option's misconception slot"])
+        self.assertEqual(self.problems(out), [])
+
+    def test_lesson_inputs_cover_every_objective_and_concept(self):
+        build = ROOT / "content/builds/clep-college-mathematics"
+        approved = yaml.safe_load((build / "concept_map.approved.yaml").read_text(encoding="utf-8"))
+        items = cb.load_items(build / "inputs/clep_lesson.yaml")
+        self.assertEqual([i["id"] for i in items], [f"obj-{o['code'].replace('.', '-')}" for o in approved["objectives"]])
+        for item, objective in zip(items, approved["objectives"]):
+            self.assertEqual(re.findall(r"^- ([a-z0-9-]+):", cb._input_text(item["inputs"]["concepts"]), re.M),
+                             objective["concepts"])
+            self.assertIn("OpenStax", item["inputs"]["reference"])
+        pilot = cb.load_items(build / "inputs/clep_lesson_pilot.yaml")
+        self.assertTrue(all(p in items for p in pilot))
+
+
 class _Handler(http.server.BaseHTTPRequestHandler):
     seen: list = []
 

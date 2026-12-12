@@ -1,0 +1,587 @@
+{
+  "label": "college math lessons pilot",
+  "requests": [
+    {
+      "custom_id": "clep_lesson-v1-obj-3-6",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write lessons for LearningApp, a free learning app for adults. Many of them left school years\nago, some read English as a second language, and most study on a phone in short sessions. This lesson\nprepares them for a credit-by-exam test, so it has to teach the exam's skills fully and accurately,\nand it has to be readable by someone who has not done math in a long time. A learner who finishes it\nshould be able to answer both routine questions and unfamiliar word problems on its objective.\n\nYou are given one objective, the concepts it needs (in learning order, each with a definition and a\ndescription of exactly what is included), any notes from the course plan, and the textbook section\nthe course points learners to for further reading. Write the lesson from your own knowledge of the\nmathematics. Do not copy or closely paraphrase any textbook, test or website: the reference is only\nfor alignment, and its text may not be reused.\n\nWhat the lesson contains, as `sections`, in this order:\n- `explanation` (one or more): teach each concept in turn, in the order given. Define each new term\n  in plain words the first time it appears, then show the rule or method in numbered steps. Keep\n  paragraphs to two or three short sentences.\n- `worked_example` (one per concept where a calculation is involved, at least one in all): a problem\n  a learner could meet on the exam, solved step by step with every step shown, ending in a clear\n  answer. Where the built-in TI-30XS scientific calculator helps, say which keys to press.\n- `real_world`: one short situation from everyday adult life (work, shopping, a loan, a recipe, a\n  survey) where the skill is used, solved or explained in context.\n- `comparison_table`: one Markdown table that puts side by side things learners mix up, or that\n  summarises the rules and formulas of this lesson.\n- `pitfalls`: the mistakes learners really make with these concepts, each with why it is wrong and\n  how to avoid it.\n- `key_idea`: the one or two things to remember, in two or three sentences.\n- `summary`: a short recap of the whole lesson as a bulleted list.\nWrite all math in LaTeX between single dollar signs ($x^2$), or double dollar signs on its own line\nfor a displayed formula. Use the exact depth the concept descriptions set: where a description says\n\"conceptual only\", explain the idea and do not ask for hand calculations.\n\n`terms` lists the key vocabulary, each with a one-sentence definition and the slug of the concept it\nbelongs to (one of the given slugs).\n\n`questions` are the lesson's formative checks: at least one per concept, at most six in all, each\ntagged with its concept slug. Each question has exactly four options, one correct; each wrong option\nis a mistake a real learner would make, named in order in `misconceptions` (one entry per wrong\noption, never one for the correct option). Keep options similar in length and form, put the correct\nanswer in an unpredictable position, never use \"all of the above\" or \"none of the above\", and avoid\nnegative wording. The explanation says why the correct answer is right and why the most tempting\nwrong option is wrong. When the answer is a number, fill `verify` with a SymPy expression that\ncomputes it and each option as a SymPy value in order (for example \"Rational(1,4)\", \"sqrt(2)\" or\n\"2360\"); otherwise set `verify` to null.\n\nChoose `cognitive_level` for the lesson as a whole: recall, comprehension, application or analysis.\nPick an emoji that fits the topic, a title of at most about eight words, and a one-sentence\ndescription that says what the learner will be able to do.\n\nBefore you finish, re-solve every worked example and question yourself, check each keyed answer is the\nonly correct option, and check that every given concept is taught and has at least one question.\n\n<examples>\n<example label=\"good (one question)\">\n{\"concept_slug\": \"math-percent-change\",\n \"prompt\": \"A bus pass cost $\\\\$80$ last year and costs $\\\\$92$ now. By what percent did the price rise?\",\n \"options\": [\"$15\\\\%$\", \"$12\\\\%$\", \"$13\\\\%$\", \"$87\\\\%$\"], \"correct_index\": 0,\n \"explanation\": \"The rise is 92 - 80 = 12, and 12 out of the old price 80 is 0.15, or 15%. Choosing 13% means you divided by the new price instead of the old one.\",\n \"misconceptions\": [\"Gave the dollar rise as a percent\", \"Divided by the new price instead of the old price\", \"Found what share the old price is of the new\"],\n \"verify\": {\"expression\": \"(92 - 80) * 100 / Rational(80)\", \"options\": [\"15\", \"12\", \"13\", \"87\"]}}\n</example>\n<example label=\"bad (what is wrong - the steps are skipped, the wrong options are not real mistakes, and the textbook is quoted)\">\n{\"prompt\": \"As the textbook says, percent change is the relative change. What is it for 80 to 92?\", \"options\": [\"15%\", \"7\", \"banana\", \"1,000%\"], ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n3.6 Explain what standard deviation measures and compare spread between data sets (recommended). Domain: Data Analysis and Statistics. Understand that standard deviation measures how spread out values are from the mean, and judge which of two data sets or graphs has the larger spread without long calculations. The exam asks conceptual questions only on this topic, so the focus is meaning, not computing it by hand.\n\nConcepts to teach, in this order:\n- math-standard-deviation-meaning: Meaning of standard deviation - Standard deviation measures how far values typically are from the mean. Includes: Conceptual only: larger means more spread, 0 means all values are equal. No hand calculation. (Needs first: math-mean.)\n- math-compare-spread: Comparing spread between data sets - Judge which data set or graph has the larger standard deviation by how spread out it looks. Includes: Compare lists or histograms with the same mean but different spread, without calculating. Conceptual only. (Needs first: math-standard-deviation-meaning, math-range, math-read-histogram.)\n\nNotes from the course plan: none\n\nFurther reading (alignment only; do not copy): OpenStax Contemporary Mathematics (CC BY-NC-SA 4.0, link only), Section 8.4 Range and Standard Deviation, https://openstax.org/books/contemporary-mathematics/pages/8-4-range-and-standard-deviation\n\nWrite the lesson for this objective."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "emoji": {
+                  "type": "string"
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "comprehension",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "terms": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "term": {
+                        "type": "string"
+                      },
+                      "definition": {
+                        "type": "string"
+                      },
+                      "concept_slug": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "term",
+                      "definition",
+                      "concept_slug"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "sections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "explanation",
+                          "worked_example",
+                          "real_world",
+                          "comparison_table",
+                          "pitfalls",
+                          "key_idea",
+                          "summary"
+                        ]
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "title",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "title",
+                "description",
+                "emoji",
+                "cognitive_level",
+                "terms",
+                "sections",
+                "questions"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_lesson-v1-obj-4-6",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write lessons for LearningApp, a free learning app for adults. Many of them left school years\nago, some read English as a second language, and most study on a phone in short sessions. This lesson\nprepares them for a credit-by-exam test, so it has to teach the exam's skills fully and accurately,\nand it has to be readable by someone who has not done math in a long time. A learner who finishes it\nshould be able to answer both routine questions and unfamiliar word problems on its objective.\n\nYou are given one objective, the concepts it needs (in learning order, each with a definition and a\ndescription of exactly what is included), any notes from the course plan, and the textbook section\nthe course points learners to for further reading. Write the lesson from your own knowledge of the\nmathematics. Do not copy or closely paraphrase any textbook, test or website: the reference is only\nfor alignment, and its text may not be reused.\n\nWhat the lesson contains, as `sections`, in this order:\n- `explanation` (one or more): teach each concept in turn, in the order given. Define each new term\n  in plain words the first time it appears, then show the rule or method in numbered steps. Keep\n  paragraphs to two or three short sentences.\n- `worked_example` (one per concept where a calculation is involved, at least one in all): a problem\n  a learner could meet on the exam, solved step by step with every step shown, ending in a clear\n  answer. Where the built-in TI-30XS scientific calculator helps, say which keys to press.\n- `real_world`: one short situation from everyday adult life (work, shopping, a loan, a recipe, a\n  survey) where the skill is used, solved or explained in context.\n- `comparison_table`: one Markdown table that puts side by side things learners mix up, or that\n  summarises the rules and formulas of this lesson.\n- `pitfalls`: the mistakes learners really make with these concepts, each with why it is wrong and\n  how to avoid it.\n- `key_idea`: the one or two things to remember, in two or three sentences.\n- `summary`: a short recap of the whole lesson as a bulleted list.\nWrite all math in LaTeX between single dollar signs ($x^2$), or double dollar signs on its own line\nfor a displayed formula. Use the exact depth the concept descriptions set: where a description says\n\"conceptual only\", explain the idea and do not ask for hand calculations.\n\n`terms` lists the key vocabulary, each with a one-sentence definition and the slug of the concept it\nbelongs to (one of the given slugs).\n\n`questions` are the lesson's formative checks: at least one per concept, at most six in all, each\ntagged with its concept slug. Each question has exactly four options, one correct; each wrong option\nis a mistake a real learner would make, named in order in `misconceptions` (one entry per wrong\noption, never one for the correct option). Keep options similar in length and form, put the correct\nanswer in an unpredictable position, never use \"all of the above\" or \"none of the above\", and avoid\nnegative wording. The explanation says why the correct answer is right and why the most tempting\nwrong option is wrong. When the answer is a number, fill `verify` with a SymPy expression that\ncomputes it and each option as a SymPy value in order (for example \"Rational(1,4)\", \"sqrt(2)\" or\n\"2360\"); otherwise set `verify` to null.\n\nChoose `cognitive_level` for the lesson as a whole: recall, comprehension, application or analysis.\nPick an emoji that fits the topic, a title of at most about eight words, and a one-sentence\ndescription that says what the learner will be able to do.\n\nBefore you finish, re-solve every worked example and question yourself, check each keyed answer is the\nonly correct option, and check that every given concept is taught and has at least one question.\n\n<examples>\n<example label=\"good (one question)\">\n{\"concept_slug\": \"math-percent-change\",\n \"prompt\": \"A bus pass cost $\\\\$80$ last year and costs $\\\\$92$ now. By what percent did the price rise?\",\n \"options\": [\"$15\\\\%$\", \"$12\\\\%$\", \"$13\\\\%$\", \"$87\\\\%$\"], \"correct_index\": 0,\n \"explanation\": \"The rise is 92 - 80 = 12, and 12 out of the old price 80 is 0.15, or 15%. Choosing 13% means you divided by the new price instead of the old one.\",\n \"misconceptions\": [\"Gave the dollar rise as a percent\", \"Divided by the new price instead of the old price\", \"Found what share the old price is of the new\"],\n \"verify\": {\"expression\": \"(92 - 80) * 100 / Rational(80)\", \"options\": [\"15\", \"12\", \"13\", \"87\"]}}\n</example>\n<example label=\"bad (what is wrong - the steps are skipped, the wrong options are not real mistakes, and the textbook is quoted)\">\n{\"prompt\": \"As the textbook says, percent change is the relative change. What is it for 80 to 92?\", \"options\": [\"15%\", \"7\", \"banana\", \"1,000%\"], ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n4.6 Calculate compound and continuous interest (core). Domain: Financial Mathematics. Use the compound interest formula for yearly, quarterly, monthly or daily compounding, and the formula A = Pe^rt for continuous compounding, using the calculator's exponent and e keys. Compare how the number of compounding periods changes the final amount.\n\nConcepts to teach, in this order:\n- math-compound-interest-formula: Compound interest formula - A = P(1 + r/n)^(nt) gives the amount after n compoundings a year for t years. Includes: Use it with yearly, quarterly, monthly or daily compounding, entering it with the calculator's exponent key. Interest earns interest. (Needs first: open-openstax-prealgebra-1e-6-4, alg-exponent-rules, open-openstax-prealgebra-1e-6-1.)\n- alg-growth-decay-models: Exponential Growth, Decay, and Compound Interest - Continuous compounding A = P e^(rt) and exponential decay N(t) = N0 e^(-kt) models. Includes: Calculating doubling time, half-life, and interest growth using natural logarithms. (Also taught in CLEP College Algebra; keep it consistent and teach it fully here.)\n- math-compare-compounding: Effect of compounding frequency - More compounding periods give a larger amount, up to a limit set by continuous compounding. Includes: Compare yearly, monthly, daily and continuous compounding for the same rate and time. (Needs first: math-compound-interest-formula, alg-growth-decay-models.)\n\nNotes from the course plan: none\n\nFurther reading (alignment only; do not copy): OpenStax Contemporary Mathematics (CC BY-NC-SA 4.0, link only), Section 6.4 Compound Interest, https://openstax.org/books/contemporary-mathematics/pages/6-4-compound-interest\n\nWrite the lesson for this objective."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "emoji": {
+                  "type": "string"
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "comprehension",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "terms": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "term": {
+                        "type": "string"
+                      },
+                      "definition": {
+                        "type": "string"
+                      },
+                      "concept_slug": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "term",
+                      "definition",
+                      "concept_slug"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "sections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "explanation",
+                          "worked_example",
+                          "real_world",
+                          "comparison_table",
+                          "pitfalls",
+                          "key_idea",
+                          "summary"
+                        ]
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "title",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "title",
+                "description",
+                "emoji",
+                "cognitive_level",
+                "terms",
+                "sections",
+                "questions"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "custom_id": "clep_lesson-v1-obj-6-2",
+      "params": {
+        "model": "claude-sonnet-5-5",
+        "max_tokens": 16000,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write lessons for LearningApp, a free learning app for adults. Many of them left school years\nago, some read English as a second language, and most study on a phone in short sessions. This lesson\nprepares them for a credit-by-exam test, so it has to teach the exam's skills fully and accurately,\nand it has to be readable by someone who has not done math in a long time. A learner who finishes it\nshould be able to answer both routine questions and unfamiliar word problems on its objective.\n\nYou are given one objective, the concepts it needs (in learning order, each with a definition and a\ndescription of exactly what is included), any notes from the course plan, and the textbook section\nthe course points learners to for further reading. Write the lesson from your own knowledge of the\nmathematics. Do not copy or closely paraphrase any textbook, test or website: the reference is only\nfor alignment, and its text may not be reused.\n\nWhat the lesson contains, as `sections`, in this order:\n- `explanation` (one or more): teach each concept in turn, in the order given. Define each new term\n  in plain words the first time it appears, then show the rule or method in numbered steps. Keep\n  paragraphs to two or three short sentences.\n- `worked_example` (one per concept where a calculation is involved, at least one in all): a problem\n  a learner could meet on the exam, solved step by step with every step shown, ending in a clear\n  answer. Where the built-in TI-30XS scientific calculator helps, say which keys to press.\n- `real_world`: one short situation from everyday adult life (work, shopping, a loan, a recipe, a\n  survey) where the skill is used, solved or explained in context.\n- `comparison_table`: one Markdown table that puts side by side things learners mix up, or that\n  summarises the rules and formulas of this lesson.\n- `pitfalls`: the mistakes learners really make with these concepts, each with why it is wrong and\n  how to avoid it.\n- `key_idea`: the one or two things to remember, in two or three sentences.\n- `summary`: a short recap of the whole lesson as a bulleted list.\nWrite all math in LaTeX between single dollar signs ($x^2$), or double dollar signs on its own line\nfor a displayed formula. Use the exact depth the concept descriptions set: where a description says\n\"conceptual only\", explain the idea and do not ask for hand calculations.\n\n`terms` lists the key vocabulary, each with a one-sentence definition and the slug of the concept it\nbelongs to (one of the given slugs).\n\n`questions` are the lesson's formative checks: at least one per concept, at most six in all, each\ntagged with its concept slug. Each question has exactly four options, one correct; each wrong option\nis a mistake a real learner would make, named in order in `misconceptions` (one entry per wrong\noption, never one for the correct option). Keep options similar in length and form, put the correct\nanswer in an unpredictable position, never use \"all of the above\" or \"none of the above\", and avoid\nnegative wording. The explanation says why the correct answer is right and why the most tempting\nwrong option is wrong. When the answer is a number, fill `verify` with a SymPy expression that\ncomputes it and each option as a SymPy value in order (for example \"Rational(1,4)\", \"sqrt(2)\" or\n\"2360\"); otherwise set `verify` to null.\n\nChoose `cognitive_level` for the lesson as a whole: recall, comprehension, application or analysis.\nPick an emoji that fits the topic, a title of at most about eight words, and a one-sentence\ndescription that says what the learner will be able to do.\n\nBefore you finish, re-solve every worked example and question yourself, check each keyed answer is the\nonly correct option, and check that every given concept is taught and has at least one question.\n\n<examples>\n<example label=\"good (one question)\">\n{\"concept_slug\": \"math-percent-change\",\n \"prompt\": \"A bus pass cost $\\\\$80$ last year and costs $\\\\$92$ now. By what percent did the price rise?\",\n \"options\": [\"$15\\\\%$\", \"$12\\\\%$\", \"$13\\\\%$\", \"$87\\\\%$\"], \"correct_index\": 0,\n \"explanation\": \"The rise is 92 - 80 = 12, and 12 out of the old price 80 is 0.15, or 15%. Choosing 13% means you divided by the new price instead of the old one.\",\n \"misconceptions\": [\"Gave the dollar rise as a percent\", \"Divided by the new price instead of the old price\", \"Found what share the old price is of the new\"],\n \"verify\": {\"expression\": \"(92 - 80) * 100 / Rational(80)\", \"options\": [\"15\", \"12\", \"13\", \"87\"]}}\n</example>\n<example label=\"bad (what is wrong - the steps are skipped, the wrong options are not real mistakes, and the textbook is quoted)\">\n{\"prompt\": \"As the textbook says, percent change is the relative change. What is it for 80 to 92?\", \"options\": [\"15%\", \"7\", \"banana\", \"1,000%\"], ...}\n</example>\n</examples>",
+            "cache_control": {
+              "type": "ephemeral",
+              "ttl": "1h"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Course: CLEP College Mathematics\n\nObjective:\n6.2 Work with conditional statements and their converse, inverse and contrapositive (core). Domain: Logic and Sets. Name the hypothesis and conclusion of an if-then statement, write its converse, inverse and contrapositive, and tell which ones are logically equivalent to the original. Learners should also find a counterexample that shows a conditional statement is false.\n\nConcepts to teach, in this order:\n- math-conditional-statement: If-then statements - A conditional 'if p then q' has a hypothesis p and a conclusion q, and is false only when p is true and q is false. Includes: Name the parts and decide the truth value of a conditional. (Needs first: math-logical-statement.)\n- math-converse-inverse-contrapositive: Converse, inverse and contrapositive - Three related if-then statements; only the contrapositive is equivalent to the original. Includes: Write each form, and tell which are equivalent to the original: the converse and inverse are equivalent to each other. (Needs first: math-conditional-statement, math-negation.)\n- math-counterexample: Counterexamples - A case where the hypothesis is true and the conclusion is false shows a conditional is false. Includes: Find a counterexample to an if-then or an 'all' statement. (Needs first: math-conditional-statement, math-negate-quantified-statements.)\n\nNotes from the course plan: none\n\nFurther reading (alignment only; do not copy): OpenStax Contemporary Mathematics (CC BY-NC-SA 4.0, link only), Section 2.4 Truth Tables for the Conditional and Biconditional, https://openstax.org/books/contemporary-mathematics/pages/2-4-truth-tables-for-the-conditional-and-biconditional; OpenStax Contemporary Mathematics (CC BY-NC-SA 4.0, link only), Section 2.5 Equivalent Statements, https://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements\n\nWrite the lesson for this objective."
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low",
+          "format": {
+            "type": "json_schema",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "emoji": {
+                  "type": "string"
+                },
+                "cognitive_level": {
+                  "type": "string",
+                  "enum": [
+                    "recall",
+                    "comprehension",
+                    "application",
+                    "analysis"
+                  ]
+                },
+                "terms": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "term": {
+                        "type": "string"
+                      },
+                      "definition": {
+                        "type": "string"
+                      },
+                      "concept_slug": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "term",
+                      "definition",
+                      "concept_slug"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "sections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "explanation",
+                          "worked_example",
+                          "real_world",
+                          "comparison_table",
+                          "pitfalls",
+                          "key_idea",
+                          "summary"
+                        ]
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "title",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "concept_slug": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "correct_index": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "explanation": {
+                        "type": "string"
+                      },
+                      "misconceptions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "verify": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "expression": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "expression",
+                              "options"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "concept_slug",
+                      "prompt",
+                      "options",
+                      "correct_index",
+                      "explanation",
+                      "misconceptions",
+                      "verify"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "title",
+                "description",
+                "emoji",
+                "cognitive_level",
+                "terms",
+                "sections",
+                "questions"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}
