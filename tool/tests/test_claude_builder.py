@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import http.server
 import json
+import re
 import sys
 import tempfile
 import threading
@@ -294,6 +295,82 @@ class BlueprintCheckTest(unittest.TestCase):
         for item in items:
             self.assertTrue(any(f.startswith("F1. ") for f in item["inputs"]["facts"]), item["id"])
             self.assertTrue(any(f.startswith("F") and "Applications" in f for f in item["inputs"]["facts"]))
+
+
+class ConceptMapCheckTest(unittest.TestCase):
+    INPUTS = {"course": "C", "prefix": "math-",
+              "existing": ["# Algebra", "- alg-percent-basics: Percents - Parts of 100."],
+              "blueprint": ["Domain 1.0 Money (100%): d", "Objective 1.1: Percent change (core). d",
+                            "Objective 1.2: Interest (core). d"]}
+
+    def output(self, **changes):
+        out = {"notes": "", "new_concepts": [
+            {"slug": "math-percent-change", "name": "Percent change", "short_definition": "s",
+             "description": "d", "prerequisites": ["alg-percent-basics"]},
+            {"slug": "math-simple-interest", "name": "Simple interest", "short_definition": "s",
+             "description": "d", "prerequisites": ["math-percent-change"]},
+        ], "objectives": [
+            {"code": "1.1", "concepts": ["alg-percent-basics", "math-percent-change"]},
+            {"code": "1.2", "concepts": ["math-simple-interest"]},
+        ]}
+        out.update(changes)
+        return out
+
+    def problems(self, out):
+        pack = cb.find_pack("concept_map")
+        self.assertEqual(cb.schema_problems(out, pack["output_schema"]), [])
+        return cb.run_checks(pack, out, self.INPUTS)
+
+    def test_good_map_passes(self):
+        self.assertEqual(self.problems(self.output()), [])
+
+    def test_each_problem(self):
+        base = self.output()
+        swapped = copy.deepcopy(base)
+        swapped["objectives"].reverse()
+        self.assertTrue(any("do not match the blueprint" in p for p in self.problems(swapped)))
+        dropped = copy.deepcopy(base)
+        dropped["objectives"].pop()
+        self.assertTrue(any("missing ['1.2']" in p for p in self.problems(dropped)))
+        unknown = copy.deepcopy(base)
+        unknown["objectives"][1]["concepts"] = ["alg-made-up"]
+        found = self.problems(unknown)
+        self.assertTrue(any("unknown concepts ['alg-made-up']" in p for p in found))
+        self.assertTrue(any("no objective uses: ['math-simple-interest']" in p for p in found))
+        clash = copy.deepcopy(base)
+        clash["new_concepts"][0]["slug"] = "alg-percent-basics"
+        self.assertTrue(any("reuses an existing slug" in p for p in self.problems(clash)))
+        prefix = copy.deepcopy(base)
+        prefix["new_concepts"][1]["slug"] = "Interest_1"
+        prefix["objectives"][1]["concepts"] = ["Interest_1"]
+        self.assertTrue(any("does not start with 'math-'" in p for p in self.problems(prefix)))
+        loop = copy.deepcopy(base)
+        loop["new_concepts"][0]["prerequisites"] = ["math-simple-interest"]
+        self.assertTrue(any("prerequisites loop" in p for p in self.problems(loop)))
+        bad_prereq = copy.deepcopy(base)
+        bad_prereq["new_concepts"][1]["prerequisites"] = ["math-nothing"]
+        self.assertTrue(any("unknown or self prerequisites" in p for p in self.problems(bad_prereq)))
+        empty = copy.deepcopy(base)
+        empty["objectives"][0]["concepts"] = []
+        self.assertTrue(any("0 concepts, expected 1 to 6" in p for p in self.problems(empty)))
+
+    def test_inputs_match_the_approved_blueprint(self):
+        build = ROOT / "content/builds/clep-college-mathematics"
+        approved = yaml.safe_load((build / "blueprint.approved.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(approved["provenance"]["review_status"], "approved")
+        self.assertAlmostEqual(sum(d["weight"] for d in approved["domains"]), 1.0)
+        codes = [o["code"] for d in approved["domains"] for o in d["objectives"]]
+        item = cb.load_items(build / "inputs/concept_map.yaml")[0]
+        self.assertEqual(re.findall(r"^Objective (\d+\.\d+):", cb._input_text(item["inputs"]["blueprint"]), re.M),
+                         codes)
+        # Every approved objective still covers only official lines of its domain.
+        stage1 = {i["id"]: i for i in cb.load_items(build / "inputs/clep_blueprint.yaml")}
+        for domain in approved["domains"]:
+            given = set(re.findall(r"\b[FC]\d+\b", cb._input_text(stage1[domain["id"]]["inputs"]["facts"])))
+            wanted = {c for c in given if c.startswith("F")}
+            covered = {c for o in domain["objectives"] for c in o["covers"]}
+            self.assertLessEqual(covered, given, domain["id"])
+            self.assertLessEqual(wanted, covered, domain["id"])
 
 
 class _Handler(http.server.BaseHTTPRequestHandler):

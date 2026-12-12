@@ -1,0 +1,20 @@
+{
+  "item": "concept-credit-utilization",
+  "output": {
+    "answer_index": 0,
+    "reason": "Credit utilization is the balance divided by the credit limit: $500 / $2,000 = 0.25, or 25%. Option 0 is correct. Option 1 (75%) is wrong, option 2 (400%) inverts the ratio, and option 3 is a dollar amount, not a percentage."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "72ee3e05a8642d0eef562b37213872de",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

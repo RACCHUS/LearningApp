@@ -1,0 +1,97 @@
+{
+  "item": "financial-mathematics",
+  "output": {
+    "domain": "Financial Mathematics",
+    "description": "Use percents and interest formulas to solve everyday money problems, including price changes, taxes, profit and loss, loans and savings, and present and future value. Learners carry out routine calculations with the built-in scientific calculator and choose the right method for unfamiliar money situations.",
+    "objectives": [
+      {
+        "title": "Find percents of amounts and convert between percents, decimals and fractions",
+        "description": "Find a percent of a number, find what percent one number is of another, and find the whole when a part and percent are given. Expect both direct calculations and word problems where you must decide which of these three questions is being asked.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F4"
+        ]
+      },
+      {
+        "title": "Calculate percent increase and percent decrease",
+        "description": "Find the percent change between an old value and a new value, and find a new value after a given percent change. Includes repeated changes, such as a rise followed by a fall, and explaining why they do not cancel out.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F4"
+        ]
+      },
+      {
+        "title": "Work out prices with markups, discounts and sales tax",
+        "description": "Find selling prices after a markup, sale prices after one or more discounts, and totals with sales tax, and work backward to an original price or rate. Problems may combine several of these steps in a shopping or business setting.",
+        "importance": "core",
+        "support": [
+          "F1",
+          "F4"
+        ]
+      },
+      {
+        "title": "Find profit and loss as amounts and as percents",
+        "description": "Calculate profit or loss from cost and selling price, and express it as a percent of cost or of selling price. Expect to compare deals and decide which gives the greater profit or smaller loss.",
+        "importance": "recommended",
+        "support": [
+          "F1",
+          "F4"
+        ]
+      },
+      {
+        "title": "Calculate simple interest on loans and savings",
+        "description": "Use I = Prt to find interest, total amount, principal, rate or time, changing months or days into years when needed. Expect both direct use of the formula and word problems about borrowing or saving.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F4"
+        ]
+      },
+      {
+        "title": "Calculate compound and continuous interest",
+        "description": "Use the compound interest formula for yearly, quarterly, monthly or daily compounding, and the formula A = Pe^rt for continuous compounding, using the calculator's exponent and e keys. Compare how the number of compounding periods changes the final amount.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F3",
+          "F4"
+        ]
+      },
+      {
+        "title": "Find and compare effective annual rates and APR",
+        "description": "Convert a stated (nominal) rate with a given compounding into an effective annual rate or yield, and understand what an annual percentage rate (APR) reports. Use these rates to decide which loan or savings offer is better.",
+        "importance": "core",
+        "support": [
+          "F2",
+          "F4"
+        ]
+      },
+      {
+        "title": "Find present value and future value of money",
+        "description": "Find how much a single amount will grow to in the future, and how much must be put in now to reach a goal, using simple, compound or continuous interest. Expect to choose the right formula and solve for the unknown in real planning situations.",
+        "importance": "core",
+        "support": [
+          "F3",
+          "F2",
+          "F4"
+        ]
+      }
+    ],
+    "notes": "F3 (present value and future value) does not say whether it includes annuities or regular payment plans (such as loan payments or sinking funds). The objectives here cover single lump-sum amounts only; a reviewer should check against the publisher's sample questions whether annuity formulas are tested. F2 lists 'effective annual yield or annual percentage rate (APR)' together; the APR objective treats APR conceptually and in comparisons, without amortization schedules."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "pack": "clep_blueprint",
+    "pack_version": 1,
+    "fingerprint": "e5d190f9f01b64b36e6efb0e1ada3b18",
+    "batch": "8f733bff-ccf1-42e5-af00-c7085f698c30",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

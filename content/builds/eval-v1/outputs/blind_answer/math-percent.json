@@ -1,0 +1,20 @@
+{
+  "item": "math-percent",
+  "output": {
+    "answer_index": 0,
+    "reason": "15% of $60 is $9, so the reduced price is $60 - $9 = $51, which matches option 0. No other option is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "df967352d8dac55b12b6783e35a07455",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

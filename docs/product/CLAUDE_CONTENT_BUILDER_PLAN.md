@@ -209,6 +209,17 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
     - no two objectives share a title.
   - **Worst case:** $0.84 for the 7 requests.
   - **Why the outline is copied in, not fetched:** the plan had stage 1 fetch the outline from the web. The builder sends no tools, and copied lines can be checked one by one, so the outline is copied into the inputs instead. The concept-map pack (stage 2) is written after the owner approves the blueprint, against the real objectives.
+- **P2 stage 1 result, 2026-12-12** (owner: "Yes, send both"):
+  - batch `8f733bff` returned 7 of 7 domains accepted, 48 objectives, with every official line covered, for $0.10;
+  - the blind answers on the evaluation set agreed with the key 20 of 20 times ($0.0013), so evaluation round 1 cost $0.043 in total;
+  - the owner approved the blueprint with four edits ("Approve with changes"): `content/builds/clep-college-mathematics/blueprint.approved.yaml`, now 49 objectives;
+  - the official sample questions also include typed numeric answers and true-or-false tables, which stage 4 must cover.
+- **P2 stage 2 built:**
+  - pack: `concept_map` v1, Sonnet 5.5 at `medium`;
+  - one request for the whole course, so a concept shared by two domains is defined once;
+  - it reuses the 83 concepts of the app's math and money courses where they are the same idea, and gives new concepts the `math-` prefix;
+  - the `concept_map` check covers: objective codes match the blueprint in order, every slug is known, new slugs are new and used, and prerequisites are known and never loop;
+  - rendered: 1 request, worst case $0.20.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ### Built in P1c (2026-12-11)

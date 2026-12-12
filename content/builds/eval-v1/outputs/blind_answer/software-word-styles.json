@@ -1,0 +1,20 @@
+{
+  "item": "software-word-styles",
+  "output": {
+    "answer_index": 1,
+    "reason": "Word builds a table of contents from heading styles. Applying a heading style such as Heading 1 to each section title lets Word detect and list them. Bold text with a larger font looks like a heading but Word does not recognise it, retyping titles does nothing for the TOC, and the Normal style is body text, so only option 1 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "55a536ad3753f42aa25a7a766769427f",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

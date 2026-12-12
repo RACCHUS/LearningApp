@@ -1,0 +1,20 @@
+{
+  "item": "concept-separation-of-powers",
+  "output": {
+    "answer_index": 0,
+    "reason": "In the US federal government, laws are written and passed by Congress, the legislative branch. The President (executive) signs or vetoes laws and enforces them, and the federal courts (judicial) interpret them, but neither writes them. Only option 0 is correct."
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "pack": "blind_answer",
+    "pack_version": 1,
+    "fingerprint": "8e48603219bb72adbb90aa6fc1f1a51f",
+    "batch": "7824dcfd-1da2-46af-bb9c-2eff7784bfdd",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}
