@@ -1,0 +1,272 @@
+{
+  "item": "obj-1-2",
+  "output": {
+    "title": "Solving Systems of Two Linear Equations",
+    "description": "Find where two lines meet using substitution, elimination or a graph, classify the system, and solve word problems such as comparing pricing plans.",
+    "emoji": "📈",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "system of linear equations",
+        "definition": "Two or more linear equations that use the same variables and are solved together.",
+        "concept_slug": "alg-linear-systems"
+      },
+      {
+        "term": "substitution",
+        "definition": "A method where you solve one equation for a variable and put that expression into the other equation.",
+        "concept_slug": "alg-linear-systems"
+      },
+      {
+        "term": "elimination",
+        "definition": "A method where you add or subtract the equations so that one variable cancels.",
+        "concept_slug": "alg-linear-systems"
+      },
+      {
+        "term": "consistent independent system",
+        "definition": "A system whose lines cross at exactly one point, so it has one solution.",
+        "concept_slug": "alg-system-classification"
+      },
+      {
+        "term": "inconsistent system",
+        "definition": "A system of parallel lines that never meet, so it has no solution.",
+        "concept_slug": "alg-system-classification"
+      },
+      {
+        "term": "dependent system",
+        "definition": "A system whose two equations describe the same line, so it has infinitely many solutions.",
+        "concept_slug": "alg-system-classification"
+      },
+      {
+        "term": "point of intersection",
+        "definition": "The point where two graphs cross; its (x, y) values satisfy both equations.",
+        "concept_slug": "math-system-by-graphing"
+      },
+      {
+        "term": "break-even point",
+        "definition": "The input value where two plans or quantities are equal, such as the same cost.",
+        "concept_slug": "math-system-word-problems"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "What a system is and what its solution means",
+        "text": "A **system of linear equations** is two equations with the same two variables, such as $x+y=5$ and $x-y=1$. The **solution** is the pair $(x,y)$ that makes both equations true at once. On a graph it is the point where the two lines cross.\n\nThere are two main algebra methods. Both turn two equations into one equation with one variable."
+      },
+      {
+        "kind": "explanation",
+        "title": "Method 1: Substitution",
+        "text": "**Substitution** works best when one variable is easy to get alone.\n\n1. Solve one equation for $x$ or $y$.\n2. Put that expression into the other equation.\n3. Solve the one-variable equation.\n4. Put the answer back to find the other variable.\n5. Check in both original equations."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Substitution example",
+        "text": "Solve $y=2x+1$ and $3x+y=11$.\n\n1. The first equation already gives $y$. Substitute: $3x+(2x+1)=11$.\n2. Combine: $5x+1=11$, so $5x=10$ and $x=2$.\n3. Find $y$: $y=2(2)+1=5$.\n4. Check: $3(2)+5=11$ is true, and $5=2(2)+1$ is true.\n\nAnswer: $(2,5)$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Method 2: Elimination",
+        "text": "**Elimination** works best when both equations are in the form $ax+by=c$.\n\n1. Multiply one or both equations so a variable has opposite coefficients (like $3y$ and $-3y$).\n2. Add the equations. That variable cancels.\n3. Solve for the remaining variable.\n4. Put it into an original equation to find the other.\n5. Check in both equations."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Elimination example",
+        "text": "Solve $2x+3y=12$ and $4x-y=10$.\n\n1. Multiply the second equation by 3: $12x-3y=30$.\n2. Add to the first: $2x+3y+12x-3y=12+30$, so $14x=42$ and $x=3$.\n3. Put $x=3$ into $4x-y=10$: $12-y=10$, so $y=2$.\n4. Check in the first: $2(3)+3(2)=12$. True.\n\nAnswer: $(3,2)$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Classifying systems: one, none or infinitely many",
+        "text": "When you solve, watch what happens to the variables.\n\n1. **One solution** (consistent independent): you get a value like $x=3$. The lines cross once and have different slopes.\n2. **No solution** (inconsistent): the variables vanish and you get a false statement like $0=5$. The lines are parallel: same slope, different intercepts.\n3. **Infinitely many solutions** (consistent dependent): the variables vanish and you get a true statement like $0=0$. Both equations are the same line."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Classification example",
+        "text": "Classify $x+2y=4$ and $2x+4y=7$.\n\n1. Multiply the first equation by $-2$: $-2x-4y=-8$.\n2. Add to the second: $0=-1$.\n3. This is false, so the lines never meet.\n\nAnswer: no solution (inconsistent, parallel lines). If the second equation were $2x+4y=8$, you would get $0=0$ and infinitely many solutions."
+      },
+      {
+        "kind": "explanation",
+        "title": "Solving by graphing",
+        "text": "To solve by **graphing**, draw both lines and read the **point of intersection**.\n\n1. Put each equation in the form $y=mx+b$ (slope $m$, $y$-intercept $b$).\n2. Plot the $y$-intercept, then use the slope (rise over run) to find more points.\n3. Draw both lines and find where they cross.\n4. Check the point in both equations, because a graph read by eye can be slightly off.\n\nParallel lines mean no solution. Two lines on top of each other mean infinitely many."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Graphing example",
+        "text": "Solve $y=x+1$ and $y=-x+5$ by graphing.\n\n1. Line 1: start at $(0,1)$, slope 1, so points $(1,2)$, $(2,3)$.\n2. Line 2: start at $(0,5)$, slope $-1$, so points $(1,4)$, $(2,3)$.\n3. Both lines pass through $(2,3)$.\n4. Check: $3=2+1$ and $3=-2+5$. Both true.\n\nAnswer: $(2,3)$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Systems from word problems",
+        "text": "To solve a story problem:\n\n1. Define a variable for each unknown quantity.\n2. Write one equation for each condition in the story.\n3. Solve by substitution or elimination.\n4. Say what the answer means, with units.\n\nIn pricing plans, a plan costs $\\text{fixed fee}+\\text{rate}\\times\\text{amount}$. Setting two plans equal finds where they cost the same."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Pricing plan example",
+        "text": "Gym A charges a \\$20 sign-up fee plus \\$30 per month. Gym B charges no fee and \\$40 per month. When do they cost the same?\n\n1. Let $m$ be months and $C$ the total cost. Gym A: $C=30m+20$. Gym B: $C=40m$.\n2. Substitute: $40m=30m+20$.\n3. Subtract $30m$: $10m=20$, so $m=2$.\n4. Cost: $C=40(2)=80$.\n\nAnswer: at 2 months both cost \\$80. After that, Gym A is cheaper. On the TI-30XS you can check by pressing 40 × 2 and 30 × 2 + 20."
+      },
+      {
+        "kind": "real_world",
+        "title": "Choosing a phone plan",
+        "text": "Plan X is \\$25 a month plus \\$5 per gigabyte. Plan Y is \\$45 a month with unlimited data. Set $25+5g=45$, so $5g=20$ and $g=4$. If you use less than 4 GB a month, Plan X is cheaper. If you use more, Plan Y is cheaper."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Methods and outcomes",
+        "text": "| Situation | Graph | Algebra result | Solutions |\n|---|---|---|---|\n| Different slopes | Lines cross | $x=$ a number | One |\n| Same slope, different intercept | Parallel | False, like $0=5$ | None |\n| Same line | Lines coincide | True, like $0=0$ | Infinitely many |\n\n| Method | Best when |\n|---|---|\n| Substitution | A variable is already alone |\n| Elimination | Both are in $ax+by=c$ form |\n| Graphing | You want a picture or a quick estimate |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Giving only $x$.** The solution is a pair $(x,y)$. Always find both.\n- **Not multiplying every term.** When you scale an equation, multiply both sides, including the number on the right.\n- **Sign errors when subtracting.** Subtracting $-3y$ gives $+3y$. Adding opposite coefficients avoids this.\n- **Checking in only one equation.** Check in both.\n- **Thinking $0=5$ means the answer is 0.** A false statement means no solution.\n- **Mixing up the variables in word problems.** Write what each letter means first."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "The solution of a system is the point that satisfies both equations, which is where the lines cross. Solving can give one point, no point ($0=5$ type), or infinitely many ($0=0$ type)."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A solution of a system is an $(x,y)$ pair that makes both equations true.\n- Substitution: solve for one variable, plug into the other equation.\n- Elimination: make coefficients opposite, add, solve.\n- Graphing: draw both lines and read the crossing point, then check it.\n- One solution means crossing lines, no solution means parallel lines, infinitely many means the same line.\n- For word problems, define variables, write one equation per condition, solve, and interpret."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-linear-systems",
+        "prompt": "What is the solution of $x+y=7$ and $x-y=3$?",
+        "options": [
+          "$(5,2)$",
+          "$(2,5)$",
+          "$(4,3)$",
+          "$(10,4)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Adding gives $2x=10$, so $x=5$, then $y=2$. The pair $(2,5)$ swaps the values and fails $x-y=3$.",
+        "misconceptions": [
+          "Swapped x and y",
+          "Only satisfies x+y=7 type guesses, not x-y=3",
+          "Added the right sides to get x and subtracted to get y without halving"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-linear-systems",
+        "prompt": "Solve $y=3x$ and $x+y=12$. What is $y$?",
+        "options": [
+          "$9$",
+          "$3$",
+          "$4$",
+          "$12$"
+        ],
+        "correct_index": 0,
+        "explanation": "Substitute: $x+3x=12$, so $x=3$ and $y=9$. The value 3 is $x$, not $y$.",
+        "misconceptions": [
+          "Gave x instead of y",
+          "Divided 12 by 3 instead of 4 parts",
+          "Used the total as y"
+        ],
+        "verify": {
+          "expression": "9",
+          "options": [
+            "9",
+            "3",
+            "4",
+            "12"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-system-classification",
+        "prompt": "Elimination on a system gives $0=6$. What does this tell you?",
+        "options": [
+          "The lines are parallel and there is no solution",
+          "The solution is $x=0$",
+          "There are infinitely many solutions",
+          "The lines cross at $(0,6)$"
+        ],
+        "correct_index": 0,
+        "explanation": "A false statement means the equations contradict each other, so the lines are parallel. A true statement like $0=0$ would give infinitely many solutions.",
+        "misconceptions": [
+          "Read 0 as the answer for x",
+          "Confused a false statement with a true one",
+          "Treated the numbers as a point"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-system-classification",
+        "prompt": "How many solutions do $y=2x+3$ and $2y=4x+6$ have?",
+        "options": [
+          "Infinitely many",
+          "One",
+          "None",
+          "Two"
+        ],
+        "correct_index": 0,
+        "explanation": "Dividing the second equation by 2 gives $y=2x+3$, the same line. Equal slopes alone would not be enough, but the intercepts match too.",
+        "misconceptions": [
+          "Assumed different-looking equations cross once",
+          "Assumed same slope always means parallel",
+          "Thought two equations give two solutions"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-system-by-graphing",
+        "prompt": "Line 1 is $y=x+2$ and line 2 is $y=-2x+8$. Where do they cross?",
+        "options": [
+          "$(2,4)$",
+          "$(4,2)$",
+          "$(0,2)$",
+          "$(0,8)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $x+2=-2x+8$, so $3x=6$ and $x=2$, $y=4$. The pair $(4,2)$ swaps the coordinates.",
+        "misconceptions": [
+          "Swapped the coordinates",
+          "Gave the y-intercept of line 1",
+          "Gave the y-intercept of line 2"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-system-word-problems",
+        "prompt": "Plan A costs $\\$10+\\$2$ per visit. Plan B costs $\\$4$ per visit. After how many visits do they cost the same?",
+        "options": [
+          "$5$",
+          "$10$",
+          "$3$",
+          "$2$"
+        ],
+        "correct_index": 0,
+        "explanation": "Set $10+2v=4v$, so $10=2v$ and $v=5$. The value 10 is the fee, not the number of visits.",
+        "misconceptions": [
+          "Used the fee as the answer",
+          "Subtracted 10 minus 2 minus 4 less carefully",
+          "Used the per-visit difference"
+        ],
+        "verify": {
+          "expression": "10/2",
+          "options": [
+            "5",
+            "10",
+            "3",
+            "2"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "d8984cc51da572a257adcc868f7859fb",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

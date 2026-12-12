@@ -1,0 +1,463 @@
+{
+  "item": "obj-5-3",
+  "output": {
+    "title": "Pythagorean Theorem: Missing Sides",
+    "description": "Find a missing side of a right triangle, test whether three lengths make a right triangle, and use the theorem in ladder, diagonal and area problems.",
+    "emoji": "📐",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Right triangle",
+        "definition": "A triangle with one square corner, an angle of 90 degrees.",
+        "concept_slug": "math-pythagorean-theorem"
+      },
+      {
+        "term": "Hypotenuse",
+        "definition": "The longest side of a right triangle, directly across from the right angle.",
+        "concept_slug": "math-pythagorean-theorem"
+      },
+      {
+        "term": "Leg",
+        "definition": "One of the two shorter sides that meet at the right angle.",
+        "concept_slug": "math-pythagorean-theorem"
+      },
+      {
+        "term": "Pythagorean theorem",
+        "definition": "In a right triangle, the squares of the legs add up to the square of the hypotenuse: $a^2+b^2=c^2$.",
+        "concept_slug": "math-pythagorean-theorem"
+      },
+      {
+        "term": "Right triangle test",
+        "definition": "Three lengths make a right triangle only if the two smaller ones squared and added equal the longest one squared.",
+        "concept_slug": "math-right-triangle-test"
+      },
+      {
+        "term": "Hidden right triangle",
+        "definition": "A right triangle you must see inside a picture or story, such as a ladder against a wall or half of a rectangle cut by its diagonal.",
+        "concept_slug": "math-pythagorean-applications"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "The Pythagorean theorem",
+        "text": "A **right triangle** has one square corner. The two sides that form that corner are the **legs**, called $a$ and $b$. The side across from the corner is the **hypotenuse**, called $c$. It is always the longest side.\n\nThe rule is:\n\n$$a^2+b^2=c^2$$\n\nTo find a missing side:\n1. Decide which side is missing. If it is the hypotenuse, it is the one across from the right angle.\n2. Put the known numbers into $a^2+b^2=c^2$.\n3. Solve for the squared unknown: add if it is $c^2$, subtract if it is a leg.\n4. Take the square root. On the TI-30XS, press 2nd, then $x^2$ to get $\\sqrt{\\ }$, type the number, then close the bracket and press enter."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Find the hypotenuse and a leg",
+        "text": "**Hypotenuse.** Legs are 6 and 8.\n1. $6^2+8^2=c^2$\n2. $36+64=100=c^2$\n3. $c=\\sqrt{100}=10$.\n\n**Leg.** Hypotenuse 13, one leg 5.\n1. $5^2+b^2=13^2$, so $25+b^2=169$.\n2. $b^2=169-25=144$.\n3. $b=\\sqrt{144}=12$.\n\n**Not a perfect square.** Legs 3 and 5: $9+25=34$, so $c=\\sqrt{34}\\approx5.83$. Keys: 2nd, $x^2$, 34, enter."
+      },
+      {
+        "kind": "explanation",
+        "title": "Testing for a right triangle",
+        "text": "If three lengths are given, the theorem works in reverse. The triangle is a right triangle only when the squares match.\n1. Find the longest length. Call it $c$.\n2. Square the two shorter lengths and add them.\n3. Square the longest length.\n4. If the two results are equal, it is a right triangle. If not, it is not."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Is it a right triangle?",
+        "text": "Sides 7, 24, 25.\n1. Longest is 25. $7^2+24^2=49+576=625$.\n2. $25^2=625$.\n3. They match, so it is a right triangle.\n\nSides 4, 5, 7.\n1. $4^2+5^2=16+25=41$.\n2. $7^2=49$.\n3. $41\\ne49$, so it is not a right triangle."
+      },
+      {
+        "kind": "explanation",
+        "title": "Hidden right triangles in real settings",
+        "text": "Many word problems hide a right triangle. Look for these:\n- A ladder against a wall: the wall and ground make the right angle, and the ladder is the hypotenuse.\n- A rectangle's diagonal: it cuts the rectangle into two right triangles, and the diagonal is the hypotenuse.\n- A distance across a grid: the horizontal and vertical changes are the legs.\n\nSteps: 1. Sketch it. 2. Mark the right angle and label the sides. 3. Use $a^2+b^2=c^2$. 4. Sometimes use the found side in an area, $A=\\frac12 bh$, where the base and height are the two legs."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Height first, then area",
+        "text": "A triangle has a flat base of 10 cm and two equal slanted sides of 13 cm. Find its area.\n1. Drop a straight line from the top to the middle of the base. It splits the base into 5 and 5 and makes a right triangle with hypotenuse 13.\n2. $5^2+h^2=13^2$, so $h^2=169-25=144$ and $h=12$.\n3. Area $=\\frac12(10)(12)=60$ square cm."
+      },
+      {
+        "kind": "real_world",
+        "title": "A ladder on a wall",
+        "text": "A 15 ft ladder must reach a window 12 ft above the ground. How far from the wall should its foot be? The ladder is the hypotenuse, so $x^2+12^2=15^2$. Then $x^2=225-144=81$, and $x=9$ ft."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Finding which side",
+        "text": "| Missing | Setup | Operation before the root |\n|---|---|---|\n| Hypotenuse $c$ | $c^2=a^2+b^2$ | Add |\n| Leg $a$ or $b$ | $a^2=c^2-b^2$ | Subtract |\n| Right-triangle test | $a^2+b^2$ vs $c^2$ | Compare |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Adding the sides instead of the squares ($6+8=14$). Square first, then add.\n- Forgetting the last step. $c^2=100$ means $c=10$, not 100.\n- Adding when a leg is missing. A leg needs subtraction: $c^2-b^2$.\n- Using the wrong side as $c$. It is always the longest side, across from the right angle.\n- Taking $\\sqrt{a^2+b^2}$ and getting $a+b$. The root of a sum is not the sum of the roots.\n- Testing with a shorter side as $c$. Always put the longest side on its own."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "In a right triangle, $a^2+b^2=c^2$ with $c$ the longest side. Add squares to find the hypotenuse, subtract to find a leg, and always finish with the square root."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- The theorem: $a^2+b^2=c^2$, where $c$ is the hypotenuse.\n- Hypotenuse: add the squares, then take the square root.\n- Leg: subtract the squares, then take the square root.\n- Test three lengths by comparing the two smaller squares added with the largest squared.\n- Draw ladders, diagonals and distances as right triangles.\n- Use a found height in $A=\\frac12bh$ when an area is asked."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-pythagorean-theorem",
+        "prompt": "A right triangle has legs 9 and 12. What is the hypotenuse?",
+        "options": [
+          "$15$",
+          "$21$",
+          "$225$",
+          "$\\sqrt{63}$"
+        ],
+        "correct_index": 0,
+        "explanation": "$81+144=225$, and $\\sqrt{225}=15$. Choosing 21 adds the sides without squaring.",
+        "misconceptions": [
+          "Added the legs without squaring",
+          "Forgot to take the square root",
+          "Subtracted the squares instead of adding them"
+        ],
+        "verify": {
+          "expression": "sqrt(9**2+12**2)",
+          "options": [
+            "15",
+            "21",
+            "225",
+            "sqrt(63)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-pythagorean-theorem",
+        "prompt": "The hypotenuse of a right triangle is 17 and one leg is 8. What is the other leg?",
+        "options": [
+          "$9$",
+          "$15$",
+          "$\\sqrt{353}$",
+          "$225$"
+        ],
+        "correct_index": 1,
+        "explanation": "$17^2-8^2=289-64=225$, and $\\sqrt{225}=15$. The $\\sqrt{353}$ comes from adding instead of subtracting.",
+        "misconceptions": [
+          "Subtracted the sides without squaring",
+          "Added the squares though a leg was missing",
+          "Forgot the square root"
+        ],
+        "verify": {
+          "expression": "sqrt(17**2-8**2)",
+          "options": [
+            "9",
+            "15",
+            "sqrt(353)",
+            "225"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-right-triangle-test",
+        "prompt": "Which set of lengths forms a right triangle?",
+        "options": [
+          "$5,\\ 6,\\ 8$",
+          "$6,\\ 8,\\ 11$",
+          "$8,\\ 15,\\ 17$",
+          "$7,\\ 8,\\ 12$"
+        ],
+        "correct_index": 2,
+        "explanation": "$8^2+15^2=64+225=289=17^2$. The others do not match: for example $25+36=61\\ne64$.",
+        "misconceptions": [
+          "Checked $5+6>8$ instead of comparing squares",
+          "Thought sides near 6, 8, 10 must work",
+          "Guessed from sides that look close"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-pythagorean-applications",
+        "prompt": "A rectangle is 20 m long and 15 m wide. How long is its diagonal?",
+        "options": [
+          "$35$ m",
+          "$5$ m",
+          "$625$ m",
+          "$25$ m"
+        ],
+        "correct_index": 3,
+        "explanation": "The diagonal is a hypotenuse: $400+225=625$, and $\\sqrt{625}=25$. The 35 adds the sides.",
+        "misconceptions": [
+          "Added the length and width",
+          "Subtracted the squares and took the root",
+          "Forgot the square root"
+        ],
+        "verify": {
+          "expression": "sqrt(20**2+15**2)",
+          "options": [
+            "35",
+            "5",
+            "625",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-pythagorean-applications",
+        "prompt": "A triangle has base 16 cm and two equal sides of 10 cm. What is its area?",
+        "options": [
+          "$48$ cm²",
+          "$80$ cm²",
+          "$96$ cm²",
+          "$60$ cm²"
+        ],
+        "correct_index": 0,
+        "explanation": "Half the base is 8, so $h=\\sqrt{100-64}=6$. Area $=\\frac12(16)(6)=48$. Using 10 as the height gives 80.",
+        "misconceptions": [
+          "Used the slanted side 10 as the height",
+          "Forgot the one half",
+          "Used the wrong half of the base"
+        ],
+        "verify": {
+          "expression": "Rational(1,2)*16*sqrt(10**2-8**2)",
+          "options": [
+            "48",
+            "80",
+            "96",
+            "60"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "questions[1]: dropped the keyed option's misconception slot",
+    "questions[2]: dropped the keyed option's misconception slot",
+    "questions[3]: dropped the keyed option's misconception slot",
+    "questions[4]: dropped the keyed option's misconception slot"
+  ],
+  "corrections": [
+    "questions[0].misconceptions: blank note filled; notes matched to options",
+    "questions[2].misconceptions: blank note filled"
+  ],
+  "raw_output": {
+    "title": "Pythagorean Theorem: Missing Sides",
+    "description": "Find a missing side of a right triangle, test whether three lengths make a right triangle, and use the theorem in ladder, diagonal and area problems.",
+    "emoji": "📐",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Right triangle",
+        "definition": "A triangle with one square corner, an angle of 90 degrees.",
+        "concept_slug": "math-pythagorean-theorem"
+      },
+      {
+        "term": "Hypotenuse",
+        "definition": "The longest side of a right triangle, directly across from the right angle.",
+        "concept_slug": "math-pythagorean-theorem"
+      },
+      {
+        "term": "Leg",
+        "definition": "One of the two shorter sides that meet at the right angle.",
+        "concept_slug": "math-pythagorean-theorem"
+      },
+      {
+        "term": "Pythagorean theorem",
+        "definition": "In a right triangle, the squares of the legs add up to the square of the hypotenuse: $a^2+b^2=c^2$.",
+        "concept_slug": "math-pythagorean-theorem"
+      },
+      {
+        "term": "Right triangle test",
+        "definition": "Three lengths make a right triangle only if the two smaller ones squared and added equal the longest one squared.",
+        "concept_slug": "math-right-triangle-test"
+      },
+      {
+        "term": "Hidden right triangle",
+        "definition": "A right triangle you must see inside a picture or story, such as a ladder against a wall or half of a rectangle cut by its diagonal.",
+        "concept_slug": "math-pythagorean-applications"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "The Pythagorean theorem",
+        "text": "A **right triangle** has one square corner. The two sides that form that corner are the **legs**, called $a$ and $b$. The side across from the corner is the **hypotenuse**, called $c$. It is always the longest side.\n\nThe rule is:\n\n$$a^2+b^2=c^2$$\n\nTo find a missing side:\n1. Decide which side is missing. If it is the hypotenuse, it is the one across from the right angle.\n2. Put the known numbers into $a^2+b^2=c^2$.\n3. Solve for the squared unknown: add if it is $c^2$, subtract if it is a leg.\n4. Take the square root. On the TI-30XS, press 2nd, then $x^2$ to get $\\sqrt{\\ }$, type the number, then close the bracket and press enter."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Find the hypotenuse and a leg",
+        "text": "**Hypotenuse.** Legs are 6 and 8.\n1. $6^2+8^2=c^2$\n2. $36+64=100=c^2$\n3. $c=\\sqrt{100}=10$.\n\n**Leg.** Hypotenuse 13, one leg 5.\n1. $5^2+b^2=13^2$, so $25+b^2=169$.\n2. $b^2=169-25=144$.\n3. $b=\\sqrt{144}=12$.\n\n**Not a perfect square.** Legs 3 and 5: $9+25=34$, so $c=\\sqrt{34}\\approx5.83$. Keys: 2nd, $x^2$, 34, enter."
+      },
+      {
+        "kind": "explanation",
+        "title": "Testing for a right triangle",
+        "text": "If three lengths are given, the theorem works in reverse. The triangle is a right triangle only when the squares match.\n1. Find the longest length. Call it $c$.\n2. Square the two shorter lengths and add them.\n3. Square the longest length.\n4. If the two results are equal, it is a right triangle. If not, it is not."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Is it a right triangle?",
+        "text": "Sides 7, 24, 25.\n1. Longest is 25. $7^2+24^2=49+576=625$.\n2. $25^2=625$.\n3. They match, so it is a right triangle.\n\nSides 4, 5, 7.\n1. $4^2+5^2=16+25=41$.\n2. $7^2=49$.\n3. $41\\ne49$, so it is not a right triangle."
+      },
+      {
+        "kind": "explanation",
+        "title": "Hidden right triangles in real settings",
+        "text": "Many word problems hide a right triangle. Look for these:\n- A ladder against a wall: the wall and ground make the right angle, and the ladder is the hypotenuse.\n- A rectangle's diagonal: it cuts the rectangle into two right triangles, and the diagonal is the hypotenuse.\n- A distance across a grid: the horizontal and vertical changes are the legs.\n\nSteps: 1. Sketch it. 2. Mark the right angle and label the sides. 3. Use $a^2+b^2=c^2$. 4. Sometimes use the found side in an area, $A=\\frac12 bh$, where the base and height are the two legs."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Height first, then area",
+        "text": "A triangle has a flat base of 10 cm and two equal slanted sides of 13 cm. Find its area.\n1. Drop a straight line from the top to the middle of the base. It splits the base into 5 and 5 and makes a right triangle with hypotenuse 13.\n2. $5^2+h^2=13^2$, so $h^2=169-25=144$ and $h=12$.\n3. Area $=\\frac12(10)(12)=60$ square cm."
+      },
+      {
+        "kind": "real_world",
+        "title": "A ladder on a wall",
+        "text": "A 15 ft ladder must reach a window 12 ft above the ground. How far from the wall should its foot be? The ladder is the hypotenuse, so $x^2+12^2=15^2$. Then $x^2=225-144=81$, and $x=9$ ft."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Finding which side",
+        "text": "| Missing | Setup | Operation before the root |\n|---|---|---|\n| Hypotenuse $c$ | $c^2=a^2+b^2$ | Add |\n| Leg $a$ or $b$ | $a^2=c^2-b^2$ | Subtract |\n| Right-triangle test | $a^2+b^2$ vs $c^2$ | Compare |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Adding the sides instead of the squares ($6+8=14$). Square first, then add.\n- Forgetting the last step. $c^2=100$ means $c=10$, not 100.\n- Adding when a leg is missing. A leg needs subtraction: $c^2-b^2$.\n- Using the wrong side as $c$. It is always the longest side, across from the right angle.\n- Taking $\\sqrt{a^2+b^2}$ and getting $a+b$. The root of a sum is not the sum of the roots.\n- Testing with a shorter side as $c$. Always put the longest side on its own."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "In a right triangle, $a^2+b^2=c^2$ with $c$ the longest side. Add squares to find the hypotenuse, subtract to find a leg, and always finish with the square root."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- The theorem: $a^2+b^2=c^2$, where $c$ is the hypotenuse.\n- Hypotenuse: add the squares, then take the square root.\n- Leg: subtract the squares, then take the square root.\n- Test three lengths by comparing the two smaller squares added with the largest squared.\n- Draw ladders, diagonals and distances as right triangles.\n- Use a found height in $A=\\frac12bh$ when an area is asked."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-pythagorean-theorem",
+        "prompt": "A right triangle has legs 9 and 12. What is the hypotenuse?",
+        "options": [
+          "$15$",
+          "$21$",
+          "$225$",
+          "$\\sqrt{63}$"
+        ],
+        "correct_index": 0,
+        "explanation": "$81+144=225$, and $\\sqrt{225}=15$. Choosing 21 adds the sides without squaring.",
+        "misconceptions": [
+          "",
+          "Added the legs without squaring",
+          "Forgot to take the square root"
+        ],
+        "verify": {
+          "expression": "sqrt(9**2+12**2)",
+          "options": [
+            "15",
+            "21",
+            "225",
+            "sqrt(63)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-pythagorean-theorem",
+        "prompt": "The hypotenuse of a right triangle is 17 and one leg is 8. What is the other leg?",
+        "options": [
+          "$9$",
+          "$15$",
+          "$\\sqrt{353}$",
+          "$225$"
+        ],
+        "correct_index": 1,
+        "explanation": "$17^2-8^2=289-64=225$, and $\\sqrt{225}=15$. The $\\sqrt{353}$ comes from adding instead of subtracting.",
+        "misconceptions": [
+          "Subtracted the sides without squaring",
+          "Added the squares though a leg was missing",
+          "Forgot the square root"
+        ],
+        "verify": {
+          "expression": "sqrt(17**2-8**2)",
+          "options": [
+            "9",
+            "15",
+            "sqrt(353)",
+            "225"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-right-triangle-test",
+        "prompt": "Which set of lengths forms a right triangle?",
+        "options": [
+          "$5,\\ 6,\\ 8$",
+          "$6,\\ 8,\\ 11$",
+          "$8,\\ 15,\\ 17$",
+          "$7,\\ 8,\\ 12$"
+        ],
+        "correct_index": 2,
+        "explanation": "$8^2+15^2=64+225=289=17^2$. The others do not match: for example $25+36=61\\ne64$.",
+        "misconceptions": [
+          "Sums of squares were not compared to the longest square",
+          "Guessed from sides that look close",
+          ""
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-pythagorean-applications",
+        "prompt": "A rectangle is 20 m long and 15 m wide. How long is its diagonal?",
+        "options": [
+          "$35$ m",
+          "$5$ m",
+          "$625$ m",
+          "$25$ m"
+        ],
+        "correct_index": 3,
+        "explanation": "The diagonal is a hypotenuse: $400+225=625$, and $\\sqrt{625}=25$. The 35 adds the sides.",
+        "misconceptions": [
+          "Added the length and width",
+          "Subtracted the squares and took the root",
+          "Forgot the square root"
+        ],
+        "verify": {
+          "expression": "sqrt(20**2+15**2)",
+          "options": [
+            "35",
+            "5",
+            "625",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-pythagorean-applications",
+        "prompt": "A triangle has base 16 cm and two equal sides of 10 cm. What is its area?",
+        "options": [
+          "$48$ cm²",
+          "$80$ cm²",
+          "$96$ cm²",
+          "$60$ cm²"
+        ],
+        "correct_index": 0,
+        "explanation": "Half the base is 8, so $h=\\sqrt{100-64}=6$. Area $=\\frac12(16)(6)=48$. Using 10 as the height gives 80.",
+        "misconceptions": [
+          "Used the slanted side 10 as the height",
+          "Forgot the one half",
+          "Used the wrong half of the base"
+        ],
+        "verify": {
+          "expression": "Rational(1,2)*16*sqrt(10**2-8**2)",
+          "options": [
+            "48",
+            "80",
+            "96",
+            "60"
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "45967f6a8551720b1a7db2644bcab93d",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

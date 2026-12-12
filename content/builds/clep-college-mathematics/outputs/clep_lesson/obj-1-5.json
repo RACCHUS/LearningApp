@@ -1,0 +1,257 @@
+{
+  "item": "obj-1-5",
+  "output": {
+    "title": "Solving Quadratic, Exponential, Log and Radical Equations",
+    "description": "Solve quadratic, exponential, logarithmic and radical equations, reject extraneous answers, and read solutions from a graph.",
+    "emoji": "🧮",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "quadratic equation",
+        "definition": "An equation that can be written as $ax^2+bx+c=0$ with $a\\neq 0$.",
+        "concept_slug": "alg-quadratic-methods"
+      },
+      {
+        "term": "quadratic formula",
+        "definition": "The formula $x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$ that solves any quadratic equation.",
+        "concept_slug": "alg-quadratic-methods"
+      },
+      {
+        "term": "exponential equation",
+        "definition": "An equation where the unknown is in an exponent, such as $2^x=20$.",
+        "concept_slug": "alg-exponential-equations"
+      },
+      {
+        "term": "logarithm",
+        "definition": "The exponent needed on a base to get a number: $\\log_b M=y$ means $b^y=M$.",
+        "concept_slug": "alg-logarithmic-equations"
+      },
+      {
+        "term": "radical equation",
+        "definition": "An equation with the unknown under a root sign, such as $\\sqrt{x+2}=x$.",
+        "concept_slug": "alg-radical-equations"
+      },
+      {
+        "term": "extraneous solution",
+        "definition": "An answer that appears during solving but fails when put back into the original equation.",
+        "concept_slug": "math-extraneous-solution-check"
+      },
+      {
+        "term": "intersection",
+        "definition": "A point where two graphs meet; its x-value solves $f(x)=g(x)$.",
+        "concept_slug": "math-equation-solutions-from-graph"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Quadratic equations",
+        "text": "A quadratic equation has the form $ax^2+bx+c=0$. Get everything on one side first. There are four methods.\n\n1. Factoring: write the side as a product, then set each factor to 0.\n2. Square root property: if $x^2=k$, then $x=\\pm\\sqrt{k}$. Use it when there is no $x$ term, or for $(x+h)^2=k$.\n3. Completing the square: add $\\left(\\frac{b}{2}\\right)^2$ to both sides of $x^2+bx=c$ to make a perfect square, then use the square root property.\n4. Quadratic formula: works for every quadratic.\n$$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$$\nThe part $b^2-4ac$ is under the root. If it is positive there are two real answers, if 0 there is one, and if negative there are no real answers."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Factoring and the formula",
+        "text": "Solve $x^2-5x+6=0$. Find two numbers that multiply to 6 and add to $-5$: $-2$ and $-3$. So $(x-2)(x-3)=0$, giving $x=2$ or $x=3$.\n\nNow solve $2x^2+3x-4=0$ with the formula. Here $a=2$, $b=3$, $c=-4$.\nStep 1: $b^2-4ac=9-4(2)(-4)=9+32=41$.\nStep 2: $x=\\frac{-3\\pm\\sqrt{41}}{4}$.\nStep 3: $\\sqrt{41}\\approx 6.403$, so $x\\approx 0.851$ or $x\\approx -2.351$.\nOn the TI-30XS, type (-3+√(41))÷4 and press enter, then change + to -. Use parentheses around the whole top."
+      },
+      {
+        "kind": "explanation",
+        "title": "Exponential equations",
+        "text": "An exponential equation has the unknown in the exponent.\n\n1. If both sides have the same base, set the exponents equal: $b^u=b^v$ means $u=v$.\n2. If the bases differ, take the natural log (ln) of both sides.\n3. Use the rule $\\ln(a^u)=u\\ln a$ to bring the exponent down.\n4. Divide to isolate the variable.\nFirst isolate the power by itself if needed, such as dividing both sides by a number in front."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Time for money to double",
+        "text": "Money grows by $5\\%$ a year. Solve $1.05^t=2$.\nStep 1: $\\ln(1.05^t)=\\ln 2$.\nStep 2: $t\\ln 1.05=\\ln 2$.\nStep 3: $t=\\frac{\\ln 2}{\\ln 1.05}$.\nStep 4: Keys: ln(2) ÷ ln(1.05) enter, giving $t\\approx 14.21$ years.\n\nSame base example: $3^{2x-1}=3^5$ gives $2x-1=5$, so $x=3$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Logarithmic equations",
+        "text": "A log equation has the unknown inside a log.\n\n1. Condense logs into one: $\\log a+\\log b=\\log(ab)$, $\\log a-\\log b=\\log\\frac{a}{b}$, and $n\\log a=\\log a^n$.\n2. Convert to exponential form: $\\log_b M=y$ means $b^y=M$. (If no base is written, it is 10.)\n3. Solve the resulting equation.\n4. Check each answer. A log only accepts positive inputs, so reject any answer that makes an argument 0 or negative."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Condense, convert, check",
+        "text": "Solve $\\log x+\\log(x-3)=1$.\nStep 1: $\\log[x(x-3)]=1$.\nStep 2: $x(x-3)=10^1=10$.\nStep 3: $x^2-3x-10=0$, so $(x-5)(x+2)=0$, giving $x=5$ or $x=-2$.\nStep 4: $x=-2$ makes $\\log(-2)$, which is not allowed. Reject it.\nStep 5: $x=5$ gives $\\log5+\\log2=\\log10=1$. Works.\nAnswer: $x=5$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Radical equations and extraneous solutions",
+        "text": "A radical equation has the unknown under a root.\n\n1. Get the radical alone on one side.\n2. Raise both sides to the power that removes the root (square for a square root).\n3. Solve the new equation.\n4. Substitute every answer into the original equation.\nSquaring can create fake answers, called extraneous solutions, because $(-3)^2=3^2$ even though $-3\\ne3$. Keep only answers that work in the original. The same check applies to log equations."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Check your roots",
+        "text": "Solve $\\sqrt{x+6}=x$.\nStep 1: Square both sides: $x+6=x^2$.\nStep 2: $x^2-x-6=0$, so $(x-3)(x+2)=0$, giving $x=3$ or $x=-2$.\nStep 3: Check $x=3$: $\\sqrt9=3$. True.\nStep 4: Check $x=-2$: $\\sqrt4=2$, but the right side is $-2$. False.\nAnswer: $x=3$ only; $-2$ is extraneous."
+      },
+      {
+        "kind": "explanation",
+        "title": "Reading solutions from a graph",
+        "text": "To solve $f(x)=c$, draw the horizontal line $y=c$ and find where the graph of $f$ crosses it. The x-values of those points are the solutions. To solve $f(x)=g(x)$, find where the two graphs cross and read the x-values. This works for lines, curves, radicals, exponentials, logs and piecewise graphs. Readings from a picture are approximate. Count every crossing, since there may be more than one. The y-value of a crossing is not the answer; the x-value is."
+      },
+      {
+        "kind": "real_world",
+        "title": "Doubling an investment",
+        "text": "You put money in an account earning $4\\%$ a year, compounded yearly. When does it double? Solve $1.04^t=2$. Then $t=\\frac{\\ln2}{\\ln1.04}\\approx 17.67$. It doubles in about 17.7 years, so you would see it double during year 18."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Which method to use",
+        "text": "| Equation type | First move | Final check |\n|---|---|---|\n| Quadratic | Set equal to 0; factor or use formula | Optional |\n| Exponential, same base | Equate exponents | Optional |\n| Exponential, different bases | Take ln of both sides | Optional |\n| Logarithmic | Condense, then write as exponent | Arguments must be positive |\n| Radical | Isolate root, then square | Test in the original |\n| Graph | Find crossings with $y=c$ or $g(x)$ | Read x-values |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using the quadratic formula before moving all terms to one side. Always write $=0$ first.\n- Forgetting the $\\pm$, which loses one answer.\n- Writing $\\ln(a^u)$ as $\\ln a^u$ and then dividing wrongly. Bring the exponent down as a multiplier.\n- Splitting $\\ln 2/\\ln 1.05$ into $\\ln(2/1.05)$. These are different.\n- Skipping the check after squaring or after solving a log equation.\n- Squaring a side with several terms term by term. $(x+1)^2\\ne x^2+1$.\n- Reading the y-value of a crossing instead of the x-value."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Each equation type has a standard first move: factor or use the formula, take logs, convert to exponents, or isolate and square. Always check answers in the original equation when roots or logs are involved."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Quadratics: factor, square root, complete the square, or use $x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$.\n- Exponentials: same base, equate exponents; otherwise take ln and divide.\n- Logs: condense, convert to exponential form, reject non-positive arguments.\n- Radicals: isolate, square, solve, then test all answers.\n- Extraneous answers fail the original equation and must be thrown out.\n- Graphs: solutions are the x-values where graphs cross."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-quadratic-methods",
+        "prompt": "What are the solutions of $x^2-x-12=0$?",
+        "options": [
+          "$x=4$ and $x=-3$",
+          "$x=-4$ and $x=3$",
+          "$x=6$ and $x=-2$",
+          "$x=12$ and $x=-1$"
+        ],
+        "correct_index": 0,
+        "explanation": "Factor: $(x-4)(x+3)=0$, so $x=4$ or $x=-3$. The option $-4$ and $3$ has the signs flipped, which would give $x^2+x-12$.",
+        "misconceptions": [
+          "Flipped the signs of the factors",
+          "Picked factors of 12 that add to 4 instead of $-1$",
+          "Picked factors of 12 that multiply to 12 but add to 11"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-exponential-equations",
+        "prompt": "Solve $3^x=20$. Round to two decimals.",
+        "options": [
+          "$2.73$",
+          "$6.67$",
+          "$17.00$",
+          "$1.30$"
+        ],
+        "correct_index": 0,
+        "explanation": "$x=\\ln20/\\ln3\\approx 2.996/1.099=2.73$. Dividing 20 by 3 gives 6.67, which ignores the logarithm.",
+        "misconceptions": [
+          "Divided 20 by 3",
+          "Subtracted 3 from 20",
+          "Used $\\log 20$ alone, not divided by $\\log 3$"
+        ],
+        "verify": {
+          "expression": "log(20)/log(3)",
+          "options": [
+            "2.7268",
+            "6.6667",
+            "17",
+            "1.3010"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-logarithmic-equations",
+        "prompt": "Solve $\\log_2(x)+\\log_2(x-2)=3$.",
+        "options": [
+          "$x=4$",
+          "$x=-2$",
+          "$x=5$",
+          "$x=4$ and $x=-2$"
+        ],
+        "correct_index": 0,
+        "explanation": "$x(x-2)=8$, so $x^2-2x-8=0$, giving $x=4$ or $-2$. $x=-2$ makes the log argument negative, so only 4 works. The last option forgets this check.",
+        "misconceptions": [
+          "Chose the rejected root",
+          "Added instead of multiplying inside the log",
+          "Kept both roots without checking"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-radical-equations",
+        "prompt": "Solve $\\sqrt{2x+3}=5$.",
+        "options": [
+          "$x=11$",
+          "$x=1$",
+          "$x=4$",
+          "$x=22$"
+        ],
+        "correct_index": 0,
+        "explanation": "Square both sides: $2x+3=25$, so $2x=22$ and $x=11$. Check: $\\sqrt{25}=5$. Choosing 1 comes from not squaring the 5.",
+        "misconceptions": [
+          "Squared 5 incorrectly as 5-ish and subtracted wrongly",
+          "Subtracted 3 and divided by 5 only",
+          "Forgot to divide by 2"
+        ],
+        "verify": {
+          "expression": "(25-3)/2",
+          "options": [
+            "11",
+            "1",
+            "4",
+            "22"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-extraneous-solution-check",
+        "prompt": "Solving $\\sqrt{x+2}=x$ gives $x^2-x-2=0$. Which answer(s) work in the original equation?",
+        "options": [
+          "$x=2$ only",
+          "$x=-1$ only",
+          "$x=2$ and $x=-1$",
+          "Neither works"
+        ],
+        "correct_index": 0,
+        "explanation": "The roots are 2 and $-1$. For 2: $\\sqrt4=2$ true. For $-1$: $\\sqrt1=1$, not $-1$, so it is extraneous.",
+        "misconceptions": [
+          "Chose the extraneous root",
+          "Kept both roots without checking",
+          "Checked wrongly and rejected both"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-equation-solutions-from-graph",
+        "prompt": "The graph of $f$ crosses the line $y=4$ at the points $(-1,4)$ and $(3,4)$. What are the solutions of $f(x)=4$?",
+        "options": [
+          "$x=-1$ and $x=3$",
+          "$x=4$",
+          "$x=4$ and $x=4$",
+          "$x=-1$ only"
+        ],
+        "correct_index": 0,
+        "explanation": "Solutions are the x-values of the crossings: $-1$ and $3$. The number 4 is the y-value, which is the option many pick.",
+        "misconceptions": [
+          "Read the y-value as the answer",
+          "Repeated the y-value for each crossing",
+          "Counted only one crossing"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "ec391802457d5c199fe4816f0783b42f",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

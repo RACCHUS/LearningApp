@@ -1,0 +1,481 @@
+{
+  "item": "obj-6-1",
+  "output": {
+    "title": "Statements, And, Or and Not",
+    "description": "You will be able to write and negate statements using and, or, not, all, some and none, and judge their truth with truth tables.",
+    "emoji": "🧠",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Statement",
+        "definition": "A sentence that is either true or false, but not both.",
+        "concept_slug": "math-logical-statement"
+      },
+      {
+        "term": "Truth value",
+        "definition": "The label true (T) or false (F) given to a statement.",
+        "concept_slug": "math-logical-statement"
+      },
+      {
+        "term": "Negation",
+        "definition": "The statement 'not p', which has the opposite truth value of p.",
+        "concept_slug": "math-negation"
+      },
+      {
+        "term": "Conjunction",
+        "definition": "A statement 'p and q', true only when both parts are true.",
+        "concept_slug": "math-conjunction-disjunction"
+      },
+      {
+        "term": "Disjunction",
+        "definition": "A statement 'p or q', true when at least one part is true (inclusive or).",
+        "concept_slug": "math-conjunction-disjunction"
+      },
+      {
+        "term": "Truth table",
+        "definition": "A table showing the truth value of a compound statement for every combination of truth values of its parts.",
+        "concept_slug": "math-truth-tables"
+      },
+      {
+        "term": "De Morgan's laws",
+        "definition": "The rules that not (p and q) means (not p) or (not q), and not (p or q) means (not p) and (not q).",
+        "concept_slug": "math-negate-quantified-statements"
+      },
+      {
+        "term": "Quantifier",
+        "definition": "A word such as all, some or none that tells how many items a statement is about.",
+        "concept_slug": "math-negate-quantified-statements"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Statements",
+        "text": "A **statement** is a sentence that is true or false, but not both. Its **truth value** is T (true) or F (false).\n\nQuestions ('Is it raining?'), commands ('Close the door.') and opinions ('Blue is the best color.') are not statements. 'Paris is in France' is a true statement. '$3+4=9$' is a false statement. It is still a statement because it has a definite truth value.\n\nTo test a sentence, ask: can I say 'that is true' or 'that is false' about it?"
+      },
+      {
+        "kind": "explanation",
+        "title": "Negation",
+        "text": "The **negation** of a statement $p$ is written $\\neg p$ and read 'not $p$'. It always has the opposite truth value.\n\n1. Take the statement.\n2. Write a sentence that is true exactly when the original is false.\n\nThe negation of 'The door is open' is 'The door is not open'. The negation of '$x>5$' is '$x\\le 5$', not '$x<5$'. Negating twice returns the original: $\\neg(\\neg p)$ has the same truth value as $p$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Statements and negations",
+        "text": "Is 'Add 5 to 7' a statement? No, it is a command.\n\nIs '$8$ is an even number' a statement? Yes, and it is true.\n\nNegate 'The store is open.' Answer: 'The store is not open.' Since the original is true here, the negation is false."
+      },
+      {
+        "kind": "explanation",
+        "title": "And and or",
+        "text": "A **conjunction** is 'p and q' (written $p\\wedge q$). It is true only if both parts are true.\n\nA **disjunction** is 'p or q' (written $p\\vee q$). It is true if at least one part is true. It is false only when both parts are false. In logic, 'or' is **inclusive**: both parts being true still makes it true.\n\nExample: 'I have a dog or I have a cat' is true if I have a dog, a cat, or both."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Judging and/or statements",
+        "text": "Statements: $p$: '$5$ is odd' (T). $q$: '$6$ is odd' (F).\n\n1. $p\\wedge q$: T and F gives F, because one part is false.\n2. $p\\vee q$: T or F gives T, because one part is true.\n3. $\\neg q$: 'not (6 is odd)' is T.\n4. $p\\wedge\\neg q$: T and T gives T.\n\nAnswer: F, T, T, T."
+      },
+      {
+        "kind": "explanation",
+        "title": "Truth tables",
+        "text": "A **truth table** lists every combination of truth values for the parts. With 2 statements there are $2^2=4$ rows. With 3 statements there are $2^3=8$ rows.\n\nSteps:\n1. List all combinations of T and F for the basic statements.\n2. Add a column for each smaller piece, such as $\\neg q$.\n3. Fill the final column from those pieces.\n\n| $p$ | $q$ | $p\\wedge q$ | $p\\vee q$ |\n|---|---|---|---|\n| T | T | T | T |\n| T | F | F | T |\n| F | T | F | T |\n| F | F | F | F |"
+      },
+      {
+        "kind": "worked_example",
+        "title": "A table with a negation",
+        "text": "Build the table for $p\\vee\\neg q$.\n\n1. Rows $(p,q)$: TT, TF, FT, FF.\n2. $\\neg q$ column: F, T, F, T.\n3. $p\\vee\\neg q$: TT gives T or F = T. TF gives T or T = T. FT gives F or F = F. FF gives F or T = T.\n\nAnswer: T, T, F, T."
+      },
+      {
+        "kind": "explanation",
+        "title": "Negating all, some, none, and, or",
+        "text": "A quantifier tells how many. Negation rules:\n\n1. Not 'All A are B' is 'Some A are not B'.\n2. Not 'Some A are B' is 'No A are B' (none are).\n3. Not 'No A are B' is 'Some A are B'.\n\n**De Morgan's laws** negate and/or:\n- not ($p$ and $q$) is (not $p$) **or** (not $q$).\n- not ($p$ or $q$) is (not $p$) **and** (not $q$).\n\nSo the negation of 'It is cold and windy' is 'It is not cold or it is not windy'. The negation of 'I will walk or drive' is 'I will not walk and I will not drive'."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Negating tricky sentences",
+        "text": "Negate 'All the students passed.' Answer: 'Some student did not pass.' It is not 'No student passed'.\n\nNegate 'Some cars are electric.' Answer: 'No cars are electric.'\n\nNegate 'The soup is hot and salty.' Answer: 'The soup is not hot or not salty.'\n\nNegate 'She likes tea or coffee.' Answer: 'She does not like tea and does not like coffee.'"
+      },
+      {
+        "kind": "real_world",
+        "title": "Job requirements",
+        "text": "A job ad says: 'Applicants must have a license and a car.' Maria has a license but no car. The statement 'license and car' is T and F, so it is false. She does not qualify. Another ad says 'license or car'. Now T or F is true, so she qualifies. The negation of the first ad is 'lacks a license or lacks a car', which describes Maria."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Rules at a glance",
+        "text": "| Statement | Negation |\n|---|---|\n| $p$ | not $p$ |\n| $p$ and $q$ | not $p$ or not $q$ |\n| $p$ or $q$ | not $p$ and not $q$ |\n| All are | Some are not |\n| Some are | None are |\n| None are | Some are |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Negating 'all are' as 'none are'. One exception is enough to disprove 'all', so use 'some are not'.\n- Keeping 'and' as 'and' when negating. De Morgan's laws switch and to or, and or to and.\n- Reading 'or' as exclusive. In logic, both true still makes 'or' true.\n- Negating '$x>5$' as '$x<5$'. The correct negation is $x\\le5$.\n- Treating questions or opinions as statements."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "'And' needs both parts true; 'or' needs at least one. To negate, flip the quantifier (all to some-not, some to none) and swap and with or."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A statement is true or false; questions, commands and opinions are not statements.\n- The negation has the opposite truth value.\n- $p\\wedge q$ is true only if both are true; $p\\vee q$ is false only if both are false.\n- Truth tables have $2^n$ rows for $n$ statements.\n- Not all = some are not; not some = none.\n- De Morgan: not (p and q) = not p or not q; not (p or q) = not p and not q."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-logical-statement",
+        "prompt": "Which of these is a statement?",
+        "options": [
+          "Is 9 a prime number?",
+          "Pick a number larger than 9.",
+          "Pizza is the tastiest food.",
+          "The number 9 is not prime."
+        ],
+        "correct_index": 3,
+        "explanation": "'9 is not prime' is true, so it has a truth value. The question and command have none, and the opinion is not true or false in a fixed way.",
+        "misconceptions": [
+          "A question is not true or false",
+          "A command is not true or false",
+          "An opinion has no fixed truth value"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negation",
+        "prompt": "What is the negation of 'The number $x$ is greater than 7'?",
+        "options": [
+          "$x$ is less than 7",
+          "$x$ is at most 7",
+          "$x$ is at least 7",
+          "$x$ is 7"
+        ],
+        "correct_index": 1,
+        "explanation": "Anything that is not greater than 7 is 7 or less, so 'at most 7'. 'Less than 7' leaves out 7 itself.",
+        "misconceptions": [
+          "Left out the case where x equals 7",
+          "Put the 'or equal' on the wrong side",
+          "Used only one case of the negation"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-conjunction-disjunction",
+        "prompt": "Let $p$ be 'Tokyo is in Japan' (true) and $q$ be '$2+2=5$' (false). Which compound statement is true?",
+        "options": [
+          "$p\\wedge q$",
+          "$\\neg p\\vee q$",
+          "$p\\vee q$",
+          "$\\neg p\\wedge\\neg q$"
+        ],
+        "correct_index": 2,
+        "explanation": "T or F is true because at least one part is true. $p\\wedge q$ is false since q is false. $\\neg p\\vee q$ is F or F, false.",
+        "misconceptions": [
+          "Treated and as true when one part is true",
+          "Forgot that negating p makes it false",
+          "Forgot that negating p makes it false"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-truth-tables",
+        "prompt": "For $p\\wedge\\neg q$, what are the truth values in the rows $(p,q)$ = TT, TF, FT, FF?",
+        "options": [
+          "F, T, F, F",
+          "T, F, F, F",
+          "F, T, T, T",
+          "T, T, F, T"
+        ],
+        "correct_index": 0,
+        "explanation": "$\\neg q$ is F, T, F, T. Then p and not q is true only when p is T and not q is T, which is the TF row.",
+        "misconceptions": [
+          "Used p and q without the negation",
+          "Negated both parts and used or",
+          "Used p or not q"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negate-quantified-statements",
+        "prompt": "Which is the negation of 'All the apples in the box are ripe'?",
+        "options": [
+          "No apple in the box is ripe",
+          "Some apple in the box is not ripe",
+          "All the apples in the box are not ripe",
+          "Some apple in the box is ripe"
+        ],
+        "correct_index": 1,
+        "explanation": "One unripe apple makes 'all are ripe' false, so the negation is 'some apple is not ripe'. 'No apple is ripe' is too strong.",
+        "misconceptions": [
+          "Used none as the opposite of all",
+          "Moved not inside but kept all",
+          "Used some without the not"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negate-quantified-statements",
+        "prompt": "Which is the negation of 'The tea is hot or sweet'?",
+        "options": [
+          "The tea is not hot or not sweet",
+          "The tea is not hot and not sweet",
+          "The tea is cold or sour",
+          "The tea is hot and not sweet"
+        ],
+        "correct_index": 1,
+        "explanation": "De Morgan: not (p or q) is not p and not q. The first option keeps or, which is wrong.",
+        "misconceptions": [
+          "Negated the parts but forgot to switch or to and",
+          "Replaced with opposite words, not negations",
+          "Negated only one part"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "questions[1].options[2]: nonsense option replaced",
+    "questions[1].misconceptions[1]: matches the new option",
+    "questions[3].misconceptions[1]: F, T, T, T is not-p or not-q, not p or q"
+  ],
+  "raw_output": {
+    "title": "Statements, And, Or and Not",
+    "description": "You will be able to write and negate statements using and, or, not, all, some and none, and judge their truth with truth tables.",
+    "emoji": "🧠",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Statement",
+        "definition": "A sentence that is either true or false, but not both.",
+        "concept_slug": "math-logical-statement"
+      },
+      {
+        "term": "Truth value",
+        "definition": "The label true (T) or false (F) given to a statement.",
+        "concept_slug": "math-logical-statement"
+      },
+      {
+        "term": "Negation",
+        "definition": "The statement 'not p', which has the opposite truth value of p.",
+        "concept_slug": "math-negation"
+      },
+      {
+        "term": "Conjunction",
+        "definition": "A statement 'p and q', true only when both parts are true.",
+        "concept_slug": "math-conjunction-disjunction"
+      },
+      {
+        "term": "Disjunction",
+        "definition": "A statement 'p or q', true when at least one part is true (inclusive or).",
+        "concept_slug": "math-conjunction-disjunction"
+      },
+      {
+        "term": "Truth table",
+        "definition": "A table showing the truth value of a compound statement for every combination of truth values of its parts.",
+        "concept_slug": "math-truth-tables"
+      },
+      {
+        "term": "De Morgan's laws",
+        "definition": "The rules that not (p and q) means (not p) or (not q), and not (p or q) means (not p) and (not q).",
+        "concept_slug": "math-negate-quantified-statements"
+      },
+      {
+        "term": "Quantifier",
+        "definition": "A word such as all, some or none that tells how many items a statement is about.",
+        "concept_slug": "math-negate-quantified-statements"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Statements",
+        "text": "A **statement** is a sentence that is true or false, but not both. Its **truth value** is T (true) or F (false).\n\nQuestions ('Is it raining?'), commands ('Close the door.') and opinions ('Blue is the best color.') are not statements. 'Paris is in France' is a true statement. '$3+4=9$' is a false statement. It is still a statement because it has a definite truth value.\n\nTo test a sentence, ask: can I say 'that is true' or 'that is false' about it?"
+      },
+      {
+        "kind": "explanation",
+        "title": "Negation",
+        "text": "The **negation** of a statement $p$ is written $\\neg p$ and read 'not $p$'. It always has the opposite truth value.\n\n1. Take the statement.\n2. Write a sentence that is true exactly when the original is false.\n\nThe negation of 'The door is open' is 'The door is not open'. The negation of '$x>5$' is '$x\\le 5$', not '$x<5$'. Negating twice returns the original: $\\neg(\\neg p)$ has the same truth value as $p$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Statements and negations",
+        "text": "Is 'Add 5 to 7' a statement? No, it is a command.\n\nIs '$8$ is an even number' a statement? Yes, and it is true.\n\nNegate 'The store is open.' Answer: 'The store is not open.' Since the original is true here, the negation is false."
+      },
+      {
+        "kind": "explanation",
+        "title": "And and or",
+        "text": "A **conjunction** is 'p and q' (written $p\\wedge q$). It is true only if both parts are true.\n\nA **disjunction** is 'p or q' (written $p\\vee q$). It is true if at least one part is true. It is false only when both parts are false. In logic, 'or' is **inclusive**: both parts being true still makes it true.\n\nExample: 'I have a dog or I have a cat' is true if I have a dog, a cat, or both."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Judging and/or statements",
+        "text": "Statements: $p$: '$5$ is odd' (T). $q$: '$6$ is odd' (F).\n\n1. $p\\wedge q$: T and F gives F, because one part is false.\n2. $p\\vee q$: T or F gives T, because one part is true.\n3. $\\neg q$: 'not (6 is odd)' is T.\n4. $p\\wedge\\neg q$: T and T gives T.\n\nAnswer: F, T, T, T."
+      },
+      {
+        "kind": "explanation",
+        "title": "Truth tables",
+        "text": "A **truth table** lists every combination of truth values for the parts. With 2 statements there are $2^2=4$ rows. With 3 statements there are $2^3=8$ rows.\n\nSteps:\n1. List all combinations of T and F for the basic statements.\n2. Add a column for each smaller piece, such as $\\neg q$.\n3. Fill the final column from those pieces.\n\n| $p$ | $q$ | $p\\wedge q$ | $p\\vee q$ |\n|---|---|---|---|\n| T | T | T | T |\n| T | F | F | T |\n| F | T | F | T |\n| F | F | F | F |"
+      },
+      {
+        "kind": "worked_example",
+        "title": "A table with a negation",
+        "text": "Build the table for $p\\vee\\neg q$.\n\n1. Rows $(p,q)$: TT, TF, FT, FF.\n2. $\\neg q$ column: F, T, F, T.\n3. $p\\vee\\neg q$: TT gives T or F = T. TF gives T or T = T. FT gives F or F = F. FF gives F or T = T.\n\nAnswer: T, T, F, T."
+      },
+      {
+        "kind": "explanation",
+        "title": "Negating all, some, none, and, or",
+        "text": "A quantifier tells how many. Negation rules:\n\n1. Not 'All A are B' is 'Some A are not B'.\n2. Not 'Some A are B' is 'No A are B' (none are).\n3. Not 'No A are B' is 'Some A are B'.\n\n**De Morgan's laws** negate and/or:\n- not ($p$ and $q$) is (not $p$) **or** (not $q$).\n- not ($p$ or $q$) is (not $p$) **and** (not $q$).\n\nSo the negation of 'It is cold and windy' is 'It is not cold or it is not windy'. The negation of 'I will walk or drive' is 'I will not walk and I will not drive'."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Negating tricky sentences",
+        "text": "Negate 'All the students passed.' Answer: 'Some student did not pass.' It is not 'No student passed'.\n\nNegate 'Some cars are electric.' Answer: 'No cars are electric.'\n\nNegate 'The soup is hot and salty.' Answer: 'The soup is not hot or not salty.'\n\nNegate 'She likes tea or coffee.' Answer: 'She does not like tea and does not like coffee.'"
+      },
+      {
+        "kind": "real_world",
+        "title": "Job requirements",
+        "text": "A job ad says: 'Applicants must have a license and a car.' Maria has a license but no car. The statement 'license and car' is T and F, so it is false. She does not qualify. Another ad says 'license or car'. Now T or F is true, so she qualifies. The negation of the first ad is 'lacks a license or lacks a car', which describes Maria."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Rules at a glance",
+        "text": "| Statement | Negation |\n|---|---|\n| $p$ | not $p$ |\n| $p$ and $q$ | not $p$ or not $q$ |\n| $p$ or $q$ | not $p$ and not $q$ |\n| All are | Some are not |\n| Some are | None are |\n| None are | Some are |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Negating 'all are' as 'none are'. One exception is enough to disprove 'all', so use 'some are not'.\n- Keeping 'and' as 'and' when negating. De Morgan's laws switch and to or, and or to and.\n- Reading 'or' as exclusive. In logic, both true still makes 'or' true.\n- Negating '$x>5$' as '$x<5$'. The correct negation is $x\\le5$.\n- Treating questions or opinions as statements."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "'And' needs both parts true; 'or' needs at least one. To negate, flip the quantifier (all to some-not, some to none) and swap and with or."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A statement is true or false; questions, commands and opinions are not statements.\n- The negation has the opposite truth value.\n- $p\\wedge q$ is true only if both are true; $p\\vee q$ is false only if both are false.\n- Truth tables have $2^n$ rows for $n$ statements.\n- Not all = some are not; not some = none.\n- De Morgan: not (p and q) = not p or not q; not (p or q) = not p and not q."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-logical-statement",
+        "prompt": "Which of these is a statement?",
+        "options": [
+          "Is 9 a prime number?",
+          "Pick a number larger than 9.",
+          "Pizza is the tastiest food.",
+          "The number 9 is not prime."
+        ],
+        "correct_index": 3,
+        "explanation": "'9 is not prime' is true, so it has a truth value. The question and command have none, and the opinion is not true or false in a fixed way.",
+        "misconceptions": [
+          "A question is not true or false",
+          "A command is not true or false",
+          "An opinion has no fixed truth value"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negation",
+        "prompt": "What is the negation of 'The number $x$ is greater than 7'?",
+        "options": [
+          "$x$ is less than 7",
+          "$x$ is at most 7",
+          "$x$ is greater than 7 or equal to 8",
+          "$x$ is 7"
+        ],
+        "correct_index": 1,
+        "explanation": "Anything that is not greater than 7 is 7 or less, so 'at most 7'. 'Less than 7' leaves out 7 itself.",
+        "misconceptions": [
+          "Left out the case where x equals 7",
+          "Created a statement that is partly the original",
+          "Used only one case of the negation"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-conjunction-disjunction",
+        "prompt": "Let $p$ be 'Tokyo is in Japan' (true) and $q$ be '$2+2=5$' (false). Which compound statement is true?",
+        "options": [
+          "$p\\wedge q$",
+          "$\\neg p\\vee q$",
+          "$p\\vee q$",
+          "$\\neg p\\wedge\\neg q$"
+        ],
+        "correct_index": 2,
+        "explanation": "T or F is true because at least one part is true. $p\\wedge q$ is false since q is false. $\\neg p\\vee q$ is F or F, false.",
+        "misconceptions": [
+          "Treated and as true when one part is true",
+          "Forgot that negating p makes it false",
+          "Forgot that negating p makes it false"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-truth-tables",
+        "prompt": "For $p\\wedge\\neg q$, what are the truth values in the rows $(p,q)$ = TT, TF, FT, FF?",
+        "options": [
+          "F, T, F, F",
+          "T, F, F, F",
+          "F, T, T, T",
+          "T, T, F, T"
+        ],
+        "correct_index": 0,
+        "explanation": "$\\neg q$ is F, T, F, T. Then p and not q is true only when p is T and not q is T, which is the TF row.",
+        "misconceptions": [
+          "Used p and q without the negation",
+          "Used or instead of and",
+          "Used p or not q"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negate-quantified-statements",
+        "prompt": "Which is the negation of 'All the apples in the box are ripe'?",
+        "options": [
+          "No apple in the box is ripe",
+          "Some apple in the box is not ripe",
+          "All the apples in the box are not ripe",
+          "Some apple in the box is ripe"
+        ],
+        "correct_index": 1,
+        "explanation": "One unripe apple makes 'all are ripe' false, so the negation is 'some apple is not ripe'. 'No apple is ripe' is too strong.",
+        "misconceptions": [
+          "Used none as the opposite of all",
+          "Moved not inside but kept all",
+          "Used some without the not"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-negate-quantified-statements",
+        "prompt": "Which is the negation of 'The tea is hot or sweet'?",
+        "options": [
+          "The tea is not hot or not sweet",
+          "The tea is not hot and not sweet",
+          "The tea is cold or sour",
+          "The tea is hot and not sweet"
+        ],
+        "correct_index": 1,
+        "explanation": "De Morgan: not (p or q) is not p and not q. The first option keeps or, which is wrong.",
+        "misconceptions": [
+          "Negated the parts but forgot to switch or to and",
+          "Replaced with opposite words, not negations",
+          "Negated only one part"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "f3549f2aacc54039a559bce7bbcfcf80",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

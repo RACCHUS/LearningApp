@@ -1,0 +1,601 @@
+{
+  "item": "obj-5-1",
+  "output": {
+    "title": "Parallel and Perpendicular Lines: Angles and Slopes",
+    "description": "Find missing angles using straight lines, right angles and transversals, decide if lines are parallel or perpendicular, and use slopes to compare lines.",
+    "emoji": "📐",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "complementary angles",
+        "definition": "Two angles whose measures add to $90^\\circ$.",
+        "concept_slug": "math-complementary-supplementary-angles"
+      },
+      {
+        "term": "supplementary angles",
+        "definition": "Two angles whose measures add to $180^\\circ$.",
+        "concept_slug": "math-complementary-supplementary-angles"
+      },
+      {
+        "term": "vertical angles",
+        "definition": "The equal angles that sit opposite each other when two lines cross.",
+        "concept_slug": "math-complementary-supplementary-angles"
+      },
+      {
+        "term": "perpendicular lines",
+        "definition": "Lines that cross at a $90^\\circ$ angle.",
+        "concept_slug": "math-perpendicular-angles"
+      },
+      {
+        "term": "transversal",
+        "definition": "A line that crosses two or more other lines.",
+        "concept_slug": "math-transversal-angle-pairs"
+      },
+      {
+        "term": "corresponding angles",
+        "definition": "Angles in the same position at each crossing of a transversal; equal when the lines are parallel.",
+        "concept_slug": "math-transversal-angle-pairs"
+      },
+      {
+        "term": "alternate interior angles",
+        "definition": "Angles between the two lines on opposite sides of the transversal; equal when the lines are parallel.",
+        "concept_slug": "math-transversal-angle-pairs"
+      },
+      {
+        "term": "same-side interior angles",
+        "definition": "Angles between the two lines on the same side of the transversal; they add to $180^\\circ$ when the lines are parallel.",
+        "concept_slug": "math-transversal-angle-pairs"
+      },
+      {
+        "term": "parallel lines",
+        "definition": "Lines in the same plane that never meet and point in the same direction.",
+        "concept_slug": "math-parallel-from-angles"
+      },
+      {
+        "term": "slope",
+        "definition": "How steep a line is: rise divided by run, $m=\\frac{y_2-y_1}{x_2-x_1}$.",
+        "concept_slug": "math-slopes-parallel-perpendicular"
+      },
+      {
+        "term": "negative reciprocal",
+        "definition": "The number you get by flipping a fraction and changing its sign, such as $\\frac{2}{3}$ and $-\\frac{3}{2}$.",
+        "concept_slug": "math-slopes-parallel-perpendicular"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Complementary and supplementary angles",
+        "text": "Angles are measured in degrees. **Complementary** angles add to $90^\\circ$. **Supplementary** angles add to $180^\\circ$.\n\nA straight line is $180^\\circ$. So angles that sit side by side on a straight line are supplementary. A square corner is $90^\\circ$, so two angles that fill it are complementary.\n\nTo find a missing angle:\n1. Decide if the total is $90^\\circ$ or $180^\\circ$.\n2. Subtract the known angle from that total.\n\nWhen two lines cross, they make four angles. Angles opposite each other are **vertical angles**, and they are equal. Angles next to each other are supplementary."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Missing angle on a line",
+        "text": "Two lines cross. One angle is $50^\\circ$. Find its neighbor and its opposite angle.\n\n1. The neighbor is on a straight line with it, so it is supplementary: $180-50=130$.\n2. The opposite angle is a vertical angle, so it equals $50^\\circ$.\n\nAnswer: the neighbor is $130^\\circ$ and the opposite angle is $50^\\circ$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Perpendicular lines and right angles",
+        "text": "**Perpendicular** lines cross at $90^\\circ$. All four angles at the crossing are right angles. A small square drawn in the corner marks a right angle.\n\nIf you know one angle at the crossing is $90^\\circ$, all four are $90^\\circ$. Conversely, if any one angle between two crossing lines is $90^\\circ$, the lines are perpendicular.\n\nIf a right angle is split into two parts, the parts are complementary. Subtract the known part from $90^\\circ$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Angle inside a right angle",
+        "text": "A wall meets the floor at a right angle. A brace splits that corner. One part is $(2x+10)^\\circ$ and the other is $40^\\circ$. Find $x$.\n\n1. Parts add to $90$: $2x+10+40=90$.\n2. $2x+50=90$, so $2x=40$.\n3. $x=20$.\n\nAnswer: $x=20$, and the first part is $50^\\circ$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Angles formed by a transversal",
+        "text": "A **transversal** is a line crossing two other lines. If those two lines are parallel, the eight angles fall into just two sizes: one size and its supplement.\n\nEqual pairs:\n- **Corresponding** angles (same position at each crossing).\n- **Alternate interior** angles (between the lines, opposite sides).\n- **Alternate exterior** angles (outside the lines, opposite sides).\n\nSupplementary pair:\n- **Same-side interior** angles add to $180^\\circ$.\n\nMethod: name the pair type, then use equal or $180^\\circ$. Vertical angles and straight lines also still work."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Using a transversal",
+        "text": "Lines $a \\parallel b$ are cut by a transversal. An angle at line $a$ is $65^\\circ$. Find (1) its alternate interior partner at $b$ and (2) the same-side interior angle at $b$.\n\n1. Alternate interior angles are equal, so the partner is $65^\\circ$.\n2. The same-side interior angle is supplementary to the $65^\\circ$ angle: $180-65=115$.\n\nAnswer: $65^\\circ$ and $115^\\circ$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Deciding parallel lines from angles",
+        "text": "The rules also work backward. Two lines are parallel if a transversal makes:\n- equal corresponding angles, or\n- equal alternate interior (or alternate exterior) angles, or\n- same-side interior angles that add to $180^\\circ$.\n\nSteps: find the pair type, compare the measures, and decide. If the angles do not match, the lines are not parallel. This works for streets cut by a cross street or for a picture frame's sides."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Are the streets parallel?",
+        "text": "Cross street $C$ meets Oak Street making a $72^\\circ$ angle on the north-east side, and meets Pine Street making a $75^\\circ$ angle in the same position.\n\n1. These are corresponding angles.\n2. $72\\ne 75$.\n\nAnswer: Oak and Pine are not parallel. They would be parallel only if both angles were equal."
+      },
+      {
+        "kind": "explanation",
+        "title": "Slopes of parallel and perpendicular lines",
+        "text": "**Slope** measures steepness: $m=\\frac{y_2-y_1}{x_2-x_1}$.\n\n- **Parallel** lines have equal slopes: $m_1=m_2$.\n- **Perpendicular** lines have slopes whose product is $-1$: $m_1\\cdot m_2=-1$.\n\nTo get a perpendicular slope, flip the fraction and change the sign (the **negative reciprocal**). The slope $\\frac{2}{3}$ becomes $-\\frac{3}{2}$. The slope $4$ becomes $-\\frac14$.\n\nFor an equation like $y=mx+b$, the slope is the number in front of $x$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Slope of a perpendicular line",
+        "text": "Line $L$ passes through $(1,2)$ and $(5,10)$. Find the slope of a line perpendicular to $L$.\n\n1. Slope of $L$: $\\frac{10-2}{5-1}=\\frac84=2$.\n2. Negative reciprocal: $-\\frac12$.\n3. Check: $2\\cdot\\left(-\\frac12\\right)=-1$.\n\nAnswer: $-\\frac12$. On the TI-30XS, press 8 ÷ 4 ENTER to get 2."
+      },
+      {
+        "kind": "real_world",
+        "title": "Hanging a shelf",
+        "text": "A carpenter wants a shelf bracket to meet a wall at $90^\\circ$. The brace makes a $35^\\circ$ angle with the shelf and splits the wall corner. The other part of the corner is $90-35=55^\\circ$. Knowing that right angles split into complementary parts lets her check the fit without a special tool."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Angle and slope rules",
+        "text": "| Situation | Rule |\n|---|---|\n| Complementary | sum $=90^\\circ$ |\n| Supplementary / straight line | sum $=180^\\circ$ |\n| Vertical angles | equal |\n| Corresponding (parallel lines) | equal |\n| Alternate interior/exterior | equal |\n| Same-side interior | sum $=180^\\circ$ |\n| Parallel slopes | $m_1=m_2$ |\n| Perpendicular slopes | $m_1m_2=-1$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using $90$ when the angles are on a straight line. Straight lines total $180$.\n- Saying same-side interior angles are equal. They are supplementary.\n- Applying transversal rules when the lines are not known to be parallel. The equal pairs only hold for parallel lines.\n- Using only the flip for a perpendicular slope. You must also change the sign: $\\frac23$ becomes $-\\frac32$, not $\\frac32$.\n- Thinking slopes $2$ and $-2$ are perpendicular. Their product is $-4$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key idea",
+        "text": "Angles on a line total $180^\\circ$, in a right angle total $90^\\circ$, and a transversal across parallel lines makes equal pairs or supplementary pairs. Parallel lines share a slope, and perpendicular slopes multiply to $-1$."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- Complementary: $90^\\circ$. Supplementary: $180^\\circ$. Vertical angles are equal.\n- Perpendicular lines make four $90^\\circ$ angles.\n- With parallel lines: corresponding and alternate angles are equal; same-side interior angles add to $180^\\circ$.\n- Equal corresponding or alternate angles show the lines are parallel.\n- Parallel slopes are equal; perpendicular slopes are negative reciprocals."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-complementary-supplementary-angles",
+        "prompt": "Two angles lie side by side on a straight line. One is $118^\\circ$. What is the other?",
+        "options": [
+          "$62^\\circ$",
+          "$72^\\circ$",
+          "$118^\\circ$",
+          "$242^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "Angles on a straight line total 180, so 180 - 118 = 62. Choosing 72 comes from subtracting from 190 instead of 180.",
+        "misconceptions": [
+          "Subtracted from 190 by mistake instead of 180",
+          "Thought the other angle must equal the first (vertical angle idea)",
+          "Subtracted from 360 instead of 180"
+        ],
+        "verify": {
+          "expression": "180-118",
+          "options": [
+            "62",
+            "72",
+            "118",
+            "242"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-perpendicular-angles",
+        "prompt": "A right angle is split into two parts. One part is $(3x)^\\circ$ and the other is $36^\\circ$. What is $x$?",
+        "options": [
+          "$18$",
+          "$42$",
+          "$54$",
+          "$12$"
+        ],
+        "correct_index": 0,
+        "explanation": "The parts add to 90: 3x + 36 = 90, so 3x = 54 and x = 18. The value 54 is the angle 3x, not x.",
+        "misconceptions": [
+          "Used 3x as the answer instead of finding x",
+          "Used 180 as the total and made an error",
+          "Gave the angle 3x instead of x"
+        ],
+        "verify": {
+          "expression": "(90-36)/3",
+          "options": [
+            "18",
+            "42",
+            "54",
+            "12"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-transversal-angle-pairs",
+        "prompt": "Parallel lines are cut by a transversal. One interior angle is $110^\\circ$. What is the same-side interior angle on the other line?",
+        "options": [
+          "$70^\\circ$",
+          "$110^\\circ$",
+          "$90^\\circ$",
+          "$250^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "Same-side interior angles are supplementary, so 180 - 110 = 70. Choosing 110 treats them as equal, which is true only for alternate interior angles.",
+        "misconceptions": [
+          "Treated same-side interior angles as equal",
+          "Used 90 as the total",
+          "Subtracted from 360"
+        ],
+        "verify": {
+          "expression": "180-110",
+          "options": [
+            "70",
+            "110",
+            "90",
+            "250"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-parallel-from-angles",
+        "prompt": "A transversal crosses two lines. Alternate interior angles are $(4x+5)^\\circ$ and $65^\\circ$. For what $x$ are the lines parallel?",
+        "options": [
+          "$15$",
+          "$17.5$",
+          "$30$",
+          "$12.5$"
+        ],
+        "correct_index": 0,
+        "explanation": "Parallel lines need equal alternate interior angles: 4x + 5 = 65, so 4x = 60 and x = 15. Choosing 30 comes from dividing 60 by 2 instead of 4.",
+        "misconceptions": [
+          "Added 5 instead of subtracting it",
+          "Divided 60 by 2 instead of 4",
+          "Subtracted 15 instead of 5 before dividing by 4"
+        ],
+        "verify": {
+          "expression": "(65-5)/4",
+          "options": [
+            "15",
+            "Rational(35,2)",
+            "30",
+            "Rational(25,2)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-slopes-parallel-perpendicular",
+        "prompt": "A line has slope $\\frac{2}{5}$. What is the slope of a line perpendicular to it?",
+        "options": [
+          "$-\\frac{5}{2}$",
+          "$\\frac{5}{2}$",
+          "$-\\frac{2}{5}$",
+          "$\\frac{2}{5}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Flip the fraction and change the sign: -5/2. Check: (2/5)(-5/2) = -1. Choosing 5/2 forgets the sign change.",
+        "misconceptions": [
+          "Flipped but forgot to change the sign",
+          "Changed the sign but did not flip",
+          "Gave the parallel slope"
+        ],
+        "verify": {
+          "expression": "-1/Rational(2,5)",
+          "options": [
+            "Rational(-5,2)",
+            "Rational(5,2)",
+            "Rational(-2,5)",
+            "Rational(2,5)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-slopes-parallel-perpendicular",
+        "prompt": "Line $A$ is $y=3x+1$. Line $B$ passes through $(0,4)$ and $(3,3)$. How are the lines related?",
+        "options": [
+          "Perpendicular",
+          "Parallel",
+          "Neither",
+          "The same line"
+        ],
+        "correct_index": 0,
+        "explanation": "Slope of A is 3. Slope of B is (3-4)/(3-0) = -1/3. The product is 3 times -1/3 = -1, so they are perpendicular. Calling them parallel mistakes different slopes for equal ones.",
+        "misconceptions": [
+          "Thought the lines are parallel because both slopes use the number 3",
+          "Did not check the product of slopes",
+          "Thought they coincide because they share a point type"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "questions[0].explanation: explanation contradicted itself",
+    "questions[3].explanation: the stated reason gives 27.5, not 30",
+    "questions[3].misconceptions: misconceptions matched to their options"
+  ],
+  "raw_output": {
+    "title": "Parallel and Perpendicular Lines: Angles and Slopes",
+    "description": "Find missing angles using straight lines, right angles and transversals, decide if lines are parallel or perpendicular, and use slopes to compare lines.",
+    "emoji": "📐",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "complementary angles",
+        "definition": "Two angles whose measures add to $90^\\circ$.",
+        "concept_slug": "math-complementary-supplementary-angles"
+      },
+      {
+        "term": "supplementary angles",
+        "definition": "Two angles whose measures add to $180^\\circ$.",
+        "concept_slug": "math-complementary-supplementary-angles"
+      },
+      {
+        "term": "vertical angles",
+        "definition": "The equal angles that sit opposite each other when two lines cross.",
+        "concept_slug": "math-complementary-supplementary-angles"
+      },
+      {
+        "term": "perpendicular lines",
+        "definition": "Lines that cross at a $90^\\circ$ angle.",
+        "concept_slug": "math-perpendicular-angles"
+      },
+      {
+        "term": "transversal",
+        "definition": "A line that crosses two or more other lines.",
+        "concept_slug": "math-transversal-angle-pairs"
+      },
+      {
+        "term": "corresponding angles",
+        "definition": "Angles in the same position at each crossing of a transversal; equal when the lines are parallel.",
+        "concept_slug": "math-transversal-angle-pairs"
+      },
+      {
+        "term": "alternate interior angles",
+        "definition": "Angles between the two lines on opposite sides of the transversal; equal when the lines are parallel.",
+        "concept_slug": "math-transversal-angle-pairs"
+      },
+      {
+        "term": "same-side interior angles",
+        "definition": "Angles between the two lines on the same side of the transversal; they add to $180^\\circ$ when the lines are parallel.",
+        "concept_slug": "math-transversal-angle-pairs"
+      },
+      {
+        "term": "parallel lines",
+        "definition": "Lines in the same plane that never meet and point in the same direction.",
+        "concept_slug": "math-parallel-from-angles"
+      },
+      {
+        "term": "slope",
+        "definition": "How steep a line is: rise divided by run, $m=\\frac{y_2-y_1}{x_2-x_1}$.",
+        "concept_slug": "math-slopes-parallel-perpendicular"
+      },
+      {
+        "term": "negative reciprocal",
+        "definition": "The number you get by flipping a fraction and changing its sign, such as $\\frac{2}{3}$ and $-\\frac{3}{2}$.",
+        "concept_slug": "math-slopes-parallel-perpendicular"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Complementary and supplementary angles",
+        "text": "Angles are measured in degrees. **Complementary** angles add to $90^\\circ$. **Supplementary** angles add to $180^\\circ$.\n\nA straight line is $180^\\circ$. So angles that sit side by side on a straight line are supplementary. A square corner is $90^\\circ$, so two angles that fill it are complementary.\n\nTo find a missing angle:\n1. Decide if the total is $90^\\circ$ or $180^\\circ$.\n2. Subtract the known angle from that total.\n\nWhen two lines cross, they make four angles. Angles opposite each other are **vertical angles**, and they are equal. Angles next to each other are supplementary."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Missing angle on a line",
+        "text": "Two lines cross. One angle is $50^\\circ$. Find its neighbor and its opposite angle.\n\n1. The neighbor is on a straight line with it, so it is supplementary: $180-50=130$.\n2. The opposite angle is a vertical angle, so it equals $50^\\circ$.\n\nAnswer: the neighbor is $130^\\circ$ and the opposite angle is $50^\\circ$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Perpendicular lines and right angles",
+        "text": "**Perpendicular** lines cross at $90^\\circ$. All four angles at the crossing are right angles. A small square drawn in the corner marks a right angle.\n\nIf you know one angle at the crossing is $90^\\circ$, all four are $90^\\circ$. Conversely, if any one angle between two crossing lines is $90^\\circ$, the lines are perpendicular.\n\nIf a right angle is split into two parts, the parts are complementary. Subtract the known part from $90^\\circ$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Angle inside a right angle",
+        "text": "A wall meets the floor at a right angle. A brace splits that corner. One part is $(2x+10)^\\circ$ and the other is $40^\\circ$. Find $x$.\n\n1. Parts add to $90$: $2x+10+40=90$.\n2. $2x+50=90$, so $2x=40$.\n3. $x=20$.\n\nAnswer: $x=20$, and the first part is $50^\\circ$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Angles formed by a transversal",
+        "text": "A **transversal** is a line crossing two other lines. If those two lines are parallel, the eight angles fall into just two sizes: one size and its supplement.\n\nEqual pairs:\n- **Corresponding** angles (same position at each crossing).\n- **Alternate interior** angles (between the lines, opposite sides).\n- **Alternate exterior** angles (outside the lines, opposite sides).\n\nSupplementary pair:\n- **Same-side interior** angles add to $180^\\circ$.\n\nMethod: name the pair type, then use equal or $180^\\circ$. Vertical angles and straight lines also still work."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Using a transversal",
+        "text": "Lines $a \\parallel b$ are cut by a transversal. An angle at line $a$ is $65^\\circ$. Find (1) its alternate interior partner at $b$ and (2) the same-side interior angle at $b$.\n\n1. Alternate interior angles are equal, so the partner is $65^\\circ$.\n2. The same-side interior angle is supplementary to the $65^\\circ$ angle: $180-65=115$.\n\nAnswer: $65^\\circ$ and $115^\\circ$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Deciding parallel lines from angles",
+        "text": "The rules also work backward. Two lines are parallel if a transversal makes:\n- equal corresponding angles, or\n- equal alternate interior (or alternate exterior) angles, or\n- same-side interior angles that add to $180^\\circ$.\n\nSteps: find the pair type, compare the measures, and decide. If the angles do not match, the lines are not parallel. This works for streets cut by a cross street or for a picture frame's sides."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Are the streets parallel?",
+        "text": "Cross street $C$ meets Oak Street making a $72^\\circ$ angle on the north-east side, and meets Pine Street making a $75^\\circ$ angle in the same position.\n\n1. These are corresponding angles.\n2. $72\\ne 75$.\n\nAnswer: Oak and Pine are not parallel. They would be parallel only if both angles were equal."
+      },
+      {
+        "kind": "explanation",
+        "title": "Slopes of parallel and perpendicular lines",
+        "text": "**Slope** measures steepness: $m=\\frac{y_2-y_1}{x_2-x_1}$.\n\n- **Parallel** lines have equal slopes: $m_1=m_2$.\n- **Perpendicular** lines have slopes whose product is $-1$: $m_1\\cdot m_2=-1$.\n\nTo get a perpendicular slope, flip the fraction and change the sign (the **negative reciprocal**). The slope $\\frac{2}{3}$ becomes $-\\frac{3}{2}$. The slope $4$ becomes $-\\frac14$.\n\nFor an equation like $y=mx+b$, the slope is the number in front of $x$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Slope of a perpendicular line",
+        "text": "Line $L$ passes through $(1,2)$ and $(5,10)$. Find the slope of a line perpendicular to $L$.\n\n1. Slope of $L$: $\\frac{10-2}{5-1}=\\frac84=2$.\n2. Negative reciprocal: $-\\frac12$.\n3. Check: $2\\cdot\\left(-\\frac12\\right)=-1$.\n\nAnswer: $-\\frac12$. On the TI-30XS, press 8 ÷ 4 ENTER to get 2."
+      },
+      {
+        "kind": "real_world",
+        "title": "Hanging a shelf",
+        "text": "A carpenter wants a shelf bracket to meet a wall at $90^\\circ$. The brace makes a $35^\\circ$ angle with the shelf and splits the wall corner. The other part of the corner is $90-35=55^\\circ$. Knowing that right angles split into complementary parts lets her check the fit without a special tool."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Angle and slope rules",
+        "text": "| Situation | Rule |\n|---|---|\n| Complementary | sum $=90^\\circ$ |\n| Supplementary / straight line | sum $=180^\\circ$ |\n| Vertical angles | equal |\n| Corresponding (parallel lines) | equal |\n| Alternate interior/exterior | equal |\n| Same-side interior | sum $=180^\\circ$ |\n| Parallel slopes | $m_1=m_2$ |\n| Perpendicular slopes | $m_1m_2=-1$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using $90$ when the angles are on a straight line. Straight lines total $180$.\n- Saying same-side interior angles are equal. They are supplementary.\n- Applying transversal rules when the lines are not known to be parallel. The equal pairs only hold for parallel lines.\n- Using only the flip for a perpendicular slope. You must also change the sign: $\\frac23$ becomes $-\\frac32$, not $\\frac32$.\n- Thinking slopes $2$ and $-2$ are perpendicular. Their product is $-4$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key idea",
+        "text": "Angles on a line total $180^\\circ$, in a right angle total $90^\\circ$, and a transversal across parallel lines makes equal pairs or supplementary pairs. Parallel lines share a slope, and perpendicular slopes multiply to $-1$."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- Complementary: $90^\\circ$. Supplementary: $180^\\circ$. Vertical angles are equal.\n- Perpendicular lines make four $90^\\circ$ angles.\n- With parallel lines: corresponding and alternate angles are equal; same-side interior angles add to $180^\\circ$.\n- Equal corresponding or alternate angles show the lines are parallel.\n- Parallel slopes are equal; perpendicular slopes are negative reciprocals."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-complementary-supplementary-angles",
+        "prompt": "Two angles lie side by side on a straight line. One is $118^\\circ$. What is the other?",
+        "options": [
+          "$62^\\circ$",
+          "$72^\\circ$",
+          "$118^\\circ$",
+          "$242^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "Angles on a straight line total 180, so 180 - 118 = 62. Choosing 72 comes from subtracting from 190 or 90 by mistake; 90 - 118 is not even possible.",
+        "misconceptions": [
+          "Subtracted from 190 by mistake instead of 180",
+          "Thought the other angle must equal the first (vertical angle idea)",
+          "Subtracted from 360 instead of 180"
+        ],
+        "verify": {
+          "expression": "180-118",
+          "options": [
+            "62",
+            "72",
+            "118",
+            "242"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-perpendicular-angles",
+        "prompt": "A right angle is split into two parts. One part is $(3x)^\\circ$ and the other is $36^\\circ$. What is $x$?",
+        "options": [
+          "$18$",
+          "$42$",
+          "$54$",
+          "$12$"
+        ],
+        "correct_index": 0,
+        "explanation": "The parts add to 90: 3x + 36 = 90, so 3x = 54 and x = 18. The value 54 is the angle 3x, not x.",
+        "misconceptions": [
+          "Used 3x as the answer instead of finding x",
+          "Used 180 as the total and made an error",
+          "Gave the angle 3x instead of x"
+        ],
+        "verify": {
+          "expression": "(90-36)/3",
+          "options": [
+            "18",
+            "42",
+            "54",
+            "12"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-transversal-angle-pairs",
+        "prompt": "Parallel lines are cut by a transversal. One interior angle is $110^\\circ$. What is the same-side interior angle on the other line?",
+        "options": [
+          "$70^\\circ$",
+          "$110^\\circ$",
+          "$90^\\circ$",
+          "$250^\\circ$"
+        ],
+        "correct_index": 0,
+        "explanation": "Same-side interior angles are supplementary, so 180 - 110 = 70. Choosing 110 treats them as equal, which is true only for alternate interior angles.",
+        "misconceptions": [
+          "Treated same-side interior angles as equal",
+          "Used 90 as the total",
+          "Subtracted from 360"
+        ],
+        "verify": {
+          "expression": "180-110",
+          "options": [
+            "70",
+            "110",
+            "90",
+            "250"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-parallel-from-angles",
+        "prompt": "A transversal crosses two lines. Alternate interior angles are $(4x+5)^\\circ$ and $65^\\circ$. For what $x$ are the lines parallel?",
+        "options": [
+          "$15$",
+          "$17.5$",
+          "$30$",
+          "$12.5$"
+        ],
+        "correct_index": 0,
+        "explanation": "Parallel lines need equal alternate interior angles: 4x + 5 = 65, so 4x = 60 and x = 15. Choosing 30 comes from using the total 180 instead of equality in the wrong form.",
+        "misconceptions": [
+          "Added 5 instead of subtracting it",
+          "Set the sum to 180 instead of equal",
+          "Subtracted incorrectly: 65-5 divided by 5"
+        ],
+        "verify": {
+          "expression": "(65-5)/4",
+          "options": [
+            "15",
+            "Rational(35,2)",
+            "30",
+            "Rational(25,2)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-slopes-parallel-perpendicular",
+        "prompt": "A line has slope $\\frac{2}{5}$. What is the slope of a line perpendicular to it?",
+        "options": [
+          "$-\\frac{5}{2}$",
+          "$\\frac{5}{2}$",
+          "$-\\frac{2}{5}$",
+          "$\\frac{2}{5}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Flip the fraction and change the sign: -5/2. Check: (2/5)(-5/2) = -1. Choosing 5/2 forgets the sign change.",
+        "misconceptions": [
+          "Flipped but forgot to change the sign",
+          "Changed the sign but did not flip",
+          "Gave the parallel slope"
+        ],
+        "verify": {
+          "expression": "-1/Rational(2,5)",
+          "options": [
+            "Rational(-5,2)",
+            "Rational(5,2)",
+            "Rational(-2,5)",
+            "Rational(2,5)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-slopes-parallel-perpendicular",
+        "prompt": "Line $A$ is $y=3x+1$. Line $B$ passes through $(0,4)$ and $(3,3)$. How are the lines related?",
+        "options": [
+          "Perpendicular",
+          "Parallel",
+          "Neither",
+          "The same line"
+        ],
+        "correct_index": 0,
+        "explanation": "Slope of A is 3. Slope of B is (3-4)/(3-0) = -1/3. The product is 3 times -1/3 = -1, so they are perpendicular. Calling them parallel mistakes different slopes for equal ones.",
+        "misconceptions": [
+          "Thought the lines are parallel because both slopes use the number 3",
+          "Did not check the product of slopes",
+          "Thought they coincide because they share a point type"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "5541dd0d32f52dd4bf31de96fc423c97",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

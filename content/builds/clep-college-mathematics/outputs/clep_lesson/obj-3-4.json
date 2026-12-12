@@ -1,0 +1,281 @@
+{
+  "item": "obj-3-4",
+  "output": {
+    "title": "Mean, Median, Mode and Range",
+    "description": "You will be able to find the mean, median, mode and range from lists, tables and graphs, and find a missing value that gives a stated mean.",
+    "emoji": "📊",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Mean",
+        "definition": "The sum of the values divided by how many values there are, also called the average.",
+        "concept_slug": "math-mean"
+      },
+      {
+        "term": "Median",
+        "definition": "The middle value of a list put in order, or the average of the two middle values when the count is even.",
+        "concept_slug": "math-median"
+      },
+      {
+        "term": "Mode",
+        "definition": "The value that occurs most often in a data set.",
+        "concept_slug": "math-mode"
+      },
+      {
+        "term": "Range",
+        "definition": "The largest value minus the smallest value.",
+        "concept_slug": "math-range"
+      },
+      {
+        "term": "Frequency",
+        "definition": "The number of times a value appears in a data set.",
+        "concept_slug": "math-summaries-from-tables-graphs"
+      },
+      {
+        "term": "Target mean",
+        "definition": "The mean you want to reach, used to work out the total needed and so a missing value.",
+        "concept_slug": "math-missing-value-for-mean"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Mean: the average",
+        "text": "The **mean** is the sum of the values divided by how many values there are. It is what most people call the average.\n\n1. Add all the values.\n2. Count the values.\n3. Divide the sum by the count.\n\n$$\\text{mean}=\\frac{\\text{sum of values}}{\\text{number of values}}$$"
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding a mean",
+        "text": "Find the mean of 6, 9, 4, 11, 5.\n\n1. Sum: $6+9+4+11+5=35$.\n2. Count: 5 values.\n3. Divide: $35\\div 5=7$.\n\nThe mean is 7. On the TI-30XS, type 6 + 9 + 4 + 11 + 5 then ÷ 5 would only divide the last number, so use parentheses: ( 6 + 9 + 4 + 11 + 5 ) ÷ 5 ENTER."
+      },
+      {
+        "kind": "explanation",
+        "title": "Median: the middle",
+        "text": "The **median** is the middle value when the data is in order from smallest to largest.\n\n1. Put the values in order. Do not skip this.\n2. If the count is odd, the median is the middle value.\n3. If the count is even, add the two middle values and divide by 2."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding a median",
+        "text": "Find the median of 12, 3, 9, 7, 15, 4.\n\n1. Order: 3, 4, 7, 9, 12, 15.\n2. There are 6 values, so take the two middle ones: 7 and 9.\n3. Average them: $(7+9)\\div 2=8$.\n\nThe median is 8. Note 8 is not in the list, and that is fine."
+      },
+      {
+        "kind": "explanation",
+        "title": "Mode: the most common",
+        "text": "The **mode** is the value that occurs most often.\n\n1. Count how many times each value appears.\n2. The value with the highest count is the mode.\n\nIf two values tie for most often, there are two modes. If every value appears the same number of times, there is no mode. Example: 2, 5, 5, 7, 7, 9 has modes 5 and 7. The list 1, 2, 3 has no mode."
+      },
+      {
+        "kind": "explanation",
+        "title": "Range: the spread",
+        "text": "The **range** is the largest value minus the smallest value.\n\n$$\\text{range}=\\text{maximum}-\\text{minimum}$$\n\nFor 3, 4, 7, 9, 12, 15 the range is $15-3=12$. The range shows the total spread, but it uses only two values, so one extreme value can change it a lot."
+      },
+      {
+        "kind": "explanation",
+        "title": "Tables and graphs",
+        "text": "A **frequency** is how many times a value appears. A frequency table lists each value with its frequency. Treat each value as repeated that many times.\n\n1. For a graph, first read each value and its count from the graph.\n2. Mean: multiply each value by its frequency, add these products, and divide by the total of the frequencies.\n3. Median: find the total count, then count along the ordered values to the middle position.\n4. Mode: the value with the largest frequency (the tallest bar).\n5. Range: largest value minus smallest value that appears. Do not use the frequencies."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Frequency table",
+        "text": "Number of pets per household: 0 pets (3 homes), 1 pet (5 homes), 2 pets (4 homes), 3 pets (2 homes).\n\n1. Total homes: $3+5+4+2=14$.\n2. Mean: $(0\\cdot3+1\\cdot5+2\\cdot4+3\\cdot2)\\div14=(0+5+8+6)\\div14=19\\div14\\approx1.36$.\n3. Median: 14 values, so average the 7th and 8th. The first 3 are 0s, the next 5 are 1s (positions 4 to 8). Both are 1, so the median is 1.\n4. Mode: 1 has the highest frequency (5), so the mode is 1.\n5. Range: $3-0=3$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Finding a missing value for a mean",
+        "text": "A reverse problem gives the mean and asks for one unknown value.\n\n1. Multiply the target mean by the count of all values (including the unknown). This is the total needed.\n2. Add the known values.\n3. Subtract the known sum from the total needed."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Missing test score",
+        "text": "Maria scored 78, 85, 90 and 82 on four tests. What must she score on a fifth test to have a mean of 85?\n\n1. Total needed: $5\\times85=425$.\n2. Known sum: $78+85+90+82=335$.\n3. Missing score: $425-335=90$.\n\nCheck: $(335+90)\\div5=85$. She needs 90."
+      },
+      {
+        "kind": "real_world",
+        "title": "Monthly electric bills",
+        "text": "A household paid $\\$60$, $\\$55$, $\\$70$, $\\$55$ and $\\$110$ for five months. The mean is $350\\div5=\\$70$, but the median is $\\$60$ and the mode is $\\$55$. The one high bill of $\\$110$ pulls the mean up, so the median describes a typical month better."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "The four summaries",
+        "text": "| Summary | What it is | Method |\n|---|---|---|\n| Mean | Average | Sum divided by count |\n| Median | Middle value | Order, then pick middle or average the two middle |\n| Mode | Most frequent | Count repeats; may be none or several |\n| Range | Spread | Maximum minus minimum |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Not ordering before finding the median.** The middle of an unordered list is meaningless. Always sort first.\n- **Forgetting to average the two middle values** when the count is even.\n- **Using frequencies as values in a table.** In a table, the mode is the value, not its count. Also divide by the total count, not the number of rows.\n- **Missing value: using the wrong count.** Multiply the target mean by all values, including the unknown.\n- **Calculator without parentheses.** Add first, then divide the whole sum."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Mean uses all values, median is the middle of the ordered list, mode is the most common, and range is largest minus smallest. For a missing value, find the total needed with mean times count, then subtract what you have."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Mean = sum ÷ count.\n- Median = middle of ordered data; average the two middle values if the count is even.\n- Mode = most frequent value; there can be two modes or none.\n- Range = maximum − minimum.\n- For tables and graphs, treat frequencies as repeats and weight each value by its count.\n- Missing value = (target mean × count) − known sum."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-mean",
+        "prompt": "What is the mean of 8, 12, 5, 10 and 15?",
+        "options": [
+          "$10$",
+          "$12$",
+          "$8$",
+          "$50$"
+        ],
+        "correct_index": 0,
+        "explanation": "The sum is 50 and there are 5 values, so the mean is $50\\div5=10$. The value 50 is only the sum, before dividing.",
+        "misconceptions": [
+          "Chose the median-like middle value 12 of the list as written",
+          "Chose the first value or the mode-like guess",
+          "Gave the sum without dividing"
+        ],
+        "verify": {
+          "expression": "Rational(8+12+5+10+15,5)",
+          "options": [
+            "10",
+            "12",
+            "8",
+            "50"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-median",
+        "prompt": "What is the median of 14, 3, 9, 20, 6, 11?",
+        "options": [
+          "$10$",
+          "$9.5$",
+          "$14.5$",
+          "$9$"
+        ],
+        "correct_index": 0,
+        "explanation": "In order: 3, 6, 9, 11, 14, 20. The two middle values are 9 and 11, and their average is 10. Choosing 9 takes only one of the middle values.",
+        "misconceptions": [
+          "Did not order the list and averaged 9 and 20 or similar",
+          "Averaged the wrong pair of values",
+          "Used only the third value, 9"
+        ],
+        "verify": {
+          "expression": "Rational(9+11,2)",
+          "options": [
+            "10",
+            "Rational(19,2)",
+            "Rational(29,2)",
+            "9"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-mode",
+        "prompt": "Which value is a mode of 4, 7, 7, 9, 4, 2, 7, 4?",
+        "options": [
+          "Both 4 and 7",
+          "Only 7",
+          "Only 4",
+          "There is no mode"
+        ],
+        "correct_index": 0,
+        "explanation": "The value 4 appears 3 times and 7 appears 3 times, which is the most often. So there are two modes. Choosing only 7 ignores the tie.",
+        "misconceptions": [
+          "Missed that 4 also appears three times",
+          "Missed that 7 also appears three times",
+          "Thought a tie means no mode"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-range",
+        "prompt": "A shop's daily sales (in dollars) were 240, 180, 310, 275 and 205. What is the range?",
+        "options": [
+          "$130$",
+          "$310$",
+          "$180$",
+          "$242$"
+        ],
+        "correct_index": 0,
+        "explanation": "The range is the largest minus the smallest: $310-180=130$. The number 242 is the mean, not the spread.",
+        "misconceptions": [
+          "Used only the maximum",
+          "Used only the minimum",
+          "Found the mean instead of the range"
+        ],
+        "verify": {
+          "expression": "310-180",
+          "options": [
+            "130",
+            "310",
+            "180",
+            "242"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-summaries-from-tables-graphs",
+        "prompt": "A table shows scores 1 (frequency 2), 2 (frequency 3), 3 (frequency 5). What is the mean score?",
+        "options": [
+          "$2.3$",
+          "$2$",
+          "$3.3$",
+          "$6$"
+        ],
+        "correct_index": 0,
+        "explanation": "Total points: $1\\cdot2+2\\cdot3+3\\cdot5=23$. Total count: $2+3+5=10$. Mean $=23\\div10=2.3$. Averaging 1, 2, 3 gives 2, which ignores the frequencies.",
+        "misconceptions": [
+          "Averaged the three values and ignored frequencies",
+          "Divided the total points by the wrong count",
+          "Averaged the frequencies"
+        ],
+        "verify": {
+          "expression": "Rational(1*2+2*3+3*5,10)",
+          "options": [
+            "Rational(23,10)",
+            "2",
+            "Rational(33,10)",
+            "6"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-missing-value-for-mean",
+        "prompt": "Four test scores are 70, 82, 76 and 88. What score on a fifth test gives a mean of 80?",
+        "options": [
+          "$84$",
+          "$80$",
+          "$76$",
+          "$82$"
+        ],
+        "correct_index": 0,
+        "explanation": "Total needed is $5\\times80=400$. Known sum is $316$. The fifth score is $400-316=84$. Using 80 just repeats the target mean.",
+        "misconceptions": [
+          "Repeated the target mean as the missing score",
+          "Multiplied the mean by 4, the count of known scores, getting 320 minus 316 = 4 and then guessed",
+          "Used a score already in the list"
+        ],
+        "verify": {
+          "expression": "5*80-(70+82+76+88)",
+          "options": [
+            "84",
+            "80",
+            "76",
+            "82"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "8c82955f817a5d77774c3cf872f1d3a3",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

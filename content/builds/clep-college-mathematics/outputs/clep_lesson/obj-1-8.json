@@ -1,0 +1,571 @@
+{
+  "item": "obj-1-8",
+  "output": {
+    "title": "Linear and Exponential Growth Models",
+    "description": "Tell linear from exponential change, write and use growth and decay models, and decide which quantity becomes larger over time.",
+    "emoji": "📈",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Linear change",
+        "definition": "Change in which the same amount is added at every step.",
+        "concept_slug": "math-linear-vs-exponential-change"
+      },
+      {
+        "term": "Exponential change",
+        "definition": "Change in which the amount is multiplied by the same factor at every step.",
+        "concept_slug": "math-linear-vs-exponential-change"
+      },
+      {
+        "term": "Growth factor",
+        "definition": "The number b you multiply by each step in y = a·b^t; for a rate r it is 1 + r (growth) or 1 - r (decay).",
+        "concept_slug": "math-exponential-growth-factor"
+      },
+      {
+        "term": "Exponential decay",
+        "definition": "Exponential change with a factor between 0 and 1, so the amount shrinks.",
+        "concept_slug": "math-exponential-growth-factor"
+      },
+      {
+        "term": "Continuous compounding",
+        "definition": "Interest added constantly, giving A = Pe^(rt), where e is about 2.71828.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Half-life",
+        "definition": "The time it takes a decaying amount to fall to half its size.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Doubling time",
+        "definition": "The time it takes a growing amount to become twice as large.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Natural logarithm",
+        "definition": "The function ln x, which undoes e^x: ln(e^x) = x.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Crossover point",
+        "definition": "The time when two models give equal values, after which one stays larger.",
+        "concept_slug": "math-compare-growth-over-time"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Adding versus multiplying",
+        "text": "**Linear change** adds the same amount each step. **Exponential change** multiplies by the same factor each step.\n\nHow to tell them apart:\n1. Table: subtract neighbouring outputs. Same difference every time means linear. Divide neighbouring outputs. Same ratio every time means exponential.\n2. Graph: linear is a straight line. Exponential is a curve that bends upward (growth) or flattens toward zero (decay).\n3. Formula: $y=mt+b$ is linear. $y=a\\cdot b^t$ is exponential, with the variable in the exponent.\n4. Words: \"increases by $5$ each year\" is linear. \"Increases by $5\\%$ each year\" is exponential."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Reading a table",
+        "text": "Table: $t=0,1,2,3$ gives $y=3,6,12,24$.\n1. Differences: $3,6,12$. Not constant.\n2. Ratios: $6/3=2$, $12/6=2$, $24/12=2$. Constant.\n3. So it is exponential, $y=3\\cdot2^t$.\n\nAnswer: exponential with factor $2$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Growth factor models",
+        "text": "An exponential model is $y=a\\cdot b^t$. Here $a$ is the starting value (at $t=0$), $b$ is the **growth factor** per step, and $t$ is the number of steps.\n\nIf the rate is $r$ per step (as a decimal):\n1. Growth: $b=1+r$, so $y=a(1+r)^t$. Then $b>1$.\n2. Decay: $b=1-r$, so $y=a(1-r)^t$. Then $0<b<1$.\n\nOn the TI-30XS, type the base, press the $\\wedge$ key, then the exponent. Example: $1.05\\wedge10$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Population growth",
+        "text": "A town of $20{,}000$ people grows $3\\%$ per year. Find the population after $8$ years.\n1. $a=20000$, $b=1+0.03=1.03$.\n2. $y=20000(1.03)^8$.\n3. Keys: $1.03\\wedge8$ gives $1.26677$; times $20000$ gives $25335.4$.\n\nAnswer: about $25{,}335$ people."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Value decay",
+        "text": "A car worth $\\$18{,}000$ loses $12\\%$ of its value each year. What is it worth after $4$ years?\n1. $b=1-0.12=0.88$.\n2. $y=18000(0.88)^4$.\n3. $0.88^4=0.59969$; times $18000$ is about $10795$.\n\nAnswer: about $\\$10{,}795$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Continuous growth, decay, and logarithms",
+        "text": "Some models use the number $e\\approx2.71828$ (the $e^x$ key on the TI-30XS, 2nd then ln).\n\n1. Continuous compounding: $A=Pe^{rt}$, with $P$ the starting amount, $r$ the yearly rate as a decimal, $t$ in years.\n2. Decay: $N(t)=N_0e^{-kt}$, with $k>0$.\n\nThe **natural logarithm** $\\ln$ undoes $e^x$. To solve for a time $t$:\n1. Isolate the $e$ term.\n2. Take $\\ln$ of both sides.\n3. Divide.\n\nDoubling time: set $2P=Pe^{rt}$, so $2=e^{rt}$ and $t=\\dfrac{\\ln2}{r}$. Half-life: $\\tfrac12=e^{-kt}$, so $t=\\dfrac{\\ln2}{k}$. Note $\\ln2\\approx0.6931$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Continuous interest and doubling time",
+        "text": "$\\$2{,}000$ is invested at $6\\%$ compounded continuously.\n1. After $5$ years: $A=2000e^{0.06\\cdot5}=2000e^{0.3}$. Since $e^{0.3}=1.34986$, $A\\approx\\$2699.72$.\n2. Doubling time: $t=\\ln2/0.06=0.6931/0.06\\approx11.55$ years.\n\nAnswer: about $\\$2{,}699.72$; doubles in about $11.55$ years."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Half-life",
+        "text": "A substance decays by $N=80e^{-0.05t}$ with $t$ in days. When is $20$ left?\n1. $20=80e^{-0.05t}$, so $0.25=e^{-0.05t}$.\n2. $\\ln0.25=-0.05t$. $\\ln0.25=-1.3863$.\n3. $t=1.3863/0.05=27.73$.\n\nAnswer: about $27.7$ days (two half-lives of $13.86$ days)."
+      },
+      {
+        "kind": "explanation",
+        "title": "Which becomes larger?",
+        "text": "To compare a linear and an exponential model:\n1. Evaluate both at chosen times, in a table.\n2. Look for where they are equal (the lines cross on a graph, or the table values match or swap order).\n3. Check later times.\n\nAn exponential with $b>1$ always eventually passes any linear model, even if it starts lower, because multiplying a growing amount adds more and more each step."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Crossover",
+        "text": "Plan A: $y=100+50t$. Plan B: $y=10\\cdot2^t$.\n1. $t=0$: A $=100$, B $=10$.\n2. $t=4$: A $=300$, B $=160$.\n3. $t=6$: A $=400$, B $=640$.\n4. $t=5$: A $=350$, B $=320$.\n\nA is larger through $t=5$, B is larger from $t=6$ and stays larger.\n\nAnswer: B passes A between $t=5$ and $t=6$."
+      },
+      {
+        "kind": "real_world",
+        "title": "Two savings offers",
+        "text": "A friend saves $\\$100$ more each month, starting with $\\$500$. You start with $\\$300$ and your balance grows $10\\%$ each month. After $3$ months: friend $\\$800$, you $300(1.1)^3\\approx\\$399.30$. After $24$ months: friend $\\$2{,}900$, you $300(1.1)^{24}\\approx\\$2{,}955$. Your balance passes your friend's near month $24$, despite the slow start."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Linear versus exponential",
+        "text": "| Feature | Linear | Exponential |\n|---|---|---|\n| Each step | Add a constant | Multiply by a constant |\n| Table | Constant differences | Constant ratios |\n| Graph | Straight line | Curve |\n| Formula | $y=mt+b$ | $y=a\\cdot b^t$ |\n| Growth / decay | Slope positive / negative | $b>1$ / $0<b<1$ |\n| Long run | Eventually passed by growth | Growth eventually wins |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using $b=0.03$ for $3\\%$ growth. Growth needs $b=1+0.03=1.03$.\n- Using $b=0.12$ for $12\\%$ decay. Use $1-0.12=0.88$.\n- Multiplying before the exponent: $20000\\cdot1.03^8$ is not $(20000\\cdot1.03)^8$. Power first.\n- Declaring a winner from one time. Check later times too.\n- Forgetting the minus sign in $e^{-kt}$ decay, or using ln on a number before isolating the $e$ term.\n- Using $r=6$ instead of $0.06$ in $e^{rt}$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Linear means adding the same amount; exponential means multiplying by the same factor, and growth factor is $1\\pm r$. Given enough time, exponential growth always passes linear growth, and $\\ln$ finds the time."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Constant differences mean linear; constant ratios mean exponential.\n- $y=a(1+r)^t$ models growth; $y=a(1-r)^t$ models decay.\n- Continuous models: $A=Pe^{rt}$ and $N=N_0e^{-kt}$.\n- Doubling time $=\\ln2/r$; half-life $=\\ln2/k$.\n- Compare models with a table or graph; exponential growth eventually wins."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-linear-vs-exponential-change",
+        "prompt": "A table gives $y=5,10,20,40$ for $t=0,1,2,3$. Which describes it?",
+        "options": [
+          "Exponential, multiplying by $2$ each step",
+          "Linear, adding $5$ each step",
+          "Linear, adding $10$ each step",
+          "Exponential, adding $2$ each step"
+        ],
+        "correct_index": 0,
+        "explanation": "Ratios are all $2$, so each step multiplies by $2$. The differences $5,10,20$ change, so it is not linear.",
+        "misconceptions": [
+          "Saw the first difference of 5 and assumed constant",
+          "Used a later difference as constant",
+          "Mixed adding with exponential"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-exponential-growth-factor",
+        "prompt": "A $\\$5{,}000$ account grows $4\\%$ per year. What is its value after $6$ years, to the nearest dollar?",
+        "options": [
+          "$\\$6{,}327$",
+          "$\\$6{,}200$",
+          "$\\$5{,}000$",
+          "$\\$30{,}000$"
+        ],
+        "correct_index": 0,
+        "explanation": "$5000(1.04)^6=6326.6$, about $\\$6{,}327$. Option $\\$6{,}200$ adds $4\\%$ of $5000$ six times, which is linear.",
+        "misconceptions": [
+          "Treated growth as linear",
+          "Used 0.04 as the factor",
+          "Multiplied 5000 by 6"
+        ],
+        "verify": {
+          "expression": "round(5000*Rational(104,100)**6)",
+          "options": [
+            "6327",
+            "6200",
+            "200",
+            "30000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-exponential-growth-factor",
+        "prompt": "A machine worth $\\$9{,}000$ loses $20\\%$ of its value each year. What is it worth after $3$ years?",
+        "options": [
+          "$\\$4{,}608$",
+          "$\\$3{,}600$",
+          "$\\$5{,}400$",
+          "$\\$15{,}552$"
+        ],
+        "correct_index": 0,
+        "explanation": "$9000(0.8)^3=9000(0.512)=4608$. Using $0.2$ as the factor gives $72$, not sensible.",
+        "misconceptions": [
+          "Subtracted 20% three times from the original (linear) giving 3600",
+          "Used 0.6 once",
+          "Used growth factor 1.2"
+        ],
+        "verify": {
+          "expression": "9000*Rational(8,10)**3",
+          "options": [
+            "4608",
+            "3600",
+            "5400",
+            "15552"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "Money grows with continuous compounding at $5\\%$ per year. About how many years to double? (Use $\\ln2\\approx0.693$.)",
+        "options": [
+          "$13.9$ years",
+          "$20$ years",
+          "$0.035$ years",
+          "$14.4$ years"
+        ],
+        "correct_index": 0,
+        "explanation": "$t=\\ln2/0.05=0.693/0.05=13.86$. Using $100/5=20$ is wrong, and $0.035$ multiplies instead of dividing.",
+        "misconceptions": [
+          "Used 100 divided by rate",
+          "Multiplied ln 2 by 0.05",
+          "Used a different rule of thumb"
+        ],
+        "verify": {
+          "expression": "round(log(2)/Rational(5,100),1)",
+          "options": [
+            "13.9",
+            "20",
+            "0.035",
+            "14.4"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "A sample decays by $N=100e^{-0.1t}$. At what $t$ is $N=50$, to the nearest tenth?",
+        "options": [
+          "$6.9$",
+          "$5.0$",
+          "$10.0$",
+          "$0.7$"
+        ],
+        "correct_index": 0,
+        "explanation": "$0.5=e^{-0.1t}$, so $t=\\ln2/0.1=6.93$. Answer $5$ comes from dividing $50$ by $10$ without logs.",
+        "misconceptions": [
+          "Ignored the exponential and divided",
+          "Used 1/k",
+          "Forgot to divide by k"
+        ],
+        "verify": {
+          "expression": "round(log(2)/Rational(1,10),1)",
+          "options": [
+            "6.9",
+            "5",
+            "10",
+            "0.7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-growth-over-time",
+        "prompt": "A: $y=200+40t$. B: $y=5\\cdot2^t$. At which time is B first larger than A?",
+        "options": [
+          "$t=7$",
+          "$t=5$",
+          "$t=6$",
+          "$t=10$"
+        ],
+        "correct_index": 0,
+        "explanation": "At $t=6$: A $=440$ and B $=5\\cdot2^6=320$, so A still leads. At $t=7$: A $=480$ and B $=640$, so B is first larger at $t=7$.",
+        "misconceptions": [
+          "Stopped too early, at $t=5$",
+          "Stopped at $t=6$, where B (320) is still behind A (440)",
+          "Picked a later round time"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[4].text: 18000(0.88)^4 = 10794.52",
+    "sections[4].text: 18000(0.88)^4 = 10794.52",
+    "sections[10].text: 300(1.1)^24 = 2954.92",
+    "questions[3].explanation: matches the corrected option",
+    "questions[3].options[2]: 0.693 x 0.05 = 0.035, the multiply-instead-of-divide slip",
+    "questions[3].verify.options[2]: matches the corrected option",
+    "questions[5].options[0]: wrong key: B first passes A at t = 7 (480 vs 640)",
+    "questions[5].misconceptions: misconceptions matched to their options",
+    "questions[5].explanation: drafting left in the explanation"
+  ],
+  "raw_output": {
+    "title": "Linear and Exponential Growth Models",
+    "description": "Tell linear from exponential change, write and use growth and decay models, and decide which quantity becomes larger over time.",
+    "emoji": "📈",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Linear change",
+        "definition": "Change in which the same amount is added at every step.",
+        "concept_slug": "math-linear-vs-exponential-change"
+      },
+      {
+        "term": "Exponential change",
+        "definition": "Change in which the amount is multiplied by the same factor at every step.",
+        "concept_slug": "math-linear-vs-exponential-change"
+      },
+      {
+        "term": "Growth factor",
+        "definition": "The number b you multiply by each step in y = a·b^t; for a rate r it is 1 + r (growth) or 1 - r (decay).",
+        "concept_slug": "math-exponential-growth-factor"
+      },
+      {
+        "term": "Exponential decay",
+        "definition": "Exponential change with a factor between 0 and 1, so the amount shrinks.",
+        "concept_slug": "math-exponential-growth-factor"
+      },
+      {
+        "term": "Continuous compounding",
+        "definition": "Interest added constantly, giving A = Pe^(rt), where e is about 2.71828.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Half-life",
+        "definition": "The time it takes a decaying amount to fall to half its size.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Doubling time",
+        "definition": "The time it takes a growing amount to become twice as large.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Natural logarithm",
+        "definition": "The function ln x, which undoes e^x: ln(e^x) = x.",
+        "concept_slug": "alg-growth-decay-models"
+      },
+      {
+        "term": "Crossover point",
+        "definition": "The time when two models give equal values, after which one stays larger.",
+        "concept_slug": "math-compare-growth-over-time"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Adding versus multiplying",
+        "text": "**Linear change** adds the same amount each step. **Exponential change** multiplies by the same factor each step.\n\nHow to tell them apart:\n1. Table: subtract neighbouring outputs. Same difference every time means linear. Divide neighbouring outputs. Same ratio every time means exponential.\n2. Graph: linear is a straight line. Exponential is a curve that bends upward (growth) or flattens toward zero (decay).\n3. Formula: $y=mt+b$ is linear. $y=a\\cdot b^t$ is exponential, with the variable in the exponent.\n4. Words: \"increases by $5$ each year\" is linear. \"Increases by $5\\%$ each year\" is exponential."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Reading a table",
+        "text": "Table: $t=0,1,2,3$ gives $y=3,6,12,24$.\n1. Differences: $3,6,12$. Not constant.\n2. Ratios: $6/3=2$, $12/6=2$, $24/12=2$. Constant.\n3. So it is exponential, $y=3\\cdot2^t$.\n\nAnswer: exponential with factor $2$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Growth factor models",
+        "text": "An exponential model is $y=a\\cdot b^t$. Here $a$ is the starting value (at $t=0$), $b$ is the **growth factor** per step, and $t$ is the number of steps.\n\nIf the rate is $r$ per step (as a decimal):\n1. Growth: $b=1+r$, so $y=a(1+r)^t$. Then $b>1$.\n2. Decay: $b=1-r$, so $y=a(1-r)^t$. Then $0<b<1$.\n\nOn the TI-30XS, type the base, press the $\\wedge$ key, then the exponent. Example: $1.05\\wedge10$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Population growth",
+        "text": "A town of $20{,}000$ people grows $3\\%$ per year. Find the population after $8$ years.\n1. $a=20000$, $b=1+0.03=1.03$.\n2. $y=20000(1.03)^8$.\n3. Keys: $1.03\\wedge8$ gives $1.26677$; times $20000$ gives $25335.4$.\n\nAnswer: about $25{,}335$ people."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Value decay",
+        "text": "A car worth $\\$18{,}000$ loses $12\\%$ of its value each year. What is it worth after $4$ years?\n1. $b=1-0.12=0.88$.\n2. $y=18000(0.88)^4$.\n3. $0.88^4=0.59969$; times $18000$ is $10794$.\n\nAnswer: about $\\$10{,}794$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Continuous growth, decay, and logarithms",
+        "text": "Some models use the number $e\\approx2.71828$ (the $e^x$ key on the TI-30XS, 2nd then ln).\n\n1. Continuous compounding: $A=Pe^{rt}$, with $P$ the starting amount, $r$ the yearly rate as a decimal, $t$ in years.\n2. Decay: $N(t)=N_0e^{-kt}$, with $k>0$.\n\nThe **natural logarithm** $\\ln$ undoes $e^x$. To solve for a time $t$:\n1. Isolate the $e$ term.\n2. Take $\\ln$ of both sides.\n3. Divide.\n\nDoubling time: set $2P=Pe^{rt}$, so $2=e^{rt}$ and $t=\\dfrac{\\ln2}{r}$. Half-life: $\\tfrac12=e^{-kt}$, so $t=\\dfrac{\\ln2}{k}$. Note $\\ln2\\approx0.6931$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Continuous interest and doubling time",
+        "text": "$\\$2{,}000$ is invested at $6\\%$ compounded continuously.\n1. After $5$ years: $A=2000e^{0.06\\cdot5}=2000e^{0.3}$. Since $e^{0.3}=1.34986$, $A\\approx\\$2699.72$.\n2. Doubling time: $t=\\ln2/0.06=0.6931/0.06\\approx11.55$ years.\n\nAnswer: about $\\$2{,}699.72$; doubles in about $11.55$ years."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Half-life",
+        "text": "A substance decays by $N=80e^{-0.05t}$ with $t$ in days. When is $20$ left?\n1. $20=80e^{-0.05t}$, so $0.25=e^{-0.05t}$.\n2. $\\ln0.25=-0.05t$. $\\ln0.25=-1.3863$.\n3. $t=1.3863/0.05=27.73$.\n\nAnswer: about $27.7$ days (two half-lives of $13.86$ days)."
+      },
+      {
+        "kind": "explanation",
+        "title": "Which becomes larger?",
+        "text": "To compare a linear and an exponential model:\n1. Evaluate both at chosen times, in a table.\n2. Look for where they are equal (the lines cross on a graph, or the table values match or swap order).\n3. Check later times.\n\nAn exponential with $b>1$ always eventually passes any linear model, even if it starts lower, because multiplying a growing amount adds more and more each step."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Crossover",
+        "text": "Plan A: $y=100+50t$. Plan B: $y=10\\cdot2^t$.\n1. $t=0$: A $=100$, B $=10$.\n2. $t=4$: A $=300$, B $=160$.\n3. $t=6$: A $=400$, B $=640$.\n4. $t=5$: A $=350$, B $=320$.\n\nA is larger through $t=5$, B is larger from $t=6$ and stays larger.\n\nAnswer: B passes A between $t=5$ and $t=6$."
+      },
+      {
+        "kind": "real_world",
+        "title": "Two savings offers",
+        "text": "A friend saves $\\$100$ more each month, starting with $\\$500$. You start with $\\$300$ and your balance grows $10\\%$ each month. After $3$ months: friend $\\$800$, you $300(1.1)^3\\approx\\$399.30$. After $24$ months: friend $\\$2{,}900$, you $300(1.1)^{24}\\approx\\$2{,}954$. Your balance passes your friend's near month $24$, despite the slow start."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Linear versus exponential",
+        "text": "| Feature | Linear | Exponential |\n|---|---|---|\n| Each step | Add a constant | Multiply by a constant |\n| Table | Constant differences | Constant ratios |\n| Graph | Straight line | Curve |\n| Formula | $y=mt+b$ | $y=a\\cdot b^t$ |\n| Growth / decay | Slope positive / negative | $b>1$ / $0<b<1$ |\n| Long run | Eventually passed by growth | Growth eventually wins |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using $b=0.03$ for $3\\%$ growth. Growth needs $b=1+0.03=1.03$.\n- Using $b=0.12$ for $12\\%$ decay. Use $1-0.12=0.88$.\n- Multiplying before the exponent: $20000\\cdot1.03^8$ is not $(20000\\cdot1.03)^8$. Power first.\n- Declaring a winner from one time. Check later times too.\n- Forgetting the minus sign in $e^{-kt}$ decay, or using ln on a number before isolating the $e$ term.\n- Using $r=6$ instead of $0.06$ in $e^{rt}$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Linear means adding the same amount; exponential means multiplying by the same factor, and growth factor is $1\\pm r$. Given enough time, exponential growth always passes linear growth, and $\\ln$ finds the time."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Constant differences mean linear; constant ratios mean exponential.\n- $y=a(1+r)^t$ models growth; $y=a(1-r)^t$ models decay.\n- Continuous models: $A=Pe^{rt}$ and $N=N_0e^{-kt}$.\n- Doubling time $=\\ln2/r$; half-life $=\\ln2/k$.\n- Compare models with a table or graph; exponential growth eventually wins."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-linear-vs-exponential-change",
+        "prompt": "A table gives $y=5,10,20,40$ for $t=0,1,2,3$. Which describes it?",
+        "options": [
+          "Exponential, multiplying by $2$ each step",
+          "Linear, adding $5$ each step",
+          "Linear, adding $10$ each step",
+          "Exponential, adding $2$ each step"
+        ],
+        "correct_index": 0,
+        "explanation": "Ratios are all $2$, so each step multiplies by $2$. The differences $5,10,20$ change, so it is not linear.",
+        "misconceptions": [
+          "Saw the first difference of 5 and assumed constant",
+          "Used a later difference as constant",
+          "Mixed adding with exponential"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-exponential-growth-factor",
+        "prompt": "A $\\$5{,}000$ account grows $4\\%$ per year. What is its value after $6$ years, to the nearest dollar?",
+        "options": [
+          "$\\$6{,}327$",
+          "$\\$6{,}200$",
+          "$\\$5{,}000$",
+          "$\\$30{,}000$"
+        ],
+        "correct_index": 0,
+        "explanation": "$5000(1.04)^6=6326.6$, about $\\$6{,}327$. Option $\\$6{,}200$ adds $4\\%$ of $5000$ six times, which is linear.",
+        "misconceptions": [
+          "Treated growth as linear",
+          "Used 0.04 as the factor",
+          "Multiplied 5000 by 6"
+        ],
+        "verify": {
+          "expression": "round(5000*Rational(104,100)**6)",
+          "options": [
+            "6327",
+            "6200",
+            "200",
+            "30000"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-exponential-growth-factor",
+        "prompt": "A machine worth $\\$9{,}000$ loses $20\\%$ of its value each year. What is it worth after $3$ years?",
+        "options": [
+          "$\\$4{,}608$",
+          "$\\$3{,}600$",
+          "$\\$5{,}400$",
+          "$\\$15{,}552$"
+        ],
+        "correct_index": 0,
+        "explanation": "$9000(0.8)^3=9000(0.512)=4608$. Using $0.2$ as the factor gives $72$, not sensible.",
+        "misconceptions": [
+          "Subtracted 20% three times from the original (linear) giving 3600",
+          "Used 0.6 once",
+          "Used growth factor 1.2"
+        ],
+        "verify": {
+          "expression": "9000*Rational(8,10)**3",
+          "options": [
+            "4608",
+            "3600",
+            "5400",
+            "15552"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "Money grows with continuous compounding at $5\\%$ per year. About how many years to double? (Use $\\ln2\\approx0.693$.)",
+        "options": [
+          "$13.9$ years",
+          "$20$ years",
+          "$0.35$ years",
+          "$14.4$ years"
+        ],
+        "correct_index": 0,
+        "explanation": "$t=\\ln2/0.05=0.693/0.05=13.86$. Using $100/5=20$ is wrong, and $0.35$ multiplies instead of dividing.",
+        "misconceptions": [
+          "Used 100 divided by rate",
+          "Multiplied ln 2 by 0.05",
+          "Used a different rule of thumb"
+        ],
+        "verify": {
+          "expression": "round(log(2)/Rational(5,100),1)",
+          "options": [
+            "13.9",
+            "20",
+            "0.35",
+            "14.4"
+          ]
+        }
+      },
+      {
+        "concept_slug": "alg-growth-decay-models",
+        "prompt": "A sample decays by $N=100e^{-0.1t}$. At what $t$ is $N=50$, to the nearest tenth?",
+        "options": [
+          "$6.9$",
+          "$5.0$",
+          "$10.0$",
+          "$0.7$"
+        ],
+        "correct_index": 0,
+        "explanation": "$0.5=e^{-0.1t}$, so $t=\\ln2/0.1=6.93$. Answer $5$ comes from dividing $50$ by $10$ without logs.",
+        "misconceptions": [
+          "Ignored the exponential and divided",
+          "Used 1/k",
+          "Forgot to divide by k"
+        ],
+        "verify": {
+          "expression": "round(log(2)/Rational(1,10),1)",
+          "options": [
+            "6.9",
+            "5",
+            "10",
+            "0.7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-compare-growth-over-time",
+        "prompt": "A: $y=200+40t$. B: $y=5\\cdot2^t$. At which time is B first larger than A?",
+        "options": [
+          "$t=8$",
+          "$t=5$",
+          "$t=6$",
+          "$t=10$"
+        ],
+        "correct_index": 0,
+        "explanation": "At $t=7$: A $=480$, B $=640$? Check: $5\\cdot2^7=640$, so B already leads. At $t=6$: A $=440$, B $=320$. So B first leads at $t=7$.",
+        "misconceptions": [
+          "Compared too early",
+          "Compared too early",
+          "Picked a later round time"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "013c5f9a6fffea86f9d2891ae0cccdd6",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

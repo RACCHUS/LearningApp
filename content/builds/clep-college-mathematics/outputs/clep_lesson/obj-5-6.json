@@ -1,0 +1,238 @@
+{
+  "item": "obj-5-6",
+  "output": {
+    "title": "Central and Inscribed Angles in Circles",
+    "description": "Find missing angle and arc measures using central angles, inscribed angles, and angles that stand on a diameter.",
+    "emoji": "⭕",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "arc",
+        "definition": "A piece of the circle's edge between two points on the circle.",
+        "concept_slug": "math-central-angle-arc"
+      },
+      {
+        "term": "central angle",
+        "definition": "An angle whose point (vertex) is at the center of the circle and whose sides reach the circle.",
+        "concept_slug": "math-central-angle-arc"
+      },
+      {
+        "term": "inscribed angle",
+        "definition": "An angle whose point (vertex) is on the circle and whose sides are two chords of the circle.",
+        "concept_slug": "math-inscribed-angle"
+      },
+      {
+        "term": "intercepted arc",
+        "definition": "The arc that lies inside an angle, between the points where the angle's sides meet the circle.",
+        "concept_slug": "math-inscribed-angle"
+      },
+      {
+        "term": "diameter",
+        "definition": "A chord through the center of the circle; it cuts the circle into two arcs of 180 degrees.",
+        "concept_slug": "math-inscribed-angle-diameter"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Central angles and arcs",
+        "text": "An **arc** is a piece of the edge of a circle. A **central angle** has its point at the center of the circle. Its two sides cut off an arc.\n\n**Rule:** a central angle has the same degree measure as the arc it cuts off.\n\n1. Find the central angle.\n2. The arc it cuts off has the same number of degrees.\n\nA full circle is $360^\\circ$. All the arcs around a circle add up to $360^\\circ$. A straight angle at the center (a diameter) cuts off $180^\\circ$. Two angles that add to $180^\\circ$ are supplementary, so this helps when a central angle sits on a straight line."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Finding an arc from the center",
+        "text": "A circle has center $O$. Points $A$, $B$, $C$ lie on it. Angle $AOB = 70^\\circ$ and arc $BC = 110^\\circ$. Find arc $CA$, the rest of the circle.\n\n1. Arc $AB$ equals its central angle: $70^\\circ$.\n2. Arcs around the circle add to $360^\\circ$.\n3. $360 - 70 - 110 = 180$.\n\nArc $CA = 180^\\circ$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Inscribed angles",
+        "text": "An **inscribed angle** has its point on the circle, and its sides are chords. The **intercepted arc** is the arc inside the angle, between its sides.\n\n**Rule:** an inscribed angle is half its intercepted arc.\n\n$$\\text{angle} = \\tfrac{1}{2}\\times \\text{arc}$$\n\n1. Find the intercepted arc.\n2. To get the angle, divide the arc by 2.\n3. To get the arc, multiply the angle by 2.\n\nSo an inscribed angle is smaller than the central angle on the same arc."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Angle from arc, and arc from angle",
+        "text": "(a) An inscribed angle intercepts an arc of $116^\\circ$. Angle $= 116 \\div 2 = 58^\\circ$.\n\n(b) An inscribed angle $\\angle PQR = 35^\\circ$. Find arc $PR$.\nArc $= 2 \\times 35 = 70^\\circ$.\n\nOn the TI-30XS, press 116 ÷ 2 ENTER for part (a)."
+      },
+      {
+        "kind": "explanation",
+        "title": "Inscribed angle on a diameter",
+        "text": "A diameter cuts a circle into two arcs of $180^\\circ$ each. Take an inscribed angle whose sides go to the two ends of a diameter. Its intercepted arc is $180^\\circ$.\n\nHalf of $180^\\circ$ is $90^\\circ$. So **an inscribed angle that stands on a diameter is a right angle.**\n\nThis helps in less familiar figures. If a triangle is drawn in a circle with one side as a diameter, the angle opposite that side is $90^\\circ$. Then the other two angles add up to $90^\\circ$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Triangle with a diameter",
+        "text": "Triangle $ABC$ is inscribed in a circle. Side $AB$ is a diameter and angle $A = 38^\\circ$. Find angle $C$ and angle $B$.\n\n1. $AB$ is a diameter, so angle $C$ stands on it: $C = 90^\\circ$.\n2. Angles in a triangle add to $180^\\circ$.\n3. $B = 180 - 90 - 38 = 52^\\circ$.\n\nAngle $C = 90^\\circ$ and angle $B = 52^\\circ$. Check: arc $BC = 2\\times 38 = 76^\\circ$, and arc $AC = 2\\times 52 = 104^\\circ$. These add to $180^\\circ$."
+      },
+      {
+        "kind": "real_world",
+        "title": "A round garden",
+        "text": "A circular garden has a path across its middle (a diameter). You stand at a point on the garden edge and look at the two ends of the path. The angle between your two lines of sight is always $90^\\circ$, wherever you stand on the edge. Builders use this to check square corners against a round shape."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Central vs. inscribed angles",
+        "text": "| Angle | Point is at | Relation to arc | Arc $100^\\circ$ gives |\n|---|---|---|---|\n| Central | Center | Equal to arc | $100^\\circ$ |\n| Inscribed | On the circle | Half the arc | $50^\\circ$ |\n| Inscribed on diameter | On the circle | Half of $180^\\circ$ | $90^\\circ$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Halving a central angle.** A central angle equals its arc; do not divide by 2. Check where the angle's point is.\n- **Not halving an inscribed angle.** Its arc is twice the angle. Check that the point is on the circle.\n- **Using the wrong arc.** Use the arc inside the angle, not the rest of the circle.\n- **Forgetting 360.** Arcs around a circle total $360^\\circ$, not $180^\\circ$. Use $180^\\circ$ only for half circles.\n- **Missing the diameter.** If a side passes through the center, the angle on it is $90^\\circ$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "A central angle equals its arc, and an inscribed angle is half its arc. An angle that stands on a diameter sees a $180^\\circ$ arc, so it is $90^\\circ$."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A central angle has its point at the center and equals its arc.\n- A full circle is $360^\\circ$; a half circle is $180^\\circ$.\n- An inscribed angle has its point on the circle and is half its intercepted arc.\n- An arc is twice its inscribed angle.\n- An inscribed angle on a diameter is $90^\\circ$.\n- Use triangle angle sums ($180^\\circ$) with these facts in unfamiliar figures."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-central-angle-arc",
+        "prompt": "Two radii of a circle form a central angle of $85^\\circ$. What is the measure of the arc it cuts off, in degrees?",
+        "options": [
+          "$85$",
+          "$42.5$",
+          "$170$",
+          "$275$"
+        ],
+        "correct_index": 0,
+        "explanation": "A central angle equals its arc, so the arc is $85^\\circ$. Choosing $42.5$ halves it, which is the rule for inscribed angles, not central angles.",
+        "misconceptions": [
+          "Halved the central angle",
+          "Doubled the central angle",
+          "Found the larger arc, $360-85$"
+        ],
+        "verify": {
+          "expression": "85",
+          "options": [
+            "85",
+            "Rational(85,2)",
+            "170",
+            "275"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle",
+        "prompt": "An inscribed angle intercepts an arc of $140^\\circ$. What is the angle, in degrees?",
+        "options": [
+          "$280$",
+          "$140$",
+          "$70$",
+          "$40$"
+        ],
+        "correct_index": 2,
+        "explanation": "An inscribed angle is half its arc: $140\\div 2=70$. Choosing $140$ treats it like a central angle.",
+        "misconceptions": [
+          "Doubled the arc",
+          "Treated it as a central angle",
+          "Subtracted from 180"
+        ],
+        "verify": {
+          "expression": "140/2",
+          "options": [
+            "280",
+            "140",
+            "70",
+            "40"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle",
+        "prompt": "An inscribed angle measures $32^\\circ$. What is the measure of its intercepted arc, in degrees?",
+        "options": [
+          "$16$",
+          "$32$",
+          "$148$",
+          "$64$"
+        ],
+        "correct_index": 3,
+        "explanation": "The arc is twice the inscribed angle: $2\\times 32=64$. Choosing $16$ halves the angle, which goes the wrong way.",
+        "misconceptions": [
+          "Halved the angle instead of doubling",
+          "Said the arc equals the angle",
+          "Subtracted the angle from 180"
+        ],
+        "verify": {
+          "expression": "2*32",
+          "options": [
+            "16",
+            "32",
+            "148",
+            "64"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle-diameter",
+        "prompt": "Triangle $ABC$ is inscribed in a circle and $AC$ is a diameter. Angle $A=25^\\circ$. What is angle $C$, in degrees?",
+        "options": [
+          "$65$",
+          "$90$",
+          "$155$",
+          "$25$"
+        ],
+        "correct_index": 0,
+        "explanation": "Angle $B$ stands on the diameter, so $B=90^\\circ$. Then $C=180-90-25=65$. Choosing $90$ gives angle $B$, not angle $C$.",
+        "misconceptions": [
+          "Gave angle B, the right angle, instead of C",
+          "Subtracted only 25 from 180",
+          "Said the base angles are equal"
+        ],
+        "verify": {
+          "expression": "180-90-25",
+          "options": [
+            "65",
+            "90",
+            "155",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-inscribed-angle-diameter",
+        "prompt": "Points $P$ and $Q$ are ends of a diameter. $R$ is on the circle with arc $PR=50^\\circ$ (not containing $Q$). What is angle $PQR$, in degrees?",
+        "options": [
+          "$50$",
+          "$130$",
+          "$25$",
+          "$40$"
+        ],
+        "correct_index": 2,
+        "explanation": "Angle $PQR$ is inscribed and intercepts arc $PR=50^\\circ$, so it is $25^\\circ$. Choosing $50$ forgets to halve.",
+        "misconceptions": [
+          "Treated it as a central angle",
+          "Used the other arc, $180-50$",
+          "Used $90-50$ from the right angle"
+        ],
+        "verify": {
+          "expression": "50/2",
+          "options": [
+            "50",
+            "130",
+            "25",
+            "40"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "7929a7906791301c58489d05508182ff",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

@@ -24,6 +24,7 @@ No network except `call`. Prompts and results are never printed by `call`.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -376,7 +377,7 @@ def schema_problems(value: Any, schema: dict[str, Any], where: str = "$") -> lis
 
 SYMPY_NAMES = {
     "Rational", "Integer", "Float", "sqrt", "pi", "E", "I", "oo", "log", "exp", "sin", "cos", "tan",
-    "Abs", "factorial", "binomial", "floor", "ceiling", "Min", "Max", "round",
+    "Abs", "factorial", "binomial", "floor", "ceiling", "Min", "Max", "round", "abs", "gcd", "lcm",
 }
 SYMPY_TEXT = re.compile(r"^[0-9A-Za-z_+\-*/().,\s]{1,200}$")
 
@@ -390,8 +391,9 @@ def _sympy_value(text: str):
     for name in re.findall(r"[A-Za-z_][A-Za-z0-9_]*", text):
         if name not in SYMPY_NAMES:
             raise ValueError(f"name {name!r} is not allowed")
-    names = {n: getattr(sympy, n) for n in SYMPY_NAMES if n != "round"}
+    names = {n: getattr(sympy, n) for n in SYMPY_NAMES if n not in ("round", "abs")}
     names["round"] = _sympy_round
+    names["abs"] = sympy.Abs
     return sympy.sympify(text, locals=names, rational=True)
 
 
@@ -408,11 +410,31 @@ def _sympy_round(value, places=0):
 OPTION_NUMBER = re.compile(r"^[\s$\\]*(-?[0-9][0-9,{}]*(?:\.[0-9]+)?)\s*(\\?%)?[\s$]*$")
 
 
+def option_decimals(text: str) -> int:
+    """How many decimal places a number-only option shows ("$8.24\\%$" shows 2)."""
+    match = OPTION_NUMBER.match(OPTION_LETTER.sub(r"\1", str(text).replace("\\$", "$")))
+    if not match or "." not in match.group(1):
+        return 0
+    return len(match.group(1).split(".")[1])
+
+
+OPTION_LETTER = re.compile(r"^(\s*\$?\s*)[A-Za-z]\s*=\s*")
+
+
 def option_number(text: str):
-    """The number an option shows, when the option is only a number (with $, commas or %)."""
+    """The number an option shows, when the option is only a number: digits with $, commas
+    or %, or a fraction such as "$\\frac{2}{15}$", optionally after "x =" ("$t=8$")."""
     import sympy
 
-    match = OPTION_NUMBER.match(str(text).replace("\\$", "$"))
+    text = OPTION_LETTER.sub(r"\1", str(text).replace("\\$", "$"))
+    fraction = re.fullmatch(r"\s*\$?\s*(-?)\s*\\[dt]?frac\{\s*(-?[0-9]+)\s*\}\{\s*(-?[0-9]+)\s*\}\s*\$?\s*", text) \
+        or re.fullmatch(r"\s*\$?\s*(-?)\s*\\[dt]?frac([0-9])([0-9])\s*\$?\s*", text)
+    if fraction:
+        sign, top, bottom = fraction.groups()
+        if int(bottom) == 0:
+            return None
+        return sympy.Rational(int(top), int(bottom)) * (-1 if sign else 1)
+    match = OPTION_NUMBER.match(text)
     if not match:
         return None
     return sympy.Rational(re.sub(r"[,{}]", "", match.group(1)))
@@ -475,6 +497,48 @@ def prose_in_math(text: str) -> list[str]:
     return found
 
 
+def visible_text(text: str) -> str:
+    """Roughly what a learner sees: LaTeX markup and `$` removed, so "$\\frac{15}{7}$" counts as "15/7"."""
+    out = str(text).replace("\\$", "S")
+    out = re.sub(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", out)
+    out = re.sub(r"\\(?:text|mathrm|textbf|operatorname)\{([^{}]*)\}", r"\1", out)
+    out = re.sub(r"\\[A-Za-z]+", "x", out)
+    return re.sub(r"[${}^_]", "", out).strip()
+
+
+DRAFT_REMARK = re.compile(r"(?i)\bwait\s*[,:!]|\.\.\.\s*wait\b|\blet me (?:re)?check\b|\bcheck the options again\b")
+
+
+def shown_option_problems(q: dict[str, Any]) -> list[str]:
+    """What the learner sees: number-only options must differ, and must be checked."""
+    import sympy
+
+    problems = []
+    options = q.get("options") or []
+    numbers = [option_number(o) for o in options]
+    for i, a in enumerate(numbers):
+        for j in range(i):
+            if a is not None and numbers[j] is not None and sympy.simplify(a - numbers[j]) == 0:
+                problems.append(f"options {j} and {i} show the same number")
+    if any(not str(m).strip() for m in q.get("misconceptions") or []):
+        problems.append("a misconception is blank")
+    if any(str(o).rstrip().endswith(("...", "\u2026")) for o in options):
+        problems.append("an option ends with '...'")
+    return problems
+
+
+def table_pipe_problems(text: str) -> list[str]:
+    """A bare `|` inside math in a Markdown table row splits the cell; use \\mid or \\lvert."""
+    found = []
+    for line in str(text).splitlines():
+        if line.strip().startswith("|"):
+            for match in APP_MATH.finditer(line.replace("\\$", "S")):
+                span = match.group(1) or match.group(2)
+                if re.search(r"(?<!\\)\|", span):
+                    found.append(span[:30])
+    return found
+
+
 LESSON_SECTION_KINDS = ("explanation", "worked_example", "real_world", "comparison_table", "pitfalls",
                         "key_idea", "summary")
 QUESTION_CHECKS = [{"options_count": 4}, {"options_unique": True}, {"misconceptions_count": 3},
@@ -519,12 +583,20 @@ def lesson_problems(output: dict[str, Any], inputs: dict[str, Any], arg: dict[st
     for where, text in texts:
         for span in prose_in_math(text):
             problems.append(f"{where}: words would show as math (write money as \\$): {span!r}")
+        for span in table_pipe_problems(text):
+            problems.append(f"{where}: a '|' inside math breaks the table cell (use \\mid): {span!r}")
+        draft = DRAFT_REMARK.search(str(text))
+        if draft:
+            problems.append(f"{where}: a drafting remark was left in ({draft.group(0)!r})")
     ratio = arg.get("option_length_ratio")
+    floor = arg.get("option_length_floor", 16)
     for i, q in enumerate(questions):
         for p in run_checks({"checks": QUESTION_CHECKS}, q, inputs):
             problems.append(f"questions[{i}]: {p}")
-        lengths = [len(str(o)) for o in q.get("options") or []]
-        if ratio and lengths and min(lengths) > 0 and max(lengths) / min(lengths) > ratio:
+        problems += [f"questions[{i}]: {p}" for p in shown_option_problems(q)]
+        lengths = [len(visible_text(o)) for o in q.get("options") or []]
+        if (ratio and lengths and min(lengths) > 0 and max(lengths) / min(lengths) > ratio
+                and max(lengths) - min(lengths) >= floor):
             problems.append(f"questions[{i}]: option lengths differ too much ({max(lengths)}/{min(lengths)})")
     return problems
 
@@ -631,8 +703,18 @@ def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, A
                         # fractions or roots that cannot be read as a plain number.
                         values = [option_number(shown) if option_number(shown) is not None else value
                                   for shown, value in zip(output.get("options") or [], values)]
-                        if sympy.simplify(answer - values[output["correct_index"]]) != 0:
-                            problems.append("SymPy: the keyed option does not equal the answer")
+                        key = output["correct_index"]
+                        keyed = (output.get("options") or [])[key]
+                        if sympy.simplify(answer - values[key]) != 0:
+                            # A number-only key may show the answer rounded to the places it shows;
+                            # then no other option may round to the same value.
+                            places = option_decimals(keyed)
+                            if option_number(keyed) is None or _sympy_round(answer, places) != values[key]:
+                                problems.append("SymPy: the keyed option does not equal the answer")
+                            elif any(_sympy_round(answer, option_decimals(o)) == v
+                                     for i, (o, v) in enumerate(zip(output.get("options") or [], values))
+                                     if i != key and option_number(o) is not None):
+                                problems.append("SymPy: another option also rounds to the answer")
                         for i, v in enumerate(values):
                             for j in range(i):
                                 if sympy.simplify(v - values[j]) == 0:
@@ -679,6 +761,72 @@ def run_checks(pack: dict[str, Any], output: dict[str, Any], inputs: dict[str, A
     return problems
 
 
+def load_corrections(build: Path, pack_id: str) -> dict[str, list[dict[str, Any]]]:
+    """Owner-reviewed hand corrections for one pack: content/builds/<build>/corrections/<pack>.yaml."""
+    path = build / "corrections" / f"{pack_id}.yaml"
+    if not path.exists():
+        return {}
+    by_item: dict[str, list[dict[str, Any]]] = {}
+    for entry in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("corrections") or []:
+        by_item.setdefault(str(entry["item"]), []).append(entry)
+    return by_item
+
+
+def _resolve(output: Any, at: str) -> tuple[Any, Any]:
+    """The container and key for a path such as questions[2].options[1] or sections[title=Recap].text."""
+    parts = [p for p in re.split(r"\.(?![^\[]*\])", at) if p]
+    node: Any = output
+    for n, part in enumerate(parts):
+        match = re.fullmatch(r"([A-Za-z_]+)(?:\[([^\]]+)\])?", part)
+        if not match:
+            raise ValueError(f"bad path part {part!r}")
+        name, selector = match.groups()
+        last = n == len(parts) - 1
+        if selector is None:
+            if last:
+                return node, name
+            node = node[name]
+            continue
+        items = node[name]
+        if "=" in selector:
+            field, value = selector.split("=", 1)
+            hits = [i for i, x in enumerate(items) if str(x.get(field)) == value]
+            if len(hits) != 1:
+                raise ValueError(f"{part}: {len(hits)} matches")
+            index = hits[0]
+        else:
+            index = int(selector)
+        if last:
+            return items, index
+        node = items[index]
+    raise ValueError(f"empty path {at!r}")
+
+
+def apply_corrections(output: Any, entries: list[dict[str, Any]], batch: str | None) -> tuple[list[str], list[str]]:
+    """Apply hand corrections in place. Each names the batch whose text it was written
+    against, so a regenerated item never gets corrections meant for older text."""
+    notes: list[str] = []
+    problems: list[str] = []
+    for entry in entries:
+        if batch and entry.get("batch") and not str(batch).startswith(str(entry["batch"])):
+            notes.append(f"skipped (written for batch {entry['batch']}): {entry.get('reason', '')}")
+            continue
+        try:
+            container, key = _resolve(output, str(entry["at"]))
+            if "find" in entry:
+                text = container[key]
+                count = text.count(entry["find"]) if isinstance(text, str) else 0
+                if count != 1:
+                    raise ValueError(f"text to replace found {count} times")
+                container[key] = text.replace(entry["find"], entry["replace"])
+            else:
+                container[key] = entry["set"]
+            notes.append(f"{entry['at']}: {entry.get('reason', '')}")
+        except (KeyError, IndexError, TypeError, ValueError) as exc:
+            problems.append(f"correction at {entry.get('at')} no longer applies: {exc}")
+    return notes, problems
+
+
 def reply_json(message: dict[str, Any]) -> Any:
     text = "".join(b.get("text", "") for b in message.get("content") or [] if b.get("type") == "text")
     return json.loads(text)
@@ -692,6 +840,7 @@ def import_results(build: Path, results_path: Path, summary_path: Path | None,
     summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path else {}
     today = date.today().isoformat()
     packs: dict[str, dict[str, Any]] = {}
+    corrections: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for raw in results_path.read_text(encoding="utf-8").splitlines():
         if not raw.strip():
             continue
@@ -722,6 +871,12 @@ def import_results(build: Path, results_path: Path, summary_path: Path | None,
         except (ValueError, TypeError):
             problems.append("reply is not JSON")
         repairs = repair_output(pack, output)
+        raw_output = copy.deepcopy(output)
+        fixes: list[str] = []
+        entries = corrections.setdefault(entry["pack"], load_corrections(build, entry["pack"])).get(entry["item"], [])
+        if output is not None and entries:
+            fixes, broken = apply_corrections(output, entries, summary.get("batch"))
+            problems += broken
         if output is not None:
             problems += schema_problems(output, pack["output_schema"])
             if not problems:
@@ -737,6 +892,7 @@ def import_results(build: Path, results_path: Path, summary_path: Path | None,
             "status": entry["status"],
             "problems": problems,
             "repairs": repairs,
+            **({"corrections": fixes, "raw_output": raw_output} if fixes else {}),
             "provenance": {
                 "provider": "anthropic",
                 "model": message.get("model"),

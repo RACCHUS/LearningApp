@@ -1,0 +1,449 @@
+{
+  "item": "obj-7-2",
+  "output": {
+    "title": "Properties and Results of Real Number Operations",
+    "description": "Use the field properties and the order of operations to work with real numbers, and decide whether a sum, difference, product or quotient is rational or irrational.",
+    "emoji": "🧮",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Commutative property",
+        "definition": "Changing the order of two numbers being added or multiplied does not change the result.",
+        "concept_slug": "alg-field-properties"
+      },
+      {
+        "term": "Associative property",
+        "definition": "Changing how numbers are grouped in a sum or a product does not change the result.",
+        "concept_slug": "alg-field-properties"
+      },
+      {
+        "term": "Distributive property",
+        "definition": "Multiplying a sum by a number gives the same result as multiplying each part and adding, so $a(b+c)=ab+ac$.",
+        "concept_slug": "alg-field-properties"
+      },
+      {
+        "term": "Identity element",
+        "definition": "The number that leaves another number unchanged: 0 for addition and 1 for multiplication.",
+        "concept_slug": "alg-field-properties"
+      },
+      {
+        "term": "Inverse element",
+        "definition": "The number that combines with $a$ to give the identity: $-a$ for addition and $1/a$ for multiplication (when $a\\neq 0$).",
+        "concept_slug": "alg-field-properties"
+      },
+      {
+        "term": "Order of operations",
+        "definition": "The agreed order for evaluating an expression: parentheses, exponents, multiplication and division left to right, then addition and subtraction left to right.",
+        "concept_slug": "math-order-of-operations"
+      },
+      {
+        "term": "Rational number",
+        "definition": "A number that can be written as a fraction of two integers with a nonzero denominator, such as $3/4$ or $-5$.",
+        "concept_slug": "math-closure-rational-irrational"
+      },
+      {
+        "term": "Irrational number",
+        "definition": "A real number that cannot be written as a fraction of integers, such as $\\sqrt{2}$ or $\\pi$.",
+        "concept_slug": "math-closure-rational-irrational"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Field properties",
+        "text": "These properties describe how real-number arithmetic always behaves. They are true for any real numbers $a$, $b$, $c$.\n\n1. Commutative: $a+b=b+a$ and $ab=ba$. (Order does not matter.)\n2. Associative: $(a+b)+c=a+(b+c)$ and $(ab)c=a(bc)$. (Grouping does not matter.)\n3. Distributive: $a(b+c)=ab+ac$. (Multiplication spreads over addition.)\n4. Identity: $a+0=a$ and $a\\cdot 1=a$.\n5. Inverse: $a+(-a)=0$ and $a\\cdot\\frac{1}{a}=1$ for $a\\neq 0$.\n\nSubtraction and division are not commutative or associative. For example, $5-3\\neq 3-5$ and $8\\div 4\\neq 4\\div 8$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Using the properties to compute",
+        "text": "Compute $7\\cdot 98 + 7\\cdot 2$ quickly.\n\n1. Spot the common factor 7.\n2. Distributive property backwards: $7(98+2)$.\n3. Add inside: $7\\cdot 100$.\n4. Multiply: $700$.\n\nAnswer: $700$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Order of operations",
+        "text": "When an expression has several operations, follow this order.\n\n1. Parentheses (and other grouping, such as the top of a fraction).\n2. Exponents.\n3. Multiplication and division, working left to right.\n4. Addition and subtraction, working left to right.\n\nMultiplication does not come before division. They share one level, so you go left to right. The same is true for addition and subtraction.\n\nOn the TI-30XS, type the expression as written and use the parentheses keys when needed. The calculator follows the same order."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Evaluate with several operations",
+        "text": "Evaluate $12-3\\cdot(4-2)^2\\div 6$.\n\n1. Parentheses: $4-2=2$, giving $12-3\\cdot 2^2\\div 6$.\n2. Exponent: $2^2=4$, giving $12-3\\cdot 4\\div 6$.\n3. Multiply and divide left to right: $3\\cdot 4=12$, then $12\\div 6=2$.\n4. Subtract: $12-2=10$.\n\nAnswer: $10$. On the calculator, press 12 - 3 × ( 4 - 2 ) x² ÷ 6 enter."
+      },
+      {
+        "kind": "explanation",
+        "title": "Rational and irrational results",
+        "text": "A rational number is a fraction of integers. An irrational number has a decimal that never ends and never repeats. Here are the rules for combining them.\n\n1. Rational $\\pm$ rational is rational. Rational $\\times$ rational is rational. Rational $\\div$ rational (nonzero divisor) is rational.\n2. Rational $\\pm$ irrational is irrational.\n3. Nonzero rational $\\times$ or $\\div$ irrational is irrational.\n4. Irrational with irrational can be either. $\\sqrt2\\cdot\\sqrt2=2$ is rational, but $\\sqrt2\\cdot\\sqrt3=\\sqrt6$ is irrational. $\\sqrt2+(-\\sqrt2)=0$ is rational, but $\\sqrt2+\\sqrt3$ is irrational.\n\nThe exception in rule 3 is $0$: $0\\cdot\\sqrt2=0$ is rational."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Classify results",
+        "text": "Classify each as rational or irrational.\n\n1. $\\frac12+\\sqrt5$: rational plus irrational, so irrational.\n2. $\\sqrt{3}\\cdot\\sqrt{12}$: this is $\\sqrt{36}=6$, so rational.\n3. $(2+\\sqrt7)-\\sqrt7$: this equals $2$, so rational.\n4. $4\\pi$: nonzero rational times irrational, so irrational."
+      },
+      {
+        "kind": "real_world",
+        "title": "Splitting a bill",
+        "text": "Three friends buy items costing $\\$12$ each and a $\\$4$ snack for the group. The total is $3\\cdot 12+4=40$, not $(3+12)\\cdot 4$. Order of operations makes multiplication come first. If a fence is $\\pi$ times a rational diameter of 10 feet, the length $10\\pi$ is irrational, so any decimal you write is only an approximation."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Rules at a glance",
+        "text": "| Operation | Result |\n|---|---|\n| Rational + rational | Rational |\n| Rational + irrational | Irrational |\n| Nonzero rational × irrational | Irrational |\n| Irrational + irrational | Could be either |\n| Irrational × irrational | Could be either |\n| Addition identity / inverse of $a$ | $0$ / $-a$ |\n| Multiplication identity / inverse of $a$ | $1$ / $1/a$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Doing multiplication before division always. They are equal in rank, so go left to right: $8\\div 2\\cdot 4=16$, not $1$.\n- Treating subtraction as commutative. $9-4\\neq 4-9$.\n- Distributing wrongly: $2(3+4)\\neq 2\\cdot3+4$. Multiply every term inside.\n- Assuming irrational times irrational is irrational. $\\sqrt2\\cdot\\sqrt2=2$.\n- Forgetting $-3^2=-9$ because the exponent goes before the negative sign, while $(-3)^2=9$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "The properties let you rearrange and regroup sums and products safely, but not subtraction or division. Use the order of operations every time, and remember that mixing rational and irrational numbers usually gives irrational, except for cases like $\\sqrt2\\cdot\\sqrt2$."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Addition and multiplication are commutative and associative.\n- $a(b+c)=ab+ac$.\n- Identities are 0 (addition) and 1 (multiplication); inverses are $-a$ and $1/a$.\n- Order: parentheses, exponents, multiply/divide left to right, add/subtract left to right.\n- Rational with rational stays rational (nonzero divisor).\n- Rational with irrational is irrational (nonzero rational for products).\n- Irrational with irrational can be either."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-field-properties",
+        "prompt": "Which equation is an example of the distributive property?",
+        "options": [
+          "$3(4+5)=3\\cdot4+3\\cdot5$",
+          "$3+(4+5)=(3+4)+5$",
+          "$3\\cdot4=4\\cdot3$",
+          "$3+0=3$"
+        ],
+        "correct_index": 0,
+        "explanation": "The distributive property multiplies a number by each term in a sum. The second option is the associative property, which only regroups and does not spread multiplication across a sum.",
+        "misconceptions": [
+          "Confused regrouping (associative) with distributing",
+          "Confused reordering (commutative) with distributing",
+          "Confused the identity property with distributing"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-order-of-operations",
+        "prompt": "What is the value of $20-4\\cdot 3+8\\div 2$?",
+        "options": [
+          "$12$",
+          "$4$",
+          "$28$",
+          "$36$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply and divide first: $4\\cdot3=12$ and $8\\div2=4$. Then $20-12+4=12$. Working strictly left to right gives 28, because it skips doing multiplication and division first.",
+        "misconceptions": [
+          "Subtracted the sum: $20-(12+4)$",
+          "Worked strictly left to right",
+          "Added every term, ignoring the minus sign"
+        ],
+        "verify": {
+          "expression": "20-4*3+Rational(8,2)",
+          "options": [
+            "12",
+            "4",
+            "28",
+            "36"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-of-operations",
+        "prompt": "What is $-3^2+(5-1)^2\\div 2$?",
+        "options": [
+          "$-1$",
+          "$17$",
+          "$1$",
+          "$-9$"
+        ],
+        "correct_index": 0,
+        "explanation": "$-3^2=-9$. Then $(4)^2\\div2=16\\div2=8$. So $-9+8=-1$. Reading $-3^2$ as $(-3)^2=9$ would give 17.",
+        "misconceptions": [
+          "Squared the negative sign too, getting 9+8",
+          "Used -9+10 by a slip",
+          "Ignored the second part"
+        ],
+        "verify": {
+          "expression": "-3**2+(5-1)**2/2",
+          "options": [
+            "-1",
+            "17",
+            "1",
+            "-9"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-closure-rational-irrational",
+        "prompt": "Which expression is a rational number?",
+        "options": [
+          "$\\sqrt{5}\\cdot\\sqrt{5}$",
+          "$\\sqrt{5}+1$",
+          "$\\sqrt{5}\\cdot 2$",
+          "$\\sqrt{5}+\\sqrt{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "$\\sqrt5\\cdot\\sqrt5=5$, which is rational. $\\sqrt5+1$ is rational plus irrational, so it is irrational. It tempts learners who think a rational plus an irrational can be rational.",
+        "misconceptions": [
+          "Thought rational plus irrational can be rational",
+          "Thought a rational times an irrational is rational",
+          "Thought sums of square roots simplify to rational"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-closure-rational-irrational",
+        "prompt": "Which statement is always true?",
+        "options": [
+          "The sum of a rational and an irrational number is irrational.",
+          "The product of two irrational numbers is irrational.",
+          "The sum of two irrational numbers is irrational.",
+          "The product of a rational and an irrational number is irrational."
+        ],
+        "correct_index": 0,
+        "explanation": "A rational plus an irrational is always irrational. The last option fails when the rational is 0, since $0\\cdot\\sqrt2=0$.",
+        "misconceptions": [
+          "Ignored that $\\sqrt2\\cdot\\sqrt2=2$",
+          "Ignored that $\\sqrt2+(-\\sqrt2)=0$",
+          "Ignored the case where the rational number is 0"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "questions[3].explanation: reasoning was wrong",
+    "questions[1].options: wrong options matched no real mistake",
+    "questions[1].misconceptions: misconceptions matched to their options",
+    "questions[1].verify.options: matches the corrected options",
+    "questions[1].explanation: left to right gives 28, not 20"
+  ],
+  "raw_output": {
+    "title": "Properties and Results of Real Number Operations",
+    "description": "Use the field properties and the order of operations to work with real numbers, and decide whether a sum, difference, product or quotient is rational or irrational.",
+    "emoji": "🧮",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Commutative property",
+        "definition": "Changing the order of two numbers being added or multiplied does not change the result.",
+        "concept_slug": "alg-field-properties"
+      },
+      {
+        "term": "Associative property",
+        "definition": "Changing how numbers are grouped in a sum or a product does not change the result.",
+        "concept_slug": "alg-field-properties"
+      },
+      {
+        "term": "Distributive property",
+        "definition": "Multiplying a sum by a number gives the same result as multiplying each part and adding, so $a(b+c)=ab+ac$.",
+        "concept_slug": "alg-field-properties"
+      },
+      {
+        "term": "Identity element",
+        "definition": "The number that leaves another number unchanged: 0 for addition and 1 for multiplication.",
+        "concept_slug": "alg-field-properties"
+      },
+      {
+        "term": "Inverse element",
+        "definition": "The number that combines with $a$ to give the identity: $-a$ for addition and $1/a$ for multiplication (when $a\\neq 0$).",
+        "concept_slug": "alg-field-properties"
+      },
+      {
+        "term": "Order of operations",
+        "definition": "The agreed order for evaluating an expression: parentheses, exponents, multiplication and division left to right, then addition and subtraction left to right.",
+        "concept_slug": "math-order-of-operations"
+      },
+      {
+        "term": "Rational number",
+        "definition": "A number that can be written as a fraction of two integers with a nonzero denominator, such as $3/4$ or $-5$.",
+        "concept_slug": "math-closure-rational-irrational"
+      },
+      {
+        "term": "Irrational number",
+        "definition": "A real number that cannot be written as a fraction of integers, such as $\\sqrt{2}$ or $\\pi$.",
+        "concept_slug": "math-closure-rational-irrational"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Field properties",
+        "text": "These properties describe how real-number arithmetic always behaves. They are true for any real numbers $a$, $b$, $c$.\n\n1. Commutative: $a+b=b+a$ and $ab=ba$. (Order does not matter.)\n2. Associative: $(a+b)+c=a+(b+c)$ and $(ab)c=a(bc)$. (Grouping does not matter.)\n3. Distributive: $a(b+c)=ab+ac$. (Multiplication spreads over addition.)\n4. Identity: $a+0=a$ and $a\\cdot 1=a$.\n5. Inverse: $a+(-a)=0$ and $a\\cdot\\frac{1}{a}=1$ for $a\\neq 0$.\n\nSubtraction and division are not commutative or associative. For example, $5-3\\neq 3-5$ and $8\\div 4\\neq 4\\div 8$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Using the properties to compute",
+        "text": "Compute $7\\cdot 98 + 7\\cdot 2$ quickly.\n\n1. Spot the common factor 7.\n2. Distributive property backwards: $7(98+2)$.\n3. Add inside: $7\\cdot 100$.\n4. Multiply: $700$.\n\nAnswer: $700$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Order of operations",
+        "text": "When an expression has several operations, follow this order.\n\n1. Parentheses (and other grouping, such as the top of a fraction).\n2. Exponents.\n3. Multiplication and division, working left to right.\n4. Addition and subtraction, working left to right.\n\nMultiplication does not come before division. They share one level, so you go left to right. The same is true for addition and subtraction.\n\nOn the TI-30XS, type the expression as written and use the parentheses keys when needed. The calculator follows the same order."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Evaluate with several operations",
+        "text": "Evaluate $12-3\\cdot(4-2)^2\\div 6$.\n\n1. Parentheses: $4-2=2$, giving $12-3\\cdot 2^2\\div 6$.\n2. Exponent: $2^2=4$, giving $12-3\\cdot 4\\div 6$.\n3. Multiply and divide left to right: $3\\cdot 4=12$, then $12\\div 6=2$.\n4. Subtract: $12-2=10$.\n\nAnswer: $10$. On the calculator, press 12 - 3 × ( 4 - 2 ) x² ÷ 6 enter."
+      },
+      {
+        "kind": "explanation",
+        "title": "Rational and irrational results",
+        "text": "A rational number is a fraction of integers. An irrational number has a decimal that never ends and never repeats. Here are the rules for combining them.\n\n1. Rational $\\pm$ rational is rational. Rational $\\times$ rational is rational. Rational $\\div$ rational (nonzero divisor) is rational.\n2. Rational $\\pm$ irrational is irrational.\n3. Nonzero rational $\\times$ or $\\div$ irrational is irrational.\n4. Irrational with irrational can be either. $\\sqrt2\\cdot\\sqrt2=2$ is rational, but $\\sqrt2\\cdot\\sqrt3=\\sqrt6$ is irrational. $\\sqrt2+(-\\sqrt2)=0$ is rational, but $\\sqrt2+\\sqrt3$ is irrational.\n\nThe exception in rule 3 is $0$: $0\\cdot\\sqrt2=0$ is rational."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Classify results",
+        "text": "Classify each as rational or irrational.\n\n1. $\\frac12+\\sqrt5$: rational plus irrational, so irrational.\n2. $\\sqrt{3}\\cdot\\sqrt{12}$: this is $\\sqrt{36}=6$, so rational.\n3. $(2+\\sqrt7)-\\sqrt7$: this equals $2$, so rational.\n4. $4\\pi$: nonzero rational times irrational, so irrational."
+      },
+      {
+        "kind": "real_world",
+        "title": "Splitting a bill",
+        "text": "Three friends buy items costing $\\$12$ each and a $\\$4$ snack for the group. The total is $3\\cdot 12+4=40$, not $(3+12)\\cdot 4$. Order of operations makes multiplication come first. If a fence is $\\pi$ times a rational diameter of 10 feet, the length $10\\pi$ is irrational, so any decimal you write is only an approximation."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Rules at a glance",
+        "text": "| Operation | Result |\n|---|---|\n| Rational + rational | Rational |\n| Rational + irrational | Irrational |\n| Nonzero rational × irrational | Irrational |\n| Irrational + irrational | Could be either |\n| Irrational × irrational | Could be either |\n| Addition identity / inverse of $a$ | $0$ / $-a$ |\n| Multiplication identity / inverse of $a$ | $1$ / $1/a$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Doing multiplication before division always. They are equal in rank, so go left to right: $8\\div 2\\cdot 4=16$, not $1$.\n- Treating subtraction as commutative. $9-4\\neq 4-9$.\n- Distributing wrongly: $2(3+4)\\neq 2\\cdot3+4$. Multiply every term inside.\n- Assuming irrational times irrational is irrational. $\\sqrt2\\cdot\\sqrt2=2$.\n- Forgetting $-3^2=-9$ because the exponent goes before the negative sign, while $(-3)^2=9$."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "The properties let you rearrange and regroup sums and products safely, but not subtraction or division. Use the order of operations every time, and remember that mixing rational and irrational numbers usually gives irrational, except for cases like $\\sqrt2\\cdot\\sqrt2$."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Addition and multiplication are commutative and associative.\n- $a(b+c)=ab+ac$.\n- Identities are 0 (addition) and 1 (multiplication); inverses are $-a$ and $1/a$.\n- Order: parentheses, exponents, multiply/divide left to right, add/subtract left to right.\n- Rational with rational stays rational (nonzero divisor).\n- Rational with irrational is irrational (nonzero rational for products).\n- Irrational with irrational can be either."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-field-properties",
+        "prompt": "Which equation is an example of the distributive property?",
+        "options": [
+          "$3(4+5)=3\\cdot4+3\\cdot5$",
+          "$3+(4+5)=(3+4)+5$",
+          "$3\\cdot4=4\\cdot3$",
+          "$3+0=3$"
+        ],
+        "correct_index": 0,
+        "explanation": "The distributive property multiplies a number by each term in a sum. The second option is the associative property, which only regroups and does not spread multiplication across a sum.",
+        "misconceptions": [
+          "Confused regrouping (associative) with distributing",
+          "Confused reordering (commutative) with distributing",
+          "Confused the identity property with distributing"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-order-of-operations",
+        "prompt": "What is the value of $20-4\\cdot 3+8\\div 2$?",
+        "options": [
+          "$12$",
+          "$2$",
+          "$8$",
+          "$20$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply and divide first: $4\\cdot3=12$ and $8\\div2=4$. Then $20-12+4=12$. Going strictly left to right gives 20 for the wrong reason, since it ignores multiplication first.",
+        "misconceptions": [
+          "Subtracted before adding in the wrong way, getting 2",
+          "Added 4 to the 8 before dividing",
+          "Worked strictly left to right ignoring order"
+        ],
+        "verify": {
+          "expression": "20-4*3+Rational(8,2)",
+          "options": [
+            "12",
+            "2",
+            "8",
+            "20"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-order-of-operations",
+        "prompt": "What is $-3^2+(5-1)^2\\div 2$?",
+        "options": [
+          "$-1$",
+          "$17$",
+          "$1$",
+          "$-9$"
+        ],
+        "correct_index": 0,
+        "explanation": "$-3^2=-9$. Then $(4)^2\\div2=16\\div2=8$. So $-9+8=-1$. Reading $-3^2$ as $(-3)^2=9$ would give 17.",
+        "misconceptions": [
+          "Squared the negative sign too, getting 9+8",
+          "Used -9+10 by a slip",
+          "Ignored the second part"
+        ],
+        "verify": {
+          "expression": "-3**2+(5-1)**2/2",
+          "options": [
+            "-1",
+            "17",
+            "1",
+            "-9"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-closure-rational-irrational",
+        "prompt": "Which expression is a rational number?",
+        "options": [
+          "$\\sqrt{5}\\cdot\\sqrt{5}$",
+          "$\\sqrt{5}+1$",
+          "$\\sqrt{5}\\cdot 2$",
+          "$\\sqrt{5}+\\sqrt{3}$"
+        ],
+        "correct_index": 0,
+        "explanation": "$\\sqrt5\\cdot\\sqrt5=5$, which is rational. $\\sqrt5+1$ is rational plus irrational, so it is irrational. That is the most tempting wrong choice only if you think two irrationals always give an irrational.",
+        "misconceptions": [
+          "Thought rational plus irrational can be rational",
+          "Thought a rational times an irrational is rational",
+          "Thought sums of square roots simplify to rational"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-closure-rational-irrational",
+        "prompt": "Which statement is always true?",
+        "options": [
+          "The sum of a rational and an irrational number is irrational.",
+          "The product of two irrational numbers is irrational.",
+          "The sum of two irrational numbers is irrational.",
+          "The product of a rational and an irrational number is irrational."
+        ],
+        "correct_index": 0,
+        "explanation": "A rational plus an irrational is always irrational. The last option fails when the rational is 0, since $0\\cdot\\sqrt2=0$.",
+        "misconceptions": [
+          "Ignored that $\\sqrt2\\cdot\\sqrt2=2$",
+          "Ignored that $\\sqrt2+(-\\sqrt2)=0$",
+          "Ignored the case where the rational number is 0"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "df517bf4777ae66c3a56972987f4cd54",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

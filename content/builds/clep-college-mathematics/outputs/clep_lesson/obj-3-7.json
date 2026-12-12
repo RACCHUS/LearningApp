@@ -1,0 +1,188 @@
+{
+  "item": "obj-3-7",
+  "output": {
+    "title": "The Normal Curve and the 68-95-99.7 Rule",
+    "description": "Recognize a normal curve and use the 68-95-99.7 rule to reason about where a value sits and what share of data lies above or below it.",
+    "emoji": "🔔",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "normal curve",
+        "definition": "A smooth, bell-shaped, symmetric curve that describes how many kinds of data are spread out.",
+        "concept_slug": "math-normal-curve"
+      },
+      {
+        "term": "mean",
+        "definition": "The average of the data, which sits at the center of a normal curve.",
+        "concept_slug": "math-normal-curve"
+      },
+      {
+        "term": "standard deviation",
+        "definition": "A number that tells how far values typically lie from the mean; a larger one makes a wider, flatter curve.",
+        "concept_slug": "math-normal-curve"
+      },
+      {
+        "term": "symmetric",
+        "definition": "Having two halves that are mirror images of each other.",
+        "concept_slug": "math-normal-curve"
+      },
+      {
+        "term": "68-95-99.7 rule",
+        "definition": "For normal data, about 68%, 95% and 99.7% of values lie within 1, 2 and 3 standard deviations of the mean.",
+        "concept_slug": "math-empirical-rule"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "The normal curve",
+        "text": "A **normal curve** is a smooth, bell-shaped curve. It is tallest in the middle and falls off evenly on both sides. Think of a histogram with many thin bars, where the top edge looks like a bell.\n\nThe curve is **symmetric**: the left half is a mirror image of the right half. Because of this, the **mean**, the median and the mode are all at the center, at the same spot. Half of the data is below the center and half is above it.\n\nTwo numbers describe the curve:\n1. The mean tells where the center is. Changing the mean slides the bell left or right.\n2. The **standard deviation** tells how spread out the data is. A small standard deviation gives a tall, narrow bell. A large one gives a short, wide bell.\n\nMany real measurements are roughly normal, such as adult heights or test scores. Not all data is: income, for example, is lopsided and not bell-shaped."
+      },
+      {
+        "kind": "explanation",
+        "title": "The 68-95-99.7 rule",
+        "text": "The **68-95-99.7 rule** tells how data is spread around the mean of a normal curve. We measure distance in standard deviations (SD).\n\n1. About 68% of values lie within 1 SD of the mean.\n2. About 95% lie within 2 SD of the mean.\n3. About 99.7% lie within 3 SD of the mean.\n\nBecause the curve is symmetric, split these shares evenly. Within 1 SD, 34% is above the mean and 34% is below it. The leftover data is in the tails, the thin ends. For example, 100% - 95% = 5% lies farther than 2 SD away, so about 2.5% is in each tail.\n\nTo find the share above or below a value: find how many SD it is from the mean, add up the pieces, and use the fact that each half of the curve holds 50%. You do not need a table; this rule is an approximation."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Share above a value",
+        "text": "Test scores are normal with mean 70 and SD 10. About what percent of scores are above 90?\n\n1. Find the distance: 90 - 70 = 20, which is 2 SD above the mean.\n2. Within 2 SD, about 95% of scores lie, so about 5% lie outside.\n3. The outside part is split evenly between the two tails, so 5% / 2 = 2.5%.\n\nAnswer: about 2.5% of scores are above 90."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Share below a value",
+        "text": "Heights are normal with mean 66 inches and SD 3 inches. About what percent of people are shorter than 63 inches?\n\n1. 63 is 3 inches below the mean, which is 1 SD below.\n2. About 68% lie within 1 SD, so about 32% lie outside.\n3. Split the outside evenly: 16% in each tail.\n\nAnswer: about 16% are shorter than 63 inches."
+      },
+      {
+        "kind": "real_world",
+        "title": "Factory quality check",
+        "text": "A machine fills bags with a mean of 500 grams and an SD of 4 grams, and the fills are normal. A bag weighing 512 grams is 12 grams above the mean, or 3 SD. Only about 0.3% of bags are that far from the mean in either direction, so about 0.15% are that heavy. The manager sees this bag is very unusual and checks the machine."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "The rule at a glance",
+        "text": "| Distance from mean | Share of data inside | Share outside (both tails) | Share in one tail |\n|---|---|---|---|\n| 1 SD | about 68% | about 32% | about 16% |\n| 2 SD | about 95% | about 5% | about 2.5% |\n| 3 SD | about 99.7% | about 0.3% | about 0.15% |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Giving both tails as one tail.** The 5% outside 2 SD is split between two tails. Halve it for \"above\" or \"below\".\n- **Thinking the SD is a data value.** It is a distance. Count steps of SD from the mean.\n- **Using the rule for any data.** It is for roughly normal, bell-shaped data.\n- **Thinking a wide curve has a different center.** A bigger SD spreads the curve; only the mean moves the center.\n- **Treating 68% as all values near the mean.** 68% is within 1 SD only; 95% needs 2 SD."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "A normal curve is a symmetric bell centered at the mean, with its width set by the standard deviation. Measure a value's distance from the mean in standard deviations, then use 68%, 95% and 99.7% and the symmetry to find the share of data."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- The normal curve is bell-shaped and symmetric.\n- Mean, median and mode are all at the center.\n- The mean sets the center; the SD sets the spread.\n- About 68%, 95% and 99.7% of data lie within 1, 2 and 3 SD of the mean.\n- Tails are split evenly, so each side holds half of what is outside.\n- Count how many SD a value is from the mean to judge how unusual it is."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-normal-curve",
+        "prompt": "Data follow a normal curve. Which statement about the center is true?",
+        "options": [
+          "The mean, median and mode are all at the center",
+          "The mean is at the center but the mode is at the right",
+          "The median is at the center but the mean is to the left",
+          "The mode is at the center but the median is to the right"
+        ],
+        "correct_index": 0,
+        "explanation": "A normal curve is symmetric, so the mean, median and mode are all at the same center point. Placing the mode off to the side would make the curve lopsided, which a normal curve is not.",
+        "misconceptions": [
+          "Thought the mode sits apart from the mean",
+          "Thought the mean is pulled left of the median",
+          "Thought the median is off center"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-normal-curve",
+        "prompt": "Two normal curves have the same mean, but curve B is much wider and flatter than curve A. What is true?",
+        "options": [
+          "Curve B has the larger standard deviation",
+          "Curve B has the larger mean",
+          "Curve B has the smaller standard deviation",
+          "Curve B has a different center than curve A"
+        ],
+        "correct_index": 0,
+        "explanation": "A wider, flatter bell means data is more spread out, so the standard deviation is larger. The center is the same because the means are equal.",
+        "misconceptions": [
+          "Linked width to the mean",
+          "Thought wider means less spread",
+          "Thought spread moves the center"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Scores are normal with mean 100 and SD 15. About what percent of scores are between 70 and 130?",
+        "options": [
+          "95%",
+          "68%",
+          "99.7%",
+          "47.5%"
+        ],
+        "correct_index": 0,
+        "explanation": "70 and 130 are each 30 from 100, which is 2 SD. About 95% lie within 2 SD. The 68% answer uses only 1 SD.",
+        "misconceptions": [
+          "Used 1 SD instead of 2 SD",
+          "Used 3 SD instead of 2 SD",
+          "Gave only one side of the mean"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Wait times are normal with mean 20 minutes and SD 4 minutes. About what percent of waits are longer than 28 minutes?",
+        "options": [
+          "2.5%",
+          "5%",
+          "16%",
+          "32%"
+        ],
+        "correct_index": 0,
+        "explanation": "28 is 8 minutes above the mean, which is 2 SD. About 5% lie outside 2 SD, and half of that, 2.5%, is in the upper tail. The 5% answer counts both tails.",
+        "misconceptions": [
+          "Counted both tails instead of one",
+          "Used 1 SD tail share",
+          "Used the share outside 1 SD for both tails"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-empirical-rule",
+        "prompt": "Weights are normal with mean 50 kg and SD 5 kg. About what percent of weights are below 45 kg?",
+        "options": [
+          "16%",
+          "34%",
+          "32%",
+          "68%"
+        ],
+        "correct_index": 0,
+        "explanation": "45 is 1 SD below the mean. About 68% lie within 1 SD, so 32% lie outside, and half of that, 16%, is below. The 32% answer counts both tails.",
+        "misconceptions": [
+          "Used the share between 45 and the mean",
+          "Counted both tails instead of one",
+          "Gave the share within 1 SD"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "41d7889de950c8ab3073758204a16d64",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

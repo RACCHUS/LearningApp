@@ -1,0 +1,449 @@
+{
+  "item": "obj-1-6",
+  "output": {
+    "title": "Shifting and Reflecting Graphs",
+    "description": "Read an equation like f(x - 2) + 3 or -f(x) and describe, sketch and match the shifted or reflected graph.",
+    "emoji": "🪞",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "translation (shift)",
+        "definition": "A move of a whole graph up, down, left or right without changing its shape.",
+        "concept_slug": "alg-shifts"
+      },
+      {
+        "term": "vertical shift",
+        "definition": "A shift caused by adding a number k outside the function, as in f(x) + k.",
+        "concept_slug": "alg-shifts"
+      },
+      {
+        "term": "horizontal shift",
+        "definition": "A shift caused by changing x inside the function, as in f(x - h).",
+        "concept_slug": "alg-shifts"
+      },
+      {
+        "term": "reflection",
+        "definition": "A flip of a graph across an axis, like a mirror image.",
+        "concept_slug": "alg-reflections"
+      },
+      {
+        "term": "reflection across the x-axis",
+        "definition": "The flip given by -f(x), which changes every y-coordinate to its opposite.",
+        "concept_slug": "alg-reflections"
+      },
+      {
+        "term": "reflection across the y-axis",
+        "definition": "The flip given by f(-x), which changes every x-coordinate to its opposite.",
+        "concept_slug": "alg-reflections"
+      },
+      {
+        "term": "combined transformation",
+        "definition": "A graph change that uses a shift and a reflection together, such as -f(x - 2) + 3.",
+        "concept_slug": "math-combined-transformations"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Vertical and horizontal shifts",
+        "text": "A **shift** (or translation) slides a graph without turning or stretching it. Every point moves the same distance in the same direction.\n\n**Vertical shift:** $y=f(x)+k$ adds $k$ to every y-value.\n1. If $k>0$, the graph moves up $k$ units.\n2. If $k<0$, the graph moves down $|k|$ units.\n\n**Horizontal shift:** $y=f(x-h)$ changes the x-value before the function sees it.\n1. If $h>0$ (a minus sign inside), the graph moves right $h$ units.\n2. If $h<0$ (a plus sign inside), the graph moves left $|h|$ units.\n\nSo $f(x-2)$ moves right 2, and $f(x+2)$ moves left 2. This feels backwards, but check it: for $f(x-2)$ to give the same output that $f$ gave at $x=0$, you need $x=2$. The point moved right."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Shifting a parabola",
+        "text": "Describe $y=(x+3)^2-4$ as a shift of $f(x)=x^2$.\n1. Write it as $f(x+3)-4$.\n2. $x+3$ inside means left 3.\n3. $-4$ outside means down 4.\n4. The vertex of $f$ is $(0,0)$. Move left 3 and down 4.\n\nAnswer: the vertex moves to $(-3,-4)$ and the shape is the same."
+      },
+      {
+        "kind": "explanation",
+        "title": "Reflections across the axes",
+        "text": "A **reflection** flips a graph like a mirror.\n\n**Across the x-axis:** $y=-f(x)$. The minus sign is outside, so every y-value changes sign. A point $(a,b)$ becomes $(a,-b)$. Graph parts above the axis go below it.\n\n**Across the y-axis:** $y=f(-x)$. The minus sign is inside, so every x-value changes sign. A point $(a,b)$ becomes $(-a,b)$. Left and right swap.\n\nTip: outside affects y (up/down). Inside affects x (left/right)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Reflecting points",
+        "text": "The graph of $f$ passes through $(2,5)$ and $(-1,3)$. Find the matching points on $-f(x)$ and $f(-x)$.\n1. For $-f(x)$, change the sign of y: $(2,-5)$ and $(-1,-3)$.\n2. For $f(-x)$, change the sign of x: $(-2,5)$ and $(1,3)$.\n\nAnswer: $-f(x)$ has $(2,-5),(-1,-3)$; $f(-x)$ has $(-2,5),(1,3)$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Combined shifts and reflections",
+        "text": "To read an equation like $y=-f(x-2)+3$, find each part:\n1. Inside, $x-2$: shift right 2.\n2. Outside minus sign: reflect across the x-axis.\n3. Outside $+3$: shift up 3.\n\nA safe order for points: do the inside change on x, then the reflection, then add the outside shift. Apply it to a key point such as a vertex, then sketch the same shape from there. Only shifts and flips are used here, so the shape is never stretched.\n\nCommon shapes: a line (slope flips under $-f$), a parabola $x^2$ (opens up, or down after $-f$), the cubic $x^3$, the square root $\\sqrt{x}$, absolute value $|x|$, and $1/x$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Matching an equation",
+        "text": "Describe $y=-|x-2|+3$ using $f(x)=|x|$, whose vertex is $(0,0)$ and which opens upward.\n1. Inside $x-2$: right 2.\n2. Minus sign outside: flip across the x-axis, so it opens downward.\n3. $+3$: up 3.\n4. Vertex: $(0,0)\\to(2,0)\\to(2,0)\\to(2,3)$.\n\nAnswer: an upside-down V with its peak at $(2,3)$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Square root with a y-axis flip",
+        "text": "Describe $y=\\sqrt{-x}+1$ using $f(x)=\\sqrt{x}$, which starts at $(0,0)$ and goes right.\n1. $-x$ inside: reflect across the y-axis, so the graph goes left.\n2. $+1$: up 1.\n3. Start point: $(0,0)\\to(0,1)$.\n\nAnswer: a curve starting at $(0,1)$ and rising to the left."
+      },
+      {
+        "kind": "real_world",
+        "title": "A delivery profit graph",
+        "text": "A company's daily profit is $P(x)$ for $x$ deliveries. A new fixed bonus of \\$50 a day gives $P(x)+50$: the graph moves up 50. If the same profit now takes 3 more deliveries to reach, the graph is $P(x-3)$: it moves right 3. If a chart showed costs as the opposite of profit, it would be $-P(x)$, flipped over the x-axis."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Transformation rules",
+        "text": "| Equation | Change | Points $(a,b)$ become |\n|---|---|---|\n| $f(x)+k$, $k>0$ | up $k$ | $(a,b+k)$ |\n| $f(x)-k$, $k>0$ | down $k$ | $(a,b-k)$ |\n| $f(x-h)$, $h>0$ | right $h$ | $(a+h,b)$ |\n| $f(x+h)$, $h>0$ | left $h$ | $(a-h,b)$ |\n| $-f(x)$ | flip over x-axis | $(a,-b)$ |\n| $f(-x)$ | flip over y-axis | $(-a,b)$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Thinking $f(x+2)$ moves right.** A plus inside moves the graph left. Test with a vertex to check.\n- **Mixing up the two flips.** Minus outside, $-f(x)$, flips up/down. Minus inside, $f(-x)$, flips left/right.\n- **Applying the inside shift to y.** Numbers inside change x only; numbers outside change y only.\n- **Forgetting that the flip changes the vertex y.** For $-f(x)+3$, flip first, then add 3. The vertex $(0,2)$ becomes $(0,-2)$ then $(0,1)$.\n- **Stretching the graph.** Shifts and flips never change the shape."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Changes outside the function act on y (up/down, flip over the x-axis); changes inside act on x in the opposite way you might expect (minus moves right, plus moves left, and $f(-x)$ flips over the y-axis). For combined changes, track one key point."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- $f(x)+k$ moves the graph up (or down if $k<0$).\n- $f(x-h)$ moves it right (or left if $h<0$).\n- $-f(x)$ flips it across the x-axis: $(a,b)\\to(a,-b)$.\n- $f(-x)$ flips it across the y-axis: $(a,b)\\to(-a,b)$.\n- For combined equations, read the inside, the reflection, and the outside, then follow a key point.\n- These moves keep the shape the same."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-shifts",
+        "prompt": "How does the graph of $y=f(x+4)-5$ compare with the graph of $y=f(x)$?",
+        "options": [
+          "Left 4 and down 5",
+          "Right 4 and down 5",
+          "Left 4 and up 5",
+          "Right 4 and up 5"
+        ],
+        "correct_index": 0,
+        "explanation": "Plus 4 inside moves the graph left 4. Minus 5 outside moves it down 5. Right 4 is tempting because of the 4, but a plus inside means left.",
+        "misconceptions": [
+          "Moved right for the plus sign inside",
+          "Moved left correctly but up for the minus sign",
+          "Reversed both directions"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "The point $(3,-2)$ is on the graph of $y=f(x)$. Which point is on the graph of $y=f(-x)$?",
+        "options": [
+          "$(-3,-2)$",
+          "$(3,2)$",
+          "$(-3,2)$",
+          "$(2,-3)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Negating the inside changes only the x-coordinate, so $(3,-2)$ becomes $(-3,-2)$. $(3,2)$ is the point for $-f(x)$, which is the tempting mix-up.",
+        "misconceptions": [
+          "Flipped across the x-axis instead",
+          "Changed the sign of both coordinates",
+          "Swapped the coordinates"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "The graph of $f(x)=x^2$ opens upward with its vertex at $(0,0)$. What does the graph of $y=-x^2$ look like?",
+        "options": [
+          "Opens downward, vertex $(0,0)$",
+          "Opens upward, vertex $(0,0)$",
+          "Opens upward, vertex $(0,-1)$",
+          "Opens to the left, vertex $(0,0)$"
+        ],
+        "correct_index": 0,
+        "explanation": "The minus outside flips y-values across the x-axis, so the parabola opens downward. The vertex stays at the origin. A flip is not a shift, so the vertex does not move to $(0,-1)$.",
+        "misconceptions": [
+          "Thought the minus sign changes nothing",
+          "Treated the minus as a downward shift",
+          "Confused with a flip across the y-axis"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The graph of $f(x)=|x|$ has its vertex at $(0,0)$. Where is the vertex of $y=-|x-2|+3$?",
+        "options": [
+          "$(2,3)$",
+          "$(-2,3)$",
+          "$(2,-3)$",
+          "$(-2,-3)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Inside $x-2$ moves right 2, and $+3$ moves up 3, giving $(2,3)$. The flip only turns the V upside down; the vertex stays on the axis of the flip. $(-2,3)$ comes from moving left wrongly.",
+        "misconceptions": [
+          "Moved left for the minus inside",
+          "Applied the reflection to the shift of 3",
+          "Reversed both shifts"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "Which equation moves the graph of $f$ right 1, reflects it across the x-axis, and moves it down 2?",
+        "options": [
+          "$-f(x-1)-2$",
+          "$-f(x+1)-2$",
+          "$-f(x-1)+2$",
+          "$f(-x-1)-2$"
+        ],
+        "correct_index": 0,
+        "explanation": "Right 1 is $x-1$ inside, the x-axis flip is a minus outside, and down 2 is $-2$ outside. $-f(x+1)-2$ would move left instead.",
+        "misconceptions": [
+          "Used plus inside for a right move",
+          "Used plus 2 for down",
+          "Put the minus inside, flipping across the y-axis"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The point $(4,1)$ is on $y=f(x)$. Which point is on $y=-f(x-2)+3$?",
+        "options": [
+          "$(6,2)$",
+          "$(2,2)$",
+          "$(6,4)$",
+          "$(6,-2)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Right 2 gives x = 6. Flip y: $1\\to-1$. Add 3: $-1+3=2$. So $(6,2)$. $(6,4)$ forgets the flip.",
+        "misconceptions": [
+          "Moved left 2 instead of right",
+          "Skipped the reflection",
+          "Subtracted 3 after the flip"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[7].text: x counts deliveries, not days"
+  ],
+  "raw_output": {
+    "title": "Shifting and Reflecting Graphs",
+    "description": "Read an equation like f(x - 2) + 3 or -f(x) and describe, sketch and match the shifted or reflected graph.",
+    "emoji": "🪞",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "translation (shift)",
+        "definition": "A move of a whole graph up, down, left or right without changing its shape.",
+        "concept_slug": "alg-shifts"
+      },
+      {
+        "term": "vertical shift",
+        "definition": "A shift caused by adding a number k outside the function, as in f(x) + k.",
+        "concept_slug": "alg-shifts"
+      },
+      {
+        "term": "horizontal shift",
+        "definition": "A shift caused by changing x inside the function, as in f(x - h).",
+        "concept_slug": "alg-shifts"
+      },
+      {
+        "term": "reflection",
+        "definition": "A flip of a graph across an axis, like a mirror image.",
+        "concept_slug": "alg-reflections"
+      },
+      {
+        "term": "reflection across the x-axis",
+        "definition": "The flip given by -f(x), which changes every y-coordinate to its opposite.",
+        "concept_slug": "alg-reflections"
+      },
+      {
+        "term": "reflection across the y-axis",
+        "definition": "The flip given by f(-x), which changes every x-coordinate to its opposite.",
+        "concept_slug": "alg-reflections"
+      },
+      {
+        "term": "combined transformation",
+        "definition": "A graph change that uses a shift and a reflection together, such as -f(x - 2) + 3.",
+        "concept_slug": "math-combined-transformations"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Vertical and horizontal shifts",
+        "text": "A **shift** (or translation) slides a graph without turning or stretching it. Every point moves the same distance in the same direction.\n\n**Vertical shift:** $y=f(x)+k$ adds $k$ to every y-value.\n1. If $k>0$, the graph moves up $k$ units.\n2. If $k<0$, the graph moves down $|k|$ units.\n\n**Horizontal shift:** $y=f(x-h)$ changes the x-value before the function sees it.\n1. If $h>0$ (a minus sign inside), the graph moves right $h$ units.\n2. If $h<0$ (a plus sign inside), the graph moves left $|h|$ units.\n\nSo $f(x-2)$ moves right 2, and $f(x+2)$ moves left 2. This feels backwards, but check it: for $f(x-2)$ to give the same output that $f$ gave at $x=0$, you need $x=2$. The point moved right."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Shifting a parabola",
+        "text": "Describe $y=(x+3)^2-4$ as a shift of $f(x)=x^2$.\n1. Write it as $f(x+3)-4$.\n2. $x+3$ inside means left 3.\n3. $-4$ outside means down 4.\n4. The vertex of $f$ is $(0,0)$. Move left 3 and down 4.\n\nAnswer: the vertex moves to $(-3,-4)$ and the shape is the same."
+      },
+      {
+        "kind": "explanation",
+        "title": "Reflections across the axes",
+        "text": "A **reflection** flips a graph like a mirror.\n\n**Across the x-axis:** $y=-f(x)$. The minus sign is outside, so every y-value changes sign. A point $(a,b)$ becomes $(a,-b)$. Graph parts above the axis go below it.\n\n**Across the y-axis:** $y=f(-x)$. The minus sign is inside, so every x-value changes sign. A point $(a,b)$ becomes $(-a,b)$. Left and right swap.\n\nTip: outside affects y (up/down). Inside affects x (left/right)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Reflecting points",
+        "text": "The graph of $f$ passes through $(2,5)$ and $(-1,3)$. Find the matching points on $-f(x)$ and $f(-x)$.\n1. For $-f(x)$, change the sign of y: $(2,-5)$ and $(-1,-3)$.\n2. For $f(-x)$, change the sign of x: $(-2,5)$ and $(1,3)$.\n\nAnswer: $-f(x)$ has $(2,-5),(-1,-3)$; $f(-x)$ has $(-2,5),(1,3)$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Combined shifts and reflections",
+        "text": "To read an equation like $y=-f(x-2)+3$, find each part:\n1. Inside, $x-2$: shift right 2.\n2. Outside minus sign: reflect across the x-axis.\n3. Outside $+3$: shift up 3.\n\nA safe order for points: do the inside change on x, then the reflection, then add the outside shift. Apply it to a key point such as a vertex, then sketch the same shape from there. Only shifts and flips are used here, so the shape is never stretched.\n\nCommon shapes: a line (slope flips under $-f$), a parabola $x^2$ (opens up, or down after $-f$), the cubic $x^3$, the square root $\\sqrt{x}$, absolute value $|x|$, and $1/x$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Matching an equation",
+        "text": "Describe $y=-|x-2|+3$ using $f(x)=|x|$, whose vertex is $(0,0)$ and which opens upward.\n1. Inside $x-2$: right 2.\n2. Minus sign outside: flip across the x-axis, so it opens downward.\n3. $+3$: up 3.\n4. Vertex: $(0,0)\\to(2,0)\\to(2,0)\\to(2,3)$.\n\nAnswer: an upside-down V with its peak at $(2,3)$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Square root with a y-axis flip",
+        "text": "Describe $y=\\sqrt{-x}+1$ using $f(x)=\\sqrt{x}$, which starts at $(0,0)$ and goes right.\n1. $-x$ inside: reflect across the y-axis, so the graph goes left.\n2. $+1$: up 1.\n3. Start point: $(0,0)\\to(0,1)$.\n\nAnswer: a curve starting at $(0,1)$ and rising to the left."
+      },
+      {
+        "kind": "real_world",
+        "title": "A delivery profit graph",
+        "text": "A company's daily profit is $P(x)$ for $x$ deliveries. A new fixed bonus of \\$50 a day gives $P(x)+50$: the graph moves up 50. If the data were instead recorded starting 3 days later, the graph is $P(x-3)$: it moves right 3. If a chart showed costs as the opposite of profit, it would be $-P(x)$, flipped over the x-axis."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Transformation rules",
+        "text": "| Equation | Change | Points $(a,b)$ become |\n|---|---|---|\n| $f(x)+k$, $k>0$ | up $k$ | $(a,b+k)$ |\n| $f(x)-k$, $k>0$ | down $k$ | $(a,b-k)$ |\n| $f(x-h)$, $h>0$ | right $h$ | $(a+h,b)$ |\n| $f(x+h)$, $h>0$ | left $h$ | $(a-h,b)$ |\n| $-f(x)$ | flip over x-axis | $(a,-b)$ |\n| $f(-x)$ | flip over y-axis | $(-a,b)$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Thinking $f(x+2)$ moves right.** A plus inside moves the graph left. Test with a vertex to check.\n- **Mixing up the two flips.** Minus outside, $-f(x)$, flips up/down. Minus inside, $f(-x)$, flips left/right.\n- **Applying the inside shift to y.** Numbers inside change x only; numbers outside change y only.\n- **Forgetting that the flip changes the vertex y.** For $-f(x)+3$, flip first, then add 3. The vertex $(0,2)$ becomes $(0,-2)$ then $(0,1)$.\n- **Stretching the graph.** Shifts and flips never change the shape."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Changes outside the function act on y (up/down, flip over the x-axis); changes inside act on x in the opposite way you might expect (minus moves right, plus moves left, and $f(-x)$ flips over the y-axis). For combined changes, track one key point."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- $f(x)+k$ moves the graph up (or down if $k<0$).\n- $f(x-h)$ moves it right (or left if $h<0$).\n- $-f(x)$ flips it across the x-axis: $(a,b)\\to(a,-b)$.\n- $f(-x)$ flips it across the y-axis: $(a,b)\\to(-a,b)$.\n- For combined equations, read the inside, the reflection, and the outside, then follow a key point.\n- These moves keep the shape the same."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "alg-shifts",
+        "prompt": "How does the graph of $y=f(x+4)-5$ compare with the graph of $y=f(x)$?",
+        "options": [
+          "Left 4 and down 5",
+          "Right 4 and down 5",
+          "Left 4 and up 5",
+          "Right 4 and up 5"
+        ],
+        "correct_index": 0,
+        "explanation": "Plus 4 inside moves the graph left 4. Minus 5 outside moves it down 5. Right 4 is tempting because of the 4, but a plus inside means left.",
+        "misconceptions": [
+          "Moved right for the plus sign inside",
+          "Moved left correctly but up for the minus sign",
+          "Reversed both directions"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "The point $(3,-2)$ is on the graph of $y=f(x)$. Which point is on the graph of $y=f(-x)$?",
+        "options": [
+          "$(-3,-2)$",
+          "$(3,2)$",
+          "$(-3,2)$",
+          "$(2,-3)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Negating the inside changes only the x-coordinate, so $(3,-2)$ becomes $(-3,-2)$. $(3,2)$ is the point for $-f(x)$, which is the tempting mix-up.",
+        "misconceptions": [
+          "Flipped across the x-axis instead",
+          "Changed the sign of both coordinates",
+          "Swapped the coordinates"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-reflections",
+        "prompt": "The graph of $f(x)=x^2$ opens upward with its vertex at $(0,0)$. What does the graph of $y=-x^2$ look like?",
+        "options": [
+          "Opens downward, vertex $(0,0)$",
+          "Opens upward, vertex $(0,0)$",
+          "Opens upward, vertex $(0,-1)$",
+          "Opens to the left, vertex $(0,0)$"
+        ],
+        "correct_index": 0,
+        "explanation": "The minus outside flips y-values across the x-axis, so the parabola opens downward. The vertex stays at the origin. A flip is not a shift, so the vertex does not move to $(0,-1)$.",
+        "misconceptions": [
+          "Thought the minus sign changes nothing",
+          "Treated the minus as a downward shift",
+          "Confused with a flip across the y-axis"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The graph of $f(x)=|x|$ has its vertex at $(0,0)$. Where is the vertex of $y=-|x-2|+3$?",
+        "options": [
+          "$(2,3)$",
+          "$(-2,3)$",
+          "$(2,-3)$",
+          "$(-2,-3)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Inside $x-2$ moves right 2, and $+3$ moves up 3, giving $(2,3)$. The flip only turns the V upside down; the vertex stays on the axis of the flip. $(-2,3)$ comes from moving left wrongly.",
+        "misconceptions": [
+          "Moved left for the minus inside",
+          "Applied the reflection to the shift of 3",
+          "Reversed both shifts"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "Which equation moves the graph of $f$ right 1, reflects it across the x-axis, and moves it down 2?",
+        "options": [
+          "$-f(x-1)-2$",
+          "$-f(x+1)-2$",
+          "$-f(x-1)+2$",
+          "$f(-x-1)-2$"
+        ],
+        "correct_index": 0,
+        "explanation": "Right 1 is $x-1$ inside, the x-axis flip is a minus outside, and down 2 is $-2$ outside. $-f(x+1)-2$ would move left instead.",
+        "misconceptions": [
+          "Used plus inside for a right move",
+          "Used plus 2 for down",
+          "Put the minus inside, flipping across the y-axis"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-transformations",
+        "prompt": "The point $(4,1)$ is on $y=f(x)$. Which point is on $y=-f(x-2)+3$?",
+        "options": [
+          "$(6,2)$",
+          "$(2,2)$",
+          "$(6,4)$",
+          "$(6,-2)$"
+        ],
+        "correct_index": 0,
+        "explanation": "Right 2 gives x = 6. Flip y: $1\\to-1$. Add 3: $-1+3=2$. So $(6,2)$. $(6,4)$ forgets the flip.",
+        "misconceptions": [
+          "Moved left 2 instead of right",
+          "Skipped the reflection",
+          "Subtracted 3 after the flip"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "d95b408f9e3b6f4dcb77e6f834db9b18",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

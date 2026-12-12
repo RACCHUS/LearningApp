@@ -1,6 +1,6 @@
 # CLEP College Mathematics: lesson pilot (stage 3)
 
-Status: **for owner review**. Batch `ffa51893`, pack `clep_lesson` v1 (Sonnet 5.5, low effort), 3 lessons, real cost $0.065 (worst case was $0.28).
+Status: **superseded by `lessons.md`** (all 49 lessons, with the pilot's 4.6 slip corrected and 3.6 regenerated). Batch `ffa51893`, pack `clep_lesson` v1 (Sonnet 5.5, low effort), 3 lessons, real cost $0.065 (worst case was $0.28).
 
 | Lesson | Result |
 |---|---|

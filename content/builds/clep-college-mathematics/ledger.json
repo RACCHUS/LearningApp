@@ -20,6 +20,13 @@
       "imported_on": "2026-12-11",
       "not_billed": 0,
       "succeeded": 3
+    },
+    {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+      "cost_micros": 982473,
+      "imported_on": "2026-12-11",
+      "not_billed": 0,
+      "succeeded": 47
     }
   ],
   "items": {
@@ -222,6 +229,7 @@
       "status": "accepted"
     },
     "clep_lesson:obj-1-1": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-1-1",
       "fingerprint": "46c6662ff6b1577777a32dfdfd225fab",
       "inputs": {
@@ -239,12 +247,15 @@
       },
       "item": "obj-1-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
-      "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "problems": [],
+      "request_file": "requests/clep_lesson-v1-3.json",
+      "status": "accepted"
     },
     "clep_lesson:obj-1-2": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-1-2",
       "fingerprint": "d8984cc51da572a257adcc868f7859fb",
       "inputs": {
@@ -261,12 +272,15 @@
       },
       "item": "obj-1-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-1-3": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-1-3",
       "fingerprint": "2fb68f77590ef98319f46fcfbe1f3dee",
       "inputs": {
@@ -284,12 +298,15 @@
       },
       "item": "obj-1-3",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-1-4": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-1-4",
       "fingerprint": "bd979fc4effd1263e71058a188583094",
       "inputs": {
@@ -307,12 +324,15 @@
       },
       "item": "obj-1-4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-1-5": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-1-5",
       "fingerprint": "ec391802457d5c199fe4816f0783b42f",
       "inputs": {
@@ -331,12 +351,15 @@
       },
       "item": "obj-1-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-1-6": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-1-6",
       "fingerprint": "d95b408f9e3b6f4dcb77e6f834db9b18",
       "inputs": {
@@ -352,12 +375,15 @@
       },
       "item": "obj-1-6",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-1-7": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-1-7",
       "fingerprint": "df45ca6b61bc6d1ec2af80e7c37e813e",
       "inputs": {
@@ -373,12 +399,15 @@
       },
       "item": "obj-1-7",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-1-8": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-1-8",
       "fingerprint": "013c5f9a6fffea86f9d2891ae0cccdd6",
       "inputs": {
@@ -395,12 +424,15 @@
       },
       "item": "obj-1-8",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-2-1": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-2-1",
       "fingerprint": "87a50270c9770495e9bfa29e9fef9b51",
       "inputs": {
@@ -415,12 +447,15 @@
       },
       "item": "obj-2-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-2-2": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-2-2",
       "fingerprint": "37483e63f498432abd3aa03875672f2b",
       "inputs": {
@@ -436,12 +471,15 @@
       },
       "item": "obj-2-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-2-3": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-2-3",
       "fingerprint": "d96f793e7c789c16af3d833da777d9fb",
       "inputs": {
@@ -458,12 +496,15 @@
       },
       "item": "obj-2-3",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-2-4": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-2-4",
       "fingerprint": "f889b03e497c80adc934fdfe04f0310b",
       "inputs": {
@@ -479,12 +520,15 @@
       },
       "item": "obj-2-4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-2-5": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-2-5",
       "fingerprint": "dffbe37c27b06de5830d8a1b6afc48d9",
       "inputs": {
@@ -500,12 +544,15 @@
       },
       "item": "obj-2-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-2-6": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-2-6",
       "fingerprint": "b94a0ee637355700ec396dac294746b1",
       "inputs": {
@@ -520,12 +567,15 @@
       },
       "item": "obj-2-6",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-3-1": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-3-1",
       "fingerprint": "00e9d8ae4caff9026ddfdeccd0ca277c",
       "inputs": {
@@ -540,12 +590,15 @@
       },
       "item": "obj-3-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-3-2": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-3-2",
       "fingerprint": "4db2446a816b31b7a19e4e209a76a40f",
       "inputs": {
@@ -560,12 +613,15 @@
       },
       "item": "obj-3-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-3-3": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-3-3",
       "fingerprint": "7ff35c68d0c46841991d5e15aa8063a8",
       "inputs": {
@@ -581,12 +637,15 @@
       },
       "item": "obj-3-3",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-3-4": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-3-4",
       "fingerprint": "8c82955f817a5d77774c3cf872f1d3a3",
       "inputs": {
@@ -605,12 +664,15 @@
       },
       "item": "obj-3-4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-3-5": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-3-5",
       "fingerprint": "fa93deb56fe82713633616f32d5e8b9f",
       "inputs": {
@@ -625,12 +687,15 @@
       },
       "item": "obj-3-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-3-6": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-3-6",
       "fingerprint": "15b5797047ff34e0df0f0618c022629a",
       "inputs": {
@@ -645,12 +710,15 @@
       },
       "item": "obj-3-6",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-3-7": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-3-7",
       "fingerprint": "41d7889de950c8ab3073758204a16d64",
       "inputs": {
@@ -665,12 +733,15 @@
       },
       "item": "obj-3-7",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-4-1": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-4-1",
       "fingerprint": "1986362109242664b71c4150ec3a010a",
       "inputs": {
@@ -688,12 +759,15 @@
       },
       "item": "obj-4-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-4-2": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-4-2",
       "fingerprint": "207b243ee092f7eda603c7047bcb52d3",
       "inputs": {
@@ -709,12 +783,15 @@
       },
       "item": "obj-4-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-4-3": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-4-3",
       "fingerprint": "ea0a5b60be4db9d263eaaf38048ff589",
       "inputs": {
@@ -732,12 +809,15 @@
       },
       "item": "obj-4-3",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-4-4": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-4-4",
       "fingerprint": "4d88770687768b599962e700c279eb55",
       "inputs": {
@@ -753,12 +833,15 @@
       },
       "item": "obj-4-4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-4-5": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-4-5",
       "fingerprint": "7e114218cb4b334eaf2e237da357a094",
       "inputs": {
@@ -774,10 +857,12 @@
       },
       "item": "obj-4-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-4-6": {
       "batch": "ffa51893-cf89-414c-b138-96a90fafa6fa",
@@ -804,6 +889,7 @@
       "status": "accepted"
     },
     "clep_lesson:obj-4-7": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-4-7",
       "fingerprint": "3a86338fecdbe4f9d8e99b68e63216fa",
       "inputs": {
@@ -819,12 +905,15 @@
       },
       "item": "obj-4-7",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-4-8": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-4-8",
       "fingerprint": "2d3caa808dac0b3f1ce1a5173042e687",
       "inputs": {
@@ -840,12 +929,15 @@
       },
       "item": "obj-4-8",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-5-1": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-5-1",
       "fingerprint": "5541dd0d32f52dd4bf31de96fc423c97",
       "inputs": {
@@ -863,12 +955,15 @@
       },
       "item": "obj-5-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-5-2": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-5-2",
       "fingerprint": "5704f529ca9c7b449ca1a5b35fc40f8b",
       "inputs": {
@@ -887,12 +982,15 @@
       },
       "item": "obj-5-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-5-3": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-5-3",
       "fingerprint": "45967f6a8551720b1a7db2644bcab93d",
       "inputs": {
@@ -908,12 +1006,15 @@
       },
       "item": "obj-5-3",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-5-4": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-5-4",
       "fingerprint": "27eaece4493840f807c23b5f2b3a2909",
       "inputs": {
@@ -930,12 +1031,15 @@
       },
       "item": "obj-5-4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-5-5": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-5-5",
       "fingerprint": "b1703f3675bfa993b5d50882ec8de258",
       "inputs": {
@@ -952,12 +1056,15 @@
       },
       "item": "obj-5-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-5-6": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-5-6",
       "fingerprint": "7929a7906791301c58489d05508182ff",
       "inputs": {
@@ -973,12 +1080,15 @@
       },
       "item": "obj-5-6",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-5-7": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-5-7",
       "fingerprint": "5866e0c2e493f2c1b8134c2ad7451bc4",
       "inputs": {
@@ -994,12 +1104,15 @@
       },
       "item": "obj-5-7",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
-      "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "problems": [],
+      "request_file": "requests/clep_lesson-v1-3.json",
+      "status": "accepted"
     },
     "clep_lesson:obj-6-1": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-6-1",
       "fingerprint": "f3549f2aacc54039a559bce7bbcfcf80",
       "inputs": {
@@ -1017,10 +1130,12 @@
       },
       "item": "obj-6-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
-      "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "problems": [],
+      "request_file": "requests/clep_lesson-v1-3.json",
+      "status": "accepted"
     },
     "clep_lesson:obj-6-2": {
       "batch": "ffa51893-cf89-414c-b138-96a90fafa6fa",
@@ -1047,6 +1162,7 @@
       "status": "accepted"
     },
     "clep_lesson:obj-6-3": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-6-3",
       "fingerprint": "1f771c7d205fa5ce1bf4528dbe2c473b",
       "inputs": {
@@ -1063,12 +1179,15 @@
       },
       "item": "obj-6-3",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-6-4": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-6-4",
       "fingerprint": "b15795dd5d2ebdd783dfd4f7c88b6872",
       "inputs": {
@@ -1085,12 +1204,15 @@
       },
       "item": "obj-6-4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-6-5": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-6-5",
       "fingerprint": "d92fb9316d67cb98b7bc9a047b52adaa",
       "inputs": {
@@ -1107,12 +1229,15 @@
       },
       "item": "obj-6-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-6-6": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-6-6",
       "fingerprint": "7e1ca42f31e3b904844172e1b2716810",
       "inputs": {
@@ -1127,12 +1252,15 @@
       },
       "item": "obj-6-6",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-7-1": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-7-1",
       "fingerprint": "18acd03ddd5c9024d76b6ea05355cc39",
       "inputs": {
@@ -1148,12 +1276,15 @@
       },
       "item": "obj-7-1",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-7-2": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-7-2",
       "fingerprint": "df517bf4777ae66c3a56972987f4cd54",
       "inputs": {
@@ -1169,12 +1300,15 @@
       },
       "item": "obj-7-2",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-7-3": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-7-3",
       "fingerprint": "42e020d2014e3d7c79af38d163cf04cf",
       "inputs": {
@@ -1190,12 +1324,15 @@
       },
       "item": "obj-7-3",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
-      "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "problems": [],
+      "request_file": "requests/clep_lesson-v1-3.json",
+      "status": "accepted"
     },
     "clep_lesson:obj-7-4": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-7-4",
       "fingerprint": "837e0cfe47c7f0e1859256a605edcfd2",
       "inputs": {
@@ -1211,12 +1348,15 @@
       },
       "item": "obj-7-4",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
-      "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "problems": [],
+      "request_file": "requests/clep_lesson-v1-3.json",
+      "status": "accepted"
     },
     "clep_lesson:obj-7-5": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-7-5",
       "fingerprint": "0dcc9292fe80ab5643d58382d74cf2eb",
       "inputs": {
@@ -1232,12 +1372,15 @@
       },
       "item": "obj-7-5",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-7-6": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-7-6",
       "fingerprint": "453fa0db7839721c03298426b1ce4c4f",
       "inputs": {
@@ -1253,12 +1396,15 @@
       },
       "item": "obj-7-6",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "clep_lesson:obj-7-7": {
+      "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
       "custom_id": "clep_lesson-v1-obj-7-7",
       "fingerprint": "9de96ab29ab3b34b2d8594de94582966",
       "inputs": {
@@ -1276,10 +1422,12 @@
       },
       "item": "obj-7-7",
       "model": "claude-sonnet-5-5",
+      "model_used": "claude-sonnet-5-5",
       "pack": "clep_lesson",
       "pack_version": 1,
+      "problems": [],
       "request_file": "requests/clep_lesson-v1-2.json",
-      "status": "pending"
+      "status": "accepted"
     },
     "concept_map:clep-college-mathematics": {
       "batch": "51dc7aa1-6aca-43d6-90cf-57f83bd9ead0",

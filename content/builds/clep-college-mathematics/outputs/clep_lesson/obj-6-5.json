@@ -1,0 +1,455 @@
+{
+  "item": "obj-6-5",
+  "output": {
+    "title": "Union, Intersection and Complement of Sets",
+    "description": "Combine sets with union, intersection and complement, and shade or read the matching Venn diagram regions.",
+    "emoji": "🔵",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Union",
+        "definition": "The union $A \\cup B$ is the set of elements that are in A, in B, or in both.",
+        "concept_slug": "math-set-union-intersection"
+      },
+      {
+        "term": "Intersection",
+        "definition": "The intersection $A \\cap B$ is the set of elements that are in both A and B.",
+        "concept_slug": "math-set-union-intersection"
+      },
+      {
+        "term": "Universal set",
+        "definition": "The universal set $U$ is the set of all elements being considered in a problem.",
+        "concept_slug": "math-set-complement"
+      },
+      {
+        "term": "Complement",
+        "definition": "The complement $A'$ is the set of elements in $U$ that are not in A.",
+        "concept_slug": "math-set-complement"
+      },
+      {
+        "term": "Venn region",
+        "definition": "A part of a Venn diagram, such as the overlap of two circles, that stands for a set expression.",
+        "concept_slug": "math-venn-region-shading"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Union and intersection",
+        "text": "A set is a collection of items, written in braces like $\\{1,2,3\\}$. The **union** $A \\cup B$ means \"A or B\": put every element from either set together. Write each element only once.\n\nThe **intersection** $A \\cap B$ means \"A and B\": keep only the elements that appear in both sets. If nothing is shared, the intersection is empty, written $\\emptyset$.\n\nSteps for listed sets:\n1. Write out both sets.\n2. For union, list everything from both, no repeats.\n3. For intersection, list only the shared elements.\n\nFor sets in words, think of the rule. If A is students who take math and B is students who take art, then $A \\cup B$ is students taking math or art (or both), and $A \\cap B$ is students taking both."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Union and intersection",
+        "text": "Let $A=\\{1,2,3,4,5\\}$ and $B=\\{4,5,6,7\\}$.\n\n1. Union: combine all, no repeats: $A \\cup B=\\{1,2,3,4,5,6,7\\}$.\n2. Intersection: shared elements are 4 and 5: $A \\cap B=\\{4,5\\}$.\n\nAnswer: union is $\\{1,2,3,4,5,6,7\\}$, intersection is $\\{4,5\\}$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Complement",
+        "text": "The **universal set** $U$ is everything we are talking about in the problem. The **complement** of A, written $A'$, is everything in $U$ that is not in A.\n\nSteps:\n1. Write out $U$.\n2. Cross out the elements that are in A.\n3. What is left is $A'$.\n\nIn words: if $U$ is all employees and A is employees who work full time, then $A'$ is employees who do not work full time. Always use the universal set given. A complement changes if $U$ changes."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Complement",
+        "text": "Let $U=\\{1,2,3,4,5,6,7,8\\}$ and $A=\\{2,4,6,8\\}$.\n\n1. Start with $U$.\n2. Remove 2, 4, 6, 8.\n3. Left: 1, 3, 5, 7.\n\nAnswer: $A'=\\{1,3,5,7\\}$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Combining several operations",
+        "text": "Expressions can mix operations, like $(A \\cup B)'$. Work in this order:\n1. Do what is in parentheses first.\n2. Then apply any complement to that result.\n3. A complement mark right after a single letter, as in $A'$, applies to that letter only. So $A' \\cap B$ means: find $A'$ first, then intersect with B.\n\nWrite each intermediate set down so you do not lose track."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Several operations",
+        "text": "Let $U=\\{1,2,3,4,5,6,7,8\\}$, $A=\\{1,2,3,4\\}$, $B=\\{3,4,5,6\\}$. Find $(A \\cup B)'$ and $A' \\cap B$.\n\n1. $A \\cup B=\\{1,2,3,4,5,6\\}$.\n2. Complement: $(A \\cup B)'=\\{7,8\\}$.\n3. $A'=\\{5,6,7,8\\}$.\n4. $A' \\cap B$: shared with $\\{3,4,5,6\\}$ gives $\\{5,6\\}$.\n\nAnswer: $\\{7,8\\}$ and $\\{5,6\\}$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Shading and reading Venn regions",
+        "text": "A Venn diagram is a rectangle for $U$ with overlapping circles for sets. In a two-circle diagram there are four regions: only A, both (the overlap), only B, and outside both.\n\n- $A \\cup B$: both circles entirely.\n- $A \\cap B$: only the overlap.\n- $A'$: everything outside circle A, including the part of B not in A.\n- $(A \\cup B)'$: only the area outside both circles.\n\nFor three circles A, B, C there are eight regions. Build the shading step by step: shade each part of the expression separately, then combine. For union, shade what is in either shading. For intersection, keep only the area shaded in both. For $A \\cap (B \\cup C)$, shade B and C together, then keep only the part inside A."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Reading a region",
+        "text": "Which region is $A' \\cap B$ in a two-circle diagram?\n\n1. $A'$ is everything outside circle A.\n2. B is the whole circle B.\n3. The area in both is the part of B outside A.\n\nAnswer: the \"only B\" crescent, the part of circle B that does not overlap A. This is the same set as $B$ minus $A$."
+      },
+      {
+        "kind": "real_world",
+        "title": "Survey results",
+        "text": "A gym surveys 100 members. Let A be members who use the pool and B be members who take classes. If 30 use the pool, 40 take classes and 10 do both, then $A \\cup B$ has $30+40-10=60$ members. The members who do neither are $(A \\cup B)'$, which is $100-60=40$ members."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Operations side by side",
+        "text": "| Symbol | Word | Meaning | Venn region |\n|---|---|---|---|\n| $A \\cup B$ | or | in A or B or both | both circles |\n| $A \\cap B$ | and | in both A and B | overlap |\n| $A'$ | not | in $U$ but not in A | outside circle A |\n| $(A \\cup B)'$ | neither | in neither set | outside both circles |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Mixing up the symbols $\\cup$ and $\\cap$. Remember $\\cup$ looks like a cup that holds everything: union.\n- Listing repeated elements in a union. Write each element once.\n- Forgetting $U$ when finding a complement. Elements not in A but also not in $U$ do not count.\n- Taking $(A \\cup B)'$ as $A' \\cup B'$. Work the parentheses first. These are usually different sets.\n- Shading only the outside of A for $A'$ but leaving out part of circle B. $A'$ includes all of B that is outside A.\n- Reading \"or\" as \"only one\". In math, \"or\" includes both."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key idea",
+        "text": "Union means \"or\" (everything combined), intersection means \"and\" (only the shared part), and complement means \"not in the set\" within $U$. Do parentheses first, then the complement, and build Venn shading one piece at a time."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- $A \\cup B$ holds elements in A or B or both; list each once.\n- $A \\cap B$ holds elements in both.\n- $A'$ is everything in $U$ not in A.\n- In combined expressions, work parentheses first and write each step.\n- In Venn diagrams, shade each part, then combine: union adds shading, intersection keeps overlap of shadings.\n- Sets in words follow the same rules: or, and, not."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-set-union-intersection",
+        "prompt": "Let $A=\\{2,4,6,8\\}$ and $B=\\{4,8,12\\}$. What is $A \\cap B$?",
+        "options": [
+          "$\\{4,8\\}$",
+          "$\\{2,4,6,8,12\\}$",
+          "$\\{2,6,12\\}$",
+          "$\\{4,4,8,8\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The intersection keeps only elements in both sets: 4 and 8. The tempting option $\\{2,4,6,8,12\\}$ is the union.",
+        "misconceptions": [
+          "Found the union instead of the intersection",
+          "Listed elements in only one set",
+          "Listed shared elements twice"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-set-complement",
+        "prompt": "Let $U=\\{1,2,3,4,5,6,7,8,9\\}$ and $A=\\{1,3,5,7,9\\}$. What is $A'$?",
+        "options": [
+          "$\\{2,4,6,8\\}$",
+          "$\\{1,3,5,7,9\\}$",
+          "$\\{2,4,6,8,10\\}$",
+          "$\\{1,2,3,4,5,6,7,8,9\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The complement is what is in $U$ but not in A: 2, 4, 6, 8. Including 10 is wrong because 10 is not in $U$.",
+        "misconceptions": [
+          "Gave A itself",
+          "Added an element that is not in the universal set",
+          "Gave the whole universal set"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-set-operations",
+        "prompt": "Let $U=\\{1,2,3,4,5,6\\}$, $A=\\{1,2,3\\}$, $B=\\{3,4\\}$. What is $(A \\cup B)'$?",
+        "options": [
+          "$\\{5,6\\}$",
+          "$\\{1,2,4,5,6\\}$",
+          "$\\{3\\}$",
+          "$\\{4,5,6\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "$A \\cup B=\\{1,2,3,4\\}$, so its complement in $U$ is $\\{5,6\\}$. The option $\\{4,5,6\\}$ is $A'$ alone, which ignores B.",
+        "misconceptions": [
+          "Removed only the shared element 3",
+          "Found $A \\cap B$",
+          "Found $A'$ and ignored B"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-set-operations",
+        "prompt": "Of 50 students, 20 take French (F) and 15 take Spanish (S), with 5 taking both. How many students are in $(F \\cup S)'$?",
+        "options": [
+          "$20$",
+          "$10$",
+          "$15$",
+          "$30$"
+        ],
+        "correct_index": 0,
+        "explanation": "$F \\cup S$ has $20+15-5=30$ students, so $(F \\cup S)'$ has $50-30=20$. Choosing 15 comes from forgetting to subtract the overlap: the union would be 35, and 50 - 35 = 15.",
+        "misconceptions": [
+          "Found the number outside only part of the union",
+          "Subtracted the overlap twice from the union",
+          "Counted the union rather than its complement"
+        ],
+        "verify": {
+          "expression": "50 - (20 + 15 - 5)",
+          "options": [
+            "20",
+            "10",
+            "15",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-venn-region-shading",
+        "prompt": "In a two-circle Venn diagram of A and B, which region is $A' \\cap B$?",
+        "options": [
+          "The part of B outside A",
+          "The part of A outside B",
+          "Everything outside both circles",
+          "The overlap of A and B"
+        ],
+        "correct_index": 0,
+        "explanation": "$A'$ is everything outside A, and intersecting it with B leaves the part of B that is not in A. The overlap is $A \\cap B$, which is inside A.",
+        "misconceptions": [
+          "Swapped the roles of A and B",
+          "Shaded $(A \\cup B)'$",
+          "Shaded $A \\cap B$"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-venn-region-shading",
+        "prompt": "In a three-circle Venn diagram, which region is $A \\cap (B \\cup C)$?",
+        "options": [
+          "The parts of A that lie inside B or C",
+          "All of A, B and C",
+          "The part where all three circles overlap only",
+          "The parts of B and C outside A"
+        ],
+        "correct_index": 0,
+        "explanation": "$B \\cup C$ covers both circles B and C. Keeping only what is also in A leaves the parts of A that touch B or C, which includes the triple overlap. The triple overlap alone is too small.",
+        "misconceptions": [
+          "Shaded the full union of the circles",
+          "Kept only the center where all three meet",
+          "Shaded the part outside A instead of inside"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "questions[3].explanation: wording said the opposite"
+  ],
+  "raw_output": {
+    "title": "Union, Intersection and Complement of Sets",
+    "description": "Combine sets with union, intersection and complement, and shade or read the matching Venn diagram regions.",
+    "emoji": "🔵",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Union",
+        "definition": "The union $A \\cup B$ is the set of elements that are in A, in B, or in both.",
+        "concept_slug": "math-set-union-intersection"
+      },
+      {
+        "term": "Intersection",
+        "definition": "The intersection $A \\cap B$ is the set of elements that are in both A and B.",
+        "concept_slug": "math-set-union-intersection"
+      },
+      {
+        "term": "Universal set",
+        "definition": "The universal set $U$ is the set of all elements being considered in a problem.",
+        "concept_slug": "math-set-complement"
+      },
+      {
+        "term": "Complement",
+        "definition": "The complement $A'$ is the set of elements in $U$ that are not in A.",
+        "concept_slug": "math-set-complement"
+      },
+      {
+        "term": "Venn region",
+        "definition": "A part of a Venn diagram, such as the overlap of two circles, that stands for a set expression.",
+        "concept_slug": "math-venn-region-shading"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Union and intersection",
+        "text": "A set is a collection of items, written in braces like $\\{1,2,3\\}$. The **union** $A \\cup B$ means \"A or B\": put every element from either set together. Write each element only once.\n\nThe **intersection** $A \\cap B$ means \"A and B\": keep only the elements that appear in both sets. If nothing is shared, the intersection is empty, written $\\emptyset$.\n\nSteps for listed sets:\n1. Write out both sets.\n2. For union, list everything from both, no repeats.\n3. For intersection, list only the shared elements.\n\nFor sets in words, think of the rule. If A is students who take math and B is students who take art, then $A \\cup B$ is students taking math or art (or both), and $A \\cap B$ is students taking both."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Union and intersection",
+        "text": "Let $A=\\{1,2,3,4,5\\}$ and $B=\\{4,5,6,7\\}$.\n\n1. Union: combine all, no repeats: $A \\cup B=\\{1,2,3,4,5,6,7\\}$.\n2. Intersection: shared elements are 4 and 5: $A \\cap B=\\{4,5\\}$.\n\nAnswer: union is $\\{1,2,3,4,5,6,7\\}$, intersection is $\\{4,5\\}$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Complement",
+        "text": "The **universal set** $U$ is everything we are talking about in the problem. The **complement** of A, written $A'$, is everything in $U$ that is not in A.\n\nSteps:\n1. Write out $U$.\n2. Cross out the elements that are in A.\n3. What is left is $A'$.\n\nIn words: if $U$ is all employees and A is employees who work full time, then $A'$ is employees who do not work full time. Always use the universal set given. A complement changes if $U$ changes."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Complement",
+        "text": "Let $U=\\{1,2,3,4,5,6,7,8\\}$ and $A=\\{2,4,6,8\\}$.\n\n1. Start with $U$.\n2. Remove 2, 4, 6, 8.\n3. Left: 1, 3, 5, 7.\n\nAnswer: $A'=\\{1,3,5,7\\}$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Combining several operations",
+        "text": "Expressions can mix operations, like $(A \\cup B)'$. Work in this order:\n1. Do what is in parentheses first.\n2. Then apply any complement to that result.\n3. A complement mark right after a single letter, as in $A'$, applies to that letter only. So $A' \\cap B$ means: find $A'$ first, then intersect with B.\n\nWrite each intermediate set down so you do not lose track."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Several operations",
+        "text": "Let $U=\\{1,2,3,4,5,6,7,8\\}$, $A=\\{1,2,3,4\\}$, $B=\\{3,4,5,6\\}$. Find $(A \\cup B)'$ and $A' \\cap B$.\n\n1. $A \\cup B=\\{1,2,3,4,5,6\\}$.\n2. Complement: $(A \\cup B)'=\\{7,8\\}$.\n3. $A'=\\{5,6,7,8\\}$.\n4. $A' \\cap B$: shared with $\\{3,4,5,6\\}$ gives $\\{5,6\\}$.\n\nAnswer: $\\{7,8\\}$ and $\\{5,6\\}$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Shading and reading Venn regions",
+        "text": "A Venn diagram is a rectangle for $U$ with overlapping circles for sets. In a two-circle diagram there are four regions: only A, both (the overlap), only B, and outside both.\n\n- $A \\cup B$: both circles entirely.\n- $A \\cap B$: only the overlap.\n- $A'$: everything outside circle A, including the part of B not in A.\n- $(A \\cup B)'$: only the area outside both circles.\n\nFor three circles A, B, C there are eight regions. Build the shading step by step: shade each part of the expression separately, then combine. For union, shade what is in either shading. For intersection, keep only the area shaded in both. For $A \\cap (B \\cup C)$, shade B and C together, then keep only the part inside A."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Reading a region",
+        "text": "Which region is $A' \\cap B$ in a two-circle diagram?\n\n1. $A'$ is everything outside circle A.\n2. B is the whole circle B.\n3. The area in both is the part of B outside A.\n\nAnswer: the \"only B\" crescent, the part of circle B that does not overlap A. This is the same set as $B$ minus $A$."
+      },
+      {
+        "kind": "real_world",
+        "title": "Survey results",
+        "text": "A gym surveys 100 members. Let A be members who use the pool and B be members who take classes. If 30 use the pool, 40 take classes and 10 do both, then $A \\cup B$ has $30+40-10=60$ members. The members who do neither are $(A \\cup B)'$, which is $100-60=40$ members."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Operations side by side",
+        "text": "| Symbol | Word | Meaning | Venn region |\n|---|---|---|---|\n| $A \\cup B$ | or | in A or B or both | both circles |\n| $A \\cap B$ | and | in both A and B | overlap |\n| $A'$ | not | in $U$ but not in A | outside circle A |\n| $(A \\cup B)'$ | neither | in neither set | outside both circles |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Mixing up the symbols $\\cup$ and $\\cap$. Remember $\\cup$ looks like a cup that holds everything: union.\n- Listing repeated elements in a union. Write each element once.\n- Forgetting $U$ when finding a complement. Elements not in A but also not in $U$ do not count.\n- Taking $(A \\cup B)'$ as $A' \\cup B'$. Work the parentheses first. These are usually different sets.\n- Shading only the outside of A for $A'$ but leaving out part of circle B. $A'$ includes all of B that is outside A.\n- Reading \"or\" as \"only one\". In math, \"or\" includes both."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key idea",
+        "text": "Union means \"or\" (everything combined), intersection means \"and\" (only the shared part), and complement means \"not in the set\" within $U$. Do parentheses first, then the complement, and build Venn shading one piece at a time."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- $A \\cup B$ holds elements in A or B or both; list each once.\n- $A \\cap B$ holds elements in both.\n- $A'$ is everything in $U$ not in A.\n- In combined expressions, work parentheses first and write each step.\n- In Venn diagrams, shade each part, then combine: union adds shading, intersection keeps overlap of shadings.\n- Sets in words follow the same rules: or, and, not."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-set-union-intersection",
+        "prompt": "Let $A=\\{2,4,6,8\\}$ and $B=\\{4,8,12\\}$. What is $A \\cap B$?",
+        "options": [
+          "$\\{4,8\\}$",
+          "$\\{2,4,6,8,12\\}$",
+          "$\\{2,6,12\\}$",
+          "$\\{4,4,8,8\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The intersection keeps only elements in both sets: 4 and 8. The tempting option $\\{2,4,6,8,12\\}$ is the union.",
+        "misconceptions": [
+          "Found the union instead of the intersection",
+          "Listed elements in only one set",
+          "Listed shared elements twice"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-set-complement",
+        "prompt": "Let $U=\\{1,2,3,4,5,6,7,8,9\\}$ and $A=\\{1,3,5,7,9\\}$. What is $A'$?",
+        "options": [
+          "$\\{2,4,6,8\\}$",
+          "$\\{1,3,5,7,9\\}$",
+          "$\\{2,4,6,8,10\\}$",
+          "$\\{1,2,3,4,5,6,7,8,9\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "The complement is what is in $U$ but not in A: 2, 4, 6, 8. Including 10 is wrong because 10 is not in $U$.",
+        "misconceptions": [
+          "Gave A itself",
+          "Added an element that is not in the universal set",
+          "Gave the whole universal set"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-set-operations",
+        "prompt": "Let $U=\\{1,2,3,4,5,6\\}$, $A=\\{1,2,3\\}$, $B=\\{3,4\\}$. What is $(A \\cup B)'$?",
+        "options": [
+          "$\\{5,6\\}$",
+          "$\\{1,2,4,5,6\\}$",
+          "$\\{3\\}$",
+          "$\\{4,5,6\\}$"
+        ],
+        "correct_index": 0,
+        "explanation": "$A \\cup B=\\{1,2,3,4\\}$, so its complement in $U$ is $\\{5,6\\}$. The option $\\{4,5,6\\}$ is $A'$ alone, which ignores B.",
+        "misconceptions": [
+          "Removed only the shared element 3",
+          "Found $A \\cap B$",
+          "Found $A'$ and ignored B"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-combined-set-operations",
+        "prompt": "Of 50 students, 20 take French (F) and 15 take Spanish (S), with 5 taking both. How many students are in $(F \\cup S)'$?",
+        "options": [
+          "$20$",
+          "$10$",
+          "$15$",
+          "$30$"
+        ],
+        "correct_index": 0,
+        "explanation": "$F \\cup S$ has $20+15-5=30$ students, so $(F \\cup S)'$ has $50-30=20$. Choosing 15 would come from forgetting to subtract overlap incorrectly, giving 35 in the union.",
+        "misconceptions": [
+          "Found the number outside only part of the union",
+          "Subtracted the overlap twice from the union",
+          "Counted the union rather than its complement"
+        ],
+        "verify": {
+          "expression": "50 - (20 + 15 - 5)",
+          "options": [
+            "20",
+            "10",
+            "15",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-venn-region-shading",
+        "prompt": "In a two-circle Venn diagram of A and B, which region is $A' \\cap B$?",
+        "options": [
+          "The part of B outside A",
+          "The part of A outside B",
+          "Everything outside both circles",
+          "The overlap of A and B"
+        ],
+        "correct_index": 0,
+        "explanation": "$A'$ is everything outside A, and intersecting it with B leaves the part of B that is not in A. The overlap is $A \\cap B$, which is inside A.",
+        "misconceptions": [
+          "Swapped the roles of A and B",
+          "Shaded $(A \\cup B)'$",
+          "Shaded $A \\cap B$"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-venn-region-shading",
+        "prompt": "In a three-circle Venn diagram, which region is $A \\cap (B \\cup C)$?",
+        "options": [
+          "The parts of A that lie inside B or C",
+          "All of A, B and C",
+          "The part where all three circles overlap only",
+          "The parts of B and C outside A"
+        ],
+        "correct_index": 0,
+        "explanation": "$B \\cup C$ covers both circles B and C. Keeping only what is also in A leaves the parts of A that touch B or C, which includes the triple overlap. The triple overlap alone is too small.",
+        "misconceptions": [
+          "Shaded the full union of the circles",
+          "Kept only the center where all three meet",
+          "Shaded the part outside A instead of inside"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "d92fb9316d67cb98b7bc9a047b52adaa",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

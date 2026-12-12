@@ -1,0 +1,402 @@
+{
+  "item": "obj-6-6",
+  "output": {
+    "title": "Counting with Venn Diagrams",
+    "description": "You will be able to fill in two- and three-circle Venn diagrams from partial counts and answer survey questions such as how many chose one option but not another.",
+    "emoji": "🔵",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Universal set",
+        "definition": "The whole group of people or things being counted, including those in no circle.",
+        "concept_slug": "math-two-set-venn-problems"
+      },
+      {
+        "term": "Intersection",
+        "definition": "The overlap of two sets: the items that are in both sets.",
+        "concept_slug": "math-two-set-venn-problems"
+      },
+      {
+        "term": "Only region",
+        "definition": "The part of one circle that is outside every other circle.",
+        "concept_slug": "math-two-set-venn-problems"
+      },
+      {
+        "term": "Union",
+        "definition": "All items that are in at least one of the sets.",
+        "concept_slug": "math-two-set-venn-problems"
+      },
+      {
+        "term": "Center region",
+        "definition": "The part of a three-circle diagram where all three circles overlap.",
+        "concept_slug": "math-three-set-venn-problems"
+      },
+      {
+        "term": "Exactly two region",
+        "definition": "The part where two circles overlap but the third circle does not.",
+        "concept_slug": "math-three-set-venn-problems"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Two circles: fill the overlap first",
+        "text": "A **Venn diagram** uses circles inside a box. The box is the **universal set**: everyone being counted. Each circle is one group. The **overlap** (intersection) holds people in both groups.\n\nA circle total, like \"40 like tea\", counts the overlap too. So it is split into two parts: the overlap and the tea-only part.\n\nSteps:\n1. Write the overlap count first (the \"both\" number).\n2. Only A = total A − both. Only B = total B − both.\n3. Outside = total in the box − (only A + both + only B).\n4. Read the region the question asks for."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Two-circle survey",
+        "text": "A survey of 100 people: 60 own a car, 45 own a bike, 25 own both. How many own a car but not a bike? How many own neither?\n\n1. Both = 25.\n2. Car only = $60-25=35$.\n3. Bike only = $45-25=20$.\n4. Inside circles = $35+25+20=80$.\n5. Neither = $100-80=20$.\n\nAnswer: 35 own a car but not a bike; 20 own neither."
+      },
+      {
+        "kind": "explanation",
+        "title": "Three circles: start in the center",
+        "text": "With three groups A, B, C, the diagram has 8 regions: the center (all three), three \"exactly two\" regions, three \"only one\" regions, and the outside.\n\nSteps:\n1. Fill the center (in all three) first.\n2. For each pair, exactly-two = pair total − center.\n3. For each circle, only = circle total − center − the two exactly-two parts in that circle.\n4. Outside = box total − everything inside the circles.\n5. Check: all eight regions must add to the box total, and each circle must add to its given total."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Three-circle survey",
+        "text": "Of 80 students, 30 take Math (M), 28 take Art (A), 25 take Music (U). 10 take M and A, 8 take M and U, 6 take A and U, and 4 take all three. How many take Math only? How many take none?\n\n1. Center = 4.\n2. M and A only = $10-4=6$. M and U only = $8-4=4$. A and U only = $6-4=2$.\n3. Math only = $30-4-6-4=16$.\n4. Art only = $28-4-6-2=16$.\n5. Music only = $25-4-4-2=15$.\n6. Inside = $16+16+15+6+4+2+4=63$.\n7. None = $80-63=17$.\n\nAnswer: 16 take Math only; 17 take none."
+      },
+      {
+        "kind": "real_world",
+        "title": "Planning a store survey",
+        "text": "A shop asks 50 customers if they buy coffee, tea, or both. 30 buy coffee, 25 buy tea, and 8 buy neither. Customers buying something = $50-8=42$. Both = $30+25-42=13$. So coffee only is $30-13=17$. The shop learns that 17 customers buy coffee but not tea."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Where each number goes",
+        "text": "| Region | How to find it |\n|---|---|\n| Both (two circles) | Given, or total A + total B − union |\n| A only | Total A − both |\n| Exactly two (three circles) | Pair total − center |\n| One only (three circles) | Circle total − center − its two exactly-two parts |\n| Outside | Box total − all inside circle regions |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Writing a circle total in its only-part. The total includes the overlap, so subtract the overlap.\n- Subtracting only the pair total from a circle in three-circle problems. You must also remove the center; pair totals include the center.\n- Forgetting the outside region. Subtract from the box total.\n- Starting with the outside or only parts. Start from the center and work outward.\n- Skipping the check. Add all regions and compare to the total."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Fill the innermost overlap first, then subtract outward, since every total includes the overlaps inside it. Finish by checking that all regions add to the total."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Two circles: both first, then only parts, then outside.\n- Only A = total A − both.\n- Three circles: center, then exactly-two parts, then only parts, then outside.\n- Exactly two = pair total − center.\n- Check that the regions add to the whole group."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "Of 70 people, 40 like soup, 30 like salad, and 12 like both. How many like soup but not salad?",
+        "options": [
+          "28",
+          "18",
+          "40",
+          "52"
+        ],
+        "correct_index": 0,
+        "explanation": "Soup only = 40 − 12 = 28. Choosing 40 ignores that the soup total includes the 12 who like both.",
+        "misconceptions": [
+          "Used the whole soup total",
+          "Found salad only (30 − 12)",
+          "Added soup total and both"
+        ],
+        "verify": {
+          "expression": "40-12",
+          "options": [
+            "28",
+            "18",
+            "40",
+            "52"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "In a group of 60, 35 play chess and 25 play checkers. 10 play both. How many play neither?",
+        "options": [
+          "10",
+          "20",
+          "25",
+          "30"
+        ],
+        "correct_index": 0,
+        "explanation": "Union = 35 + 25 − 10 = 50, so neither = 60 − 50 = 10. Answering 20 comes from using 40 for the union, subtracting the 10 who play both twice.",
+        "misconceptions": [
+          "Used 60 − 40 without correct overlap handling",
+          "Subtracted the overlap twice",
+          "Subtracted only chess players"
+        ],
+        "verify": {
+          "expression": "60-(35+25-10)",
+          "options": [
+            "10",
+            "20",
+            "25",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "In a survey, 20 like A, 6 like A and B, 5 like A and C, and 2 like all three. How many like A only if no other limits apply?",
+        "options": [
+          "11",
+          "9",
+          "13",
+          "7"
+        ],
+        "correct_index": 0,
+        "explanation": "A and B only = 4, A and C only = 3, center = 2. A only = 20 − 2 − 4 − 3 = 11. Choosing 9 subtracts 6 and 5 but adds back nothing for the center: 20−11=9.",
+        "misconceptions": [
+          "Subtracted both pair totals without adding back the center",
+          "Subtracted pair totals and center again",
+          "Subtracted only the center and one pair"
+        ],
+        "verify": {
+          "expression": "20-2-(6-2)-(5-2)",
+          "options": [
+            "11",
+            "9",
+            "13",
+            "7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "Of 50 people, 15 have cats only, 10 have dogs only, 5 have birds only, 6 have exactly cats and dogs, 3 have exactly cats and birds, 2 have exactly dogs and birds, and 4 have all three. How many have none?",
+        "options": [
+          "5",
+          "9",
+          "4",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "Inside = 15+10+5+6+3+2+4 = 45, so none = 50 − 45 = 5. Leaving out the center 4 gives 9.",
+        "misconceptions": [
+          "Forgot to add the center region",
+          "Counted only the center as the inside",
+          "Subtracted an extra region"
+        ],
+        "verify": {
+          "expression": "50-(15+10+5+6+3+2+4)",
+          "options": [
+            "5",
+            "9",
+            "4",
+            "1"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[4].text: the 8 who buy neither are not reached either",
+    "questions[1].explanation: garbled explanation"
+  ],
+  "raw_output": {
+    "title": "Counting with Venn Diagrams",
+    "description": "You will be able to fill in two- and three-circle Venn diagrams from partial counts and answer survey questions such as how many chose one option but not another.",
+    "emoji": "🔵",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Universal set",
+        "definition": "The whole group of people or things being counted, including those in no circle.",
+        "concept_slug": "math-two-set-venn-problems"
+      },
+      {
+        "term": "Intersection",
+        "definition": "The overlap of two sets: the items that are in both sets.",
+        "concept_slug": "math-two-set-venn-problems"
+      },
+      {
+        "term": "Only region",
+        "definition": "The part of one circle that is outside every other circle.",
+        "concept_slug": "math-two-set-venn-problems"
+      },
+      {
+        "term": "Union",
+        "definition": "All items that are in at least one of the sets.",
+        "concept_slug": "math-two-set-venn-problems"
+      },
+      {
+        "term": "Center region",
+        "definition": "The part of a three-circle diagram where all three circles overlap.",
+        "concept_slug": "math-three-set-venn-problems"
+      },
+      {
+        "term": "Exactly two region",
+        "definition": "The part where two circles overlap but the third circle does not.",
+        "concept_slug": "math-three-set-venn-problems"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Two circles: fill the overlap first",
+        "text": "A **Venn diagram** uses circles inside a box. The box is the **universal set**: everyone being counted. Each circle is one group. The **overlap** (intersection) holds people in both groups.\n\nA circle total, like \"40 like tea\", counts the overlap too. So it is split into two parts: the overlap and the tea-only part.\n\nSteps:\n1. Write the overlap count first (the \"both\" number).\n2. Only A = total A − both. Only B = total B − both.\n3. Outside = total in the box − (only A + both + only B).\n4. Read the region the question asks for."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Two-circle survey",
+        "text": "A survey of 100 people: 60 own a car, 45 own a bike, 25 own both. How many own a car but not a bike? How many own neither?\n\n1. Both = 25.\n2. Car only = $60-25=35$.\n3. Bike only = $45-25=20$.\n4. Inside circles = $35+25+20=80$.\n5. Neither = $100-80=20$.\n\nAnswer: 35 own a car but not a bike; 20 own neither."
+      },
+      {
+        "kind": "explanation",
+        "title": "Three circles: start in the center",
+        "text": "With three groups A, B, C, the diagram has 8 regions: the center (all three), three \"exactly two\" regions, three \"only one\" regions, and the outside.\n\nSteps:\n1. Fill the center (in all three) first.\n2. For each pair, exactly-two = pair total − center.\n3. For each circle, only = circle total − center − the two exactly-two parts in that circle.\n4. Outside = box total − everything inside the circles.\n5. Check: all eight regions must add to the box total, and each circle must add to its given total."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Three-circle survey",
+        "text": "Of 80 students, 30 take Math (M), 28 take Art (A), 25 take Music (U). 10 take M and A, 8 take M and U, 6 take A and U, and 4 take all three. How many take Math only? How many take none?\n\n1. Center = 4.\n2. M and A only = $10-4=6$. M and U only = $8-4=4$. A and U only = $6-4=2$.\n3. Math only = $30-4-6-4=16$.\n4. Art only = $28-4-6-2=16$.\n5. Music only = $25-4-4-2=15$.\n6. Inside = $16+16+15+6+4+2+4=63$.\n7. None = $80-63=17$.\n\nAnswer: 16 take Math only; 17 take none."
+      },
+      {
+        "kind": "real_world",
+        "title": "Planning a store survey",
+        "text": "A shop asks 50 customers if they buy coffee, tea, or both. 30 buy coffee, 25 buy tea, and 8 buy neither. Customers buying something = $50-8=42$. Both = $30+25-42=13$. So coffee only is $30-13=17$. The shop learns that 17 customers would not be reached by a tea promotion."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Where each number goes",
+        "text": "| Region | How to find it |\n|---|---|\n| Both (two circles) | Given, or total A + total B − union |\n| A only | Total A − both |\n| Exactly two (three circles) | Pair total − center |\n| One only (three circles) | Circle total − center − its two exactly-two parts |\n| Outside | Box total − all inside circle regions |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Writing a circle total in its only-part. The total includes the overlap, so subtract the overlap.\n- Subtracting only the pair total from a circle in three-circle problems. You must also remove the center; pair totals include the center.\n- Forgetting the outside region. Subtract from the box total.\n- Starting with the outside or only parts. Start from the center and work outward.\n- Skipping the check. Add all regions and compare to the total."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Fill the innermost overlap first, then subtract outward, since every total includes the overlaps inside it. Finish by checking that all regions add to the total."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Two circles: both first, then only parts, then outside.\n- Only A = total A − both.\n- Three circles: center, then exactly-two parts, then only parts, then outside.\n- Exactly two = pair total − center.\n- Check that the regions add to the whole group."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "Of 70 people, 40 like soup, 30 like salad, and 12 like both. How many like soup but not salad?",
+        "options": [
+          "28",
+          "18",
+          "40",
+          "52"
+        ],
+        "correct_index": 0,
+        "explanation": "Soup only = 40 − 12 = 28. Choosing 40 ignores that the soup total includes the 12 who like both.",
+        "misconceptions": [
+          "Used the whole soup total",
+          "Found salad only (30 − 12)",
+          "Added soup total and both"
+        ],
+        "verify": {
+          "expression": "40-12",
+          "options": [
+            "28",
+            "18",
+            "40",
+            "52"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-two-set-venn-problems",
+        "prompt": "In a group of 60, 35 play chess and 25 play checkers. 10 play both. How many play neither?",
+        "options": [
+          "10",
+          "20",
+          "25",
+          "30"
+        ],
+        "correct_index": 0,
+        "explanation": "Union = 35 + 25 − 10 = 50, so neither = 60 − 50 = 10. Answering 20 subtracts 35+25 minus nothing wrongly: 60 − 35 − 25 + ... is not it; 20 would come from using only 40.",
+        "misconceptions": [
+          "Used 60 − 40 without correct overlap handling",
+          "Subtracted the overlap twice",
+          "Subtracted only chess players"
+        ],
+        "verify": {
+          "expression": "60-(35+25-10)",
+          "options": [
+            "10",
+            "20",
+            "25",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "In a survey, 20 like A, 6 like A and B, 5 like A and C, and 2 like all three. How many like A only if no other limits apply?",
+        "options": [
+          "11",
+          "9",
+          "13",
+          "7"
+        ],
+        "correct_index": 0,
+        "explanation": "A and B only = 4, A and C only = 3, center = 2. A only = 20 − 2 − 4 − 3 = 11. Choosing 9 subtracts 6 and 5 but adds back nothing for the center: 20−11=9.",
+        "misconceptions": [
+          "Subtracted both pair totals without adding back the center",
+          "Subtracted pair totals and center again",
+          "Subtracted only the center and one pair"
+        ],
+        "verify": {
+          "expression": "20-2-(6-2)-(5-2)",
+          "options": [
+            "11",
+            "9",
+            "13",
+            "7"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-three-set-venn-problems",
+        "prompt": "Of 50 people, 15 have cats only, 10 have dogs only, 5 have birds only, 6 have exactly cats and dogs, 3 have exactly cats and birds, 2 have exactly dogs and birds, and 4 have all three. How many have none?",
+        "options": [
+          "5",
+          "9",
+          "4",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "Inside = 15+10+5+6+3+2+4 = 45, so none = 50 − 45 = 5. Leaving out the center 4 gives 9.",
+        "misconceptions": [
+          "Forgot to add the center region",
+          "Counted only the center as the inside",
+          "Subtracted an extra region"
+        ],
+        "verify": {
+          "expression": "50-(15+10+5+6+3+2+4)",
+          "options": [
+            "5",
+            "9",
+            "4",
+            "1"
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "7e1ca42f31e3b904844172e1b2716810",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

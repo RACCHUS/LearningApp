@@ -1,0 +1,400 @@
+{
+  "item": "obj-7-4",
+  "output": {
+    "title": "Primes and Prime Factorization",
+    "description": "Tell prime from composite numbers, write any whole number as a product of primes, and use that to find the GCF and LCM in word problems.",
+    "emoji": "🔢",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "prime number",
+        "definition": "A whole number greater than 1 whose only factors are 1 and itself.",
+        "concept_slug": "math-primes-composites"
+      },
+      {
+        "term": "composite number",
+        "definition": "A whole number greater than 1 that has more than two factors.",
+        "concept_slug": "math-primes-composites"
+      },
+      {
+        "term": "prime factorization",
+        "definition": "A way of writing a whole number greater than 1 as a product of primes.",
+        "concept_slug": "alg-divisibility-primes"
+      },
+      {
+        "term": "Fundamental Theorem of Arithmetic",
+        "definition": "Every whole number greater than 1 is a product of primes in exactly one way, apart from the order.",
+        "concept_slug": "alg-divisibility-primes"
+      },
+      {
+        "term": "greatest common factor (GCF)",
+        "definition": "The largest number that divides evenly into every number in a group.",
+        "concept_slug": "math-gcf-lcm-from-primes"
+      },
+      {
+        "term": "least common multiple (LCM)",
+        "definition": "The smallest positive number that every number in a group divides into evenly.",
+        "concept_slug": "math-gcf-lcm-from-primes"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Primes and composites",
+        "text": "A **factor** of a number divides into it with no remainder. A **prime** has exactly two factors: 1 and itself. A **composite** has more than two factors.\n\nExamples: $7$ is prime (factors 1, 7). $12$ is composite (factors 1, 2, 3, 4, 6, 12). The number $1$ has only one factor, so it is neither prime nor composite. The number $2$ is the only even prime.\n\nTo test whether a number is prime:\n1. If it is 1, it is not prime.\n2. Try dividing by the primes 2, 3, 5, 7, 11, ... in order.\n3. Stop when you reach a prime whose square is bigger than the number.\n4. If none divided evenly, the number is prime."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Is 91 prime?",
+        "text": "1. $2$: 91 is odd, no.\n2. $3$: digits sum $9+1=10$, not a multiple of 3, no.\n3. $5$: it does not end in 0 or 5, no.\n4. $7$: $7\\times 13=91$, yes.\n\nSo 91 has a factor other than 1 and itself. **91 is composite.** (Try $97$: not divisible by 2, 3, 5, 7, and $11^2=121>97$, so 97 is prime.)"
+      },
+      {
+        "kind": "explanation",
+        "title": "Prime factorization",
+        "text": "The **Fundamental Theorem of Arithmetic** says every whole number greater than 1 is a product of primes in only one way (the order does not matter). Writing it is called the **prime factorization**.\n\nMethod (factor tree):\n1. Split the number into any two factors.\n2. Keep splitting each composite factor.\n3. Stop when every branch is prime.\n4. Write the primes as a product, using exponents for repeats, such as $2^3$.\n\nDivisibility tips: by 2 if the last digit is even; by 3 if the digit sum is a multiple of 3; by 5 if it ends in 0 or 5."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Factor 360",
+        "text": "1. $360 = 36\\times 10$.\n2. $36 = 6\\times 6 = 2\\cdot3\\cdot2\\cdot3$.\n3. $10 = 2\\cdot 5$.\n4. Collect: three 2s, two 3s, one 5.\n\n$$360 = 2^3\\cdot 3^2\\cdot 5$$\n\nCheck: $8\\cdot 9\\cdot 5=360$. Starting with a different split, such as $360 = 8\\times 45$, gives the same primes."
+      },
+      {
+        "kind": "explanation",
+        "title": "GCF and LCM from prime factorizations",
+        "text": "Write each number as a product of primes with exponents.\n\n**GCF:** take only the primes that appear in all the numbers, each with its **smallest** exponent, and multiply.\n\n**LCM:** take every prime that appears in any number, each with its **largest** exponent, and multiply.\n\nUse the GCF for splitting things into equal groups. Use the LCM for \"when will these happen together again?\" problems."
+      },
+      {
+        "kind": "worked_example",
+        "title": "GCF and LCM of 360 and 84",
+        "text": "1. $360=2^3\\cdot3^2\\cdot5$ and $84=2^2\\cdot3\\cdot7$.\n2. GCF: shared primes are 2 and 3. Smallest exponents: $2^2$ and $3^1$. GCF $=4\\cdot3=12$.\n3. LCM: all primes 2, 3, 5, 7 with largest exponents: $2^3\\cdot3^2\\cdot5\\cdot7=8\\cdot9\\cdot35=2520$.\n\n**GCF = 12, LCM = 2520.**"
+      },
+      {
+        "kind": "real_world",
+        "title": "Schedules and grouping",
+        "text": "One bus comes every 12 minutes and another every 18 minutes. They leave together at 8:00. When do they next leave together?\n\n$12=2^2\\cdot3$ and $18=2\\cdot3^2$. LCM $=2^2\\cdot3^2=36$. They leave together again after 36 minutes, at 8:36.\n\nGrouping: 24 apples and 36 oranges are packed into identical bags with nothing left over. The most bags is the GCF: $24=2^3\\cdot3$, $36=2^2\\cdot3^2$, GCF $=2^2\\cdot3=12$ bags."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "GCF versus LCM",
+        "text": "| | GCF | LCM |\n|---|---|---|\n| Primes used | Only those shared by all | All primes that appear |\n| Exponent used | Smallest | Largest |\n| Size | At most the smallest number | At least the largest number |\n| Typical question | Equal groups, biggest piece | When again together |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Calling 1 prime. It has only one factor, so it is not prime.\n- Calling 2 not prime, or thinking all odd numbers are prime. 2 is prime, and 9, 15, 21 are odd and composite.\n- Stopping a factor tree at a composite such as 4 or 9. Keep going until every factor is prime.\n- Mixing up the exponent rule: smallest for GCF, largest for LCM.\n- Multiplying the numbers to get the LCM. That gives a common multiple, but often not the least one."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Every whole number greater than 1 has exactly one prime factorization. Compare factorizations: smallest shared exponents give the GCF, largest exponents of all primes give the LCM."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A prime has exactly two factors; a composite has more; 1 is neither.\n- Test primes by dividing by primes until the prime squared exceeds the number.\n- Use a factor tree to write a number as a product of primes with exponents.\n- GCF: shared primes, smallest exponents.\n- LCM: all primes, largest exponents.\n- GCF fits equal grouping problems; LCM fits repeating schedule problems."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-primes-composites",
+        "prompt": "Which of these numbers is prime?",
+        "options": [
+          "$51$",
+          "$57$",
+          "$53$",
+          "$49$"
+        ],
+        "correct_index": 2,
+        "explanation": "53 is not divisible by 2, 3, 5 or 7, and $11^2>53$, so it is prime. 51 is tempting but $3\\times17=51$.",
+        "misconceptions": [
+          "51 looks prime but equals 3 times 17",
+          "57 looks prime but equals 3 times 19",
+          "49 looks prime but equals 7 times 7"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-divisibility-primes",
+        "prompt": "What is the prime factorization of $180$?",
+        "options": [
+          "$2^2\\cdot3^2\\cdot5$",
+          "$2\\cdot3^2\\cdot10$",
+          "$2^3\\cdot3\\cdot5$",
+          "$2^2\\cdot 3\\cdot 5^2$"
+        ],
+        "correct_index": 0,
+        "explanation": "$180=4\\cdot45=2^2\\cdot3^2\\cdot5$. The option with a factor of 10 is not a prime factorization, because 10 is not prime.",
+        "misconceptions": [
+          "Left a composite number (10) in the factorization",
+          "Miscounted the exponents of 2 and 3",
+          "Used $5^2$ instead of $3^2$"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "For $60=2^2\\cdot3\\cdot5$ and $90=2\\cdot3^2\\cdot5$, what is the GCF?",
+        "options": [
+          "$180$",
+          "$15$",
+          "$60$",
+          "$30$"
+        ],
+        "correct_index": 3,
+        "explanation": "Smallest exponents: $2^1\\cdot3^1\\cdot5=30$. 180 is the LCM, which is the tempting wrong choice.",
+        "misconceptions": [
+          "Found the LCM using largest exponents",
+          "Left out the factor 2",
+          "Picked one of the numbers instead of the common factor"
+        ],
+        "verify": {
+          "expression": "gcd(60,90)",
+          "options": [
+            "180",
+            "15",
+            "60",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "One light blinks every 8 seconds and another every 12 seconds. They blink together now. After how many seconds do they next blink together?",
+        "options": [
+          "$4$",
+          "$96$",
+          "$20$",
+          "$24$"
+        ],
+        "correct_index": 3,
+        "explanation": "$8=2^3$ and $12=2^2\\cdot3$, so LCM $=2^3\\cdot3=24$. 96 is a common multiple but not the least.",
+        "misconceptions": [
+          "Found the GCF instead of the LCM",
+          "Multiplied the two numbers",
+          "Added the two numbers"
+        ],
+        "verify": {
+          "expression": "lcm(8,12)",
+          "options": [
+            "4",
+            "96",
+            "20",
+            "24"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "questions[1].explanation: named the option by a 1-based number",
+    "questions[0].misconceptions[2]: blank note filled",
+    "questions[1].verify: a question about the form of the answer: two options equal 180 on purpose",
+    "questions[1].misconceptions: blank note filled; notes matched to options"
+  ],
+  "raw_output": {
+    "title": "Primes and Prime Factorization",
+    "description": "Tell prime from composite numbers, write any whole number as a product of primes, and use that to find the GCF and LCM in word problems.",
+    "emoji": "🔢",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "prime number",
+        "definition": "A whole number greater than 1 whose only factors are 1 and itself.",
+        "concept_slug": "math-primes-composites"
+      },
+      {
+        "term": "composite number",
+        "definition": "A whole number greater than 1 that has more than two factors.",
+        "concept_slug": "math-primes-composites"
+      },
+      {
+        "term": "prime factorization",
+        "definition": "A way of writing a whole number greater than 1 as a product of primes.",
+        "concept_slug": "alg-divisibility-primes"
+      },
+      {
+        "term": "Fundamental Theorem of Arithmetic",
+        "definition": "Every whole number greater than 1 is a product of primes in exactly one way, apart from the order.",
+        "concept_slug": "alg-divisibility-primes"
+      },
+      {
+        "term": "greatest common factor (GCF)",
+        "definition": "The largest number that divides evenly into every number in a group.",
+        "concept_slug": "math-gcf-lcm-from-primes"
+      },
+      {
+        "term": "least common multiple (LCM)",
+        "definition": "The smallest positive number that every number in a group divides into evenly.",
+        "concept_slug": "math-gcf-lcm-from-primes"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Primes and composites",
+        "text": "A **factor** of a number divides into it with no remainder. A **prime** has exactly two factors: 1 and itself. A **composite** has more than two factors.\n\nExamples: $7$ is prime (factors 1, 7). $12$ is composite (factors 1, 2, 3, 4, 6, 12). The number $1$ has only one factor, so it is neither prime nor composite. The number $2$ is the only even prime.\n\nTo test whether a number is prime:\n1. If it is 1, it is not prime.\n2. Try dividing by the primes 2, 3, 5, 7, 11, ... in order.\n3. Stop when you reach a prime whose square is bigger than the number.\n4. If none divided evenly, the number is prime."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Is 91 prime?",
+        "text": "1. $2$: 91 is odd, no.\n2. $3$: digits sum $9+1=10$, not a multiple of 3, no.\n3. $5$: it does not end in 0 or 5, no.\n4. $7$: $7\\times 13=91$, yes.\n\nSo 91 has a factor other than 1 and itself. **91 is composite.** (Try $97$: not divisible by 2, 3, 5, 7, and $11^2=121>97$, so 97 is prime.)"
+      },
+      {
+        "kind": "explanation",
+        "title": "Prime factorization",
+        "text": "The **Fundamental Theorem of Arithmetic** says every whole number greater than 1 is a product of primes in only one way (the order does not matter). Writing it is called the **prime factorization**.\n\nMethod (factor tree):\n1. Split the number into any two factors.\n2. Keep splitting each composite factor.\n3. Stop when every branch is prime.\n4. Write the primes as a product, using exponents for repeats, such as $2^3$.\n\nDivisibility tips: by 2 if the last digit is even; by 3 if the digit sum is a multiple of 3; by 5 if it ends in 0 or 5."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Factor 360",
+        "text": "1. $360 = 36\\times 10$.\n2. $36 = 6\\times 6 = 2\\cdot3\\cdot2\\cdot3$.\n3. $10 = 2\\cdot 5$.\n4. Collect: three 2s, two 3s, one 5.\n\n$$360 = 2^3\\cdot 3^2\\cdot 5$$\n\nCheck: $8\\cdot 9\\cdot 5=360$. Starting with a different split, such as $360 = 8\\times 45$, gives the same primes."
+      },
+      {
+        "kind": "explanation",
+        "title": "GCF and LCM from prime factorizations",
+        "text": "Write each number as a product of primes with exponents.\n\n**GCF:** take only the primes that appear in all the numbers, each with its **smallest** exponent, and multiply.\n\n**LCM:** take every prime that appears in any number, each with its **largest** exponent, and multiply.\n\nUse the GCF for splitting things into equal groups. Use the LCM for \"when will these happen together again?\" problems."
+      },
+      {
+        "kind": "worked_example",
+        "title": "GCF and LCM of 360 and 84",
+        "text": "1. $360=2^3\\cdot3^2\\cdot5$ and $84=2^2\\cdot3\\cdot7$.\n2. GCF: shared primes are 2 and 3. Smallest exponents: $2^2$ and $3^1$. GCF $=4\\cdot3=12$.\n3. LCM: all primes 2, 3, 5, 7 with largest exponents: $2^3\\cdot3^2\\cdot5\\cdot7=8\\cdot9\\cdot35=2520$.\n\n**GCF = 12, LCM = 2520.**"
+      },
+      {
+        "kind": "real_world",
+        "title": "Schedules and grouping",
+        "text": "One bus comes every 12 minutes and another every 18 minutes. They leave together at 8:00. When do they next leave together?\n\n$12=2^2\\cdot3$ and $18=2\\cdot3^2$. LCM $=2^2\\cdot3^2=36$. They leave together again after 36 minutes, at 8:36.\n\nGrouping: 24 apples and 36 oranges are packed into identical bags with nothing left over. The most bags is the GCF: $24=2^3\\cdot3$, $36=2^2\\cdot3^2$, GCF $=2^2\\cdot3=12$ bags."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "GCF versus LCM",
+        "text": "| | GCF | LCM |\n|---|---|---|\n| Primes used | Only those shared by all | All primes that appear |\n| Exponent used | Smallest | Largest |\n| Size | At most the smallest number | At least the largest number |\n| Typical question | Equal groups, biggest piece | When again together |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Calling 1 prime. It has only one factor, so it is not prime.\n- Calling 2 not prime, or thinking all odd numbers are prime. 2 is prime, and 9, 15, 21 are odd and composite.\n- Stopping a factor tree at a composite such as 4 or 9. Keep going until every factor is prime.\n- Mixing up the exponent rule: smallest for GCF, largest for LCM.\n- Multiplying the numbers to get the LCM. That gives a common multiple, but often not the least one."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Every whole number greater than 1 has exactly one prime factorization. Compare factorizations: smallest shared exponents give the GCF, largest exponents of all primes give the LCM."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- A prime has exactly two factors; a composite has more; 1 is neither.\n- Test primes by dividing by primes until the prime squared exceeds the number.\n- Use a factor tree to write a number as a product of primes with exponents.\n- GCF: shared primes, smallest exponents.\n- LCM: all primes, largest exponents.\n- GCF fits equal grouping problems; LCM fits repeating schedule problems."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-primes-composites",
+        "prompt": "Which of these numbers is prime?",
+        "options": [
+          "$51$",
+          "$57$",
+          "$53$",
+          "$49$"
+        ],
+        "correct_index": 2,
+        "explanation": "53 is not divisible by 2, 3, 5 or 7, and $11^2>53$, so it is prime. 51 is tempting but $3\\times17=51$.",
+        "misconceptions": [
+          "51 looks prime but equals 3 times 17",
+          "57 looks prime but equals 3 times 19",
+          ""
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "alg-divisibility-primes",
+        "prompt": "What is the prime factorization of $180$?",
+        "options": [
+          "$2^2\\cdot3^2\\cdot5$",
+          "$2\\cdot3^2\\cdot10$",
+          "$2^3\\cdot3\\cdot5$",
+          "$2^2\\cdot 3\\cdot 5^2$"
+        ],
+        "correct_index": 0,
+        "explanation": "$180=4\\cdot45=2^2\\cdot3^2\\cdot5$. Option 2 contains 10, which is not prime.",
+        "misconceptions": [
+          "",
+          "Left a composite number (10) in the factorization",
+          "Miscounted the exponents of 2 and 3"
+        ],
+        "verify": {
+          "expression": "2**2*3**2*5",
+          "options": [
+            "180",
+            "180",
+            "120",
+            "300"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "For $60=2^2\\cdot3\\cdot5$ and $90=2\\cdot3^2\\cdot5$, what is the GCF?",
+        "options": [
+          "$180$",
+          "$15$",
+          "$60$",
+          "$30$"
+        ],
+        "correct_index": 3,
+        "explanation": "Smallest exponents: $2^1\\cdot3^1\\cdot5=30$. 180 is the LCM, which is the tempting wrong choice.",
+        "misconceptions": [
+          "Found the LCM using largest exponents",
+          "Left out the factor 2",
+          "Picked one of the numbers instead of the common factor"
+        ],
+        "verify": {
+          "expression": "gcd(60,90)",
+          "options": [
+            "180",
+            "15",
+            "60",
+            "30"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-gcf-lcm-from-primes",
+        "prompt": "One light blinks every 8 seconds and another every 12 seconds. They blink together now. After how many seconds do they next blink together?",
+        "options": [
+          "$4$",
+          "$96$",
+          "$20$",
+          "$24$"
+        ],
+        "correct_index": 3,
+        "explanation": "$8=2^3$ and $12=2^2\\cdot3$, so LCM $=2^3\\cdot3=24$. 96 is a common multiple but not the least.",
+        "misconceptions": [
+          "Found the GCF instead of the LCM",
+          "Multiplied the two numbers",
+          "Added the two numbers"
+        ],
+        "verify": {
+          "expression": "lcm(8,12)",
+          "options": [
+            "4",
+            "96",
+            "20",
+            "24"
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "837e0cfe47c7f0e1859256a605edcfd2",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

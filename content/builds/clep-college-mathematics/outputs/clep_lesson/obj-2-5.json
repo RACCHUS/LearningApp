@@ -1,0 +1,367 @@
+{
+  "item": "obj-2-5",
+  "output": {
+    "title": "Conditional Probability and Independent Events",
+    "description": "Find the probability of an event given another, test whether events are independent, and tell independent events from mutually exclusive ones.",
+    "emoji": "🎲",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Conditional probability",
+        "definition": "The probability that A happens given that B has already happened, written $P(A|B)$.",
+        "concept_slug": "math-conditional-probability"
+      },
+      {
+        "term": "Given event",
+        "definition": "The event after the word 'given'; it is the new, smaller group you look at.",
+        "concept_slug": "math-conditional-probability"
+      },
+      {
+        "term": "Independent events",
+        "definition": "Events where one happening does not change the probability of the other.",
+        "concept_slug": "math-independent-events"
+      },
+      {
+        "term": "Multiplication rule",
+        "definition": "For independent events, $P(A \\text{ and } B) = P(A)\\cdot P(B)$.",
+        "concept_slug": "math-independent-events"
+      },
+      {
+        "term": "Mutually exclusive events",
+        "definition": "Events that cannot both happen at the same time.",
+        "concept_slug": "math-independent-vs-exclusive"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Conditional probability",
+        "text": "Conditional probability is the chance of event A when you already know event B happened. We write it $P(A|B)$ and say 'probability of A given B'. The event after the bar is the **given**. It becomes your whole new group.\n\nFormula: $$P(A|B)=\\frac{P(A \\text{ and } B)}{P(B)}$$\n\nFrom a two-way table, use these steps:\n1. Find the row or column for the given event B.\n2. Use only that row or column. Its total is the bottom of your fraction.\n3. Count how many in it also have A. That is the top.\n4. Divide: top / total of the given group."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Conditional probability from a table",
+        "text": "A group of 100 workers: 60 are women, 40 are men. 30 women and 10 men take the bus. Find P(woman | bus).\n\n1. The given is 'bus'. Bus riders: $30+10=40$.\n2. Women among them: 30.\n3. $P(\\text{woman}|\\text{bus})=\\frac{30}{40}=0.75$.\n\nCheck with the formula: $\\frac{30/100}{40/100}=0.75$. Answer: $0.75$. Note that P(bus | woman) $=30/60=0.5$ is different."
+      },
+      {
+        "kind": "explanation",
+        "title": "Independent events and the multiplication rule",
+        "text": "Two events are independent if knowing one happened does not change the probability of the other. Test it: events A and B are independent if $P(A|B)=P(A)$.\n\nFor independent events, multiply:\n$$P(A \\text{ and } B)=P(A)\\cdot P(B)$$\nRepeated coin tosses, or dice rolls, are independent. To test with data, check whether $P(A \\text{ and } B)$ equals $P(A)\\cdot P(B)$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Testing and using independence",
+        "text": "In the table above, is being a woman independent of riding the bus?\n\n1. $P(\\text{woman})=60/100=0.6$.\n2. $P(\\text{woman}|\\text{bus})=0.75$.\n3. $0.75\\ne0.6$, so they are not independent.\n\nCoin example: the chance of 3 heads in a row is $0.5\\times0.5\\times0.5=0.125$. On the TI-30XS type $0.5 \\wedge 3$ and press enter."
+      },
+      {
+        "kind": "explanation",
+        "title": "Independent versus mutually exclusive",
+        "text": "Mutually exclusive events cannot both happen, so $P(A \\text{ and } B)=0$. Independent events can both happen and do not affect each other.\n\nIf A and B are mutually exclusive and both have positive probability, then knowing B happened makes A impossible: $P(A|B)=0\\ne P(A)$. So they are never independent. Ask two questions: can both happen together? Does one change the chance of the other?"
+      },
+      {
+        "kind": "real_world",
+        "title": "Everyday use: a medical test",
+        "text": "A clinic records 200 people. 50 are smokers, and 10 of those smokers have a cough problem. The chance a smoker has the problem is $10/50=0.2$. If 20 of all 200 people have it, the overall chance is $0.1$. Since $0.2\\ne0.1$, smoking and the problem are not independent in this data."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Independent vs mutually exclusive",
+        "text": "| Idea | Independent | Mutually exclusive |\n|---|---|---|\n| Meaning | One does not change the other's chance | Cannot both happen |\n| $P(A \\text{ and } B)$ | $P(A)\\cdot P(B)$ | $0$ |\n| $P(A\\mid B)$ | $P(A)$ | $0$ |\n| Example | Two coin tosses | One toss: heads and tails |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Mixing up the given: $P(A|B)$ is not $P(B|A)$. Divide by the total of the event after the bar.\n- Dividing by the grand total in a table. Use only the given row or column.\n- Thinking mutually exclusive means independent. With positive probabilities they are never independent.\n- Multiplying when events are not independent. Check $P(A|B)=P(A)$ first.\n- Thinking a coin is 'due' for tails after heads. Tosses are independent."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key ideas",
+        "text": "$P(A|B)$ means restrict to B, then find the share that is A. Events are independent when $P(A|B)=P(A)$, and then you multiply; mutually exclusive events with positive probability are never independent."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- $P(A|B)=P(A \\text{ and } B)/P(B)$; B is the given group.\n- In a table, use only the given row or column.\n- Independent: $P(A|B)=P(A)$, so $P(A \\text{ and } B)=P(A)P(B)$.\n- Mutually exclusive: $P(A \\text{ and } B)=0$.\n- Mutually exclusive events with positive probabilities are not independent."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-conditional-probability",
+        "prompt": "In a class of 50 students, 20 are in band, and 6 of the band students are also in choir. What is P(choir | band)?",
+        "options": [
+          "$\\frac{6}{50}$",
+          "$\\frac{20}{50}$",
+          "$\\frac{6}{20}$",
+          "$\\frac{14}{20}$"
+        ],
+        "correct_index": 2,
+        "explanation": "Only the 20 band students count, and 6 of them are in choir, so P(choir | band) = 6/20 = 3/10. Dividing by all 50 students gives 6/50, which is P(band and choir), not the conditional probability.",
+        "misconceptions": [
+          "Divided by the whole class instead of the band group",
+          "Gave P(band), not the conditional probability",
+          "Found the band students who are not in choir"
+        ],
+        "verify": {
+          "expression": "Rational(6,20)",
+          "options": [
+            "Rational(6,50)",
+            "Rational(20,50)",
+            "Rational(6,20)",
+            "Rational(14,20)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-independent-events",
+        "prompt": "A fair coin is tossed 3 times. What is the probability of getting heads all 3 times?",
+        "options": [
+          "$\\frac{1}{2}$",
+          "$\\frac{3}{2}$",
+          "$\\frac{1}{6}$",
+          "$\\frac{1}{8}$"
+        ],
+        "correct_index": 3,
+        "explanation": "Tosses are independent, so multiply: $\\frac12\\cdot\\frac12\\cdot\\frac12=\\frac18$. Adding gives a number that is not even a valid probability.",
+        "misconceptions": [
+          "Ignored the number of tosses",
+          "Added the probabilities instead of multiplying",
+          "Used 1 divided by 2 times 3"
+        ],
+        "verify": {
+          "expression": "Rational(1,2)**3",
+          "options": [
+            "Rational(1,2)",
+            "Rational(3,2)",
+            "Rational(1,6)",
+            "Rational(1,8)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-independent-events",
+        "prompt": "$P(A)=0.5$, $P(B)=0.4$ and $P(A \\text{ and } B)=0.2$. Which statement is right?",
+        "options": [
+          "A and B are independent because $0.5\\cdot0.4=0.2$",
+          "A and B are not independent because $0.5\\cdot0.4\\ne0.2$",
+          "A and B are independent because $0.5+0.4\\ne0.2$",
+          "A and B are not independent because $P(A \\text{ and } B)$ is not zero"
+        ],
+        "correct_index": 0,
+        "explanation": "Independence needs $P(A)P(B)=P(A \\text{ and } B)$. Here $0.5\\times0.4=0.2$, so they are independent. A nonzero overlap does not rule out independence.",
+        "misconceptions": [
+          "Miscalculated the product",
+          "Reasoned from the sum, which is not the test",
+          "Confused independence with mutually exclusive"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-independent-vs-exclusive",
+        "prompt": "On one roll of a die, A is 'roll a 2' and B is 'roll an odd number'. Which description is correct?",
+        "options": [
+          "Independent and not mutually exclusive",
+          "Neither independent nor mutually exclusive",
+          "Mutually exclusive and independent",
+          "Mutually exclusive but not independent"
+        ],
+        "correct_index": 3,
+        "explanation": "A 2 is never odd, so they cannot both happen: mutually exclusive. Since both have positive probability, $P(A|B)=0\\ne P(A)=\\frac16$, so not independent. Calling them independent confuses the two ideas.",
+        "misconceptions": [
+          "Said they can overlap and do not affect each other",
+          "Missed that a 2 cannot be odd",
+          "Thought exclusive events are also independent"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[6].text: a bare | splits the table cell",
+    "sections[3].text: x^2 gives 0.25, not 0.125",
+    "questions[0].prompt: three options were all 2/5 (P(band) happened to equal the answer)",
+    "questions[0].options: new numbers so each option is different",
+    "questions[0].misconceptions: matches the new options",
+    "questions[0].explanation: matches the new numbers",
+    "questions[0].verify: SymPy check added"
+  ],
+  "raw_output": {
+    "title": "Conditional Probability and Independent Events",
+    "description": "Find the probability of an event given another, test whether events are independent, and tell independent events from mutually exclusive ones.",
+    "emoji": "🎲",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Conditional probability",
+        "definition": "The probability that A happens given that B has already happened, written $P(A|B)$.",
+        "concept_slug": "math-conditional-probability"
+      },
+      {
+        "term": "Given event",
+        "definition": "The event after the word 'given'; it is the new, smaller group you look at.",
+        "concept_slug": "math-conditional-probability"
+      },
+      {
+        "term": "Independent events",
+        "definition": "Events where one happening does not change the probability of the other.",
+        "concept_slug": "math-independent-events"
+      },
+      {
+        "term": "Multiplication rule",
+        "definition": "For independent events, $P(A \\text{ and } B) = P(A)\\cdot P(B)$.",
+        "concept_slug": "math-independent-events"
+      },
+      {
+        "term": "Mutually exclusive events",
+        "definition": "Events that cannot both happen at the same time.",
+        "concept_slug": "math-independent-vs-exclusive"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Conditional probability",
+        "text": "Conditional probability is the chance of event A when you already know event B happened. We write it $P(A|B)$ and say 'probability of A given B'. The event after the bar is the **given**. It becomes your whole new group.\n\nFormula: $$P(A|B)=\\frac{P(A \\text{ and } B)}{P(B)}$$\n\nFrom a two-way table, use these steps:\n1. Find the row or column for the given event B.\n2. Use only that row or column. Its total is the bottom of your fraction.\n3. Count how many in it also have A. That is the top.\n4. Divide: top / total of the given group."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Conditional probability from a table",
+        "text": "A group of 100 workers: 60 are women, 40 are men. 30 women and 10 men take the bus. Find P(woman | bus).\n\n1. The given is 'bus'. Bus riders: $30+10=40$.\n2. Women among them: 30.\n3. $P(\\text{woman}|\\text{bus})=\\frac{30}{40}=0.75$.\n\nCheck with the formula: $\\frac{30/100}{40/100}=0.75$. Answer: $0.75$. Note that P(bus | woman) $=30/60=0.5$ is different."
+      },
+      {
+        "kind": "explanation",
+        "title": "Independent events and the multiplication rule",
+        "text": "Two events are independent if knowing one happened does not change the probability of the other. Test it: events A and B are independent if $P(A|B)=P(A)$.\n\nFor independent events, multiply:\n$$P(A \\text{ and } B)=P(A)\\cdot P(B)$$\nRepeated coin tosses, or dice rolls, are independent. To test with data, check whether $P(A \\text{ and } B)$ equals $P(A)\\cdot P(B)$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Testing and using independence",
+        "text": "In the table above, is being a woman independent of riding the bus?\n\n1. $P(\\text{woman})=60/100=0.6$.\n2. $P(\\text{woman}|\\text{bus})=0.75$.\n3. $0.75\\ne0.6$, so they are not independent.\n\nCoin example: the chance of 3 heads in a row is $0.5\\times0.5\\times0.5=0.125$. On the TI-30XS press 0.5 then the $x^2$ key, or type $0.5 \\wedge 3$ and press enter."
+      },
+      {
+        "kind": "explanation",
+        "title": "Independent versus mutually exclusive",
+        "text": "Mutually exclusive events cannot both happen, so $P(A \\text{ and } B)=0$. Independent events can both happen and do not affect each other.\n\nIf A and B are mutually exclusive and both have positive probability, then knowing B happened makes A impossible: $P(A|B)=0\\ne P(A)$. So they are never independent. Ask two questions: can both happen together? Does one change the chance of the other?"
+      },
+      {
+        "kind": "real_world",
+        "title": "Everyday use: a medical test",
+        "text": "A clinic records 200 people. 50 are smokers, and 10 of those smokers have a cough problem. The chance a smoker has the problem is $10/50=0.2$. If 20 of all 200 people have it, the overall chance is $0.1$. Since $0.2\\ne0.1$, smoking and the problem are not independent in this data."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Independent vs mutually exclusive",
+        "text": "| Idea | Independent | Mutually exclusive |\n|---|---|---|\n| Meaning | One does not change the other's chance | Cannot both happen |\n| $P(A \\text{ and } B)$ | $P(A)\\cdot P(B)$ | $0$ |\n| $P(A|B)$ | $P(A)$ | $0$ |\n| Example | Two coin tosses | One toss: heads and tails |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Mixing up the given: $P(A|B)$ is not $P(B|A)$. Divide by the total of the event after the bar.\n- Dividing by the grand total in a table. Use only the given row or column.\n- Thinking mutually exclusive means independent. With positive probabilities they are never independent.\n- Multiplying when events are not independent. Check $P(A|B)=P(A)$ first.\n- Thinking a coin is 'due' for tails after heads. Tosses are independent."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Key ideas",
+        "text": "$P(A|B)$ means restrict to B, then find the share that is A. Events are independent when $P(A|B)=P(A)$, and then you multiply; mutually exclusive events with positive probability are never independent."
+      },
+      {
+        "kind": "summary",
+        "title": "Summary",
+        "text": "- $P(A|B)=P(A \\text{ and } B)/P(B)$; B is the given group.\n- In a table, use only the given row or column.\n- Independent: $P(A|B)=P(A)$, so $P(A \\text{ and } B)=P(A)P(B)$.\n- Mutually exclusive: $P(A \\text{ and } B)=0$.\n- Mutually exclusive events with positive probabilities are not independent."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-conditional-probability",
+        "prompt": "In a class of 50 students, 20 are in band, and 8 of the band students are also in choir. What is P(choir | band)?",
+        "options": [
+          "$\\frac{2}{5}$",
+          "$\\frac{8}{50}$",
+          "$\\frac{8}{20}$",
+          "$\\frac{20}{50}$"
+        ],
+        "correct_index": 2,
+        "explanation": "The given is band, so use the 20 band students. 8 of them are in choir, so $8/20$. Using 50 divides by everyone, not just band students.",
+        "misconceptions": [
+          "Gave P(band), not the conditional probability",
+          "Divided by the grand total instead of the given group",
+          "Gave P(band) instead of the share in choir"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-independent-events",
+        "prompt": "A fair coin is tossed 3 times. What is the probability of getting heads all 3 times?",
+        "options": [
+          "$\\frac{1}{2}$",
+          "$\\frac{3}{2}$",
+          "$\\frac{1}{6}$",
+          "$\\frac{1}{8}$"
+        ],
+        "correct_index": 3,
+        "explanation": "Tosses are independent, so multiply: $\\frac12\\cdot\\frac12\\cdot\\frac12=\\frac18$. Adding gives a number that is not even a valid probability.",
+        "misconceptions": [
+          "Ignored the number of tosses",
+          "Added the probabilities instead of multiplying",
+          "Used 1 divided by 2 times 3"
+        ],
+        "verify": {
+          "expression": "Rational(1,2)**3",
+          "options": [
+            "Rational(1,2)",
+            "Rational(3,2)",
+            "Rational(1,6)",
+            "Rational(1,8)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-independent-events",
+        "prompt": "$P(A)=0.5$, $P(B)=0.4$ and $P(A \\text{ and } B)=0.2$. Which statement is right?",
+        "options": [
+          "A and B are independent because $0.5\\cdot0.4=0.2$",
+          "A and B are not independent because $0.5\\cdot0.4\\ne0.2$",
+          "A and B are independent because $0.5+0.4\\ne0.2$",
+          "A and B are not independent because $P(A \\text{ and } B)$ is not zero"
+        ],
+        "correct_index": 0,
+        "explanation": "Independence needs $P(A)P(B)=P(A \\text{ and } B)$. Here $0.5\\times0.4=0.2$, so they are independent. A nonzero overlap does not rule out independence.",
+        "misconceptions": [
+          "Miscalculated the product",
+          "Reasoned from the sum, which is not the test",
+          "Confused independence with mutually exclusive"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-independent-vs-exclusive",
+        "prompt": "On one roll of a die, A is 'roll a 2' and B is 'roll an odd number'. Which description is correct?",
+        "options": [
+          "Independent and not mutually exclusive",
+          "Neither independent nor mutually exclusive",
+          "Mutually exclusive and independent",
+          "Mutually exclusive but not independent"
+        ],
+        "correct_index": 3,
+        "explanation": "A 2 is never odd, so they cannot both happen: mutually exclusive. Since both have positive probability, $P(A|B)=0\\ne P(A)=\\frac16$, so not independent. Calling them independent confuses the two ideas.",
+        "misconceptions": [
+          "Said they can overlap and do not affect each other",
+          "Missed that a 2 cannot be odd",
+          "Thought exclusive events are also independent"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "dffbe37c27b06de5830d8a1b6afc48d9",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

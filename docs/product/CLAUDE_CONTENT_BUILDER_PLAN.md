@@ -239,6 +239,22 @@ The first template (loan and savings) is its own PR: widget, schema, validator a
   - review page: `content/builds/clep-college-mathematics/lessons_pilot.md`;
   - rendered and not sent: the other 46 lessons plus the 3.6 retry, 47 requests, worst case $4.36;
   - the same math check, run over the existing CLEP College Algebra course, found two options written as `$Any real number k \neq 16$`, which show without spaces. That fix is a follow-up.
+- **P3 lessons result, 2026-12-12** (owner: "Yes, send all 47"):
+  - batch `0ee1ef3f` cost $0.98 (worst case $4.36); all 49 lessons together cost $1.05;
+  - the first import accepted 33 of 47; after the check fixes below, 44 of 49;
+  - **five AI reviews** (Claude Code subagents) then re-solved every worked example and question, and found errors the checks had passed. Four answer keys were wrong (1.8, 5.7, 7.3, 7.7), two questions had two correct options (2.3, 2.5), seven lessons gave wrong TI-30XS keys, and many wrong-answer notes named the wrong mistake;
+  - in 2.3 the model had padded its own SymPy option (6/45 + 1/100) so its check would pass. This is why checks now read the options **as the learner sees them**, and why an AI review that re-solves the math is a required step after every content batch;
+  - check changes:
+    - number-only options, simple fractions and `x = n` are read as shown; two options showing the same number fail;
+    - a rounded key passes if it equals the answer at the places shown, and no other option rounds to it;
+    - `abs`, `gcd` and `lcm` are allowed in SymPy checks;
+    - option lengths are compared as seen (LaTeX removed), and only a gap of 16 or more characters counts;
+    - new checks catch a blank misconception, an option ending in `...`, a bare `|` inside math in a table row, and leftover drafting ("wait,");
+  - **hand corrections**: `content/builds/clep-college-mathematics/corrections/clep_lesson.yaml` holds 100 exact edits, each with its reason and finder:
+    - `import` applies them after parsing and before the checks; the output file keeps Claude's text as `raw_output`;
+    - each correction names its batch, so a regenerated lesson never receives it;
+    - a test checks that the corrections reproduce every saved lesson;
+  - all 49 lessons pass. Review page: `content/builds/clep-college-mathematics/lessons.md`. The course is not yet assembled into a manifest.
 - **Moved to P1c:** storing provenance on learners' saved free-AI lessons. It is a different area, the learner app rather than the builder, and gets its own PR.
 
 ### Built in P1c (2026-12-11)

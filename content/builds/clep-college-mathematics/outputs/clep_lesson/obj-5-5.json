@@ -1,0 +1,523 @@
+{
+  "item": "obj-5-5",
+  "output": {
+    "title": "Circles: Circumference and Area",
+    "description": "You will be able to find the circumference and area of a circle, work backward to the radius, and solve problems with shapes made from circles and rectangles.",
+    "emoji": "⭕",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "radius",
+        "definition": "The distance from the center of a circle to its edge.",
+        "concept_slug": "math-circle-circumference"
+      },
+      {
+        "term": "diameter",
+        "definition": "The distance across a circle through its center, equal to twice the radius.",
+        "concept_slug": "math-circle-circumference"
+      },
+      {
+        "term": "circumference",
+        "definition": "The distance around a circle, like the perimeter of a polygon.",
+        "concept_slug": "math-circle-circumference"
+      },
+      {
+        "term": "pi",
+        "definition": "The number $\\pi \\approx 3.14159$, the circumference of any circle divided by its diameter.",
+        "concept_slug": "math-circle-circumference"
+      },
+      {
+        "term": "area of a circle",
+        "definition": "The amount of flat space inside a circle, found with $A=\\pi r^2$ and measured in square units.",
+        "concept_slug": "math-circle-area"
+      },
+      {
+        "term": "semicircle",
+        "definition": "Half of a circle.",
+        "concept_slug": "math-composite-circle-shapes"
+      },
+      {
+        "term": "composite shape",
+        "definition": "A figure made by joining or cutting simpler shapes such as rectangles and circles.",
+        "concept_slug": "math-composite-circle-shapes"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Circumference: the distance around",
+        "text": "The **radius** $r$ goes from the center to the edge. The **diameter** $d$ goes all the way across through the center, so $d=2r$. The **circumference** $C$ is the distance around the circle.\n\nThe formulas are:\n$$C=2\\pi r \\qquad C=\\pi d$$\n1. Find the radius or diameter.\n2. Use $C=\\pi d$ if you have the diameter, or $C=2\\pi r$ if you have the radius.\n3. On the TI-30XS, press the $\\pi$ key instead of typing 3.14.\n\nCircumference is a length, so the unit is plain (cm, ft)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Circumference of a wheel",
+        "text": "A bike wheel has a diameter of 26 inches. How far does it roll in one turn?\n1. One turn equals the circumference: $C=\\pi d$.\n2. $C=\\pi \\times 26$.\n3. Keys: 26 × $\\pi$ ENTER, giving 81.68.\n\nAnswer: about 81.7 inches."
+      },
+      {
+        "kind": "explanation",
+        "title": "Area: the space inside",
+        "text": "The **area** of a circle is the flat space inside it:\n$$A=\\pi r^2$$\nThe $r^2$ means $r\\times r$. Square the radius first, then multiply by $\\pi$.\n1. If you have the diameter, halve it to get the radius.\n2. Square the radius.\n3. Multiply by $\\pi$.\n\nArea is in square units (such as $\\text{ft}^2$). On the TI-30XS: $\\pi$ × 5 $x^2$ ENTER."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Area of a round table",
+        "text": "A table top has a diameter of 8 feet. Find its area.\n1. Radius: $8\\div 2=4$ ft.\n2. $A=\\pi\\times 4^2=16\\pi$.\n3. Keys: $\\pi$ × 4 $x^2$ ENTER gives 50.27.\n\nAnswer: about 50.3 square feet."
+      },
+      {
+        "kind": "explanation",
+        "title": "Working backward to the radius",
+        "text": "Sometimes you are given $C$ or $A$ and need $r$.\n\nFrom circumference: $C=2\\pi r$, so divide both sides by $2\\pi$:\n$$r=\\frac{C}{2\\pi}$$\nFrom area: $A=\\pi r^2$, so divide by $\\pi$, then take the square root:\n$$r=\\sqrt{\\frac{A}{\\pi}}$$\nOn the TI-30XS use the square root key ($\\sqrt{\\ }$) and put the whole division inside it. For the circumference, use a fraction: C ÷ (2 × $\\pi$), with brackets around the bottom."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Radius from circumference and from area",
+        "text": "a) A circle has circumference 37.7 cm. Find $r$.\n1. $r=37.7\\div(2\\pi)$.\n2. Keys: 37.7 ÷ ( 2 × $\\pi$ ) ENTER gives 6.0.\nAnswer: $r\\approx 6$ cm.\n\nb) A circular rug has area 28.3 square feet. Find $r$.\n1. $r=\\sqrt{28.3\\div\\pi}$.\n2. $28.3\\div\\pi\\approx 9.0$.\n3. $\\sqrt{9.0}=3$.\nAnswer: $r\\approx 3$ ft (diameter about 6 ft)."
+      },
+      {
+        "kind": "explanation",
+        "title": "Shapes made from circles and rectangles",
+        "text": "A **composite shape** is built from simpler pieces. A **semicircle** is half a circle, so its area is $\\frac12\\pi r^2$ and its curved length is $\\frac12\\cdot 2\\pi r=\\pi r$.\n1. Split the figure into rectangles and circle parts.\n2. Find each area (or length).\n3. Add pieces that are joined. Subtract pieces that are cut out.\n\nFor perimeter, only count the outside edge. Edges where pieces join are inside, so leave them out."
+      },
+      {
+        "kind": "worked_example",
+        "title": "A track shape",
+        "text": "A garden is a rectangle 10 m long and 6 m wide, with a semicircle added on each 6 m end. Find the area.\n1. Rectangle: $10\\times 6=60$ $\\text{m}^2$.\n2. Two semicircles of diameter 6 make one full circle with $r=3$: $\\pi\\times 3^2=9\\pi\\approx 28.27$.\n3. Total: $60+28.27=88.27$.\n\nAnswer: about 88.3 $\\text{m}^2$.\n\nThe fence around it: two straight sides $2\\times10=20$, plus one full circle $\\pi\\times 6\\approx18.85$. Total about 38.9 m."
+      },
+      {
+        "kind": "real_world",
+        "title": "Pizza value",
+        "text": "A 10-inch pizza costs $\\$8$. A 14-inch pizza costs $\\$14$. Areas: $\\pi\\times5^2\\approx78.5$ and $\\pi\\times7^2\\approx153.9$ square inches. Cost per square inch: $8\\div78.5\\approx\\$0.102$ and $14\\div153.9\\approx\\$0.091$. The larger pizza is the better value, because area grows with the square of the radius."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Circumference versus area",
+        "text": "| | Circumference | Area |\n|---|---|---|\n| Measures | Distance around | Space inside |\n| Formula | $2\\pi r$ or $\\pi d$ | $\\pi r^2$ |\n| Units | cm, ft | $\\text{cm}^2$, $\\text{ft}^2$ |\n| Find $r$ | $C\\div(2\\pi)$ | $\\sqrt{A\\div\\pi}$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Using the diameter in $\\pi r^2$.** Halve the diameter first.\n- **Doing $(\\pi r)^2$ instead of $\\pi r^2$.** Square only $r$.\n- **Mixing up the formulas.** Area has squared units; circumference does not.\n- **Forgetting the square root** when finding $r$ from area.\n- **Counting inside edges** in a composite perimeter. Only count the outer boundary.\n- **Using a full circle for a semicircle.** Halve it."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Circumference is $2\\pi r$ (distance around); area is $\\pi r^2$ (space inside). Always get the radius first, and to work backward undo the formula: divide by $2\\pi$, or divide by $\\pi$ and take a square root."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- $d=2r$.\n- $C=2\\pi r=\\pi d$.\n- $A=\\pi r^2$, in square units.\n- $r=C/(2\\pi)$ and $r=\\sqrt{A/\\pi}$.\n- Composite shapes: add joined parts, subtract cut-out parts.\n- A semicircle is half the area and half the circumference of the full circle (plus its straight edge if needed)."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-circle-circumference",
+        "prompt": "A circular pond has a diameter of 10 feet. About how long is its edge?",
+        "options": [
+          "31.4 feet",
+          "62.8 feet",
+          "78.5 feet",
+          "15.7 feet"
+        ],
+        "correct_index": 0,
+        "explanation": "$C=\\pi d=10\\pi\\approx31.4$ feet. 62.8 comes from doubling the diameter as if it were the radius.",
+        "misconceptions": [
+          "Used $2\\pi d$ with the diameter",
+          "Found the area using the radius 5",
+          "Halved the correct circumference"
+        ],
+        "verify": {
+          "expression": "10*pi",
+          "options": [
+            "10*pi",
+            "20*pi",
+            "25*pi",
+            "5*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-area",
+        "prompt": "A circular rug has a diameter of 6 feet. What is its area?",
+        "options": [
+          "$36\\pi$ sq ft",
+          "$9\\pi$ sq ft",
+          "$6\\pi$ sq ft",
+          "$12\\pi$ sq ft"
+        ],
+        "correct_index": 1,
+        "explanation": "The radius is 3, so $A=\\pi\\times3^2=9\\pi$. Using 6 as the radius gives $36\\pi$.",
+        "misconceptions": [
+          "Squared the diameter instead of the radius",
+          "Used circumference-style formula $\\pi d$",
+          "Used $2\\pi r$ with radius 3 doubled"
+        ],
+        "verify": {
+          "expression": "pi*3**2",
+          "options": [
+            "36*pi",
+            "9*pi",
+            "6*pi",
+            "12*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-radius-backward",
+        "prompt": "A circle has area $49\\pi$ square meters. What is its radius?",
+        "options": [
+          "$49$ m",
+          "$24.5$ m",
+          "$7$ m",
+          "$14$ m"
+        ],
+        "correct_index": 2,
+        "explanation": "$\\pi r^2=49\\pi$ gives $r^2=49$, so $r=7$. Dividing by 2 (24.5) treats it like a circumference problem.",
+        "misconceptions": [
+          "Forgot the square root",
+          "Divided area by 2",
+          "Doubled the radius to get the diameter"
+        ],
+        "verify": {
+          "expression": "sqrt(49)",
+          "options": [
+            "49",
+            "Rational(49,2)",
+            "7",
+            "14"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-radius-backward",
+        "prompt": "A tree trunk has a circumference of $62.8$ inches. About what is its radius?",
+        "options": [
+          "20 in",
+          "10 in",
+          "5 in",
+          "31.4 in"
+        ],
+        "correct_index": 1,
+        "explanation": "$r=62.8\\div(2\\pi)\\approx10$. 20 is the diameter, which is not the radius.",
+        "misconceptions": [
+          "Divided by $\\pi$ only, finding the diameter",
+          "Used the wrong value",
+          "Halved the circumference"
+        ],
+        "verify": {
+          "expression": "Rational(628,10)/(2*pi)",
+          "options": [
+            "Rational(628,10)/pi",
+            "Rational(628,10)/(2*pi)",
+            "5",
+            "Rational(628,20)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-composite-circle-shapes",
+        "prompt": "A rectangle 8 ft by 4 ft has a semicircle of diameter 4 ft added on one 4 ft end. What is the total area?",
+        "options": [
+          "$32+4\\pi$ sq ft",
+          "$32+2\\pi$ sq ft",
+          "$32+8\\pi$ sq ft",
+          "$32+16\\pi$ sq ft"
+        ],
+        "correct_index": 1,
+        "explanation": "Rectangle is 32. The semicircle has $r=2$, so area $=\\frac12\\pi(2^2)=2\\pi$. Using a full circle gives $4\\pi$.",
+        "misconceptions": [
+          "Used a full circle instead of a semicircle",
+          "Used the diameter as radius with a half",
+          "Squared the diameter with a full circle"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-composite-circle-shapes",
+        "prompt": "A square plate 10 cm on a side has a circular hole of radius 2 cm cut out. What area remains?",
+        "options": [
+          "$100+4\\pi$ sq cm",
+          "$100-2\\pi$ sq cm",
+          "$96\\pi$ sq cm",
+          "$100-4\\pi$ sq cm"
+        ],
+        "correct_index": 3,
+        "explanation": "Subtract the hole: $100-\\pi(2^2)=100-4\\pi$. Adding it is wrong because the hole removes material.",
+        "misconceptions": [
+          "Added the hole instead of subtracting",
+          "Used $\\pi r$ instead of $\\pi r^2$",
+          "Multiplied instead of subtracting"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[0].text: TI-30XS: pi is the main function of its key"
+  ],
+  "raw_output": {
+    "title": "Circles: Circumference and Area",
+    "description": "You will be able to find the circumference and area of a circle, work backward to the radius, and solve problems with shapes made from circles and rectangles.",
+    "emoji": "⭕",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "radius",
+        "definition": "The distance from the center of a circle to its edge.",
+        "concept_slug": "math-circle-circumference"
+      },
+      {
+        "term": "diameter",
+        "definition": "The distance across a circle through its center, equal to twice the radius.",
+        "concept_slug": "math-circle-circumference"
+      },
+      {
+        "term": "circumference",
+        "definition": "The distance around a circle, like the perimeter of a polygon.",
+        "concept_slug": "math-circle-circumference"
+      },
+      {
+        "term": "pi",
+        "definition": "The number $\\pi \\approx 3.14159$, the circumference of any circle divided by its diameter.",
+        "concept_slug": "math-circle-circumference"
+      },
+      {
+        "term": "area of a circle",
+        "definition": "The amount of flat space inside a circle, found with $A=\\pi r^2$ and measured in square units.",
+        "concept_slug": "math-circle-area"
+      },
+      {
+        "term": "semicircle",
+        "definition": "Half of a circle.",
+        "concept_slug": "math-composite-circle-shapes"
+      },
+      {
+        "term": "composite shape",
+        "definition": "A figure made by joining or cutting simpler shapes such as rectangles and circles.",
+        "concept_slug": "math-composite-circle-shapes"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Circumference: the distance around",
+        "text": "The **radius** $r$ goes from the center to the edge. The **diameter** $d$ goes all the way across through the center, so $d=2r$. The **circumference** $C$ is the distance around the circle.\n\nThe formulas are:\n$$C=2\\pi r \\qquad C=\\pi d$$\n1. Find the radius or diameter.\n2. Use $C=\\pi d$ if you have the diameter, or $C=2\\pi r$ if you have the radius.\n3. On the TI-30XS, press the $\\pi$ key (it is the second function on the key marked with a $\\pi$) instead of typing 3.14.\n\nCircumference is a length, so the unit is plain (cm, ft)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Circumference of a wheel",
+        "text": "A bike wheel has a diameter of 26 inches. How far does it roll in one turn?\n1. One turn equals the circumference: $C=\\pi d$.\n2. $C=\\pi \\times 26$.\n3. Keys: 26 × $\\pi$ ENTER, giving 81.68.\n\nAnswer: about 81.7 inches."
+      },
+      {
+        "kind": "explanation",
+        "title": "Area: the space inside",
+        "text": "The **area** of a circle is the flat space inside it:\n$$A=\\pi r^2$$\nThe $r^2$ means $r\\times r$. Square the radius first, then multiply by $\\pi$.\n1. If you have the diameter, halve it to get the radius.\n2. Square the radius.\n3. Multiply by $\\pi$.\n\nArea is in square units (such as $\\text{ft}^2$). On the TI-30XS: $\\pi$ × 5 $x^2$ ENTER."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Area of a round table",
+        "text": "A table top has a diameter of 8 feet. Find its area.\n1. Radius: $8\\div 2=4$ ft.\n2. $A=\\pi\\times 4^2=16\\pi$.\n3. Keys: $\\pi$ × 4 $x^2$ ENTER gives 50.27.\n\nAnswer: about 50.3 square feet."
+      },
+      {
+        "kind": "explanation",
+        "title": "Working backward to the radius",
+        "text": "Sometimes you are given $C$ or $A$ and need $r$.\n\nFrom circumference: $C=2\\pi r$, so divide both sides by $2\\pi$:\n$$r=\\frac{C}{2\\pi}$$\nFrom area: $A=\\pi r^2$, so divide by $\\pi$, then take the square root:\n$$r=\\sqrt{\\frac{A}{\\pi}}$$\nOn the TI-30XS use the square root key ($\\sqrt{\\ }$) and put the whole division inside it. For the circumference, use a fraction: C ÷ (2 × $\\pi$), with brackets around the bottom."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Radius from circumference and from area",
+        "text": "a) A circle has circumference 37.7 cm. Find $r$.\n1. $r=37.7\\div(2\\pi)$.\n2. Keys: 37.7 ÷ ( 2 × $\\pi$ ) ENTER gives 6.0.\nAnswer: $r\\approx 6$ cm.\n\nb) A circular rug has area 28.3 square feet. Find $r$.\n1. $r=\\sqrt{28.3\\div\\pi}$.\n2. $28.3\\div\\pi\\approx 9.0$.\n3. $\\sqrt{9.0}=3$.\nAnswer: $r\\approx 3$ ft (diameter about 6 ft)."
+      },
+      {
+        "kind": "explanation",
+        "title": "Shapes made from circles and rectangles",
+        "text": "A **composite shape** is built from simpler pieces. A **semicircle** is half a circle, so its area is $\\frac12\\pi r^2$ and its curved length is $\\frac12\\cdot 2\\pi r=\\pi r$.\n1. Split the figure into rectangles and circle parts.\n2. Find each area (or length).\n3. Add pieces that are joined. Subtract pieces that are cut out.\n\nFor perimeter, only count the outside edge. Edges where pieces join are inside, so leave them out."
+      },
+      {
+        "kind": "worked_example",
+        "title": "A track shape",
+        "text": "A garden is a rectangle 10 m long and 6 m wide, with a semicircle added on each 6 m end. Find the area.\n1. Rectangle: $10\\times 6=60$ $\\text{m}^2$.\n2. Two semicircles of diameter 6 make one full circle with $r=3$: $\\pi\\times 3^2=9\\pi\\approx 28.27$.\n3. Total: $60+28.27=88.27$.\n\nAnswer: about 88.3 $\\text{m}^2$.\n\nThe fence around it: two straight sides $2\\times10=20$, plus one full circle $\\pi\\times 6\\approx18.85$. Total about 38.9 m."
+      },
+      {
+        "kind": "real_world",
+        "title": "Pizza value",
+        "text": "A 10-inch pizza costs $\\$8$. A 14-inch pizza costs $\\$14$. Areas: $\\pi\\times5^2\\approx78.5$ and $\\pi\\times7^2\\approx153.9$ square inches. Cost per square inch: $8\\div78.5\\approx\\$0.102$ and $14\\div153.9\\approx\\$0.091$. The larger pizza is the better value, because area grows with the square of the radius."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Circumference versus area",
+        "text": "| | Circumference | Area |\n|---|---|---|\n| Measures | Distance around | Space inside |\n| Formula | $2\\pi r$ or $\\pi d$ | $\\pi r^2$ |\n| Units | cm, ft | $\\text{cm}^2$, $\\text{ft}^2$ |\n| Find $r$ | $C\\div(2\\pi)$ | $\\sqrt{A\\div\\pi}$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Using the diameter in $\\pi r^2$.** Halve the diameter first.\n- **Doing $(\\pi r)^2$ instead of $\\pi r^2$.** Square only $r$.\n- **Mixing up the formulas.** Area has squared units; circumference does not.\n- **Forgetting the square root** when finding $r$ from area.\n- **Counting inside edges** in a composite perimeter. Only count the outer boundary.\n- **Using a full circle for a semicircle.** Halve it."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Circumference is $2\\pi r$ (distance around); area is $\\pi r^2$ (space inside). Always get the radius first, and to work backward undo the formula: divide by $2\\pi$, or divide by $\\pi$ and take a square root."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- $d=2r$.\n- $C=2\\pi r=\\pi d$.\n- $A=\\pi r^2$, in square units.\n- $r=C/(2\\pi)$ and $r=\\sqrt{A/\\pi}$.\n- Composite shapes: add joined parts, subtract cut-out parts.\n- A semicircle is half the area and half the circumference of the full circle (plus its straight edge if needed)."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-circle-circumference",
+        "prompt": "A circular pond has a diameter of 10 feet. About how long is its edge?",
+        "options": [
+          "31.4 feet",
+          "62.8 feet",
+          "78.5 feet",
+          "15.7 feet"
+        ],
+        "correct_index": 0,
+        "explanation": "$C=\\pi d=10\\pi\\approx31.4$ feet. 62.8 comes from doubling the diameter as if it were the radius.",
+        "misconceptions": [
+          "Used $2\\pi d$ with the diameter",
+          "Found the area using the radius 5",
+          "Halved the correct circumference"
+        ],
+        "verify": {
+          "expression": "10*pi",
+          "options": [
+            "10*pi",
+            "20*pi",
+            "25*pi",
+            "5*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-area",
+        "prompt": "A circular rug has a diameter of 6 feet. What is its area?",
+        "options": [
+          "$36\\pi$ sq ft",
+          "$9\\pi$ sq ft",
+          "$6\\pi$ sq ft",
+          "$12\\pi$ sq ft"
+        ],
+        "correct_index": 1,
+        "explanation": "The radius is 3, so $A=\\pi\\times3^2=9\\pi$. Using 6 as the radius gives $36\\pi$.",
+        "misconceptions": [
+          "Squared the diameter instead of the radius",
+          "Used circumference-style formula $\\pi d$",
+          "Used $2\\pi r$ with radius 3 doubled"
+        ],
+        "verify": {
+          "expression": "pi*3**2",
+          "options": [
+            "36*pi",
+            "9*pi",
+            "6*pi",
+            "12*pi"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-radius-backward",
+        "prompt": "A circle has area $49\\pi$ square meters. What is its radius?",
+        "options": [
+          "$49$ m",
+          "$24.5$ m",
+          "$7$ m",
+          "$14$ m"
+        ],
+        "correct_index": 2,
+        "explanation": "$\\pi r^2=49\\pi$ gives $r^2=49$, so $r=7$. Dividing by 2 (24.5) treats it like a circumference problem.",
+        "misconceptions": [
+          "Forgot the square root",
+          "Divided area by 2",
+          "Doubled the radius to get the diameter"
+        ],
+        "verify": {
+          "expression": "sqrt(49)",
+          "options": [
+            "49",
+            "Rational(49,2)",
+            "7",
+            "14"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-circle-radius-backward",
+        "prompt": "A tree trunk has a circumference of $62.8$ inches. About what is its radius?",
+        "options": [
+          "20 in",
+          "10 in",
+          "5 in",
+          "31.4 in"
+        ],
+        "correct_index": 1,
+        "explanation": "$r=62.8\\div(2\\pi)\\approx10$. 20 is the diameter, which is not the radius.",
+        "misconceptions": [
+          "Divided by $\\pi$ only, finding the diameter",
+          "Used the wrong value",
+          "Halved the circumference"
+        ],
+        "verify": {
+          "expression": "Rational(628,10)/(2*pi)",
+          "options": [
+            "Rational(628,10)/pi",
+            "Rational(628,10)/(2*pi)",
+            "5",
+            "Rational(628,20)"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-composite-circle-shapes",
+        "prompt": "A rectangle 8 ft by 4 ft has a semicircle of diameter 4 ft added on one 4 ft end. What is the total area?",
+        "options": [
+          "$32+4\\pi$ sq ft",
+          "$32+2\\pi$ sq ft",
+          "$32+8\\pi$ sq ft",
+          "$32+16\\pi$ sq ft"
+        ],
+        "correct_index": 1,
+        "explanation": "Rectangle is 32. The semicircle has $r=2$, so area $=\\frac12\\pi(2^2)=2\\pi$. Using a full circle gives $4\\pi$.",
+        "misconceptions": [
+          "Used a full circle instead of a semicircle",
+          "Used the diameter as radius with a half",
+          "Squared the diameter with a full circle"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-composite-circle-shapes",
+        "prompt": "A square plate 10 cm on a side has a circular hole of radius 2 cm cut out. What area remains?",
+        "options": [
+          "$100+4\\pi$ sq cm",
+          "$100-2\\pi$ sq cm",
+          "$96\\pi$ sq cm",
+          "$100-4\\pi$ sq cm"
+        ],
+        "correct_index": 3,
+        "explanation": "Subtract the hole: $100-\\pi(2^2)=100-4\\pi$. Adding it is wrong because the hole removes material.",
+        "misconceptions": [
+          "Added the hole instead of subtracting",
+          "Used $\\pi r$ instead of $\\pi r^2$",
+          "Multiplied instead of subtracting"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "b1703f3675bfa993b5d50882ec8de258",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

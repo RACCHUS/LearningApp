@@ -1,0 +1,212 @@
+{
+  "item": "obj-2-1",
+  "output": {
+    "title": "Counting Outcomes with the Multiplication Rule",
+    "description": "You will be able to count the ways a sequence of choices can happen by multiplying options at each step, including problems with repeats and restrictions.",
+    "emoji": "🔢",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Multiplication rule",
+        "definition": "If one choice can be made in $a$ ways and the next in $b$ ways, the two together can be made in $a \\times b$ ways.",
+        "concept_slug": "math-multiplication-rule"
+      },
+      {
+        "term": "Outcome",
+        "definition": "One complete result of all the choices, such as one full outfit.",
+        "concept_slug": "math-multiplication-rule"
+      },
+      {
+        "term": "Step",
+        "definition": "One separate choice in a sequence, such as picking a shirt.",
+        "concept_slug": "math-identify-counting-steps"
+      },
+      {
+        "term": "Repetition allowed",
+        "definition": "The same option may be used again in a later step, so the number of options stays the same.",
+        "concept_slug": "math-multiplication-rule"
+      },
+      {
+        "term": "Restriction",
+        "definition": "A rule that limits the options at a step, such as a first digit that cannot be zero.",
+        "concept_slug": "math-identify-counting-steps"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "The multiplication rule",
+        "text": "A **step** is one choice in a sequence. An **outcome** is one full result of all the choices. The **multiplication rule** says: multiply the number of options at each step.\n\n1. Split the task into steps.\n2. Write the number of options for each step.\n3. Multiply them.\n\nIf you choose 1 of 3 shirts and then 1 of 4 pants, there are $3 \\times 4 = 12$ outfits."
+      },
+      {
+        "kind": "explanation",
+        "title": "Repeats and no repeats",
+        "text": "If **repetition is allowed**, each step has the same number of options. A 3-letter code from 26 letters has $26 \\times 26 \\times 26 = 17{,}576$ codes.\n\nIf repeats are not allowed, each choice uses up one option. Picking 3 different letters gives $26 \\times 25 \\times 24 = 15{,}600$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Menu choices",
+        "text": "A lunch has 5 sandwiches, 3 sides and 4 drinks. How many different lunches are there?\n\n1. Sandwich: 5 options.\n2. Side: 3 options.\n3. Drink: 4 options.\n4. Multiply: $5 \\times 3 \\times 4 = 60$.\n\nAnswer: 60 lunches. On the TI-30XS press 5 × 3 × 4 ENTER."
+      },
+      {
+        "kind": "explanation",
+        "title": "Deciding the steps",
+        "text": "In a word problem, ask: what choices are being made, and in what order? Write one blank for each choice and fill each blank with its number of options.\n\nA **restriction** limits a step. Handle the restricted step first, then fill the other steps. Afterwards check if the answer is reasonable: it should be at least as big as each single count and not larger than all possible unrestricted cases."
+      },
+      {
+        "kind": "worked_example",
+        "title": "A restriction on the first digit",
+        "text": "A 4-digit PIN cannot start with 0. Digits may repeat. How many PINs are there?\n\n1. First digit: 1 to 9, so 9 options.\n2. Second, third, fourth digits: 10 options each.\n3. Multiply: $9 \\times 10 \\times 10 \\times 10 = 9000$.\n\nCheck: without the restriction there would be 10,000, and 9000 is a bit less. That makes sense.\n\nAnswer: 9000 PINs."
+      },
+      {
+        "kind": "worked_example",
+        "title": "No repeats",
+        "text": "Five runners race. How many ways can gold, silver and bronze go to different runners?\n\n1. Gold: 5 options.\n2. Silver: 4 left.\n3. Bronze: 3 left.\n4. $5 \\times 4 \\times 3 = 60$.\n\nAnswer: 60 ways."
+      },
+      {
+        "kind": "real_world",
+        "title": "License plates",
+        "text": "A state makes plates with 3 letters then 3 digits, repeats allowed. The count is $26^3 \\times 10^3 = 17{,}576 \\times 1000 = 17{,}576{,}000$ plates. That is why a state can give plates to millions of cars."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Repeats versus no repeats",
+        "text": "| Situation | Options at each step | Example (3 steps from 10) |\n|---|---|---|\n| Repeats allowed | Same every step | $10 \\times 10 \\times 10 = 1000$ |\n| No repeats | Goes down by 1 | $10 \\times 9 \\times 8 = 720$ |\n| First step restricted | Do restricted step first | $9 \\times 10 \\times 10 = 900$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Adding instead of multiplying.** 3 shirts and 4 pants is 12 outfits, not 7. Each shirt pairs with every pair of pants.\n- **Forgetting to reduce options when repeats are not allowed.** Each pick uses up one option.\n- **Ignoring a restriction.** A number that cannot start with 0 has 9 first-digit options, not 10.\n- **Skipping a step.** List every choice before multiplying."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Break the task into steps, count the options for each step, and multiply. Check repeats and restrictions at each step."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Multiply the number of options at each step.\n- With repeats allowed, the options stay the same.\n- With no repeats, the options drop by one each step.\n- Handle restricted steps first.\n- Check that the answer is reasonable."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-multiplication-rule",
+        "prompt": "A café offers 6 coffees, 4 pastries and 2 sizes. How many different orders of one coffee, one pastry and one size are possible?",
+        "options": [
+          "$48$",
+          "$12$",
+          "$24$",
+          "$8$"
+        ],
+        "correct_index": 0,
+        "explanation": "Multiply the options: $6 \\times 4 \\times 2 = 48$. Adding gives 12, which wrongly treats the choices as alternatives instead of combined choices.",
+        "misconceptions": [
+          "Added the options",
+          "Left out one step",
+          "Multiplied only two of the numbers, 6 and 4"
+        ],
+        "verify": {
+          "expression": "6*4*2",
+          "options": [
+            "48",
+            "12",
+            "24",
+            "8"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-multiplication-rule",
+        "prompt": "How many ways can a president, a vice president and a treasurer be chosen from 8 people if nobody holds two jobs?",
+        "options": [
+          "$512$",
+          "$24$",
+          "$336$",
+          "$56$"
+        ],
+        "correct_index": 2,
+        "explanation": "Options drop each step: $8 \\times 7 \\times 6 = 336$. Choosing $8^3 = 512$ allows one person to hold several jobs.",
+        "misconceptions": [
+          "Allowed repeats",
+          "Added the options",
+          "Multiplied only two steps"
+        ],
+        "verify": {
+          "expression": "8*7*6",
+          "options": [
+            "512",
+            "24",
+            "336",
+            "56"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-counting-steps",
+        "prompt": "A 3-digit house number cannot start with 0, and digits may repeat. How many are possible?",
+        "options": [
+          "$1000$",
+          "$720$",
+          "$810$",
+          "$900$"
+        ],
+        "correct_index": 3,
+        "explanation": "First digit has 9 options, the others 10 each: $9 \\times 10 \\times 10 = 900$. Using 1000 ignores the restriction.",
+        "misconceptions": [
+          "Ignored the restriction",
+          "Removed repeats as well",
+          "Applied the restriction to the last digit too, using 9 each time"
+        ],
+        "verify": {
+          "expression": "9*10*10",
+          "options": [
+            "1000",
+            "720",
+            "810",
+            "900"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-identify-counting-steps",
+        "prompt": "A password has 2 letters (26 choices each, repeats allowed) followed by 1 digit (10 choices). How many passwords are there?",
+        "options": [
+          "$6760$",
+          "$520$",
+          "$62$",
+          "$7000$"
+        ],
+        "correct_index": 0,
+        "explanation": "$26 \\times 26 \\times 10 = 6760$. Using $26 \\times 25 \\times 10 = 6500$ would be wrong because repeats are allowed.",
+        "misconceptions": [
+          "Used 26 only once, giving $26 \\times 10 \\times 2$",
+          "Added the options",
+          "Rounded the letter choices to 26 and 25 hundred scale"
+        ],
+        "verify": {
+          "expression": "26*26*10",
+          "options": [
+            "6760",
+            "520",
+            "62",
+            "7000"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "87a50270c9770495e9bfa29e9fef9b51",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

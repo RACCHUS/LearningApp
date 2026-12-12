@@ -1,0 +1,618 @@
+{
+  "item": "obj-5-2",
+  "output": {
+    "title": "Perimeter and Area of Polygons",
+    "description": "You will be able to find the perimeter and area of triangles, rectangles, squares, parallelograms and trapezoids, combine shapes, and solve for a missing side.",
+    "emoji": "📐",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Perimeter",
+        "definition": "The total distance around the outside of a shape, found by adding all its side lengths.",
+        "concept_slug": "math-perimeter-polygons"
+      },
+      {
+        "term": "Area",
+        "definition": "The amount of flat space inside a shape, measured in square units.",
+        "concept_slug": "math-area-rect-parallelogram"
+      },
+      {
+        "term": "Height",
+        "definition": "The straight-line distance from the base to the opposite side, measured at a right angle to the base.",
+        "concept_slug": "math-area-rect-parallelogram"
+      },
+      {
+        "term": "Parallelogram",
+        "definition": "A four-sided shape whose opposite sides are parallel and equal in length.",
+        "concept_slug": "math-area-rect-parallelogram"
+      },
+      {
+        "term": "Triangle area",
+        "definition": "Half of the base times the matching perpendicular height.",
+        "concept_slug": "math-area-triangle"
+      },
+      {
+        "term": "Trapezoid",
+        "definition": "A four-sided shape with one pair of parallel sides, called the bases.",
+        "concept_slug": "math-area-trapezoid"
+      },
+      {
+        "term": "Composite shape",
+        "definition": "A figure made of several simpler shapes joined together.",
+        "concept_slug": "math-composite-polygon-area"
+      },
+      {
+        "term": "Unknown side",
+        "definition": "A side length that is not given and is found by solving an equation from the area or perimeter formula.",
+        "concept_slug": "math-missing-side-from-area-perimeter"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Perimeter: the distance around",
+        "text": "**Perimeter** is the total distance around a shape. Think of walking along a fence all the way around.\n\n1. List every side length.\n2. Add them all.\n3. Write the length unit (feet, meters).\n\nRectangle: $P = 2l + 2w$. Square with side $s$: $P = 4s$. Triangle, parallelogram and trapezoid: just add all sides. In a parallelogram, opposite sides are equal, so $P = 2a + 2b$. Use the slanted sides, not the height."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Fencing a yard",
+        "text": "A yard is a rectangle 30 ft by 18 ft. Fence costs $\\$4$ per foot. How much fence, and what cost?\n\n1. $P = 2(30) + 2(18) = 60 + 36 = 96$ ft.\n2. Cost $= 96 \\times 4 = 384$.\n\nAnswer: 96 ft of fence, costing $\\$384$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Area of rectangles, squares, parallelograms",
+        "text": "**Area** is the space inside a shape. It is measured in square units, such as $\\text{ft}^2$.\n\nRectangle: $A = l \\times w$. Square: $A = s^2$. Parallelogram: $A = b \\times h$.\n\nThe **height** $h$ must be perpendicular (at a right angle) to the base. For a parallelogram it is NOT the slanted side. Imagine cutting off a triangle from one end and moving it to the other end: you get a rectangle with the same base and height."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Parallelogram area",
+        "text": "A parallelogram has base 12 cm, slanted side 7 cm, and perpendicular height 6 cm. Find its area.\n\n1. Use $A = b h$.\n2. $A = 12 \\times 6 = 72$.\n\nAnswer: $72\\ \\text{cm}^2$. The 7 cm is not used."
+      },
+      {
+        "kind": "explanation",
+        "title": "Area of a triangle",
+        "text": "A triangle is half of a parallelogram with the same base and height. So $A = \\frac{1}{2} b h$.\n\n1. Pick any side as the base.\n2. Use the height that goes from the opposite corner straight to that base, at a right angle.\n3. Multiply, then take half.\n\nAny base works if you pair it with its own height. The answer is the same."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Triangle area",
+        "text": "A triangle has base 14 m and height 9 m. Find the area.\n\n1. $A = \\frac{1}{2}(14)(9)$.\n2. $14 \\times 9 = 126$, half is 63.\n\nAnswer: $63\\ \\text{m}^2$. Calculator: 14 × 9 ÷ 2 ENTER."
+      },
+      {
+        "kind": "explanation",
+        "title": "Area of a trapezoid",
+        "text": "A **trapezoid** has one pair of parallel sides, called bases, $b_1$ and $b_2$. The height is the perpendicular distance between them.\n\n$$A = \\frac{1}{2}(b_1 + b_2)h$$\n\nSteps: 1. Find the two parallel sides. 2. Add them. 3. Multiply by the height. 4. Halve. The two slanted legs are not used for area (they are used for perimeter)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Trapezoid area",
+        "text": "A trapezoid has parallel sides 10 ft and 16 ft, height 5 ft, and two equal legs of about 5.8 ft each. Find area and perimeter.\n\n1. $A = \\frac{1}{2}(10+16)(5) = \\frac{1}{2}(26)(5) = 65$ ft².\n2. $P = 10 + 16 + 5.8 + 5.8 = 37.6$ ft.\n\nAnswer: area $65\\ \\text{ft}^2$, perimeter about 37.6 ft."
+      },
+      {
+        "kind": "explanation",
+        "title": "Combined shapes",
+        "text": "A **composite shape** is made of simpler shapes.\n\n1. Split it into rectangles, triangles or trapezoids (or see it as a big shape with a piece cut out).\n2. Find each area.\n3. Add the parts, or subtract the removed part.\n4. Check all units match, and give square units.\n\nFor flooring, area tells how much material you need."
+      },
+      {
+        "kind": "worked_example",
+        "title": "L-shaped room",
+        "text": "An L-shaped room is a 12 ft by 10 ft rectangle with a 4 ft by 3 ft corner cut out. Find the floor area.\n\n1. Big rectangle: $12 \\times 10 = 120$.\n2. Missing corner: $4 \\times 3 = 12$.\n3. $120 - 12 = 108$.\n\nAnswer: $108\\ \\text{ft}^2$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Finding a missing side",
+        "text": "To work backward, write the formula with the unknown, put in the numbers you know, then solve the equation.\n\n1. Write the formula, e.g. $A = lw$ or $P = 2l + 2w$.\n2. Substitute known values.\n3. Undo operations: divide, or subtract then divide.\n4. Check by plugging back in."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Missing width from perimeter",
+        "text": "A rectangle has perimeter 50 m and length 15 m. Find the width.\n\n1. $50 = 2(15) + 2w$.\n2. $50 = 30 + 2w$.\n3. $20 = 2w$, so $w = 10$.\n4. Check: $2(15)+2(10)=50$. ✓\n\nAnswer: 10 m."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Missing height from area",
+        "text": "A triangle has area 48 in² and base 12 in. Find the height.\n\n1. $48 = \\frac{1}{2}(12)h = 6h$.\n2. $h = 48 \\div 6 = 8$.\n\nAnswer: 8 in."
+      },
+      {
+        "kind": "real_world",
+        "title": "Buying flooring",
+        "text": "A hallway is 20 ft long and 4 ft wide, and attached to it is a triangular entry with base 4 ft and height 3 ft. Area: $20 \\times 4 = 80$, plus $\\frac{1}{2}(4)(3) = 6$, total $86\\ \\text{ft}^2$. If tile is $\\$3$ per square foot, the cost is $86 \\times 3 = \\$258$."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Formulas at a glance",
+        "text": "| Shape | Perimeter | Area |\n|---|---|---|\n| Rectangle | $2l+2w$ | $lw$ |\n| Square | $4s$ | $s^2$ |\n| Parallelogram | $2a+2b$ | $bh$ |\n| Triangle | add 3 sides | $\\frac{1}{2}bh$ |\n| Trapezoid | add 4 sides | $\\frac{1}{2}(b_1+b_2)h$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using the slanted side as the height. Height must be at a right angle to the base.\n- Forgetting the $\\frac{1}{2}$ for triangles and trapezoids. Always halve.\n- Mixing up perimeter and area. Perimeter is length (ft); area is square units (ft²).\n- Adding only two sides of a rectangle. Use $2l + 2w$.\n- In a trapezoid, using a leg instead of the height, or multiplying the bases instead of adding.\n- Solving $P = 2l + 2w$ for $w$ by forgetting to subtract $2l$ before dividing."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Perimeter adds side lengths; area uses base times perpendicular height (halved for triangles and trapezoids). To find a missing side, write the formula, substitute, and solve."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Perimeter = sum of all sides.\n- Rectangle and parallelogram area: $bh$; use the perpendicular height.\n- Triangle area: $\\frac{1}{2}bh$ with any base and its matching height.\n- Trapezoid area: $\\frac{1}{2}(b_1+b_2)h$.\n- Composite shapes: split, then add or subtract areas, in square units.\n- Missing side: formula, substitute, solve, check."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-perimeter-polygons",
+        "prompt": "A rectangular garden is 14 m long and 9 m wide. How much fencing goes all the way around it?",
+        "options": [
+          "$46$ m",
+          "$126$ m",
+          "$23$ m",
+          "$32$ m"
+        ],
+        "correct_index": 0,
+        "explanation": "$P = 2(14)+2(9) = 46$ m. 126 is the area, found by multiplying.",
+        "misconceptions": [
+          "Multiplied length and width to get area",
+          "Added length and width only once",
+          "Doubled only one side or miscounted sides"
+        ],
+        "verify": {
+          "expression": "2*14+2*9",
+          "options": [
+            "46",
+            "126",
+            "23",
+            "32"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-rect-parallelogram",
+        "prompt": "A parallelogram has base 10 cm, slanted side 6 cm and perpendicular height 5 cm. What is its area in cm²?",
+        "options": [
+          "$60$",
+          "$30$",
+          "$50$",
+          "$16$"
+        ],
+        "correct_index": 2,
+        "explanation": "$A = bh = 10 \\times 5 = 50$. Using the slanted side gives 60, which is wrong because it is not perpendicular to the base.",
+        "misconceptions": [
+          "Used the slanted side as the height",
+          "Halved the area as if it were a triangle",
+          "Added base and slanted side"
+        ],
+        "verify": {
+          "expression": "10*5",
+          "options": [
+            "60",
+            "30",
+            "50",
+            "16"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-triangle",
+        "prompt": "A triangle has base 18 ft and perpendicular height 7 ft. What is its area in ft²?",
+        "options": [
+          "$126$",
+          "$25$",
+          "$31.5$",
+          "$63$"
+        ],
+        "correct_index": 3,
+        "explanation": "$A=\\frac{1}{2}(18)(7)=63$. Giving 126 forgets the one half.",
+        "misconceptions": [
+          "Forgot the one half",
+          "Added base and height",
+          "Halved only one number incorrectly"
+        ],
+        "verify": {
+          "expression": "Rational(1,2)*18*7",
+          "options": [
+            "126",
+            "25",
+            "Rational(63,2)",
+            "63"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-trapezoid",
+        "prompt": "A trapezoid has parallel sides 8 m and 12 m, height 5 m, and legs of 5 m and about 6.4 m. What is its area in m²?",
+        "options": [
+          "$50$",
+          "$100$",
+          "$60$",
+          "$25$"
+        ],
+        "correct_index": 0,
+        "explanation": "$A=\\frac{1}{2}(8+12)(5)=50$. 100 forgets the one half.",
+        "misconceptions": [
+          "Forgot the one half",
+          "Forgot to halve and mixed up values",
+          "Used a slanted leg in place of the parallel sides"
+        ],
+        "verify": {
+          "expression": "Rational(1,2)*(8+12)*5",
+          "options": [
+            "50",
+            "100",
+            "60",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-composite-polygon-area",
+        "prompt": "A floor is a 10 ft by 8 ft rectangle with a 3 ft by 2 ft rectangle cut out of one corner. What is the floor area in ft²?",
+        "options": [
+          "$86$",
+          "$80$",
+          "$74$",
+          "$36$"
+        ],
+        "correct_index": 2,
+        "explanation": "Subtract the missing corner: $80-6=74$. Adding gives 86, which is wrong because the corner is not part of the floor.",
+        "misconceptions": [
+          "Added the cut-out instead of subtracting",
+          "Ignored the cut-out",
+          "Used perimeters instead of areas"
+        ],
+        "verify": {
+          "expression": "10*8-3*2",
+          "options": [
+            "86",
+            "80",
+            "74",
+            "36"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-missing-side-from-area-perimeter",
+        "prompt": "A rectangle has perimeter 44 cm and width 7 cm. What is its length in cm?",
+        "options": [
+          "$37$",
+          "$15$",
+          "$30$",
+          "$22$"
+        ],
+        "correct_index": 1,
+        "explanation": "$44=2l+14$, so $2l=30$ and $l=15$. Choosing 30 forgets to divide by 2.",
+        "misconceptions": [
+          "Subtracted 7 from 44 only",
+          "Forgot to divide by 2 at the end",
+          "Divided the perimeter by 2 and stopped"
+        ],
+        "verify": {
+          "expression": "(44-2*7)/2",
+          "options": [
+            "37",
+            "15",
+            "30",
+            "22"
+          ]
+        }
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "sections[7].text: legs of 6 and 7 cannot fit bases 10 and 16 at height 5",
+    "sections[7].text: matches the corrected legs",
+    "sections[7].text: matches the corrected legs",
+    "questions[3].prompt: with height 5 the second leg must be about 6.4 m"
+  ],
+  "raw_output": {
+    "title": "Perimeter and Area of Polygons",
+    "description": "You will be able to find the perimeter and area of triangles, rectangles, squares, parallelograms and trapezoids, combine shapes, and solve for a missing side.",
+    "emoji": "📐",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Perimeter",
+        "definition": "The total distance around the outside of a shape, found by adding all its side lengths.",
+        "concept_slug": "math-perimeter-polygons"
+      },
+      {
+        "term": "Area",
+        "definition": "The amount of flat space inside a shape, measured in square units.",
+        "concept_slug": "math-area-rect-parallelogram"
+      },
+      {
+        "term": "Height",
+        "definition": "The straight-line distance from the base to the opposite side, measured at a right angle to the base.",
+        "concept_slug": "math-area-rect-parallelogram"
+      },
+      {
+        "term": "Parallelogram",
+        "definition": "A four-sided shape whose opposite sides are parallel and equal in length.",
+        "concept_slug": "math-area-rect-parallelogram"
+      },
+      {
+        "term": "Triangle area",
+        "definition": "Half of the base times the matching perpendicular height.",
+        "concept_slug": "math-area-triangle"
+      },
+      {
+        "term": "Trapezoid",
+        "definition": "A four-sided shape with one pair of parallel sides, called the bases.",
+        "concept_slug": "math-area-trapezoid"
+      },
+      {
+        "term": "Composite shape",
+        "definition": "A figure made of several simpler shapes joined together.",
+        "concept_slug": "math-composite-polygon-area"
+      },
+      {
+        "term": "Unknown side",
+        "definition": "A side length that is not given and is found by solving an equation from the area or perimeter formula.",
+        "concept_slug": "math-missing-side-from-area-perimeter"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Perimeter: the distance around",
+        "text": "**Perimeter** is the total distance around a shape. Think of walking along a fence all the way around.\n\n1. List every side length.\n2. Add them all.\n3. Write the length unit (feet, meters).\n\nRectangle: $P = 2l + 2w$. Square with side $s$: $P = 4s$. Triangle, parallelogram and trapezoid: just add all sides. In a parallelogram, opposite sides are equal, so $P = 2a + 2b$. Use the slanted sides, not the height."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Fencing a yard",
+        "text": "A yard is a rectangle 30 ft by 18 ft. Fence costs $\\$4$ per foot. How much fence, and what cost?\n\n1. $P = 2(30) + 2(18) = 60 + 36 = 96$ ft.\n2. Cost $= 96 \\times 4 = 384$.\n\nAnswer: 96 ft of fence, costing $\\$384$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Area of rectangles, squares, parallelograms",
+        "text": "**Area** is the space inside a shape. It is measured in square units, such as $\\text{ft}^2$.\n\nRectangle: $A = l \\times w$. Square: $A = s^2$. Parallelogram: $A = b \\times h$.\n\nThe **height** $h$ must be perpendicular (at a right angle) to the base. For a parallelogram it is NOT the slanted side. Imagine cutting off a triangle from one end and moving it to the other end: you get a rectangle with the same base and height."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Parallelogram area",
+        "text": "A parallelogram has base 12 cm, slanted side 7 cm, and perpendicular height 6 cm. Find its area.\n\n1. Use $A = b h$.\n2. $A = 12 \\times 6 = 72$.\n\nAnswer: $72\\ \\text{cm}^2$. The 7 cm is not used."
+      },
+      {
+        "kind": "explanation",
+        "title": "Area of a triangle",
+        "text": "A triangle is half of a parallelogram with the same base and height. So $A = \\frac{1}{2} b h$.\n\n1. Pick any side as the base.\n2. Use the height that goes from the opposite corner straight to that base, at a right angle.\n3. Multiply, then take half.\n\nAny base works if you pair it with its own height. The answer is the same."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Triangle area",
+        "text": "A triangle has base 14 m and height 9 m. Find the area.\n\n1. $A = \\frac{1}{2}(14)(9)$.\n2. $14 \\times 9 = 126$, half is 63.\n\nAnswer: $63\\ \\text{m}^2$. Calculator: 14 × 9 ÷ 2 ENTER."
+      },
+      {
+        "kind": "explanation",
+        "title": "Area of a trapezoid",
+        "text": "A **trapezoid** has one pair of parallel sides, called bases, $b_1$ and $b_2$. The height is the perpendicular distance between them.\n\n$$A = \\frac{1}{2}(b_1 + b_2)h$$\n\nSteps: 1. Find the two parallel sides. 2. Add them. 3. Multiply by the height. 4. Halve. The two slanted legs are not used for area (they are used for perimeter)."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Trapezoid area",
+        "text": "A trapezoid has parallel sides 10 ft and 16 ft, height 5 ft, and legs 6 ft and 7 ft. Find area and perimeter.\n\n1. $A = \\frac{1}{2}(10+16)(5) = \\frac{1}{2}(26)(5) = 65$ ft².\n2. $P = 10 + 16 + 6 + 7 = 39$ ft.\n\nAnswer: area $65\\ \\text{ft}^2$, perimeter 39 ft."
+      },
+      {
+        "kind": "explanation",
+        "title": "Combined shapes",
+        "text": "A **composite shape** is made of simpler shapes.\n\n1. Split it into rectangles, triangles or trapezoids (or see it as a big shape with a piece cut out).\n2. Find each area.\n3. Add the parts, or subtract the removed part.\n4. Check all units match, and give square units.\n\nFor flooring, area tells how much material you need."
+      },
+      {
+        "kind": "worked_example",
+        "title": "L-shaped room",
+        "text": "An L-shaped room is a 12 ft by 10 ft rectangle with a 4 ft by 3 ft corner cut out. Find the floor area.\n\n1. Big rectangle: $12 \\times 10 = 120$.\n2. Missing corner: $4 \\times 3 = 12$.\n3. $120 - 12 = 108$.\n\nAnswer: $108\\ \\text{ft}^2$."
+      },
+      {
+        "kind": "explanation",
+        "title": "Finding a missing side",
+        "text": "To work backward, write the formula with the unknown, put in the numbers you know, then solve the equation.\n\n1. Write the formula, e.g. $A = lw$ or $P = 2l + 2w$.\n2. Substitute known values.\n3. Undo operations: divide, or subtract then divide.\n4. Check by plugging back in."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Missing width from perimeter",
+        "text": "A rectangle has perimeter 50 m and length 15 m. Find the width.\n\n1. $50 = 2(15) + 2w$.\n2. $50 = 30 + 2w$.\n3. $20 = 2w$, so $w = 10$.\n4. Check: $2(15)+2(10)=50$. ✓\n\nAnswer: 10 m."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Missing height from area",
+        "text": "A triangle has area 48 in² and base 12 in. Find the height.\n\n1. $48 = \\frac{1}{2}(12)h = 6h$.\n2. $h = 48 \\div 6 = 8$.\n\nAnswer: 8 in."
+      },
+      {
+        "kind": "real_world",
+        "title": "Buying flooring",
+        "text": "A hallway is 20 ft long and 4 ft wide, and attached to it is a triangular entry with base 4 ft and height 3 ft. Area: $20 \\times 4 = 80$, plus $\\frac{1}{2}(4)(3) = 6$, total $86\\ \\text{ft}^2$. If tile is $\\$3$ per square foot, the cost is $86 \\times 3 = \\$258$."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Formulas at a glance",
+        "text": "| Shape | Perimeter | Area |\n|---|---|---|\n| Rectangle | $2l+2w$ | $lw$ |\n| Square | $4s$ | $s^2$ |\n| Parallelogram | $2a+2b$ | $bh$ |\n| Triangle | add 3 sides | $\\frac{1}{2}bh$ |\n| Trapezoid | add 4 sides | $\\frac{1}{2}(b_1+b_2)h$ |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- Using the slanted side as the height. Height must be at a right angle to the base.\n- Forgetting the $\\frac{1}{2}$ for triangles and trapezoids. Always halve.\n- Mixing up perimeter and area. Perimeter is length (ft); area is square units (ft²).\n- Adding only two sides of a rectangle. Use $2l + 2w$.\n- In a trapezoid, using a leg instead of the height, or multiplying the bases instead of adding.\n- Solving $P = 2l + 2w$ for $w$ by forgetting to subtract $2l$ before dividing."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Perimeter adds side lengths; area uses base times perpendicular height (halved for triangles and trapezoids). To find a missing side, write the formula, substitute, and solve."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Perimeter = sum of all sides.\n- Rectangle and parallelogram area: $bh$; use the perpendicular height.\n- Triangle area: $\\frac{1}{2}bh$ with any base and its matching height.\n- Trapezoid area: $\\frac{1}{2}(b_1+b_2)h$.\n- Composite shapes: split, then add or subtract areas, in square units.\n- Missing side: formula, substitute, solve, check."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-perimeter-polygons",
+        "prompt": "A rectangular garden is 14 m long and 9 m wide. How much fencing goes all the way around it?",
+        "options": [
+          "$46$ m",
+          "$126$ m",
+          "$23$ m",
+          "$32$ m"
+        ],
+        "correct_index": 0,
+        "explanation": "$P = 2(14)+2(9) = 46$ m. 126 is the area, found by multiplying.",
+        "misconceptions": [
+          "Multiplied length and width to get area",
+          "Added length and width only once",
+          "Doubled only one side or miscounted sides"
+        ],
+        "verify": {
+          "expression": "2*14+2*9",
+          "options": [
+            "46",
+            "126",
+            "23",
+            "32"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-rect-parallelogram",
+        "prompt": "A parallelogram has base 10 cm, slanted side 6 cm and perpendicular height 5 cm. What is its area in cm²?",
+        "options": [
+          "$60$",
+          "$30$",
+          "$50$",
+          "$16$"
+        ],
+        "correct_index": 2,
+        "explanation": "$A = bh = 10 \\times 5 = 50$. Using the slanted side gives 60, which is wrong because it is not perpendicular to the base.",
+        "misconceptions": [
+          "Used the slanted side as the height",
+          "Halved the area as if it were a triangle",
+          "Added base and slanted side"
+        ],
+        "verify": {
+          "expression": "10*5",
+          "options": [
+            "60",
+            "30",
+            "50",
+            "16"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-triangle",
+        "prompt": "A triangle has base 18 ft and perpendicular height 7 ft. What is its area in ft²?",
+        "options": [
+          "$126$",
+          "$25$",
+          "$31.5$",
+          "$63$"
+        ],
+        "correct_index": 3,
+        "explanation": "$A=\\frac{1}{2}(18)(7)=63$. Giving 126 forgets the one half.",
+        "misconceptions": [
+          "Forgot the one half",
+          "Added base and height",
+          "Halved only one number incorrectly"
+        ],
+        "verify": {
+          "expression": "Rational(1,2)*18*7",
+          "options": [
+            "126",
+            "25",
+            "Rational(63,2)",
+            "63"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-area-trapezoid",
+        "prompt": "A trapezoid has parallel sides 8 m and 12 m, height 5 m, and slanted legs 5 m and 6 m. What is its area in m²?",
+        "options": [
+          "$50$",
+          "$100$",
+          "$60$",
+          "$25$"
+        ],
+        "correct_index": 0,
+        "explanation": "$A=\\frac{1}{2}(8+12)(5)=50$. 100 forgets the one half.",
+        "misconceptions": [
+          "Forgot the one half",
+          "Forgot to halve and mixed up values",
+          "Used a slanted leg in place of the parallel sides"
+        ],
+        "verify": {
+          "expression": "Rational(1,2)*(8+12)*5",
+          "options": [
+            "50",
+            "100",
+            "60",
+            "25"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-composite-polygon-area",
+        "prompt": "A floor is a 10 ft by 8 ft rectangle with a 3 ft by 2 ft rectangle cut out of one corner. What is the floor area in ft²?",
+        "options": [
+          "$86$",
+          "$80$",
+          "$74$",
+          "$36$"
+        ],
+        "correct_index": 2,
+        "explanation": "Subtract the missing corner: $80-6=74$. Adding gives 86, which is wrong because the corner is not part of the floor.",
+        "misconceptions": [
+          "Added the cut-out instead of subtracting",
+          "Ignored the cut-out",
+          "Used perimeters instead of areas"
+        ],
+        "verify": {
+          "expression": "10*8-3*2",
+          "options": [
+            "86",
+            "80",
+            "74",
+            "36"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-missing-side-from-area-perimeter",
+        "prompt": "A rectangle has perimeter 44 cm and width 7 cm. What is its length in cm?",
+        "options": [
+          "$37$",
+          "$15$",
+          "$30$",
+          "$22$"
+        ],
+        "correct_index": 1,
+        "explanation": "$44=2l+14$, so $2l=30$ and $l=15$. Choosing 30 forgets to divide by 2.",
+        "misconceptions": [
+          "Subtracted 7 from 44 only",
+          "Forgot to divide by 2 at the end",
+          "Divided the perimeter by 2 and stopped"
+        ],
+        "verify": {
+          "expression": "(44-2*7)/2",
+          "options": [
+            "37",
+            "15",
+            "30",
+            "22"
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "5704f529ca9c7b449ca1a5b35fc40f8b",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}

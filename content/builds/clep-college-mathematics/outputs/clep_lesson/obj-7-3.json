@@ -1,0 +1,370 @@
+{
+  "item": "obj-7-3",
+  "output": {
+    "title": "Factors, Divisibility, Odd and Even",
+    "description": "You will be able to list factors and multiples, test divisibility by digit rules, and decide if sums and products of integers are odd or even.",
+    "emoji": "🔢",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Factor",
+        "definition": "A whole number that divides another number with no remainder.",
+        "concept_slug": "math-factors-multiples"
+      },
+      {
+        "term": "Multiple",
+        "definition": "The result of multiplying a number by a whole number such as 1, 2, 3, and so on.",
+        "concept_slug": "math-factors-multiples"
+      },
+      {
+        "term": "Divisible",
+        "definition": "A number is divisible by another if dividing leaves no remainder.",
+        "concept_slug": "math-divisibility-rules"
+      },
+      {
+        "term": "Digit sum",
+        "definition": "The total you get by adding all the digits of a number.",
+        "concept_slug": "math-divisibility-rules"
+      },
+      {
+        "term": "Even number",
+        "definition": "An integer that is a multiple of 2, such as -4, 0 or 10.",
+        "concept_slug": "math-odd-even-reasoning"
+      },
+      {
+        "term": "Odd number",
+        "definition": "An integer that leaves remainder 1 when divided by 2, such as -3, 1 or 7.",
+        "concept_slug": "math-odd-even-reasoning"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Factors and multiples",
+        "text": "A **factor** of a number divides it evenly, with no remainder. A **multiple** of a number is what you get when you multiply it by 1, 2, 3, and so on.\n\nTo list all factors of a number:\n1. Start with 1 and the number itself.\n2. Try 2, 3, 4, and so on in order.\n3. When $a \\times b$ equals the number, write both $a$ and $b$.\n4. Stop when the next number to try is bigger than a number already found as a partner.\n\nTo list multiples, count by the number: the multiples of 6 are 6, 12, 18, 24, ... They go on forever. Every number is a factor and a multiple of itself."
+      },
+      {
+        "kind": "worked_example",
+        "title": "List the factors of 36",
+        "text": "1. $1 \\times 36 = 36$, so 1 and 36.\n2. $2 \\times 18 = 36$, so 2 and 18.\n3. $3 \\times 12 = 36$, so 3 and 12.\n4. $4 \\times 9 = 36$, so 4 and 9.\n5. 5 does not divide 36. $6 \\times 6 = 36$, so 6.\n\nFactors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. The first four multiples of 36 are 36, 72, 108, 144."
+      },
+      {
+        "kind": "explanation",
+        "title": "Divisibility rules",
+        "text": "A divisibility rule lets you test a number using its digits, with no long division.\n\n- **2**: the last digit is 0, 2, 4, 6 or 8.\n- **3**: the digit sum is divisible by 3.\n- **4**: the last two digits form a number divisible by 4.\n- **5**: the last digit is 0 or 5.\n- **6**: divisible by both 2 and 3.\n- **8**: the last three digits form a number divisible by 8.\n- **9**: the digit sum is divisible by 9.\n- **10**: the last digit is 0."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Test 5,832",
+        "text": "1. Last digit is 2, so it is divisible by 2.\n2. Digit sum: $5+8+3+2=18$. 18 is divisible by 3 and by 9, so 5,832 is divisible by 3 and 9.\n3. Divisible by 2 and 3, so by 6.\n4. Last two digits 32: $32 \\div 4 = 8$, so divisible by 4.\n5. Last three digits 832: $832 \\div 8 = 104$, so divisible by 8.\n6. Last digit is not 0 or 5, so not divisible by 5 or 10.\n\nAnswer: divisible by 2, 3, 4, 6, 8, 9."
+      },
+      {
+        "kind": "explanation",
+        "title": "Odd and even reasoning",
+        "text": "An **even** integer is a multiple of 2. An **odd** integer is one more than an even integer. This holds for negatives and 0 too (0 is even).\n\nSums:\n- even + even = even\n- odd + odd = even\n- even + odd = odd\n\nProducts:\n- If any factor is even, the product is even.\n- The product is odd only when every factor is odd.\n\nSubtracting follows the same pattern as adding. To reason about any integer, you can write an even number as $2k$ and an odd number as $2k+1$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Is $3n + 4$ odd or even?",
+        "text": "Here $n$ is any integer.\n1. If $n$ is even, $3n$ is even (even factor n), and $3n+4$ is even + even = even.\n2. If $n$ is odd, $3n$ is odd times odd = odd, and $3n+4$ is odd + even = odd.\n\nAnswer: it depends on $n$: it has the same oddness or evenness as $n$. Check: $n=2$ gives 10 (even); $n=3$ gives 13 (odd)."
+      },
+      {
+        "kind": "real_world",
+        "title": "Sharing snacks",
+        "text": "A manager has 84 granola bars and wants to hand out equal shares to 6 teams with none left over. Digit sum $8+4=12$ is divisible by 3, and 84 is even, so 84 is divisible by 6. Each team gets $84 \\div 6 = 14$ bars."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Rules at a glance",
+        "text": "| Test | Look at | Rule |\n|---|---|---|\n| 2 | last digit | even digit |\n| 3 | digit sum | divisible by 3 |\n| 4 | last 2 digits | divisible by 4 |\n| 5 | last digit | 0 or 5 |\n| 6 | 2 and 3 | both pass |\n| 8 | last 3 digits | divisible by 8 |\n| 9 | digit sum | divisible by 9 |\n| 10 | last digit | 0 |\n| even + odd | | odd |\n| odd × even | | even |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Forgetting 1 and the number itself** as factors. Always start with the pair $1 \\times n$.\n- **Mixing factors and multiples.** Factors are small or equal to the number; multiples are large or equal.\n- **Using digit sum for 4 or 8.** Those rules use the last two or three digits, not the digit sum.\n- **Thinking divisible by 3 means divisible by 9.** 12 has digit sum 3, so 3 works but 9 does not.\n- **Saying odd + odd is odd.** It is even: $3+5=8$.\n- **Treating 0 as neither.** 0 is even."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Factors divide a number evenly, and digit rules let you test this quickly. For odd and even, one even factor makes a product even, and two numbers of the same type add to an even number."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Factors divide evenly; multiples are the number times 1, 2, 3, ...\n- Find factors in pairs, starting with 1 and the number.\n- 3 and 9 use the digit sum; 4 uses the last two digits; 8 the last three.\n- 6 needs both 2 and 3.\n- Even + even and odd + odd are even; even + odd is odd.\n- A product is even if any factor is even."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-factors-multiples",
+        "prompt": "How many factors does 20 have?",
+        "options": [
+          "6",
+          "4",
+          "5",
+          "10"
+        ],
+        "correct_index": 0,
+        "explanation": "The factors are 1, 2, 4, 5, 10, 20, which is 6. Answering 4 counts only 2, 4, 5, 10 and leaves out 1 and 20.",
+        "misconceptions": [
+          "Left out 1 and 20",
+          "Counted only 2, 4, 5, 10 plus one",
+          "Counted multiples-style steps of 2"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "Which number is divisible by 9?",
+        "options": [
+          "4,725",
+          "4,726",
+          "3,820",
+          "5,126"
+        ],
+        "correct_index": 0,
+        "explanation": "For 4,725 the digit sum is 18, which is divisible by 9. The option 3,820 has digit sum 13, and ending in 0 only helps with 10 and 5.",
+        "misconceptions": [
+          "Picked a number next to a multiple of 9",
+          "Thought ending in 0 makes a number divisible by 9",
+          "Used the wrong digit sum"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "The number 7,3_6 has a missing middle digit. Which digit makes it divisible by 3?",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "correct_index": 0,
+        "explanation": "Digit sum is $7+3+6=16$ plus the missing digit. Digit 2 gives 18, which is divisible by 3. Digit 1 gives 17, which is not.",
+        "misconceptions": [
+          "Picked a digit that makes the sum 17",
+          "Picked a digit that makes the sum 19",
+          "Picked a digit that makes the sum 20"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-odd-even-reasoning",
+        "prompt": "If $a$ is odd and $b$ is even, which expression is always odd?",
+        "options": [
+          "$ab$",
+          "$a+b$",
+          "$a+1$",
+          "$2a+b$"
+        ],
+        "correct_index": 1,
+        "explanation": "Odd plus even is odd. The product $ab$ is even because $b$ is even, and $2a+b$ is even plus even.",
+        "misconceptions": [
+          "Thought a product with an odd factor is odd",
+          "Thought adding 1 to an odd number keeps it odd",
+          "Thought doubling keeps oddness"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "status": "accepted",
+  "problems": [],
+  "repairs": [],
+  "corrections": [
+    "questions[0].verify: len() is not allowed; the keyed 6 factors is right",
+    "questions[1].options[1]: nonsense option replaced",
+    "questions[1].misconceptions: misconceptions matched to their options",
+    "questions[2].correct_index: wrong key: 7+3+2+6 = 18, so the digit is 2",
+    "questions[3].options[2]: nonsense option replaced",
+    "questions[3].misconceptions[1]: matches the new option"
+  ],
+  "raw_output": {
+    "title": "Factors, Divisibility, Odd and Even",
+    "description": "You will be able to list factors and multiples, test divisibility by digit rules, and decide if sums and products of integers are odd or even.",
+    "emoji": "🔢",
+    "cognitive_level": "application",
+    "terms": [
+      {
+        "term": "Factor",
+        "definition": "A whole number that divides another number with no remainder.",
+        "concept_slug": "math-factors-multiples"
+      },
+      {
+        "term": "Multiple",
+        "definition": "The result of multiplying a number by a whole number such as 1, 2, 3, and so on.",
+        "concept_slug": "math-factors-multiples"
+      },
+      {
+        "term": "Divisible",
+        "definition": "A number is divisible by another if dividing leaves no remainder.",
+        "concept_slug": "math-divisibility-rules"
+      },
+      {
+        "term": "Digit sum",
+        "definition": "The total you get by adding all the digits of a number.",
+        "concept_slug": "math-divisibility-rules"
+      },
+      {
+        "term": "Even number",
+        "definition": "An integer that is a multiple of 2, such as -4, 0 or 10.",
+        "concept_slug": "math-odd-even-reasoning"
+      },
+      {
+        "term": "Odd number",
+        "definition": "An integer that leaves remainder 1 when divided by 2, such as -3, 1 or 7.",
+        "concept_slug": "math-odd-even-reasoning"
+      }
+    ],
+    "sections": [
+      {
+        "kind": "explanation",
+        "title": "Factors and multiples",
+        "text": "A **factor** of a number divides it evenly, with no remainder. A **multiple** of a number is what you get when you multiply it by 1, 2, 3, and so on.\n\nTo list all factors of a number:\n1. Start with 1 and the number itself.\n2. Try 2, 3, 4, and so on in order.\n3. When $a \\times b$ equals the number, write both $a$ and $b$.\n4. Stop when the next number to try is bigger than a number already found as a partner.\n\nTo list multiples, count by the number: the multiples of 6 are 6, 12, 18, 24, ... They go on forever. Every number is a factor and a multiple of itself."
+      },
+      {
+        "kind": "worked_example",
+        "title": "List the factors of 36",
+        "text": "1. $1 \\times 36 = 36$, so 1 and 36.\n2. $2 \\times 18 = 36$, so 2 and 18.\n3. $3 \\times 12 = 36$, so 3 and 12.\n4. $4 \\times 9 = 36$, so 4 and 9.\n5. 5 does not divide 36. $6 \\times 6 = 36$, so 6.\n\nFactors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. The first four multiples of 36 are 36, 72, 108, 144."
+      },
+      {
+        "kind": "explanation",
+        "title": "Divisibility rules",
+        "text": "A divisibility rule lets you test a number using its digits, with no long division.\n\n- **2**: the last digit is 0, 2, 4, 6 or 8.\n- **3**: the digit sum is divisible by 3.\n- **4**: the last two digits form a number divisible by 4.\n- **5**: the last digit is 0 or 5.\n- **6**: divisible by both 2 and 3.\n- **8**: the last three digits form a number divisible by 8.\n- **9**: the digit sum is divisible by 9.\n- **10**: the last digit is 0."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Test 5,832",
+        "text": "1. Last digit is 2, so it is divisible by 2.\n2. Digit sum: $5+8+3+2=18$. 18 is divisible by 3 and by 9, so 5,832 is divisible by 3 and 9.\n3. Divisible by 2 and 3, so by 6.\n4. Last two digits 32: $32 \\div 4 = 8$, so divisible by 4.\n5. Last three digits 832: $832 \\div 8 = 104$, so divisible by 8.\n6. Last digit is not 0 or 5, so not divisible by 5 or 10.\n\nAnswer: divisible by 2, 3, 4, 6, 8, 9."
+      },
+      {
+        "kind": "explanation",
+        "title": "Odd and even reasoning",
+        "text": "An **even** integer is a multiple of 2. An **odd** integer is one more than an even integer. This holds for negatives and 0 too (0 is even).\n\nSums:\n- even + even = even\n- odd + odd = even\n- even + odd = odd\n\nProducts:\n- If any factor is even, the product is even.\n- The product is odd only when every factor is odd.\n\nSubtracting follows the same pattern as adding. To reason about any integer, you can write an even number as $2k$ and an odd number as $2k+1$."
+      },
+      {
+        "kind": "worked_example",
+        "title": "Is $3n + 4$ odd or even?",
+        "text": "Here $n$ is any integer.\n1. If $n$ is even, $3n$ is even (even factor n), and $3n+4$ is even + even = even.\n2. If $n$ is odd, $3n$ is odd times odd = odd, and $3n+4$ is odd + even = odd.\n\nAnswer: it depends on $n$: it has the same oddness or evenness as $n$. Check: $n=2$ gives 10 (even); $n=3$ gives 13 (odd)."
+      },
+      {
+        "kind": "real_world",
+        "title": "Sharing snacks",
+        "text": "A manager has 84 granola bars and wants to hand out equal shares to 6 teams with none left over. Digit sum $8+4=12$ is divisible by 3, and 84 is even, so 84 is divisible by 6. Each team gets $84 \\div 6 = 14$ bars."
+      },
+      {
+        "kind": "comparison_table",
+        "title": "Rules at a glance",
+        "text": "| Test | Look at | Rule |\n|---|---|---|\n| 2 | last digit | even digit |\n| 3 | digit sum | divisible by 3 |\n| 4 | last 2 digits | divisible by 4 |\n| 5 | last digit | 0 or 5 |\n| 6 | 2 and 3 | both pass |\n| 8 | last 3 digits | divisible by 8 |\n| 9 | digit sum | divisible by 9 |\n| 10 | last digit | 0 |\n| even + odd | | odd |\n| odd × even | | even |"
+      },
+      {
+        "kind": "pitfalls",
+        "title": "Common mistakes",
+        "text": "- **Forgetting 1 and the number itself** as factors. Always start with the pair $1 \\times n$.\n- **Mixing factors and multiples.** Factors are small or equal to the number; multiples are large or equal.\n- **Using digit sum for 4 or 8.** Those rules use the last two or three digits, not the digit sum.\n- **Thinking divisible by 3 means divisible by 9.** 12 has digit sum 3, so 3 works but 9 does not.\n- **Saying odd + odd is odd.** It is even: $3+5=8$.\n- **Treating 0 as neither.** 0 is even."
+      },
+      {
+        "kind": "key_idea",
+        "title": "Remember",
+        "text": "Factors divide a number evenly, and digit rules let you test this quickly. For odd and even, one even factor makes a product even, and two numbers of the same type add to an even number."
+      },
+      {
+        "kind": "summary",
+        "title": "Recap",
+        "text": "- Factors divide evenly; multiples are the number times 1, 2, 3, ...\n- Find factors in pairs, starting with 1 and the number.\n- 3 and 9 use the digit sum; 4 uses the last two digits; 8 the last three.\n- 6 needs both 2 and 3.\n- Even + even and odd + odd are even; even + odd is odd.\n- A product is even if any factor is even."
+      }
+    ],
+    "questions": [
+      {
+        "concept_slug": "math-factors-multiples",
+        "prompt": "How many factors does 20 have?",
+        "options": [
+          "6",
+          "4",
+          "5",
+          "10"
+        ],
+        "correct_index": 0,
+        "explanation": "The factors are 1, 2, 4, 5, 10, 20, which is 6. Answering 4 counts only 2, 4, 5, 10 and leaves out 1 and 20.",
+        "misconceptions": [
+          "Left out 1 and 20",
+          "Counted only 2, 4, 5, 10 plus one",
+          "Counted multiples-style steps of 2"
+        ],
+        "verify": {
+          "expression": "len(divisors(20))",
+          "options": [
+            "6",
+            "4",
+            "5",
+            "10"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "Which number is divisible by 9?",
+        "options": [
+          "4,725",
+          "4,752 plus 1 is 4,753",
+          "3,820",
+          "5,126"
+        ],
+        "correct_index": 0,
+        "explanation": "For 4,725 the digit sum is 18, which is divisible by 9. The option 3,820 has digit sum 13, and ending in 0 only helps with 10 and 5.",
+        "misconceptions": [
+          "Used the wrong digit sum",
+          "Picked a number that fails the digit sum",
+          "Used the last digit being 0 instead of digit sum"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-divisibility-rules",
+        "prompt": "The number 7,3_6 has a missing middle digit. Which digit makes it divisible by 3?",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "correct_index": 1,
+        "explanation": "Digit sum is $7+3+6=16$ plus the missing digit. Digit 2 gives 18, which is divisible by 3. Digit 1 gives 17, which is not.",
+        "misconceptions": [
+          "Picked a digit that makes the sum 17",
+          "Picked a digit that makes the sum 19",
+          "Picked a digit that makes the sum 20"
+        ],
+        "verify": null
+      },
+      {
+        "concept_slug": "math-odd-even-reasoning",
+        "prompt": "If $a$ is odd and $b$ is even, which expression is always odd?",
+        "options": [
+          "$ab$",
+          "$a+b$",
+          "$a+3b$ plus $b$ made even is not odd",
+          "$2a+b$"
+        ],
+        "correct_index": 1,
+        "explanation": "Odd plus even is odd. The product $ab$ is even because $b$ is even, and $2a+b$ is even plus even.",
+        "misconceptions": [
+          "Thought a product with an odd factor is odd",
+          "Not applicable",
+          "Thought doubling keeps oddness"
+        ],
+        "verify": null
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "pack": "clep_lesson",
+    "pack_version": 1,
+    "fingerprint": "42e020d2014e3d7c79af38d163cf04cf",
+    "batch": "0ee1ef3f-b175-42e8-873c-b930272e8994",
+    "generated_on": "2026-12-11",
+    "review_status": "pending"
+  }
+}
