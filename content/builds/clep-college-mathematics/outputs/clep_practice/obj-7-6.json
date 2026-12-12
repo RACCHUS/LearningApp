@@ -12,11 +12,11 @@
           "$12\\times10^{-8}$"
         ],
         "correct_index": 0,
-        "explanation": "Move the decimal point 7 places right to get 1.2. Moving right for a small number gives a negative exponent, so the answer is $1.2\\times10^{-7}$. Counting only 6 places gives the tempting wrong value $10^{-6}$.",
+        "explanation": "Move the decimal point 7 places to the right to get 1.2. Moving right for a small number means a negative exponent, so $n=-7$. The option with $-6$ comes from counting one place too few.",
         "misconceptions": [
-          "Miscounted the decimal places by one.",
-          "Used a positive exponent for a number smaller than 1.",
-          "Coefficient 12 is not between 1 and 10, so the form is not fixed."
+          "Counted only 6 places instead of 7.",
+          "Used a positive exponent for a number less than 1.",
+          "Left the coefficient as 12, which is not between 1 and 10."
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
@@ -24,7 +24,7 @@
       },
       {
         "concept_slug": "alg-scientific-notation",
-        "prompt": "A city has 3,400,000 people. Which shows this in scientific notation?",
+        "prompt": "A city has 3,400,000 people. Which shows this number in scientific notation?",
         "options": [
           "$3.4\\times10^{6}$",
           "$3.4\\times10^{5}$",
@@ -32,80 +32,115 @@
           "$3.4\\times10^{-6}$"
         ],
         "correct_index": 0,
-        "explanation": "Move the decimal point 6 places left to get 3.4. A big number has a positive exponent, so it is $3.4\\times10^{6}$. The form $34\\times10^{5}$ has the right value but the coefficient is too large.",
+        "explanation": "Move the decimal point 6 places left to get 3.4, so the exponent is 6. The $34\\times10^5$ option has the right value but its coefficient is not less than 10.",
         "misconceptions": [
-          "Counted only 5 places.",
-          "Value is correct but the coefficient is not between 1 and 10.",
-          "Used a negative exponent for a big number."
+          "Counted 5 places instead of 6.",
+          "Used a coefficient of 34, which is not between 1 and 10.",
+          "Used a negative exponent for a large number."
         ],
         "difficulty": "foundational",
-        "cognitive_level": "recall",
+        "cognitive_level": "application",
         "verify": null
       },
       {
         "concept_slug": "math-sci-notation-multiply-divide",
-        "prompt": "A machine makes $6\\times10^{5}$ parts each day. How many parts does it make in $7\\times10^{2}$ days?",
+        "prompt": "A factory makes $6\\times10^{3}$ parts a day. Each part has mass $5\\times10^{-2}$ kg. What is the total mass made in one day?",
         "options": [
-          "$4.2\\times10^{8}$",
-          "$4.2\\times10^{7}$",
-          "$42\\times10^{7}$",
-          "$1.3\\times10^{8}$"
+          "$3\\times10^{2}$ kg",
+          "$3\\times10^{1}$ kg",
+          "$30\\times10^{-6}$ kg",
+          "$1.2\\times10^{2}$ kg"
         ],
         "correct_index": 0,
-        "explanation": "Multiply coefficients: $6\\times7=42$. Add exponents: $5+2=7$, so $42\\times10^{7}$. The coefficient must be below 10, so write $4.2\\times10^{8}$. Stopping at $42\\times10^{7}$ forgets to fix the form.",
+        "explanation": "Multiply coefficients: $6\\times5=30$. Add exponents: $3+(-2)=1$. This gives $30\\times10^{1}$, which must be adjusted to $3\\times10^{2}$. Stopping at $3\\times10^1$ forgets to raise the exponent after moving the decimal point.",
         "misconceptions": [
-          "Fixed the coefficient but did not change the exponent.",
-          "Did not adjust the form after multiplying.",
-          "Added the coefficients and exponents instead of multiplying the coefficients."
+          "Did not adjust the exponent after changing 30 to 3.",
+          "Multiplied the exponents instead of adding them.",
+          "Divided the coefficients and subtracted exponents instead."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
         "verify": {
-          "expression": "6*10**5*7*10**2",
+          "expression": "6*5*10**(3-2)",
           "options": [
-            "42*10**7",
-            "42*10**6",
-            "42*10**7",
-            "13*10**7"
+            "300",
+            "30",
+            "0.00003",
+            "120"
           ]
         }
       },
       {
         "concept_slug": "math-sci-notation-multiply-divide",
-        "prompt": "What is $\\dfrac{2\\times10^{-3}}{8\\times10^{-6}}$?",
+        "prompt": "A TI-30XS shows 4.5E-3 after a calculation. Which number is this?",
         "options": [
-          "$2.5\\times10^{2}$",
-          "$2.5\\times10^{-9}$",
-          "$2.5\\times10^{3}$",
-          "$4\\times10^{2}$"
+          "0.0045",
+          "0.00045",
+          "4500",
+          "4.5 × 3"
         ],
-        "correct_index": 2,
-        "explanation": "Divide coefficients: $2\\div8=0.25$. Subtract exponents: $-3-(-6)=3$, giving $0.25\\times10^{3}$. Fix the form: $2.5\\times10^{2}$. Wait, moving the decimal one place right lowers the exponent by 1, so the answer is $2.5\\times10^{2}$.",
+        "correct_index": 0,
+        "explanation": "E means times 10 to the. So 4.5E-3 is $4.5\\times10^{-3}$. Move the decimal point 3 places left to get 0.0045. The 4500 option ignores the negative sign.",
         "misconceptions": [
-          "",
-          "Added the exponents instead of subtracting.",
-          "Did not lower the exponent when fixing the coefficient.",
-          "Divided the coefficients upside down."
+          "Moved the decimal point 4 places instead of 3.",
+          "Ignored the negative sign in the exponent.",
+          "Read E as a plain multiplication by the exponent."
+        ],
+        "difficulty": "foundational",
+        "cognitive_level": "understanding",
+        "verify": {
+          "expression": "4.5*10**(-3)",
+          "options": [
+            "0.0045",
+            "0.00045",
+            "4500",
+            "13.5"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-sci-notation-multiply-divide",
+        "prompt": "A library holds $2.4\\times10^{7}$ pages in total. Each book has $3\\times10^{2}$ pages. How many books are there?",
+        "options": [
+          "$8\\times10^{4}$",
+          "$8\\times10^{5}$",
+          "$7.2\\times10^{9}$",
+          "$0.8\\times10^{5}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Divide coefficients: $2.4\\div3=0.8$... check with exponents: $7-2=5$, giving $0.8\\times10^{5}$. Adjust the form: $0.8\\times10^5=8\\times10^4$. The $0.8\\times10^5$ option has the right value but a coefficient below 1.",
+        "misconceptions": [
+          "Divided but did not move the decimal point correctly, giving a wrong exponent.",
+          "Multiplied instead of dividing.",
+          "Did not adjust the coefficient to be at least 1."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "application",
-        "verify": null
+        "verify": {
+          "expression": "2.4*10**7/(3*10**2)",
+          "options": [
+            "80000",
+            "800000",
+            "7200000000",
+            "80000"
+          ]
+        }
       },
       {
         "concept_slug": "math-sci-notation-compare",
-        "prompt": "Which list is in order from smallest to largest?",
+        "prompt": "Which list shows the numbers from smallest to largest? A: $7\\times10^{-5}$, B: $2\\times10^{-4}$, C: $9\\times10^{-6}$",
         "options": [
-          "$9.1\\times10^{-5},\\ 2.0\\times10^{-4},\\ 3.5\\times10^{-4}$",
-          "$3.5\\times10^{-4},\\ 2.0\\times10^{-4},\\ 9.1\\times10^{-5}$",
-          "$2.0\\times10^{-4},\\ 9.1\\times10^{-5},\\ 3.5\\times10^{-4}$",
-          "$9.1\\times10^{-5},\\ 3.5\\times10^{-4},\\ 2.0\\times10^{-4}$"
+          "C, A, B",
+          "A, C, B",
+          "B, A, C",
+          "C, B, A"
         ],
         "correct_index": 0,
-        "explanation": "Compare exponents first. $-5$ is larger than $-4$? No: $10^{-5}$ is smaller than $10^{-4}$, so $9.1\\times10^{-5}$ is smallest. For the two with $10^{-4}$, compare coefficients: 2.0 then 3.5.",
+        "explanation": "Compare exponents first. $-6$ is smallest, then $-5$, then $-4$. So C, A, B. Looking only at coefficients would wrongly make C the largest.",
         "misconceptions": [
-          "This is largest to smallest.",
-          "Ignored the exponents and put the 9.1 in the middle.",
-          "Compared coefficients only for the first number and misordered the last two."
+          "Mixed up which negative exponent is smaller.",
+          "Ordered from largest to smallest.",
+          "Compared coefficients first, so 9 looked largest."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "analysis",
@@ -113,65 +148,35 @@
       },
       {
         "concept_slug": "math-sci-notation-compare",
-        "prompt": "Star A is $4.8\\times10^{7}$ km away. Star B is $5.2\\times10^{6}$ km away. Which statement is true?",
+        "prompt": "Planet X is $1.5\\times10^{8}$ km from its star. Planet Y is $9.8\\times10^{7}$ km from its star. Which statement is true?",
         "options": [
-          "A is farther, because 7 is greater than 6.",
-          "B is farther, because 5.2 is greater than 4.8.",
-          "They are the same distance.",
-          "B is farther, because 6 is less than 7."
+          "Planet X is farther, because its exponent is larger.",
+          "Planet Y is farther, because 9.8 is greater than 1.5.",
+          "They are about the same distance.",
+          "Planet Y is farther, because 7 is less than 8."
         ],
         "correct_index": 0,
-        "explanation": "Compare exponents first. Since 7 is greater than 6, $4.8\\times10^{7}$ is larger, so A is farther. Comparing coefficients first, 5.2 against 4.8, gives the wrong answer.",
+        "explanation": "Compare exponents first. 8 is greater than 7, so $1.5\\times10^8$ is larger. Indeed it is 150,000,000 and the other is 98,000,000. Comparing coefficients first gives the wrong answer.",
         "misconceptions": [
-          "Compared the coefficients before the exponents.",
-          "Thought the numbers are close because the coefficients are close.",
+          "Compared coefficients before exponents.",
+          "Thought both are close because the digits look similar.",
           "Thought a smaller exponent means a larger number."
         ],
-        "difficulty": "foundational",
-        "cognitive_level": "understanding",
-        "verify": null
-      },
-      {
-        "concept_slug": "math-sci-notation-multiply-divide",
-        "prompt": "A company earns $\\$3.6\\times10^{9}$ in a year from $1.2\\times10^{6}$ customers. About how much is that per customer?",
-        "options": [
-          "$\\$3\\times10^{3}$",
-          "$\\$3\\times10^{15}$",
-          "$\\$3\\times10^{2}$",
-          "$\\$4.8\\times10^{3}$"
-        ],
-        "correct_index": 0,
-        "explanation": "Divide the total by the customers. Coefficients: $3.6\\div1.2=3$. Exponents: $9-6=3$. So each customer is $\\$3\\times10^{3}$, or $\\$3{,}000$. Adding the exponents would give $10^{15}$.",
-        "misconceptions": [
-          "Added exponents instead of subtracting them.",
-          "Subtracted the exponents incorrectly and got 2.",
-          "Added the coefficients instead of dividing."
-        ],
         "difficulty": "advanced",
-        "cognitive_level": "application",
-        "verify": {
-          "expression": "3.6*10**9/(1.2*10**6)",
-          "options": [
-            "3*10**3",
-            "3*10**15",
-            "3*10**2",
-            "4.8*10**3"
-          ]
-        }
+        "cognitive_level": "analysis",
+        "verify": null
       }
     ]
   },
   "status": "failed",
   "problems": [
-    "items[2]: SymPy: options 0 and 2 are equal",
-    "items[3]: needs 3 misconceptions, one per wrong option",
-    "items[3]: a misconception is blank",
-    "items[3]: explanation: a drafting remark was left in ('Wait,')"
+    "items[4]: SymPy: options 0 and 3 are equal"
   ],
   "repairs": [
     "items[0]: dropped the keyed option's misconception slot",
     "items[1]: dropped the keyed option's misconception slot",
     "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
     "items[4]: dropped the keyed option's misconception slot",
     "items[5]: dropped the keyed option's misconception slot",
     "items[6]: dropped the keyed option's misconception slot"
@@ -180,9 +185,9 @@
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "pack": "clep_practice",
-    "pack_version": 1,
-    "fingerprint": "f714abd14ec0a477593292924b7b65e0",
-    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "pack_version": 2,
+    "fingerprint": "3d248de272a4a417e903c6881afd7c9a",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }

@@ -4,95 +4,67 @@
     "items": [
       {
         "concept_slug": "math-read-histogram",
-        "prompt": "A histogram shows the number of minutes 30 customers waited in line. The bar heights are 5 (0-4 min), 9 (5-9 min), 11 (10-14 min), 3 (15-19 min), 2 (20-24 min). How many customers waited less than 10 minutes?",
+        "prompt": "A histogram shows the minutes 50 customers waited in line. The bars are 0-4 min: 12, 5-9 min: 18, 10-14 min: 13, 15-19 min: 7. How many customers waited fewer than 10 minutes?",
         "options": [
-          "14",
-          "11",
-          "20",
-          "16"
+          "30",
+          "18",
+          "25",
+          "20"
         ],
         "correct_index": 0,
-        "explanation": "Less than 10 minutes means the first two bars: $5+9=14$. Choosing 11 reads only the tallest bar. Choosing 20 adds the bar for 10-14 minutes and part of the next one by mistake, instead of stopping at 10.",
+        "explanation": "Fewer than 10 minutes means the 0-4 and 5-9 bars. Add them: 12 + 18 = 30. Choosing 18 uses only the tallest bar and ignores the other bar that is also under 10.",
         "misconceptions": [
-          "Not applicable: this is the correct total.",
-          "Used only the tallest bar instead of adding the bars below 10.",
-          "Added the 10-14 bar too, which goes past 10 minutes."
+          "Used only the tallest bar instead of adding all bars below 10 minutes.",
+          "Added the 10-14 and 15-19 bars (13 + 7 = 20) and then mixed up the total, instead of the bars under 10.",
+          "Added the 10-14 and 15-19 bars, which are the customers who waited 10 minutes or more."
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
         "verify": {
-          "expression": "5+9",
+          "expression": "12+18",
           "options": [
-            "14",
-            "11",
-            "20",
-            "16"
+            "30",
+            "18",
+            "25",
+            "20"
           ]
         }
       },
       {
         "concept_slug": "math-read-histogram",
-        "prompt": "A histogram shows test scores for a class. The bars rise slowly from 40 to a peak at 80-89, then drop sharply at 90-100. The long tail is on the left side. How is the shape best described?",
+        "prompt": "A histogram of test scores has a tall bar in the middle. The bars get shorter by about the same amount on both sides. Which describes its shape?",
         "options": [
-          "Skewed left",
-          "Skewed right",
           "Symmetric",
+          "Skewed right",
+          "Skewed left",
           "Two peaks"
         ],
         "correct_index": 0,
-        "explanation": "The long tail points toward the small values on the left, so the data are skewed left. Many learners pick skewed right because the peak is on the right side. The name of the skew follows the tail, not the peak.",
+        "explanation": "When the bars fall off evenly on both sides of one middle peak, the shape is symmetric. A skewed shape would have a long tail on one side. Two peaks would need two tall bars with a dip between them.",
         "misconceptions": [
-          "Not applicable: this is the correct shape.",
-          "Named the skew by where the peak is, not by where the tail is.",
-          "Ignored that one side is much longer than the other."
+          "Thinks any tall bar means a tail to the right, but there is no long right tail here.",
+          "Thinks the middle peak means a tail to the left, but there is no long left tail here.",
+          "Sees the two sides as two peaks, but there is only one tall bar."
         ],
-        "difficulty": "intermediate",
+        "difficulty": "foundational",
         "cognitive_level": "understanding",
         "verify": null
       },
       {
         "concept_slug": "math-read-histogram",
-        "prompt": "A histogram shows the weights of 50 packages. The bars have heights 4, 12, 20, 10, 4 from lightest to heaviest. About what fraction of the packages are in the tallest bar?",
+        "prompt": "A histogram of household incomes has most bars on the right side, high. A few short bars stretch far to the left, toward low incomes. Which statement is true?",
         "options": [
-          "$\\frac{2}{5}$",
-          "$\\frac{1}{5}$",
-          "$\\frac{20}{30}$",
-          "$\\frac{20}{4}$"
+          "The data are skewed left",
+          "The data are skewed right",
+          "The data are symmetric",
+          "The graph shows a cause"
         ],
         "correct_index": 0,
-        "explanation": "The tallest bar has 20 packages out of 50 total. So the fraction is $\\frac{20}{50}=\\frac{2}{5}$. Using 30 as the total leaves out the tallest bar's own packages from the whole by mistake.",
+        "explanation": "Skew is named by the side of the long tail. Here the tail stretches to the left, so the data are skewed left. People often pick right because most of the data sit on the right, but the tail decides the name.",
         "misconceptions": [
-          "Not applicable: this is the correct fraction.",
-          "Used one bar out of five bars, not the package counts.",
-          "Divided by the 30 packages in the other bars instead of the total of 50."
-        ],
-        "difficulty": "intermediate",
-        "cognitive_level": "application",
-        "verify": {
-          "expression": "Rational(20,50)",
-          "options": [
-            "Rational(2,5)",
-            "Rational(1,5)",
-            "Rational(20,30)",
-            "Rational(20,4)"
-          ]
-        }
-      },
-      {
-        "concept_slug": "math-read-scatterplot",
-        "prompt": "A scatterplot shows hours of study ($x$) and quiz score ($y$) for 25 students. The points rise from left to right. A student says, \"Studying more causes higher scores.\" What is the best response?",
-        "options": [
-          "The data show a positive association, but do not prove cause.",
-          "The data show a negative association, so studying lowers scores.",
-          "The data show no pattern between study time and score.",
-          "The data prove that studying causes higher scores."
-        ],
-        "correct_index": 0,
-        "explanation": "Rising points mean a positive association: more study time goes with higher scores. A scatterplot alone cannot prove cause, because other things such as sleep or past skill may matter. Saying it proves cause is the most tempting mistake.",
-        "misconceptions": [
-          "Confused rising points with falling points.",
-          "Missed the clear upward pattern in the points.",
-          "Treated association as proof of cause."
+          "Named the skew by where most bars are, not by where the tail is.",
+          "Ignored the long tail on one side, which makes the shape uneven.",
+          "A histogram shows one data set's spread; it does not show cause."
         ],
         "difficulty": "intermediate",
         "cognitive_level": "analysis",
@@ -100,27 +72,47 @@
       },
       {
         "concept_slug": "math-read-scatterplot",
-        "prompt": "A scatterplot shows a store's daily temperature in °F ($x$) and ice cream sales in dollars ($y$). One point is at $(80, 450)$. What does this point mean?",
+        "prompt": "A scatterplot shows weekly study hours ($x$) and quiz score ($y$). One point is at $(6, 85)$. What does this point mean?",
         "options": [
-          "On one day, it was 80°F and sales were $450.",
-          "On one day, it was 450°F and sales were $80.",
-          "The temperature rose by 80°F and sales by $450.",
-          "Sales were $80 and $450 on two different days."
+          "A student studied 6 hours and scored 85",
+          "A student studied 85 hours and scored 6",
+          "6 students scored 85",
+          "Study hours caused a score of 85"
         ],
         "correct_index": 0,
-        "explanation": "A point is an $(x, y)$ pair, so $x=80$ is the temperature and $y=450$ is the sales. Swapping the order gives the second choice, which is an impossible 450°F. Each point is one day, not a change.",
+        "explanation": "A point is an $(x, y)$ pair. The first number is study hours, 6, and the second is the score, 85. Swapping the order gives the wrong meaning.",
         "misconceptions": [
-          "Swapped the x and y values.",
-          "Read the point as a change instead of one pair of values.",
-          "Split one point into two separate values."
+          "Reversed the x and y values.",
+          "Treated a point as a count of students, but each point is one pair of values.",
+          "Read a single point as proof of cause, but a scatterplot never proves cause."
         ],
         "difficulty": "foundational",
         "cognitive_level": "recall",
         "verify": null
       },
       {
+        "concept_slug": "math-read-scatterplot",
+        "prompt": "A scatterplot of monthly ice cream sales and monthly sunburn cases shows points rising from left to right. A friend says ice cream causes sunburn. What is the best reply?",
+        "options": [
+          "The two rise together, but this does not prove one causes the other",
+          "The rising points prove ice cream causes sunburn",
+          "The rising points show a negative association",
+          "The points show no pattern at all"
+        ],
+        "correct_index": 0,
+        "explanation": "Rising points show a positive association. But association is not proof of cause. Something else, such as hot sunny weather, may raise both.",
+        "misconceptions": [
+          "Treated a positive association as proof of cause.",
+          "Thinks rising points mean negative; negative means points fall.",
+          "Missed the clear upward pattern in the points."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
         "concept_slug": "math-choose-graph-type",
-        "prompt": "A gym wants to show how its monthly member count changed from January to December. Which graph fits best?",
+        "prompt": "A store owner has the monthly sales for each of the last 12 months. She wants to see how sales changed over time. Which graph fits best?",
         "options": [
           "Line graph",
           "Circle graph",
@@ -128,23 +120,24 @@
           "Scatterplot"
         ],
         "correct_index": 0,
-        "explanation": "Change over time is best shown with a line graph, with months along the bottom. A circle graph shows parts of a whole at one time. A histogram shows how values spread within one data set, and a scatterplot shows how two quantities relate.",
+        "explanation": "Change over time is best shown with a line graph. A circle graph shows parts of a whole. A scatterplot is tempting because it has two values, but month is a time order, so a line graph shows the trend clearly.",
         "misconceptions": [
-          "Used a graph for parts of a whole, but this is change over time.",
-          "Used a graph for the spread of values, not change over months.",
-          "Used a graph for two related quantities, not time trends."
+          "Circle graphs show parts of a whole, not change over time.",
+          "Histograms show how values are spread, not change over months.",
+          "Chose a scatterplot because there are two quantities, but time trends fit a line graph."
         ],
-        "difficulty": "foundational",
+        "difficulty": "intermediate",
         "cognitive_level": "application",
         "verify": null
       }
     ]
   },
-  "status": "failed",
-  "problems": [
-    "items[4]: the explanation names an option by its place (options are reordered)"
-  ],
+  "status": "accepted",
+  "problems": [],
   "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
     "items[3]: dropped the keyed option's misconception slot",
     "items[4]: dropped the keyed option's misconception slot",
     "items[5]: dropped the keyed option's misconception slot"
@@ -153,9 +146,9 @@
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "pack": "clep_practice",
-    "pack_version": 1,
-    "fingerprint": "e75f11a6d2bdfa0450d38e1e25cd2d77",
-    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "pack_version": 2,
+    "fingerprint": "4aca968cd40fdb8fc2614d82ffee8a93",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }

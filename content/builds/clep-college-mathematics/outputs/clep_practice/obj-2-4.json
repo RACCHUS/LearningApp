@@ -4,183 +4,175 @@
     "items": [
       {
         "concept_slug": "math-joint-probability-from-data",
-        "prompt": "A store records 200 shoppers. The table shows how they paid and whether they used a coupon.\n\nCoupon and cash: 18\nCoupon and card: 42\nNo coupon and cash: 52\nNo coupon and card: 88\n\nOne shopper is chosen at random. What is P(coupon and card)?",
+        "prompt": "A store records 200 customers. The table shows who paid by card or cash, and who used a coupon.\n\nCoupon and card: 45. Coupon and cash: 25. No coupon and card: 75. No coupon and cash: 55.\n\nWhat is P(coupon and card)?",
         "options": [
-          "$0.21$",
-          "$0.30$",
-          "$0.47$",
-          "$0.42$"
+          "$\\frac{45}{200}$",
+          "$\\frac{45}{70}$",
+          "$\\frac{45}{120}$",
+          "$\\frac{70}{200}$"
         ],
         "correct_index": 0,
-        "explanation": "The cell for coupon and card has 42 shoppers. Divide by the total of 200: $42/200=0.21$. The value 0.30 comes from using all coupon users (60) instead of only those who also paid by card.",
+        "explanation": "The cell for coupon and card is 45. Divide by the total of 200 customers to get $\\frac{45}{200}$. A common slip is to divide by the coupon total (70), which gives a different kind of probability.",
         "misconceptions": [
-          "",
-          "Used the whole coupon row total of 60 instead of the overlap cell.",
-          "Divided 42 by the 90 shoppers with a card-and-coupon style subset instead of the total, or added unrelated cells."
+          "Divided by the number of coupon users instead of all customers.",
+          "Divided by the number of card users instead of all customers.",
+          "Used the total of all coupon users instead of the overlap cell."
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
         "verify": {
-          "expression": "Rational(42,200)",
+          "expression": "45/200",
           "options": [
-            "Rational(21,100)",
-            "Rational(3,10)",
-            "Rational(47,100)",
-            "Rational(42,100)"
+            "45/200",
+            "45/70",
+            "45/120",
+            "70/200"
           ]
         }
       },
       {
         "concept_slug": "math-addition-rule",
-        "prompt": "At a gym with 120 members, 70 use the pool, 50 use the weight room, and 20 use both. One member is chosen at random. What is P(pool or weight room)?",
+        "prompt": "At a clinic, 30% of patients are over 60. 45% of patients have high blood pressure. 15% are over 60 and have high blood pressure. What percent are over 60 or have high blood pressure?",
         "options": [
-          "$\\frac{100}{120}$",
-          "$\\frac{120}{120}$",
-          "$\\frac{90}{120}$",
-          "$\\frac{20}{120}$"
+          "60%",
+          "75%",
+          "45%",
+          "30%"
         ],
         "correct_index": 0,
-        "explanation": "Add the two groups and subtract the overlap: $70+50-20=100$. So the probability is $100/120$. The value 120/120 comes from adding 70 and 50 and forgetting to subtract the 20 members counted twice.",
+        "explanation": "Add the two percents and subtract the overlap: 30 + 45 - 15 = 60. Patients in both groups were counted twice in the sum of 75, so the overlap must be removed.",
         "misconceptions": [
-          "",
-          "Added 70 and 50 without subtracting the overlap.",
-          "Subtracted the overlap from only one group, 70+20, or mixed up the steps."
+          "Added 30 and 45 and forgot to subtract the overlap.",
+          "Subtracted the overlap from only one group, or kept just the larger group.",
+          "Gave only the percent over 60."
         ],
-        "difficulty": "intermediate",
+        "difficulty": "foundational",
         "cognitive_level": "application",
         "verify": {
-          "expression": "Rational(70+50-20,120)",
+          "expression": "30+45-15",
           "options": [
-            "Rational(100,120)",
-            "Rational(120,120)",
-            "Rational(90,120)",
-            "Rational(20,120)"
+            "60",
+            "75",
+            "45",
+            "30"
           ]
         }
       },
       {
         "concept_slug": "math-mutually-exclusive-events",
-        "prompt": "A bag holds 3 red, 5 blue, and 2 green marbles. One marble is drawn. What is P(red or green)?",
+        "prompt": "A bag has 20 marbles: 8 red, 7 blue and 5 green. One marble is drawn. What is P(red or green)?",
         "options": [
-          "$\\frac{1}{2}$",
-          "$\\frac{3}{10}$",
-          "$\\frac{6}{100}$",
-          "$\\frac{7}{10}$"
+          "$\\frac{13}{20}$",
+          "$\\frac{12}{20}$",
+          "$\\frac{40}{20}$",
+          "$\\frac{13}{40}$"
         ],
         "correct_index": 0,
-        "explanation": "One marble cannot be both red and green, so the events are mutually exclusive. Just add: $3/10+2/10=5/10=1/2$. Multiplying 3/10 by 2/10 gives 6/100, which is a different rule.",
+        "explanation": "One marble cannot be both red and green, so the events are mutually exclusive. Just add: $\\frac{8}{20}+\\frac{5}{20}=\\frac{13}{20}$. Adding the denominators as well gives a wrong result.",
         "misconceptions": [
-          "",
-          "Counted only the red marbles.",
-          "Multiplied the probabilities instead of adding them."
+          "Subtracted an overlap that does not exist, or miscounted.",
+          "Multiplied or added the counts wrongly, giving more than 1.",
+          "Added the denominators along with the numerators."
         ],
-        "difficulty": "foundational",
+        "difficulty": "intermediate",
         "cognitive_level": "application",
         "verify": {
-          "expression": "Rational(3,10)+Rational(2,10)",
+          "expression": "(8+5)/20",
           "options": [
-            "Rational(1,2)",
-            "Rational(3,10)",
-            "Rational(6,100)",
-            "Rational(7,10)"
+            "13/20",
+            "12/20",
+            "40/20",
+            "13/40"
           ]
         }
       },
       {
         "concept_slug": "math-addition-rule",
-        "prompt": "At a company, P(an employee works nights) = 0.35 and P(an employee has a second job) = 0.25. P(works nights or has a second job) = 0.50. What is P(works nights and has a second job)?",
+        "prompt": "In a group of 50 workers, 28 drive to work and 22 take the bus. Nobody does both. One worker is picked. Which is P(drive or bus)?",
         "options": [
-          "$0.10$",
-          "$0.60$",
-          "$0.50$",
-          "$0.25$"
+          "$1$",
+          "$\\frac{28}{50}\\cdot\\frac{22}{50}$",
+          "$\\frac{28}{50}-\\frac{22}{50}$",
+          "$\\frac{22}{50}$"
         ],
         "correct_index": 0,
-        "explanation": "Use $P(A\\text{ or }B)=P(A)+P(B)-P(A\\text{ and }B)$. Then $0.50=0.60-P(A\\text{ and }B)$, so the overlap is $0.10$. The value 0.60 is just the sum, before the overlap is removed.",
+        "explanation": "No one does both, so the overlap is 0. Add: $\\frac{28}{50}+\\frac{22}{50}=\\frac{50}{50}=1$. Multiplying or subtracting does not match the meaning of or.",
         "misconceptions": [
-          "",
-          "Gave the sum of the two probabilities, not the overlap.",
-          "Used the union value as if it were the overlap."
+          "Multiplied the probabilities, which is not the rule for or.",
+          "Subtracted the probabilities instead of adding.",
+          "Used only one of the two groups."
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-joint-probability-from-data",
+        "prompt": "In a survey of 80 adults, 35 said they read news online, 30 said they read print news, and 50 said they read at least one kind. How many read both, and what is P(both)?",
+        "options": [
+          "$\\frac{15}{80}$",
+          "$\\frac{50}{80}$",
+          "$\\frac{65}{80}$",
+          "$\\frac{5}{80}$"
+        ],
+        "correct_index": 0,
+        "explanation": "Use the addition rule backward: 50 = 35 + 30 - both, so both = 15. Then P(both) = $\\frac{15}{80}$. The sum 65 counts the overlap twice, which is the tempting wrong answer.",
+        "misconceptions": [
+          "Used the number who read at least one kind.",
+          "Used the sum 35 + 30 without removing the double count.",
+          "Subtracted the wrong totals, such as 35 - 30."
         ],
         "difficulty": "advanced",
         "cognitive_level": "analysis",
         "verify": {
-          "expression": "Rational(35,100)+Rational(25,100)-Rational(50,100)",
+          "expression": "(35+30-50)/80",
           "options": [
-            "Rational(1,10)",
-            "Rational(3,5)",
-            "Rational(1,2)",
-            "Rational(1,4)"
-          ]
-        }
-      },
-      {
-        "concept_slug": "math-joint-probability-from-data",
-        "prompt": "A survey asked 80 workers if they drive to work and if they work from home some days. 48 drive. 30 work from home some days. 12 do both. How many workers neither drive nor work from home? Then find the chance one chosen worker is in the overlap. What is P(drive and work from home)?",
-        "options": [
-          "$0.15$",
-          "$0.60$",
-          "$0.40$",
-          "$0.25$"
-        ],
-        "correct_index": 0,
-        "explanation": "The overlap is the 12 workers who do both. Divide by the total: $12/80=0.15$. The value 0.60 is P(drive) alone, found from the row total 48.",
-        "misconceptions": [
-          "",
-          "Used the total of drivers, 48/80, instead of the overlap.",
-          "Used 30/80 minus a wrong overlap, or confused who works from home with the overlap."
-        ],
-        "difficulty": "intermediate",
-        "cognitive_level": "application",
-        "verify": {
-          "expression": "Rational(12,80)",
-          "options": [
-            "Rational(3,20)",
-            "Rational(3,5)",
-            "Rational(2,5)",
-            "Rational(1,4)"
+            "15/80",
+            "50/80",
+            "65/80",
+            "5/80"
           ]
         }
       },
       {
         "concept_slug": "math-mutually-exclusive-events",
-        "prompt": "For two events, P(A)=0.3, P(B)=0.4, and P(A or B)=0.5. Which statement is true?",
+        "prompt": "For two events, P(A)=0.3, P(B)=0.5 and P(A or B)=0.8. What does this show?",
         "options": [
-          "A and B are not mutually exclusive.",
           "A and B are mutually exclusive.",
-          "P(A and B) = 0.",
-          "P(A and B) = 0.7."
+          "A and B must overlap by 0.2.",
+          "A and B are the same event.",
+          "P(A and B) is 0.8."
         ],
         "correct_index": 0,
-        "explanation": "If A and B were mutually exclusive, P(A or B) would be $0.3+0.4=0.7$. It is 0.5, so the overlap is $0.7-0.5=0.2$. Since the overlap is not 0, the events can happen together.",
+        "explanation": "Addition rule: 0.8 = 0.3 + 0.5 - P(A and B), so P(A and B) = 0. With no overlap, the events are mutually exclusive. The sum 0.8 equals the union only when nothing is shared.",
         "misconceptions": [
-          "",
-          "Assumed events are exclusive without checking the sum.",
-          "Assumed the overlap is 0 without checking the sum."
+          "Subtracted 0.8 - 0.5 - 0.3 wrongly as 0.2.",
+          "Thought equal totals mean identical events.",
+          "Mixed up the union with the intersection."
         ],
-        "difficulty": "advanced",
+        "difficulty": "intermediate",
         "cognitive_level": "analysis",
         "verify": null
       }
     ]
   },
-  "status": "failed",
-  "problems": [
-    "items[0]: a misconception is blank",
-    "items[1]: a misconception is blank",
-    "items[2]: a misconception is blank",
-    "items[3]: a misconception is blank",
-    "items[4]: a misconception is blank",
-    "items[5]: a misconception is blank"
+  "status": "accepted",
+  "problems": [],
+  "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
+    "items[1]: dropped the keyed option's misconception slot",
+    "items[2]: dropped the keyed option's misconception slot",
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
   ],
-  "repairs": [],
   "provenance": {
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "pack": "clep_practice",
-    "pack_version": 1,
-    "fingerprint": "e8b0d57e0ad07b63b5bfdf2d004d5416",
-    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "pack_version": 2,
+    "fingerprint": "35fc2e085860b2b23a09b681645a37a6",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }

@@ -4,177 +4,175 @@
     "items": [
       {
         "concept_slug": "math-pythagorean-theorem",
-        "prompt": "A right triangle has legs 5 in. and 7 in. What is the length of the hypotenuse, to the nearest tenth?",
+        "prompt": "A right triangle has legs of 6 in and 7 in. What is the length of the hypotenuse, to the nearest tenth of an inch?",
         "options": [
-          "8.6 in.",
-          "12.0 in.",
-          "74.0 in.",
-          "4.9 in."
+          "9.2 in",
+          "13.0 in",
+          "6.5 in",
+          "85.0 in"
         ],
         "correct_index": 0,
-        "explanation": "Add the squares: $5^2+7^2=25+49=74$. Then take the square root: $\\sqrt{74}\\approx 8.6$. The tempting answer 74.0 comes from forgetting the last step, the square root.",
+        "explanation": "Add the squares: $6^2+7^2=36+49=85$. Then take the square root: $\\sqrt{85}\\approx 9.2$. The tempting answer 13.0 comes from adding the legs and skipping the squares.",
         "misconceptions": [
-          "Correct value.",
-          "Added the legs instead of squaring them first.",
-          "Stopped at 74 and did not take the square root."
+          "Added the legs (6 + 7) instead of using squares",
+          "Took the average of the legs instead of using the theorem",
+          "Stopped at 85 and forgot the square root"
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
         "verify": {
-          "expression": "sqrt(5**2+7**2)",
+          "expression": "sqrt(6**2+7**2)",
           "options": [
-            "8.6",
-            "12",
-            "74",
-            "4.9"
+            "9.2",
+            "13.0",
+            "6.5",
+            "85.0"
           ]
         }
       },
       {
         "concept_slug": "math-pythagorean-theorem",
-        "prompt": "The hypotenuse of a right triangle is 13 ft. One leg is 12 ft. What is the other leg?",
+        "prompt": "A right triangle has a hypotenuse of 26 cm and one leg of 10 cm. What is the other leg?",
         "options": [
-          "25 ft",
-          "5 ft",
-          "1 ft",
-          "12.5 ft"
+          "24 cm",
+          "28 cm",
+          "16 cm",
+          "576 cm"
         ],
-        "correct_index": 1,
-        "explanation": "For a leg, subtract the squares: $13^2-12^2=169-144=25$. The square root of 25 is 5. Adding the squares gives 313, which is the mistake that leads to a wrong, much larger answer.",
+        "correct_index": 0,
+        "explanation": "For a leg, subtract: $26^2-10^2=676-100=576$. Then $\\sqrt{576}=24$. The tempting answer 28 comes from adding the squares, which only works for the hypotenuse.",
         "misconceptions": [
-          "Added the squares and mixed up the steps, or added the sides.",
-          "Subtracted the sides, 13 - 12, without squaring.",
-          "Averaged the two sides."
+          "Added the squares instead of subtracting: $\\sqrt{676+100}\\approx 27.9$",
+          "Subtracted the lengths (26 - 10) without squaring",
+          "Subtracted the squares but forgot the square root"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": {
+          "expression": "sqrt(26**2-10**2)",
+          "options": [
+            "24",
+            "28",
+            "16",
+            "576"
+          ]
+        }
+      },
+      {
+        "concept_slug": "math-right-triangle-test",
+        "prompt": "Which set of lengths forms a right triangle: 7, 24, 25?",
+        "options": [
+          "Yes, because $7^2+24^2=25^2$",
+          "No, because $7+24\\ne 25$",
+          "No, because $7^2+25^2\\ne 24^2$",
+          "Yes, because $7+24>25$"
+        ],
+        "correct_index": 0,
+        "explanation": "The longest side is 25. Compare $7^2+24^2=49+576=625$ with $25^2=625$. They match, so it is a right triangle. Adding the plain lengths does not test for a right angle.",
+        "misconceptions": [
+          "Compared the lengths without squaring them",
+          "Used the wrong side as the longest side",
+          "Used the rule that two sides are longer than the third, which only shows a triangle exists"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "analysis",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-right-triangle-test",
+        "prompt": "A carpenter checks a corner with sides 9 ft and 12 ft. The distance between their ends is 14 ft. What does the check show?",
+        "options": [
+          "Not square, because $9^2+12^2=225$ is not $14^2=196$",
+          "Square, because $9^2+12^2=225$ equals $14^2$",
+          "Square, because 9 + 12 is more than 14",
+          "Not square, because $9^2+14^2$ is not $12^2$"
+        ],
+        "correct_index": 0,
+        "explanation": "The longest side is 14. Compute $9^2+12^2=81+144=225$ and $14^2=196$. They differ, so the corner is not square. A square corner would need a 15 ft distance.",
+        "misconceptions": [
+          "Claimed equality when the numbers differ",
+          "Used the sum of lengths instead of squares",
+          "Used the longest side as a leg"
+        ],
+        "difficulty": "intermediate",
+        "cognitive_level": "application",
+        "verify": null
+      },
+      {
+        "concept_slug": "math-pythagorean-applications",
+        "prompt": "A 13 ft ladder leans on a wall. Its foot is 5 ft from the wall. How high up the wall does the ladder reach?",
+        "options": [
+          "12 ft",
+          "14 ft",
+          "8 ft",
+          "144 ft"
+        ],
+        "correct_index": 0,
+        "explanation": "The ladder is the hypotenuse. The height is a leg: $13^2-5^2=169-25=144$, and $\\sqrt{144}=12$. The tempting 14 ft comes from adding the squares as if the ladder were a leg.",
+        "misconceptions": [
+          "Added the squares, treating the ladder as a leg",
+          "Subtracted the lengths (13 - 5) without squaring",
+          "Forgot the square root"
         ],
         "difficulty": "foundational",
         "cognitive_level": "application",
         "verify": {
-          "expression": "sqrt(13**2-12**2)",
+          "expression": "sqrt(13**2-5**2)",
           "options": [
-            "25",
-            "5",
-            "1",
-            "12.5"
+            "12",
+            "14",
+            "8",
+            "144"
           ]
         }
       },
       {
-        "concept_slug": "math-right-triangle-test",
-        "prompt": "A carpenter measures a frame with sides 7 ft, 24 ft and 25 ft. Is the frame a right triangle?",
-        "options": [
-          "No, because $7+24=31$, which is not 25",
-          "No, because $7^2+24^2=625$ but $25^2=525$",
-          "Yes, because $7^2+24^2=25^2$",
-          "Yes, because 25 is the longest side"
-        ],
-        "correct_index": 2,
-        "explanation": "Square the two smaller sides and add: $49+576=625$. The longest side squared is $25^2=625$. They match, so it is a right triangle. Adding the plain lengths does not test anything.",
-        "misconceptions": [
-          "Added lengths without squaring.",
-          "Made an arithmetic error in the squares.",
-          "Being the longest side does not prove a right angle; the squares must match."
-        ],
-        "difficulty": "intermediate",
-        "cognitive_level": "analysis",
-        "verify": null
-      },
-      {
-        "concept_slug": "math-right-triangle-test",
-        "prompt": "Which side lengths do NOT form a right triangle?",
-        "options": [
-          "8, 15, 17",
-          "9, 40, 41",
-          "12, 16, 20",
-          "10, 24, 28"
-        ],
-        "correct_index": 3,
-        "explanation": "Check $10^2+24^2=100+576=676$. But $28^2=784$, so they do not match. The other sets work: 64+225=289, 81+1600=1681, and 144+256=400. A near match such as 26 would work, but 28 does not.",
-        "misconceptions": [
-          "This set works: 64+225=289.",
-          "This set works: 81+1600=1681.",
-          "This set works: 144+256=400."
-        ],
-        "difficulty": "intermediate",
-        "cognitive_level": "analysis",
-        "verify": null
-      },
-      {
         "concept_slug": "math-pythagorean-applications",
-        "prompt": "A 10 ft ladder leans on a wall. Its foot is 6 ft from the wall. How high up the wall does the ladder reach?",
+        "prompt": "A triangular sign has two equal sides of 17 in and a base of 30 in. What is its area?",
         "options": [
-          "8 ft",
-          "11.7 ft",
-          "4 ft",
-          "16 ft"
+          "120 in²",
+          "255 in²",
+          "240 in²",
+          "136 in²"
         ],
         "correct_index": 0,
-        "explanation": "The ladder is the hypotenuse, so the height is a leg. Subtract: $10^2-6^2=100-36=64$, and $\\sqrt{64}=8$. The answer 11.7 comes from adding the squares as if the ladder were a leg.",
+        "explanation": "The height cuts the base into two parts of 15 in. Then $h=\\sqrt{17^2-15^2}=\\sqrt{64}=8$. The area is $\\frac12(30)(8)=120$. Using 17 as the height gives 255.",
         "misconceptions": [
-          "Added the squares, treating the ladder as a leg.",
-          "Subtracted the lengths, 10 - 6, without squaring.",
-          "Added the lengths."
-        ],
-        "difficulty": "intermediate",
-        "cognitive_level": "application",
-        "verify": {
-          "expression": "sqrt(10**2-6**2)",
-          "options": [
-            "8",
-            "sqrt(136)",
-            "4",
-            "16"
-          ]
-        }
-      },
-      {
-        "concept_slug": "math-pythagorean-applications",
-        "prompt": "A triangular sign has a base of 18 in. and two equal sides of 15 in. What is its area?",
-        "options": [
-          "108 square in.",
-          "135 square in.",
-          "216 square in.",
-          "270 square in."
-        ],
-        "correct_index": 2,
-        "explanation": "Cut the triangle in half from the top to the base. Each half has a base of 9 and a hypotenuse of 15, so the height is $\\sqrt{225-81}=12$. Area is $\\frac12(18)(12)=108$. Wait: that equals 108, so the key must be 108.",
-        "misconceptions": [
-          "Correct value.",
-          "Used a side of 15 as the height: 0.5 x 18 x 15.",
-          "Forgot the one half: 18 x 12.",
-          "Used 15 as height and forgot one half."
+          "Used the side 17 as the height: $\\frac12(30)(17)$",
+          "Forgot the factor $\\frac12$: $30\\times 8$",
+          "Used half the base as the whole base, with wrong height: $\\frac12(17)(16)$"
         ],
         "difficulty": "advanced",
-        "cognitive_level": "application",
+        "cognitive_level": "analysis",
         "verify": {
-          "expression": "Rational(1,2)*18*sqrt(15**2-9**2)",
+          "expression": "Rational(1,2)*30*sqrt(17**2-15**2)",
           "options": [
-            "108",
-            "135",
-            "216",
-            "270"
+            "120",
+            "255",
+            "240",
+            "136"
           ]
         }
       }
     ]
   },
-  "status": "failed",
-  "problems": [
-    "items[5]: needs 3 misconceptions, one per wrong option",
-    "items[5]: SymPy: the keyed option does not equal the answer",
-    "items[5]: explanation: a drafting remark was left in ('Wait:')"
-  ],
+  "status": "accepted",
+  "problems": [],
   "repairs": [
+    "items[0]: dropped the keyed option's misconception slot",
     "items[1]: dropped the keyed option's misconception slot",
     "items[2]: dropped the keyed option's misconception slot",
-    "items[4]: dropped the keyed option's misconception slot"
+    "items[3]: dropped the keyed option's misconception slot",
+    "items[4]: dropped the keyed option's misconception slot",
+    "items[5]: dropped the keyed option's misconception slot"
   ],
   "provenance": {
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "pack": "clep_practice",
-    "pack_version": 1,
-    "fingerprint": "47d55aea15a088dbe1ab0ce2262a3e02",
-    "batch": "d424f33a-9f76-4508-8606-e0921facddf7",
+    "pack_version": 2,
+    "fingerprint": "1cc64747af576bb6a9c5739eb0e7d31d",
+    "batch": "ca97752d-f1d1-4bb5-a717-a9d71e72b1df",
     "generated_on": "2026-12-12",
     "review_status": "pending"
   }
