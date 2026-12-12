@@ -1,9 +1,9 @@
 -- pgTAP: typical pay and job openings from BLS (GJ-4, migration
--- 20261213630000).
+-- 20261213630000; turned on by 20261213640000).
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(50);
+select plan(51);
 
 create function pg_temp.as_visitor() returns void language sql as $$
   select set_config('request.jwt.claims', '{"role":"anon"}', true);
@@ -26,11 +26,15 @@ insert into private.manager_age_statements (user_id, birth_year, birth_month) va
   ('9a400000-0000-4000-8000-000000000003', extract(year from now())::int - 15, extract(month from now())::int);
 
 -- The switch, and who may call what.
-select ok((select not enabled and not release_ready from private.site_feature_controls
+select ok((select enabled and release_ready from private.site_feature_controls
             where feature_key = 'content.pay_and_demand'),
-  'the switch is seeded off');
-select ok(not (select (public.get_site_feature_snapshot() -> 'content.pay_and_demand' ->> 'enabled')::boolean),
-  'the public snapshot reports it off');
+  'the switch is on as migrated (owner-approved activation)');
+select ok((select (public.get_site_feature_snapshot() -> 'content.pay_and_demand' ->> 'enabled')::boolean),
+  'the public snapshot reports it on');
+select is((select count(*)::int from private.site_feature_change_audit
+            where feature_key = 'content.pay_and_demand' and actor_id is null
+              and prior_enabled = false and next_enabled = true),
+  1, 'the activation left one audit row');
 select ok(not has_table_privilege('anon', 'private.bls_wage_medians', 'select'), 'visitors cannot read the medians');
 select ok(not has_table_privilege('authenticated', 'private.labor_data_releases', 'select'), 'learners cannot read the releases');
 select ok(not has_table_privilege('anon', 'public.catalog_official_demand_observations', 'select'),
@@ -120,7 +124,10 @@ select is((select count(*)::int from private.content_checks
               and checker_kind = 'automatic' and check_by = current_date + 200), 1,
   'publishing the projections is recorded as a check');
 
--- Off: nothing, for everyone, although the data is there.
+-- Off: nothing, for everyone, although the data is there. (Turned off here,
+-- as the admin switch would.)
+update private.site_feature_controls set enabled = false
+ where feature_key = 'content.pay_and_demand';
 select pg_temp.as_visitor();
 set local role anon;
 select is(public.get_pay_and_demand(array['99-1111', '99-1131']),
@@ -136,7 +143,7 @@ select throws_ok($$select count(*) from public.catalog_official_demand_observati
   'a learner cannot read the projections around the switch');
 reset role;
 
--- On (turned on here for these checks).
+-- On again.
 update private.site_feature_controls set enabled = true, release_ready = true
  where feature_key = 'content.pay_and_demand';
 
